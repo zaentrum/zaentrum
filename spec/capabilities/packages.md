@@ -153,7 +153,7 @@ flowchart LR
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
-| 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 16 | 0 | 0 |
+| 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
 | 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 54 | 1 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
@@ -431,7 +431,7 @@ The one search and its results. After: [The frame, and the design system in the 
 | [9.C8](../chino/search.md#97-changes) | Couldn't search | Web, Phone app, Android TV, Samsung TV | approved |
 | [9.C9](../chino/search.md#97-changes) | Nothing typed | Web, Android TV, Samsung TV | approved |
 | [9.C10](../chino/search.md#97-changes) | Web: Esc and the / key | Web | approved |
-| [9.C11](../chino/search.md#97-changes) | Phone app: a tab closes the search | Phone app | approved |
+| [9.C11](../chino/search.md#97-changes) | Phone app: a tab closes the search | Phone app | built |
 | [9.C12](../chino/search.md#97-changes) | Back from a result | Phone app, Android TV, Samsung TV | approved |
 | [9.C13](../chino/search.md#97-changes) | The TV's own keyboard beside the results | Android TV, Samsung TV | approved |
 | [9.C14](../chino/search.md#97-changes) | A screen reader hears the count | Web, Phone app, Android TV, Samsung TV | approved |
