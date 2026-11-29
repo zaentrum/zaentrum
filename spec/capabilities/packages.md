@@ -155,7 +155,7 @@ flowchart LR
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 16 | 0 | 0 |
 | 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
-| 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 54 | 0 | 54 | 0 | 0 |
+| 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 55 | 0 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 6 | 0 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 9 | 0 | 9 | 0 | 0 |
@@ -526,6 +526,7 @@ Watching, and the player's controls and menus; what the player tells the server;
 | [11.C52](../chino/playback.md#1116-changes) | Phone app: how playback went, to the server | Phone app | approved |
 | [11.C53](../chino/playback.md#1116-changes) | A phone's player opens sideways | Phone app | approved |
 | [11.C54](../chino/playback.md#1116-changes) | A double tap skips 10 seconds | Web, Phone app | approved |
+| [11.C55](../chino/playback.md#1116-changes) | Web: fullscreen where the browser has none for a page | Web | approved |
 
 ## Subtitles
 

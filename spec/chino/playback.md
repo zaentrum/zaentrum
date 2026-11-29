@@ -336,6 +336,12 @@ The web on a phone held upright has the layout of figure 11.5 without cast. Its
 speaker turns the sound off and on, the phone's own buttons set the volume, and
 **fullscreen** asks the browser for full screen without turning the page.
 
+Where the browser cannot make a part of a page full screen, as on an iPhone,
+**fullscreen** opens the video's own full screen instead: the picture fills the
+screen under the system's controls, and subtitles the page draws itself, such
+as picture subtitles, do not show there. Where the browser offers neither, the
+player has no fullscreen button.
+
 ### 11.4.2 Held sideways
 
 ![Figure 11.6: The player on a phone held sideways, at 780 × 360 dp](./img/player-phone.png)
@@ -1081,6 +1087,7 @@ subtitles to [chapter 12](./subtitles.md).
 | 11.C52 | Phone app: how playback went, to the server | Phone app | the phone app tells the server of picks, retries, skips and failures, one event a request, with the device's details; of the five kinds that measure playback it sends none, but on iOS a `startup_timeout` without its mode and phase | section 11.13.2, as Android TV has it: the five events with the web's names and fields, within a session's limits, sent together, named `chino-mobile-android` or `chino-mobile-ios`, without the device's details | approved |
 | 11.C53 | A phone's player opens sideways | Phone app | a title opens as the phone is held: upright, where the phone's own setting holds apps upright, and then only fullscreen (iOS) or nothing (Android) turns it | Recommended: on a phone, a screen whose short side is less than 600 dp, a title opens sideways and full screen, whatever the phone's setting for turning says; a title started from the player keeps the way it stands; a tablet opens as it is held (section 11.4.3) | approved |
 | 11.C54 | A double tap skips 10 seconds | Web, Phone app | not found: two taps are two single taps | Recommended: on a touch screen, a double tap in the picture's left half goes back 10 seconds and one in its right half forward, more taps adding up, with the mark of figure 11.13; the controls stay as they were (section 11.4.4) | approved |
+| 11.C55 | Web: fullscreen where the browser has none for a page | Web | where the browser cannot make a part of a page full screen, as on an iPhone, **fullscreen** does nothing and raises an error | where only the video can go full screen, **fullscreen** opens the video's own, under the system's controls and without the subtitles the page draws itself; where neither can, the player has no fullscreen button; the F key follows the button (section 11.4.1) | approved |
 
 ## 11.17 States
 
