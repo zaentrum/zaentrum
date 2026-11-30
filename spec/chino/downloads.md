@@ -243,8 +243,9 @@ gives the status its colour and its sign.
   action goes to the next line where the row has no room for it. A failure's
   reason and its two buttons stand under the status.
 - **The bar** under the status and its size shows how far the download has
-  come, in the information blue. The design system plans a progress bar but
-  has none yet, so the bar is chino's own until it has one.
+  come, in the information blue. The design system has a progress bar since
+  0.5.0 (`ProgressBar`); the figures were drawn before it and still draw the
+  bar by hand, as chino's own.
 - The percentage changes at most once a second.
 - A failure's sentence is a reason, never an instruction, because the control
   already offers **try again**. The reasons:

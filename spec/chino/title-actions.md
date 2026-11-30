@@ -556,11 +556,13 @@ on a TV:
   title leaves other lists. **clear lists**, the multi select's own, takes it
   out of every list.
 - **create list**, under the lists, opens the dialog that starts a new list
-  with the title in it ([chapter 8](./watchlist.md)). The multi select has no
-  place of its own for it, so it is a quiet button between the lists and
-  **clear lists**.
-- The multi select comes in the medium size only, so in the row of 42 dp
-  controls on a phone and a TV, **lists** is 34 dp high, centred on the row.
+  with the title in it ([chapter 8](./watchlist.md)). It is a quiet button
+  between the lists and **clear lists**, drawn by hand: the figure was made
+  while the multi select had no place of its own for it. Since 0.5.0 it has
+  one, an action in its panel's foot.
+- In the row of 42 dp controls on a phone and a TV, **lists** is 34 dp high,
+  centred on the row: the multi select had no large size when this was drawn.
+  Since 0.5.0 it has one, 42 dp high.
 - On a TV they are two focus stops, each with its own ring.
 
 Figure 6.16 shows the two controls off and on, and the picker open.
@@ -571,8 +573,10 @@ Figure 6.16: Add to list off and on, and the list picker, open.
 
 The picker opens under **lists** on a computer and a phone, as the design
 system's multi select does, and over the page on a TV, where back closes it.
-The design system has no list for a TV, so there the picker is the app's own,
-with the same boxes, **create list** and **clear lists**.
+There the picker is the app's own, with the same boxes, **create list** and
+**clear lists**: it was set out while the design system had no list for a TV.
+Since 0.5.0 its select opens a list over the page on a TV, and its multi
+select opens its panel at its trigger there too, with rows for a remote.
 
 ### 6.5.3 On and off
 
@@ -586,8 +590,10 @@ Labels and icons on a filled colour are dark.
 
 Each meaning has one icon and one colour, on buttons and on cards alike: the
 bookmark on blue for the Watchlist, the check on green for watched, the heart
-on red for liked. The design system's icon button has no on state, so this on
-look is chino's own: the icon button filled with its meaning's colour.
+on red for liked. This on look is chino's own: the icon button filled with
+its meaning's colour. It was set out while the design system's icon button
+had no on state; since 0.5.0 it has one, a blue bar along the button's bottom
+edge over a faint tint, which this chapter doesn't use.
 
 The names screen readers announce say the state: “add to Watchlist” and “in
 your Watchlist”, “mark as watched” and “watched”, “like” and “liked”.
@@ -836,9 +842,9 @@ Figure 6.20: The title page when it couldn't load, on a phone.
    sentence.
 2. **try again** loads the page again. It takes the focus first.
 3. **details** opens the server's answer, such as “HTTP 503 Service
-   Unavailable”, for the people who fix things. The design system's empty
-   state has no details of its own, so they are the banner's details, under
-   the button.
+   Unavailable”, for the people who fix things. They are drawn by hand, as the
+   banner's details, under the button: the figure was made while the design
+   system's empty state had none of its own, which it has since 0.5.0.
 
 Held sideways, as figure 6.21 shows, the same words stand in the middle of the
 page, beside the rail and under the slimmer bar, at the empty state's small

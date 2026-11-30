@@ -8,7 +8,7 @@ computer, a phone and a TV.
 > **What is deployed, and what is the target.** Each chapter shows first what
 > the apps do today, under “As deployed”, with screenshots of the deployed web;
 > then the target, the drawings and rules of how the screens are meant to be, on
-> the design system 0.4.0; then, under “Changes”, every difference between the
+> the design system 0.5.0; then, under “Changes”, every difference between the
 > two as a numbered change with its status. Only a change the owner approved is
 > built, one at a time, and anything no change names stays as it is deployed.
 
@@ -55,7 +55,7 @@ what that part is and does. On a TV, a dashed pink outline shows the safe area,
 the part of the screen that every TV shows in full.
 
 The drawings show how the screens should be, on the
-[nalet design system](https://nalet.github.io/design-system/) 0.4.0, and not how
+[nalet design system](https://nalet.github.io/design-system/) 0.5.0, and not how
 any one app looks today. How the apps look today is in each chapter's section
 “As deployed”, in screenshots of the web taken on the demo. The drawings' films
 and shows are those the reference demo carries.
@@ -111,10 +111,11 @@ the deployed apps show it.
 ## 1.5 The design system
 
 The apps are built from the nalet design system, the package
-`@nalet/design-system` 0.4.0, which the web takes in change 2.C11. The target
-drawings use the package's own stylesheet and draw each of its components as
-the package renders it, so a screen built with the package looks like its
-figure.
+`@nalet/design-system` 0.5.0, which the web takes in change 2.C11. The target
+drawings use the package's own stylesheet and draw each component of the table
+below as the package renders it, so a screen built with the package looks like
+its figure. [The guide of this version](https://nalet.github.io/design-system/v/0.5.0/)
+keeps its address; the guide's main address shows the newest release.
 
 | A part of a screen | The design system's component |
 |---|---|
@@ -144,13 +145,25 @@ row and episode rows (6), zap's cards (10), the player and its menus (11), the
 audio and subtitles panel (12), the download control (13), the notifications
 panel (15), and the TV's focus on cards and rows.
 
-Where the design system has nothing yet, the drawings show how chino draws it
-until it does: the top bar and its user menu; a rail of icons for a computer, a
-tab bar for a phone and a rail for a TV; a touch size of 48 dp and sizes for a
-TV, as its largest control is 42 px; a menu of one choice with a check; an on
-state for an icon button; a list for a TV in place of a select's; details on an
-empty state; a progress bar; a slider; a sheet from the foot of a phone's
-screen; a stepper.
+Since 0.5.0 the design system has more parts than the table names. The
+drawings were made while it had none of them, and where a figure shows one, it
+still draws it by hand, as chino draws it: the top bar, its user menu and the
+avatar (`TopBar`, `UserMenu`, `Avatar`); a rail of icons for a computer and
+for a TV, and a tab bar for a phone (`Rail`, `TabBar`); screens made for
+touch, where a control answers in 48 dp, and for a TV (`data-nc-screen`), and
+a large size for the switch, the multi select, the action menu and the filter
+bar; a menu of one choice with a check (the action menu's `choices`); an on
+state for an icon button (`pressed`); a list for a TV in place of a select's
+(`Select`); an action under a multi select's options (`action`); details on an
+empty state (`details`); a progress bar (`ProgressBar`); a slider (`Slider`);
+a sheet at the foot of a phone's screen (the dialog's `sheet`); a stepper
+(`Stepper`); and toasts at the top of a screen. The chapters still describe
+these parts as chino draws them, and change 2.C11 takes the parts of the
+table. A part moves to the design system's component when a change says so,
+and its figures are drawn again with it.
+
+What the design system doesn't have, chino draws itself: the TV's keyboard
+([chapter 9](./search.md)).
 
 The general rules come from the design system too, and this specification
 doesn't repeat them:

@@ -444,10 +444,11 @@ Figure 4.10: Home when nothing could load, on a computer.
 2. **try again**, a standard button, loads home again. The sentence above it
    never repeats what the button says.
 3. **details**, under the button: the design system's details toggle, as its
-   banner has it (its empty state has none yet, so chino adds it). It opens the
-   technical facts of the failure under it, such as the status the server answered with,
-   for a bug report or for the people who run the server. It stays closed
-   until someone opens it.
+   banner has it. Its empty state has details of its own since 0.5.0; the
+   figure was drawn before that and still draws the banner's toggle by hand.
+   It opens the technical facts of the failure under it, such as the status
+   the server answered with, for a bug report or for the people who run the
+   server. It stays closed until someone opens it.
 
 ![Figure 4.11: Home when the library is empty, on a TV](./img/home-empty-tv.png)
 

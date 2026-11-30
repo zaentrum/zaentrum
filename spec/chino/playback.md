@@ -281,9 +281,10 @@ one's name is its label, what a screen reader says and what the browser shows
 as its tooltip under the pointer; a button with something set adds it after a
 comma: “audio and subtitles, English (original), subtitles English”,
 “settings, Auto · Medium (720p)”, “next episode, S01E04 · Triangular
-Diplomacy”. Section 11.18 lists them. The icon button has no look for “on”, so
-**audio and subtitles** takes the emphasized kind, blue, while a subtitle is
-on.
+Diplomacy”. Section 11.18 lists them. **audio and subtitles** takes the
+emphasized kind, blue, while a subtitle is on: this was set out while the icon
+button had no look for “on”. Since 0.5.0 it has one, a blue bar along its
+bottom edge, which this chapter doesn't use.
 Behind the top and the bottom, the picture darkens towards the edge, so no time
 and no title stands on the bare picture.
 
@@ -708,15 +709,17 @@ timing.
   **reset** keeps the menu open, so the line can be watched as it moves. For
   subtitles made as pictures, and while subtitles are off, the menu has no
   timing.
-- **The look.** The design system has no menu of one choice: its action menu
-  runs commands, and its select opens the device's own list. So the player's
-  menus are its own, with the action menu's look: its surface, its thin frame
+- **The look.** The player's menus are its own, drawn by hand with the look
+  of the design system's action menu: its surface, its thin frame
   and its shadow, square, and rows at least 32 px high in the monospace face,
   lowercase, where a name keeps its case, “High (1080p)”. A header names each
   group, lowercase, in the monospace face: “quality”, “subtitle timing”,
   “speed”. On a phone a row is 48 dp high, for a finger, and on a TV 40 dp,
   with the TV's focus for rows. Controls over the picture sit on a solid
-  surface, never on a see-through one.
+  surface, never on a see-through one. The menus were set out while the design
+  system had no menu of one choice: its action menu ran commands alone. Since
+  0.5.0 the action menu has choices too, options under a header with a check
+  on the picked one.
 - **Where they open.** One menu, or the panel, is open at a time. A menu opens
   above the whole control bar, at the end where its button is, so it never
   covers the seek bar, and a press outside it or Esc closes it. On a TV the
@@ -803,9 +806,11 @@ When playback has to step down, the player says what it did and why in a
 toast, the design system's neutral one, as figure 11.10 shows. It is news that
 needs nothing done, so it leaves by itself after 5 seconds, as every toast
 does. The toast stands at the top of the picture, not at the bottom where the
-design system puts its toasts, because the controls and the subtitle line are
-there. {label} is the quality's name from the table in section 11.9: “Medium
-(720p)”, “Low (480p)”. The toast writes its line without a full stop.
+design system puts its toasts by itself, because the controls and the subtitle
+line are there. Since 0.5.0 its toasts can stand at the top, for a screen whose
+foot holds controls; figure 11.10 still places the toast by hand. {label} is
+the quality's name from the table in section 11.9: “Medium (720p)”, “Low
+(480p)”. The toast writes its line without a full stop.
 
 ![Figure 11.10: The player stepped down, on a computer](./img/player-notice-computer.png)
 

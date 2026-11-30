@@ -238,7 +238,8 @@ Figure 5.6: Movies on a computer, at 1280 × 800.
 The grid takes as many posters to a line as fit, seven at 1280 wide. The
 filter bar stays on one line while it fits, and wraps onto a second when it
 doesn't, as the design system's filter bar does; its controls are 34 px high,
-the one size it has.
+the one size it had when the figures were drawn. Since 0.5.0 it has a large
+size too, with every control 42 px high.
 
 ## 5.4 Movies on a phone
 
@@ -582,9 +583,11 @@ Figure 5.14: Movies when they couldn't load, on a phone.
 2. **try again**, a standard button at its large size, loads the grid again,
    with the search, the filters and the sort as they were.
 3. **details**, under the button: the design system's details toggle, as its
-   banner has it (its empty state has none yet, so chino adds it). It holds the
-   status the server answered with, for the people who fix things, and stays closed until it is
-   tapped, as [chapter 17](./errors.md) sets out.
+   banner has it. Its empty state has details of its own since 0.5.0; the
+   figure was drawn before that and still draws the banner's toggle by hand.
+   It holds the status the server answered with, for the people who fix
+   things, and stays closed until it is tapped, as [chapter 17](./errors.md)
+   sets out.
 
 | State | What the view shows |
 |---|---|

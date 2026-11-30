@@ -214,11 +214,14 @@ current space.
    page's main heading, and its tiles. apps holds chino and every product
    installed next to it; here, chino alone.
 
-The spaces bar is the design system's bar of spaces, a part of the shell it
-plans, drawn here on its tokens: on the page's background, across the window,
-with the 1 px rule of a row of tabs along its foot. Each space is a link, its
-name in the monospace face at 13 px with 8 px of padding above and below and
-12 px on either side, as a tab has, so the bar is 35 px high on a computer.
+The spaces bar is the design system's
+[spaces bar](https://nalet.github.io/design-system/components/spaces-bar/),
+its component `SpacesBar` since 0.5.0. The figures were drawn while it was
+planned and still draw it by hand, on its tokens: on the page's background,
+across the window, with the 1 px rule of a row of tabs along its foot. Each
+space is a link, its name in the monospace face at 13 px with 8 px of padding
+above and below and 12 px on either side, as a tab has, so the bar is 35 px
+high on a computer.
 The current space's blue line, 2 px, is as wide as the name and its padding
 and lies over the rule. The bar holds no counts and no badges, and it stays in
 view with the top bar while the page scrolls. The first name, the space's title
@@ -453,7 +456,7 @@ or takes away something the portal has today.
 
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
-| H.C1 | The design system 0.4.0 | Web | the package 0.3.0, a copy kept in the portal's code | 0.4.0, the version chino's web takes ([chino, chapter 2](../chino/frame.md)), so the shell and the apps it hosts are on one version; every part this page calls the design system's is that version's component | approved |
+| H.C1 | The design system 0.5.0 | Web | the package 0.3.0, a copy kept in the portal's code | 0.5.0, the version chino's web takes ([chino, chapter 2](../chino/frame.md)), so the shell and the apps it hosts are on one version; every part this page calls the design system's is that version's component | approved |
 | H.C2 | The design system's top bar | Web | the lockup, its cursor blinking; the bell; the account's name in a blue badge with a dot; **sign out** as a button of its own; no search; the same row on a phone (figures 1 and 2) | figure 7: the product's name led by the chevron, still, leading to the first space; the search (H.C11), a field on a computer and an icon on a phone; the bell as today; the avatar, a square with the person's initials, opening the design system's user menu with the person's name, their email address, **settings** for admins, which opens the settings space, and **sign out** set apart; no badge with the name and no sign out in the bar | approved |
 | H.C3 | Spaces, under the top bar | Web | one page: the heading, then every group the person may see, one under the other, in a column at most 1200 px wide in the middle of the window; one address, /portal/, and the window's title “zaentrum” (figure 1) | figures 7 and 8 and the section Spaces: the spaces bar under the top bar, across the window, 35 px high on a computer and 48 px on a phone, staying in view with the top bar; one space at a time, the design system's home page component with the space's name as its title and its tiles, in line with the first space's name, as wide as the window; the first space at /portal/ and each space at /portal/spaces/ and its key; the address of a space the person may not open, or of one that isn't there, opens the first space; someone with one space sees no bar; the window's title the space's name, then zaentrum; the bar a landmark named “spaces”, the current space with aria-current="page"; the first-run checklist above the first space's tiles | approved |
 | H.C4 | settings in the server's answer | Server, Web | the portal draws the settings group itself, for admins, after the registry's spaces; the server's answer doesn't hold it | Recommended: the server's answer holds settings last, for admins only, with the seven consoles and each installed addon's setup as its tiles in their groups (H.C6, H.C17), so the bar, the search and the states read one answer; the registry refuses a space with the key settings | approved |

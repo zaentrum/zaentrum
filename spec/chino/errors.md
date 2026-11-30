@@ -270,9 +270,11 @@ sets out. A toast never carries a failure.
   cause's: “Couldn't load continue watching. The server ran into a problem.”
   Its button is the banner's own small one, **try again**.
 - **details** hold the status, for the people who fix things. A banner has its
-  own. The empty state has none, so chino puts them under its button as the
-  banner draws them: a quiet toggle, and the status under it in the monospace
-  face. On a TV they show without the toggle (section 17.6).
+  own, and since 0.5.0 the design system's empty state has them too. Under an
+  empty state they stand under its button as the banner draws them: a quiet
+  toggle, and the status under it in the monospace face. The figures were
+  drawn while the empty state had none, and still draw them by hand. On a TV
+  they show without the toggle (section 17.6).
 
 ## 17.4 A page that couldn't load, on a computer
 

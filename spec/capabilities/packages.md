@@ -191,7 +191,7 @@ Each repository says how it is built, tested and changed, runs its tests and the
 
 ## The design system's missing parts
 
-The parts the target screens draw and the design system lacks (chino, chapter 1, section 1.5), and a count and a date that follow the page's language, are added to the design system and released, so that every app takes them from one place.
+The parts the target screens draw and the design system lacked (chino, chapter 1, section 1.5), and a count and a date that follow the page's language, were added to it and released as its version 0.5.0, so that every app takes them from one place.
 
 No numbered change: work that comes before the changes.
 
@@ -636,7 +636,7 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [H.C1](../portal/home.md#changes) | The design system 0.4.0 | Web | approved |
+| [H.C1](../portal/home.md#changes) | The design system 0.5.0 | Web | approved |
 | [H.C2](../portal/home.md#changes) | The design system's top bar | Web | approved |
 | [H.C3](../portal/home.md#changes) | Spaces, under the top bar | Web | approved |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
@@ -770,7 +770,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C1](../catalog/console.md#changes) | The design system 0.4.0 | Catalog console | approved |
+| [K.C1](../catalog/console.md#changes) | The design system 0.5.0 | Catalog console | approved |
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C3](../catalog/console.md#changes) | A page of titles, counted and sorted | Server | approved |
 | [K.C4](../catalog/console.md#changes) | titles: every title, 50 at a time | Catalog console | approved |
