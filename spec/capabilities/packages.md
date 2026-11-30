@@ -162,7 +162,7 @@ flowchart LR
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
-| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 17 | 0 | 17 | 0 | 0 |
+| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 17 | 0 | 16 | 1 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 22 | 0 | 22 | 0 | 0 |
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 14 | 7 | 0 |
@@ -636,7 +636,7 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [H.C1](../portal/home.md#changes) | The design system 0.5.0 | Web | approved |
+| [H.C1](../portal/home.md#changes) | The design system 0.5.0 | Web | built |
 | [H.C2](../portal/home.md#changes) | The design system's top bar | Web | approved |
 | [H.C3](../portal/home.md#changes) | Spaces, under the top bar | Web | approved |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
