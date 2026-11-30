@@ -13,9 +13,10 @@
   The look is screens.css with the design system's stylesheet, the frame (top
   bar, tabs, rail) is frame.js, the icons are icons.js. Home in the row's
   figure is chapter 4's (ch04-home.html).
-  The empty state has no details of its own: they are drawn with the banner's
-  details toggle and text (nc-strip__toggle, nc-strip__details) under its
-  button, chino's own way of putting them there.
+  The empty state's details are drawn by hand, with the banner's details toggle
+  and text (nc-strip__toggle, nc-strip__details) under its button. The design
+  system's empty state has details of its own since 0.5.0, which these drawings
+  don't use yet.
   Pink numbers mark the parts the chapter's text explains.
 -->
 <html lang="en">
@@ -71,7 +72,7 @@
     <div class="mid">
       <ds-empty illustration="error" size="lg" title='<span data-co="1">couldn&#39;t load this title</span>' description='<span data-co="2">The server ran into a problem.</span>'>
         <ds-button data-co="3">try again</ds-button>
-        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="true" data-co="4"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button><div class="nc-strip__details">HTTP 500 Internal Server Error</div></div>
+        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="true" data-co="4"><svg viewBox="0 0 12 12" width="0.625rem" height="0.625rem" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button><div class="nc-strip__details">HTTP 500 Internal Server Error</div></div>
       </ds-empty>
     </div>
   </div>
@@ -83,7 +84,7 @@
     <div class="mid">
       <ds-empty illustration="error" size="lg" title="couldn't load this title" description="The server is busy.">
         <ds-button size="lg">try again</ds-button>
-        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="false" data-co="2"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button></div>
+        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="false" data-co="2"><svg viewBox="0 0 12 12" width="0.625rem" height="0.625rem" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button></div>
       </ds-empty>
     </div>
   </div>
@@ -162,7 +163,7 @@
     <div class="mid">
       <ds-empty illustration="error" size="sm" title='<span data-co="2" data-co-side="right">couldn&#39;t load this title</span>' description="The server is busy.">
         <ds-button size="lg">try again</ds-button>
-        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="false"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button></div>
+        <div class="det"><button type="button" class="nc-strip__toggle" aria-expanded="false"><svg viewBox="0 0 12 12" width="0.625rem" height="0.625rem" fill="none" aria-hidden="true" class="nc-strip__caret"><path d="M4 2.5 L7.5 6 L4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>details</button></div>
       </ds-empty>
     </div>
   </div>

@@ -1,11 +1,14 @@
-@import url('ds/nalet-0.4.0.css');
+@import url('ds/nalet-0.5.0.css');
 /* The chino screens: one look for every drawing in spec/chino/img/ch*.html.
-   The nalet design system 0.4.0 is imported above, unchanged: its tokens and its
+   The nalet design system 0.5.0 is imported above, unchanged: its tokens and its
    components (nc-*), which the drawings write as short <ds-*> tags that ds.js
-   expands to the package's own markup. This file holds only what is chino's own:
-   the frame frame.js draws (the top bar, the tabs, the rails), cards, posters,
-   the player, and the kit's older parts. Marks in pink (.co numbers, .guide
-   outlines) are notes on a drawing, never part of a screen. */
+   expands to the package's own markup. This file holds only what the package's
+   markup doesn't draw here: the frame frame.js draws (the top bar, the tabs,
+   the rails), and chino's own cards, posters and player, and the kit's older
+   parts. The design system has a top bar, a tab bar and a rail of its own
+   since 0.5.0 (nc-topbar, nc-tabbar, nc-rail); the frame here is still drawn
+   by hand and uses none of them. Marks in pink (.co numbers, .guide outlines)
+   are notes on a drawing, never part of a screen. */
 :root {
   /* the kit's own names for some of the design system's tokens */
   --info-bg: var(--state-information-bg); --info-border: var(--state-information-border);
@@ -239,7 +242,8 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .tv .card .tt { font-size: 13px; } .tv .card .st { font-size: 11px; }
 /* the one focused item on a TV: the ring 2 dp outside, 5 % larger (rows: inside, 2 %) */
 .tv .focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; transform: scale(1.05); position: relative; z-index: 5; }
-/* an empty state's details: chino's addition until the design system's empty state has them; the banner's own toggle and block */
+/* an empty state's details, drawn by hand with the banner's own toggle and block. The design system's empty state has
+   details of its own since 0.5.0 (nc-illu__toggle, nc-illu__details); the drawings don't use them yet */
 .kit-details { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); margin-top: var(--s-3); max-width: 100%; }
 .kit-details .nc-strip__toggle { display: inline-flex; }
 .kit-details .nc-strip__details { text-align: left; align-self: stretch; }

@@ -8,8 +8,9 @@
   loader, toast and empty state); frame.js draws the frame (the player has no
   top bar, no tabs and no rail). What stays chino's own is drawn here on the
   design system's tokens: the player, its top and bar, the seek bar, the volume,
-  the up next card, the settings menu (the design system has no menu of one
-  choice; it follows the action menu's look) and the details on a TV. Pink
+  the up next card, the settings menu (drawn by hand in the action menu's look;
+  the design system's action menu has choices with a check since 0.5.0, which
+  this drawing doesn't use yet) and the details on a TV. Pink
   numbers mark the parts the chapter's text explains. The audio and subtitles
   panel is drawn in ch12-subtitles.html. Figures 11.1 to 11.3 are screenshots
   of the deployed web player, not drawings.
@@ -42,7 +43,7 @@
   .btns, .grp { display: flex; align-items: center; gap: 8px; }
   .btns .sp, .top .sp { flex: 1; }
 
-  /* the seek bar and the volume: chino's own, on the design system's tokens */
+  /* the seek bar and the volume: drawn by hand, on the design system's tokens (it has a slider since 0.5.0) */
   .seek { display: flex; align-items: center; gap: 12px; font: 500 13px/1 var(--ff-mono); color: var(--fg-2); }
   .seek .t1 { width: 52px; text-align: right; } .seek .t2 { width: 52px; }
   .track { position: relative; flex: 1; height: 6px; background: rgba(255,255,255,.15); }
@@ -78,10 +79,11 @@
   .tv .vol { width: 72px; }
   .tv .seek { font-size: 12px; }
 
-  /* the settings menu: chino's own, with the look of the design system's action
-     menu (its surface, frame and shadow, rows of 32 px in its monospace face);
-     what the action menu has no part for: a header for each group, the picked
-     row's check and brighter text, and the timing's controls */
+  /* the settings menu: drawn by hand, with the look of the design system's action
+     menu (its surface, frame and shadow, rows of 32 px in its monospace face), and
+     with a header for each group, the picked row's check and brighter text, and the
+     timing's controls. Since 0.5.0 the action menu has the header and the check
+     itself, for a menu of choices; this drawing doesn't use them yet */
   .pmenu { position: absolute; right: 16px; width: 264px; padding: 4px 0; background: var(--surface); border: 1px solid var(--border-2);
            box-shadow: 0 8px 24px rgba(0,0,0,.45); z-index: 6; }
   .pmenu .hd { padding: 8px 12px 4px; font: 500 12px/1.3 var(--ff-mono); color: var(--fg-muted); }

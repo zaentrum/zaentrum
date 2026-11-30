@@ -1,5 +1,5 @@
 // The design system's components in the states chino's target uses, rendered by the
-// real package (v0.4.0) so the drawing kit can copy their exact markup.
+// real package (v0.5.0) so the drawing kit can copy their exact markup.
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {

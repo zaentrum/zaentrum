@@ -88,8 +88,8 @@
   <div class="computer" data-view="movies">
     <div class="pg">
       <ds-heading level="1" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input><i class="at" style="top:31px" data-co="1"></i></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input><i class="at" style="top:31px" data-co="1"></i></label>
         <div class="nc-filterbar__facets">
           <ds-multiselect label="genres" summary="animation" open clear="clear genres" data-co="2" data-co-side="top">
             <ds-option count="2">action</ds-option><ds-option checked count="9">animation</ds-option><ds-option count="4">comedy</ds-option><ds-option count="3">fantasy</ds-option><ds-option count="1">horror</ds-option><ds-option count="2">science fiction</ds-option>
@@ -119,8 +119,8 @@
   <div class="phone" data-view="movies">
     <div class="pg">
       <ds-heading level="2" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--narrow"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search" data-co="1"><ds-input icon="search" placeholder="search movies"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md nc-filterbar--narrow"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search" data-co="1"><ds-input icon="search" placeholder="search movies"></ds-input></label>
         <ds-button aria-expanded="false" data-co="2" data-co-side="right">filters</ds-button>
         <div class="nc-filterbar__facets" hidden></div>
         <div class="nc-filterbar__end"><span class="nc-filterbar__count" aria-live="polite" aria-atomic="true" data-co="3">10</span></div>
@@ -145,10 +145,10 @@
   <div class="phone side" data-view="movies">
     <div class="pg">
       <ds-heading level="2" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></label>
         <div class="nc-filterbar__facets" data-co="1">
-          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
+          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="0.75rem" height="0.75rem" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">decade</span><ds-select value="all"></ds-select></label>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">sort</span><ds-select value="title"></ds-select></label>
         </div>
@@ -172,9 +172,9 @@
   <div class="tv" data-view="movies">
     <div class="page"><div class="inner">
       <ds-heading level="2" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
         <div class="nc-filterbar__facets" data-co="1">
-          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
+          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="0.75rem" height="0.75rem" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">decade</span><ds-select value="all"></ds-select></label>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">sort</span><ds-select value="title"></ds-select></label>
         </div>
@@ -201,8 +201,8 @@
   <div class="phone" data-view="shows">
     <div class="pg">
       <ds-heading level="2" class="vh">shows</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--narrow"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search shows"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md nc-filterbar--narrow"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search shows"></ds-input></label>
         <ds-button aria-expanded="true" data-co="1" data-co-side="right">filters · 1</ds-button>
         <div class="nc-filterbar__facets">
           <ds-multiselect label="genres" summary="drama" data-co="2"><ds-option count="1">animation</ds-option><ds-option count="1">comedy</ds-option><ds-option checked count="1">drama</ds-option><ds-option count="1">sci-fi &amp; fantasy</ds-option></ds-multiselect>
@@ -224,8 +224,8 @@
   <div class="phone side" data-view="shows">
     <div class="pg">
       <ds-heading level="2" class="vh">shows</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search shows"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search shows"></ds-input></label>
         <div class="nc-filterbar__facets">
           <ds-multiselect label="genres" summary="drama" data-co="1"><ds-option count="1">animation</ds-option><ds-option count="1">comedy</ds-option><ds-option checked count="1">drama</ds-option><ds-option count="1">sci-fi &amp; fantasy</ds-option></ds-multiselect>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">decade</span><ds-select value="all"></ds-select></label>
@@ -245,9 +245,9 @@
   <div class="tv" data-view="movies">
     <div class="page"><div class="inner">
       <ds-heading level="2" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
         <div class="nc-filterbar__facets">
-          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger focus" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
+          <div class="nc-multiselect nc-multiselect--md"><button type="button" class="nc-multiselect__trigger focus" aria-expanded="false"><span class="nc-multiselect__label">genres</span> <span class="nc-multiselect__summary">any</span><svg viewBox="0 0 12 12" width="0.75rem" height="0.75rem" fill="none" aria-hidden="true" class="nc-multiselect__chevron"><path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></button><div class="nc-multiselect__panel" hidden></div></div>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">decade</span><ds-select value="all"></ds-select></label>
           <label class="nc-filterbar__facet"><span class="nc-filterbar__facet-label">sort</span><ds-select value="title"></ds-select></label>
         </div>
@@ -276,8 +276,8 @@
   <div class="computer" data-view="movies">
     <div class="pg">
       <ds-heading level="1" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></label>
         <div class="nc-filterbar__facets">
           <ds-multiselect label="genres" summary="comedy" data-co="1" data-co-side="top"><ds-option count="2">action</ds-option><ds-option count="9">animation</ds-option><ds-option checked count="4">comedy</ds-option></ds-multiselect>
           <label class="nc-filterbar__facet nc-filterbar__facet--active"><span class="nc-filterbar__facet-label">decade</span><ds-select value="1990s"></ds-select></label>
@@ -297,8 +297,8 @@
   <div class="phone" data-view="movies">
     <div class="pg">
       <ds-heading level="2" class="vh">movies</ds-heading>
-      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--narrow"><div class="nc-filterbar__row">
-        <div class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></div>
+      <div role="search" aria-label="filters" class="nc-filterbar nc-filterbar--md nc-filterbar--narrow"><div class="nc-filterbar__row">
+        <label class="nc-filterbar__search"><ds-input icon="search" placeholder="search movies"></ds-input></label>
         <ds-button aria-expanded="false">filters</ds-button>
         <div class="nc-filterbar__facets" hidden></div>
         <div class="nc-filterbar__end nc-filterbar__end--empty"><span class="nc-filterbar__count nc-filterbar__count--empty" aria-live="polite" aria-atomic="true"></span></div>

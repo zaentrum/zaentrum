@@ -8,9 +8,10 @@
   (ds.js) or as the package's own markup where ds.js has no tag (the home page
   component, nc-portal), the portal's frame from frame.js (data-frame="portal":
   the design system's top bar with zaentrum, the search, the bell and the
-  avatar) and the icons from icons.js. The spaces bar is the portal's own and is
-  drawn here, on the design system's tokens. Pink numbers mark the parts the
-  page explains.
+  avatar) and the icons from icons.js. The spaces bar is drawn here by hand, on
+  the design system's tokens: the design system has it as a component since
+  0.5.0 (SpacesBar), which this drawing doesn't use yet. Pink numbers mark the
+  parts the page explains.
 -->
 <html lang="en">
 <head>
@@ -26,7 +27,7 @@
   .ppage, .phone[data-frame="portal"] > .scroll { display: flex; flex-direction: column; }
   /* a phone held sideways keeps the portal's bar on top (frame.js lays the portal's phone out upright), lower */
 
-  /* the spaces bar, the design system's bar of spaces (planned), drawn on its tokens: across the whole width on
+  /* the spaces bar, the design system's SpacesBar (since 0.5.0), drawn here by hand on its tokens: across the whole width on
      the page's background, with the 1 px rule of a row of tabs along its foot. Each space a link in the monospace
      face, 13 px, lowercase, with 8 px 12 px of padding as a tab: 35 px high; the first name in line with the
      space's title and tiles; the current one brighter, with a 2 px blue line under it that lies over the rule */

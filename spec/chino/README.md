@@ -174,7 +174,7 @@ doesn't repeat them:
 Every screen is drawn in one file per chapter, `img/ch04-home.html` for
 chapter 4 and so on. They share one stylesheet,
 [img/screens.css](./img/screens.css), which imports the design system's own,
-[img/ds/nalet-0.4.0.css](./img/ds/nalet-0.4.0.css), unchanged. A drawing
+[img/ds/nalet-0.5.0.css](./img/ds/nalet-0.5.0.css), unchanged. A drawing
 writes a design system component as a short tag, such as
 `<ds-button variant="primary" icon="play">play</ds-button>`, and
 [img/ds.js](./img/ds.js) turns it into the markup the package's component

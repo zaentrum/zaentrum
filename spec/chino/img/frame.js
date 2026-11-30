@@ -1,5 +1,8 @@
 // The frame every chino drawing shares, so a change to the top bar, the tabs or
-// the rail is made once. Load it at the end of a drawing's page, after icons.js:
+// the rail is made once. Load it at the end of a drawing's page, after icons.js.
+// It draws the frame by hand, on the design system's tokens (screens.css has the
+// look). The design system has these parts itself since 0.5.0: TopBar with
+// UserMenu and Avatar, Rail and TabBar. This file doesn't use them yet.
 //
 //   <div class="computer" data-view="movies">…</div>
 //       the web's frame: the rail of icons down the left with "movies" current, the
@@ -55,8 +58,8 @@
   // left, the mark >c over it at the bar's start, settings at the rail's foot, and the top bar with the
   // search, the bell and the avatar. The page takes the rest, beside the rail and under the bar.
   const RAIL = 80, BAR = 64, DRAWN_BAR = 56; // the web's rail and bar; drawings were laid out under a 56 px bar
-  // the portal (data-frame="portal"): the design system's top bar alone, the product's name zaentrum,
-  // the search for apps, the bell and the avatar; no rail and no tabs (spec/portal)
+  // the portal (data-frame="portal"): the design system's top bar alone, drawn by hand as the rest of the frame is:
+  // the product's name zaentrum, the search for apps, the bell and the avatar; no rail and no tabs (spec/portal)
   const portalBar = (wide) => `<header class="tb portal"><span class="logo">${chevron}zaentrum</span>${wide
     ? `<div class="end"><div class="nc-input nc-input--md search-field">${window.DS ? `<span class="nc-input__affix nc-input__affix--prefix">${DS.svg.searchAffix}</span>` : ''}<input class="nc-input__control" placeholder="search apps…" value=""></div>`
     : `<span class="icon-b search">${icon('search')}</span>`}${bell('0')}<span class="av">au</span>${wide ? '</div>' : ''}</header>`;

@@ -10,7 +10,9 @@
   the chapter's text explains; pink words over a row name the state it shows.
   What stays chino's own: the still, the poster, the title row's layout, the
   episode rows and their season, the cards and their status marks, and the on
-  look of a toggle (the design system's icon button has no on state).
+  look of a toggle (the design system's icon button has an on state since 0.5.0,
+  a blue bar along its bottom edge; chino's, a fill in the meaning's colour, is
+  drawn here by hand).
   The title row's own figures (title-row, title-row-series, add-to-list,
   cards-and-episodes) moved here from mockups.html, under the same ids.
 -->
@@ -28,8 +30,9 @@
      buttons, icon buttons and multi select; a control wraps as a whole */
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .tv .acts { gap: 12px; }
-  /* a toggle that is on: the design system's icon button has no on state, so
-     chino fills it with its meaning's colour, the icon dark (section 6.5.3) */
+  /* a toggle that is on, drawn by hand: chino fills the icon button with its meaning's
+     colour, the icon dark (section 6.5.3). The design system's icon button has an on
+     state of its own since 0.5.0 (pressed), which this drawing doesn't use */
   .nc-iconbtn.on-wl { background: var(--cloud-blue); border-color: var(--cloud-blue); color: var(--bg); }
   .nc-iconbtn.on-seen { background: var(--signal-green); border-color: var(--signal-green); color: var(--bg); }
   .nc-iconbtn.on-liked { background: var(--signal-red); border-color: var(--signal-red); color: var(--bg); }
@@ -783,8 +786,9 @@
   for (const ms of document.querySelectorAll('.nc-multiselect')) {
     if (!ms.querySelector('.nc-checkbox__input[checked]')) ms.querySelector('.nc-multiselect__trigger').classList.remove('nc-multiselect__trigger--active');
   }
-  // the list picker's way to a new list: the multi select has no place for it,
-  // so it is a quiet button under the options (6.C10)
+  // the list picker's way to a new list, drawn by hand as a quiet button under the options
+  // (6.C10). The multi select has a place for it since 0.5.0, the action in its panel's
+  // foot, which this drawing doesn't use yet
   for (const ms of document.querySelectorAll('.nc-multiselect[data-create]')) {
     const t = document.createElement('div');
     t.innerHTML = `<ds-button variant="ghost" size="sm" icon="plus" block style="justify-content:flex-start;margin-top:4px">${ms.dataset.create}</ds-button>`;

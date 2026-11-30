@@ -28,10 +28,11 @@
   .phone.side .ph { left: 24px; right: 24px; }
   .tv .ph { position: absolute; left: 0; right: 48px; top: 0; bottom: 0; }
   /* the avatar's menu, as the design system's top bar draws its user menu: one sheet under the
-     avatar, its right edge on the avatar's. The design system's user menu is planned, so the sheet
-     and its header (the name, then the email address, quieter) are drawn on its tokens, with the
-     action menu's frame and shadow; the items are its action menu's. The action menu has no
-     separators yet, so sign out, set apart, is a second menu under a rule. frame.js moves it 80 px
+     avatar, its right edge on the avatar's. The design system has this menu since 0.5.0 (UserMenu:
+     the header, the items, and sign out under a rule); this drawing was made before it and still
+     draws it by hand: the sheet and its header (the name, then the email address, quieter) on its
+     tokens, with the action menu's frame and shadow, the items its action menu's, and sign out,
+     set apart, as a second menu under a rule. frame.js moves it 80 px
      right with the page, so right 104 puts its right edge on the avatar's, 24 px from the frame's. */
   .usermenu { position: absolute; z-index: 150; top: 60px; right: 104px; width: 248px; display: flex; flex-direction: column;
               box-shadow: 0 8px 24px #00000073; }
