@@ -8,7 +8,8 @@ import type { Locator, Page, TestInfo } from '@playwright/test';
  *  so a report never shows an account name. */
 function identity(page: Page): Locator[] {
   return [
-    page.locator('.sh__bar-right'), // portal + catalog console: name badge, sign out
+    page.locator('.nc-usermenu'), // portal: the avatar with the person's initials, and its open menu
+    page.locator('.sh__bar-right'), // catalog console: name badge, sign out
     page.locator('button[title="Account"]'), // chino: the account avatar
   ];
 }

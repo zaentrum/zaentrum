@@ -34,7 +34,8 @@ export const catalogConsole = app('catalog console', () => env.consolePath, port
   page.getByRole('button', { name: 'sign out' }),
 );
 
-/** The portal launchpad. */
+/** The portal: its home page and its consoles. Signed in, its top bar has
+ *  the avatar that opens the user menu; sign out is an entry of that menu. */
 export const portal = app('portal', () => env.portalPath, portalClient, (page) =>
-  page.getByRole('button', { name: 'sign out' }),
+  page.getByRole('button', { name: /, user menu$/ }),
 );
