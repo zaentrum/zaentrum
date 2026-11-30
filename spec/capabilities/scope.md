@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 452 |
 | proposed | 0 |
-| approved | 434 |
-| built | 17 |
+| approved | 431 |
+| built | 20 |
 | verified | 0 |
 | withdrawn | 1 |
 
@@ -119,8 +119,8 @@ Approving the change takes the recommendation.
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | approved |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
 | [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
-| [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | approved |
-| [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | approved |
+| [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | built |
+| [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
 | [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal | approved |
