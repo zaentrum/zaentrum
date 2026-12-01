@@ -252,6 +252,16 @@ To try a release on an install of its own before production runs it:
 
    The release's images are built again from its tags, so their digests are
    new; their code is the pre-release's.
+
+   A release can leave a component as an earlier release had it, when its
+   main holds work that must not go out yet: `--hold` tags that repository
+   where the earlier release's tag is instead of at its `main`, and the rest
+   at `main` as usual. The pre-release is cut that way and the release from
+   it, so the hold carries through:
+
+   ```sh
+   scripts/release.py tag vX.Y.Z-rc.1 --hold <repository>=vX.Y.W --push
+   ```
 4. **Pin production to the release**: `spec.version: vX.Y.Z`. It rolls once,
    to the code you tried. Moving the trial install to the release as well keeps
    the two alike until the next pre-release.

@@ -12,6 +12,12 @@ it holds exactly the commits that were tried, however far main has moved since:
     scripts/release.py check  v0.5.0 --from v0.5.0-rc.1
     scripts/release.py tag    v0.5.0 --from v0.5.0-rc.1 --push
 
+A release can leave a component as an earlier release had it: --hold tags that
+repository where the earlier release's tag is, instead of at its main, so its
+images are that release's code under the new version:
+
+    scripts/release.py tag    v0.6.2-rc.1 --hold analyzer=v0.6.1 --push
+
 Each step checks before it acts and prints exactly what it will push. Nothing
 leaves this machine without --push. --dry-run runs every check, prints every
 step and changes nothing: no tag, no commit, no push (it fetches main, unless
@@ -25,7 +31,8 @@ channels, and the order of the steps.
 A component repository is ready to be tagged when it is on main, clean, in step
 with origin/main, its CI is green at that commit, the workflows that build its
 release run on the tag, and the version is newer than every tag it has. With
---from, the commit is the one the pre-release's tag names instead: it must be on
+--from, the commit is the one the pre-release's tag names instead, and with
+--hold the one the held repository's earlier release names: it must be on
 origin's main and green there; the checkout's own state does not matter.
 
 GitHub runs no push workflow for a commit whose message says [skip ci], and that
@@ -407,7 +414,8 @@ def ci_state(st):
 
 def inspect(root, comp, version, fetch, base=None):
     """Whether a repository is ready for the tag `version`: at its main's HEAD,
-    or, with `base` (a pre-release), at the commit that pre-release's tag names."""
+    or, with `base` (a pre-release, or the earlier release a held repository
+    stays at), at the commit that tag names."""
     st = State(comp, os.path.join(root, comp.name))
     if not os.path.exists(os.path.join(st.path, ".git")):
         st.error(f"no checkout at {st.path}")
@@ -424,7 +432,7 @@ def inspect(root, comp, version, fetch, base=None):
             # the pre-release's commit, which must be on origin's main.
             st.sha = remote.get(base, "")
             if not st.sha:
-                st.error(f"{base} is not on origin — with --from, the release is tagged where {base} is")
+                st.error(f"{base} is not on origin — the release is tagged where {base} is")
                 return st
             if run(["git", "-C", st.path, "cat-file", "-e", f"{st.sha}^{{commit}}"], check=False).returncode:
                 git(st.path, "fetch", "--quiet", "origin", f"refs/tags/{base}:refs/tags/{base}")
@@ -543,8 +551,14 @@ def front_door_note(args):
         print(f"\n{FRONT_DOOR} (tagged by finish, after the builds): ready")
 
 
+def where_to_tag(args, comp):
+    """The tag a repository's release goes on: a held repository's earlier
+    release, else the pre-release of --from, else None (its main)."""
+    return args.holds.get(comp.name, args.base)
+
+
 def cmd_check(args):
-    states = [inspect(args.root, c, args.version, not args.no_fetch, args.base) for c in components(args)]
+    states = [inspect(args.root, c, args.version, not args.no_fetch, where_to_tag(args, c)) for c in components(args)]
     ready = report(states, args.version)
     front_door_note(args)
     tools = tool_problems()
@@ -581,7 +595,7 @@ def start_skipped_builds(states, version, settle=60):
 
 
 def cmd_tag(args):
-    states = [inspect(args.root, c, args.version, not args.no_fetch, args.base) for c in components(args)]
+    states = [inspect(args.root, c, args.version, not args.no_fetch, where_to_tag(args, c)) for c in components(args)]
     ready = report(states, args.version)
     front_door_note(args)
     if not ready:
@@ -597,9 +611,13 @@ def cmd_tag(args):
             print(f"  {s.comp.name}: {args.version} already {'pushed' if s.tagged == 'pushed' else 'made'} at {s.sha[:8]}")
             continue
         if args.dry_run:
-            print(f"  {s.comp.name}: would tag {s.sha[:8]} as {args.version} (annotated)")
+            held = f", held where {args.holds[s.comp.name]} is" if s.comp.name in args.holds else ""
+            print(f"  {s.comp.name}: would tag {s.sha[:8]} as {args.version} (annotated{held})")
         else:
-            git(s.path, "tag", "-a", args.version, "-m", message.format(repo=s.comp.name), s.sha)
+            held = args.holds.get(s.comp.name)
+            text = message.format(repo=s.comp.name) + (
+                f"\n\nHeld where {held} is: this release leaves {s.comp.name} as {held} had it." if held else "")
+            git(s.path, "tag", "-a", args.version, "-m", text, s.sha)
             s.tagged = "local"
             print(f"  {s.comp.name}: tagged {s.sha[:8]} as {args.version}")
     pushes = [s for s in states if s.tagged != "pushed"]
@@ -1075,6 +1093,9 @@ def main(argv=None):
     p.add_argument("--from", dest="base", metavar="PRE-RELEASE",
                    help="check, tag: tag the release where this pre-release of it is (vX.Y.Z-rc.N), "
                         "so it holds exactly the commits that were tried")
+    p.add_argument("--hold", metavar="REPO=TAG[,REPO=TAG]",
+                   help="check, tag: tag these repositories where an earlier release of theirs is (TAG, vX.Y.Z) "
+                        "instead of at main, so the release leaves them as that release had them")
     p.add_argument("--no-wait", action="store_true", help="finish: do not wait for the builds, only check them")
     p.add_argument("--timeout", type=int, default=150, help="finish: minutes to wait for the builds (default 150)")
     p.add_argument("--notes-dir", help="finish: where to draft the notes (default: a new temporary directory)")
@@ -1089,6 +1110,25 @@ def main(argv=None):
         p.error(f"{args.version} is not vX.Y.Z or vX.Y.Z-pre")
     if args.only and args.step == "finish":
         p.error("finish takes the whole release, not --only")
+    args.holds = {}
+    if args.hold:
+        if args.step == "finish":
+            p.error("--hold is for check and tag; finish follows the tags that were pushed")
+        if args.base:
+            p.error("--hold is for a release tagged from main; with --from every repository is tagged where the "
+                    "pre-release is, held ones included")
+        known = {c.name for c in COMPONENTS}
+        for item in args.hold.split(","):
+            repo, _, tag = item.strip().partition("=")
+            if repo not in known:
+                p.error(f"--hold names no such repository: {repo}")
+            if repo in args.holds:
+                p.error(f"--hold names {repo} twice")
+            if not (SEMVER.match(tag) and not is_prerelease(tag)):
+                p.error(f"--hold takes repository=vX.Y.Z, an earlier release, not {item.strip()}")
+            if version_key(tag) >= version_key(args.version):
+                p.error(f"--hold keeps {repo} at an earlier release; {tag} is not older than {args.version}")
+            args.holds[repo] = tag
     if args.base:
         if args.step == "finish":
             p.error("--from is for check and tag; finish follows the tags that were pushed")

@@ -235,5 +235,62 @@ class TestWhatTheNotesMustNotName(unittest.TestCase):
         self.assertEqual([1], seen)
 
 
+
+class TestAReleaseThatHoldsAComponent(unittest.TestCase):
+    """--hold repo=vX.Y.Z tags that repository where its earlier release is."""
+
+    def parsed(self, *argv):
+        seen = []
+        with mock.patch.object(release, "run"), \
+                mock.patch.object(release, "cmd_tag", side_effect=lambda args: seen.append(args) or 0), \
+                mock.patch.object(release, "cmd_check", side_effect=lambda args: seen.append(args) or 0):
+            self.assertEqual(0, release.main(list(argv)))
+        return seen[0]
+
+    def refused(self, *argv):
+        err = io.StringIO()
+        with mock.patch.object(release, "run", side_effect=AssertionError("nothing may run")), \
+                contextlib.redirect_stderr(err), self.assertRaises(SystemExit):
+            release.main(list(argv))
+        return err.getvalue()
+
+    def test_a_held_repository_is_tagged_where_its_earlier_release_is_and_the_rest_at_main(self):
+        args = self.parsed("tag", "v0.6.2-rc.1", "--hold", "analyzer=v0.6.1")
+        self.assertEqual({"analyzer": "v0.6.1"}, args.holds)
+        by_name = {c.name: c for c in release.COMPONENTS}
+        self.assertEqual("v0.6.1", release.where_to_tag(args, by_name["analyzer"]))
+        self.assertIsNone(release.where_to_tag(args, by_name["zaentrum-portal"]))
+
+    def test_without_a_hold_a_release_from_a_pre_release_goes_where_the_pre_release_is(self):
+        args = self.parsed("check", "v0.6.2", "--from", "v0.6.2-rc.1")
+        by_name = {c.name: c for c in release.COMPONENTS}
+        self.assertEqual({}, args.holds)
+        self.assertEqual("v0.6.2-rc.1", release.where_to_tag(args, by_name["analyzer"]))
+
+    def test_two_held_repositories(self):
+        args = self.parsed("check", "v0.7.0", "--hold", "analyzer=v0.6.1, packager=v0.6.0")
+        self.assertEqual({"analyzer": "v0.6.1", "packager": "v0.6.0"}, args.holds)
+
+    def test_what_a_hold_refuses(self):
+        self.assertIn("no such repository", self.refused("tag", "v0.6.2", "--hold", "nothing=v0.6.1"))
+        self.assertIn("an earlier release", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.1-rc.1"))
+        self.assertIn("not older", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.2"))
+        self.assertIn("twice", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.1,analyzer=v0.6.0"))
+        self.assertIn("finish follows", self.refused("finish", "v0.6.2", "--hold", "analyzer=v0.6.1"))
+        self.assertIn("pre-release is", self.refused("tag", "v0.6.2", "--from", "v0.6.2-rc.1", "--hold", "analyzer=v0.6.1"))
+
+    def test_the_held_repository_is_inspected_at_the_earlier_release(self):
+        seen = []
+        args = self.parsed("check", "v0.6.2-rc.1", "--hold", "analyzer=v0.6.1", "--only", "analyzer,zaentrum-portal")
+        with mock.patch.object(release, "inspect", side_effect=lambda root, comp, version, fetch, base=None:
+                               seen.append((comp.name, base)) or release.State(comp, root)), \
+                mock.patch.object(release, "report", return_value=False), \
+                mock.patch.object(release, "front_door_note"), \
+                mock.patch.object(release, "tool_problems", return_value=[]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            release.cmd_check(args)
+        self.assertEqual([("zaentrum-portal", None), ("analyzer", "v0.6.1")], seen)
+
+
 if __name__ == "__main__":
     unittest.main()
