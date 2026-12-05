@@ -151,14 +151,14 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 0 | 5 | 0 |
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
-| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 11 | 1 | 10 | 0 | 0 |
+| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 11 | 0 | 11 | 0 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 0 | 14 | 0 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 1 | 23 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
-| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 24 | 0 | 0 |
+| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
@@ -171,21 +171,21 @@ flowchart LR
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
-| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 3 | 10 | 6 | 0 |
-| 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 1 | 15 | 0 | 0 |
-| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 2 | 21 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 2 | 12 | 8 | 0 |
+| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 2 | 11 | 6 | 0 |
+| 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
+| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 1 | 22 | 0 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 1 | 13 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
-| 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 2 | 23 | 0 | 0 |
+| 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
-| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 1 | 19 | 1 | 0 |
+| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 0 | 20 | 1 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
-| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 10 | 0 | 0 | 0 |
-| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 2 | 0 | 0 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 9 | 1 | 0 | 0 |
+| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 1 | 1 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
@@ -224,7 +224,7 @@ The rail, the bar, the tabs and the avatar's menu at every size, and the apps ta
 | [2.C8](../chino/frame.md#27-changes) | The TV keeps to the safe area | Android TV, Samsung TV | approved |
 | [2.C9](../chino/frame.md#27-changes) | The avatar's name for a screen reader | Web, Phone app, Android TV, Samsung TV | approved |
 | [2.C10](../chino/frame.md#27-changes) | help in the avatar's menu | Web, Phone app | approved |
-| [2.C11](../chino/frame.md#27-changes) | The apps take the design system's components | Web, Phone app, Android TV, Samsung TV | proposed |
+| [2.C11](../chino/frame.md#27-changes) | The apps take the design system's components | Web, Phone app, Android TV, Samsung TV | approved |
 
 ## Every text from the message catalogue, in the person's language
 
@@ -362,7 +362,7 @@ A film or a show, and what can be done with it. After: [The frame, and the desig
 | [6.C6](../chino/title-actions.md#69-changes) | The facts line | Web, Phone app, Android TV, Samsung TV | approved |
 | [6.C7](../chino/title-actions.md#69-changes) | trailer with the clapperboard | Web, Android TV, Samsung TV | approved |
 | [6.C8](../chino/title-actions.md#69-changes) | Android TV: the row at 42 dp | Android TV | approved |
-| [6.C9](../chino/title-actions.md#69-changes) | Samsung TV: the title row | Samsung TV | proposed |
+| [6.C9](../chino/title-actions.md#69-changes) | Samsung TV: the title row | Samsung TV | approved |
 | [6.C10](../chino/title-actions.md#69-changes) | The list picker: the design system's multi select, and its way to a new list | Web, Phone app, Android TV | approved |
 | [6.C11](../chino/title-actions.md#69-changes) | The description | Web, Samsung TV | approved |
 | [6.C12](../chino/title-actions.md#69-changes) | starring, the crew and the subtitles | Web, Phone app, Android TV, Samsung TV | approved |
@@ -653,7 +653,7 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [H.C1](../portal/home.md#changes) | The design system 0.5.0 | Web | built |
-| [H.C2](../portal/home.md#changes) | The design system's top bar | Web | proposed |
+| [H.C2](../portal/home.md#changes) | The design system's top bar | Web | approved |
 | [H.C3](../portal/home.md#changes) | Spaces, under the top bar | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
 | [H.C5](../portal/home.md#changes) | No greeting and no foot | Web | built |
@@ -685,7 +685,7 @@ A phone and a TV on the home network reach the platform and sign in with no name
 | [N.C3](../platform/home.md#changes) | chino on the web on plain http | Web | approved |
 | [N.C4](../platform/home.md#changes) | The portal on plain http | Portal | approved |
 | [N.C5](../platform/home.md#changes) | The catalog consoles on plain http | Catalog console | approved |
-| [N.C6](../platform/home.md#changes) | The platform's origin with its scheme, and the devices step | Server, Portal, CLI | proposed |
+| [N.C6](../platform/home.md#changes) | The platform's origin with its scheme, and the devices step | Server, Portal, CLI | approved |
 | [N.C7](../platform/home.md#changes) | The phone app on Android reaches a home address | Phone app | approved |
 | [N.C8](../platform/home.md#changes) | The phone app on iOS reaches a home address | Phone app | approved |
 | [N.C9](../platform/home.md#changes) | Android TV reaches a home address | Android TV | approved |
@@ -719,7 +719,7 @@ Images for both processors, encoders for Intel and AMD chips, the smallest machi
 | [I.C16](../platform/install.md#changes) | The updater | CLI | approved |
 | [I.C17](../platform/install.md#changes) | The update request and the updater's report | Server, Operator | approved |
 | [I.C18](../platform/install.md#changes) | Updates on the operator console of one machine | Portal, CLI | approved |
-| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | proposed |
+| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | approved |
 | [I.C20](../platform/install.md#changes) | The database mode single goes | Operator, Docs | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [I.C22](../platform/install.md#changes) | The documentation names every field of spec.pipeline | Docs | approved |
@@ -747,7 +747,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
 | [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | approved |
 | [R.C15](../portal/operations.md#changes) | The backups page | Portal | approved |
-| [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | proposed |
+| [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | approved |
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
@@ -789,8 +789,8 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C1](../catalog/console.md#changes) | The design system 0.6.0 | Catalog console | proposed |
-| [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | proposed |
+| [K.C1](../catalog/console.md#changes) | The design system 0.6.0 | Catalog console | approved |
+| [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C3](../catalog/console.md#changes) | A page of titles, counted and sorted | Server | approved |
 | [K.C4](../catalog/console.md#changes) | titles: every title, 50 at a time | Catalog console | approved |
 | [K.C5](../catalog/console.md#changes) | A title's page: its tabs | Catalog console | approved |
@@ -850,7 +850,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [17.C16](../chino/errors.md#1715-changes) | What the apps say when an account's limits refuse | Web, Phone app, Android TV, Samsung TV | approved |
 | [P.C1](../portal/people.md#changes) | The rights as values on the account and claims in the token | Operator, Docs | approved |
 | [P.C2](../portal/people.md#changes) | A person's rights through portal-api | Server | approved |
-| [P.C3](../portal/people.md#changes) | The people worklist and the person's page | Portal | proposed |
+| [P.C3](../portal/people.md#changes) | The people worklist and the person's page | Portal | approved |
 | [P.C4](../portal/people.md#changes) | chino-api reads the rights and says them | Server | approved |
 | [P.C5](../portal/people.md#changes) | A person sees their libraries only | Server | approved |
 | [P.C6](../portal/people.md#changes) | The highest quality | Server | approved |
@@ -904,7 +904,7 @@ Each service declares what an admin does as commands in its capability descripto
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | proposed |
 | [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | proposed |
 | [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | proposed |
-| [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | proposed |
+| [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | approved |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | proposed |
 | [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | proposed |
 | [R.C24](../portal/operations.md#changes) | Mail from the CLI | CLI, Server | proposed |
@@ -915,7 +915,7 @@ portal-api declares the backups, storage and alerts as commands of zae on the de
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | proposed |
+| [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
 | [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | proposed |
 
 ## What a face lacks

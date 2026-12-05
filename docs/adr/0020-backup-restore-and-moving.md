@@ -2,11 +2,11 @@
 
 **Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
 
-> **Status — the commands renamed for ADR-0025, as proposed.** Under
+> **Status — the commands renamed for ADR-0025.** Under
 > [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md), change R.C18 of
 > [Running the platform](../../spec/portal/operations.md#the-backups-interface),
-> rewritten on 2026-12-05 and proposed for the owner's approval, has portal-api
-> declare the commands for backups: what decision 5 calls `zae backup`,
+> rewritten on 2026-12-05 and approved by the owner on 2026-12-05, has
+> portal-api declare the commands for backups: what decision 5 calls `zae backup`,
 > listing the sets, changing the schedule and how many are kept, and a backup
 > now, becomes `zae portal backups`, `backups look`, `backups set` and
 > `backups now`. A restore alone stays compiled into `zae`, as

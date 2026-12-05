@@ -53,8 +53,8 @@ the targets, and the decision records the changes rest on.
 | Of the changes |  |
 |---|---|
 | Numbered changes | 472 |
-| proposed | 28 |
-| approved | 419 |
+| proposed | 17 |
+| approved | 430 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
@@ -123,9 +123,9 @@ Approving the change takes the recommendation.
 | [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
-| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | proposed |
+| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
-| [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | proposed |
+| [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C18](../catalog/console.md#changes) | extras | Catalog console | approved |
 | [K.C24](../catalog/console.md#changes) | settings: one form | Catalog console, Docs | approved |
 | [L.C5](../catalog/library.md#changes) | Folders of a library | Server | approved |
