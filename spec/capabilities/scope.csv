@@ -1,18 +1,18 @@
 key,scope,status,why
 find-tv-app,later,approved,Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised
-refresh-on-library-change,later,approved,"a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23)"
+refresh-on-library-change,later,proposed,"a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23)"
 choose-cut,later,approved,"a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side"
 watch-together,later,approved,a feature with a design of its own; nothing else waits for it
 show-dvb-subtitles,later,approved,"they come with recordings of broadcasts, so they wait for live channels"
 get-push-notification,later,approved,"a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own"
-count-addon-notifications,later,approved,the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications
+count-addon-notifications,later,proposed,the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications
 browse-addons,later,approved,there are too few addons for a list; one is added by its address or its chart's
-see-watch-statistics,later,approved,"the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now"
+see-watch-statistics,later,proposed,"the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now"
 use-personal-token,later,approved,needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser
 enrich-without-own-key,later,approved,"needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key"
 retire-list,later,approved,whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original
 decide-superseded,later,approved,whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original
-reencode-queue,later,approved,the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API
+reencode-queue,later,proposed,the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API
 take-in-title,later,approved,the platform's own work; the console needs no screen for it beyond what a title's files tab shows
 measure-picture-area,later,approved,the platform's own work; the console needs no screen for it beyond what a title's files tab shows
 read-closed-captions,later,approved,"the platform's own work; how far the reading is stays with the API, and the console needs no screen for it"
@@ -44,6 +44,6 @@ find-server-on-network,out,approved,the Samsung TV: a web app there can't look f
 update-operator,out,approved,"in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster"
 rebuild-catalog-from-library,later,approved,the records the files carry leave out the age rating and what a hand locked; a rebuild from them comes once they are complete
 match-catalog-to-library,later,approved,it follows the rebuild of the catalog from the library's files
-see-genre-rows,out,approved,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
-see-analyzed-parts,out,approved,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
+see-genre-rows,out,proposed,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
+see-analyzed-parts,out,proposed,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
 create-first-admin,out,proposed,"in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows"
