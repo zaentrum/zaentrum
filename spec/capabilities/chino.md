@@ -146,7 +146,7 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 - See rows of a genre's titles on home: up to three, after top rated; recommended to go
 - Open a row's titles in full, from see all: the last three rows; it opens movies or shows by title, not in the row's order
 - See how much is left of a title or an episode begun: only an episode row says it, “Resume · 30m left”, no card does; Samsung's rows show neither the bar nor the time
-- Show new and changed titles without a reload: the web follows the catalog's changes as they happen; the apps ask again only when a screen loads
+- Show new and changed titles without a reload: the web follows the catalog's changes as they happen; the apps ask again when a screen loads, the phone's home also when pulled down
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

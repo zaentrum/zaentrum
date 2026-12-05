@@ -137,9 +137,13 @@ with a “See all” card. Zap is a tab, not an entry on home.
 While home loads, a spinner turns alone. Couldn't load says “couldn't load the
 library” with the reason, **try again** and **details**; continue watching
 alone can fail in its own place, “couldn't load continue watching”, and the
-other rows that fail are left out. An empty library shows nothing. Without the
-server, the Android app opens on downloads, and home, opened later, shows “Can't
-reach the server. Your downloads still play.” over the rows it last had. From
+other rows that fail are left out. An empty library shows nothing. Pulled down
+from its top, home asks the server again for the hero and the rows, under a
+square with a circle that fills as it is pulled and turns while it asks, and
+keeps what it shows until the new rows are in; a server that can't be reached
+puts its banner over them. Without the server, the Android app opens on
+downloads, and home, opened later, shows “Can't reach the server. Your
+downloads still play.” over the rows it last had. From
 600 dp wide, as a phone held sideways is, the tabs are a rail, the cards 208 dp
 wide, and the hero 500 dp tall with the description and **trailer** with its
 name, taller than the screen.
