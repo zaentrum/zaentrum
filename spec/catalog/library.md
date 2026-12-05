@@ -682,7 +682,8 @@ those they may see.
 ## Getting a title back as a file
 
 An admin takes any movie, or one episode, out of the library as one ordinary
-file. It works whether or not the original is still there.
+file, and a whole show, or one of its seasons, as one archive of its
+episodes' files. It works whether or not the original is still there.
 
 ### The file made from the package
 
@@ -706,8 +707,9 @@ holds them.
   it. The answer has no length and cannot be resumed.
 - **An episode whose file holds several episodes** gives that whole file,
   whichever of its episodes was asked for.
-- **A series or a season** is not one file; the export is refused, and its
-  episodes are taken one by one.
+- **A series or a season** is not one file. It comes as one archive that
+  holds each episode's file (section A show as one archive), joined on the
+  server one after another; until L.C18 is built, it is refused.
 
 ### The file's name
 
@@ -742,6 +744,41 @@ package lacks, in the deletion gate's words.
 While a title's original is still there, an admin may take it instead
 (`source=original`): the file as it is, with byte ranges, under the name the
 export gives the title and the original's own extension.
+
+### A show as one archive
+
+A series, or one of its seasons, is exported in one call, and katalog-manager
+walks its episodes itself (L.C18): the caller asks once and gets one file.
+
+- **The file is a ZIP archive** whose entries are stored as they are, not
+  compressed: a picture and sound compress no further. Each entry's length
+  and checksum follow its bytes, in the entry's data descriptor, with the
+  ZIP64 fields, as a join knows its file's length only at its end; the
+  archive's directory comes last. A tar archive would need each file's
+  length before its bytes.
+- **Its name** is the show's, `Pioneer One.zip`; a season's is
+  `Pioneer One - Season 01.zip`. The characters a file's name may not hold
+  are replaced as for a title's file.
+- **It holds each episode** that can be had from the source asked for, in the
+  order of the seasons and of the episodes in each, as
+  `Pioneer One/Season 01/Pioneer One - S01E01 - Earthfall.mkv`: under a folder
+  of the show and one of its season, numbered in two digits, the file an
+  episode's own export gives, joined from its package or, with
+  `source=original`, its original. A file that holds several episodes is
+  written once, under its first episode's season.
+- **An episode that can't be had** from that source, as one episode's export
+  would be refused (no package yet, a package not whole, an original no
+  longer kept), is left out. Where any is, the archive's last entry is
+  `Pioneer One/not exported.txt`: one line for each, its number, its title and
+  the refusal's sentence, “S01E03 Earthfall: This title has no package yet.
+  Take its original instead.” Where no episode can be had, the export is
+  refused before its first byte, with `EXPORT_NO_EPISODE`.
+- **One join at a time.** The episodes are joined one after another, and the
+  archive counts as one of the two joins that may run (section Limits); an
+  episode is checked as its turn comes, so one made whole meanwhile goes in.
+- **It ends whole or breaks off.** A join that fails after the archive's first
+  byte breaks the connection, as for one title: the archive never gets its
+  directory, so no tool takes a part of it for the whole.
 
 ### Limits
 
@@ -855,12 +892,14 @@ A collection's pictures are chosen, uploaded and given back as a title's are
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
-| `exportOptions` | `itemId`, a movie's or an episode's | the title the file is of (for an episode another's file covers, that file's first episode); the file's name without its extension; for the package and for the original, whether it can be had, if not why, and its size; for the package also its picture, as “1920 × 800 HEVC HDR10”, and how many audio tracks, subtitles and chapters go into the file; and what the package lacks against the original, in the deletion gate's names, or none where the library keeps no record of the title | `NOT_FOUND`, `EXPORT_NOT_ONE_FILE` |
+| `exportOptions` | `itemId`, a movie's or an episode's; once L.C18 is built, a season's or a series' too | the title the file is of (for an episode another's file covers, that file's first episode); the file's name without its extension; for the package and for the original, whether it can be had, if not why, and its size; for the package also its picture, as “1920 × 800 HEVC HDR10”, and how many audio tracks, subtitles and chapters go into the file; and what the package lacks against the original, in the deletion gate's names, or none where the library keeps no record of the title. For a season or a series: the archive's name without its extension; for the package and for the original, how many episodes go in and their size in all; and `episodes`, in the archive's order, each its season and number, its title, its path in the archive, and for the package and for the original whether it can be had, if not why, and its size | `NOT_FOUND`; `EXPORT_NOT_ONE_FILE` for a season or a series until L.C18 is built |
 | `requestExport` | `itemId`; optional `source`: `package`, the default, or `original` | a link to the route below with a ticket, and when the ticket ends: it starts one download, within 60 seconds | as the route |
-| `GET /api/manage/export/{itemId}` | an admin's bearer, or `ticket`; optional `source` | for `package`: 200, `Content-Type: video/x-matroska`, `Content-Disposition: attachment` with the file's name, no length, no ranges, `Cache-Control: no-store`. For `original`: the file with its length and byte ranges | 401 without a bearer or a good ticket; 403 for someone who is no admin; 404 `NOT_FOUND`; 400 `EXPORT_NOT_ONE_FILE`; 409 `EXPORT_NO_PACKAGE`, `EXPORT_NO_ORIGINAL`, `EXPORT_PACKAGE_INCOMPLETE`; 429 `EXPORT_BUSY`, with `Retry-After: 60`; 503 `EXPORT_UNAVAILABLE` |
+| `GET /api/manage/export/{itemId}` | an admin's bearer, or `ticket`; optional `source` | for `package`: 200, `Content-Type: video/x-matroska`, `Content-Disposition: attachment` with the file's name, no length, no ranges, `Cache-Control: no-store`. For `original`: the file with its length and byte ranges. Once L.C18 is built, for a season's or a series' id, from either source: 200, `Content-Type: application/zip`, `Content-Disposition: attachment` with the archive's name, no length, no ranges, `Cache-Control: no-store`, the archive of section A show as one archive | 401 without a bearer or a good ticket; 403 for someone who is no admin; 404 `NOT_FOUND`; 400 `EXPORT_NOT_ONE_FILE`, for a season or a series until L.C18 is built; 409 `EXPORT_NO_PACKAGE`, `EXPORT_NO_ORIGINAL`, `EXPORT_PACKAGE_INCOMPLETE`, and for a season or a series `EXPORT_NO_EPISODE`; 429 `EXPORT_BUSY`, with `Retry-After: 60`; 503 `EXPORT_UNAVAILABLE` |
 
 A refusal of the route is JSON: `{"error": "…", "code": "…"}`, the sentence
-and the code.
+and the code. A season's or a series' export is one call: katalog-manager,
+not its caller, walks the episodes, so that `zae`, or a script, takes a whole
+show with the one call it takes a movie with.
 
 ### The read side
 
@@ -908,29 +947,24 @@ What an admin does with the libraries can be done with `zae` too
 katalog-manager declares the commands in its capability descriptor, named
 `catalog`, as [Running the platform](../portal/operations.md#commands-from-a-terminal)
 sets out, beside those of [the catalog console](./console.md#from-a-terminal),
-each once the change it rests on is built. Each calls `/api/manage/query`
-with the admin's bearer, and prints what its `output` declares, in the words
-of the section Words.
+each once the change it rests on is built. Each calls `/api/manage/query`,
+or the export's route, with the admin's bearer, and prints what its `output`
+declares, in the words of the section Words.
 
 | Command | Does | Calls |
 |---|---|---|
 | `zae catalog libraries` | once L.C3 is built: lists the libraries: name, id, kind, the number of titles, how it is scanned, its last scan, and its folders | `libraries` |
 | `zae catalog find <words>` | lists the titles whose name holds the words, 50 at a time: id, type, year, title, and once L.C3 is built their library | `items` with `search`; `titles` once K.C3 is built |
 | `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it. Asks first, with the library its plan reads | `addLibraryFolder`; the plan `library` |
+| `zae catalog export options <id>` | once L.C17 is built: what can be had of a movie or an episode, as the console's dialog says it: from its package and from its original, whether each can be had, why not, and its size; the file's name; what goes into the file, and what the package lacks against the original. Of a season or a series: the archive's name, how many episodes go in from each and their size in all, and each episode with its path in the archive, and why one is left out | `exportOptions` |
+| `zae catalog export <id>` | once L.C17 is built: writes a movie or an episode as one file, and a season or a series as one archive of its episodes' files (section A show as one archive); `--source original` takes the originals, `package` being the default. The file goes to `--output`: a file, or a folder where it takes the name the catalog gives it; on a terminal without `--output`, into the current folder under that name. It is written to a name ending `.part`, renamed once the answer ended whole, and never over a file that is there unless `--force` says so, as every file a declared command writes is ([how zae runs a declared command](../portal/operations.md#how-zae-runs-a-declared-command)) | `GET /api/manage/export/{itemId}`, with the admin's bearer |
 
-One command stays compiled into `zae`, for its reason, as the table of
-[Running the platform](../portal/operations.md#commands-from-a-terminal) has
-it:
-
-| Command | Does |
-|---|---|
-| `zae library export <id> --url …` | once L.C17 is built: writes a movie or an episode as one file. `--output` names the file, or a folder to put it in; without it, the current folder. `--original` takes the original. It writes to a name ending `.part` and renames the file when the download ended whole. It never writes over a file unless `--force` says so. For a series' id it writes each episode that has a file into `--output`, which is then a folder, as `Pioneer One/Season 01/Pioneer One - S01E01 - Earthfall.mkv` |
-
-It is compiled in because a series is written as many files, each episode
-into folders of its own under `--output`, each fetched with a ticket of its
-own from `requestExport`, which a declared command, one call and at most one
-file, can't do. It calls `exportOptions`, `requestExport` and the export
-route with the admin's bearer.
+`zae catalog export` is declared, as every other command, and not compiled
+in: one call takes a whole show, as katalog-manager walks its episodes
+itself, so `zae` writes one file of any title, as a declared command does. It
+declares its call's `timeout` as 10 minutes, which for a file is how long the
+answer may go without a byte, as a join's first bytes can take a while to
+come.
 
 `zae setup scan` stays as it is and scans every library. The exit codes are
 the CLI's contract: 0 done; 1 the catalog refused, or a download broke off; 2
@@ -965,7 +999,7 @@ other choice last.
 | L.C15 | Collections for the apps | Server | chino-api has no route for a collection | chino-api serves `GET /api/v1/collections`, `GET /api/v1/collections/{id}`, and a collection's `poster` and `backdrop` beside a title's artwork routes; a title's detail carries its `collections` (section What the server offers, The read side) | approved |
 | L.C16 | The media tool in the catalog's image | Images | katalog-manager's image holds its one program, on a base without a media tool | katalog-manager's image carries `ffmpeg`, the release the transcoder's and chino-stream's images pin. The service starts without it, and then refuses an export from a package with `EXPORT_UNAVAILABLE` | approved |
 | L.C17 | A title as one file | Server | a title's original can be read whole only while it exists, at a route no app calls and the platform does not publish; once it is retired, the title is its package's segments alone | Recommended: katalog-manager serves `GET /api/manage/export/{itemId}` to admins, by their bearer or by a ticket from `requestExport`. For `source=package` it joins the package into a Matroska file as it sends it, nothing encoded again, holding what the section Getting a title back as a file lists; for `source=original` it sends the original with byte ranges. `exportOptions` says what can be had and what the package lacks. Two joins run at a time, and a join that fails breaks the connection. The other choice is to join into the work folder first and serve the finished file: the file then has an index and the download a length and a resume, and it needs free room of the title's size and a wait before the first byte (ADR-0021, To prove first) | approved |
-| L.C18 | The library from the CLI | CLI, Server | the CLI starts a scan, `zae setup scan`, and does nothing else with the library | as the section What the server offers, The CLI sets them out: katalog-manager declares `zae catalog libraries`, `find` and `libraries add-folder` in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23), each once the change it rests on is built; `zae library export` is compiled into `zae`, once L.C17 is built, as a series is written as many files into a folder; with the texts of the section Words and the states of the section States (ADR-0025) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; was approved) | proposed |
+| L.C18 | The library from the CLI | CLI, Server | the CLI starts a scan, `zae setup scan`, and does nothing else with the library | as the section What the server offers, The CLI sets them out: katalog-manager declares `zae catalog libraries`, `find` and `libraries add-folder` in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23), each once the change it rests on is built; once L.C17 is built, katalog-manager exports a season or a series in one call, `GET /api/manage/export/{itemId}` answering the archive of section A show as one archive, walking the episodes itself, and `exportOptions` and `requestExport` take a season's or a series' id, with the refusal `EXPORT_NO_EPISODE`; it declares `zae catalog export` and `export options`, as every other command, none compiled in; with the texts of the section Words and the states of the section States (ADR-0025) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; was approved) | proposed |
 | L.C19 | The documentation | Docs | `docs/self-hosting.md` says the catalog reads one folder and is scanned by hand; `docs/operator.md` lists no further volume; `docs/extending/ingest.md` holds a path to the media root | `docs/self-hosting.md` (First run, Getting content in) describes the default folder, libraries and their folders, scans that start by themselves, the files read beside a title and a title had back as a file; `docs/operator.md` lists `storage.libraryVolumes` and the condition `LibraryVolumes`; `docs/extending/ingest.md` says a path lies in a library's folder. Each says only what is built by then | approved |
 
 ## States
@@ -1015,6 +1049,7 @@ chapter adds, as the server answers them, and of the commands.
 | ended whole | the join ended | the answer ends |
 | broken off | the join failed, the reader took nothing for 5 minutes, or the service stopped | the connection breaks; the answer does not end |
 | given up | the caller went away | the join is stopped at once |
+| an episode left out | a season's or a series' archive: the episode can't be had from the source asked for, as its turn comes | nothing of it; its line in `not exported.txt`, the archive's last entry; the archive goes on |
 
 ### The commands
 
@@ -1025,12 +1060,15 @@ chapter adds, as the server answers them, and of the commands.
 | `zae catalog libraries add-folder` | the catalog refuses the folder | the catalog's sentence, as for every declared command | 1 |
 | `zae catalog libraries add-folder` | no library has that id | the catalog's sentence for a library that is not there | 1 |
 | `zae catalog libraries add-folder` | no terminal and no `--yes` | the line that asks for `--yes`; nothing is written | 2 |
-| `zae library export` | the catalog refuses | “zae: the catalog refused:” and the server's sentence | 1 |
-| `zae library export` | the file is there already | the line that names `--force`; nothing is written | 2 |
-| `zae library export` | the download broke off | the line for a download that broke off; the `.part` file is deleted | 1 |
+| `zae catalog export` | the catalog refuses | the catalog's sentence, as for every declared command | 1 |
+| `zae catalog export` | the file is there already | the line that names `--force`; nothing is written | 2 |
+| `zae catalog export` | the download broke off | the line for a download that broke off; the `.part` file is deleted | 1 |
+| `zae catalog export` | a season or a series, some episodes left out | the archive is written, `not exported.txt` in it naming them | 0 |
+| `zae catalog export` | a season or a series, no episode can be had | the catalog's sentence for it; nothing is written | 1 |
+| `zae catalog export options` | a season or a series | the archive's line, then a row for each episode, one left out with why | 0 |
 | every command | the instance can't be reached | zae's line for an instance it could not reach, as its other commands print it | 4 |
 | every command | the bearer is missing or no admin's | zae's line for a refused bearer | 5 |
-| every command | the instance's catalog is older than this chapter | “zae: not offered:” and what the catalog lacks, or, for a declared command, `zae`'s line for a command the instance doesn't declare | 3 |
+| every command | the instance's catalog is older than this chapter | `zae`'s line for a command the instance doesn't declare | 3 |
 
 ## Words
 
@@ -1114,7 +1152,8 @@ inside one is filled in.
 | `COLLECTION_TITLE_KIND` | “A collection holds movies and shows, not single episodes.” |
 | `COLLECTION_LIMIT` | “A collection holds 500 titles at most.” |
 | `COLLECTION_NO_SERIES` | “Only a collection the catalog made from a series of films can be handed back.” |
-| `EXPORT_NOT_ONE_FILE` | “A show is not one file. Export its episodes one by one.” |
+| `EXPORT_NOT_ONE_FILE` | “A show is not one file. Export its episodes one by one.”, until L.C18 is built |
+| `EXPORT_NO_EPISODE` | from its packages: “No episode of this show has a whole package yet. Take their originals instead.” · from its originals: “No episode of this show still has its original. Take the files made from their packages.” |
 | `EXPORT_NO_PACKAGE` | “This title has no package yet. Take its original instead.” |
 | `EXPORT_NO_ORIGINAL` | “This title's original is no longer kept. Take the file made from its package.” |
 | `EXPORT_PACKAGE_INCOMPLETE` | “This title's package is being made or is not whole. Try again once it is ready.” |
@@ -1127,14 +1166,15 @@ The commands write in the voice of zae's other commands. A declared command
 prints what its `output` declares
 ([how an answer is shown](../portal/operations.md#how-an-answer-is-shown)):
 a table, lines of a label and its value, sentences; a date in the format
-`date`. `zae library export` writes the instance first, then lines of a label
-and its value; `https://media.example.org` stands for the address given with
-`--url`.
+`date`, a size in the format `bytes`. A file it writes is written and named
+as every declared command's is, with the lines
+[Running the platform](../portal/operations.md#words-of-the-cli) gives a file.
 
 | Command | Text |
 |---|---|
 | `zae catalog libraries` | “3 libraries” · “1 library” · “no library yet; files put into the default folder, media:/media, make the first ones” · the columns “NAME”, “ID”, “KIND”, “TITLES”, “SCANS”, “LAST SCAN”, “FOLDERS” · the kinds “movies” · “shows” · the scans “when files change” · “on a schedule” · “only by hand” · the last scan its date, or “never scanned” · the folders by their names, “media:/media, archive:/films” |
 | `zae catalog find` | the columns “ID”, “TYPE”, “YEAR”, “TITLE”, “LIBRARY” · the types “movie” · “series” · “episode” · “no title matches “pioneer”” · after a page, as every paged list prints it, how many match in all, or that there are more |
 | `zae catalog libraries add-folder` | the question's line for what it does: “adds the folder to the library; the catalog scans it, and the titles it finds join the library” · the plan's fields “library” and “kind” · then “added archive:/kids to Kids; a scan has started, and zae catalog libraries shows when it has ended” |
-| `zae library export` | “https://media.example.org — export Big Buck Bunny (2008)” · “from         its package” · “from         its original” · “writes       ./Big Buck Bunny (2008).mkv” · “holds        1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · while it writes, on a terminal, “written      3.1 GB” · “exported Big Buck Bunny (2008) to ./Big Buck Bunny (2008).mkv — 3.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · for a series “https://media.example.org — export Pioneer One: 6 episodes” · “exported 6 of 6 episodes to ./Pioneer One” · “exported 5 of 6 episodes to ./Pioneer One; 1 failed: S01E03, This title has no package yet. Take its original instead.” |
-| every command | “zae: the catalog refused:” and the server's sentence · “zae: not offered: this instance's catalog has no libraries” · “zae: not offered: this instance's catalog has no export” |
+| `zae catalog export options` | the fields “file”, “Big Buck Bunny (2008).mkv” · “from its package”, its size, “about 3.4 GB”, or the refusal's sentence · “from its original”, the same · “holds”, “1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · “lacks”, “surround, lossless audio”, or “—” where the library keeps no record of the title · for a season or a series “Pioneer One.zip” · “from their packages: 6 episodes, about 21.4 GB” · “from their originals: 4 episodes, about 30.2 GB” · then the columns “EPISODE”, “TITLE”, “IN THE ARCHIVE”, “PACKAGE”, “ORIGINAL”, a source its size, or “no” and the refusal's sentence |
+| `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Earthfall: This title has no package yet. Take its original instead.” |
+| every command | the catalog's sentence where it refuses, as every declared command prints a service's refusal · where the instance doesn't declare the command, `zae`'s line for a command not offered |
