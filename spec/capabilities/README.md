@@ -148,7 +148,7 @@ model, each reference, change and id resolved, written by the same program.
 |---|---|---|---|---|---|
 | Web | 87 | 20 | 22 | 183 | 0 |
 | Phone | 76 | 43 | 27 | 166 | 0 |
-| Android TV | 81 | 24 | 26 | 181 | 0 |
+| Android TV | 81 | 25 | 25 | 181 | 0 |
 | Samsung TV | 44 | 30 | 56 | 182 | 0 |
 | Portal | 38 | 16 | 40 | 218 | 0 |
 | Catalog console | 14 | 12 | 28 | 258 | 0 |

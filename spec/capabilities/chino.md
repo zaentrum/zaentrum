@@ -26,7 +26,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Change to another server | person | — | built | built | partial | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright), [16.4.4](../chino/settings.md#1644-server), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Add the web app to a phone's home screen | person | built | — | — | — | — | — | — |
 | Find the servers on the home network without typing an address | person | — | no | no | no | — | — | [platform home](../platform/home.md) |
-| Get the app from the device's own store | person | — | partial | no | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
+| Get the app from the device's own store | person | — | partial | partial | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
 | Reset a forgotten password by oneself | person | partial | partial | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Sign in with a second factor | person | no | no | — | — | no | — | [First run](../../docs/self-hosting.md#first-run), [portal people](../portal/people.md) |
 | Lock an account on a shared device behind a code | person | — | no | no | no | — | — | [portal people](../portal/people.md) |
