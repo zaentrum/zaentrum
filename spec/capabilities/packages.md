@@ -165,7 +165,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 17 | 0 | 11 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 22 | 0 | 22 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 13 | 8 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 0 | 14 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 14 | 0 | 14 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -735,6 +735,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
+| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | approved |
 
 ## A restore at the first run, and backups off one machine
 

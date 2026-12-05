@@ -2,8 +2,9 @@
 
 This page specifies how the people who run zaentrum are told that something
 is wrong, how the platform sends mail, how its databases are backed up,
-restored and moved to another machine, and how an admin sees what takes the
-room on its volumes. It covers the platform's resource, the operator,
+restored and moved to another machine, how an admin sees what takes the
+room on its volumes, and how every service declares what an admin does as
+commands of the CLI. It covers the platform's resource, the operator,
 portal-api, the catalog's writer, the portal's pages and the CLI. The pages
 for the platform's parts, its logs, its events, its database and the support
 bundle stay as they are built.
@@ -69,6 +70,16 @@ The CLI, `zae`, does the same from a terminal: `zae platform status`,
 `zae debug logs`, `events` and `bundle`, and `zae doctor`, which checks an
 instance from outside. It reaches the platform through portal-api's routes
 with a sign-in of its own; it never talks to the cluster.
+
+Beside these compiled-in commands `zae` runs the commands a service declares
+in its capability descriptor, version 1 ([the CLI](../../docs/extending/cli.md)).
+Only addons declare any. Each is one call through the portal's app proxy, so
+a platform service's command could not run: the proxy holds no platform
+service. Version 1 declares no inputs, no question before a write, no table,
+page, file, secret or stream; the checks it lists are run by nothing, and an
+answer longer than 4 MiB is cut without a word. Most of what an admin does in
+the portal and the consoles has no command: the registry, people, mail, the
+database, and the catalog's titles, rules, processing and settings.
 
 None of these pages or commands shows a backup, a volume or a certificate, and
 none sets up mail or sends anything.
@@ -1322,6 +1333,79 @@ its page in the catalog console. **show more** adds 50.
 Both are for admins. `zae storage [--json]` prints the volumes, the
 library's four rows, the databases and the 10 largest titles.
 
+## Commands from a terminal
+
+Everything an admin does in the portal or in a console can be done with `zae`
+too ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+`zae` doesn't learn these commands one by one: each service with an admin's
+actions declares them in its capability descriptor, as an addon does
+([the CLI](../../docs/extending/cli.md)), and `zae` runs what the instance
+declares. portal-api declares the registry, people, mail and the database,
+named `portal`; katalog-manager the catalog's titles, rules, processing and
+settings, named `catalog`. An addon's commands come and go with the addon. The
+commands that run before there is an instance, or while it can't speak for
+itself, stay compiled into `zae`: `zae setup`, `zae platform` and `zae debug`.
+
+### What a service declares
+
+The capability descriptor's version 2 says what an admin's command needs.
+Version 1 stays readable, and a descriptor of version 1 runs as it does today.
+
+| Field | Says |
+|---|---|
+| `capabilityVersion` | `2`, in a descriptor and in portal-api's discovery document |
+| `base` | a platform service's path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager. `zae` calls the instance's address, then `base`, then the command's `path`, never another host; portal-api's discovery leaves out a platform descriptor whose `base` is no path the platform publishes. An addon names none: its commands go through the portal's app proxy, as with version 1 |
+| `commands[].name` | one to three lowercase words, separated by spaces: `people add` is run as `zae portal people add` |
+| `commands[].params[]` | the command's inputs: `name`; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken; `default`; `positional`, an argument in place of a flag; `secret`, a value that never goes on the command line |
+| `commands[].body` | the request's body, with `{name}` where an input goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled from the inputs, and `result`, the path to the answer under `data` |
+| `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it; `type`, an input whose value has to be typed to go on, for what can't be got back |
+| `commands[].output` | how the answer is shown: `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing; `file`, an answer to write to a file; `stream`, events to follow |
+| `commands[].page` | how a list is paged: the inputs that carry the size and the cursor or the offset, and the path to the next cursor or to the count of all |
+| `commands[].timeout` | how long one call may take, at most 10 minutes; 60 seconds where it says none |
+| `checks[]` | as in version 1, and run now: `zae doctor` calls each with the caller's sign-in and prints its result |
+
+- A `zae` that knows version 1 alone meets a command of version 2 with the
+  exit code for a newer schema, 6.
+- The descriptor is one of the interfaces an addon builds on
+  ([Releases one can trust](../platform/trust.md#what-an-addon-builds-on)):
+  version 2 is its next version, and version 1 stays served beside it.
+- Each service's tests hold its descriptor to what it serves, as acquire's
+  do: a command whose route or operation the service doesn't serve fails the
+  build.
+
+### How zae runs a declared command
+
+- **Inputs** are flags named after them in kebab-case, `--proxy-url` for
+  `proxyUrl`, and the positional ones arguments, in their order. A list takes
+  its flag again for each value. `zae <service> <command> --help` lists them
+  with their lines.
+- **A command that changes something shows its plan and asks**, as
+  `zae platform` and `zae addon` do: the instance, what the command does, each
+  input with its value, a secret as “set”, and the answer of its `plan`; then
+  “go on? [y/N]”. Where the descriptor names an input to type, the question
+  asks for that value instead. `--yes` goes on without asking. Without a
+  terminal to ask on, such a command needs `--yes`, and exits 2 before
+  anything is sent.
+- **A list** prints as a table, its headings in capitals as in `zae`'s other
+  tables; one thing as lines of a label and its value. `--json` prints the
+  service's answer as it came.
+- **Pages.** A list prints its first 50 rows and says how many there are in
+  all; `--limit` sets how many, and `--all` follows every page.
+- **A file.** An answer that is a file goes to `--output FILE`, written to a
+  name ending `.part` and renamed once the answer ended whole; nothing of it
+  is cut. Without `--output` it goes to stdout where that is no terminal. An
+  input that is a file is sent as the body.
+- **A secret** is asked for on the terminal without echo, or read from a file,
+  `--<name>-file FILE`, or from stdin, `--<name>-stdin`; it is never taken
+  from the command line, and never printed.
+- **A stream.** `--follow` keeps it open and prints each event as it comes,
+  until Ctrl-C.
+- **Exit codes** are the CLI's contract
+  ([the CLI](../../docs/extending/cli.md#exit-codes--the-scripting-contract)):
+  0 done; 1 the service refused, with its sentence; 2 usage; 3 not offered by
+  this instance; 4 couldn't find out; 5 the sign-in is missing or no admin's;
+  6 a newer schema.
+
 ## Changes
 
 Every difference between the section As built and the target is one change
@@ -1354,6 +1438,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C20 | The catalog adds up what the library takes | Server | the catalog keeps each title's and each extra's sizes; no query adds up the library, and titles are ordered by size in the rules report alone | katalog-manager: section Storage, The library: the query `libraryStorage`, for admins, with the sums of the packages, of the originals kept and of the extras, and the movies and shows ordered by what they take, a show as one row | approved |
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
+| R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | sections Commands from a terminal, What a service declares and How zae runs a declared command: `zae` reads version 2 and runs its commands as that section sets out, a platform service's at its `base` on the instance's own origin, and `zae doctor` runs the declared checks; portal-api's discovery answers version 2, takes a platform service's descriptor with its `base`, and declares its own; version 1 stays readable and served; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 

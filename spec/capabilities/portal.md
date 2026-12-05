@@ -75,7 +75,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | See each addon's parts and their state, its version and whether a refresh waits | admin | — | — | — | — | built | built | built | [An addon's setup checklist](../portal/settings.md#an-addons-setup-checklist), [0010 addon component groups and setup](../../docs/adr/0010-addon-component-groups-and-setup.md), [installing](../../docs/extending/installing.md) |
 | See an addon's setup checklist and open where each section is configured | admin | — | — | — | — | built | partial | — | [An addon's setup checklist](../portal/settings.md#an-addons-setup-checklist), [Spaces](../portal/home.md#spaces), [0010 addon component groups and setup](../../docs/adr/0010-addon-component-groups-and-setup.md), [configuration](../../docs/extending/configuration.md) |
 | Add an addon's buttons to the apps' screens, as where a search found nothing | addon | built | built | built | built | built | — | — | [9.2.5](../chino/search.md#925-feature-by-feature), [9.8](../chino/search.md#98-states), [slots](../../docs/extending/slots.md) |
-| Use the commands services and addons declare, from the CLI | operator | — | — | — | — | — | built | — | [cli](../../docs/extending/cli.md) |
+| Use the commands services and addons declare, from the CLI | operator | — | — | — | — | — | built | — | [cli](../../docs/extending/cli.md), [Commands from a terminal](../portal/operations.md#commands-from-a-terminal) |
 | Tell one person something, shown in the bell of every app they use | addon | built | built | built | built | built | — | — | [chapter 15](../chino/notifications.md), [notices](../../docs/extending/notices.md) |
 | Count each addon's notifications, read and unread, never what they say | admin | — | — | — | — | partial | no | — | [notices](../../docs/extending/notices.md) |
 | Look through the addons there are, and install one from the list | admin | — | — | — | — | no | no | — | — |
@@ -103,7 +103,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `see-addon-state` | — | — | `zaentrum-portal GET /api/portal/addons`, `zaentrum-portal GET /api/portal/addons/{key}`, `zaentrum-portal GET /api/portal/addon-charts/{name}` and 3 more | `parts-selector`, `operator-console-refresh` |
 | `check-addon-setup` | H.C17 | build, the rest later | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
 | `add-slot-buttons` | 9.C7 | — | `zaentrum-portal GET /api/portal/slots/{slot}`, `chino-api GET /api/v1/extensions`, `zaentrum-portal POST /api/portal/addons` and 5 more | `slot-row`, `addon-role` |
-| `run-declared-commands` | — | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
+| `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
 | `notify-person` | — | — | `zaentrum-portal POST /api/portal/notices`, `zaentrum-portal POST /api/portal/me/notices` | `notification-title-length`, `notification-body-length`, `notification-post-rate`, `notification-retention`, `notifications-kept`, `addon-role` |
 | `count-addon-notifications` | — | later | `zaentrum-portal GET /api/portal/notices` | `notification-retention`, `notifications-kept` |
 | `browse-addons` | — | later | — | — |
