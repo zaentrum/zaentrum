@@ -254,21 +254,29 @@ account's id. Its heading is the person's name; under it stand the username,
 the role and the status. Its actions are **new invite link**, **switch off**
 or **switch on**, and **delete**, the danger button.
 
-Every change asks first, as today, in the design system's dialog. The
-question's title is the action and the person, in lowercase, “switch Mia
-off?”; its lines are the ones the page has today, each written as a sentence;
-and its confirming button names the action, the danger button for switch off
-and delete.
+What can't be undone asks first, in the design system's dialog: **new invite
+link**, which stops the older links, **switch off**, which ends the person's
+sign-ins, and **delete**. The question's title is the action and the person,
+in lowercase, “switch Mia off?”; its lines are the ones the page has today,
+each written as a sentence; and its confirming button names the action, the
+danger button for switch off and delete. **switch on**, adding a person and a
+save run at once, and a toast says what was done, as the design system's
+[forms and settings](https://nalet.github.io/design-system/patterns/forms-and-settings/)
+and [selection and bulk actions](https://nalet.github.io/design-system/patterns/selection-and-bulk-actions/)
+have it.
 
 | Tab | Holds |
 |---|---|
-| **account** | a form: **Name**; **Username**, shown and not changed; **Role**, a select of user and admin; **save** |
-| **rights** | a form with the five rights of the section Rights, and **save** |
+| **account** | a form: **Name**; **Username**, shown and not changed; **Role**, a select of user and admin; the form's footer |
+| **rights** | a form with the five rights of the section Rights, and the form's footer |
 | **security** | **account lock**, **second factor** and **password**, as the sections Account lock, Sign-in and security and Forgotten passwords set them out |
 
-- **save** is the emphasized button, and stays off until the form differs from
-  what is kept. Saving asks first, as today, with one line for each value
-  that changes (section Words), and then says so in a toast.
+- **The form's footer** is the design system's: **cancel**, a quiet button,
+  and **save changes**, the emphasized one, which can always be pressed. While
+  a value differs from what is kept, the footer says “unsaved changes”. A save
+  asks nothing: with nothing changed the toast says “No changes to save”, else
+  the form is saved and the toast says “Changes saved”. **cancel** puts every
+  field back without asking.
 - The rules of today hold: the last enabled admin stays one, nobody changes
   their own role or switches themselves off, and an account that administers
   the identity provider is shown and not changed, under a banner that says
@@ -773,7 +781,7 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 |---|---|---|---|---|---|
 | P.C1 | The rights as values on the account and claims in the token | Operator, Docs | the realm's user profile declares one attribute of the platform's, `max_rating`, and the realm's job keeps one mapper for it, `max-rating`, on five clients; the prerequisites name one claim for an outside identity provider | the section On the account and in the token: the attributes `libraries`, `downloads`, `max_height` and `max_streams` declared for admins alone, and their mappers on the same five clients, kept by the realm's job before the audience, in new realms and at the next upgrade of an old one; the prerequisites name the five claims and their types; the realm's job also puts the time of the sign-in, `auth_time`, into the tokens of the five clients (the client scope `basic`, which the imported realm lacks, or a mapper of the session's own), as a fresh sign-in in place of an account's code needs it (P.C13) | approved |
 | P.C2 | A person's rights through portal-api | Server | portal-api reads and writes a name, a role, a switch and `maxRating`; there is no route for one person | portal-api, the section The person's page: `libraries`, `downloads`, `maxHeight` and `maxStreams` in the list and in `PATCH`; `GET /api/portal/people/{id}`; a right on an admin refused with 400; a library id the catalog does not name refused with 400; every value read back after it is written | approved |
-| P.C3 | The people worklist and the person's page | Portal | one page: a table with four icon buttons in each row, and a dialog with Name, Username, Role and Rating Cap; no page for one person, no search, no filter; labels in capitals, “Add Person”, “Rating Cap” | the section The person's page: the views people and watching now in the console's own navigation; people a worklist with a filter bar and the columns name, username, role, limits, status and invite; a row opens the person's page, a detail page with the tabs account, rights and security, the actions new invite link, switch off or on and delete; the words of the section Words, labels in lowercase; with an outside identity provider the claims to map | approved |
+| P.C3 | The people worklist and the person's page | Portal | one page: a table with four icon buttons in each row, and a dialog with Name, Username, Role and Rating Cap; no page for one person, no search, no filter; labels in capitals, “Add Person”, “Rating Cap” | the section The person's page: the views people and watching now in the console's own navigation; people a worklist with a filter bar and the columns name, username, role, limits, status and invite; a row opens the person's page, a detail page with the tabs account, rights and security, the actions new invite link, switch off or on and delete; the forms of account and rights with the design system's footer, save changes always to press, unsaved changes and cancel, a save asking nothing and a toast after it; a question only before new invite link, switch off and delete; the words of the section Words, labels in lowercase; with an outside identity provider the claims to map | approved |
 | P.C4 | chino-api reads the rights and says them | Server | chino-api reads `max_rating` from a bearer and nothing else of a person's; `GET /api/v1/me` answers the account's id alone; the stream pass carries the id and the cap | chino-api, the section What chino-api does with them: the five claims read from every bearer, a claim gone wrong counted as the strictest value; `GET /api/v1/me` with `name`, `rights` and `lock`; the stream pass with a mark for each right, the cap's last | approved |
 | P.C5 | A person sees their libraries only | Server | the catalog keeps one set of titles, and nothing holds a person to a part of it | once the catalog keeps libraries ([the library](../catalog/library.md), L.C1): katalog-api, katalog-manager and chino-api hold a person to the list in their token, as the section What chino-api does with them sets out: the claim `libraries`, the parameter `libraries` on every catalog request and on `GET /api/v1/visible`, the stream pass's list, a title of another library answered as one that is not there, in every list, count and route that is held to the rating cap today | approved |
 | P.C6 | The highest quality | Server | chino-stream leaves out what a client's `caps` say it cannot decode; nothing limits a person | chino-api and chino-stream, the section What chino-api does with them: `max_height` put on every play request chino-api proxies for a person with the right, a client's own taken out; chino-stream serves no rendition that is taller, in the master, in `/info` and by its own address | approved |
@@ -851,15 +859,15 @@ stand for any.
 | people: the invite's hints, as today | “The link works for 3 more days.” · “They chose their password with the link.” · “The link stopped working: send a new one.” · “The link expired before it was used: send a new one.” |
 | people: an outside identity provider | “People sign in with your identity provider. Add them, change them and give them their roles there.” · “open identity provider” · “What a person may do travels in their token. To limit a person, map these claims in your identity provider:” · “libraries, a list of library ids” · “max_rating, an age” · “downloads, false to switch them off” · “max_height, 480, 720, 1080 or 2160” · “max_streams, a whole number” |
 | add person | “add person” · “Name” · “Username” · “What they sign in with, in every app: letters a to z, digits, and . _ - between them. It cannot change later.” · “Role” · “user: watches” · “admin: runs the server and its people” · “Rating cap” · “An age from 0 to 21. Titles rated above it are hidden, in every app. Empty: no cap.” · “cancel” |
-| The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “save” |
+| The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “cancel” · “save changes” · “unsaved changes” |
 | The rights tab | “Libraries” · “every library” · “None chosen: every library, and each one added later.” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
-| The questions before a change | the titles “add Mia?” · “change Mia?” · “switch Mia off?” · “switch Mia on?” · “delete Mia?” · “new invite link for Mia?” · the buttons “add” · “save” · “switch off” · “switch on” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
-| The question before rights are saved, a line for each value that changes | “Mia sees every library.” · “Mia sees 2 libraries: Kids and Shows.” · the cap's line, as today · “Mia can download titles.” · “Mia can't download titles.” · “Mia plays every quality.” · “Mia plays nothing sharper than High (1080p).” · “Mia plays on any number of devices at once.” · “Mia plays on 1 device at a time.” · “Mia plays on 2 devices at once.” |
+| The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
+| `zae portal people set`'s question, a line for each right that changes | “Mia sees every library.” · “Mia sees 2 libraries: Kids and Shows.” · the cap's line, as today · “Mia can download titles.” · “Mia can't download titles.” · “Mia plays every quality.” · “Mia plays nothing sharper than High (1080p).” · “Mia plays on any number of devices at once.” · “Mia plays on 1 device at a time.” · “Mia plays on 2 devices at once.” |
 | The security tab | “account lock” · “A code is set, since 3 Nov 2026.” · “No code is set.” · “clear code” · “second factor” · “On: an authenticator app.” · “Off.” · “remove second factor” · “password” · “A new invite link lets Mia choose a new password. The old one works until then.” · “new invite link” |
 | clear code | “clear code” · “Mia's account opens without a code on a shared device until Mia sets a new one.” · “cancel” · “clear code” · the toast “Code cleared” |
 | remove second factor | “remove second factor” · “Mia signs in with the password alone until Mia adds a second factor again.” · “cancel” · “remove second factor” · the toast “Second factor removed” |
 | The invite link's dialog | “invite link for Mia” · “Send Mia this link. With it they choose their own password, then sign in on any app with their username.” · “copy invite link” · “copied” · “Works once, for 7 days, until 22 Nov, 18:00. It is shown only now; a new one replaces it.” · “done” · what it says of mail is in [Running the platform](./operations.md#words) |
-| The toasts | “Mia added” · “Changes saved” · “Mia switched off” · “Mia switched on” · “Mia deleted” |
+| The toasts | “Mia added” · “Changes saved” · “No changes to save” · “Mia switched off” · “Mia switched on” · “Mia deleted” |
 | watching now | “watching now” · “1 stream”, “3 streams” · the columns “person” · “title” · “device” · “quality” · “since” · “Sintel (2010)” · “Pioneer One · S01E01 · Earthfall” · “Sintel · trailer” · “zap” · “TV · Living Room TV” · “phone”, “tablet”, “computer” · “paused” · “18:42 · 35 min” · “stop” |
 | stop | “stop stream” · “Mia's stream of Sintel on Living Room TV stops, and the player says that you stopped it.” · “cancel” · “stop stream” · the toast “Stream stopped” · “That stream had ended already” |
 | watching now: its states | “nobody is watching” · “A stream shows here while it plays.” · “couldn't load the streams” · “Couldn't refresh the streams; this is what played 20 seconds ago.” · “An app that hasn't been updated plays without showing here.” |

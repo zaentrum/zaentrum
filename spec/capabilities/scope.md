@@ -52,9 +52,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 462 |
+| Numbered changes | 463 |
 | proposed | 0 |
-| approved | 437 |
+| approved | 438 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |

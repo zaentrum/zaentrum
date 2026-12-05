@@ -158,8 +158,14 @@ The console stays two apps, as the portal's home page has them
 ([the home page](../portal/home.md), changes H.C7 and H.C8): **catalog**, to
 look through every title and its files, and **catalog admin**, for the
 library's folders, its scans, its processing, its rules and its settings.
-Each has a row of the design system's tabs under its heading, and every view
-has an address of its own under the app's address.
+Each is the design system's
+[app layout](https://nalet.github.io/design-system/components/app-layout/),
+its views down the left in the
+[side navigation](https://nalet.github.io/design-system/components/side-navigation/),
+shrunk to their icons on a medium screen and a menu that opens from the app's
+name on a phone; every view has an address of its own under the app's
+address. Tabs are left for the parts of one thing, a title's page and a scan's
+page.
 
 | App | View | Address | Is |
 |---|---|---|---|
@@ -167,16 +173,17 @@ has an address of its own under the app's address.
 | catalog | **collections** | `collections` | new |
 | catalog admin | **scans** | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
 | catalog admin | **activity** | `activity` | as built |
-| catalog admin | **processing** | `processing` | as built, its tab's name in lowercase |
+| catalog admin | **processing** | `processing` | as built, its name in lowercase |
 | catalog admin | **rules** | `rules` | as built |
 | catalog admin | **libraries** | `libraries` | new |
 | catalog admin | **settings** | `settings` | the form of the section Settings |
 
-- **The order** is the table's. In catalog admin the views of daily work come
-  first and the two an admin sets up once, libraries and settings, last, as
-  the design system's
-  [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/)
-  orders an app's views. catalog opens on titles, catalog admin on scans.
+- **The order** is the table's, in the groups of the design system's
+  [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
+  catalog's titles and collections in the group work; catalog admin's scans,
+  activity, processing and rules in work, and the two an admin sets up once,
+  libraries and settings, in setup. catalog opens on titles, catalog admin on
+  scans.
 - **The names.** The catalog app's heading is “catalog”, with “Every title and
   its files” under it; catalog admin's is “catalog admin”, with “Scans,
   processing and rules” under it: the words of each app's tile on the home
@@ -198,7 +205,11 @@ has an address of its own under the app's address.
   signed out is the address they see once they have signed in, so a link to a
   view works for whoever follows it. Today signing in ends on the app's first
   view.
-- **The top bar** stays as built, with its two names changed.
+- **The top bar** is the design system's, as the portal's shell draws it
+  ([the home page](../portal/home.md), change H.C2): zaentrum, which leads to
+  the portal's home page, the app's name, the search, the bell and the avatar
+  with its user menu. The badge with the account's name, the button sign out
+  and the lockup whose cursor blinks go.
 
 ## Lists
 
@@ -1099,8 +1110,10 @@ The settings:
 ## The design system's parts, and the console's own
 
 The lists, forms, dialogs, banners, toasts, empty states and statuses of this
-chapter are the design system's, in its version 0.5.0, and so is whatever
+chapter are the design system's, in its version 0.6.0, and so is whatever
 this chapter does not say of them, the keyboard and screen readers included.
+Nothing the package has is drawn by hand: the rules view's own banner, toasts,
+empty states, selection toolbar and sortable table give way to the package's.
 
 - **Buttons.** A view, a tab and a dialog have one emphasized button at most,
   for their main action. **cancel** and the lesser actions are quiet buttons.
@@ -1162,8 +1175,8 @@ that is the owner's, or takes away something the console has today.
 
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
-| K.C1 | The design system 0.5.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.5.0, the version chino's web and the portal take ([chino, chapter 2](../chino/frame.md), change 2.C11; [the home page](../portal/home.md), change H.C1); every part this chapter calls the design system's is that version's component; a view no change names keeps the parts it draws itself (section The design system's parts, and the console's own) | approved |
-| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: catalog gets the tabs titles and collections, catalog admin scans, activity, processing, rules, libraries and settings; signing in keeps the address; the other choice is one app with all eight views in one navigation | approved |
+| K.C1 | The design system 0.6.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.6.0, the version the portal and the consoles it hosts take ([the home page](../portal/home.md), change H.C21), with the app layout and the side navigation an app's views are in; every part this chapter calls the design system's is that version's component, in every view: the rules view's own banner, toasts, empty states, selection toolbar and sortable table give way to the package's (section The design system's parts, and the console's own) | approved |
+| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin scans, activity, processing and rules in work, libraries and settings in setup; the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2); signing in keeps the address; the other choice is one app with all eight views in one navigation | approved |
 | K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title and the original title, five orders, 1 to 200 rows after a cursor, and the count of all that match | approved |
 | K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | approved |
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
@@ -1243,8 +1256,8 @@ built keeps its words.
 | Where | Text |
 |---|---|
 | The apps | the headings “catalog” · “catalog admin” · under them “Every title and its files” · “Scans, processing and rules” · in the top bar “/ catalog” · “/ catalog admin” |
-| The tabs of catalog | “titles” · “collections” |
-| The tabs of catalog admin | “scans” · “activity” · “processing” · “rules” · “libraries” · “settings” |
+| The side navigation of catalog | the group “work”: “titles” · “collections” |
+| The side navigation of catalog admin | the group “work”: “scans” · “activity” · “processing” · “rules” · the group “setup”: “libraries” · “settings” |
 | The window's title | “titles · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “scans · catalog admin · zaentrum” |
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
 | titles, the filter bar | “search titles” · “type” · “all” · “movie” · “series” · “episode” · “album” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |

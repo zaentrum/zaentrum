@@ -30,10 +30,10 @@ Where everyone signs in: the spaces, their tiles, the search across them, an app
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `sign-in-portal` | H.C2 | — | `zaentrum-portal GET /api/portal/me`, `chino-api GET /api/config` | — |
-| `open-app-from-tile` | H.C1, H.C4, H.C5, H.C6, H.C7, H.C8, H.C9, H.C10, H.C14, H.C15, H.C16 | build | `zaentrum-portal GET /api/portal/launchpad` | `app-entry`, `space-entry`, `tile-entry`, `registry-seed` |
+| `open-app-from-tile` | H.C1, H.C4, H.C5, H.C6, H.C7, H.C8, H.C9, H.C10, H.C14, H.C15, H.C16, H.C21 | build | `zaentrum-portal GET /api/portal/launchpad` | `app-entry`, `space-entry`, `tile-entry`, `registry-seed` |
 | `switch-space` | H.C3 | — | — | `space-entry` |
 | `search-tiles` | H.C2, H.C11 | build | — | `tile-entry` |
-| `open-console-in-portal` | — | — | `zaentrum-portal ANY /api/portal/apps/{key}/*` | `app-entry`, `app-proxy-timeout` |
+| `open-console-in-portal` | H.C21 | — | `zaentrum-portal ANY /api/portal/apps/{key}/*` | `app-entry`, `app-proxy-timeout` |
 | `read-portal-notifications` | — | — | `zaentrum-portal GET /api/portal/me/notices`, `zaentrum-portal POST /api/portal/me/notices/{id}/read`, `zaentrum-portal POST /api/portal/me/notices/read-all` and 1 more | `notification-retention`, `notifications-kept`, `portal-bell-refresh` |
 
 ## Apps, spaces, tiles and extensions
