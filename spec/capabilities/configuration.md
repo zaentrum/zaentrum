@@ -28,7 +28,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 |---|---|---|---|---|---|---|
 | resource | 72 | 63 | 8 | 0 | 1 | 21 |
 | env | 69 | 67 | 0 | 0 | 2 | 15 |
-| catalog | 48 | 0 | 48 | 0 | 0 | 3 |
+| catalog | 47 | 0 | 47 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 9 | 0 | 0 | 9 | 0 | 0 |
 | code | 126 | 0 | 0 | 0 | 126 | 8 |
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 220 |
+| keep | 219 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -219,7 +219,6 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | The languages the subtitler makes subtitles in when a run names none `subtitler-languages`, for `make-subtitles` | operator | env | en, de, zh-Hans (a list of language tags) | shared |
 | How many CPU threads speech recognition uses where it runs on the CPU `asr-threads`, for `make-subtitles` | operator | env | 0, the library's own choice (a number) | keep |
 | The live worker's diagnostics: its filter chains logged, the media libraries' log level, faults for tests `live-diagnostics`, for `encode-while-playing` | operator | env | off; error; none (on, off; a log level; a list of faults) | keep |
-| The keys the catalog looks titles up with at the reference data services `metadata-keys`, for `set-metadata-key`, `enrich-titles` | admin | catalog | none (a key each) | keep |
 | Which audio languages a package keeps, and whether a lone original-language track always stays `audio-language-rules`, for `check-compliance`, `package-title` | admin | catalog | every language; on (a list of language codes; on, off) | — |
 
 - `extras-scan`: Typed into the settings table by hand; applies from the next scan
@@ -259,7 +258,6 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `catalog-events`: Off, a scanned title is never enriched or processed
 - `live-tonemap`: auto keeps the frames in GPU memory where it can, and falls back to the CPU
 - `subtitler-languages`: A second list beside the catalog's subtitles.languages, which ADR-0014 makes the one setting
-- `metadata-keys`: Kept secret: never shown again once set; the portal's setup checklist sets the first
 <!-- end: choices-catalog -->
 
 ## Choices: the platform
@@ -565,9 +563,9 @@ apps fix the same thing, the default names each app's value.
 | Wiring | Where | Is |
 |---|---|---|
 | The ffprobe the captions read runs: the pipeline's 7.1 build, never the one on the PATH; a read refuses any other release `captions-ffprobe` | env | `CAPTIONS_FFPROBE` |
-| The TMDB key titles are looked up with `metadata-key` | catalog |  |
-| The key of a second metadata source, asked where TMDB has nothing `fallback-metadata-key` | catalog |  |
-| The project and personal keys of an artwork source, asked where TMDB has no image `artwork-source-keys` | catalog |  |
+| The TMDB key titles are looked up with `metadata-key` | catalog | `tmdb.api_key` |
+| The key of a second metadata source, asked where TMDB has nothing `fallback-metadata-key` | catalog | `omdb.api_key` |
+| The project and personal keys of an artwork source, asked where TMDB has no image `artwork-source-keys` | catalog | `fanart.api_key`, `fanart.client_key` |
 | The part-of label every workload of the platform carries `part-of-label` | resource | `Zaentrum.spec.partOf` |
 | Pull secrets added to every workload, for a private registry `image-pull-secrets` | resource | `Zaentrum.spec.imagePullSecrets` |
 | The in-cluster addresses the services call each other at `service-addresses` | code | `ANALYZER_BASE_URL`, `ARTWORK_BASE_URL`, `KATALOG_BASE_URL`, `KATALOG_MANAGER_URL` and 12 more |

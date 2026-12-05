@@ -53,7 +53,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `katalog-api` | the catalog's read side | service | runs | [katalog-api](https://github.com/zaentrum/katalog-api) | `katalog-api` | 32 | 8 | ADR-0003, ADR-0012, ADR-0021 |
-| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 38 | 80 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025 |
+| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 38 | 82 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025 |
 | `katalog-ingest` | the ingest scheduler | worker | runs | [katalog-ingest](https://github.com/zaentrum/katalog-ingest) | `katalog-ingest` | 1 | 3 | — |
 
 - `katalog-manager`: Runs as katalog-manager-api, the name of the service it replaced
