@@ -137,12 +137,12 @@ model, each reference, change and id resolved, written by the same program.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 153 | 138 | 3 | 12 | 146 | 15 |
+| [chino](./chino.md) | 153 | 139 | 3 | 11 | 147 | 15 |
 | [the portal](./portal.md) | 64 | 40 | 10 | 14 | 36 | 18 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 22 | 19 | 14 | 22 | 14 |
 | [the platform](./platform.md) | 37 | 19 | 16 | 2 | 26 | 11 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 312 | 221 | 48 | 43 | 232 | 59 |
+| all | 312 | 222 | 48 | 42 | 233 | 59 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -157,7 +157,7 @@ model, each reference, change and id resolved, written by the same program.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 453 | 436 | 17 | 0 | 428 | 24 | 0 |
+| 454 | 437 | 17 | 0 | 429 | 24 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

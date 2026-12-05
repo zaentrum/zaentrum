@@ -147,7 +147,7 @@ flowchart LR
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 0 | 14 | 0 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 22 | 0 | 22 | 0 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 0 | 23 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
@@ -305,6 +305,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C20](../chino/home.md#47-changes) | Couldn't load the library | Web, Samsung TV | approved |
 | [4.C21](../chino/home.md#47-changes) | A row that couldn't load says so | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C22](../chino/home.md#47-changes) | An empty library says so | Web, Phone app, Android TV, Samsung TV | approved |
+| [4.C23](../chino/home.md#47-changes) | Phone app: what the library holds now, without a reload | Phone app | approved |
 
 ## Movies and shows
 

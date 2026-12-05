@@ -43,27 +43,27 @@ the targets, and the decision records the changes rest on.
 | Of the capabilities |  |
 |---|---|
 | Capabilities that are not built | 218 |
-| a numbered change builds them | 179 |
+| a numbered change builds them | 180 |
 | to be built, the change still to write | 0 |
-| left for later | 35 |
+| left for later | 34 |
 | left to an addon | 3 |
 | ruled out | 1 |
 | nothing says | 0 |
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 453 |
+| Numbered changes | 454 |
 | proposed | 0 |
-| approved | 428 |
+| approved | 429 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 58 |
+| Rows of scope.csv | 60 |
 | proposed | 0 |
-| approved | 58 |
+| approved | 60 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -151,7 +151,7 @@ None.
 <!-- generated: later -->
 | What | Key | Area | Why | Status |
 |---|---|---|---|---|
-| Show new and changed titles without a reload | `refresh-on-library-change` | [Home](./chino.md#home) | the web follows the catalog's changes as they happen; a phone or a TV asks again when a screen opens, which is enough there | approved |
+| Show new and changed titles without a reload (what 4.C23 leave open) | `refresh-on-library-change` | [Home](./chino.md#home) | a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23) | approved |
 | Choose which cut of a title plays: theatrical, director's, extended | `choose-cut` | [The title page](./chino.md#the-title-page) | a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side | approved |
 | Watch a title together from different places, in step | `watch-together` | [The player](./chino.md#the-player) | a feature with a design of its own; nothing else waits for it | approved |
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |
@@ -221,6 +221,8 @@ None.
 | What | Key | Area | Why | Status |
 |---|---|---|---|---|
 | Find the servers on the home network without typing an address (what N.C12, 3.C14, 3.C15 leave open) | `find-server-on-network` | [Connecting and signing in](./chino.md#connecting-and-signing-in) | the Samsung TV: a web app there can't look for services on the network; it keeps the typed address and the recent ones | approved |
+| See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | approved |
+| See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | approved |
 | Update the operator itself, and the one-container install, from the portal or the CLI (what I.C15, I.C16, I.C17, I.C18, I.C19 leave open) | `update-operator` | [Running the platform](./portal.md#running-the-platform) | in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster | approved |
 | Back up the library's files along with the databases | `back-up-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the library's files are large and on storage with tools of its own; the platform backs up what only it can restore, and the documentation says what to copy | approved |
 <!-- end: out -->

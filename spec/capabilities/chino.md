@@ -134,7 +134,7 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 | See rows of a genre's titles on home | person | no | no | no | built | [4.2.4](../chino/home.md#424-samsung-tv) |
 | Open a row's titles in full, from see all | person | built | built | built | no | [4.6.2](../chino/home.md#462-the-rows), [5.7.3](../chino/browse.md#573-where-the-view-starts) |
 | See how much is left of a title or an episode begun | person | partial | partial | partial | no | [4.6.2](../chino/home.md#462-the-rows), [6.7.2](../chino/title-actions.md#672-the-episode-row) |
-| Show new and changed titles without a reload | system | built | no | no | no | — |
+| Show new and changed titles without a reload | system | built | no | no | no | [4.6.3](../chino/home.md#463-when-the-library-changes) |
 
 - Start a featured title, or open it, from the hero: web and phone pick titles with a trailer, the TVs movies rated 7 or more; the phone has no hero when no title has a trailer
 - Watch the featured title's trailer from the hero: one the server holds plays in the player; one only online opens outside the app
@@ -157,10 +157,10 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 | `see-next-up` | 4.C10, 4.C11 | — | `chino-api GET /api/v1/me/continue-watching` | — |
 | `see-new-titles` | 4.C10, 4.C19, 4.C20, 4.C21, 4.C22 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies`, `katalog-api GET /series` | `home-row-size` |
 | `see-top-rated` | 4.C10 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies` | `home-row-size`, `top-rated-floor` |
-| `see-genre-rows` | 4.C12 | build | `chino-api GET /api/v1/items` | `genre-rows` |
+| `see-genre-rows` | 4.C12 | build, the rest ruled out | `chino-api GET /api/v1/items` | `genre-rows` |
 | `open-row-in-full` | 4.C13, 4.C14, 4.C15 | build | — | — |
 | `see-time-left` | 4.C11, 6.C18 | build | `chino-api GET /api/v1/items/{id}/progress`, `chino-api GET /api/v1/me/continue-watching` | `resume-floor` |
-| `refresh-on-library-change` | — | later | `chino-api GET /api/v1/events` | — |
+| `refresh-on-library-change` | 4.C23 | build, the rest later | `chino-api GET /api/v1/events` | — |
 
 ## Movies and shows
 
@@ -244,7 +244,7 @@ A movie's or a show's page: what it is, its seasons and episodes, its extras, wh
 | `play-trailer` | 6.C7, 6.C9 | — | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/extras/*`, `katalog-api GET /api/v1/extras/{extraId}/playback` and 9 more | — |
 | `browse-episodes` | 6.C15, 6.C16, 6.C18, 6.C19, 6.C20, 6.C25 | build | `chino-api GET /api/v1/series/{id}/episodes`, `katalog-api GET /series/{id}/episodes` | — |
 | `open-episode-in-show` | 6.C21, 6.C22, 8.C12 | build | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/series/{id}/episodes` | — |
-| `see-analyzed-parts` | 6.C14 | build | `chino-api GET /api/v1/items/{id}`, `katalog-api GET /items/{id}` | — |
+| `see-analyzed-parts` | 6.C14 | build, the rest ruled out | `chino-api GET /api/v1/items/{id}`, `katalog-api GET /items/{id}` | — |
 | `see-similar-titles` | 6.C17 | — | `chino-api GET /api/v1/items/{id}/similar`, `katalog-api GET /items/{id}/similar` | `similar-size` |
 | `like-title` | 6.C9 | build | `chino-api PUT /api/v1/me/likes/{id}`, `chino-api DELETE /api/v1/me/likes/{id}`, `chino-api GET /api/v1/me/likes` | — |
 | `limit-to-age-cap` | 6.C24, 7.C10 | — | `katalog-api GET /api/v1/visible` | `unrated-for-capped` |
@@ -306,7 +306,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | `see-lists-by-kind` | 8.C18, 16.C25 | build | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
 | `put-title-in-lists` | 6.C8, 6.C9, 6.C10 | build | `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api DELETE /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api GET /api/v1/me/watchlists/memberships` | — |
 | `create-list` | 8.C4, 8.C5, 8.C17 | — | `chino-api POST /api/v1/me/watchlists` | `list-name-length`, `lists-per-account` |
-| `create-list-from-title` | 6.C10 | build | `chino-api POST /api/v1/me/watchlists`, `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}` | `list-name-length`, `lists-per-account` |
+| `create-list-from-title` | 6.C10, 6.C9 | build | `chino-api POST /api/v1/me/watchlists`, `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}` | `list-name-length`, `lists-per-account` |
 | `rename-list` | 8.C5, 8.C6, 8.C7, 8.C9, 8.C17 | — | `chino-api PATCH /api/v1/me/watchlists/{listId}` | `list-name-length` |
 | `delete-list` | 8.C8, 8.C9 | build | `chino-api DELETE /api/v1/me/watchlists/{listId}` | — |
 | `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 8.C13 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |

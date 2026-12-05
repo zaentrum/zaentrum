@@ -1,6 +1,6 @@
 key,scope,status,why
 find-tv-app,later,approved,Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised
-refresh-on-library-change,later,approved,"the web follows the catalog's changes as they happen; a phone or a TV asks again when a screen opens, which is enough there"
+refresh-on-library-change,later,approved,"a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23)"
 choose-cut,later,approved,"a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side"
 watch-together,later,approved,a feature with a design of its own; nothing else waits for it
 show-dvb-subtitles,later,approved,"they come with recordings of broadcasts, so they wait for live channels"
@@ -57,3 +57,5 @@ find-server-on-network,out,approved,the Samsung TV: a web app there can't look f
 update-operator,out,approved,"in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster"
 rebuild-catalog-from-library,later,approved,the records the files carry leave out the age rating and what a hand locked; a rebuild from them comes once they are complete
 match-catalog-to-library,later,approved,it follows the rebuild of the catalog from the library's files
+see-genre-rows,out,approved,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
+see-analyzed-parts,out,approved,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
