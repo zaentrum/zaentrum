@@ -668,7 +668,7 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | approved |
 | [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
-| [H.C21](../portal/home.md#changes) | The design system 0.6.0, one copy for the shell and its consoles | Web, Docs | approved |
+| [H.C21](../portal/home.md#changes) | The design system 0.6.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
 | [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | proposed |
 
 ## Reaching it at home
