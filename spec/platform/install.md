@@ -231,7 +231,10 @@ time:
   ready, the operator runs the platform's own check as a Job: the published
   routes, the issuer, a sign-in as a test account, and reads of the platform
   as its web apps make them, among them the master playlist of one packaged
-  title. The result is in `status.verification`. It is a reading. It never
+  title. The list of packaged titles can lag behind the packages, so where a
+  title on it answers 404 the check tries the next, three at most: one that
+  answers after a 404 passes with a warning, and three 404s fail it. The
+  result is in `status.verification`. It is a reading. It never
   moves the platform's phase, it is not tried again by itself, and nothing
   undoes an update whose check failed.
 - **The operator itself, in a cluster,** is updated outside the platform: by
@@ -257,8 +260,10 @@ time:
   is copied too, k3s applies it again, in the manner of `kubectl apply`, and
   puts back what the file says: the image's README names the host an admin
   had changed.
-- **Nothing is signed.** No workflow signs an image, and the operator's
-  repository builds its images with the build's record switched off.
+- **Signed, and checked by nothing that updates.** Every image of a release
+  is signed, with the record of its build and the list of what it holds
+  ([releases one can trust](./trust.md)); nothing that updates the platform
+  checks a signature before it starts a new version.
 
 ### Settings that do nothing, and what the documentation leaves out
 

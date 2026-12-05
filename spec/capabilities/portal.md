@@ -218,7 +218,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
 - Measure each volume's size and free space, every hour and on request: the status says nothing of how full a volume is
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
-- Refuse an update whose image the project did not sign: holds once releases are signed
+- Refuse an update whose image the project did not sign: releases are signed from v0.6.4 on; nothing that updates the platform checks a signature yet: the updater is I.C16
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

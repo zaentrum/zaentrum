@@ -51,7 +51,10 @@ repositories.
   build's record and a list of what the image holds; the operator's workflows
   no longer switch the record off. [Releases](../../docs/releases.md) says in
   one command each how to check a signature and read the record and the list.
-  The four scaffolds of the later products build images that are not signed.
+  The four scaffolds of the later products build images that are not signed,
+  and so does the subtitler, which no release holds: its workflow pushes its
+  image from the main branch and from a tag without a signature, a record of
+  its build or a list of what it holds.
 - **What the apps call.** The web, the Samsung TV app, the portal and the
   catalog console load their two typefaces from a public font service, in
   their page's head. The phone and Android TV apps fetch an avatar from an
