@@ -69,6 +69,7 @@ flowchart LR
   p_open_product["What an open product owes"]
   p_descriptor_v2["The capability descriptor's version 2"]
   p_admin_commands["Everything an admin does, also from a terminal"]
+  p_running_commands["Backups and storage, also from a terminal"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -138,6 +139,8 @@ flowchart LR
   p_groundwork --> p_open_product
   p_groundwork --> p_descriptor_v2
   p_descriptor_v2 --> p_admin_commands
+  p_running --> p_running_commands
+  p_descriptor_v2 --> p_running_commands
 ```
 <!-- end: order -->
 
@@ -169,7 +172,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 18 | 0 | 12 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 22 | 0 | 22 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 13 | 8 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 20 | 0 | 12 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 14 | 0 | 14 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -180,6 +183,7 @@ flowchart LR
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 7 | 0 | 7 | 0 | 0 |
+| 37 | [Backups and storage, also from a terminal](#backups-and-storage-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 1 | 0 | 1 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -717,7 +721,7 @@ Images for both processors, encoders for Intel and AMD chips, the smallest machi
 
 ## Running the platform: mail, alerts, backups, storage
 
-Mail through a server the admin names, alerts to the admins, backups and restores from the portal and the command line, and how much room the library takes. After: [Groundwork in every repository](#groundwork-in-every-repository).
+Mail through a server the admin names, alerts to the admins, backups and restores from the portal, and how much room the library takes. After: [Groundwork in every repository](#groundwork-in-every-repository).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -738,7 +742,6 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | approved |
 | [R.C15](../portal/operations.md#changes) | The backups page | Portal | approved |
 | [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal | approved |
-| [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI | approved |
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
@@ -895,4 +898,12 @@ Each service declares what an admin does as commands in its capability descripto
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
 | [R.C24](../portal/operations.md#changes) | Mail and the database from the CLI | CLI, Server | approved |
+
+## Backups and storage, also from a terminal
+
+portal-api declares the backups and storage as commands of zae on the descriptor's version 2; a restore stays compiled into zae, as it goes on while the platform is down (ADR-0025). After: [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
 <!-- end: by-package -->

@@ -984,24 +984,25 @@ resource alone.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it |
+| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it |
 | `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup` |
-| `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202, or 409 with the reason |
-| `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 |
+| `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202 with `request`, the value it set, or 409 with the reason |
+| `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
 | `POST /api/portal/backups/{name}/restore` | takes `confirm`, the platform's name as typed, and `anyVersion` (true or false); sets the restore's annotations; 202 with the request's value; 400 when the name is not the platform's; 404 for a set the claim does not hold; 409 while a restore runs or when the version rule refuses it |
 
-All are for admins. The CLI has the same:
+All are for admins. portal-api declares them as commands of `zae`, named
+`portal`, in its descriptor of version 2
+([commands from a terminal](#commands-from-a-terminal)):
 
-| Command | Does |
-|---|---|
-| `zae backup list [--look] [--json] [--setup-code CODE]` | the summary and the table; `--look` has the claim read first |
-| `zae backup now [--wait]` | a backup now; `--wait` follows it to its end |
-| `zae backup set [--on\|--off] [--schedule CRON] [--keep N] [--claim NAME]` | the settings |
-| `zae backup restore <name> [--claim NAME] [--any-version] [--yes] [--wait] [--timeout 30m] [--setup-code CODE]` | a restore (section Restoring) |
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal backups` | the summary and the table, the newest first: name, made, size, version, state, and whether it can be restored here | `GET /api/portal/backups` |
+| `zae portal backups look` | has the operator read what the claim holds; `--wait` waits for the reading, 2 minutes at most, until `claim.request` is the answer's `request`, and prints the table | `POST /api/portal/backups/look` |
+| `zae portal backups now` | a backup now; `--wait` follows it to its end, until `request` is the answer's `request`, and fails where `state` is then `failed` | `POST /api/portal/backups` |
+| `zae portal backups set` | changes what it is given: `--enabled`, `--schedule`, a cron schedule, `--keep`, from 1 to 365, and `--claim`, empty for the platform's own; asks first | `PATCH /api/portal/backups` |
 
-With `--setup-code`, `list --look` and `restore` use the first-run page's
-routes (section Moving to another machine), for an install nobody has an
-account on yet.
+A restore is the one command for backups that stays compiled into `zae`:
+`zae backup restore`, as the section Restoring, From the CLI, has it.
 
 ## Restoring
 
@@ -1104,12 +1105,29 @@ ended under **the last restore**.
 
 ### From the CLI
 
-`zae backup restore <name>` shows the same sentences and asks for the
-platform's name, unless `--yes` is given. With `--wait` it follows the
-restore: it prints one line while the platform is down, and when portal-api
-answers again it prints the result. Where its own sign-in is gone with the
-restore it says so, asks to sign in again, and ends with the exit code for
-“could not find out”.
+`zae backup restore <name> [--any-version] [--yes] [--wait] [--timeout 30m]`
+is compiled into `zae`, and no service declares it: a restore stops
+portal-api, which declares every other command and answers the CLI, and the
+identity provider, so the command has to go on while nothing answers, and to
+say afterwards whether its own sign-in went with the restore.
+
+- It reads the set and the platform's name from `GET /api/portal/backups`,
+  shows the same sentences as the portal's dialog and asks for the platform's
+  name to be typed, unless `--yes` is given; then it calls
+  `POST /api/portal/backups/{name}/restore`.
+- With `--wait` it follows the restore: it prints one line while the platform
+  is down, asks every 10 seconds, and when portal-api answers again it prints
+  the result, 30 minutes at most or as long as `--timeout` says. Where its own
+  sign-in is gone with the restore it says so, asks to sign in again, and ends
+  with the exit code for “could not find out”.
+- **On the first run**, once R.C17 is built, nobody has an account yet:
+  `zae backup restore --setup-code [--claim NAME]` asks for the setup code
+  without echo, or reads it with `--setup-code-file FILE` or
+  `--setup-code-stdin`, never from the command line. Without a set's name it
+  lists the sets the claim holds, as `POST /api/portal/first-run/backups`
+  answers them once it has looked; with one it restores it with
+  `POST /api/portal/first-run/restore`. Both ask with the one code, which the
+  first-run page's tries count.
 
 ### What a restore leaves as it is
 
@@ -1145,7 +1163,8 @@ sequenceDiagram
    machine, with its own generated Secrets.
 3. **The sets come along.** Either the new install is pointed at the claim
    that holds them (**claim** on the first-run page and in the backups'
-   settings, `--claim` on the CLI, `spec.backup.claimName`), or the sets'
+   settings, `--claim` of `zae portal backups set` and of
+   `zae backup restore --setup-code`, `spec.backup.claimName`), or the sets'
    directories are copied into the new install's own claim. On one machine
    `zae machine restore` copies them from a folder.
 4. **The first run offers it**: the first-run page, before anybody has an
@@ -1328,10 +1347,17 @@ its page in the catalog console. **show more** adds 50.
 | Route | Does |
 |---|---|
 | `GET /api/portal/storage` | `volumes[]` as `status.storage.volumes[]` has them, joined by disk; `databases[]`; `library` (`packagesBytes`, `originalsBytes`, `extrasBytes`, `titles`) and `largest[]`, asked of the catalog's writer with the admin's own sign-in, and `otherBytes`, which portal-api works out and never lets fall below 0; `libraryError`, a sentence, when the catalog did not answer. It takes `limit` and `offset` for the titles |
-| `POST /api/portal/storage/measure` | sets `zaentrum.io/storage-request`; 202 |
+| `POST /api/portal/storage/measure` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
 
-Both are for admins. `zae storage [--json]` prints the volumes, the
-library's four rows, the databases and the 10 largest titles.
+`GET /api/portal/storage` also answers `request`, the measuring answered
+last, as `status.storage.request` has it. Both are for admins. portal-api
+declares them as commands of `zae`
+([commands from a terminal](#commands-from-a-terminal)):
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal storage` | the volumes, the library's four rows, the databases and the 10 largest titles; `--limit` and `--all` for more titles | `GET /api/portal/storage` |
+| `zae portal storage measure` | has the operator measure at once; `--wait` waits for it, 2 minutes at most, until `request` is the answer's, and prints what `zae portal storage` prints | `POST /api/portal/storage/measure` |
 
 ## Commands from a terminal
 
@@ -1340,8 +1366,8 @@ too ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
 `zae` doesn't learn these commands one by one: each service with an admin's
 actions declares them in its capability descriptor, as an addon does
 ([the CLI](../../docs/extending/cli.md)), and `zae` runs what the instance
-declares. portal-api declares the registry, people, mail and the database,
-named `portal`; katalog-manager the catalog's titles, rules, processing and
+declares. portal-api declares the registry, people, mail, backups, storage
+and the database, named `portal`; katalog-manager the catalog's titles, rules, processing and
 settings, named `catalog`. An addon's commands come and go with the addon.
 
 What has to run where no instance answers for it stays compiled into `zae`,
@@ -1355,6 +1381,7 @@ each for its reason:
 | `zae debug` | a part's logs, the event bus and the support bundle are read when something is wrong, when a service may not be able to declare anything |
 | `zae addon` | installing is how an addon reaches the instance, so no addon can declare the command that installs it |
 | `zae machine` ([installing and updating](../platform/install.md), I.C9; R.C19) | it runs on the machine itself, through the container: before there is an instance, and while it is replaced |
+| `zae backup restore` (R.C18) | a restore stops portal-api, which declares every other command, and the identity provider: the command goes on while nothing answers, and says when the platform is back and whether its sign-in went with the restore; on the first run nobody has an account to sign in with |
 
 ### What a service declares
 
@@ -1579,7 +1606,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C15 | The backups page | Portal | no page shows a backup | sections Backups, The backups page, and Restoring, From the portal: the tile backups in the settings group and the page at `/portal/backups`, with the summary, the warnings, **back up now**, **settings**, **look again**, the table of the backups with **restore**, the restore's dialog with the platform's name typed, the page while the platform restores, and the last restore | approved |
 | R.C16 | The setup checklist offers a restore | Portal | the first-run checklist has five steps and no way to bring a platform over | section Moving to another machine, The first run: the checklist ends with the line “Moving from another machine?” and **restore from a backup**, which opens the backups page | approved |
 | R.C17 | The first-run page offers a restore | Server, Portal | the first page a browser opens is the sign-in page; nothing can be restored before somebody has signed in | once I.C13 and I.C14 of [Installing and updating](../platform/install.md) are built: section Moving to another machine, The first run: portal-api serves `POST /api/portal/first-run/backups` and `POST /api/portal/first-run/restore`, without a sign-in, the setup code counted and locked with the first-run page's own tries; the first-run page gets the line, **restore from a backup**, the second form with **setup code**, **claim** and **look for backups**, the list of the sets and the restore's dialog | approved |
-| R.C18 | Backups and storage from the CLI | CLI | `zae` has no command for backups or for storage | sections Backups, The backups' interface, Restoring, From the CLI, and Storage: `zae backup list`, `zae backup now`, `zae backup set`, `zae backup restore` and `zae storage`, each through portal-api's routes, with `--json` on the two that list and, once R.C17 is built, `--setup-code` on `list` and `restore`; their words and exit codes as the sections States and Words have them | approved |
+| R.C18 | Backups and storage from the CLI | CLI, Server | `zae` has no command for backups or for storage | sections Backups, The backups' interface, Restoring, From the CLI, and Storage, The storage interface: portal-api declares `zae portal backups`, `backups look`, `backups now`, `backups set`, `storage` and `storage measure` in its descriptor of version 2 (R.C23), `--wait` following a request until its answer, for which the routes answer the requests they set and answered (`request`); `zae backup restore` stays compiled into the CLI, as a restore stops portal-api and the identity provider and the command goes on while nothing answers: signed in, and, once R.C17 is built, on the first run with the setup code, where it lists the sets and restores one; their words and exit codes as the sections States and Words have them | approved |
 | R.C19 | Sets onto and off one machine | CLI | on a one-machine install the sets are copied off the machine, and onto a new one, with the container runtime's own commands, as the image's README shows | once I.C9 of [Installing and updating](../platform/install.md) is built: section Moving to another machine, On one machine: `zae machine backup <folder>` and `zae machine restore <folder>`, on the machine itself, through the container, with no sign-in | approved |
 | R.C20 | The catalog adds up what the library takes | Server | the catalog keeps each title's and each extra's sizes; no query adds up the library, and titles are ordered by size in the rules report alone | katalog-manager: section Storage, The library: the query `libraryStorage`, for admins, with the sums of the packages, of the originals kept and of the extras, and the movies and shows ordered by what they take, a show as one row | approved |
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
@@ -1701,6 +1728,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | `zae machine backup`, nothing new | says so; exit code 0 |
 | `zae machine restore`, no set in the folder | the sentence; nothing is changed; exit code 1 |
 | `zae machine restore`, the platform did not come back in 30 minutes | says so, and names `zae machine status`; exit code 1 |
+| `zae backup restore --setup-code`, a wrong code, or too many | the first-run page's words and its count of tries; nothing is changed; exit code 1 |
+| `zae backup restore --setup-code`, the first-run page is not open | the first-run page is closed, as the platform has an admin: sign in and restore as an admin; exit code 3 |
 | A declared command that asks, with no terminal and no `--yes` | the line that asks for `--yes`; nothing is sent; exit code 2 |
 | A declared command's question, answered no | “nothing changed”; nothing is sent; exit code 1, as for `zae platform` and `zae addon` |
 | The instance declares a command in a newer version of the descriptor | the line for a newer schema; exit code 6 |
@@ -1929,11 +1958,13 @@ words it. No line holds an address, a title or a text.
 
 | Command | Text |
 |---|---|
-| `zae backup list` | “backups of {name} · {schedule} · the newest {n} kept · claim {claim}, {free} free” · the columns “MADE”, “SIZE”, “VERSION”, “STATE” · “last backup: {name}, {age} ago” · “no backup yet: the first runs at {time}” · “backups are off” |
-| `zae backup now` | “a backup was asked for” · “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
-| `zae backup set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}” |
-| `zae backup restore` | “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae backup list to see how it went.” |
-| `zae storage` | the columns “VOLUME”, “SIZE”, “USED”, “FREE”, “MEASURED” · “library: packages {size} · originals kept {size} · extras {size} · everything else {size}” · “databases: catalog {size} · apps {size} · identity {size} · portal {size}” · the columns “TITLE”, “KIND”, “TOTAL” |
+| `zae portal backups` | “backups of {name} · {schedule} · the newest {n} kept · claim {claim}, {free} free” · the columns “MADE”, “SIZE”, “VERSION”, “STATE” · “last backup: {name}, {age} ago” · “no backup yet: the first runs at {time}” · “backups are off” |
+| `zae portal backups now` | “a backup was asked for” · “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
+| `zae portal backups set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}” |
+| `zae backup restore` | “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae portal backups to see how it went.” · on the first run: “setup code (not shown):” · “looking for backups on {claim}…” · the table of `zae portal backups` · “no backup on {claim}: copy the old platform's backups into it, then run this again” |
+| `zae portal backups look` | “the claim {claim} is being read” · then the table of `zae portal backups` |
+| `zae portal storage measure` | “the volumes are being measured” · then what `zae portal storage` prints |
+| `zae portal storage` | the columns “VOLUME”, “SIZE”, “USED”, “FREE”, “MEASURED” · “library: packages {size} · originals kept {size} · extras {size} · everything else {size}” · “databases: catalog {size} · apps {size} · identity {size} · portal {size}” · the columns “TITLE”, “KIND”, “TOTAL” |
 | `zae machine backup` | “a backup was made: {name}, {size}” · “copied {n} backups to {folder}” · “nothing new to copy” · “{folder} is not a folder this command can write” |
 | `zae machine restore` | “copied {n} backups from {folder}” · “no backup in {folder}” · the question of `zae backup restore` · “restored from {name}” · “the platform answers at {address}” · “The platform did not come back in 30 minutes. Run zae machine status.” |
 | An older platform | “This platform does not offer this command yet. Update it.” |
