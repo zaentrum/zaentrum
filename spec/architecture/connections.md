@@ -65,15 +65,15 @@ events on the bus, and the stores. Each is a row of
 
 | Topic, after the prefix | Published by | Consumed by |
 |---|---|---|
-| `catalog.extra.packaged` | `katalog-manager` | `chino-api` |
+| `catalog.extra.packaged` | `katalog-manager` | `chino-api`, `katalog-manager` |
 | `catalog.extra.queued` | `katalog-manager` | `transcoder` |
 | `catalog.extra.transcoded` | `transcoder` | `packager` |
-| `catalog.item.analyzed` | `analyzer` | `chino-api`, `transcoder` |
+| `catalog.item.analyzed` | `analyzer`, `katalog-manager` | `chino-api`, `katalog-manager`, `transcoder` |
 | `catalog.item.discovered` | `katalog-manager` | `chino-api`, `katalog-manager` |
-| `catalog.item.enriched` | `katalog-manager` | `analyzer`, `chino-api` |
-| `catalog.item.packaged` | `katalog-manager` | `chino-api` |
-| `catalog.item.removed` | `katalog-manager` | `chino-api` |
-| `catalog.item.transcoded` | `transcoder` | `chino-api`, `packager` |
+| `catalog.item.enriched` | `katalog-manager` | `analyzer`, `chino-api`, `katalog-manager` |
+| `catalog.item.packaged` | `katalog-manager` | `chino-api`, `katalog-manager` |
+| `catalog.item.removed` | `katalog-manager` | `chino-api`, `katalog-manager` |
+| `catalog.item.transcoded` | `katalog-manager`, `transcoder` | `chino-api`, `katalog-manager`, `packager` |
 | `processing.task.*` | `katalog-ingest` | — |
 
 `portal-api` reads every topic.
