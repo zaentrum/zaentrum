@@ -97,7 +97,11 @@ the reason by its kind, “Can't reach the sign-in service.”, “The sign-in
 service didn't accept the request.” or “The sign-in didn't finish.”, then
 **sign in again** and **home**, and the error's own text under **details**. A
 sign-in renews itself before it runs out and when the tab is shown again,
-without a screen. The avatar is the picture the sign-in gives the account, or
+without a screen. A tab stays with the account it was loaded for: when another
+tab of the same browser signs in as another account, it forgets what it kept
+for its own, the stream pass and the hero's titles, and loads anew at home,
+and meanwhile it writes nothing, no watch position and no watched mark, under
+an account other than the one it was loaded for. The avatar is the picture the sign-in gives the account, or
 else the initials, the first letters of the first two words of the name, in
 capitals, blue on a grey square.
 
@@ -156,7 +160,10 @@ from an outside service by a hash of it and shows it over the initials.
 
 **Where it opens.** Without a server, on connect to a server; without an
 account, on sign in; with two accounts or more, on who's watching, every time it
-starts; with one, on home. It asks the server nothing as it starts.
+starts; with one, on home. It asks the server nothing as it starts. Brought
+back after 30 minutes or more in the background, it opens on home with nothing
+to go back to, unless it was on connect to a server, sign in or who's
+watching; after less, it is where it was.
 
 **Connect to a server** has the phone app's words in lowercase headings and
 buttons: “connect to your server”, “Enter the address of your Chino server.”,
