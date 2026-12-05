@@ -132,9 +132,10 @@ anew, with new cards.
 
 While zap loads, a spinner turns alone. When neither the movies nor the shows
 could be loaded, zap says “couldn't load the movies and shows” with the reason
-and **try again**, and when there is nothing to play, “nothing to zap yet”
-with “Zap plays the movies and shows you haven't watched yet.”, both as the
-target has them.
+and **try again**, as the target has it, and when there is nothing to play,
+“nothing to zap yet” with “Zap plays the movies and shows you haven't watched
+yet.”, under zap's lightning in blue where the target has the design system's
+drawing for nothing yet.
 
 ### 10.2.2 The phone app
 
@@ -257,14 +258,19 @@ ready-made qualities, so it starts at once.
 | The first card | from its own lists, 35% of the way in | the same title each session, 35% of the way in | the same as the phone app | random |
 | The cards ahead | the next three cards load their start while a card plays, so the next one starts at once | Android: the same; iOS: — | the same | — |
 | Learning | saving 2, watching 1.5, to the end 1, 8 s or more 0.5, 2 to 8 s −0.3, under 2 s −1; the pick by kind alone | the same | the same | none |
+| What it tells the server | to `POST /api/v1/play/events`, every 30 s and on leaving: zap_session_start and zap_session_end; zap_impression, with the card's kind and genres; zap_skip_fast, zap_skip or zap_dwell, by how long the card stayed; zap_complete, zap_expand on watch, zap_save | the same events | the same events | nothing |
 | Until the first frame | the backdrop, “TUNING…” pulsing; the light in 0.7 s | the backdrop, fading out over 0.35 s; the light in 0.6 s | the backdrop | the poster, “TUNING…” pulsing |
 | A clip that can't play | the card stays, “TUNING…” pulsing on | the card keeps its backdrop | skipped, at most six in a row | meant to be skipped; stays on “TUNING…” |
 | Subtitles | none, forced ones too | the player's defaults | none, forced ones too | none |
 | Watch, and back | a new page at the second reached; back loads zap anew | the player at the second reached; back starts a new session | the player at the second reached; back to the same channel | the player at the second reached; back starts zap anew |
 | Loading | a spinner alone | a spinner, “Tuning in…” | “Loading…” | “Tuning in…” |
 | Couldn't load | “couldn't load the movies and shows”, the reason, try again | “Nothing to zap right now” | “Nothing left to zap. Come back later.” | the same as Android TV |
-| Nothing to zap | “nothing to zap yet”, “Zap plays the movies and shows you haven't watched yet.” | “Nothing to zap right now” | “Nothing left to zap. Come back later.” | the same as Android TV |
+| Nothing to zap | “nothing to zap yet”, “Zap plays the movies and shows you haven't watched yet.”, under zap's lightning in blue | “Nothing to zap right now” | “Nothing left to zap. Come back later.” | the same as Android TV |
 | No connection | — | the tab stays, “Nothing to zap right now” | — | — |
+
+The server's ready pool (`GET /api/v1/play/zap-feed`) leaves out the cards
+whose titles the account's rating cap doesn't allow, as the lists of movies and
+shows do ([people](../portal/people.md#the-rating-cap-the-one-right)).
 
 ## 10.3 Zap on a computer
 
