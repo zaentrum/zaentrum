@@ -1387,8 +1387,7 @@ actions declares them in its capability descriptor, as an addon does
 declares. portal-api declares the registry, people, mail, alerts, backups,
 storage and the database, named `portal`; katalog-manager the catalog's
 titles, rules, processing, settings, collections, libraries and scans, named
-`catalog`. An addon's commands
-come and go with the addon.
+`catalog`. An addon's commands come and go with the addon.
 
 What has to run where no instance answers for it stays compiled into `zae`,
 each for its reason:
@@ -1467,8 +1466,8 @@ an addon's `setup.path` ([the CLI](../../docs/extending/cli.md#components-and-se
 it starts with `/`; it has no `//`, no `.` or `..` segment, spelled out or
 percent-encoded (`%2e`, `%2e%2e`, `.%2e`), no `\` and no encoded `/` or `\`;
 it names no scheme or host; it has no `#` fragment, no space and no control
-character. A query is allowed. A placeholder `{name}` stands for a whole
-segment. The rule holds for a platform service's paths under its `base` as
+character. A query is allowed. A placeholder `{name}` is filled inside one
+segment, never across a `/`. The rule holds for a platform service's paths under its `base` as
 for an addon's under the app proxy, so that a path never leaves the service
 it is declared for, whatever a proxy in front of the platform does with dot
 segments. A placeholder's value is held to it too: `zae` refuses a value that
@@ -1536,8 +1535,9 @@ descriptor's, and `zae` knows none of them.
   whole unit, “45 seconds”, “12 minutes”, “3 hours”, “2 days”. `date`: a time
   as the section Words writes one, “15 November 2026, 00:00”, in the time zone
   of the machine `zae` runs on. `count`: a whole number with a comma between
-  thousands, “1,204”, and of a list how many it holds. A value without a format is written as it comes; a list
-  of strings joined by “, ”; `null` as “—”.
+  thousands, “1,204”, and of a list how many it holds. A value without a
+  format is written as it comes; a list of strings joined by “, ”; `null` as
+  “—”.
 - **`values`**, on a column, a field or for a sentence's path, map a value of
   the answer to the words it is written as, `null` included:
   `{"true": "whole", "false": "incomplete"}`; a value they don't name is
@@ -1581,11 +1581,10 @@ descriptor's, and `zae` knows none of them.
   itself.
 - **It leaves a descriptor out of the document**, whole, and its log says which
   and why, where an addon's `service` is not its app's key; where one that is
-  not the platform's names a `base`; where it calls
-  itself `portal` or `catalog`, or by a word `zae` keeps for its own commands
-  (`login`, `logout`, `whoami`, `doctor`, `discover`, `require`, `addon`,
-  `platform`, `setup`, `debug`, `backup`, `library`, `machine`, `version`,
-  `help`); where
+  not the platform's names a `base`; where it calls itself `portal` or
+  `catalog`, or by a word `zae` keeps for its own commands (`login`,
+  `logout`, `whoami`, `doctor`, `discover`, `require`, `addon`, `platform`,
+  `setup`, `debug`, `backup`, `library`, `machine`, `version`, `help`); where
   an input takes the name of one of `zae`'s own flags (section How zae runs a
   declared command); where a `file` input or a `secret` one has a `default`;
   where a path breaks the rule of a path (section What a service declares);
@@ -1685,8 +1684,7 @@ descriptor's, and `zae` knows none of them.
   a table with its headings in capitals as in `zae`'s other tables, lines of
   a label and its value, sentences. Without an `output`, a list prints as a
   table, a column for each value of its first row, and one thing as lines of
-  a label and its value.
-  `--json` prints the service's answer as it came.
+  a label and its value. `--json` prints the service's answer as it came.
 - **Pages.** A list prints as many rows as its `page` declares, and after them
   the count of all where the service gives one, or that there are more where
   it gives none; `--limit` sets how many, and `--all` follows every page.
