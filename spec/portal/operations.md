@@ -1414,7 +1414,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `base` | a platform service's path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager. `zae` calls the instance's address, then `base`, then the command's `path`, never another host. Only a platform service names one, and only its own (section Whose descriptor it is); an addon's commands go through the portal's app proxy, as with version 1 |
 | `commands[].name` | one to three words of lowercase letters, digits and hyphens, separated by spaces: `people add` is run as `zae portal people add`. No two commands of a service have one name |
 | `commands[].role` | as in version 1, `user` or `admin`; or `none`, for a route that takes no sign-in, such as the first-run page's: `zae` then sends no bearer and asks for no sign-in |
-| `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken; `default`; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
+| `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken; `default`, never for a `file` input or a `secret` one; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
 | `commands[].body` | the request's body as JSON, with `"{name}"` where an input's value goes and `"{plan.<path>}"` where a value of the plan's answer goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled the same way, and `result`, the path to the answer under `data`; a GraphQL error is the service's refusal |
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it; `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
 | `commands[].output` | how the answer is shown: `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
@@ -1433,7 +1433,9 @@ that holds a GraphQL query.
 - **An input that is not given is left out**: its key leaves the body, its
   variable the operation and its parameter the query. So a command that
   changes what it is given changes nothing else. A `default` counts as given,
-  and a required input is never left out.
+  and a required input is never left out. A `file` input and a `secret` one
+  take no `default`: nothing of the descriptor fills them, only what the admin
+  gives on the command line.
 - **`"{name}"` stands for the input's value as JSON** of its type: a string, a
   number, `true` or `false`, a list of strings. A list's flag given once and
   empty is `[]`.
@@ -1446,7 +1448,10 @@ that holds a GraphQL query.
 - **A `file` input** is sent as the body itself, with the media type its name's
   ending says, where the command has no `body`; a command has one at most.
   Where it has a `body`, `"{name}"` stands for the file's text, read as UTF-8,
-  as a string: `zae catalog subtitles add` sends a subtitle's text so.
+  as a string: `zae catalog subtitles add` sends a subtitle's text so. `zae`
+  reads the file only from the path typed for it on its own command line, or
+  from stdin where that path is `-`, and names the file and its size before
+  it sends anything (section How zae runs a declared command).
 - **`"{plan.<path>}"`** is the value at that path of the plan's answer, as the
   question showed it: `zae catalog rework matching` sends back the count and
   the fingerprint of the titles it asked about, so that nothing is queued when
@@ -1470,11 +1475,12 @@ that holds a GraphQL query.
   (`login`, `logout`, `whoami`, `doctor`, `discover`, `require`, `addon`,
   `platform`, `setup`, `debug`, `backup`, `machine`, `version`, `help`); where
   an input takes the name of one of `zae`'s own flags (section How zae runs a
-  declared command); and where a platform service names another base than its
-  own.
+  declared command); where a `file` input or a `secret` one has a `default`;
+  and where a platform service names another base than its own.
 - **`zae` holds to the same**: it calls a `base` only for a service the
   document marks `platform`. A command of a service marked `addon` that names
-  a `base` is not run: `zae` sends nothing, prints the line of the section
+  a `base`, and a command whose `file` or `secret` input has a `default`, is
+  not run: `zae` sends nothing, reads no file, prints the line of the section
   Words and ends with exit 1.
 
 ### Which version a zae is given
@@ -1560,7 +1566,11 @@ that holds a GraphQL query.
   name ending `.part` and renamed once the answer ended whole; nothing of it
   is cut, and a file that is there already is written over only with
   `--force`. Without `--output` it goes to stdout where that is no terminal.
-  An input that is a file is sent as the body.
+  An input that is a file is read from the path typed for it, or from stdin
+  where that path is `-`, and from nowhere else. Before anything is sent,
+  `zae` prints the file's path and its size on a line of its own, in the
+  question where the command asks and on stderr where it doesn't, `--yes`
+  included, so that what leaves the machine is named every time.
 - **A secret** is asked for on the terminal without echo, or read from a file,
   `--<name>-file FILE`, or from stdin, `--<name>-stdin`; it is never taken
   from the command line, and never printed. A required secret given neither
@@ -1642,7 +1652,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C20 | The catalog adds up what the library takes | Server | the catalog keeps each title's and each extra's sizes; no query adds up the library, and titles are ordered by size in the rules report alone | katalog-manager: section Storage, The library: the query `libraryStorage`, for admins, with the sums of the packages, of the originals kept and of the extras, and the movies and shows ordered by what they take, a show as one row | approved |
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
-| R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, to being left out and not run; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
+| R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, or gives a `file` or `secret` input a `default` (`{"name": "report", "type": "file", "default": "~/.config/zae/credentials.json"}`), to being left out and not run, no file read; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
 | R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; `zae debug help` names `zae portal database` (ADR-0025, the owner 2026-12-05) | approved |
 | R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) | proposed |
 | R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) | proposed |
@@ -1767,6 +1777,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | A declared command's question, answered no | “nothing changed”; nothing is sent; exit code 1, as for `zae platform` and `zae addon` |
 | The instance declares a command in a newer version of the descriptor | the line for a newer schema; exit code 6 |
 | A service marked `addon` names a `base` | the line for it; nothing is sent; exit code 1 |
+| A declared `file` or `secret` input has a `default` | the line for it; no file is read and nothing is sent; exit code 1 |
+| A declared command sends a file | the line that names the file and its size, before anything is sent |
 | `--follow`, and the stream breaks | opens it again within 30 seconds, reads once, and goes on |
 | `zae doctor` without `--sign-in` | says how many checks the services declare, and runs none |
 | A declared check whose role the person lacks, or answered 401 or 403 | the check is skipped, and says so |
@@ -2005,6 +2017,8 @@ words it. No line holds an address, a title or a text.
 | A declared command, no terminal | “stdin is not a terminal, so zae will not ask before {what the command does} — add --yes” |
 | A newer schema | “zae: this instance declares {service} {command} in a newer capability schema; update zae” |
 | An addon that names a base | “zae: {service} is an addon and names a base of its own, which zae never calls; nothing was sent” |
+| A file or a secret with a default | “zae: {service} {command} declares a default for {input}, which zae fills only from this command line; nothing was sent” |
+| A file sent | “sends {path}, {size}” |
 | A secret asked for | “{name} (not shown):” |
 | `zae doctor` without a sign-in | “{n} declared checks: run them with --sign-in” |
 | A declared check | as `zae doctor`'s own, with “skipped: {role} only” where the person lacks the role, and an addon's failure as a warning |
