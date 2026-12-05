@@ -192,13 +192,13 @@ Nothing serves 62 of the 311 capabilities yet: no app or face has them, and no s
 |---|---|---|---|
 | HTTP routes | 307 | a capability |  |
 | GraphQL operations | 72 | a capability |  |
-| screens | 86 | a capability |  |
+| screens | 87 | a capability |  |
 | tabs | 24 | a capability |  |
 | CLI commands | 30 | a capability |  |
 | fields of the operator's resources | 100 | a setting |  |
-| environment variables | 290 | a setting |  |
+| environment variables | 293 | a setting |  |
 | the catalog's settings | 46 | a setting |  |
-| constants in the code | 922 | listed | 285 in a setting |
+| constants in the code | 983 | listed | 285 in a setting |
 
 From the main branch of 18 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 32, each listed as well.
 <!-- end: inventory -->

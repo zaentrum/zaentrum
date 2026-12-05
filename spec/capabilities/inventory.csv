@@ -31,6 +31,37 @@ command:zae:setup scan,command,zae,setup scan,,,internal/setup/setup.go:120
 command:zae:whoami,command,zae,whoami,,,main.go:99
 constant:analyzer:blackframe.MIN_BLACK_SECONDS,constant,analyzer,blackframe.MIN_BLACK_SECONDS,2.0,,src/analyzer/pipelines/blackframe.py:26
 constant:analyzer:blackframe.TAIL_FRACTION,constant,analyzer,blackframe.TAIL_FRACTION,0.15,,src/analyzer/pipelines/blackframe.py:28
+constant:analyzer:captions.AT_SLACK,constant,analyzer,captions.AT_SLACK,1e-3,,src/analyzer/pipelines/captions.py:205
+constant:analyzer:captions.BACK_SLACK_S,constant,analyzer,captions.BACK_SLACK_S,30.0,,src/analyzer/pipelines/captions.py:218
+constant:analyzer:captions.BITRATE_FACTOR,constant,analyzer,captions.BITRATE_FACTOR,10.0,,src/analyzer/pipelines/captions.py:238
+constant:analyzer:captions.END_MARGIN_S,constant,analyzer,captions.END_MARGIN_S,5.0,,src/analyzer/pipelines/captions.py:226
+constant:analyzer:captions.END_SLACK_S,constant,analyzer,captions.END_SLACK_S,0.5,,src/analyzer/pipelines/captions.py:233
+constant:analyzer:captions.INT_DIGITS,constant,analyzer,captions.INT_DIGITS,4300,,src/analyzer/pipelines/captions.py:185
+constant:analyzer:captions.KEY_SCAN_PACKETS,constant,analyzer,captions.KEY_SCAN_PACKETS,1200,,src/analyzer/pipelines/captions.py:154
+constant:analyzer:captions.LEAD_S,constant,analyzer,captions.LEAD_S,1.0,,src/analyzer/pipelines/captions.py:222
+constant:analyzer:captions.LIMIT_CPU_S,constant,analyzer,captions.LIMIT_CPU_S,600,,src/analyzer/pipelines/captions.py:167
+constant:analyzer:captions.MIN_RATE,constant,analyzer,captions.MIN_RATE,1,,src/analyzer/pipelines/captions.py:179
+constant:analyzer:captions.MIN_WINDOW_FRAMES,constant,analyzer,captions.MIN_WINDOW_FRAMES,24,,src/analyzer/pipelines/captions.py:229
+constant:analyzer:captions.NICE,constant,analyzer,captions.NICE,10,,src/analyzer/pipelines/captions.py:162
+constant:analyzer:captions.PACKETS,constant,analyzer,captions.PACKETS,48,,src/analyzer/pipelines/captions.py:150
+constant:analyzer:captions.PLACE_MARGIN_S,constant,analyzer,captions.PLACE_MARGIN_S,0.5,,src/analyzer/pipelines/captions.py:217
+constant:analyzer:captions.PLACE_SLACK_S,constant,analyzer,captions.PLACE_SLACK_S,10.0,,src/analyzer/pipelines/captions.py:216
+constant:analyzer:captions.REACH_MARGIN_S,constant,analyzer,captions.REACH_MARGIN_S,0.5,,src/analyzer/pipelines/captions.py:200
+constant:analyzer:captions.REACH_S,constant,analyzer,captions.REACH_S,1.0,,src/analyzer/pipelines/captions.py:223
+constant:analyzer:captions.READ_TIMEOUT_S,constant,analyzer,captions.READ_TIMEOUT_S,1800.0,,src/analyzer/pipelines/captions.py:160
+constant:analyzer:captions.RUN_TIMEOUT_S,constant,analyzer,captions.RUN_TIMEOUT_S,180.0,,src/analyzer/pipelines/captions.py:159
+constant:analyzer:captions.SCAN_PACKETS_MAX,constant,analyzer,captions.SCAN_PACKETS_MAX,1000,,src/analyzer/pipelines/captions.py:173
+constant:analyzer:captions.SUBTITLE_CODECS,constant,analyzer,captions.SUBTITLE_CODECS,(,,src/analyzer/pipelines/captions.py:274
+constant:analyzer:captions.TAIL_S,constant,analyzer,captions.TAIL_S,30.0,,src/analyzer/pipelines/captions.py:191
+constant:analyzer:captions.THREADS,constant,analyzer,captions.THREADS,1,,src/analyzer/pipelines/captions.py:165
+constant:analyzer:captions.WHOLE_LEADING_MAX,constant,analyzer,captions.WHOLE_LEADING_MAX,16,,src/analyzer/pipelines/captions.py:203
+constant:analyzer:captions_backfill.CLAIM_GAP_S,constant,analyzer,captions_backfill.CLAIM_GAP_S,1.0,,src/analyzer/captions_backfill.py:52
+constant:analyzer:captions_backfill.CLAIM_TIMEOUT_S,constant,analyzer,captions_backfill.CLAIM_TIMEOUT_S,60.0,,src/analyzer/captions_backfill.py:55
+constant:analyzer:captions_backfill.MIN_READ_S,constant,analyzer,captions_backfill.MIN_READ_S,10.0,,src/analyzer/captions_backfill.py:58
+constant:analyzer:captions_backfill.NO_BACKFILL_WAIT_S,constant,analyzer,captions_backfill.NO_BACKFILL_WAIT_S,600.0,,src/analyzer/captions_backfill.py:50
+constant:analyzer:captions_backfill.REFUSED,constant,analyzer,captions_backfill.REFUSED,400,,src/analyzer/captions_backfill.py:62
+constant:analyzer:captions_backfill.REFUSED_KEPT,constant,analyzer,captions_backfill.REFUSED_KEPT,256,,src/analyzer/captions_backfill.py:68
+constant:analyzer:captions_backfill.UNKEPT,constant,analyzer,captions_backfill.UNKEPT,500,,src/analyzer/captions_backfill.py:67
 constant:analyzer:chapter_backfill.CLAIM_GAP_S,constant,analyzer,chapter_backfill.CLAIM_GAP_S,1.0,,src/analyzer/chapter_backfill.py:46
 constant:analyzer:chapter_backfill.CLAIM_TIMEOUT_S,constant,analyzer,chapter_backfill.CLAIM_TIMEOUT_S,60.0,,src/analyzer/chapter_backfill.py:49
 constant:analyzer:chapter_backfill.MIN_READ_S,constant,analyzer,chapter_backfill.MIN_READ_S,10.0,,src/analyzer/chapter_backfill.py:52
@@ -57,7 +88,7 @@ constant:analyzer:fuser.AGREEMENT_BONUS,constant,analyzer,fuser.AGREEMENT_BONUS,
 constant:analyzer:fuser.MAX_RUNTIME_SHARE,constant,analyzer,fuser.MAX_RUNTIME_SHARE,0.25,,src/analyzer/pipelines/fuser.py:68
 constant:analyzer:fuser.NEAR_START_MS,constant,analyzer,fuser.NEAR_START_MS,10_000,,src/analyzer/pipelines/fuser.py:75
 constant:analyzer:kafka.MAX_POLL_INTERVAL_MS,constant,analyzer,kafka.MAX_POLL_INTERVAL_MS,24 * 60 * 60 * 1000,,src/analyzer/kafka.py:55
-constant:analyzer:katalog.TOKEN_REFRESH_LEAD_SECONDS,constant,analyzer,katalog.TOKEN_REFRESH_LEAD_SECONDS,30,,src/analyzer/katalog.py:24
+constant:analyzer:katalog.TOKEN_REFRESH_LEAD_SECONDS,constant,analyzer,katalog.TOKEN_REFRESH_LEAD_SECONDS,30,,src/analyzer/katalog.py:30
 constant:analyzer:measure.MAX_SECONDS,constant,analyzer,measure.MAX_SECONDS,3600.0,,src/analyzer/pipelines/picture/measure.py:26
 constant:analyzer:measure.POLL_S,constant,analyzer,measure.POLL_S,0.2,,src/analyzer/pipelines/picture/measure.py:28
 constant:analyzer:packager.MANIFEST_VERSION,constant,analyzer,packager.MANIFEST_VERSION,1,,src/analyzer/packager.py:93
@@ -176,7 +207,7 @@ constant:chino-androidtv:SupSubtitles.SUP_HEADER,constant,chino-androidtv,SupSub
 constant:chino-androidtv:SupSubtitles.WINDOW,constant,chino-androidtv,SupSubtitles.WINDOW,64 * 1024,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/SupSubtitles.kt:280
 constant:chino-androidtv:Theme.UI_SCALE,constant,chino-androidtv,Theme.UI_SCALE,0.75f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Theme.kt:32
 constant:chino-androidtv:Toast.TOAST_MS,constant,chino-androidtv,Toast.TOAST_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Toast.kt:20
-constant:chino-androidtv:TokenManager.REFRESH_SLACK_MS,constant,chino-androidtv,TokenManager.REFRESH_SLACK_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/auth/TokenManager.kt:131
+constant:chino-androidtv:TokenManager.REFRESH_SLACK_MS,constant,chino-androidtv,TokenManager.REFRESH_SLACK_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/auth/TokenManager.kt:157
 constant:chino-androidtv:WatchlistViewModel.HUB_SHELF_CAP,constant,chino-androidtv,WatchlistViewModel.HUB_SHELF_CAP,12,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/watchlist/WatchlistViewModel.kt:29
 constant:chino-androidtv:ZapFeed.EPSILON,constant,chino-androidtv,ZapFeed.EPSILON,0.6,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapFeed.kt:132
 constant:chino-androidtv:ZapFeed.POOL_SIZE_PER_TYPE,constant,chino-androidtv,ZapFeed.POOL_SIZE_PER_TYPE,30,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapFeed.kt:134
@@ -260,19 +291,21 @@ constant:chino-api:watchlists.maxListName,constant,chino-api,watchlists.maxListN
 constant:chino-api:watchlists.maxListsPerUser,constant,chino-api,watchlists.maxListsPerUser,50,,internal/store/watchlists.go:35
 constant:chino-api:watchlists.maxMembershipID,constant,chino-api,watchlists.maxMembershipID,100,,internal/http/watchlists.go:31
 constant:chino-api:watchlists.minListName,constant,chino-api,watchlists.minListName,1,,internal/http/watchlists.go:29
-constant:chino-mobile:AndroidDownloads.CHECK_WAIT_MS,constant,chino-mobile,AndroidDownloads.CHECK_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:908
-constant:chino-mobile:AndroidDownloads.NOTIFY_REQUEST,constant,chino-mobile,AndroidDownloads.NOTIFY_REQUEST,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:903
-constant:chino-mobile:AndroidDownloads.NO_ANSWER_RETRIES,constant,chino-mobile,AndroidDownloads.NO_ANSWER_RETRIES,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:916
-constant:chino-mobile:AndroidDownloadsPlatform.MAX_RUNS,constant,chino-mobile,AndroidDownloadsPlatform.MAX_RUNS,12,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloadsPlatform.kt:201
-constant:chino-mobile:AndroidDownloadsPlatform.NETWORK_SETTLE_MS,constant,chino-mobile,AndroidDownloadsPlatform.NETWORK_SETTLE_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloadsPlatform.kt:171
+constant:chino-mobile:AndroidDownloads.CHECK_WAIT_MS,constant,chino-mobile,AndroidDownloads.CHECK_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:915
+constant:chino-mobile:AndroidDownloads.NOTIFY_REQUEST,constant,chino-mobile,AndroidDownloads.NOTIFY_REQUEST,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:910
+constant:chino-mobile:AndroidDownloads.NO_ANSWER_RETRIES,constant,chino-mobile,AndroidDownloads.NO_ANSWER_RETRIES,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloads.kt:923
+constant:chino-mobile:AndroidDownloadsPlatform.MAX_RUNS,constant,chino-mobile,AndroidDownloadsPlatform.MAX_RUNS,12,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloadsPlatform.kt:202
+constant:chino-mobile:AndroidDownloadsPlatform.NETWORK_SETTLE_MS,constant,chino-mobile,AndroidDownloadsPlatform.NETWORK_SETTLE_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/AndroidDownloadsPlatform.kt:172
 constant:chino-mobile:ApiErrors.MAX_PERSON_MESSAGE,constant,chino-mobile,ApiErrors.MAX_PERSON_MESSAGE,300,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:46
 constant:chino-mobile:ApiErrors.MAX_SERVER_MESSAGE,constant,chino-mobile,ApiErrors.MAX_SERVER_MESSAGE,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:43
-constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:672
-constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:673
+constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:678
+constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:679
 constant:chino-mobile:AuthScreenModel.SERVER_CHECK_MS,constant,chino-mobile,AuthScreenModel.SERVER_CHECK_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AuthScreenModel.kt:118
+constant:chino-mobile:BackgroundFailures.MAX_CAUSES,constant,chino-mobile,BackgroundFailures.MAX_CAUSES,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BackgroundFailures.kt:21
 constant:chino-mobile:BrowseOffline.MAX_LISTS,constant,chino-mobile,BrowseOffline.MAX_LISTS,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/browse/BrowseOffline.kt:24
-constant:chino-mobile:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-mobile,BugReporter.MAX_AUTO_PER_SESSION,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:163
-constant:chino-mobile:BugReporter.MAX_SCREENSHOT_BYTES,constant,chino-mobile,BugReporter.MAX_SCREENSHOT_BYTES,3 * 1024 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:165
+constant:chino-mobile:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-mobile,BugReporter.MAX_AUTO_PER_SESSION,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:181
+constant:chino-mobile:BugReporter.MAX_SCREENSHOT_BYTES,constant,chino-mobile,BugReporter.MAX_SCREENSHOT_BYTES,3 * 1024 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:183
+constant:chino-mobile:BugReporter.MAX_STACK_CHARS,constant,chino-mobile,BugReporter.MAX_STACK_CHARS,8 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:185
 constant:chino-mobile:CastExpandedControlsActivity.SKIP_MS,constant,chino-mobile,CastExpandedControlsActivity.SKIP_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastExpandedControlsActivity.kt:118
 constant:chino-mobile:CastFailure.HLS_NETWORK_INVALID_SEGMENT,constant,chino-mobile,CastFailure.HLS_NETWORK_INVALID_SEGMENT,315,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:116
 constant:chino-mobile:CastFailure.HLS_SEGMENT_PARSING,constant,chino-mobile,CastFailure.HLS_SEGMENT_PARSING,316,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:117
@@ -290,7 +323,7 @@ constant:chino-mobile:CastMedia.BACKDROP_WIDTH,constant,chino-mobile,CastMedia.B
 constant:chino-mobile:CastMedia.CAST_TEXT_TRACK_FIRST_ID,constant,chino-mobile,CastMedia.CAST_TEXT_TRACK_FIRST_ID,1000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:53
 constant:chino-mobile:CastMedia.POSTER_HEIGHT,constant,chino-mobile,CastMedia.POSTER_HEIGHT,750,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:286
 constant:chino-mobile:CastMedia.POSTER_WIDTH,constant,chino-mobile,CastMedia.POSTER_WIDTH,500,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:285
-constant:chino-mobile:CastPlaybackService.STOP_GRACE_MS,constant,chino-mobile,CastPlaybackService.STOP_GRACE_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastPlaybackService.kt:149
+constant:chino-mobile:CastPlaybackService.STOP_GRACE_MS,constant,chino-mobile,CastPlaybackService.STOP_GRACE_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastPlaybackService.kt:151
 constant:chino-mobile:CastProgress.CAST_PROGRESS_INTERVAL_MS,constant,chino-mobile,CastProgress.CAST_PROGRESS_INTERVAL_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:109
 constant:chino-mobile:CastProgress.CAST_STATUS_ASK_MS,constant,chino-mobile,CastProgress.CAST_STATUS_ASK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:117
 constant:chino-mobile:CastProgress.CAST_TICK_GAP_MS,constant,chino-mobile,CastProgress.CAST_TICK_GAP_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:114
@@ -300,20 +333,24 @@ constant:chino-mobile:CastTracks.MASTER_TRACK_ID,constant,chino-mobile,CastTrack
 constant:chino-mobile:CatalogueSearch.SEARCH_PEOPLE,constant,chino-mobile,CatalogueSearch.SEARCH_PEOPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:36
 constant:chino-mobile:CatalogueSearch.SEARCH_TITLES,constant,chino-mobile,CatalogueSearch.SEARCH_TITLES,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:33
 constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:891
-constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:827
-constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:834
-constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:850
-constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:824
-constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:840
-constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:841
-constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:849
-constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:845
-constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:846
-constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:837
-constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:830
+constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:829
+constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:836
+constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:852
+constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:826
+constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:842
+constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:843
+constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:851
+constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:847
+constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:848
+constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:839
+constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:832
 constant:chino-mobile:ChinoDownloadService.NOTIFICATION_ID,constant,chino-mobile,ChinoDownloadService.NOTIFICATION_ID,7301,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/ChinoDownloadService.kt:73
 constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:726
 constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:723
+constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:16
+constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:13
+constant:chino-mobile:DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,constant,chino-mobile,DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:23
+constant:chino-mobile:DoubleTapSkip.SKIP_MARK_MS,constant,chino-mobile,DoubleTapSkip.SKIP_MARK_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:19
 constant:chino-mobile:DownloadBook.MAX_AVAILABLE_IDS,constant,chino-mobile,DownloadBook.MAX_AVAILABLE_IDS,500,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadBook.kt:215
 constant:chino-mobile:DownloadBook.MAX_TITLE_BY_TITLE,constant,chino-mobile,DownloadBook.MAX_TITLE_BY_TITLE,100,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadBook.kt:253
 constant:chino-mobile:DownloadBook.STOP_NONE,constant,chino-mobile,DownloadBook.STOP_NONE,0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadBook.kt:21
@@ -325,15 +362,15 @@ constant:chino-mobile:DownloadChoice.EXTRA_AUDIO_BPS,constant,chino-mobile,Downl
 constant:chino-mobile:DownloadChoice.GB,constant,chino-mobile,DownloadChoice.GB,1_000_000_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadChoice.kt:175
 constant:chino-mobile:DownloadChoice.MB,constant,chino-mobile,DownloadChoice.MB,1_000_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadChoice.kt:174
 constant:chino-mobile:DownloadChoice.MIN_QUALITY_TITLES,constant,chino-mobile,DownloadChoice.MIN_QUALITY_TITLES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadChoice.kt:163
-constant:chino-mobile:DownloadEngine.SEGMENT_THREADS,constant,chino-mobile,DownloadEngine.SEGMENT_THREADS,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadEngine.kt:428
-constant:chino-mobile:DownloadEngine.TOKEN_WAIT_MS,constant,chino-mobile,DownloadEngine.TOKEN_WAIT_MS,15_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadEngine.kt:434
-constant:chino-mobile:DownloadPlanner.PLAY_INFO_WAIT_MS,constant,chino-mobile,DownloadPlanner.PLAY_INFO_WAIT_MS,30_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadPlanner.kt:283
-constant:chino-mobile:DownloadPlanner.SAMPLE,constant,chino-mobile,DownloadPlanner.SAMPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadPlanner.kt:280
-constant:chino-mobile:DownloadResumeJob.FRONT_WAIT_TICKS,constant,chino-mobile,DownloadResumeJob.FRONT_WAIT_TICKS,6,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:108
-constant:chino-mobile:DownloadResumeJob.JOB_ID,constant,chino-mobile,DownloadResumeJob.JOB_ID,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:100
-constant:chino-mobile:DownloadResumeJob.NOTIFICATION_ID,constant,chino-mobile,DownloadResumeJob.NOTIFICATION_ID,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:101
-constant:chino-mobile:DownloadResumeJob.NOT_MET_MS,constant,chino-mobile,DownloadResumeJob.NOT_MET_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:103
-constant:chino-mobile:DownloadResumeJob.TICK_MS,constant,chino-mobile,DownloadResumeJob.TICK_MS,1_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:102
+constant:chino-mobile:DownloadEngine.SEGMENT_THREADS,constant,chino-mobile,DownloadEngine.SEGMENT_THREADS,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadEngine.kt:429
+constant:chino-mobile:DownloadEngine.TOKEN_WAIT_MS,constant,chino-mobile,DownloadEngine.TOKEN_WAIT_MS,15_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadEngine.kt:435
+constant:chino-mobile:DownloadPlanner.PLAY_INFO_WAIT_MS,constant,chino-mobile,DownloadPlanner.PLAY_INFO_WAIT_MS,30_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadPlanner.kt:288
+constant:chino-mobile:DownloadPlanner.SAMPLE,constant,chino-mobile,DownloadPlanner.SAMPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/DownloadPlanner.kt:285
+constant:chino-mobile:DownloadResumeJob.FRONT_WAIT_TICKS,constant,chino-mobile,DownloadResumeJob.FRONT_WAIT_TICKS,6,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:109
+constant:chino-mobile:DownloadResumeJob.JOB_ID,constant,chino-mobile,DownloadResumeJob.JOB_ID,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:101
+constant:chino-mobile:DownloadResumeJob.NOTIFICATION_ID,constant,chino-mobile,DownloadResumeJob.NOTIFICATION_ID,7302,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:102
+constant:chino-mobile:DownloadResumeJob.NOT_MET_MS,constant,chino-mobile,DownloadResumeJob.NOT_MET_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:104
+constant:chino-mobile:DownloadResumeJob.TICK_MS,constant,chino-mobile,DownloadResumeJob.TICK_MS,1_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadResumeJob.kt:103
 constant:chino-mobile:DownloadedPlayback.PLAY_CHECK_MS,constant,chino-mobile,DownloadedPlayback.PLAY_CHECK_MS,3_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadedPlayback.kt:205
 constant:chino-mobile:DownloadedPlayback.SERVER_WAIT_MS,constant,chino-mobile,DownloadedPlayback.SERVER_WAIT_MS,2_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/DownloadedPlayback.kt:202
 constant:chino-mobile:Downloads.EXTRAS_RETRY_MS,constant,chino-mobile,Downloads.EXTRAS_RETRY_MS,30_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/Downloads.kt:209
@@ -370,8 +407,10 @@ constant:chino-mobile:PlaybackProgress.SEEK_LANDING_SLACK_SEC,constant,chino-mob
 constant:chino-mobile:PlaybackRecovery.IN_PLACE_TRIES,constant,chino-mobile,PlaybackRecovery.IN_PLACE_TRIES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackRecovery.kt:31
 constant:chino-mobile:PlaybackRecovery.RECOVERED_AFTER_MS,constant,chino-mobile,PlaybackRecovery.RECOVERED_AFTER_MS,30_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackRecovery.kt:110
 constant:chino-mobile:PlayerRules.SEEK_STEP_MS,constant,chino-mobile,PlayerRules.SEEK_STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRules.kt:241
-constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:896
-constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:3590
+constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:919
+constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:3677
+constant:chino-mobile:PlayerStand.HELD_WITHIN_DEGREES,constant,chino-mobile,PlayerStand.HELD_WITHIN_DEGREES,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:129
+constant:chino-mobile:PlayerStand.LARGE_SCREEN_FROM_DP,constant,chino-mobile,PlayerStand.LARGE_SCREEN_FROM_DP,600,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:16
 constant:chino-mobile:ProgressQueue.MAX_ATTEMPTS,constant,chino-mobile,ProgressQueue.MAX_ATTEMPTS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ProgressQueue.kt:97
 constant:chino-mobile:QuestionDialog.DISABLED_ALPHA,constant,chino-mobile,QuestionDialog.DISABLED_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/QuestionDialog.kt:242
 constant:chino-mobile:ServerReach.SERVER_LOOK_MS,constant,chino-mobile,ServerReach.SERVER_LOOK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ServerReach.kt:144
@@ -398,7 +437,7 @@ constant:chino-mobile:ZapAmbientLight.AMBIENT_FADE_MS,constant,chino-mobile,ZapA
 constant:chino-mobile:ZapAmbientLight.AMBIENT_FIRST_FADE_MS,constant,chino-mobile,ZapAmbientLight.AMBIENT_FIRST_FADE_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapAmbientLight.kt:128
 constant:chino-mobile:ZapAmbientLight.AMBIENT_FOLLOW,constant,chino-mobile,ZapAmbientLight.AMBIENT_FOLLOW,0.5f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapAmbientLight.kt:122
 constant:chino-mobile:ZapAmbientLight.AMBIENT_ROWS,constant,chino-mobile,ZapAmbientLight.AMBIENT_ROWS,9,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapAmbientLight.kt:119
-constant:chino-mobile:ZapAppStartWarm.FIRST_PAINT_DEFER_MS,constant,chino-mobile,ZapAppStartWarm.FIRST_PAINT_DEFER_MS,1_200L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapAppStartWarm.kt:77
+constant:chino-mobile:ZapAppStartWarm.FIRST_PAINT_DEFER_MS,constant,chino-mobile,ZapAppStartWarm.FIRST_PAINT_DEFER_MS,1_200L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapAppStartWarm.kt:81
 constant:chino-mobile:ZapFeed.EPSILON,constant,chino-mobile,ZapFeed.EPSILON,0.6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFeed.kt:129
 constant:chino-mobile:ZapFeed.POOL_SIZE_PER_TYPE,constant,chino-mobile,ZapFeed.POOL_SIZE_PER_TYPE,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFeed.kt:131
 constant:chino-mobile:ZapFeed.REFILL_AT,constant,chino-mobile,ZapFeed.REFILL_AT,5,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFeed.kt:134
@@ -423,9 +462,9 @@ constant:chino-mobile:ZapPreferences.SAVE,constant,chino-mobile,ZapPreferences.S
 constant:chino-mobile:ZapPreferences.SKIP_FAST,constant,chino-mobile,ZapPreferences.SKIP_FAST,-1.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreferences.kt:78
 constant:chino-mobile:ZapPreferences.SKIP_NORMAL,constant,chino-mobile,ZapPreferences.SKIP_NORMAL,-0.3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreferences.kt:79
 constant:chino-mobile:ZapPreferences.TYPE_WEIGHT,constant,chino-mobile,ZapPreferences.TYPE_WEIGHT,0.3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreferences.kt:71
-constant:chino-mobile:ZapPrefetcher.MAX_AHEAD,constant,chino-mobile,ZapPrefetcher.MAX_AHEAD,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:224
-constant:chino-mobile:ZapPrefetcher.MAX_CONCURRENT,constant,chino-mobile,ZapPrefetcher.MAX_CONCURRENT,2,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:226
-constant:chino-mobile:ZapPrefetcher.WINDOW_SEC,constant,chino-mobile,ZapPrefetcher.WINDOW_SEC,12L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:229
+constant:chino-mobile:ZapPrefetcher.MAX_AHEAD,constant,chino-mobile,ZapPrefetcher.MAX_AHEAD,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:225
+constant:chino-mobile:ZapPrefetcher.MAX_CONCURRENT,constant,chino-mobile,ZapPrefetcher.MAX_CONCURRENT,2,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:227
+constant:chino-mobile:ZapPrefetcher.WINDOW_SEC,constant,chino-mobile,ZapPrefetcher.WINDOW_SEC,12L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPrefetcher.android.kt:230
 constant:chino-mobile:ZapPreviewPlayer.AMBIENT_EVERY_MS,constant,chino-mobile,ZapPreviewPlayer.AMBIENT_EVERY_MS,1000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreviewPlayer.android.kt:243
 constant:chino-mobile:ZapPreviewPlayer.AMBIENT_HEIGHT,constant,chino-mobile,ZapPreviewPlayer.AMBIENT_HEIGHT,90,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreviewPlayer.android.kt:242
 constant:chino-mobile:ZapPreviewPlayer.AMBIENT_WIDTH,constant,chino-mobile,ZapPreviewPlayer.AMBIENT_WIDTH,160,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreviewPlayer.android.kt:241
@@ -543,9 +582,9 @@ constant:chino-web:HeroSection.ROTATE_MS,constant,chino-web,HeroSection.ROTATE_M
 constant:chino-web:HeroSection.SETTLE_MS,constant,chino-web,HeroSection.SETTLE_MS,320,,src/components/HeroSection.tsx:42
 constant:chino-web:HeroSection.TRAILERS_ON_HERO,constant,chino-web,HeroSection.TRAILERS_ON_HERO,false,,src/components/HeroSection.tsx:39
 constant:chino-web:MoviesSection.PAGE_SIZE,constant,chino-web,MoviesSection.PAGE_SIZE,48,,src/components/sections/MoviesSection.tsx:10
-constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:311
+constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:329
 constant:chino-web:SeriesSection.PAGE_SIZE,constant,chino-web,SeriesSection.PAGE_SIZE,48,,src/components/sections/SeriesSection.tsx:10
-constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:42
+constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:56
 constant:chino-web:ZapCard.DWELL_NOISE_FLOOR_MS,constant,chino-web,ZapCard.DWELL_NOISE_FLOOR_MS,100,,src/components/zap/ZapCard.tsx:62
 constant:chino-web:ZapSection.DWELL_MS,constant,chino-web,ZapSection.DWELL_MS,8000,,src/components/sections/ZapSection.tsx:36
 constant:chino-web:ZapSection.FAST_SKIP_MS,constant,chino-web,ZapSection.FAST_SKIP_MS,2000,,src/components/sections/ZapSection.tsx:35
@@ -554,6 +593,10 @@ constant:chino-web:account.MAX_MESSAGE,constant,chino-web,account.MAX_MESSAGE,30
 constant:chino-web:account.RENEW_BELOW_SEC,constant,chino-web,account.RENEW_BELOW_SEC,30,,src/lib/account.ts:101
 constant:chino-web:continueWatching.UNKNOWN_LENGTH_SEC,constant,chino-web,continueWatching.UNKNOWN_LENGTH_SEC,86_400,,src/lib/continueWatching.ts:13
 constant:chino-web:deletedAccountWatch.MAX_BODY_BYTES,constant,chino-web,deletedAccountWatch.MAX_BODY_BYTES,4096,,src/lib/deletedAccountWatch.ts:24
+constant:chino-web:doubleTap.BEFORE_END_SECONDS,constant,chino-web,doubleTap.BEFORE_END_SECONDS,1,,src/lib/doubleTap.ts:23
+constant:chino-web:doubleTap.FURTHER_TAP_MS,constant,chino-web,doubleTap.FURTHER_TAP_MS,600,,src/lib/doubleTap.ts:16
+constant:chino-web:doubleTap.SECOND_TAP_MS,constant,chino-web,doubleTap.SECOND_TAP_MS,300,,src/lib/doubleTap.ts:12
+constant:chino-web:doubleTap.SKIP_SECONDS,constant,chino-web,doubleTap.SKIP_SECONDS,10,,src/lib/doubleTap.ts:19
 constant:chino-web:errorReporter.MAX_AUTO_REPORTS_PER_SESSION,constant,chino-web,errorReporter.MAX_AUTO_REPORTS_PER_SESSION,3,,src/lib/errorReporter.ts:29
 constant:chino-web:heldFrame.HAVE_CURRENT_DATA,constant,chino-web,heldFrame.HAVE_CURRENT_DATA,2,,src/lib/heldFrame.ts:18
 constant:chino-web:heroPool.HERO_POOL_SIZE,constant,chino-web,heroPool.HERO_POOL_SIZE,8,,src/lib/heroPool.ts:10
@@ -606,6 +649,7 @@ constant:chino-web:useZapMidpoint.TAIL_BUFFER_SEC,constant,chino-web,useZapMidpo
 constant:chino-web:useZapPreferences.DECAY,constant,chino-web,useZapPreferences.DECAY,0.92,,src/hooks/useZapPreferences.ts:28
 constant:chino-web:useZapPreferences.MIN_WEIGHT,constant,chino-web,useZapPreferences.MIN_WEIGHT,0.05,,src/hooks/useZapPreferences.ts:31
 constant:chino-web:useZapPrefetch.LOOKAHEAD,constant,chino-web,useZapPrefetch.LOOKAHEAD,3,,src/hooks/useZapPrefetch.ts:21
+constant:chino-web:watchlistKinds.READ_BOUND_MS,constant,chino-web,watchlistKinds.READ_BOUND_MS,10_000,,src/lib/watchlistKinds.ts:93
 constant:chino-web:zapAmbient.AMBIENT_COLUMNS,constant,chino-web,zapAmbient.AMBIENT_COLUMNS,16,,src/lib/zapAmbient.ts:10
 constant:chino-web:zapAmbient.AMBIENT_EASE_MS,constant,chino-web,zapAmbient.AMBIENT_EASE_MS,1800,,src/lib/zapAmbient.ts:19
 constant:chino-web:zapAmbient.AMBIENT_ROWS,constant,chino-web,zapAmbient.AMBIENT_ROWS,9,,src/lib/zapAmbient.ts:11
@@ -625,36 +669,46 @@ constant:katalog-api:rating.maxRatingKey,constant,katalog-api,rating.maxRatingKe
 constant:katalog-api:ratings.maxAgeKey,constant,katalog-api,ratings.maxAgeKey,0,,internal/store/ratings.go:25
 constant:katalog-api:ratings.maxVisibleIDs,constant,katalog-api,ratings.maxVisibleIDs,500,,internal/http/ratings.go:52
 constant:katalog-api:ratings.unratedEvery,constant,katalog-api,ratings.unratedEvery,30 * time.Second,,internal/store/ratings.go:148
-constant:katalog-api:search.SearchLimit,constant,katalog-api,search.SearchLimit,30,,internal/store/search.go:52
-constant:katalog-api:search.SearchPeopleLimit,constant,katalog-api,search.SearchPeopleLimit,12,,internal/store/search.go:542
-constant:katalog-api:search.maxPeopleCandidates,constant,katalog-api,search.maxPeopleCandidates,2000,,internal/store/search.go:683
-constant:katalog-api:search.maxQuery,constant,katalog-api,search.maxQuery,200,,internal/store/search.go:194
-constant:katalog-api:search.maxSearchLimit,constant,katalog-api,search.maxSearchLimit,100,,internal/store/search.go:53
-constant:katalog-api:search.maxSearchPeople,constant,katalog-api,search.maxSearchPeople,50,,internal/store/search.go:543
-constant:katalog-api:search.minTypoWord,constant,katalog-api,search.minTypoWord,4,,internal/store/search.go:62
-constant:katalog-api:search.minWordsQuery,constant,katalog-api,search.minWordsQuery,3,,internal/store/search.go:58
-constant:katalog-api:search.searchEvery,constant,katalog-api,search.searchEvery,15 * time.Second,,internal/store/search.go:114
-constant:katalog-api:search.typoSimilarity,constant,katalog-api,search.typoSimilarity,0.5,,internal/store/search.go:66
+constant:katalog-api:search.SearchLimit,constant,katalog-api,search.SearchLimit,30,,internal/store/search.go:62
+constant:katalog-api:search.SearchPeopleLimit,constant,katalog-api,search.SearchPeopleLimit,12,,internal/store/search.go:634
+constant:katalog-api:search.maxPeopleCandidates,constant,katalog-api,search.maxPeopleCandidates,2000,,internal/store/search.go:779
+constant:katalog-api:search.maxQuery,constant,katalog-api,search.maxQuery,200,,internal/store/search.go:227
+constant:katalog-api:search.maxSearchLimit,constant,katalog-api,search.maxSearchLimit,100,,internal/store/search.go:63
+constant:katalog-api:search.maxSearchPeople,constant,katalog-api,search.maxSearchPeople,50,,internal/store/search.go:635
+constant:katalog-api:search.minTypingWord,constant,katalog-api,search.minTypingWord,5,,internal/store/search.go:91
+constant:katalog-api:search.minTypoWord,constant,katalog-api,search.minTypoWord,4,,internal/store/search.go:72
+constant:katalog-api:search.minWordsQuery,constant,katalog-api,search.minWordsQuery,3,,internal/store/search.go:68
+constant:katalog-api:search.searchEvery,constant,katalog-api,search.searchEvery,15 * time.Second,,internal/store/search.go:142
+constant:katalog-api:search.typingSimilarity,constant,katalog-api,search.typingSimilarity,0.6,,internal/store/search.go:93
+constant:katalog-api:search.typingStem,constant,katalog-api,search.typingStem,4,,internal/store/search.go:92
+constant:katalog-api:search.typoSimilarity,constant,katalog-api,search.typoSimilarity,0.5,,internal/store/search.go:78
 constant:katalog-manager:backfill.DefaultRecords,constant,katalog-manager,backfill.DefaultRecords,3600,,internal/chapters/backfill.go:73
-constant:katalog-manager:backfill.FirstBackoff,constant,katalog-manager,backfill.FirstBackoff,time.Hour,,internal/captions/backfill.go:550
-constant:katalog-manager:backfill.MaxBackoff,constant,katalog-manager,backfill.MaxBackoff,7 * 24 * time.Hour,,internal/captions/backfill.go:551
+constant:katalog-manager:backfill.FirstBackoff,constant,katalog-manager,backfill.FirstBackoff,time.Hour,,internal/captions/backfill.go:565
+constant:katalog-manager:backfill.MaxBackoff,constant,katalog-manager,backfill.MaxBackoff,7 * 24 * time.Hour,,internal/captions/backfill.go:566
 constant:katalog-manager:backfill.MeasureAgainAfter,constant,katalog-manager,backfill.MeasureAgainAfter,24 * time.Hour,,internal/picture/backfill.go:276
-constant:katalog-manager:backfill.ReleaseWait,constant,katalog-manager,backfill.ReleaseWait,15 * time.Minute,,internal/captions/backfill.go:552
+constant:katalog-manager:backfill.ReleaseWait,constant,katalog-manager,backfill.ReleaseWait,15 * time.Minute,,internal/captions/backfill.go:567
 constant:katalog-manager:backfill.UnknownAgain,constant,katalog-manager,backfill.UnknownAgain,30 * 24 * time.Hour,,internal/picture/backfill.go:275
 constant:katalog-manager:backfill.backfillBatch,constant,katalog-manager,backfill.backfillBatch,500,,internal/sourceprobe/backfill.go:20
 constant:katalog-manager:backfill.recordsPerClaim,constant,katalog-manager,backfill.recordsPerClaim,50,,internal/chapters/backfill.go:321
-constant:katalog-manager:captions.MinWindowFrames,constant,katalog-manager,captions.MinWindowFrames,24,,internal/library/captions.go:381
-constant:katalog-manager:captions.WindowAtStart,constant,katalog-manager,captions.WindowAtStart,true,,internal/library/captions.go:463
-constant:katalog-manager:captions.WindowKeyframeSlack,constant,katalog-manager,captions.WindowKeyframeSlack,30.0,,internal/library/captions.go:392
-constant:katalog-manager:captions.WindowPackets,constant,katalog-manager,captions.WindowPackets,48,,internal/library/captions.go:474
-constant:katalog-manager:captions.WindowPlaceSlack,constant,katalog-manager,captions.WindowPlaceSlack,15.0,,internal/library/captions.go:386
-constant:katalog-manager:captions.WindowTail,constant,katalog-manager,captions.WindowTail,30.0,,internal/library/captions.go:471
-constant:katalog-manager:captions.atSlack,constant,katalog-manager,captions.atSlack,1e-3,,internal/library/captions.go:613
-constant:katalog-manager:captions.maxWindows,constant,katalog-manager,captions.maxWindows,64,,internal/captions/captions.go:271
+constant:katalog-manager:captions.GopPackets,constant,katalog-manager,captions.GopPackets,1200,,internal/library/captions.go:600
+constant:katalog-manager:captions.MinFrameRate,constant,katalog-manager,captions.MinFrameRate,1,,internal/library/captions.go:1027
+constant:katalog-manager:captions.MinWindowFrames,constant,katalog-manager,captions.MinWindowFrames,24,,internal/library/captions.go:490
+constant:katalog-manager:captions.PyIntDigits,constant,katalog-manager,captions.PyIntDigits,4300,,internal/library/captions.go:1032
+constant:katalog-manager:captions.ShortReachSlack,constant,katalog-manager,captions.ShortReachSlack,0.5,,internal/library/captions.go:719
+constant:katalog-manager:captions.SpanSlack,constant,katalog-manager,captions.SpanSlack,0.5,,internal/library/captions.go:715
+constant:katalog-manager:captions.WholeLeadingMax,constant,katalog-manager,captions.WholeLeadingMax,16,,internal/library/captions.go:609
+constant:katalog-manager:captions.WindowAtStart,constant,katalog-manager,captions.WindowAtStart,true,,internal/library/captions.go:699
+constant:katalog-manager:captions.WindowGopPlus,constant,katalog-manager,captions.WindowGopPlus,0.5,,internal/library/captions.go:501
+constant:katalog-manager:captions.WindowKeyframeSlack,constant,katalog-manager,captions.WindowKeyframeSlack,30.0,,internal/library/captions.go:507
+constant:katalog-manager:captions.WindowPackets,constant,katalog-manager,captions.WindowPackets,48,,internal/library/captions.go:710
+constant:katalog-manager:captions.WindowPlaceSlack,constant,katalog-manager,captions.WindowPlaceSlack,10.0,,internal/library/captions.go:497
+constant:katalog-manager:captions.WindowTail,constant,katalog-manager,captions.WindowTail,30.0,,internal/library/captions.go:707
+constant:katalog-manager:captions.atSlack,constant,katalog-manager,captions.atSlack,1e-3,,internal/library/captions.go:1110
+constant:katalog-manager:captions.maxWindows,constant,katalog-manager,captions.maxWindows,64,,internal/captions/captions.go:344
 constant:katalog-manager:captions/backfill.DefaultInflight,constant,katalog-manager,captions/backfill.DefaultInflight,2,,internal/captions/backfill.go:80
 constant:katalog-manager:captions/backfill.DefaultLease,constant,katalog-manager,captions/backfill.DefaultLease,10 * time.Minute,,internal/captions/backfill.go:82
 constant:katalog-manager:captions/backfill.DefaultRate,constant,katalog-manager,captions/backfill.DefaultRate,600,,internal/captions/backfill.go:81
-constant:katalog-manager:captions/backfill.candidates,constant,katalog-manager,captions/backfill.candidates,8,,internal/captions/backfill.go:265
+constant:katalog-manager:captions/backfill.candidates,constant,katalog-manager,captions/backfill.candidates,8,,internal/captions/backfill.go:268
 constant:katalog-manager:catalogsearch.catalogSearchLock,constant,katalog-manager,catalogsearch.catalogSearchLock,49,,internal/store/catalogsearch.go:183
 constant:katalog-manager:changes.maxChangeDays,constant,katalog-manager,changes.maxChangeDays,14,,internal/tmdb/changes.go:29
 constant:katalog-manager:changes.maxChangePages,constant,katalog-manager,changes.maxChangePages,500,,internal/tmdb/changes.go:31
@@ -682,7 +736,7 @@ constant:katalog-manager:extras.WaitTimeout,constant,katalog-manager,extras.Wait
 constant:katalog-manager:extras.batch,constant,katalog-manager,extras.batch,200,,internal/extras/extras.go:63
 constant:katalog-manager:files.fileSlots,constant,katalog-manager,files.fileSlots,2,,internal/chapters/files.go:35
 constant:katalog-manager:library.recordContract,constant,katalog-manager,library.recordContract,1,,internal/rest/library.go:33
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:562
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:568
 constant:katalog-manager:migration.mtimeTolerance,constant,katalog-manager,migration.mtimeTolerance,time.Millisecond,,internal/library/migration.go:268
 constant:katalog-manager:oidc.principalKey,constant,katalog-manager,oidc.principalKey,0,,internal/auth/oidc.go:45
 constant:katalog-manager:picture.CostlyRuns,constant,katalog-manager,picture.CostlyRuns,3,,internal/picture/picture.go:279
@@ -738,6 +792,7 @@ constant:katalog-manager:verify_new.VerifyNewBackoffMax,constant,katalog-manager
 constant:katalog-manager:verify_new.VerifyNewInterval,constant,katalog-manager,verify_new.VerifyNewInterval,time.Minute,,internal/library/verify_new.go:49
 constant:katalog-manager:words.gigabyte,constant,katalog-manager,words.gigabyte,1_000_000_000,,internal/compliance/words.go:40
 constant:katalog-manager:words.megabyte,constant,katalog-manager,words.megabyte,1_000_000,,internal/compliance/words.go:39
+constant:katalog-manager:written.writtenDepth,constant,katalog-manager,written.writtenDepth,64,,internal/library/written.go:38
 constant:katalog-manager-ui:ActivityView.POLL_MS,constant,katalog-manager-ui,ActivityView.POLL_MS,30_000,,src/katalog/ActivityView.tsx:42
 constant:katalog-manager-ui:ProcessingView.LIMIT,constant,katalog-manager-ui,ProcessingView.LIMIT,100,,src/katalog/ProcessingView.tsx:52
 constant:katalog-manager-ui:ProcessingView.POLL_MS,constant,katalog-manager-ui,ProcessingView.POLL_MS,30_000,,src/katalog/ProcessingView.tsx:67
@@ -838,7 +893,7 @@ constant:zae:upgrade.restoreTimeout,constant,zae,upgrade.restoreTimeout,30 * tim
 constant:zae:values.maxNameLen,constant,zae,values.maxNameLen,40,,internal/addon/values.go:22
 constant:zaentrum-operator:addon.MaxNameLength,constant,zaentrum-operator,addon.MaxNameLength,40,,operator/internal/addon/addon.go:69
 constant:zaentrum-operator:backup.maxBackupDumps,constant,zaentrum-operator,backup.maxBackupDumps,50,,operator/internal/controller/backup.go:48
-constant:zaentrum-operator:backuprequest.maxLoggedRequest,constant,zaentrum-operator,backuprequest.maxLoggedRequest,64,,operator/internal/controller/backuprequest.go:68
+constant:zaentrum-operator:backuprequest.maxLoggedRequest,constant,zaentrum-operator,backuprequest.maxLoggedRequest,64,,operator/internal/controller/backuprequest.go:69
 constant:zaentrum-operator:database.migrationSwitchWindow,constant,zaentrum-operator,database.migrationSwitchWindow,5 * time.Minute,,operator/internal/controller/database.go:64
 constant:zaentrum-operator:databases_rules.DatabaseHostMaxLength,constant,zaentrum-operator,databases_rules.DatabaseHostMaxLength,253,,operator/api/v1alpha1/databases_rules.go:42
 constant:zaentrum-operator:databases_rules.DatabaseNameMaxLength,constant,zaentrum-operator,databases_rules.DatabaseNameMaxLength,63,,operator/api/v1alpha1/databases_rules.go:22
@@ -847,11 +902,17 @@ constant:zaentrum-operator:fetch.FetchTimeout,constant,zaentrum-operator,fetch.F
 constant:zaentrum-operator:mail.mailSecretGrace,constant,zaentrum-operator,mail.mailSecretGrace,10 * time.Minute,,operator/internal/controller/mail.go:49
 constant:zaentrum-operator:prune.unservedRecheck,constant,zaentrum-operator,prune.unservedRecheck,10 * time.Minute,,operator/internal/controller/prune.go:64
 constant:zaentrum-operator:realm.realmRetryAfter,constant,zaentrum-operator,realm.realmRetryAfter,10 * time.Minute,,operator/internal/controller/realm.go:64
+constant:zaentrum-operator:restorecheck.heldNames,constant,zaentrum-operator,restorecheck.heldNames,10,,operator/internal/controller/restorecheck.go:70
+constant:zaentrum-operator:restorecheck.restoreWaitInAll,constant,zaentrum-operator,restorecheck.restoreWaitInAll,15 * time.Minute,,operator/internal/controller/restorecheck.go:67
+constant:zaentrum-operator:restorecheck.setAnswerWait,constant,zaentrum-operator,restorecheck.setAnswerWait,2 * time.Minute,,operator/internal/controller/restorecheck.go:64
 constant:zaentrum-operator:self.shortDigestLen,constant,zaentrum-operator,self.shortDigestLen,12,,operator/internal/controller/self.go:70
-constant:zaentrum-operator:templates.RestoreRefusedExitCode,constant,zaentrum-operator,templates.RestoreRefusedExitCode,3,,operator/internal/templates/templates.go:575
-constant:zaentrum-operator:updatebackup.stopDeadline,constant,zaentrum-operator,updatebackup.stopDeadline,1,,operator/internal/controller/updatebackup.go:104
-constant:zaentrum-operator:updatebackup.updateBackupWait,constant,zaentrum-operator,updatebackup.updateBackupWait,30 * time.Minute,,operator/internal/controller/updatebackup.go:89
-constant:zaentrum-operator:updatebackup.updateStopWait,constant,zaentrum-operator,updatebackup.updateStopWait,5 * time.Minute,,operator/internal/controller/updatebackup.go:92
+constant:zaentrum-operator:storage.measureEvery,constant,zaentrum-operator,storage.measureEvery,time.Hour,,operator/internal/controller/storage.go:83
+constant:zaentrum-operator:storage.measureJobSuffix,constant,zaentrum-operator,storage.measureJobSuffix,5,,operator/internal/controller/storage.go:92
+constant:zaentrum-operator:storage.measureReportVersion,constant,zaentrum-operator,storage.measureReportVersion,1,,operator/internal/controller/storage.go:88
+constant:zaentrum-operator:templates.RestoreRefusedExitCode,constant,zaentrum-operator,templates.RestoreRefusedExitCode,3,,operator/internal/templates/templates.go:768
+constant:zaentrum-operator:updatebackup.stopDeadline,constant,zaentrum-operator,updatebackup.stopDeadline,1,,operator/internal/controller/updatebackup.go:117
+constant:zaentrum-operator:updatebackup.updateBackupWait,constant,zaentrum-operator,updatebackup.updateBackupWait,30 * time.Minute,,operator/internal/controller/updatebackup.go:102
+constant:zaentrum-operator:updatebackup.updateStopWait,constant,zaentrum-operator,updatebackup.updateStopWait,5 * time.Minute,,operator/internal/controller/updatebackup.go:105
 constant:zaentrum-operator:updates.fetchTimeout,constant,zaentrum-operator,updates.fetchTimeout,10 * time.Second,,operator/internal/updates/updates.go:39
 constant:zaentrum-operator:verify.maxVerifyChecks,constant,zaentrum-operator,verify.maxVerifyChecks,40,,operator/internal/controller/verify.go:89
 constant:zaentrum-operator:verify.maxVerifyDetail,constant,zaentrum-operator,verify.maxVerifyDetail,200,,operator/internal/controller/verify.go:90
@@ -915,7 +976,7 @@ constant:zaentrum-portal:message.MaxAddress,constant,zaentrum-portal,message.Max
 constant:zaentrum-portal:message.foldAt,constant,zaentrum-portal,message.foldAt,78,,server/internal/mail/message.go:169
 constant:zaentrum-portal:message.lineMax,constant,zaentrum-portal,message.lineMax,998,,server/internal/mail/message.go:170
 constant:zaentrum-portal:message.wordMax,constant,zaentrum-portal,message.wordMax,75,,server/internal/mail/message.go:171
-constant:zaentrum-portal:notices.MINUTE,constant,zaentrum-portal,notices.MINUTE,60_000,,src/lib/notices.ts:83
+constant:zaentrum-portal:notices.MINUTE,constant,zaentrum-portal,notices.MINUTE,60_000,,src/lib/notices.ts:80
 constant:zaentrum-portal:notices.NOTICE_POLL_MS,constant,zaentrum-portal,notices.NOTICE_POLL_MS,60_000,,src/lib/notices.ts:33
 constant:zaentrum-portal:notices.NoticesKept,constant,zaentrum-portal,notices.NoticesKept,100,,server/internal/store/notices.go:23
 constant:zaentrum-portal:notices.defaultNoticeRetention,constant,zaentrum-portal,notices.defaultNoticeRetention,90 * 24 * time.Hour,,server/internal/api/notices.go:85
@@ -951,6 +1012,9 @@ constant:zaentrum-portal:tap.discoverEvery,constant,zaentrum-portal,tap.discover
 constant:zaentrum-portal:tap.payloadCap,constant,zaentrum-portal,tap.payloadCap,4000,,server/internal/eventtap/tap.go:28
 constant:zaentrum-portal:useAddonChart.CHART_POLL_MS,constant,zaentrum-portal,useAddonChart.CHART_POLL_MS,1500,,src/settings/useAddonChart.ts:5
 constant:zaentrum-portal:verification.verifyAttempts,constant,zaentrum-portal,verification.verifyAttempts,4,,server/internal/operator/verification.go:47
+env:analyzer:CAPTIONS_BACKFILL,env,analyzer,CAPTIONS_BACKFILL,true,,src/analyzer/captions_backfill.py:288
+env:analyzer:CAPTIONS_FFPROBE,env,analyzer,CAPTIONS_FFPROBE,,,src/analyzer/pipelines/captions.py:504
+env:analyzer:CAPTIONS_READ_TIMEOUT_S,env,analyzer,CAPTIONS_READ_TIMEOUT_S,,,src/analyzer/pipelines/captions.py:1988
 env:analyzer:CHAPTERS_READ_TIMEOUT_S,env,analyzer,CHAPTERS_READ_TIMEOUT_S,,,src/analyzer/pipelines/chapters.py:409
 env:analyzer:CHAPTER_BACKFILL,env,analyzer,CHAPTER_BACKFILL,true,,src/analyzer/chapter_backfill.py:161
 env:analyzer:CONSUME_TOPIC,env,analyzer,CONSUME_TOPIC,stube.catalog.item.enriched,,src/analyzer/config.py:54
@@ -965,8 +1029,8 @@ env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/w
 env:analyzer:OIDC_CLIENT_ID,env,analyzer,OIDC_CLIENT_ID,,,src/analyzer/config.py:50
 env:analyzer:OIDC_CLIENT_SECRET,env,analyzer,OIDC_CLIENT_SECRET,,,src/analyzer/config.py:51
 env:analyzer:OIDC_TOKEN_URL,env,analyzer,OIDC_TOKEN_URL,,,src/analyzer/config.py:49
-env:analyzer:PICTURE_AREA,env,analyzer,PICTURE_AREA,true,,src/analyzer/main.py:84
-env:analyzer:PICTURE_BACKFILL,env,analyzer,PICTURE_BACKFILL,true,,src/analyzer/main.py:85
+env:analyzer:PICTURE_AREA,env,analyzer,PICTURE_AREA,true,,src/analyzer/main.py:87
+env:analyzer:PICTURE_BACKFILL,env,analyzer,PICTURE_BACKFILL,true,,src/analyzer/main.py:88
 env:analyzer:PICTURE_NICE,env,analyzer,PICTURE_NICE,,,src/analyzer/pipelines/picture/child.py:223
 env:analyzer:PICTURE_PASS_DEADLINE_S,env,analyzer,PICTURE_PASS_DEADLINE_S,,,src/analyzer/pictures.py:242
 env:analyzer:PICTURE_THREADS,env,analyzer,PICTURE_THREADS,,,src/analyzer/pipelines/picture/sources.py:392
@@ -1027,7 +1091,7 @@ env:chino-stream:TRANSCODE_PRESET,env,chino-stream,TRANSCODE_PRESET,veryfast,,cm
 env:chino-stream:USE_NVENC,env,chino-stream,USE_NVENC,false,,cmd/chino-stream/main.go:119
 env:chino-web:BASE_PATH,env,chino-web,BASE_PATH,/,,docker-entrypoint.d/40-chino-base.sh:18
 env:chino-web:BASE_URL,env,chino-web,BASE_URL,,,src/lib/basepath.ts:3
-env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:93
+env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:102
 env:katalog-api:KATALOG_API_ADDR,env,katalog-api,KATALOG_API_ADDR,:8080,,internal/config/config.go:17
 env:katalog-api:KATALOG_API_OIDC_AUDIENCE,env,katalog-api,KATALOG_API_OIDC_AUDIENCE,katalog,,internal/config/config.go:20
 env:katalog-api:KATALOG_API_OIDC_ISSUER,env,katalog-api,KATALOG_API_OIDC_ISSUER,https://sso.example.com/realms/your-realm,,internal/config/config.go:19
@@ -1241,35 +1305,35 @@ env:zaentrum-portal:SPRING_DATASOURCE_URL,env,zaentrum-portal,SPRING_DATASOURCE_
 env:zaentrum-portal:SPRING_DATASOURCE_USERNAME,env,zaentrum-portal,SPRING_DATASOURCE_USERNAME,,,server/internal/config/config.go:196
 env:zaentrum-portal:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,env,zaentrum-portal,SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,,,server/internal/config/config.go:199
 env:zaentrum-portal:VITE_PORTAL_API,env,zaentrum-portal,VITE_PORTAL_API,,,src/lib/api.ts:7
-field:zaentrum-operator:Zaentrum.spec.alerts.backupAgeDays,field,zaentrum-operator,Zaentrum.spec.alerts.backupAgeDays,2,"BackupAgeDays is how many days old the newest good backup may be before its alert starts, 1 to 30; a backup that failed starts it at once.",operator/api/v1alpha1/zaentrum_types.go:361
-field:zaentrum-operator:Zaentrum.spec.alerts.certificateDays,field,zaentrum-operator,Zaentrum.spec.alerts.certificateDays,14,"CertificateDays is how many days before the platform's certificate (spec.tls) ends its alert starts, 1 to 90; a certificate that has ended starts it too.",operator/api/v1alpha1/zaentrum_types.go:353
-field:zaentrum-operator:Zaentrum.spec.alerts.mail,field,zaentrum-operator,Zaentrum.spec.alerts.mail,true,"Mail says whether alerts are mailed where mail is set up (spec.mail): to every admin whose account is enabled and has an address, and to every address of spe…",operator/api/v1alpha1/zaentrum_types.go:368
-field:zaentrum-operator:Zaentrum.spec.alerts.partNotReadyMinutes,field,zaentrum-operator,Zaentrum.spec.alerts.partNotReadyMinutes,10,"PartNotReadyMinutes is how many minutes a part of the platform is not ready before its alert starts, 1 to 1440.",operator/api/v1alpha1/zaentrum_types.go:338
-field:zaentrum-operator:Zaentrum.spec.alerts.volumeFullPercent,field,zaentrum-operator,Zaentrum.spec.alerts.volumeFullPercent,90,"VolumeFullPercent is how full a volume is, in per cent, when its alert starts, 50 to 99.",operator/api/v1alpha1/zaentrum_types.go:345
-field:zaentrum-operator:Zaentrum.spec.backup.claimName,field,zaentrum-operator,Zaentrum.spec.backup.claimName,,"ClaimName names an existing claim to keep the dumps on instead — one kept from an earlier install, to restore from; none is created then.",operator/api/v1alpha1/zaentrum_types.go:255
-field:zaentrum-operator:Zaentrum.spec.backup.className,field,zaentrum-operator,Zaentrum.spec.backup.className,the bundled Postgres's — storage,ClassName is that claim's StorageClass.,operator/api/v1alpha1/zaentrum_types.go:250
-field:zaentrum-operator:Zaentrum.spec.backup.enabled,field,zaentrum-operator,Zaentrum.spec.backup.enabled,,Enabled runs the backups.,operator/api/v1alpha1/zaentrum_types.go:229
-field:zaentrum-operator:Zaentrum.spec.backup.retention,field,zaentrum-operator,Zaentrum.spec.backup.retention,7,"Retention is how many dumps are kept, newest first: once a backup is complete, older dumps beyond it are removed.",operator/api/v1alpha1/zaentrum_types.go:240
-field:zaentrum-operator:Zaentrum.spec.backup.schedule,field,zaentrum-operator,Zaentrum.spec.backup.schedule,@daily,"Schedule is when a backup runs, as a CronJob schedule in the time zone of the cluster's controller manager.",operator/api/v1alpha1/zaentrum_types.go:234
-field:zaentrum-operator:Zaentrum.spec.backup.size,field,zaentrum-operator,Zaentrum.spec.backup.size,5Gi,"Size of the claim backups, ReadWriteOnce.",operator/api/v1alpha1/zaentrum_types.go:244
-field:zaentrum-operator:Zaentrum.spec.channel,field,zaentrum-operator,Zaentrum.spec.channel,stable,Channel selects the release train (consumed by Stage-2 auto-update).,operator/api/v1alpha1/zaentrum_types.go:744
-field:zaentrum-operator:Zaentrum.spec.databases.chino,field,zaentrum-operator,Zaentrum.spec.databases.chino,chino,,operator/api/v1alpha1/zaentrum_types.go:659
-field:zaentrum-operator:Zaentrum.spec.databases.external.host,field,zaentrum-operator,Zaentrum.spec.databases.external.host,,"Host of the shared cluster, e.g.",operator/api/v1alpha1/zaentrum_types.go:696
-field:zaentrum-operator:Zaentrum.spec.databases.external.port,field,zaentrum-operator,Zaentrum.spec.databases.external.port,5432,,operator/api/v1alpha1/zaentrum_types.go:699
-field:zaentrum-operator:Zaentrum.spec.databases.external.sslmode,field,zaentrum-operator,Zaentrum.spec.databases.external.sslmode,require,"One of: """", disable, allow, prefer, require, verify-ca, verify-full.",operator/api/v1alpha1/zaentrum_types.go:703
-field:zaentrum-operator:Zaentrum.spec.databases.katalog,field,zaentrum-operator,Zaentrum.spec.databases.katalog,katalog,,operator/api/v1alpha1/zaentrum_types.go:664
-field:zaentrum-operator:Zaentrum.spec.databases.keycloak,field,zaentrum-operator,Zaentrum.spec.databases.keycloak,keycloak,Keycloak is the name of Keycloak's database.,operator/api/v1alpha1/zaentrum_types.go:673
-field:zaentrum-operator:Zaentrum.spec.databases.mode,field,zaentrum-operator,Zaentrum.spec.databases.mode,perApp,"Mode is ""perApp"" (a DB per service), ""single"", or ""external"" (shared cluster).",operator/api/v1alpha1/zaentrum_types.go:654
-field:zaentrum-operator:Zaentrum.spec.databases.portal,field,zaentrum-operator,Zaentrum.spec.databases.portal,portal,Portal is the name of the portal's database.,operator/api/v1alpha1/zaentrum_types.go:681
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.bootstrap,field,zaentrum-operator,Zaentrum.spec.eventStreaming.bootstrap,,"Bootstrap is the external bootstrap server list, e.g.",operator/api/v1alpha1/zaentrum_types.go:613
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.certSecret,field,zaentrum-operator,Zaentrum.spec.eventStreaming.certSecret,,CertSecret names a secret IN THIS NAMESPACE holding user.crt/user.key/ ca.crt (a copied KafkaUser secret) for mTLS; empty = plaintext.,operator/api/v1alpha1/zaentrum_types.go:618
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.groupPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.groupPrefix,,GroupPrefix is the per-instance consumer-group namespace on a shared broker (e.g.,operator/api/v1alpha1/zaentrum_types.go:635
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.mode,field,zaentrum-operator,Zaentrum.spec.eventStreaming.mode,bundled,"Mode is ""bundled"" (default) or ""external"". One of: bundled, external.",operator/api/v1alpha1/zaentrum_types.go:608
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.topicPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.topicPrefix,"""stube.""",TopicPrefix is the per-tenant topic namespace on a shared cluster (e.g.,operator/api/v1alpha1/zaentrum_types.go:624
-field:zaentrum-operator:Zaentrum.spec.features.gpu,field,zaentrum-operator,Zaentrum.spec.features.gpu,false,GPU enables hardware (NVENC) transcoding on the stream plane.,operator/api/v1alpha1/zaentrum_types.go:376
-field:zaentrum-operator:Zaentrum.spec.features.kafka,field,zaentrum-operator,Zaentrum.spec.features.kafka,true,Kafka enables the bundled single-node event-stream broker.,operator/api/v1alpha1/zaentrum_types.go:381
-field:zaentrum-operator:Zaentrum.spec.features.pipeline,field,zaentrum-operator,Zaentrum.spec.features.pipeline,false,Pipeline enables the media pipeline (analyzer/packager/transcoder/katalog-ingest).,operator/api/v1alpha1/zaentrum_types.go:386
-field:zaentrum-operator:Zaentrum.spec.hostname,field,zaentrum-operator,Zaentrum.spec.hostname,zaentrum.localhost,Hostname is the public host: issuer host + ingress host + KC_HOSTNAME.,operator/api/v1alpha1/zaentrum_types.go:754
+field:zaentrum-operator:Zaentrum.spec.alerts.backupAgeDays,field,zaentrum-operator,Zaentrum.spec.alerts.backupAgeDays,2,"BackupAgeDays is how many days old the newest good backup may be before its alert starts, 1 to 30; a backup that failed starts it at once.",operator/api/v1alpha1/zaentrum_types.go:369
+field:zaentrum-operator:Zaentrum.spec.alerts.certificateDays,field,zaentrum-operator,Zaentrum.spec.alerts.certificateDays,14,"CertificateDays is how many days before the platform's certificate (spec.tls) ends its alert starts, 1 to 90; a certificate that has ended starts it too.",operator/api/v1alpha1/zaentrum_types.go:361
+field:zaentrum-operator:Zaentrum.spec.alerts.mail,field,zaentrum-operator,Zaentrum.spec.alerts.mail,true,"Mail says whether alerts are mailed where mail is set up (spec.mail): to every admin whose account is enabled and has an address, and to every address of spe…",operator/api/v1alpha1/zaentrum_types.go:376
+field:zaentrum-operator:Zaentrum.spec.alerts.partNotReadyMinutes,field,zaentrum-operator,Zaentrum.spec.alerts.partNotReadyMinutes,10,"PartNotReadyMinutes is how many minutes a part of the platform is not ready before its alert starts, 1 to 1440.",operator/api/v1alpha1/zaentrum_types.go:346
+field:zaentrum-operator:Zaentrum.spec.alerts.volumeFullPercent,field,zaentrum-operator,Zaentrum.spec.alerts.volumeFullPercent,90,"VolumeFullPercent is how full a volume is, in per cent, when its alert starts, 50 to 99.",operator/api/v1alpha1/zaentrum_types.go:353
+field:zaentrum-operator:Zaentrum.spec.backup.claimName,field,zaentrum-operator,Zaentrum.spec.backup.claimName,,"ClaimName names an existing claim to keep the dumps on instead — one kept from an earlier install, to restore from; none is created then.",operator/api/v1alpha1/zaentrum_types.go:263
+field:zaentrum-operator:Zaentrum.spec.backup.className,field,zaentrum-operator,Zaentrum.spec.backup.className,the bundled Postgres's — storage,ClassName is that claim's StorageClass.,operator/api/v1alpha1/zaentrum_types.go:258
+field:zaentrum-operator:Zaentrum.spec.backup.enabled,field,zaentrum-operator,Zaentrum.spec.backup.enabled,,Enabled runs the backups.,operator/api/v1alpha1/zaentrum_types.go:237
+field:zaentrum-operator:Zaentrum.spec.backup.retention,field,zaentrum-operator,Zaentrum.spec.backup.retention,7,"Retention is how many dumps are kept, newest first: once a backup is complete, older dumps beyond it are removed.",operator/api/v1alpha1/zaentrum_types.go:248
+field:zaentrum-operator:Zaentrum.spec.backup.schedule,field,zaentrum-operator,Zaentrum.spec.backup.schedule,@daily,"Schedule is when a backup runs, as a CronJob schedule in the time zone of the cluster's controller manager.",operator/api/v1alpha1/zaentrum_types.go:242
+field:zaentrum-operator:Zaentrum.spec.backup.size,field,zaentrum-operator,Zaentrum.spec.backup.size,5Gi,"Size of the claim backups, ReadWriteOnce.",operator/api/v1alpha1/zaentrum_types.go:252
+field:zaentrum-operator:Zaentrum.spec.channel,field,zaentrum-operator,Zaentrum.spec.channel,stable,Channel selects the release train (consumed by Stage-2 auto-update).,operator/api/v1alpha1/zaentrum_types.go:752
+field:zaentrum-operator:Zaentrum.spec.databases.chino,field,zaentrum-operator,Zaentrum.spec.databases.chino,chino,,operator/api/v1alpha1/zaentrum_types.go:667
+field:zaentrum-operator:Zaentrum.spec.databases.external.host,field,zaentrum-operator,Zaentrum.spec.databases.external.host,,"Host of the shared cluster, e.g.",operator/api/v1alpha1/zaentrum_types.go:704
+field:zaentrum-operator:Zaentrum.spec.databases.external.port,field,zaentrum-operator,Zaentrum.spec.databases.external.port,5432,,operator/api/v1alpha1/zaentrum_types.go:707
+field:zaentrum-operator:Zaentrum.spec.databases.external.sslmode,field,zaentrum-operator,Zaentrum.spec.databases.external.sslmode,require,"One of: """", disable, allow, prefer, require, verify-ca, verify-full.",operator/api/v1alpha1/zaentrum_types.go:711
+field:zaentrum-operator:Zaentrum.spec.databases.katalog,field,zaentrum-operator,Zaentrum.spec.databases.katalog,katalog,,operator/api/v1alpha1/zaentrum_types.go:672
+field:zaentrum-operator:Zaentrum.spec.databases.keycloak,field,zaentrum-operator,Zaentrum.spec.databases.keycloak,keycloak,Keycloak is the name of Keycloak's database.,operator/api/v1alpha1/zaentrum_types.go:681
+field:zaentrum-operator:Zaentrum.spec.databases.mode,field,zaentrum-operator,Zaentrum.spec.databases.mode,perApp,"Mode is ""perApp"" (a DB per service), ""single"", or ""external"" (shared cluster).",operator/api/v1alpha1/zaentrum_types.go:662
+field:zaentrum-operator:Zaentrum.spec.databases.portal,field,zaentrum-operator,Zaentrum.spec.databases.portal,portal,Portal is the name of the portal's database.,operator/api/v1alpha1/zaentrum_types.go:689
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.bootstrap,field,zaentrum-operator,Zaentrum.spec.eventStreaming.bootstrap,,"Bootstrap is the external bootstrap server list, e.g.",operator/api/v1alpha1/zaentrum_types.go:621
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.certSecret,field,zaentrum-operator,Zaentrum.spec.eventStreaming.certSecret,,CertSecret names a secret IN THIS NAMESPACE holding user.crt/user.key/ ca.crt (a copied KafkaUser secret) for mTLS; empty = plaintext.,operator/api/v1alpha1/zaentrum_types.go:626
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.groupPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.groupPrefix,,GroupPrefix is the per-instance consumer-group namespace on a shared broker (e.g.,operator/api/v1alpha1/zaentrum_types.go:643
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.mode,field,zaentrum-operator,Zaentrum.spec.eventStreaming.mode,bundled,"Mode is ""bundled"" (default) or ""external"". One of: bundled, external.",operator/api/v1alpha1/zaentrum_types.go:616
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.topicPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.topicPrefix,"""stube.""",TopicPrefix is the per-tenant topic namespace on a shared cluster (e.g.,operator/api/v1alpha1/zaentrum_types.go:632
+field:zaentrum-operator:Zaentrum.spec.features.gpu,field,zaentrum-operator,Zaentrum.spec.features.gpu,false,GPU enables hardware (NVENC) transcoding on the stream plane.,operator/api/v1alpha1/zaentrum_types.go:384
+field:zaentrum-operator:Zaentrum.spec.features.kafka,field,zaentrum-operator,Zaentrum.spec.features.kafka,true,Kafka enables the bundled single-node event-stream broker.,operator/api/v1alpha1/zaentrum_types.go:389
+field:zaentrum-operator:Zaentrum.spec.features.pipeline,field,zaentrum-operator,Zaentrum.spec.features.pipeline,false,Pipeline enables the media pipeline (analyzer/packager/transcoder/katalog-ingest).,operator/api/v1alpha1/zaentrum_types.go:394
+field:zaentrum-operator:Zaentrum.spec.hostname,field,zaentrum-operator,Zaentrum.spec.hostname,zaentrum.localhost,Hostname is the public host: issuer host + ingress host + KC_HOSTNAME.,operator/api/v1alpha1/zaentrum_types.go:762
 field:zaentrum-operator:Zaentrum.spec.identity.audience,field,zaentrum-operator,Zaentrum.spec.identity.audience,chino,Audience is the expected token audience services validate against.,operator/api/v1alpha1/zaentrum_types.go:80
 field:zaentrum-operator:Zaentrum.spec.identity.clientId,field,zaentrum-operator,Zaentrum.spec.identity.clientId,chino-web,ClientID is the public OIDC client id the web SPA authenticates as.,operator/api/v1alpha1/zaentrum_types.go:59
 field:zaentrum-operator:Zaentrum.spec.identity.exposeAdminConsole,field,zaentrum-operator,Zaentrum.spec.identity.exposeAdminConsole,,"ExposeAdminConsole publishes the bundled Keycloak's admin console and its admin API on the public host, under /auth/admin.",operator/api/v1alpha1/zaentrum_types.go:102
@@ -1279,39 +1343,39 @@ field:zaentrum-operator:Zaentrum.spec.identity.loginTheme,field,zaentrum-operato
 field:zaentrum-operator:Zaentrum.spec.identity.mobileClientId,field,zaentrum-operator,Zaentrum.spec.identity.mobileClientId,,"MobileClientID is the public client the phone and tablet apps sign in through: the authorization code with PKCE (S256) in the system browser, returning to cl…",operator/api/v1alpha1/zaentrum_types.go:75
 field:zaentrum-operator:Zaentrum.spec.identity.mode,field,zaentrum-operator,Zaentrum.spec.identity.mode,bundled,"Mode is ""bundled"" (ship Keycloak) or ""external"" (federate).",operator/api/v1alpha1/zaentrum_types.go:49
 field:zaentrum-operator:Zaentrum.spec.identity.tvClientId,field,zaentrum-operator,Zaentrum.spec.identity.tvClientId,,"TVClientID is the public client the TV apps sign in through, with the device authorization grant and PKCE (S256); chino-api advertises it in /api/config.",operator/api/v1alpha1/zaentrum_types.go:66
-field:zaentrum-operator:Zaentrum.spec.imagePullSecrets,field,zaentrum-operator,Zaentrum.spec.imagePullSecrets,,ImagePullSecrets are added to every workload (private registries).,operator/api/v1alpha1/zaentrum_types.go:840
-field:zaentrum-operator:Zaentrum.spec.keycloak.image,field,zaentrum-operator,Zaentrum.spec.keycloak.image,"""quay.io/keycloak/keycloak:26.0.7""",Image is the bundled Keycloak container image.,operator/api/v1alpha1/zaentrum_types.go:711
-field:zaentrum-operator:Zaentrum.spec.liveWorker.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.enabled,false,"Enabled renders the live worker: the Deployment and the Service live-worker, and chino-stream's LIVE_WORKER_URL and LIVE_WORKER_MODE.",operator/api/v1alpha1/zaentrum_types.go:460
-field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.enabled,,"Enabled asks for the GPU, the default: nvidia.com/gpu, the toleration and the node selector below, the worker's CUDA backend and NVIDIA_DRIVER_CAPABILITIES=a…",operator/api/v1alpha1/zaentrum_types.go:518
-field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.nodeSelector,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.nodeSelector,"the transcoder's, nvidia",NodeSelector picks the nodes the worker runs on.,operator/api/v1alpha1/zaentrum_types.go:523
-field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.tolerations,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.tolerations,"the transcoder's, the nvidia",Tolerations are the taints it tolerates.,operator/api/v1alpha1/zaentrum_types.go:528
-field:zaentrum-operator:Zaentrum.spec.liveWorker.mode,field,zaentrum-operator,Zaentrum.spec.liveWorker.mode,off,"Mode is chino-stream's LIVE_WORKER_MODE. One of: off, shadow, on.",operator/api/v1alpha1/zaentrum_types.go:470
-field:zaentrum-operator:Zaentrum.spec.liveWorker.resources,field,zaentrum-operator,Zaentrum.spec.liveWorker.resources,,Resources of the live-worker container.,operator/api/v1alpha1/zaentrum_types.go:481
-field:zaentrum-operator:Zaentrum.spec.liveWorker.slots.cpu,field,zaentrum-operator,Zaentrum.spec.liveWorker.slots.cpu,2,"CPU is how many audio and subtitle jobs run at once (LIVE_WORKER_CPU_SLOTS); without GPU slots, video too.",operator/api/v1alpha1/zaentrum_types.go:507
-field:zaentrum-operator:Zaentrum.spec.liveWorker.slots.gpu,field,zaentrum-operator,Zaentrum.spec.liveWorker.slots.gpu,4,"GPU is how many video encodes run at once (LIVE_WORKER_GPU_SLOTS), each slot holding one hardware encode session; the pods sharing a GPU, the transcoder's in…",operator/api/v1alpha1/zaentrum_types.go:500
-field:zaentrum-operator:Zaentrum.spec.mail.alertsTo,field,zaentrum-operator,Zaentrum.spec.mail.alertsTo,,AlertsTo are at most 10 addresses that get every alert mail.,operator/api/v1alpha1/zaentrum_types.go:325
-field:zaentrum-operator:Zaentrum.spec.mail.encryption,field,zaentrum-operator,Zaentrum.spec.mail.encryption,starttls,"Encryption is how the connection to the server is encrypted: starttls, the default, after the greeting; tls from the start; none not at all. One of: starttls…",operator/api/v1alpha1/zaentrum_types.go:291
-field:zaentrum-operator:Zaentrum.spec.mail.from,field,zaentrum-operator,Zaentrum.spec.mail.from,,From is the sender's address.,operator/api/v1alpha1/zaentrum_types.go:296
-field:zaentrum-operator:Zaentrum.spec.mail.fromName,field,zaentrum-operator,Zaentrum.spec.mail.fromName,zaentrum,"FromName is the sender's name as a mail program shows it, at most 60 characters.",operator/api/v1alpha1/zaentrum_types.go:303
-field:zaentrum-operator:Zaentrum.spec.mail.host,field,zaentrum-operator,Zaentrum.spec.mail.host,no mail is sent,"Host is the name of the SMTP server, e.g.",operator/api/v1alpha1/zaentrum_types.go:278
-field:zaentrum-operator:Zaentrum.spec.mail.port,field,zaentrum-operator,Zaentrum.spec.mail.port,"587 with starttls, 465 with tls, 25 with none","Port is the SMTP server's port, 1 to 65535.",operator/api/v1alpha1/zaentrum_types.go:285
-field:zaentrum-operator:Zaentrum.spec.mail.secretName,field,zaentrum-operator,Zaentrum.spec.mail.secretName,,"SecretName names a Secret in the platform's namespace with the key password, the password of user: a name a Secret can have, lowercase letters, digits, hyphe…",operator/api/v1alpha1/zaentrum_types.go:319
-field:zaentrum-operator:Zaentrum.spec.mail.user,field,zaentrum-operator,Zaentrum.spec.mail.user,the platform does not sign in,User is the name the platform signs in to the server with.,operator/api/v1alpha1/zaentrum_types.go:309
-field:zaentrum-operator:Zaentrum.spec.network.issuerHostAliasIP,field,zaentrum-operator,Zaentrum.spec.network.issuerHostAliasIP,,IssuerHostAliasIP adds a hostAliases entry (this IP → the public host) to the OIDC validators so in-cluster token validation reaches an edge-terminated HTTPS…,operator/api/v1alpha1/zaentrum_types.go:537
-field:zaentrum-operator:Zaentrum.spec.partOf,field,zaentrum-operator,Zaentrum.spec.partOf,the namespace,PartOf sets the app.kubernetes.io/part-of label value (default: the namespace).,operator/api/v1alpha1/zaentrum_types.go:844
-field:zaentrum-operator:Zaentrum.spec.pipeline.encoder,field,zaentrum-operator,Zaentrum.spec.pipeline.encoder,gpu,"Encoder is where the transcoder encodes. One of: gpu, cpu.",operator/api/v1alpha1/zaentrum_types.go:402
-field:zaentrum-operator:Zaentrum.spec.pipeline.extraLadder,field,zaentrum-operator,Zaentrum.spec.pipeline.extraLadder,,"ExtraLadder is the ladder for a title's extras (trailers, featurettes) (EXTRA_LADDER); empty: the transcoder's default, 720p and 480p H.264.",operator/api/v1alpha1/zaentrum_types.go:418
-field:zaentrum-operator:Zaentrum.spec.pipeline.hlsSubtitles,field,zaentrum-operator,Zaentrum.spec.pipeline.hlsSubtitles,,HLSSubtitles names the WebVTT subtitle renditions in the HLS master playlist (the packager's HLS_SUBTITLES).,operator/api/v1alpha1/zaentrum_types.go:439
-field:zaentrum-operator:Zaentrum.spec.pipeline.ladder,field,zaentrum-operator,Zaentrum.spec.pipeline.ladder,one rendition a title,"Ladder adds renditions per title (the transcoder's LADDER): rungs separated by commas, each source or a height such as 720p, optionally with a codec (hevc, h…",operator/api/v1alpha1/zaentrum_types.go:411
-field:zaentrum-operator:Zaentrum.spec.pipeline.preferredLanguages,field,zaentrum-operator,Zaentrum.spec.pipeline.preferredLanguages,the order of the catalog's language list,"PreferredLanguages orders which audio language is the default, e.g.",operator/api/v1alpha1/zaentrum_types.go:445
-field:zaentrum-operator:Zaentrum.spec.pipeline.segmentSeconds,field,zaentrum-operator,Zaentrum.spec.pipeline.segmentSeconds,"theirs, 6","SegmentSeconds is the length of an HLS segment, and so the transcoder's keyframe interval: SEGMENT_SECONDS of both workers.",operator/api/v1alpha1/zaentrum_types.go:425
-field:zaentrum-operator:Zaentrum.spec.pipeline.surroundAudio,field,zaentrum-operator,Zaentrum.spec.pipeline.surroundAudio,off,"SurroundAudio adds a 5.1 rendition of each surround track beside its stereo one (the packager's SURROUND_AUDIO): off, eac3 or ac3. One of: off, eac3, ac3.",operator/api/v1alpha1/zaentrum_types.go:433
-field:zaentrum-operator:Zaentrum.spec.replicas,field,zaentrum-operator,Zaentrum.spec.replicas,,"Replicas overrides the replica count of individual app-tier Deployments by name, e.g.",operator/api/v1alpha1/zaentrum_types.go:852
-field:zaentrum-operator:Zaentrum.spec.routing.hosts.chino,field,zaentrum-operator,Zaentrum.spec.routing.hosts.chino,,"Chino is the host serving the chino SPA at ""/"", e.g.",operator/api/v1alpha1/zaentrum_types.go:597
-field:zaentrum-operator:Zaentrum.spec.routing.mode,field,zaentrum-operator,Zaentrum.spec.routing.mode,pathRouted,"Mode is ""pathRouted"" (everything on Hostname — profile B1, the default) or ""subdomains"" (chino gets its own host serving the SPA at /; additive — the path-ro…",operator/api/v1alpha1/zaentrum_types.go:586
-field:zaentrum-operator:Zaentrum.spec.routing.provisionIngress,field,zaentrum-operator,Zaentrum.spec.routing.provisionIngress,true,ProvisionIngress renders a plain-Kubernetes Ingress.,operator/api/v1alpha1/zaentrum_types.go:574
-field:zaentrum-operator:Zaentrum.spec.routing.provisionRoutes,field,zaentrum-operator,Zaentrum.spec.routing.provisionRoutes,false,ProvisionRoutes renders OpenShift Routes (single-origin paths).,operator/api/v1alpha1/zaentrum_types.go:578
-field:zaentrum-operator:Zaentrum.spec.secrets.external,field,zaentrum-operator,Zaentrum.spec.secrets.external,,External means the platform's Secrets are pre-created (e.g.,operator/api/v1alpha1/zaentrum_types.go:646
+field:zaentrum-operator:Zaentrum.spec.imagePullSecrets,field,zaentrum-operator,Zaentrum.spec.imagePullSecrets,,ImagePullSecrets are added to every workload (private registries).,operator/api/v1alpha1/zaentrum_types.go:848
+field:zaentrum-operator:Zaentrum.spec.keycloak.image,field,zaentrum-operator,Zaentrum.spec.keycloak.image,"""quay.io/keycloak/keycloak:26.0.7""",Image is the bundled Keycloak container image.,operator/api/v1alpha1/zaentrum_types.go:719
+field:zaentrum-operator:Zaentrum.spec.liveWorker.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.enabled,false,"Enabled renders the live worker: the Deployment and the Service live-worker, and chino-stream's LIVE_WORKER_URL and LIVE_WORKER_MODE.",operator/api/v1alpha1/zaentrum_types.go:468
+field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.enabled,,"Enabled asks for the GPU, the default: nvidia.com/gpu, the toleration and the node selector below, the worker's CUDA backend and NVIDIA_DRIVER_CAPABILITIES=a…",operator/api/v1alpha1/zaentrum_types.go:526
+field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.nodeSelector,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.nodeSelector,"the transcoder's, nvidia",NodeSelector picks the nodes the worker runs on.,operator/api/v1alpha1/zaentrum_types.go:531
+field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.tolerations,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.tolerations,"the transcoder's, the nvidia",Tolerations are the taints it tolerates.,operator/api/v1alpha1/zaentrum_types.go:536
+field:zaentrum-operator:Zaentrum.spec.liveWorker.mode,field,zaentrum-operator,Zaentrum.spec.liveWorker.mode,off,"Mode is chino-stream's LIVE_WORKER_MODE. One of: off, shadow, on.",operator/api/v1alpha1/zaentrum_types.go:478
+field:zaentrum-operator:Zaentrum.spec.liveWorker.resources,field,zaentrum-operator,Zaentrum.spec.liveWorker.resources,,Resources of the live-worker container.,operator/api/v1alpha1/zaentrum_types.go:489
+field:zaentrum-operator:Zaentrum.spec.liveWorker.slots.cpu,field,zaentrum-operator,Zaentrum.spec.liveWorker.slots.cpu,2,"CPU is how many audio and subtitle jobs run at once (LIVE_WORKER_CPU_SLOTS); without GPU slots, video too.",operator/api/v1alpha1/zaentrum_types.go:515
+field:zaentrum-operator:Zaentrum.spec.liveWorker.slots.gpu,field,zaentrum-operator,Zaentrum.spec.liveWorker.slots.gpu,4,"GPU is how many video encodes run at once (LIVE_WORKER_GPU_SLOTS), each slot holding one hardware encode session; the pods sharing a GPU, the transcoder's in…",operator/api/v1alpha1/zaentrum_types.go:508
+field:zaentrum-operator:Zaentrum.spec.mail.alertsTo,field,zaentrum-operator,Zaentrum.spec.mail.alertsTo,,AlertsTo are at most 10 addresses that get every alert mail.,operator/api/v1alpha1/zaentrum_types.go:333
+field:zaentrum-operator:Zaentrum.spec.mail.encryption,field,zaentrum-operator,Zaentrum.spec.mail.encryption,starttls,"Encryption is how the connection to the server is encrypted: starttls, the default, after the greeting; tls from the start; none not at all. One of: starttls…",operator/api/v1alpha1/zaentrum_types.go:299
+field:zaentrum-operator:Zaentrum.spec.mail.from,field,zaentrum-operator,Zaentrum.spec.mail.from,,From is the sender's address.,operator/api/v1alpha1/zaentrum_types.go:304
+field:zaentrum-operator:Zaentrum.spec.mail.fromName,field,zaentrum-operator,Zaentrum.spec.mail.fromName,zaentrum,"FromName is the sender's name as a mail program shows it, at most 60 characters.",operator/api/v1alpha1/zaentrum_types.go:311
+field:zaentrum-operator:Zaentrum.spec.mail.host,field,zaentrum-operator,Zaentrum.spec.mail.host,no mail is sent,"Host is the name of the SMTP server, e.g.",operator/api/v1alpha1/zaentrum_types.go:286
+field:zaentrum-operator:Zaentrum.spec.mail.port,field,zaentrum-operator,Zaentrum.spec.mail.port,"587 with starttls, 465 with tls, 25 with none","Port is the SMTP server's port, 1 to 65535.",operator/api/v1alpha1/zaentrum_types.go:293
+field:zaentrum-operator:Zaentrum.spec.mail.secretName,field,zaentrum-operator,Zaentrum.spec.mail.secretName,,"SecretName names a Secret in the platform's namespace with the key password, the password of user: a name a Secret can have, lowercase letters, digits, hyphe…",operator/api/v1alpha1/zaentrum_types.go:327
+field:zaentrum-operator:Zaentrum.spec.mail.user,field,zaentrum-operator,Zaentrum.spec.mail.user,the platform does not sign in,User is the name the platform signs in to the server with.,operator/api/v1alpha1/zaentrum_types.go:317
+field:zaentrum-operator:Zaentrum.spec.network.issuerHostAliasIP,field,zaentrum-operator,Zaentrum.spec.network.issuerHostAliasIP,,IssuerHostAliasIP adds a hostAliases entry (this IP → the public host) to the OIDC validators so in-cluster token validation reaches an edge-terminated HTTPS…,operator/api/v1alpha1/zaentrum_types.go:545
+field:zaentrum-operator:Zaentrum.spec.partOf,field,zaentrum-operator,Zaentrum.spec.partOf,the namespace,PartOf sets the app.kubernetes.io/part-of label value (default: the namespace).,operator/api/v1alpha1/zaentrum_types.go:852
+field:zaentrum-operator:Zaentrum.spec.pipeline.encoder,field,zaentrum-operator,Zaentrum.spec.pipeline.encoder,gpu,"Encoder is where the transcoder encodes. One of: gpu, cpu.",operator/api/v1alpha1/zaentrum_types.go:410
+field:zaentrum-operator:Zaentrum.spec.pipeline.extraLadder,field,zaentrum-operator,Zaentrum.spec.pipeline.extraLadder,,"ExtraLadder is the ladder for a title's extras (trailers, featurettes) (EXTRA_LADDER); empty: the transcoder's default, 720p and 480p H.264.",operator/api/v1alpha1/zaentrum_types.go:426
+field:zaentrum-operator:Zaentrum.spec.pipeline.hlsSubtitles,field,zaentrum-operator,Zaentrum.spec.pipeline.hlsSubtitles,,HLSSubtitles names the WebVTT subtitle renditions in the HLS master playlist (the packager's HLS_SUBTITLES).,operator/api/v1alpha1/zaentrum_types.go:447
+field:zaentrum-operator:Zaentrum.spec.pipeline.ladder,field,zaentrum-operator,Zaentrum.spec.pipeline.ladder,one rendition a title,"Ladder adds renditions per title (the transcoder's LADDER): rungs separated by commas, each source or a height such as 720p, optionally with a codec (hevc, h…",operator/api/v1alpha1/zaentrum_types.go:419
+field:zaentrum-operator:Zaentrum.spec.pipeline.preferredLanguages,field,zaentrum-operator,Zaentrum.spec.pipeline.preferredLanguages,the order of the catalog's language list,"PreferredLanguages orders which audio language is the default, e.g.",operator/api/v1alpha1/zaentrum_types.go:453
+field:zaentrum-operator:Zaentrum.spec.pipeline.segmentSeconds,field,zaentrum-operator,Zaentrum.spec.pipeline.segmentSeconds,"theirs, 6","SegmentSeconds is the length of an HLS segment, and so the transcoder's keyframe interval: SEGMENT_SECONDS of both workers.",operator/api/v1alpha1/zaentrum_types.go:433
+field:zaentrum-operator:Zaentrum.spec.pipeline.surroundAudio,field,zaentrum-operator,Zaentrum.spec.pipeline.surroundAudio,off,"SurroundAudio adds a 5.1 rendition of each surround track beside its stereo one (the packager's SURROUND_AUDIO): off, eac3 or ac3. One of: off, eac3, ac3.",operator/api/v1alpha1/zaentrum_types.go:441
+field:zaentrum-operator:Zaentrum.spec.replicas,field,zaentrum-operator,Zaentrum.spec.replicas,,"Replicas overrides the replica count of individual app-tier Deployments by name, e.g.",operator/api/v1alpha1/zaentrum_types.go:860
+field:zaentrum-operator:Zaentrum.spec.routing.hosts.chino,field,zaentrum-operator,Zaentrum.spec.routing.hosts.chino,,"Chino is the host serving the chino SPA at ""/"", e.g.",operator/api/v1alpha1/zaentrum_types.go:605
+field:zaentrum-operator:Zaentrum.spec.routing.mode,field,zaentrum-operator,Zaentrum.spec.routing.mode,pathRouted,"Mode is ""pathRouted"" (everything on Hostname — profile B1, the default) or ""subdomains"" (chino gets its own host serving the SPA at /; additive — the path-ro…",operator/api/v1alpha1/zaentrum_types.go:594
+field:zaentrum-operator:Zaentrum.spec.routing.provisionIngress,field,zaentrum-operator,Zaentrum.spec.routing.provisionIngress,true,ProvisionIngress renders a plain-Kubernetes Ingress.,operator/api/v1alpha1/zaentrum_types.go:582
+field:zaentrum-operator:Zaentrum.spec.routing.provisionRoutes,field,zaentrum-operator,Zaentrum.spec.routing.provisionRoutes,false,ProvisionRoutes renders OpenShift Routes (single-origin paths).,operator/api/v1alpha1/zaentrum_types.go:586
+field:zaentrum-operator:Zaentrum.spec.secrets.external,field,zaentrum-operator,Zaentrum.spec.secrets.external,,External means the platform's Secrets are pre-created (e.g.,operator/api/v1alpha1/zaentrum_types.go:654
 field:zaentrum-operator:Zaentrum.spec.storage.className,field,zaentrum-operator,Zaentrum.spec.storage.className,,ClassName is an optional StorageClass for all platform PVCs.,operator/api/v1alpha1/zaentrum_types.go:114
 field:zaentrum-operator:Zaentrum.spec.storage.kafkaNode,field,zaentrum-operator,Zaentrum.spec.storage.kafkaNode,,"KafkaNode pins the bundled Kafka broker to a node (kubernetes.io/hostname), required when KafkaPVC is a node-local volume.",operator/api/v1alpha1/zaentrum_types.go:139
 field:zaentrum-operator:Zaentrum.spec.storage.kafkaPvc,field,zaentrum-operator,Zaentrum.spec.storage.kafkaPvc,,KafkaPVC names a pre-created PVC to back the bundled Kafka broker's log dir so topics survive a pod restart/reschedule.,operator/api/v1alpha1/zaentrum_types.go:134
@@ -1326,11 +1390,11 @@ field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.group,field,zaentrum-operato
 field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.kind,field,zaentrum-operator,Zaentrum.spec.tls.issuerRef.kind,Issuer,"Kind is Issuer or ClusterIssuer. One of: Issuer, ClusterIssuer.",operator/api/v1alpha1/zaentrum_types.go:204
 field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.name,field,zaentrum-operator,Zaentrum.spec.tls.issuerRef.name,,Name of the Issuer (in the platform's namespace) or ClusterIssuer.,operator/api/v1alpha1/zaentrum_types.go:199
 field:zaentrum-operator:Zaentrum.spec.tls.secretName,field,zaentrum-operator,Zaentrum.spec.tls.secretName,zaentrum-tls,"SecretName is a kubernetes.io/tls Secret in the platform's namespace, with tls.crt (the certificate and its chain) and tls.key, for hostname and, in subdomai…",operator/api/v1alpha1/zaentrum_types.go:186
-field:zaentrum-operator:Zaentrum.spec.update.mode,field,zaentrum-operator,Zaentrum.spec.update.mode,manual,"Mode is ""manual"" (default) or ""auto"".",operator/api/v1alpha1/zaentrum_types.go:719
-field:zaentrum-operator:Zaentrum.spec.verification.enabled,field,zaentrum-operator,Zaentrum.spec.verification.enabled,true,"Enabled runs the checks after every update that leaves the platform Ready, and whenever the zaentrum.io/verify-request annotation changes.",operator/api/v1alpha1/zaentrum_types.go:736
-field:zaentrum-operator:Zaentrum.spec.version,field,zaentrum-operator,Zaentrum.spec.version,latest,Version is the image tag applied to every ghcr.io/zaentrum/* image.,operator/api/v1alpha1/zaentrum_types.go:749
-field:zaentrum-operator:Zaentrum.spec.vpn.clusterCIDRs,field,zaentrum-operator,Zaentrum.spec.vpn.clusterCIDRs,,"ClusterCIDRs are the cluster's pod and service networks, e.g.",operator/api/v1alpha1/zaentrum_types.go:567
-field:zaentrum-operator:Zaentrum.spec.vpn.proxy,field,zaentrum-operator,Zaentrum.spec.vpn.proxy,,"Proxy is the VPN's SOCKS5 proxy: a socks5:// or socks5h:// URL with a host — a DNS name, an IPv4 address or an IPv6 one in brackets — and a port, and nothing…",operator/api/v1alpha1/zaentrum_types.go:558
+field:zaentrum-operator:Zaentrum.spec.update.mode,field,zaentrum-operator,Zaentrum.spec.update.mode,manual,"Mode is ""manual"" (default) or ""auto"".",operator/api/v1alpha1/zaentrum_types.go:727
+field:zaentrum-operator:Zaentrum.spec.verification.enabled,field,zaentrum-operator,Zaentrum.spec.verification.enabled,true,"Enabled runs the checks after every update that leaves the platform Ready, and whenever the zaentrum.io/verify-request annotation changes.",operator/api/v1alpha1/zaentrum_types.go:744
+field:zaentrum-operator:Zaentrum.spec.version,field,zaentrum-operator,Zaentrum.spec.version,latest,Version is the image tag applied to every ghcr.io/zaentrum/* image.,operator/api/v1alpha1/zaentrum_types.go:757
+field:zaentrum-operator:Zaentrum.spec.vpn.clusterCIDRs,field,zaentrum-operator,Zaentrum.spec.vpn.clusterCIDRs,,"ClusterCIDRs are the cluster's pod and service networks, e.g.",operator/api/v1alpha1/zaentrum_types.go:575
+field:zaentrum-operator:Zaentrum.spec.vpn.proxy,field,zaentrum-operator,Zaentrum.spec.vpn.proxy,,"Proxy is the VPN's SOCKS5 proxy: a socks5:// or socks5h:// URL with a host — a DNS name, an IPv4 address or an IPv6 one in brackets — and a port, and nothing…",operator/api/v1alpha1/zaentrum_types.go:566
 field:zaentrum-operator:ZaentrumAddon.spec.chart.digest,field,zaentrum-operator,ZaentrumAddon.spec.chart.digest,,Digest pins the exact chart archive; a fetched archive that does not match is refused.,operator/api/v1alpha1/zaentrumaddon_types.go:42
 field:zaentrum-operator:ZaentrumAddon.spec.chart.ref,field,zaentrum-operator,ZaentrumAddon.spec.chart.ref,,Ref is an OCI chart reference (oci://registry/path/chart) or a direct https link to a chart archive (https://host/path/chart-1.2.0.tgz).,operator/api/v1alpha1/zaentrumaddon_types.go:31
 field:zaentrum-operator:ZaentrumAddon.spec.chart.version,field,zaentrum-operator,ZaentrumAddon.spec.chart.version,,"Version is the chart version — the tag of an oci ref, where it is required.",operator/api/v1alpha1/zaentrumaddon_types.go:36
@@ -1386,7 +1450,7 @@ graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation 
 graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1373
 graphql:katalog-manager:query activity,graphql,katalog-manager,query activity,,,internal/graph/schema.graphql:1162
 graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,internal/graph/schema.graphql:1150
-graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2118
+graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2122
 graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1155
 graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2047
 graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1173
@@ -1628,8 +1692,8 @@ route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/r
 route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,DELETE /api/chapters/items/{itemId},,,internal/rest/rest.go:124
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:211
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:118
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:408
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:409
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:414
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:415
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:132
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:105
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:110
@@ -1651,7 +1715,7 @@ route:katalog-manager:GET /api/settings,route,katalog-manager,GET /api/settings,
 route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GET /api/subtitles/items/{itemId},,,internal/rest/rest.go:93
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:94
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:187
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:407
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:413
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:109
 route:katalog-manager:POST /api/analyze/items/{id}/steps/skip,route,katalog-manager,POST /api/analyze/items/{id}/steps/skip,,,internal/rest/rest.go:107
 route:katalog-manager:POST /api/analyze/series/{id}/reset,route,katalog-manager,POST /api/analyze/series/{id}/reset,,,internal/rest/rest.go:111
@@ -1795,6 +1859,7 @@ screen:chino-mobile:PlayerScreen,screen,chino-mobile,PlayerScreen,,,shared/src/a
 screen:chino-mobile:ProfileScreen,screen,chino-mobile,ProfileScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/profile/ProfileScreen.kt:1
 screen:chino-mobile:SearchResultsSection,screen,chino-mobile,SearchResultsSection,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/SearchResultsSection.kt:1
 screen:chino-mobile:SettingsScreen,screen,chino-mobile,SettingsScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/settings/SettingsScreen.kt:1
+screen:chino-mobile:ShellView,screen,chino-mobile,ShellView,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/ShellView.kt:1
 screen:chino-mobile:WatchlistScreen,screen,chino-mobile,WatchlistScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/watchlist/WatchlistScreen.kt:1
 screen:chino-mobile:ZapFirstCard,screen,chino-mobile,ZapFirstCard,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFirstCard.kt:1
 screen:chino-mobile:ZapScreen,screen,chino-mobile,ZapScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapScreen.kt:1
@@ -1925,11 +1990,11 @@ tab:katalog-manager-ui:ItemDetail overview,tab,katalog-manager-ui,ItemDetail ove
 tab:katalog-manager-ui:ItemDetail steps,tab,katalog-manager-ui,ItemDetail steps,,,src/katalog/ItemDetail.tsx:308
 tab:katalog-manager-ui:ItemDetail tracks,tab,katalog-manager-ui,ItemDetail tracks,,,src/katalog/ItemDetail.tsx:310
 tab:katalog-manager-ui:ItemDetail trailers,tab,katalog-manager-ui,ItemDetail trailers,,,src/katalog/ItemDetail.tsx:313
-tab:katalog-manager-ui:KatalogLayout activity,tab,katalog-manager-ui,KatalogLayout activity,,,src/katalog/KatalogLayout.tsx:10
-tab:katalog-manager-ui:KatalogLayout processing,tab,katalog-manager-ui,KatalogLayout processing,,,src/katalog/KatalogLayout.tsx:11
-tab:katalog-manager-ui:KatalogLayout rules,tab,katalog-manager-ui,KatalogLayout rules,,,src/katalog/KatalogLayout.tsx:12
-tab:katalog-manager-ui:KatalogLayout scan,tab,katalog-manager-ui,KatalogLayout scan,,,src/katalog/KatalogLayout.tsx:9
-tab:katalog-manager-ui:KatalogLayout settings,tab,katalog-manager-ui,KatalogLayout settings,,,src/katalog/KatalogLayout.tsx:13
+tab:katalog-manager-ui:KatalogLayout activity,tab,katalog-manager-ui,KatalogLayout activity,,,src/katalog/KatalogLayout.tsx:11
+tab:katalog-manager-ui:KatalogLayout processing,tab,katalog-manager-ui,KatalogLayout processing,,,src/katalog/KatalogLayout.tsx:12
+tab:katalog-manager-ui:KatalogLayout rules,tab,katalog-manager-ui,KatalogLayout rules,,,src/katalog/KatalogLayout.tsx:13
+tab:katalog-manager-ui:KatalogLayout scan,tab,katalog-manager-ui,KatalogLayout scan,,,src/katalog/KatalogLayout.tsx:10
+tab:katalog-manager-ui:KatalogLayout settings,tab,katalog-manager-ui,KatalogLayout settings,,,src/katalog/KatalogLayout.tsx:14
 tab:katalog-manager-ui:PersonDetail credits,tab,katalog-manager-ui,PersonDetail credits,,,src/katalog/PersonDetail.tsx:126
 tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail overview,,,src/katalog/PersonDetail.tsx:125
 tab:zaentrum-portal:SettingsConsole addons,tab,zaentrum-portal,SettingsConsole addons,,,src/settings/SettingsConsole.tsx:76
@@ -1937,7 +2002,7 @@ tab:zaentrum-portal:SettingsConsole apps,tab,zaentrum-portal,SettingsConsole app
 tab:zaentrum-portal:SettingsConsole extensions,tab,zaentrum-portal,SettingsConsole extensions,,,src/settings/SettingsConsole.tsx:80
 tab:zaentrum-portal:SettingsConsole spaces,tab,zaentrum-portal,SettingsConsole spaces,,,src/settings/SettingsConsole.tsx:78
 tab:zaentrum-portal:SettingsConsole tiles,tab,zaentrum-portal,SettingsConsole tiles,,,src/settings/SettingsConsole.tsx:79
-volume:zaentrum-operator:backups,volume,zaentrum-operator,backups,5Gi,ReadWriteOnce; not with databases.mode external,operator/platform/chart/templates/backup.yaml:22
+volume:zaentrum-operator:backups,volume,zaentrum-operator,backups,5Gi,ReadWriteOnce; not with databases.mode external,operator/platform/chart/templates/backup.yaml:23
 volume:zaentrum-operator:media,volume,zaentrum-operator,media,50Gi,ReadWriteOnce,operator/platform/chart/templates/media-pvc.yaml:7
 volume:zaentrum-operator:postgres-data,volume,zaentrum-operator,postgres-data,10Gi,ReadWriteOnce; not with databases.mode external,operator/platform/chart/templates/data.yaml:90
 wire:zaentrum-operator:analyzer CLAIM_BATCH_SIZE,wire,zaentrum-operator,analyzer CLAIM_BATCH_SIZE,2,,operator/platform/chart/templates/pipeline.yaml:84
@@ -2144,14 +2209,15 @@ wire:zaentrum-operator:transcoder OIDC_CLIENT_SECRET,wire,zaentrum-operator,tran
 wire:zaentrum-operator:transcoder OIDC_TOKEN_URL,wire,zaentrum-operator,transcoder OIDC_TOKEN_URL,http://keycloak/auth/realms/zaentrum/protocol/openid-connect/token,,operator/platform/chart/templates/pipeline.yaml:349
 wire:zaentrum-operator:transcoder PRODUCE_TOPIC,wire,zaentrum-operator,transcoder PRODUCE_TOPIC,stube.catalog.item.transcoded,,operator/platform/chart/templates/pipeline.yaml:368
 wire:zaentrum-operator:transcoder volume media,wire,zaentrum-operator,transcoder volume media,/var/lib/katalog,,operator/platform/chart/templates/pipeline.yaml:305
-wire:zaentrum-operator:zaentrum-backup BACKUP_DIR,wire,zaentrum-operator,zaentrum-backup BACKUP_DIR,/backups,,operator/platform/chart/templates/backup.yaml:105
-wire:zaentrum-operator:zaentrum-backup DATABASES,wire,zaentrum-operator,zaentrum-backup DATABASES,chino katalog keycloak portal,,operator/platform/chart/templates/backup.yaml:101
-wire:zaentrum-operator:zaentrum-backup HOME,wire,zaentrum-operator,zaentrum-backup HOME,/tmp,,operator/platform/chart/templates/backup.yaml:107
-wire:zaentrum-operator:zaentrum-backup PGHOST,wire,zaentrum-operator,zaentrum-backup PGHOST,postgres,,operator/platform/chart/templates/backup.yaml:95
-wire:zaentrum-operator:zaentrum-backup PGPASSWORD,wire,zaentrum-operator,zaentrum-backup PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/backup.yaml:99
-wire:zaentrum-operator:zaentrum-backup PGUSER,wire,zaentrum-operator,zaentrum-backup PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/backup.yaml:97
-wire:zaentrum-operator:zaentrum-backup RETENTION,wire,zaentrum-operator,zaentrum-backup RETENTION,7,,operator/platform/chart/templates/backup.yaml:103
-wire:zaentrum-operator:zaentrum-backup volume backups,wire,zaentrum-operator,zaentrum-backup volume backups,/backups,,operator/platform/chart/templates/backup.yaml:24
+wire:zaentrum-operator:zaentrum-backup BACKUP_DIR,wire,zaentrum-operator,zaentrum-backup BACKUP_DIR,/backups,,operator/platform/chart/templates/backup.yaml:106
+wire:zaentrum-operator:zaentrum-backup DATABASES,wire,zaentrum-operator,zaentrum-backup DATABASES,chino katalog keycloak portal,,operator/platform/chart/templates/backup.yaml:102
+wire:zaentrum-operator:zaentrum-backup HOME,wire,zaentrum-operator,zaentrum-backup HOME,/tmp,,operator/platform/chart/templates/backup.yaml:112
+wire:zaentrum-operator:zaentrum-backup PGHOST,wire,zaentrum-operator,zaentrum-backup PGHOST,postgres,,operator/platform/chart/templates/backup.yaml:96
+wire:zaentrum-operator:zaentrum-backup PGPASSWORD,wire,zaentrum-operator,zaentrum-backup PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/backup.yaml:100
+wire:zaentrum-operator:zaentrum-backup PGUSER,wire,zaentrum-operator,zaentrum-backup PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/backup.yaml:98
+wire:zaentrum-operator:zaentrum-backup RECORD_DIR,wire,zaentrum-operator,zaentrum-backup RECORD_DIR,/record,,operator/platform/chart/templates/backup.yaml:110
+wire:zaentrum-operator:zaentrum-backup RETENTION,wire,zaentrum-operator,zaentrum-backup RETENTION,7,,operator/platform/chart/templates/backup.yaml:104
+wire:zaentrum-operator:zaentrum-backup volume backups,wire,zaentrum-operator,zaentrum-backup volume backups,/backups,,operator/platform/chart/templates/backup.yaml:25
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_CLIENTS,wire,zaentrum-operator,zaentrum-realm AUDIENCE_CLIENTS,chino-mobile chino-tv chino-web zae zaentrum-web,,operator/platform/chart/templates/realm.yaml:132
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_CONFIG,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_CONFIG,access.token.claim=true id.token.claim=false included.custom.audience=chino introspection.token.claim=true userinfo.token.claim=false,,operator/platform/chart/templates/realm.yaml:136
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_JSON,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_JSON,"{""config"":{""access.token.claim"":""true"",""id.token.claim"":""false"",""included.custom.audience"":""chino"",""introspection.token.claim"":""true"",""userinfo.token.claim"":…",,operator/platform/chart/templates/realm.yaml:134
@@ -2206,7 +2272,7 @@ workload:zaentrum-operator:scan-catalog,workload,zaentrum-operator,scan-catalog,
 workload:zaentrum-operator:seed-demo-content,workload,zaentrum-operator,seed-demo-content,curlimages/curl:8.11.0,"Job, with jobs.seed true",operator/platform/chart/templates/jobs.yaml:10
 workload:zaentrum-operator:transcoder,workload,zaentrum-operator,transcoder,ghcr.io/zaentrum/transcoder,"Deployment, with features.pipeline true",operator/platform/chart/templates/pipeline.yaml:305
 workload:zaentrum-operator:valkey,workload,zaentrum-operator,valkey,valkey/valkey:8-alpine,Deployment,operator/platform/chart/templates/data.yaml:107
-workload:zaentrum-operator:zaentrum-backup,workload,zaentrum-operator,zaentrum-backup,postgres:16-alpine,"CronJob, not with databases.mode external",operator/platform/chart/templates/backup.yaml:42
+workload:zaentrum-operator:zaentrum-backup,workload,zaentrum-operator,zaentrum-backup,postgres:16-alpine,"CronJob, not with databases.mode external",operator/platform/chart/templates/backup.yaml:43
 workload:zaentrum-operator:zaentrum-portal,workload,zaentrum-operator,zaentrum-portal,ghcr.io/zaentrum/zaentrum-portal,Deployment,operator/platform/chart/templates/zaentrum-portal.yaml:4
 workload:zaentrum-operator:zaentrum-realm,workload,zaentrum-operator,zaentrum-realm,quay.io/keycloak/keycloak:26.0.7,"Job, not with identity.mode external",operator/platform/chart/templates/realm.yaml:28
 workload:zaentrum-operator:zaentrum-verify,workload,zaentrum-operator,zaentrum-verify,ghcr.io/zaentrum/zae quay.io/keycloak/keycloak:26.0.7,Job,operator/platform/chart/templates/tests/verify.yaml:43

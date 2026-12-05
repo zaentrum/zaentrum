@@ -63,7 +63,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `analyzer` | analysis: intro and credits, chapters, the picture area | worker | runs | [analyzer](https://github.com/zaentrum/analyzer) | `analyzer` | — | 24 | ADR-0005 |
+| `analyzer` | analysis: intro and credits, chapters, the picture area | worker | runs | [analyzer](https://github.com/zaentrum/analyzer) | `analyzer` | — | 27 | ADR-0005 |
 | `transcoder` | the transcode to the package's rules | worker | runs | [transcoder](https://github.com/zaentrum/transcoder) | `transcoder` | — | 22 | ADR-0002, ADR-0005, ADR-0015, ADR-0017 |
 | `packager` | HLS and CMAF packaging | worker | runs | [packager](https://github.com/zaentrum/packager) | `packager` | — | 21 | ADR-0002, ADR-0005, ADR-0015 |
 | `subtitler` | subtitles where a title has none | worker | idle | [subtitler](https://github.com/zaentrum/subtitler) | — | — | 6 | ADR-0014 |

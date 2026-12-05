@@ -27,7 +27,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
 | resource | 72 | 63 | 8 | 0 | 1 | 21 |
-| env | 66 | 64 | 0 | 0 | 2 | 14 |
+| env | 69 | 67 | 0 | 0 | 2 | 15 |
 | catalog | 48 | 0 | 48 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 9 | 0 | 0 | 9 | 0 | 0 |
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 217 |
+| keep | 220 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -171,6 +171,8 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How many originals the captions backfill may have out and not reported at once `captions-backfill-inflight`, for `read-closed-captions` | admin | catalog | 2 (a number, 1 or more) | keep |
 | How many originals the captions backfill hands out an hour `captions-backfill-rate`, for `read-closed-captions` | admin | catalog | 600 an hour (a number; 0 none) | keep |
 | How long an original handed out to be read is the worker's before it counts as lost `captions-backfill-lease`, for `read-closed-captions` | admin | catalog | 10 min (a duration) | keep |
+| Whether an analyzer asks the catalog for originals to read for closed captions (the catalog still decides whether it hands any out) `captions-backfill-reader`, for `read-closed-captions` | operator | env | true (true, false) | keep |
+| How long the read of one original may take as a whole before it counts as not answering `captions-read-timeout`, for `read-closed-captions` | operator | env | 1800 s (seconds) | keep |
 | The countries whose certifications rate a title by age, in the order asked `ratings-countries`, for `enrich-titles`, `edit-title` | admin | catalog | CH, DE, US (country codes, ISO 3166-1) | keep |
 | The languages whose audio and subtitle tracks the apps list; others are packaged hidden `shown-languages`, for `package-title`, `check-compliance`, `make-subtitles` | admin | catalog | none: every track listed (a list of language codes) | keep |
 | Whether a title whose every track is in a hidden language lists them all `keep-single-language`, for `package-title` | admin | catalog | on (on, off) | keep |
@@ -232,6 +234,8 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `compliance-pass`: Off, the report keeps what the last pass found
 - `captions-backfill`: Off, an original is kept until its captions are read
 - `captions-backfill-rate`: An original handed out again counts again
+- `captions-backfill-reader`: On analyzer main; held from the release with the captions reader
+- `captions-read-timeout`: On analyzer main; held from the release with the captions reader
 - `ratings-countries`: The inventory's value column holds a parse slip; CH, DE, US is the code's default
 - `shown-languages`: packager.language_whitelist: not in the inventory. Also the default of the languages to make subtitles in
 - `keep-single-language`: packager.keep_original_if_single: not in the inventory
@@ -560,6 +564,7 @@ apps fix the same thing, the default names each app's value.
 <!-- generated: wiring -->
 | Wiring | Where | Is |
 |---|---|---|
+| The ffprobe the captions read runs: the pipeline's 7.1 build, never the one on the PATH; a read refuses any other release `captions-ffprobe` | env | `CAPTIONS_FFPROBE` |
 | The TMDB key titles are looked up with `metadata-key` | catalog |  |
 | The key of a second metadata source, asked where TMDB has nothing `fallback-metadata-key` | catalog |  |
 | The project and personal keys of an artwork source, asked where TMDB has no image `artwork-source-keys` | catalog |  |
