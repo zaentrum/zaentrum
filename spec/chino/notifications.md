@@ -139,8 +139,9 @@ the rail and the top bar, and no item of the rail is current. Its heading is
 “notices”, with “mark all read” at its right while any is unread. A
 notification is a card: its first line holds a small blue square while it is
 unread, whom it is from, its age and, at the line's end, “Open” where it leads
-to a title; then its title and its text. A trash can beside it, named “Delete
-notice: German subtitles for Sintel”, deletes it.
+to a title; then its title and its text. The title is one line of words, its
+line breaks made spaces, cut after two lines with “…”. A trash can beside it,
+named “Delete notice: German subtitles for Sintel”, deletes it.
 
 The focus starts on the notification opened last, back from its title, or else
 on the newest. After a delete it moves to the notification now in its place,
@@ -208,7 +209,9 @@ feature the app doesn't have.
 | Loading | none: no bell before the first answer | none | the heading alone | a spinner, “Loading notices…”, while there is no list |
 | None yet | “No notices yet.” | “No notices. An addon you use can tell you something here.” | the same as the phone app | the same as the phone app |
 | A refresh that fails | the list stays, without a word | the same | the same | the same |
-| The text | plain text, its line breaks kept | the same | the same | the same |
+| The text | plain text as it comes, its line breaks kept | plain text, its line breaks kept; the control and bidirectional formatting characters portal-api refuses left out, a tab a space | the same as the phone app; a title on one line, its line breaks spaces, cut after two lines with “…” | the same as the phone app; a title on one line |
+| Left out of the list | one without a title, or with an id chino-api wouldn't take back: letters, digits and dashes, at most 64 | one without an id or a title, and one listed twice | one without an id or a title | the same as the phone app |
+| A title's id portal-api wouldn't take | opens no title | the same | the same | the same |
 
 ## 15.3 Notifications on a computer
 
