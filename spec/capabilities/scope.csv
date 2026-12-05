@@ -1,6 +1,5 @@
 key,scope,status,why
 find-tv-app,later,approved,Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised
-refresh-on-library-change,later,proposed,"a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23)"
 choose-cut,later,approved,"a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side"
 watch-together,later,approved,a feature with a design of its own; nothing else waits for it
 show-dvb-subtitles,later,approved,"they come with recordings of broadcasts, so they wait for live channels"

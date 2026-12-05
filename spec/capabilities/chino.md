@@ -160,7 +160,7 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 | `see-genre-rows` | 4.C12 | build, the rest ruled out | `chino-api GET /api/v1/items` | `genre-rows` |
 | `open-row-in-full` | 4.C13, 4.C14, 4.C15 | build | — | — |
 | `see-time-left` | 4.C11, 6.C18 | build | `chino-api GET /api/v1/items/{id}/progress`, `chino-api GET /api/v1/me/continue-watching` | `resume-floor` |
-| `refresh-on-library-change` | 4.C23 | build, the rest later | `chino-api GET /api/v1/events` | — |
+| `refresh-on-library-change` | 4.C23, 4.C24 | build | `chino-api GET /api/v1/events` | — |
 
 ## Movies and shows
 

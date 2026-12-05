@@ -52,17 +52,17 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 471 |
+| Numbered changes | 472 |
 | proposed | 28 |
-| approved | 418 |
+| approved | 419 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 49 |
-| proposed | 8 |
+| Rows of scope.csv | 48 |
+| proposed | 7 |
 | approved | 41 |
 | Qualities | 23 |
 | with a target | 23 |
@@ -151,7 +151,6 @@ None.
 <!-- generated: later -->
 | What | Key | Area | Why | Status |
 |---|---|---|---|---|
-| Show new and changed titles without a reload (what 4.C23 leave open) | `refresh-on-library-change` | [Home](./chino.md#home) | a TV reads a screen again when it opens, which is enough there; the web follows the catalog's changes as they happen, and the phone app will (4.C23) | proposed |
 | Choose which cut of a title plays: theatrical, director's, extended | `choose-cut` | [The title page](./chino.md#the-title-page) | a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side | approved |
 | Watch a title together from different places, in step | `watch-together` | [The player](./chino.md#the-player) | a feature with a design of its own; nothing else waits for it | approved |
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |

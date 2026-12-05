@@ -384,8 +384,8 @@ out, and the rows keep their order when one is missing.
 
 ### 4.6.3 When the library changes
 
-On the web and the phone app, what a screen shows of the library follows the
-catalog without a reload. While the app is in front and an account is signed
+On every app, what a screen shows of the library follows the catalog without
+a reload. While the app is in front and an account is signed
 in, it listens to chino-api's `GET /api/v1/events`, with the account's bearer,
 and reads again what it shows when the catalog says that titles changed:
 home's rows, the grid of movies or of shows, a title's page with its seasons
@@ -396,8 +396,26 @@ connection is lost the app connects again, waiting longer each time and never
 more than 30 seconds, and reads once when it is back, as it may have missed a
 change meanwhile. Coming back to the front is such a return: the app connects
 again and reads once, as the web reads again when its tab comes back. The web
-does this today. A TV reads a screen again when it
-opens.
+does this today; the phone app and the TVs read a screen again only when it
+opens (4.C23, 4.C24).
+
+A TV is where it matters most: home stands open there for hours, and a new
+episode should show up on it without anyone opening it again. On Android TV
+and on a Samsung TV the app is in front while its screen is shown, and not
+while the TV's own home, another app or the TV's standby has the screen. A
+read there keeps the remote's focus where it is:
+
+- **On its card**, where that card is still in its row; else on the card that
+  took its place, the row's last where the row is shorter now; else, where
+  the row is gone, on the first card of the row that took its place, or on
+  **play** where no row is left. The same holds for a grid, and for the
+  seasons and the episodes of a title's page.
+- **Still.** A row that comes or goes above the focus moves the page only as
+  far as the focus needs to stay in view, and the focused card neither
+  scales nor rings again.
+- **Not under the player.** While a title plays, the screen behind the player
+  is not read; once the player closes, it reads once, where a change came
+  meanwhile.
 
 ## 4.7 Changes
 
@@ -436,6 +454,7 @@ menu opens, in every row and grid, to [chapter 5](./browse.md).
 | 4.C21 | A row that couldn't load says so | Web, Phone app, Android TV, Samsung TV | the row is left out; the phone app says “couldn't load continue watching” for that row alone | the row keeps its name, and in place of its cards the design system's empty state at its small size says “couldn't load”, with the reason and try again (section 4.8) | approved |
 | 4.C22 | An empty library says so | Web, Phone app, Android TV, Samsung TV | Web, Phone app: nothing. Android TV: “No items yet.” Samsung TV: “Your library is empty. Add titles on your server to see them here.” | figure 4.11: the design system's empty state, its nothing-yet kind: “no movies or shows yet”, with nothing to press | approved |
 | 4.C23 | Phone app: what the library holds now, without a reload | Phone app | the app asks the server again when a screen opens, and home also when it is pulled down; it hears nothing of the catalog's changes, which the web follows at `GET /api/v1/events` | section 4.6.3, as the web does: while in front and signed in, the app listens to `GET /api/v1/events` and reads home's rows, the grids, an open title's page and the search's results again 1.5 seconds after the last change of a burst, keeping what it shows until the answer is in; after a lost connection, and when it comes back to the front, it connects again, waiting at most 30 seconds, and reads once (ADR-0025; proposed 2026-12-05, for the owner's approval) | proposed |
+| 4.C24 | The TVs: what the library holds now, without a reload | Android TV, Samsung TV | Android TV reads home, a grid, a title's page and the search's results when it opens them, and keeps home as it was when back on it; Samsung TV loads home again each time it is back on it. Neither hears the catalog's changes, so a title added while home stands open shows only once home is opened again | section 4.6.3, as the web and the phone app (4.C23) do: while in front and signed in, the app listens to `GET /api/v1/events` and reads home's rows, the grids, an open title's page and the search's results again 1.5 seconds after the last change of a burst, keeping what it shows until the answer is in; after a lost connection, and when it comes back to the front, it connects again, waiting at most 30 seconds, and reads once; a read keeps the remote's focus on its card, or the card at its place, moves the page no further than the focus needs, and waits while a title plays. Built after 4.C23 (ADR-0025, the owner 2026-12-05) | approved |
 
 ## 4.8 States
 
