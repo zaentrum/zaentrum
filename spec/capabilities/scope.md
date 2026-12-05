@@ -64,10 +64,10 @@ the targets, and the decision records the changes rest on.
 | Rows of scope.csv | 58 |
 | proposed | 0 |
 | approved | 58 |
-| Qualities | 21 |
-| with a target | 21 |
+| Qualities | 23 |
+| with a target | 23 |
 | with an approved target | 21 |
-| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md) |
+| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md), [0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md) |
 <!-- end: ready -->
 
 ## Changes that hold a choice

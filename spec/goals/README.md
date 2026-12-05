@@ -93,12 +93,12 @@ flowchart TD
 <!-- generated: goals -->
 | Goal | Is | Needs | Expected of it | Capabilities | Qualities |
 |---|---|---|---|---|---|
-| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 1 there, 10 partly, 3 not there | 153 in 15 areas, 15 served by nothing | 5, 5 with a target, 5 approved |
+| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 1 there, 10 partly, 3 not there | 153 in 15 areas, 15 served by nothing | 6, 6 with a target, 5 approved |
 | [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 2: 2 not there | 2 in 1 area, 1 served by nothing | — |
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
 | [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 5 partly, 5 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 4, 4 with a target, 4 approved |
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 1 there, 6 partly, 4 not there | 17 in 1 area, 8 served by nothing | 2, 2 with a target, 2 approved |
-| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 6 partly, 4 not there | 67 in 4 areas, 18 served by nothing | 5, 5 with a target, 5 approved |
+| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 6 partly, 4 not there | 67 in 4 areas, 18 served by nothing | 6, 6 with a target, 5 approved |
 | [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 5: 2 there, 1 partly, 2 not there | 12 in 1 area, 2 served by nothing | 1, 1 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 2 there, 1 partly, 1 not there | 5 in 1 area, 1 served by nothing | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
@@ -119,6 +119,7 @@ A household watches the films and shows it owns, on every screen it has. It need
 | It plays on the screens a household owns | compatibility | the kinds of device with an app, and where each is had | the web, Android and iOS phones and tablets, Android TV and Samsung TVs; Android phone and TV on Google Play for testers, none in a public store | the web; Android and iOS phones and tablets, Android TV and Samsung TVs, each from its public store | [The apps](../../docs/releases.md#the-apps) |
 | It speaks the household's languages | interaction capability | the languages of the apps and the consoles | English | English and German, complete in every app and console; a further language is one file | — |
 | People who see or hear less can use it | interaction capability | the accessibility level the apps meet | none is stated, and no app is checked with a screen reader | WCAG 2.2 AA on the web; in the apps every screen passes a walk with the device's screen reader | — |
+| Every viewer app offers the same features | functional suitability | viewer capabilities built on one viewer app, missing on another without a reason | 47: 33 missing on Samsung TV, 11 between the web and the phone app, 3 on Android TV | none, but where scope says why (proposed) | [0025 every face offers what it is meant to](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md) |
 
 ## Listen to music, audiobooks and podcasts
 
@@ -183,6 +184,7 @@ Somebody runs it: installs it, makes it reachable, keeps it up to date, backs it
 | An update never leaves it broken | reliability | what follows an update that fails | the platform checks itself after each update and, where backups are on, backs up before one, but not on the one-machine install; nothing says how one is undone | an update that fails its own check goes back to the version before by itself, and says so | [updating](../../docs/updating.md) |
 | After a dead disk it is back, with little lost | reliability | time and loss to a working platform on another machine | the bundled databases restore into the install that made them; there is no way to another machine | working on another machine within an hour, a day lost at most, from a backup kept apart | [zaentrum-operator, README.md](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#backups-of-the-bundled-postgres-specbackup) |
 | Whoever runs it learns of a failure before the household does | reliability | how a failure reaches them | it is shown in the portal to whoever looks; nothing is sent | a mail and a notice to the admins within 15 minutes of a part failing, a volume filling or a backup missing | — |
+| Everything an admin does in the portal or a console can be done with the CLI | functional suitability | an admin's capabilities in the portal or a console that no zae command reaches | 30; no platform service declares a command | none; an installed addon's commands appear in zae with it (proposed) | [0025 every face offers what it is meant to](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md) |
 
 ## Make it one's own
 
