@@ -156,8 +156,9 @@ its match.
 
 The console stays two apps, as the portal's home page has them
 ([the home page](../portal/home.md), changes H.C7 and H.C8): **catalog**, to
-look through every title and its files, and **catalog admin**, for the
-library's folders, its scans, its processing, its rules and its settings.
+look through every title and its files, and **catalog admin**, for what
+needs an admin first, then the library's folders, its scans, its processing,
+its rules and its settings.
 Each is the design system's
 [app layout](https://nalet.github.io/design-system/components/app-layout/),
 its views down the left in the
@@ -171,6 +172,7 @@ page.
 |---|---|---|---|---|
 | catalog | **titles** | `film` | the app's own | the list of today, as the section Titles sets it out |
 | catalog | **collections** | `layers` | `collections` | new |
+| catalog admin | **needs attention** | `triangle-alert` | `attention` | new: the failed processing steps and the titles that break a rule, as the section What needs attention sets it out |
 | catalog admin | **scans** | `folder-search` | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
 | catalog admin | **activity** | `activity` | `activity` | as built |
 | catalog admin | **processing** | `workflow` | `processing` | as built, its name in lowercase |
@@ -184,16 +186,24 @@ is shrunk.
 
 - **The order** is the table's, in the groups of the design system's
   [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
-  catalog's titles and collections in the group work; catalog admin's scans,
-  activity, processing and rules in work, and the two an admin sets up once,
-  libraries and settings, in setup. catalog opens on titles, catalog admin on
-  scans.
+  catalog's titles and collections in the group work; catalog admin's needs
+  attention, scans, activity, processing and rules in work, the exceptions
+  first, and the two an admin sets up once, libraries and settings, in setup.
+- **Where each app opens.** catalog opens on titles. catalog admin opens on
+  what needs attention, as the design system's app navigation has an app
+  open on its exceptions and not on its longest list: on **needs attention**
+  where a processing step has failed or a title breaks a rule, and on
+  **scans** where nothing does. It is the app's own address that decides so,
+  as the app opens: from its tile on the home page, the top bar's search, or
+  the address typed. An address that names a view opens that view, whatever
+  needs attention.
 - **The names.** The catalog app's heading is “catalog”, with “Every title and
   its files” under it; catalog admin's is “catalog admin”, with “Scans,
   processing and rules” under it: the words of each app's tile on the home
   page. The top bar says “/ catalog” and “/ catalog admin”.
 - **The window's title** names the view, the app and the product, “titles ·
-  catalog · zaentrum”, “scans · catalog admin · zaentrum”; on a page about one
+  catalog · zaentrum”, “needs attention · catalog admin · zaentrum”, “scans ·
+  catalog admin · zaentrum”; on a page about one
   thing, that thing in place of the view: “Big Buck Bunny · catalog ·
   zaentrum”.
 - **A page about one thing** has its own address under its view's: a title
@@ -234,6 +244,36 @@ is shrunk.
     `/portal/spaces/settings`.
   - Where portal-api doesn't answer, the search says that nothing was found,
     the bell shows no count, and the console works on.
+
+### What needs attention
+
+The view **needs attention** holds what an admin opens catalog admin to fix,
+in two parts, each under its heading with its count. It reads them from
+katalog-manager with the operations the views processing and rules read
+today, `processingOverview` and `libraryCompliance`, when it opens and each
+time it comes back to the front.
+
+1. **failed steps**: the processing steps that failed, the latest first, as
+   the view processing lists them: the title, which leads to its page, the
+   step, its attempts, its last error, when it failed and its next retry.
+   The first 10 stand here, each with **retry**, and under them **all in
+   processing**, which opens the view processing.
+2. **titles that break a rule**: the count of titles for each rule they break,
+   as the summary of the view rules has it, each rule leading to rules with
+   that rule's filter set, and under them **all in rules**. The line on the
+   last check stands above the counts.
+
+- **Its count.** In the side navigation the view carries the number of failed
+  steps and of titles that break a rule, together, in the design system's
+  warning colour, read when the app opens and every 60 seconds; for none it
+  shows no number. A screen reader hears the view as “needs attention, 12”.
+- **Nothing to fix.** Where no step has failed and every title keeps the
+  rules, the view shows the design system's empty state of the kind empty,
+  “nothing needs attention”, with its sentence and **open scans**; the app,
+  opened so, opens on scans (section The two apps and their views).
+- **One part couldn't load.** The other part stands; in the place of the one
+  that couldn't load, the empty state of the kind error at its small size
+  says why, with **try again**.
 
 ## Lists
 
@@ -1268,7 +1308,7 @@ that is the owner's, or takes away something the console has today.
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | K.C1 | The design system 0.6.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.6.0, the version the portal and the consoles it hosts take ([the home page](../portal/home.md), change H.C21), with the app layout and the side navigation an app's views are in; every part this chapter calls the design system's is that version's component, in every view: the rules view's own banner, toasts, empty states, selection toolbar and sortable table give way to the package's (section The design system's parts, and the console's own) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; was approved) | proposed |
-| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all eight views in one navigation (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; was approved) | proposed |
+| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings, opening on scan; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin needs attention, new, scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; catalog admin opens on what needs attention, as the design system 0.6.0's app navigation asks: on needs attention, the failed processing steps and the titles that break a rule with their count (section What needs attention), where a step has failed or a title breaks a rule, and on scans where nothing does (the owner, 2026-12-05); the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all nine views in one navigation (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; was approved) | proposed |
 | K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title and the original title, five orders, 1 to 200 rows after a cursor, and the count of all that match | approved |
 | K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | approved |
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
@@ -1351,9 +1391,11 @@ built keeps its words.
 |---|---|
 | The apps | the headings “catalog” · “catalog admin” · under them “Every title and its files” · “Scans, processing and rules” · in the top bar “/ catalog” · “/ catalog admin” |
 | The side navigation of catalog | the group “work”: “titles” · “collections” |
-| The side navigation of catalog admin | the group “work”: “scans” · “activity” · “processing” · “rules” · the group “setup”: “libraries” · “settings” |
+| The side navigation of catalog admin | the group “work”: “needs attention” · “scans” · “activity” · “processing” · “rules” · the group “setup”: “libraries” · “settings” |
+| needs attention | the headings “failed steps” · “titles that break a rule” · their counts “12” · the columns “title” · “step” · “attempts” · “last error” · “failed” · “next retry”, its values as the view processing writes them · “retry” · “all in processing” · the rules by the names the view rules gives them, each with its count · “all in rules” · a screen reader's “needs attention, 12” |
+| needs attention, nothing to fix | “nothing needs attention” · “No processing step has failed, and every title keeps the rules.” · “open scans” |
 | The top bar | the search “search apps…”, its results and the bell's words as [the home page](../portal/home.md#words) and the portal's bell have them · where portal-api doesn't answer, under the search “Can't reach the portal.” |
-| The window's title | “titles · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “scans · catalog admin · zaentrum” |
+| The window's title | “titles · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “needs attention · catalog admin · zaentrum” · “scans · catalog admin · zaentrum” |
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
 | titles, the filter bar | “search titles” · “type” · “all” · “movie” · “series” · “episode” · “album” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |
 | titles, the columns | “title” · “type” · “year” · “library” · “match” · “has original” · “original” · “package” · “packaged” · “status” · “added” |
@@ -1405,8 +1447,8 @@ built keeps its words.
 | settings, the mistakes | “Use a whole number of 1 or more.” · “Use a whole number of 0 or more.” · “Use a whole number from 1 to 64.” · “Use a number from −35 to −10.” · “Use a time such as 22:00.” · “Use two-letter country codes from the list, separated by commas.” · “Use language codes of two or three letters, separated by commas.” · “Use language tags such as en, de or zh-Hans, separated by commas.” · “2 settings need a fix: Originals deleted a minute and Rating countries.” · “The stored value “abc” can't be read, so the default is in force.” |
 | settings, deleting originals | “delete originals after packaging” · “From now on the catalog deletes a title's original once its package is verified and lacks nothing the rules keep. A deleted original can't be brought back once its time in the trash is over.” · “cancel” · “delete originals” · “No original is deleted while the library's layout is legacy.” |
 | settings, the rows the catalog doesn't know | “The catalog doesn't know these settings. They have no effect.” · the columns “key” · “value” · “remove” · “Setting removed” |
-| Couldn't load, in every view | the titles “couldn't load the titles” · “couldn't load the title” · “couldn't load the collections” · “couldn't load the collection” · “couldn't load the libraries” · “couldn't load the library” · “couldn't load the scans” · “couldn't load the scan” · “couldn't load the settings” · the reasons “Can't reach the server.” · “The server ran into a problem.” · “The server is busy.” · “The server didn't accept the request. Check for an app update.” · “try again” · “details” · “HTTP 502 Bad Gateway” · “you don't have access to this” · “back” · “Couldn't refresh the list; it shows what was loaded 5 minutes ago.” · “dismiss” |
+| Couldn't load, in every view | the titles “couldn't load the failed steps” · “couldn't load the rules' report” · “couldn't load the titles” · “couldn't load the title” · “couldn't load the collections” · “couldn't load the collection” · “couldn't load the libraries” · “couldn't load the library” · “couldn't load the scans” · “couldn't load the scan” · “couldn't load the settings” · the reasons “Can't reach the server.” · “The server ran into a problem.” · “The server is busy.” · “The server didn't accept the request. Check for an app update.” · “try again” · “details” · “HTTP 502 Bad Gateway” · “you don't have access to this” · “back” · “Couldn't refresh the list; it shows what was loaded 5 minutes ago.” · “dismiss” |
 | Not there any more | “this title isn't in the catalog anymore” · “this collection isn't in the catalog anymore” · “this library isn't in the catalog anymore” · “this scan isn't kept anymore” · “back” |
 | No matches, in every list | “no matches” · “Nothing in this list fits the search and filters.” · “clear filters” |
-| Loading: the line under a page's loader, and what a screen reader hears | “Loading the titles” · “Loading the title” · “Loading the collections” · “Loading the collection” · “Loading the libraries” · “Loading the library” · “Loading the scans” · “Loading the scan” · “Loading the settings” |
+| Loading: the line under a page's loader, and what a screen reader hears | “Loading what needs attention” · “Loading the titles” · “Loading the title” · “Loading the collections” · “Loading the collection” · “Loading the libraries” · “Loading the library” · “Loading the scans” · “Loading the scan” · “Loading the settings” |
 | The Tab key's first stop | “skip to content” |
