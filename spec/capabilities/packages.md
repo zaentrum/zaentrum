@@ -156,7 +156,7 @@ flowchart LR
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 0 | 14 | 0 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 1 | 23 | 0 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 0 | 24 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
@@ -171,10 +171,10 @@ flowchart LR
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
-| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 2 | 11 | 6 | 0 |
+| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
-| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 1 | 22 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 1 | 13 | 8 | 0 |
+| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 0 | 14 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -183,10 +183,10 @@ flowchart LR
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 0 | 20 | 1 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
-| 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
-| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 9 | 1 | 0 | 0 |
-| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 1 | 1 | 0 | 0 |
-| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
+| 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
+| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
+| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -318,7 +318,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C20](../chino/home.md#47-changes) | Couldn't load the library | Web, Samsung TV | approved |
 | [4.C21](../chino/home.md#47-changes) | A row that couldn't load says so | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C22](../chino/home.md#47-changes) | An empty library says so | Web, Phone app, Android TV, Samsung TV | approved |
-| [4.C23](../chino/home.md#47-changes) | Phone app: what the library holds now, without a reload | Phone app | proposed |
+| [4.C23](../chino/home.md#47-changes) | Phone app: what the library holds now, without a reload | Phone app | approved |
 | [4.C24](../chino/home.md#47-changes) | The TVs: what the library holds now, without a reload | Android TV, Samsung TV | approved |
 
 ## Movies and shows
@@ -669,8 +669,8 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | approved |
 | [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
-| [H.C21](../portal/home.md#changes) | The design system 0.6.0, one copy for the shell and its consoles | Web, Server, Docs | proposed |
-| [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | proposed |
+| [H.C21](../portal/home.md#changes) | The design system 0.6.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
+| [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | approved |
 
 ## Reaching it at home
 
@@ -723,7 +723,7 @@ Images for both processors, encoders for Intel and AMD chips, the smallest machi
 | [I.C20](../platform/install.md#changes) | The database mode single goes | Operator, Docs | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [I.C22](../platform/install.md#changes) | The documentation names every field of spec.pipeline | Docs | approved |
-| [I.C23](../platform/install.md#changes) | `zae setup` says where people get their accounts | CLI | proposed |
+| [I.C23](../platform/install.md#changes) | `zae setup` says where people get their accounts | CLI | approved |
 
 ## Running the platform: mail, alerts, backups, storage
 
@@ -751,7 +751,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
-| [R.C26](../portal/operations.md#changes) | The event bus's consumers and its live tail from the CLI | CLI | proposed |
+| [R.C26](../portal/operations.md#changes) | The event bus's consumers and its live tail from the CLI | CLI | approved |
 | [R.C27](../portal/operations.md#changes) | The database page reads the catalog through katalog-manager | Server | approved |
 
 ## A restore at the first run, and backups off one machine
@@ -890,7 +890,7 @@ Version 2 of the descriptor in which services and addons declare their commands:
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | proposed |
+| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | approved |
 
 ## Everything an admin does, also from a terminal
 
@@ -898,16 +898,16 @@ Each service declares what an admin does as commands in its capability descripto
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server, Docs | proposed |
-| [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | proposed |
-| [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | proposed |
-| [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | proposed |
-| [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | proposed |
-| [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | proposed |
+| [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server, Docs | approved |
+| [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | approved |
+| [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | approved |
+| [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
+| [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | approved |
+| [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | approved |
 | [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | approved |
-| [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | proposed |
-| [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | proposed |
-| [R.C24](../portal/operations.md#changes) | Mail from the CLI | CLI, Server | proposed |
+| [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
+| [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | approved |
+| [R.C24](../portal/operations.md#changes) | Mail from the CLI | CLI, Server | approved |
 
 ## Backups, storage and alerts, also from a terminal
 
@@ -916,7 +916,7 @@ portal-api declares the backups, storage and alerts as commands of zae on the de
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
-| [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | proposed |
+| [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | approved |
 
 ## What a face lacks
 
@@ -924,5 +924,5 @@ The capabilities check fails where a face lacks what another of its kind has and
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | proposed |
+| [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | approved |
 <!-- end: by-package -->

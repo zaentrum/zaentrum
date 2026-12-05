@@ -53,8 +53,8 @@ the targets, and the decision records the changes rest on.
 | Of the changes |  |
 |---|---|
 | Numbered changes | 472 |
-| proposed | 17 |
-| approved | 430 |
+| proposed | 0 |
+| approved | 447 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
@@ -62,8 +62,8 @@ the targets, and the decision records the changes rest on.
 | Of the proposals |  |
 |---|---|
 | Rows of scope.csv | 48 |
-| proposed | 7 |
-| approved | 41 |
+| proposed | 2 |
+| approved | 46 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -156,15 +156,15 @@ None.
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |
 | Start chino on a TV on the same network from a phone, playing as the person who sent it (what 14.C5, 14.C6, 14.C7, 14.C8, 14.C9 leave open) | `find-tv-app` | [Casting](./chino.md#casting) | Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised | approved |
 | Be told on the phone while the app is closed | `get-push-notification` | [Notifications](./chino.md#notifications) | a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own | approved |
-| Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | proposed |
+| Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | approved |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
-| See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now | proposed |
+| See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now | approved |
 | Browse chosen tables of the platform's databases, read-only, secrets masked (what R.C27 leave open) | `browse-database` | [Running the platform](./portal.md#running-the-platform) | the CLI's command follows R.C27, once the page reads the catalog through katalog-manager as ADR-0003 asks; until then the page alone has it | approved |
 | Call the platform's APIs from a script with a token of one's own | `use-personal-token` | [Running the platform](./portal.md#running-the-platform) | needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser | approved |
 | Fill titles' details without a key of the admin's own | `enrich-without-own-key` | [The catalog](./catalog.md#the-catalog) | needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key | approved |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | `retire-list` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |
 | Decide whether an original another file replaced may go when it gives up more | `decide-superseded` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |
-| Encode queued titles again at a set pace and in set hours (what K.C29 leave open) | `reencode-queue` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API | proposed |
+| Encode queued titles again at a set pace and in set hours (what K.C29 leave open) | `reencode-queue` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API | approved |
 | Keep a title that gets no package playable from its original in the library | `take-in-title` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the platform's own work; the console needs no screen for it beyond what a title's files tab shows | approved |
 | Fill in what the catalog records of titles' originals: probe, size and tracks | `backfill-source-facts` | [The library and its originals](./catalog.md#the-library-and-its-originals) | a repair run once through the API; it needs no screen | approved |
 | Rebuild the catalog from the library's files after the database is lost | `rebuild-catalog-from-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the records the files carry leave out the age rating and what a hand locked; a rebuild from them comes once they are complete | approved |
@@ -208,8 +208,8 @@ None.
 | What | Key | Area | Why | Status |
 |---|---|---|---|---|
 | Find the servers on the home network without typing an address (what N.C12, 3.C14, 3.C15 leave open) | `find-server-on-network` | [Connecting and signing in](./chino.md#connecting-and-signing-in) | the Samsung TV: a web app there can't look for services on the network; it keeps the typed address and the recent ones | approved |
-| See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | proposed |
-| See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | proposed |
+| See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | approved |
+| See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | approved |
 | Choose the first administrator's name and password in the browser (what I.C9, I.C12, I.C13, I.C14 leave open) | `create-first-admin` | [Running the platform](./portal.md#running-the-platform) | in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows | proposed |
 | Update the operator itself, and the one-container install, from the portal or the CLI (what I.C15, I.C16, I.C17, I.C18, I.C19 leave open) | `update-operator` | [Running the platform](./portal.md#running-the-platform) | in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster | approved |
 | Back up the library's files along with the databases | `back-up-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the library's files are large and on storage with tools of its own; the platform backs up what only it can restore, and the documentation says what to copy | approved |
