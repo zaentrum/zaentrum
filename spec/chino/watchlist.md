@@ -131,9 +131,11 @@ keyboard, and no buttons; it closes as Done is pressed, and a name the server
 refuses is lost without a word. Every list has “rename list”, the Watchlist
 too. Deleting asks with “cancel”, which has the focus, and “delete list” in
 the amber outline: ““Sunday nights” is deleted, with the 4 titles saved in it.
-They stay in the library and in your other lists.” An opened list has “back”,
-“· 4” beside its name, and “4 saved” under its grid. While the lists load,
-“Loading your lists…” stands in the middle.
+They stay in the library and in your other lists.”; for one title “… with the
+title saved in it. The title stays in the library and in your other lists.”,
+and for an empty list ““Sunday nights” is deleted. Nothing is saved in it.” An
+opened list has “back”, “· 4” beside its name, and “4 saved” under its grid.
+While the lists load, “Loading your lists…” stands in the middle.
 
 ### 8.2.4 Samsung TV
 

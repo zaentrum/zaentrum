@@ -138,7 +138,7 @@ the app doesn't have.
 | The photo | 2:3, 128 × 192 px; the initials in that frame while it loads and where it can't; without one, an 88 px square of initials | 2:3, 112 dp wide, 176 dp from 600 dp; without one, a square of initials | 2:3, 176 dp wide; without one, a 120 dp square | 2:3, 192 × 288 px; without one, a 128 px square |
 | The name and the count | “Colin Levy”, “2 titles” | the same | the same; the name in the body face | the same |
 | The facts | “Known for”; “Born” with “(age 76)” and the place; “Died” with “(aged 69)”; two to a line | the same | the same | the same, three to a line |
-| The biography | cut after six lines; “Read more” and “Show less” in place | the same | cut after five lines; “read more” opens it over the page, “▲▼ to scroll · BACK to close” | cut after five lines; “Read more” opens it over the page with the name, “Up / Down to scroll” and “Close” |
+| The biography | cut after six lines; “Read more” and “Show less” in place; marked with the language the catalog has it in, for a screen reader and for hyphenation | the same | cut after five lines; “read more” opens it over the page, “▲▼ to scroll · BACK to close” | cut after five lines; “Read more” opens it over the page with the name, “Up / Down to scroll” and “Close” |
 | The titles' heading | “Filmography” | “Filmography” | “filmography” | “Filmography” |
 | The marks on a poster | the bookmark on blue for the Watchlist, the check on green for watched | the same | the same | the watched check only |
 | Under a poster | the name, “2017 • 7.0”, the roles “Director · Cinematographer”, and ⋮ for the card's menu | the name, the year and the rating, the roles | the same | the same |
