@@ -75,6 +75,7 @@ chart runs it twice. Where it is mounted says which app it is:
 | Columns | the poster; **title**, a link to the title's page; **type**; **year**; **has original**, “yes”, “no”, or “—” for a series, a season or an album; **original** and **package**, their sizes on disk; **packaged**, “ready” or “—”; **status**, the pipeline's word for the title |
 | Staying current | the list reads again by itself when the catalog changes |
 | After a delete | a notice above the list says what was deleted and what the delete could not do, until it is dismissed |
+| An older katalog-manager | one that refuses the list with the sizes is asked again without them, and the list then has neither the **has original** filter nor the **original** and **package** columns |
 | Loading | a loader and “loading catalog…”, at once |
 | Empty | “no items match.” |
 | Couldn't load | “error:” and the error as it came, in red; nothing offers to try again |
@@ -115,7 +116,11 @@ not found.”; a failure, “error:” and the error as it came.
 
 A person's page shows what the catalog keeps of a person, under **overview**,
 and every title that credits them, under **credits**. Nothing is changed
-there.
+there. katalog-manager keeps more for a person than for a title: beside the
+one lock, `metadataLocked`, a list of single fields enrichment leaves alone
+(`lockedFields`), and where each field's value came from (`fieldOrigins`).
+The page's **locked** says “every field”, the locked fields by name, or “no”;
+it doesn't show where a value came from.
 
 ### Catalog management
 
@@ -123,7 +128,7 @@ there.
 |---|---|
 | **scan** | **trigger scan** starts a scan of the one folder the catalog scans, the `media` folder of the platform's media volume. Under it the last 25 scans: **source**, **status**, **started**, **files**, **inserted**, **updated**. A scan's error, and the files it passed over, are not shown. “loading jobs…”, “no scan jobs yet.” |
 | **activity** | the last 100 changes of the pipeline's steps, as a list in plain words (“friendly”) or as a table (“technical”); it reads again by itself |
-| **Processing** | every step with how many titles are in each of its states; the failed steps with their last error; **Retry** and **Retry All Failed** |
+| **Processing** | every step with how many titles are pending, running, done, failed, retrying, stalled, skipped and N/A, and its timeout; above them one line with the automatic retries, by default “automatic retries: 3 attempts in a row, waiting 1m doubling to 1h, checked every 30s”, or “no automatic retries: a failed step is retried by hand”, or “retries unavailable:” and why; the failed steps with their attempts of the most there are, “2 of 3”, their last error, when they failed and their next retry, “retry in 2m”, “retry due”, “no retry left” or “no automatic retry”; **Retry** and **Retry All Failed** |
 | **rules** | the report of the titles that break a rule of the transcoder or the packager: a line on the last check, a summary by rule, a filter bar with a search, the kind and the rules, the count “230 of 279”, **download CSV**, a table whose headers sort it on the server, 100 rows at a time with **show more**, a row's details under it, rows ticked and processed again together, toasts and banners. It says why it couldn't load, by cause, with **try again** and **details** |
 | **settings** | first **api keys**: the four keys of the reference data services, write-only, each “set” or “not set”, with **set** and **clear**. Under it a table of every setting someone created: **key**, **value**, **type**, **description**, with **edit** and **del**; **new setting** takes a key typed by hand, a value, a type (string, list_csv, bool, int, float) and a description. A setting the catalog reads that nobody created is not listed: the console names no setting but the four keys |
 
