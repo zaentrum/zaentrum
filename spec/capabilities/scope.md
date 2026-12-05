@@ -66,8 +66,8 @@ the targets, and the decision records the changes rest on.
 | approved | 58 |
 | Qualities | 23 |
 | with a target | 23 |
-| with an approved target | 21 |
-| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md), [0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md) |
+| with an approved target | 23 |
+| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md) |
 <!-- end: ready -->
 
 ## Changes that hold a choice

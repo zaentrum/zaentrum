@@ -35,7 +35,7 @@ why), Consequences (what got better, what it costs, and **what it rules out**
 | [0022](./0022-casting-starts-the-tv-app.md) | A cast starts chino on the TV through the TV's own system and plays as the person who sent the title, for that cast only, with a pass that is used once — accepted 2026-11-15, nothing built |
 | [0023](./0023-languages-and-accessibility.md) | Every text from one message catalogue in the specification's repository, in the person's language (the device's, or a choice kept with the account); a server sends a code and values, never a sentence; every screen to WCAG 2.2 AA, checked by a program on every web page and by a walk with the device's screen reader — accepted 2026-11-15, nothing built |
 | [0024](./0024-one-product-for-listening.md) | musig is the one product for listening: music, audiobooks and podcasts in one app; books to read and a household's own photos and videos are not goals — accepted, the product's design left for later |
-| [0025](./0025-every-face-offers-what-it-is-meant-to.md) | Every face offers what it is meant to: the viewer apps the same features, and the CLI everything an admin does, through commands each service declares (schema v2) — proposed |
+| [0025](./0025-every-face-offers-what-it-is-meant-to.md) | Every face offers what it is meant to: the viewer apps the same features, and the CLI everything an admin does, through commands each service declares (schema v2) |
 
 ## Adding one
 

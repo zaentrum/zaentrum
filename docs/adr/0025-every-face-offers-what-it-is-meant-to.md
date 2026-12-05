@@ -1,6 +1,6 @@
 # ADR-0025: Every face offers what it is meant to: the viewer apps the same features, and the CLI everything an admin does, through commands each service declares
 
-**Status:** Proposed · 2026-12-05, for the owner's decision. Nothing of it is built; the gaps it names are stories on the board.
+**Status:** Accepted · 2026-12-06, by the owner. Nothing of it is built yet; the gaps it names are stories on the board.
 
 ## Context
 

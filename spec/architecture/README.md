@@ -191,7 +191,7 @@ to render the chart.
 
 | Decision records | Accepted | Proposed |
 |---|---|---|
-| 25 | 22 | 3 |
+| 25 | 23 | 2 |
 <!-- end: state -->
 
 ## What the model finds
