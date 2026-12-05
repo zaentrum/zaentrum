@@ -68,6 +68,8 @@ flowchart LR
   katalog_ingest --> katalog_manager
   katalog_ingest -.-> kafka
   keycloak --> postgres
+  zaentrum_operator --> media
+  zaentrum_operator --> postgres
   zae --> portal_api
   zae --> keycloak
 ```

@@ -31,7 +31,9 @@ Kinds:
 
 What the operator's platform chart runs, from `helm template` of the chart at the
 commit (helm must be installed), with the values a plain install has and with
-every optional part on:
+every optional part on; and once more with the values that render the Jobs the
+operator starts on its own (platform.uid) or for a restore, a move of the
+database and a broker log on a claim, for those Jobs alone:
   workload  a Deployment, StatefulSet, Job or CronJob: its images, and the value
             it needs, if a plain install leaves it off
   service   a Service: the workload it leads to, its ports
@@ -713,6 +715,14 @@ CHART = 'operator/platform/chart'
 CHART_ON = [('features.pipeline', 'true'), ('liveWorker.enabled', 'true'), ('backup.enabled', 'true'),
             ('routing.provisionRoutes', 'true'), ('jobs.seed', 'true'),
             ('mail.host', 'smtp.example.org'), ('mail.from', 'zaentrum@example.org')]
+# the values that render the Jobs the operator starts by itself, with the resource's uid,
+# and those of a restore, of a move of the bundled database onto its claim, and of a
+# broker log on a claim of its own: rendered once more on top of CHART_ON, for the
+# workloads that render alone
+CHART_HOOKS = [[('platform.uid', '00000000-0000-0000-0000-000000000000')],
+               [('backup.restore', '2026-01-01T00-00-00Z')],
+               [('storage.postgres.migrate', 'true'), ('storage.postgres.current', 'emptyDir')],
+               [('storage.kafkaPvc', 'kafka-log')]]
 CHART_OFF = [(('identity.mode', 'external'), ('identity.issuer', 'https://id.example.com/realms/zaentrum')),
              (('eventStreaming.mode', 'external'), ('eventStreaming.bootstrap', 'kafka.example.com:9093')),
              (('databases.mode', 'external'), ('databases.external.host', 'postgres.example.com'))]
@@ -765,6 +775,16 @@ def chart(repo):
     for switch, needs in CHART_OFF:
         for item in found_base - names(render(repo, [switch, needs]), kinds):
             when.setdefault(item, f'not with {switch[0]} {switch[1]}')
+    # the workloads that render only with CHART_HOOKS, each with the values it needs
+    hooked = render(repo, CHART_ON + [kv for group in CHART_HOOKS for kv in group])
+    found_hooked = names(hooked, WORKLOADS) - names(every, WORKLOADS)
+    hook_keys = {item: [] for item in found_hooked}
+    for i, group in enumerate(CHART_HOOKS):
+        rest = [kv for j, g in enumerate(CHART_HOOKS) if j != i for kv in g]
+        for item in found_hooked - names(render(repo, CHART_ON + rest), WORKLOADS):
+            hook_keys[item].append(group[0][0])
+    for item, keys in hook_keys.items():
+        when.setdefault(item, 'with ' + ' and '.join(keys))
 
     def where(source, *needles):
         path = CHART + '/' + source.split('/', 1)[1] if '/' in source else CHART
@@ -782,7 +802,7 @@ def chart(repo):
         return path, start + 1
 
     workloads = {}  # name -> pod labels
-    for source, d in every:
+    for source, d in every + [(s, d) for s, d in hooked if (d['kind'], d['metadata']['name']) in found_hooked]:
         if d['kind'] not in WORKLOADS:
             continue
         name = d['metadata']['name']

@@ -2197,6 +2197,21 @@ wire:zaentrum-operator:postgres POSTGRES_DB,wire,zaentrum-operator,postgres POST
 wire:zaentrum-operator:postgres POSTGRES_PASSWORD,wire,zaentrum-operator,postgres POSTGRES_PASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/data.yaml:53
 wire:zaentrum-operator:postgres POSTGRES_USER,wire,zaentrum-operator,postgres POSTGRES_USER,secret zaentrum-db user,,operator/platform/chart/templates/data.yaml:51
 wire:zaentrum-operator:postgres volume postgres-data,wire,zaentrum-operator,postgres volume postgres-data,/var/lib/postgresql/data,,operator/platform/chart/templates/data.yaml:14
+wire:zaentrum-operator:postgres-migrate PGDATA,wire,zaentrum-operator,postgres-migrate PGDATA,/var/lib/postgresql/data/pgdata,,operator/platform/chart/templates/postgres-migrate.yaml:64
+wire:zaentrum-operator:postgres-migrate POSTGRES_DB,wire,zaentrum-operator,postgres-migrate POSTGRES_DB,zaentrum,,operator/platform/chart/templates/postgres-migrate.yaml:62
+wire:zaentrum-operator:postgres-migrate POSTGRES_PASSWORD,wire,zaentrum-operator,postgres-migrate POSTGRES_PASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/postgres-migrate.yaml:60
+wire:zaentrum-operator:postgres-migrate POSTGRES_USER,wire,zaentrum-operator,postgres-migrate POSTGRES_USER,secret zaentrum-db user,,operator/platform/chart/templates/postgres-migrate.yaml:58
+wire:zaentrum-operator:postgres-migrate SOURCE_HOST,wire,zaentrum-operator,postgres-migrate SOURCE_HOST,postgres,,operator/platform/chart/templates/postgres-migrate.yaml:66
+wire:zaentrum-operator:postgres-migrate TARGET,wire,zaentrum-operator,postgres-migrate TARGET,postgres-data,,operator/platform/chart/templates/postgres-migrate.yaml:68
+wire:zaentrum-operator:postgres-migrate volume postgres-data,wire,zaentrum-operator,postgres-migrate volume postgres-data,/var/lib/postgresql/data,,operator/platform/chart/templates/postgres-migrate.yaml:21
+wire:zaentrum-operator:postgres-restore BACKUP_DIR,wire,zaentrum-operator,postgres-restore BACKUP_DIR,/backups,,operator/platform/chart/templates/postgres-restore.yaml:63
+wire:zaentrum-operator:postgres-restore DATABASES,wire,zaentrum-operator,postgres-restore DATABASES,chino katalog keycloak portal,,operator/platform/chart/templates/postgres-restore.yaml:61
+wire:zaentrum-operator:postgres-restore DUMP,wire,zaentrum-operator,postgres-restore DUMP,2026-01-01T00-00-00Z,,operator/platform/chart/templates/postgres-restore.yaml:59
+wire:zaentrum-operator:postgres-restore HOME,wire,zaentrum-operator,postgres-restore HOME,/tmp,,operator/platform/chart/templates/postgres-restore.yaml:65
+wire:zaentrum-operator:postgres-restore PGHOST,wire,zaentrum-operator,postgres-restore PGHOST,postgres,,operator/platform/chart/templates/postgres-restore.yaml:53
+wire:zaentrum-operator:postgres-restore PGPASSWORD,wire,zaentrum-operator,postgres-restore PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/postgres-restore.yaml:57
+wire:zaentrum-operator:postgres-restore PGUSER,wire,zaentrum-operator,postgres-restore PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/postgres-restore.yaml:55
+wire:zaentrum-operator:postgres-restore volume backups,wire,zaentrum-operator,postgres-restore volume backups,/backups read-only,,operator/platform/chart/templates/postgres-restore.yaml:20
 wire:zaentrum-operator:scan-catalog MANAGER_SECRET,wire,zaentrum-operator,scan-catalog MANAGER_SECRET,secret zaentrum-keycloak client-secret,,operator/platform/chart/templates/jobs.yaml:81
 wire:zaentrum-operator:scan-catalog volume media,wire,zaentrum-operator,scan-catalog volume media,/var/lib/katalog read-only,,operator/platform/chart/templates/jobs.yaml:67
 wire:zaentrum-operator:seed-demo-content volume media,wire,zaentrum-operator,seed-demo-content volume media,/var/lib/katalog,,operator/platform/chart/templates/jobs.yaml:10
@@ -2225,6 +2240,24 @@ wire:zaentrum-operator:zaentrum-backup PGUSER,wire,zaentrum-operator,zaentrum-ba
 wire:zaentrum-operator:zaentrum-backup RECORD_DIR,wire,zaentrum-operator,zaentrum-backup RECORD_DIR,/record,,operator/platform/chart/templates/backup.yaml:110
 wire:zaentrum-operator:zaentrum-backup RETENTION,wire,zaentrum-operator,zaentrum-backup RETENTION,7,,operator/platform/chart/templates/backup.yaml:104
 wire:zaentrum-operator:zaentrum-backup volume backups,wire,zaentrum-operator,zaentrum-backup volume backups,/backups,,operator/platform/chart/templates/backup.yaml:25
+wire:zaentrum-operator:zaentrum-measure-backups HOME,wire,zaentrum-operator,zaentrum-measure-backups HOME,/tmp,,operator/platform/chart/templates/storage.yaml:57
+wire:zaentrum-operator:zaentrum-measure-backups MEASURE_DIR,wire,zaentrum-operator,zaentrum-measure-backups MEASURE_DIR,/measure,,operator/platform/chart/templates/storage.yaml:55
+wire:zaentrum-operator:zaentrum-measure-backups PLATFORM,wire,zaentrum-operator,zaentrum-measure-backups PLATFORM,configmap zaentrum-backup platform,,operator/platform/chart/templates/storage.yaml:85
+wire:zaentrum-operator:zaentrum-measure-backups SETS,wire,zaentrum-operator,zaentrum-measure-backups SETS,true,,operator/platform/chart/templates/storage.yaml:83
+wire:zaentrum-operator:zaentrum-measure-backups volume backups,wire,zaentrum-operator,zaentrum-measure-backups volume backups,/measure read-only,,operator/platform/chart/templates/storage.yaml:1
+wire:zaentrum-operator:zaentrum-measure-kafka HOME,wire,zaentrum-operator,zaentrum-measure-kafka HOME,/tmp,,operator/platform/chart/templates/storage.yaml:57
+wire:zaentrum-operator:zaentrum-measure-kafka MEASURE_DIR,wire,zaentrum-operator,zaentrum-measure-kafka MEASURE_DIR,/measure,,operator/platform/chart/templates/storage.yaml:55
+wire:zaentrum-operator:zaentrum-measure-kafka volume kafka-log,wire,zaentrum-operator,zaentrum-measure-kafka volume kafka-log,/measure read-only,,operator/platform/chart/templates/storage.yaml:1
+wire:zaentrum-operator:zaentrum-measure-media DB_CHINO,wire,zaentrum-operator,zaentrum-measure-media DB_CHINO,chino,,operator/platform/chart/templates/storage.yaml:67
+wire:zaentrum-operator:zaentrum-measure-media DB_KATALOG,wire,zaentrum-operator,zaentrum-measure-media DB_KATALOG,katalog,,operator/platform/chart/templates/storage.yaml:69
+wire:zaentrum-operator:zaentrum-measure-media DB_KEYCLOAK,wire,zaentrum-operator,zaentrum-measure-media DB_KEYCLOAK,keycloak,,operator/platform/chart/templates/storage.yaml:71
+wire:zaentrum-operator:zaentrum-measure-media DB_PORTAL,wire,zaentrum-operator,zaentrum-measure-media DB_PORTAL,portal,,operator/platform/chart/templates/storage.yaml:73
+wire:zaentrum-operator:zaentrum-measure-media HOME,wire,zaentrum-operator,zaentrum-measure-media HOME,/tmp,,operator/platform/chart/templates/storage.yaml:57
+wire:zaentrum-operator:zaentrum-measure-media MEASURE_DIR,wire,zaentrum-operator,zaentrum-measure-media MEASURE_DIR,/measure,,operator/platform/chart/templates/storage.yaml:55
+wire:zaentrum-operator:zaentrum-measure-media PGHOST,wire,zaentrum-operator,zaentrum-measure-media PGHOST,postgres,,operator/platform/chart/templates/storage.yaml:60
+wire:zaentrum-operator:zaentrum-measure-media PGPASSWORD,wire,zaentrum-operator,zaentrum-measure-media PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/storage.yaml:64
+wire:zaentrum-operator:zaentrum-measure-media PGUSER,wire,zaentrum-operator,zaentrum-measure-media PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/storage.yaml:62
+wire:zaentrum-operator:zaentrum-measure-media volume media,wire,zaentrum-operator,zaentrum-measure-media volume media,/measure read-only,,operator/platform/chart/templates/storage.yaml:1
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_CLIENTS,wire,zaentrum-operator,zaentrum-realm AUDIENCE_CLIENTS,chino-mobile chino-tv chino-web zae zaentrum-web,,operator/platform/chart/templates/realm.yaml:132
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_CONFIG,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_CONFIG,access.token.claim=true id.token.claim=false included.custom.audience=chino introspection.token.claim=true userinfo.token.claim=false,,operator/platform/chart/templates/realm.yaml:136
 wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_JSON,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_JSON,"{""config"":{""access.token.claim"":""true"",""id.token.claim"":""false"",""included.custom.audience"":""chino"",""introspection.token.claim"":""true"",""userinfo.token.claim"":…",,operator/platform/chart/templates/realm.yaml:134
@@ -2280,11 +2313,16 @@ workload:zaentrum-operator:live-worker,workload,zaentrum-operator,live-worker,gh
 workload:zaentrum-operator:packager,workload,zaentrum-operator,packager,ghcr.io/zaentrum/packager,"Deployment, with features.pipeline true",operator/platform/chart/templates/pipeline.yaml:159
 workload:zaentrum-operator:portal-api,workload,zaentrum-operator,portal-api,ghcr.io/zaentrum/portal-api postgres:16-alpine,Deployment,operator/platform/chart/templates/portal-api.yaml:4
 workload:zaentrum-operator:postgres,workload,zaentrum-operator,postgres,postgres:16-alpine,"Deployment, not with databases.mode external",operator/platform/chart/templates/data.yaml:36
+workload:zaentrum-operator:postgres-migrate,workload,zaentrum-operator,postgres-migrate,postgres:16-alpine,"Job, with storage.postgres.migrate",operator/platform/chart/templates/postgres-migrate.yaml:21
+workload:zaentrum-operator:postgres-restore,workload,zaentrum-operator,postgres-restore,postgres:16-alpine,"Job, with backup.restore",operator/platform/chart/templates/postgres-restore.yaml:20
 workload:zaentrum-operator:scan-catalog,workload,zaentrum-operator,scan-catalog,curlimages/curl:8.11.0,"Job, with jobs.seed true",operator/platform/chart/templates/jobs.yaml:67
 workload:zaentrum-operator:seed-demo-content,workload,zaentrum-operator,seed-demo-content,curlimages/curl:8.11.0,"Job, with jobs.seed true",operator/platform/chart/templates/jobs.yaml:10
 workload:zaentrum-operator:transcoder,workload,zaentrum-operator,transcoder,ghcr.io/zaentrum/transcoder,"Deployment, with features.pipeline true",operator/platform/chart/templates/pipeline.yaml:305
 workload:zaentrum-operator:valkey,workload,zaentrum-operator,valkey,valkey/valkey:8-alpine,Deployment,operator/platform/chart/templates/data.yaml:107
 workload:zaentrum-operator:zaentrum-backup,workload,zaentrum-operator,zaentrum-backup,postgres:16-alpine,"CronJob, not with databases.mode external",operator/platform/chart/templates/backup.yaml:43
+workload:zaentrum-operator:zaentrum-measure-backups,workload,zaentrum-operator,zaentrum-measure-backups,postgres:16-alpine,"Job, with platform.uid",operator/platform/chart/templates/storage.yaml:11
+workload:zaentrum-operator:zaentrum-measure-kafka,workload,zaentrum-operator,zaentrum-measure-kafka,postgres:16-alpine,"Job, with platform.uid and storage.kafkaPvc",operator/platform/chart/templates/storage.yaml:11
+workload:zaentrum-operator:zaentrum-measure-media,workload,zaentrum-operator,zaentrum-measure-media,postgres:16-alpine,"Job, with platform.uid",operator/platform/chart/templates/storage.yaml:11
 workload:zaentrum-operator:zaentrum-portal,workload,zaentrum-operator,zaentrum-portal,ghcr.io/zaentrum/zaentrum-portal,Deployment,operator/platform/chart/templates/zaentrum-portal.yaml:4
 workload:zaentrum-operator:zaentrum-realm,workload,zaentrum-operator,zaentrum-realm,quay.io/keycloak/keycloak:26.0.7,"Job, not with identity.mode external",operator/platform/chart/templates/realm.yaml:28
 workload:zaentrum-operator:zaentrum-verify,workload,zaentrum-operator,zaentrum-verify,ghcr.io/zaentrum/zae quay.io/keycloak/keycloak:26.0.7,Job,operator/platform/chart/templates/tests/verify.yaml:43

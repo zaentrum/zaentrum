@@ -20,12 +20,12 @@ analyzer,"analysis: intro and credits, chapters, the picture area",pipeline,work
 transcoder,the transcode to the package's rules,pipeline,worker,runs,transcoder,workload:zaentrum-operator:transcoder,With features.pipeline
 packager,HLS and CMAF packaging,pipeline,worker,runs,packager,workload:zaentrum-operator:packager,With features.pipeline
 subtitler,subtitles where a title has none,pipeline,worker,idle,subtitler,,"Run by hand on a GPU beside live playback; the chart doesn't run it yet (ADR-0014)"
-postgres,"the bundled database server: chino, katalog, keycloak, portal",bundled,database,runs,,workload:zaentrum-operator:postgres;workload:zaentrum-operator:zaentrum-backup;volume:zaentrum-operator:postgres-data;volume:zaentrum-operator:backups,"Not with databases.mode external; its databases are dumped every day"
+postgres,"the bundled database server: chino, katalog, keycloak, portal",bundled,database,runs,,workload:zaentrum-operator:postgres;workload:zaentrum-operator:zaentrum-backup;volume:zaentrum-operator:postgres-data;volume:zaentrum-operator:backups;workload:zaentrum-operator:postgres-restore;workload:zaentrum-operator:postgres-migrate,Not with databases.mode external; its databases are dumped every day
 valkey,the bundled cache,bundled,cache,runs,,workload:zaentrum-operator:valkey,
 kafka,the bundled event broker,bundled,broker,runs,,workload:zaentrum-operator:kafka,Not with eventStreaming.mode external
 keycloak,"the bundled identity provider, and the job that sets up its realm",bundled,identity,runs,,workload:zaentrum-operator:keycloak;workload:zaentrum-operator:zaentrum-realm,Not with identity.mode external
 media,the media volume: originals and packages,bundled,volume,runs,,volume:zaentrum-operator:media,"A claim the chart makes, or a volume of your own"
-zaentrum-operator,"the operator: the Zaentrum resource, the platform chart, addons",runtime,operator,runs,zaentrum-operator,,"Installed on its own, it runs what the chart holds"
+zaentrum-operator,"the operator: the Zaentrum resource, the platform chart, addons",runtime,operator,runs,zaentrum-operator,workload:zaentrum-operator:zaentrum-measure-media;workload:zaentrum-operator:zaentrum-measure-backups;workload:zaentrum-operator:zaentrum-measure-kafka,"Installed on its own, it runs what the chart holds"
 zae,the zae CLI; the platform's self-test runs it,runtime,cli,ships,zae,workload:zaentrum-operator:zaentrum-verify,
 appliance,"the one-container install: a cluster of its own, the operator and a resource",runtime,appliance,ships,,,"Built from zaentrum-operator's deploy/allinone; amd64; plain http, on the machine it runs on alone"
 demo-seed,"the reference demo's content: fetched, scanned and queued",demo,job,demo,,workload:zaentrum-operator:seed-demo-content;workload:zaentrum-operator:scan-catalog;workload:zaentrum-operator:enqueue-processing,"Only with jobs.seed, which the reference demo sets: a plain install runs none of it"

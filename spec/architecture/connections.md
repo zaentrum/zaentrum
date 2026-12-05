@@ -93,9 +93,10 @@ Every topic carries the instance's prefix, `stube.` unless the resource says ano
 
 | Store | On | Written by | Read by |
 |---|---|---|---|
-| `media` | — | `analyzer`, `demo-seed`, `katalog-manager`, `packager`, `transcoder` | `chino-stream`, `live-worker` |
+| `media` | — | `analyzer`, `demo-seed`, `katalog-manager`, `packager`, `transcoder` | `chino-stream`, `live-worker`, `zaentrum-operator` |
 | `postgres` | chino | `chino-api` | — |
 | `postgres` | katalog | `demo-seed`, `katalog-manager` | `katalog-api`, `portal-api` |
 | `postgres` | keycloak | `keycloak` | — |
 | `postgres` | portal | `portal-api` | — |
+| `postgres` | the databases' sizes, the backups' sets | — | `zaentrum-operator` |
 <!-- end: connections -->

@@ -77,6 +77,8 @@ keycloak,mail-server,calls,reset mails,wire:zaentrum-operator:zaentrum-realm MAI
 zaentrum-operator,kubernetes,manages,the platform,env:zaentrum-operator:KUBERNETES_SERVICE_HOST,"The chart's parts, addons' charts"
 zaentrum-operator,zaentrum,calls,releases.json,env:zaentrum-operator:RELEASES_URL,The versions it may update to
 zaentrum-operator,registries,calls,"image digests, addon charts",env:zaentrum-operator:PIN_DIGESTS;field:zaentrum-operator:ZaentrumAddon.spec.chart.ref,"Pins each ghcr.io/zaentrum image to its digest before applying, unless PIN_DIGESTS=false; fetches addons' charts"
+zaentrum-operator,media,reads,,wire:zaentrum-operator:zaentrum-measure-media volume media,"The measuring Job: the claim's size and what is free, every hour"
+zaentrum-operator,postgres,reads,"the databases' sizes, the backups' sets",wire:zaentrum-operator:zaentrum-measure-media PGHOST;wire:zaentrum-operator:zaentrum-measure-backups volume backups,"The measuring Jobs: each bundled database's size, and the backups' claim with the sets on it"
 zae,portal-api,calls,/api/portal,command:zae:platform;command:zae:addon;command:zae:setup;command:zae:debug;command:zae:doctor;command:zae:discover;command:zae:require;command:zae:whoami,"The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps"
 zae,keycloak,signs in,,command:zae:login,
 zae,keycloak,manages,the self-test's account,wire:zaentrum-operator:zaentrum-verify KC_SERVER,

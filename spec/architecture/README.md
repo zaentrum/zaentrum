@@ -177,16 +177,16 @@ to render the chart.
 | publishes | 4 | 4 | 0 |
 | consumes | 6 | 6 | 0 |
 | writes | 10 | 10 | 0 |
-| reads | 4 | 4 | 0 |
-| all | 85 | 69 | 16 |
+| reads | 6 | 6 | 0 |
+| all | 87 | 71 | 16 |
 
 | What the chart runs, and the code | Rows | Claimed by |
 |---|---|---|
-| workloads | 24 | a component |
+| workloads | 29 | a component |
 | volumes | 3 | a component |
 | services | 18 | listed: each leads to a workload |
 | paths of the Ingress | 11 | listed: each leads to a workload |
-| wires | 259 | 44 lead to another component, each a connection's via |
+| wires | 292 | 47 lead to another component, each a connection's via |
 | repositories of the organisation | 32 | a component: 28 active, 4 archived |
 
 | Decision records | Accepted | Proposed |
