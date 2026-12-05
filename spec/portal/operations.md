@@ -1119,10 +1119,12 @@ ended under **the last restore**.
 ### From the CLI
 
 `zae backup restore [<name>] [--any-version] [--yes] [--wait] [--timeout 30m]`
-is compiled into `zae`, and no service declares it: a restore stops
-portal-api, which declares every other command and answers the CLI, and the
-identity provider, so the command has to go on while nothing answers, and to
-say afterwards whether its own sign-in went with the restore.
+is compiled into `zae`, and no service declares it, as what must run while
+the instance is down ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md),
+its third decision as amended on 2026-12-05): a restore stops portal-api,
+which declares every other command and answers the CLI, and the identity
+provider, so the command has to go on while nothing answers, and to say
+afterwards whether its own sign-in went with the restore.
 
 - It reads the set and the platform's name from `GET /api/portal/backups`,
   shows the same sentences as the portal's dialog and asks for the platform's
@@ -1403,13 +1405,15 @@ each for its reason:
 | `zae debug` | a part's logs, the event bus and the support bundle are read when something is wrong, when a service may not be able to declare anything |
 | `zae addon` | installing is how an addon reaches the instance, so no addon can declare the command that installs it |
 | `zae machine` ([installing and updating](../platform/install.md), I.C9; R.C19) | it runs on the machine itself, through the container: before there is an instance, and while it is replaced |
-| `zae backup restore` (R.C18) | a restore stops portal-api, which declares every other command, and the identity provider: the command goes on while nothing answers, and says when the platform is back and whether its sign-in went with the restore; on the first run nobody has an account to sign in with |
+| `zae backup restore` (R.C18) | it must run while the instance is down: a restore stops portal-api, which declares every other command, and the identity provider, so the command goes on while nothing answers, and says when the platform is back and whether its sign-in went with the restore; on the first run nobody has an account to sign in with |
 | `zae library export` ([the library](../catalog/library.md#the-cli), L.C18) | a series is written as many files, each episode into folders of its own and fetched with a ticket of its own, which a declared command, one call and one file at most, can't do |
 
-ADR-0025's third decision names three commands that stay compiled in, as
-those that run before there is an instance; the table holds each that does,
-each for that reason: it has to run where no service answers to declare it,
-or does what one declared call can't. The same decision names chino-api's
+ADR-0025's third decision keeps compiled in what runs before there is an
+instance, and, as the owner amended it on 2026-12-05, what must run while the
+instance is down; the table holds each command that does, each for that
+reason: it has to run where no service answers to declare it, or goes on
+while the services that declare are stopped, or does what one declared call
+can't. The same decision names chino-api's
 admin side and the operator among the services that declare. Neither
 declares a descriptor of its own, and nothing of theirs is left out by it:
 

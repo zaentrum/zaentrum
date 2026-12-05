@@ -1,6 +1,6 @@
 # ADR-0025: Every face offers what it is meant to: the viewer apps the same features, and the CLI everything an admin does, through commands each service declares
 
-**Status:** Accepted · 2026-12-05, by the owner. Nothing of it is built yet; the gaps it names are stories on the board.
+**Status:** Accepted · 2026-12-05, by the owner. Amended 2026-12-05 by the owner: point 3 also keeps compiled in what must run while the instance is down (`zae backup restore`). Nothing of it is built yet; the gaps it names are stories on the board.
 
 ## Context
 
@@ -40,7 +40,9 @@ browser.
    katalog-manager, chino-api's admin side, the operator — declares them as commands in its
    capability descriptor, as an addon does; `zae` runs what is declared, and an installed addon's
    commands appear with it. Commands that run before there is an instance (`zae setup`, `zae
-   platform`, `zae debug`) stay compiled in.
+   platform`, `zae debug`), and commands that must run while the instance is down (`zae backup
+   restore`, which stops the services that declare and goes on while nothing answers), stay
+   compiled in.
 4. **A descriptor schema v2 says what admin commands need:** reaching a platform service (a path
    on the instance's own origin, not only the app proxy), declared parameters and request bodies
    (a GraphQL operation fixed in the descriptor), a write that shows its plan and asks (and `--yes`

@@ -11,7 +11,8 @@
 > now, becomes `zae portal backups`, `backups look`, `backups set` and
 > `backups now`. A restore alone stays compiled into `zae`, as
 > `zae backup restore`, because it stops portal-api and goes on while nothing
-> answers.
+> answers: ADR-0025's third decision, as the owner amended it on 2026-12-05,
+> keeps compiled in what must run while the instance is down.
 
 ## Context
 
