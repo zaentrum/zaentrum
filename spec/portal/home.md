@@ -507,7 +507,8 @@ tile or a slot row off; `add` switches the new one on unless it is given.
 `GET /api/portal/notices` takes `addon` today.
 
 `set` changes what it is given, and `add` never writes over what is there.
-portal-api's routes do so for every caller (H.C20):
+portal-api's routes hold to it, for the registry's console as for `zae`
+(H.C20):
 
 - **`PATCH /api/portal/apps/{key}`, `/spaces/{key}`, `/tiles/{key}` and
   `/extensions/{key}`** change only the fields the body holds, and keep every
