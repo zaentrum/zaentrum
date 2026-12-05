@@ -146,7 +146,7 @@ model, each reference, change and id resolved, written by the same program.
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 87 | 20 | 26 | 179 | 0 |
+| Web | 87 | 20 | 27 | 178 | 0 |
 | Phone | 76 | 43 | 27 | 166 | 0 |
 | Android TV | 81 | 25 | 25 | 181 | 0 |
 | Samsung TV | 44 | 30 | 56 | 182 | 0 |

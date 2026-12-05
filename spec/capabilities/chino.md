@@ -535,7 +535,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
 |---|---|---|---|---|---|---|
-| Cast a title to a TV on the network, going on where the phone was | person | — | partial | — | — | [14.3](../chino/casting.md#143-the-cast-button), [14.4.4](../chino/casting.md#1444-handing-over), [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
+| Cast a title to a TV on the network, going on where the phone was | person | no | partial | — | — | [14.3](../chino/casting.md#143-the-cast-button), [14.4.4](../chino/casting.md#1444-handing-over), [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
 | Control the TV from the phone while casting, also from the lock screen | person | — | partial | — | — | [14.4.1](../chino/casting.md#1441-the-bar), [14.4.2](../chino/casting.md#1442-the-full-controls), [14.4.3](../chino/casting.md#1443-outside-the-app) |
 | Show the title's subtitles on the TV while casting, every kind | system | — | partial | — | — | [14.4.2](../chino/casting.md#1442-the-full-controls) |
 | Say when the TV can't play a title, after one more try where that can help | system | — | partial | — | — | [14.5](../chino/casting.md#145-when-the-tv-cant-play-a-title) |
