@@ -160,7 +160,9 @@ under “Try Again Later”; after the first two, Cancel becomes **Close**.
 box, “What were you doing, what did you expect, what happened instead?”, the
 player's details under **details** with “Sent with the report.”, then “Attach a
 screenshot of the page”, off until it is ticked, which takes the screenshot,
-with **retake**, and **cancel** and **send report**. Sent, it says “Thanks for
+with **retake**, and **cancel** and **send report**. A screenshot that couldn't
+be taken says “Couldn't capture a screenshot on this page — the report will be
+sent without one.” under the box. Sent, it says “Thanks for
 the report.” and “It went to the people who run this server as #482.”, or “The
 people who run this server already have this one. Your details were added to
 #482.”; not sent, “Couldn't file the report.” and the reason, or “Bug reporting
@@ -218,7 +220,7 @@ target's list, the downloads' sentence where there are some, and “This can't b
 undone.”, with **cancel** and **delete account**, and “Deleting your account…”
 while it runs; nothing is typed. Its answers sit under “Not Deleted”, “Not
 Available” and “Try Again Later”, with the web's sentences; a deleted account
-goes without a word, to who's watching or sign in.
+goes to who's watching or sign in, with the toast “Account deleted”.
 
 **Report a bug**, from Support or from the player's error, takes the screenshot
 before the dialog opens. The dialog is headed “Report a bug”; its box has no
@@ -267,7 +269,7 @@ or with a change of server, which asks nothing and signs every account out.
 **Delete account** is a screen of its own, without the frame: the phone app's
 words, headed “delete account”, the focus on **cancel**, then **delete
 account**, and last “Press BACK to keep your account.”; its answers are the phone app's, and a
-deleted account goes without a word. **report a problem** opens a list under
+deleted account goes with the toast “Account deleted”. **report a problem** opens a list under
 “What's going wrong? Pick the closest match.”, in sentence case: “Playback won't
 start”, “Video stutters or freezes”, “Audio out of sync”, “Subtitles wrong or
 missing”, “App is slow” and “Something else”. OK on one sends it at once, with
@@ -342,7 +344,7 @@ doesn't have.
 | Delete account | on the account page, a dialog | in settings, a dialog | in settings, a screen of its own | in settings, a screen of its own |
 | Its question | “Delete Account”, the account “on this server”, “Type DELETE to confirm”, a filled red button | “delete account”, the account on media.example.com, the downloads' sentence | “delete account”, the same, “Press BACK to keep your account.”, the focus on cancel | “Delete Account”, the same, the focus on Cancel |
 | Its answers | under “Not Deleted”, “Not Available” and “Try Again Later” | the same | the same | the same |
-| After a deletion | “account deleted”, with **sign in** | who's watching or sign in, without a word | the same | the next account's home, or sign in |
+| After a deletion | “account deleted”, with **sign in** | who's watching or sign in, with the toast “Account deleted” | the same | the next account's home, or sign in |
 | The watch history | on the account page: up to 60, “Oct 25”, the watched mark takes a title off | the same, “Jun 12” | up to 60, “Jun 12”; OK opens the title; no mark | — |
 | Nothing watched yet | “Nothing watched yet. A movie or an episode shows here once you finish it, or mark it as watched.”, without a heading | the same | “Nothing watched yet. Watched items appear here once you finish a movie or episode (or mark one watched on a detail page).” | — |
 | The history couldn't load | it reads as nothing watched | it reads as nothing watched | “couldn't load your watch history” | — |
@@ -354,6 +356,22 @@ doesn't have.
 | Change server | — | asks once the new server has answered, where downloads go or a cast stops; then every account signed out | asks nothing; a new server signs every account out | signs every account out at once, before an address is typed; asks nothing |
 | A crash | an error nobody caught files a report at once, of the kind error; the page goes on | Android: written as the app ends, sent at the next start once signed in, at most 5 kept; iOS: none | written as the app ends, sent at the next start once signed in, at most 5 kept | kept in the app's storage, at most 10, sent at once where it can and else at the next start |
 | The app's own language | English alone; no setting | the same | the same | the same |
+
+### 16.2.6 What chino-api answers
+
+- **Reports.** chino-api takes at most 5 reports from one account in 10
+  minutes and answers the next with 429 and “too many reports”; only the phone
+  app has a sentence for it. A server with nowhere to send reports answers
+  503, “feedback not configured”.
+- **Deleting the account.** `DELETE /api/v1/me` answers a refusal or a
+  failure with a code in `error` and a sentence for the person in `message`:
+  `bearer_in_url`, 400, for a bearer in the address instead of its header;
+  `account_deletion_unavailable`, 501, on a server that deletes no accounts
+  from the apps; `data_not_deleted`, 500, where the data couldn't be deleted,
+  so nothing was, or where the account is gone and some of its data is not;
+  `refused`, 409, with portal-api's own sentence, such as for the last admin;
+  and `account_not_deleted`, 502, where portal-api didn't delete the account,
+  so nothing was.
 
 ## 16.3 Settings
 
@@ -952,7 +970,7 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C21 | Account lock: setting, changing and removing one's code | Web, Phone app, Android TV, Samsung TV | no app has a code, and the account page says nothing of one | section 16.5.7: on the account page the group **account lock**: without a code “No code. On a device with several accounts, anyone can switch to this account.” and **set a code**; with one “A code is asked before this account opens on a device with several accounts.”, **change code** and **remove code**; each a dialog of the design system with New code and New code again, 4 to 8 digits, and Current code while a code is set; the server keeps and checks it (P.C13), wrong codes counted as in section 3.5.5; **forgot code?** on the web and in the phone app signs the person in again and then asks for a new code alone; on a TV the pad of section 3.5.5; the toasts “Code set”, “Code changed”, “Code removed” | approved |
 | 16.C22 | sign-in and security | Web, Phone app | no app leads to the server's own page for a password, a second factor and one's sign-ins; a password is changed there alone, and nothing says so | section 16.5.8: on the account page **sign-in and security**, a button, over “Change your password, add a second step to your sign-in, and see where you're signed in. This opens the server's sign-in service.”; it opens the address the server names in its configuration, `accountUrl` (P.C15), on the web in a new tab and in the phone app in the phone's browser; not shown on a server that names none, in the phone app while the phone holds two accounts or more, and on a TV | approved |
 | 16.C23 | The app's language | Web, Phone app, Android TV, Samsung TV | no setting: every app is in English whatever the device's language; the group language is to hold Audio and Subtitles alone, and every setting is kept on the device | section 16.4.1: **App language**, the first field of the group language, the design system's select: “Same as the phone” (the tablet, the TV, on the web the browser), then each language the app has by its own name, “Deutsch”, “English”; the app speaks the choice, else the first of the device's languages it has, else English, and before anyone is signed in the device's; a choice applies at once and is kept with the account (16.C24), so the next device speaks it; the app names its language when it opens the sign-in page (`ui_locales`) and first in `Accept-Language`; on a server that keeps no language the choice stays on the device. Built after 2.C13 and 16.C24 | approved |
-| 16.C24 | chino-api keeps the app's language and answers with codes | Server | chino-api keeps nothing of a person's settings, and `GET /api/v1/me` answers the subject alone. `DELETE /api/v1/me` answers a refusal or a failure with a sentence for the person in `message`, portal-api's among them. Every other failure is a line of English text, and two are read for a word: `POST /api/v1/me/watchlists` and `PATCH /api/v1/me/watchlists/{listId}` (“name exists” and “too many lists”, both 409), and the sign-in check of every route (“invalid token: …”); `POST /api/v1/feedback` says “feedback not configured” with 503 | chino-api: `GET /api/v1/me/settings` answers `{"language": "de"}`, with `null` while nothing is chosen; `PATCH /api/v1/me/settings` sets it or, with `null`, clears it, and answers the settings; any language tag of at most 35 characters is kept, another value is 400 `language_invalid`; kept by the account's subject, deleted with its data. A failure that is a case of its own answers `{"error": code, "detail": "…"}`, with `values` where the code has any, and no `message` (ADR-0023, part 4): `list_name_taken` with `name`, `list_limit` with `limit`, `account_last_admin`, `account_identity_admin`, `account_deletion_unavailable`, `feedback_off`, `token_audience`. portal-api names why it refuses to delete an account (`DELETE /api/portal/me`: `last_admin`, `identity_admin`), and chino-api passes that on. The codes are listed in chino-api's `openapi.yaml`. Every other failure keeps its status and its line | approved |
+| 16.C24 | chino-api keeps the app's language and answers with codes | Server | chino-api keeps nothing of a person's settings, and `GET /api/v1/me` answers the subject alone. `DELETE /api/v1/me` answers a refusal or a failure with a sentence for the person in `message`, portal-api's among them, beside a code of its own in `error`: `bearer_in_url`, `account_deletion_unavailable`, `data_not_deleted`, `refused` and `account_not_deleted` (section 16.2.6). Every other failure is a line of English text, and two are read for a word: `POST /api/v1/me/watchlists` and `PATCH /api/v1/me/watchlists/{listId}` (“name exists” and “too many lists”, both 409), and the sign-in check of every route (“invalid token: …”); `POST /api/v1/feedback` says “feedback not configured” with 503 | chino-api: `GET /api/v1/me/settings` answers `{"language": "de"}`, with `null` while nothing is chosen; `PATCH /api/v1/me/settings` sets it or, with `null`, clears it, and answers the settings; any language tag of at most 35 characters is kept, another value is 400 `language_invalid`; kept by the account's subject, deleted with its data. A failure that is a case of its own answers `{"error": code, "detail": "…"}`, with `values` where the code has any, and no `message` (ADR-0023, part 4): `list_name_taken` with `name`, `list_limit` with `limit`, `account_last_admin`, `account_identity_admin`, `account_deletion_unavailable`, `feedback_off`, `token_audience`. portal-api names why it refuses to delete an account (`DELETE /api/portal/me`: `last_admin`, `identity_admin`), and chino-api passes that on. The codes are listed in chino-api's `openapi.yaml`. Every other failure keeps its status and its line | approved |
 | 16.C25 | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | no app has the setting, and chino-api keeps nothing of a person's settings | Section 16.4.7: the group watchlist after binge watching, with Separate movies and shows, off at first, kept by the account; section 8.8.1 and change 8.C18 say what it does. chino-api keeps it as `watchlist_by_kind` in the store of change 16.C24: `GET /api/v1/me/settings` answers `{"watchlist_by_kind": false}` and `PATCH /api/v1/me/settings` sets it and answers the settings, kept by the account's subject and deleted with its data, a field the store doesn't know refused as `setting_unknown` with its `name`, a value that is no boolean as `watchlist_by_kind_invalid`, both in the form of ADR-0023, part 4, and listed in chino-api's `openapi.yaml`. This change brings the store's server half with this one field; 16.C24 adds `language` to it in its own turn. The apps offer the group where `/api/config` says `features.watchlist_kinds`, which a server with this store says too. Brought forward and approved by the owner on 17 November 2026 | approved |
 
 ## 16.8 States
