@@ -170,15 +170,15 @@ to render the chart.
 
 | Connections | Rows | Made by the chart's wiring | Only in the code |
 |---|---|---|---|
-| calls | 28 | 23 | 5 |
+| calls | 33 | 27 | 6 |
 | signs in | 15 | 14 | 1 |
-| manages | 5 | 2 | 3 |
+| manages | 4 | 2 | 2 |
 | links | 3 | 0 | 3 |
 | publishes | 4 | 4 | 0 |
 | consumes | 6 | 6 | 0 |
 | writes | 10 | 10 | 0 |
-| reads | 3 | 3 | 0 |
-| all | 74 | 62 | 12 |
+| reads | 4 | 4 | 0 |
+| all | 79 | 67 | 12 |
 
 | What the chart runs, and the code | Rows | Claimed by |
 |---|---|---|

@@ -7,6 +7,10 @@ chino-androidtv,chino-api,calls,/api,path:zaentrum-operator:/api,
 chino-androidtv,keycloak,signs in,,path:zaentrum-operator:/auth/realms,"The device grant: a code, entered on another device"
 chino-tizen,chino-api,calls,/api,path:zaentrum-operator:/api,
 chino-tizen,keycloak,signs in,,path:zaentrum-operator:/auth/realms,"The device grant: a code, entered on another device"
+chino-web,portal-api,calls,/api/portal/apps,path:zaentrum-operator:/api/portal,"A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy"
+chino-mobile,portal-api,calls,/api/portal/apps,path:zaentrum-operator:/api/portal,"A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy"
+chino-androidtv,portal-api,calls,/api/portal/apps,path:zaentrum-operator:/api/portal,"A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy"
+chino-tizen,portal-api,calls,/api/portal/apps,path:zaentrum-operator:/api/portal,"A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy"
 zaentrum-portal,portal-api,calls,/api/portal,path:zaentrum-operator:/api/portal;env:zaentrum-portal:VITE_PORTAL_API,
 zaentrum-portal,chino-api,calls,/api/config,path:zaentrum-operator:/api,The client to sign in with
 zaentrum-portal,keycloak,signs in,,path:zaentrum-operator:/auth/realms,
@@ -14,6 +18,7 @@ katalog-manager-ui,katalog-manager,calls,/api/manage,path:zaentrum-operator:/api
 katalog-manager-ui,chino-api,calls,/api/config,path:zaentrum-operator:/api,The client to sign in with
 katalog-manager-ui,keycloak,signs in,,path:zaentrum-operator:/auth/realms,
 portal-api,postgres,writes,portal,wire:zaentrum-operator:portal-api PG_URL;env:zaentrum-portal:PG_URL;env:zaentrum-portal:DATABASE_URL;env:zaentrum-portal:SPRING_DATASOURCE_URL,"The registry, invitations, addons"
+portal-api,postgres,reads,katalog,wire:zaentrum-operator:portal-api PG_URL;env:zaentrum-portal:PG_URL,"The database console's catalog tables: items, pipeline status, steps, playback assets; against ADR-0003"
 portal-api,keycloak,signs in,,wire:zaentrum-operator:portal-api OIDC_ISSUER;env:zaentrum-portal:OIDC_ISSUER;env:zaentrum-portal:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,
 portal-api,keycloak,manages,people,wire:zaentrum-operator:portal-api PORTAL_PEOPLE_KEYCLOAK_URL;env:zaentrum-portal:PORTAL_PEOPLE_KEYCLOAK_URL,"Adds, changes and deletes people in the bundled realm"
 portal-api,chino-api,calls,a person's data,wire:zaentrum-operator:portal-api PORTAL_CHINO_API_URL;env:zaentrum-portal:PORTAL_CHINO_API_URL,Deletes the data of someone an admin deletes
@@ -25,7 +30,7 @@ portal-api,keycloak,links,where people are managed,env:zaentrum-portal:PORTAL_PE
 chino-api,katalog-api,calls,,wire:zaentrum-operator:chino-api KATALOG_BASE_URL;env:chino-api:KATALOG_BASE_URL,With the viewer's bearer and their max_rating
 chino-api,katalog-manager,calls,"admin actions, pictures",wire:zaentrum-operator:chino-api KATALOG_MANAGER_URL;wire:zaentrum-operator:chino-api ARTWORK_BASE_URL;env:chino-api:KATALOG_MANAGER_URL;env:chino-api:ARTWORK_BASE_URL;env:chino-api:ANALYZER_BASE_URL,ANALYZER_BASE_URL is an older name of KATALOG_MANAGER_URL
 chino-api,chino-stream,calls,,wire:zaentrum-operator:chino-api STREAM_BASE_URL;env:chino-api:STREAM_BASE_URL,
-chino-api,portal-api,calls,"slots, account deletion",wire:zaentrum-operator:chino-api PORTAL_BASE_URL;env:chino-api:PORTAL_BASE_URL,
+chino-api,portal-api,calls,"slots, notices, account deletion",wire:zaentrum-operator:chino-api PORTAL_BASE_URL;env:chino-api:PORTAL_BASE_URL,"Notices: the apps' /api/v1/notices, forwarded with the viewer's bearer to /api/portal/me/notices"
 chino-api,postgres,writes,chino,wire:zaentrum-operator:chino-api PG_URL;env:chino-api:PG_URL,"Watch state, lists, settings"
 chino-api,kafka,consumes,catalog.item.*;catalog.extra.packaged,wire:zaentrum-operator:chino-api KAFKA_BROKERS;env:chino-api:KAFKA_BROKERS,The apps' live refresh
 chino-api,keycloak,signs in,,wire:zaentrum-operator:chino-api OIDC_ISSUER;env:chino-api:OIDC_ISSUER,
@@ -66,7 +71,7 @@ subtitler,live-worker,calls,its metrics,env:subtitler:LIVE_METRICS_URL,Leaves th
 keycloak,postgres,writes,keycloak,wire:zaentrum-operator:keycloak KC_DB_URL_HOST,
 zaentrum-operator,kubernetes,manages,the platform,env:zaentrum-operator:KUBERNETES_SERVICE_HOST,"The chart's parts, addons' charts"
 zaentrum-operator,zaentrum,calls,releases.json,env:zaentrum-operator:RELEASES_URL,The versions it may update to
-zae,kubernetes,manages,the platform,command:zae:platform,
+zae,portal-api,calls,/api/portal,command:zae:platform;command:zae:addon;command:zae:setup;command:zae:debug;command:zae:doctor;command:zae:discover;command:zae:require;command:zae:whoami,"The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps"
 zae,keycloak,signs in,,command:zae:login,
 zae,keycloak,manages,the self-test's account,wire:zaentrum-operator:zaentrum-verify KC_SERVER,
 demo-seed,media,writes,,wire:zaentrum-operator:seed-demo-content volume media;wire:zaentrum-operator:scan-catalog volume media;wire:zaentrum-operator:enqueue-processing volume media,

@@ -7,7 +7,8 @@
 > roles (the chart runs both services on one login, and the migrations grant read access only
 > where an installation made a read-only role itself), the network policy and the CI check.
 > The media workers report to katalog-manager's worker protocol directly rather than through
-> the ingest scheduler, and the core keeps no wanted state.
+> the ingest scheduler, and the core keeps no wanted state. portal-api's database console also
+> reads four catalog tables directly, on the login the chart gives every service.
 
 ## Context
 

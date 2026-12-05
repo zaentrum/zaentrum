@@ -39,6 +39,7 @@ flowchart LR
     zaentrum_operator["zaentrum-operator"]; zae["zae"]; appliance["appliance"]
   end
   apps --> chino_api
+  apps --> portal_api
   portal --> chino_api
   pipeline -.-> kafka
   pipeline --> katalog_manager
@@ -67,6 +68,7 @@ flowchart LR
   katalog_ingest --> katalog_manager
   katalog_ingest -.-> kafka
   keycloak --> postgres
+  zae --> portal_api
   zae --> keycloak
 ```
 <!-- end: diagram -->

@@ -10,12 +10,16 @@ events on the bus, and the stores. Each is a row of
 | From | Kind | To | On | Note |
 |---|---|---|---|---|
 | `chino-androidtv` | calls | `chino-api` | /api | — |
+| `chino-androidtv` | calls | `portal-api` | /api/portal/apps | A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy |
 | `chino-androidtv` | signs in | `keycloak` | — | The device grant: a code, entered on another device |
 | `chino-mobile` | calls | `chino-api` | /api | At the address a person gives it |
+| `chino-mobile` | calls | `portal-api` | /api/portal/apps | A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy |
 | `chino-mobile` | signs in | `keycloak` | — | The authorization code with PKCE, in the system's browser |
 | `chino-tizen` | calls | `chino-api` | /api | — |
+| `chino-tizen` | calls | `portal-api` | /api/portal/apps | A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy |
 | `chino-tizen` | signs in | `keycloak` | — | The device grant: a code, entered on another device |
 | `chino-web` | calls | `chino-api` | /api | — |
+| `chino-web` | calls | `portal-api` | /api/portal/apps | A slot's action row, POSTed with the viewer's bearer to an addon through the portal's app proxy |
 | `chino-web` | signs in | `keycloak` | — | — |
 | `katalog-manager-ui` | calls | `chino-api` | /api/config | The client to sign in with |
 | `katalog-manager-ui` | calls | `katalog-manager` | /api/manage | GraphQL, and the streams of its previews |
@@ -35,7 +39,7 @@ events on the bus, and the stores. Each is a row of
 | `chino-api` | calls | `issue-tracker` | bug reports | When the secret zaentrum-feedback names one |
 | `chino-api` | calls | `katalog-api` | — | With the viewer's bearer and their max_rating |
 | `chino-api` | calls | `katalog-manager` | admin actions, pictures | ANALYZER_BASE_URL is an older name of KATALOG_MANAGER_URL |
-| `chino-api` | calls | `portal-api` | slots, account deletion | — |
+| `chino-api` | calls | `portal-api` | slots, notices, account deletion | Notices: the apps' /api/v1/notices, forwarded with the viewer's bearer to /api/portal/me/notices |
 | `chino-api` | signs in | `keycloak` | — | — |
 | `chino-stream` | calls | `katalog-api` | — | The playback lookups take no bearer: in-cluster only |
 | `chino-stream` | calls | `live-worker` | — | As far as LIVE_WORKER_MODE says: off, shadow or on |
@@ -54,9 +58,9 @@ events on the bus, and the stores. Each is a row of
 | `subtitler` | calls | `live-worker` | its metrics | Leaves the GPU to live playback |
 | `transcoder` | calls | `katalog-manager` | claims and results | — |
 | `transcoder` | signs in | `keycloak` | a service's token | — |
+| `zae` | calls | `portal-api` | /api/portal | The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps |
 | `zae` | signs in | `keycloak` | — | — |
 | `zae` | manages | `keycloak` | the self-test's account | — |
-| `zae` | manages | `kubernetes` | the platform | — |
 | `zaentrum-operator` | calls | `zaentrum` | releases.json | The versions it may update to |
 | `zaentrum-operator` | manages | `kubernetes` | the platform | The chart's parts, addons' charts |
 | `demo-seed` | calls | `katalog-manager` | a scan | — |
@@ -85,7 +89,7 @@ Every topic carries the instance's prefix, `stube.` unless the resource says ano
 |---|---|---|---|
 | `media` | — | `analyzer`, `demo-seed`, `katalog-manager`, `packager`, `transcoder` | `chino-stream`, `live-worker` |
 | `postgres` | chino | `chino-api` | — |
-| `postgres` | katalog | `demo-seed`, `katalog-manager` | `katalog-api` |
+| `postgres` | katalog | `demo-seed`, `katalog-manager` | `katalog-api`, `portal-api` |
 | `postgres` | keycloak | `keycloak` | — |
 | `postgres` | portal | `portal-api` | — |
 <!-- end: connections -->
