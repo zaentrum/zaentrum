@@ -219,7 +219,8 @@ The focus starts on play.
 The description is whole, or “No description available.”; “Starring” is a row
 of cards with the initials, the crew stand in three columns, the subtitles
 keep the tracks' order and aren't cut, and “Analyzed” follows them. More like
-this shows no watched marks. The seasons come in order with season 0 last, as
+this shows no status marks: no Watchlist bookmark, no watched check and no
+progress, only the poster, the name, the year and the rating. The seasons come in order with season 0 last, as
 “Specials”, and only the first starts open; one episode is “1 episodes”. An
 episode row has no bar and no time left, and only its watched toggle, an eye
 named “Mark episode as watched”; a file of several episodes is a row per
@@ -260,7 +261,7 @@ doesn't have.
 | The crew | “Director”, “Writers”, “Music”, two to a line | the same | lowercase: “director”, “writers” | capitalised, in three columns |
 | Subtitles | “Subtitles”: the languages in the tracks' order | the tracks' order, with their kind; cut after two lines | “subtitles”: alphabetical; “+12 more” after three lines | the tracks' order, whole |
 | Analyzed | “Intro · Credits · Recap”, the parts found | the same | not found | the same |
-| More like this | “More like this”, up to 12 posters with their marks and menus, a row that scrolls | “More like this”, up to 12, no marks | “more like this”, up to 12, with their marks | “More like this”, up to 12, no watched mark |
+| More like this | “More like this”, up to 12 posters with their marks and menus, a row that scrolls | “More like this”, up to 12, no marks | “more like this”, up to 12, with their marks | “More like this”, up to 12, no marks |
 | The seasons | “Episodes”; season 0 hidden while there are numbered seasons; the first open; “Season 1”, “6 episodes”, “1 episodes” | “Episodes”; the server's order, season 0 first as “Season 0”; all closed; “1 episode” | “episodes”; season 0 first as “Season 0”; the first open; “1 episodes” | “Episodes”; season 0 last, “Specials”; the first open; “1 episodes” |
 | An episode row | the bar; “S01E01” in blue, the name, “35m”; “Resume · 30m left”; two lines of description; a watched name dimmed | the same | the same; past an hour “75m”; a watched name not dimmed | no bar, no time left; a watched name not dimmed |
 | Its actions | watched, then add to list; on a phone stacked beside the still | add to list, watched, then the download | watched, then add to list, at the row's end | watched alone, an eye |
@@ -804,7 +805,7 @@ has today. The frame itself, the top bar, the tabs and the rail, belongs to
 | 6.C14 | No Analyzed fact | Web, Phone app, Samsung TV | “Analyzed”: “Intro · Credits · Recap”, the parts the server found | Recommended: left out; the page says what the title is, and the player shows those parts on its seek bar ([chapter 11](./playback.md)) | approved |
 | 6.C15 | The headings and the season's words | Web, Phone app, Android TV, Samsung TV | Web: “Episodes”, “Season 1”, “1 episodes”, “More like this”. Phone app: “Episodes”, “Season 1”, “More like this”. Android TV: “Season 1”, “Season 0”, “1 episodes”. Samsung TV: “Episodes”, “Season 1”, “Specials”, “1 episodes”, “More like this” | **episodes**, **season 1**, **specials**, **more like this**, lowercase in the monospace face; “6 episodes”, “1 episode” (section 6.11) | approved |
 | 6.C16 | The seasons: specials last, the first numbered season open | Web, Phone app, Android TV | Web: season 0 hidden while the show has numbered seasons. Phone app: the server's order, season 0 first, every season closed. Android TV: season 0 first, and the first listed open | Recommended: section 6.7.1, the numbered seasons first, season 0 last and closed as **specials**, so nothing in the library is out of reach; the first numbered season open; the repeats season 0 holds fixed in the catalog | approved |
-| 6.C17 | More like this with the status marks | Phone app, Samsung TV | Phone app: the posters without their marks. Samsung TV: without the watched mark | posters with their status marks (section 6.8.3) | approved |
+| 6.C17 | More like this with the status marks | Phone app, Samsung TV | Phone app: the posters without their marks. Samsung TV: without any mark | posters with their status marks (section 6.8.3) | approved |
 | 6.C18 | The episode row's words and look | Web, Phone app, Android TV, Samsung TV | Web, Phone app: “35m” and “Resume · 30m left”. Android TV: the same, “75m” past an hour, and a watched episode's name not dimmed. Samsung TV: no bar and no time left, a watched name not dimmed | section 6.7.2: “41 min”, “1 h 12 min”, “24 min left” rounded up, the bar on the still, a finished episode's name dimmed | approved |
 | 6.C19 | The actions line in the title row's order | Web, Android TV | watched, then add to list; on the web on a phone the two stand one under the other beside the still (figure 6.6) | add to list · watched · download, under the description on a computer and held sideways, under the still and the text across the row held upright, at the row's end on a TV (section 6.7.2, figure 6.12) | approved |
 | 6.C20 | Samsung TV: the episode row's actions and files | Samsung TV | only the watched toggle, an eye; a file of several episodes is a row per episode | add to list and watched at the row's end (figure 6.14); a file of several episodes as one entry (section 6.7.3) | approved |
