@@ -26,12 +26,12 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: summary -->
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
-| resource | 72 | 63 | 8 | 0 | 1 | 21 |
-| env | 69 | 67 | 0 | 0 | 2 | 15 |
+| resource | 72 | 59 | 12 | 0 | 1 | 21 |
+| env | 68 | 66 | 0 | 0 | 2 | 14 |
 | catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 9 | 0 | 0 | 9 | 0 | 0 |
-| code | 126 | 0 | 0 | 0 | 126 | 8 |
+| code | 127 | 0 | 0 | 0 | 127 | 9 |
 <!-- end: summary -->
 
 ## The proposals
@@ -95,14 +95,14 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | A space: its title, its order and who sees it `space-entry`, for `arrange-spaces`, `limit-tile-audience`, `open-app-from-tile`, `switch-space` | admin | registry | audience everyone signed in (key; title; order; audience none (everyone), the admin role, or realm roles) | keep |
 | A tile: its app, space, words, icon, target, order, badges, how it opens and who sees it `tile-entry`, for `place-tiles`, `limit-tile-audience`, `open-app-from-tile`, `search-tiles` | admin | registry | opens inline; audience everyone signed in; on (title; description; icon; target; order; badge and tone; status; open inline or newtab; external; audience; on, off) | keep |
 | An extension's slot row: its slot, kind, label, icon, address, order, addon, on or off `slot-row`, for `edit-slot-rows`, `add-slot-buttons` | admin | registry | kind link; method POST; on (slot such as search.empty; kind link or action; url a path on this instance or its own origin; order) | keep |
-| The entries a fresh registry starts with `registry-seed`, for `open-app-from-tile`, `register-app`, `arrange-spaces`, `place-tiles`, `watch-live-channels`, `play-music` | admin | registry | apps chino, tv, musig, catalog and catalog management with a tile each; spaces apps and manage (edited in the registry) | keep |
+| The entries a fresh registry starts with `registry-seed`, for `open-app-from-tile`, `register-app`, `arrange-spaces`, `place-tiles`, `watch-live-channels`, `play-music` | admin | registry | apps chino, tv, musig, catalog and catalog admin with a tile each; spaces apps and manage (edited in the registry) | keep |
 | Whether the checks run after every update `verification-switch`, for `verify-platform` | operator | resource | on (on, off) | keep |
 | The chart an addon installs: its reference, version and digest `addon-chart`, for `install-addon-chart` | admin | resource | none (an oci:// or https:// reference; a version; a sha256 digest) | keep |
 | The values an addon's chart is rendered with `addon-values`, for `install-addon-chart` | admin | resource | none (JSON; Secrets or ConfigMaps, by key or path) | keep |
 | Whether an addon is only planned, with nothing applied `addon-plan-only`, for `install-addon-chart` | admin | resource | off (on, off) | keep |
-| The mail server the platform sends through, its port and its encryption `mail-server`, for `set-up-mail`, `mail-person` | operator | resource | none: no mail is sent; 587 with starttls (a host name; a port; starttls, tls or none) | keep |
-| The sender's address and name on every mail `mail-sender`, for `set-up-mail`, `mail-person` | operator | resource | none; zaentrum (an address; a name) | keep |
-| Further addresses that get every alert mail `alert-mail-to`, for `alert-admins` | operator | resource | none (at most 10 addresses) | keep |
+| The mail server the platform sends through, its port and its encryption `mail-server`, for `set-up-mail`, `mail-person` | admin | resource | none: no mail is sent; 587 with starttls (a host name; a port; starttls, tls or none) | keep |
+| The sender's address and name on every mail `mail-sender`, for `set-up-mail`, `mail-person` | admin | resource | none; zaentrum (an address; a name) | keep |
+| Further addresses that get every alert mail `alert-mail-to`, for `alert-admins` | admin | resource | none (at most 10 addresses) | keep |
 | When an alert starts: a part not ready, a volume full, the certificate ending, the newest good backup old `alert-thresholds`, for `review-alerts`, `alert-admins` | operator | resource | 10 minutes; 90 %; 14 days; 2 days (1 to 1440 minutes; 50 to 99 %; 1 to 90 days; 1 to 30 days) | keep |
 | Whether alerts are mailed `alert-mail-switch`, for `alert-admins` | operator | resource | on, where mail is set up (on, off) | keep |
 
@@ -118,14 +118,14 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `space-entry`: core spaces, apps and manage, are never deleted
 - `tile-entry`: an audience names at most 32 roles
 - `slot-row`: an addon's service account writes only its own rows, keyed <addon>.<name>
-- `registry-seed`: core: chino, apps, manage, never deleted; tv and musig off, badged soon; a deleted seed row comes back at the next start
+- `registry-seed`: core: chino, apps, manage, never deleted; tv and musig off; a deleted seed row comes back at the next start; none shows a badge or status
 - `verification-switch`: Also on each new zaentrum.io/verify-request
 - `addon-chart`: A fetched archive that does not match the digest is refused
 - `addon-values`: Applied in order: chart defaults, generated, values, valuesFrom, then the operator's zaentrum block
 - `addon-plan-only`: The portal and zae add an addon suspended, show status.plan, then apply it
-- `mail-server`: portal-api and the bundled identity provider send through the same server
-- `mail-sender`: A server without a sender is refused
-- `alert-mail-to`: Beside every admin with an address. Read from change R.C8 on: nothing is mailed before it
+- `mail-server`: portal-api and bundled identity send through it. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
+- `mail-sender`: A server without a sender is refused. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
+- `alert-mail-to`: Beside every admin's address; read from R.C8 on. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
 - `alert-thresholds`: The resource holds no defaults; one left out means its default
 - `alert-mail-switch`: Read from change R.C8 on: nothing is mailed before it
 <!-- end: choices-portal -->
@@ -252,7 +252,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `step-timeouts`: A scan silent for longer is failed by the sweep
 - `old-package-grace`: Keep it above the shared storage's attribute cache time
 - `surround-bitrate`: Only where spec.pipeline.surroundAudio makes 5.1 companions
-- `x265-preset`: Used where the transcoder has no GPU, as the operator renders it unless features.gpu
+- `x265-preset`: For software encodes: spec.pipeline.encoder cpu, rendered as ENCODER=cpu, or ENCODER=auto finding no NVENC; features.gpu changes nothing
 - `x265-crf`: ADR-0015 names CQ 23 on the GPU; a CPU encode runs at CRF 24
 - `video-caps`: The heart of ADR-0015's master spec, yet no field of the resource; NVENC_MAXRATE_* override a height's cap for every kind
 - `catalog-events`: Off, a scanned title is never enriched or processed
@@ -470,6 +470,7 @@ apps fix the same thing, the default names each app's value.
 | Whether the analyzer runs speech recognition `speech-recognition`, for `configure-pipeline` | off (on, off) | — |
 | Whether the catalog looks chapter names up in an outside database `chapters-lookup`, for `configure-pipeline` | off (on, off) | — |
 | How chino-stream encodes itself while the live worker does not `stream-encoder`, for `enable-live-worker` | CPU, preset veryfast, 4 encodes at once (on, off; an x264 preset; a count) | — |
+| The test account the checks sign in with, kept off the People page `verification-account`, for `verify-platform` | zaentrum-verify (zaentrum-verify with bundled identity; with an external identity provider, the account the Secret zaentrum-verify names) | keep |
 
 - `hero-pool-size`: the same in every app, fixed in each
 - `hero-candidates`: 4.C1 and 4.C2 make it one rule; the web's 40 and the TVs' 7 are written inline
@@ -555,6 +556,7 @@ apps fix the same thing, the default names each app's value.
 - `speech-recognition`: Fixed off in the operator's chart; the model's settings are left to the pipeline The model, device and precision are read; no pass uses them
 - `chapters-lookup`: Fixed off in the operator's chart; the database is at CHAPTERSDB_BASE_URL
 - `stream-encoder`: Fixed in the operator's chart: chino-stream never encodes on a GPU
+- `verification-account`: No variable names it. Bundled identity: the operator makes the Secret, its Job the account; else it is given, or the sign-in checks skip
 <!-- end: fixed -->
 
 ## Wiring
@@ -600,7 +602,7 @@ apps fix the same thing, the default names each app's value.
 | The consumer-group prefix that keeps instances on one broker apart `consumer-groups` | resource | `Zaentrum.spec.eventStreaming.groupPrefix`, `KAFKA_GROUP_ID`, `KAFKA_GROUP_ID`, `EXTRAS_GROUP_ID` and 3 more |
 | An existing claim to keep the dumps on, one from an earlier install `backup-claim` | resource | `Zaentrum.spec.backup.claimName` |
 | Where the operator reads which version each channel serves `releases-url` | env | `RELEASES_URL` |
-| The test account the checks sign in with, kept off the People page `verification-account` | env |  |
+| The test account the checks sign in with, kept off the People page `verification-account` | code |  |
 | The VPN's SOCKS5 proxy every addon is handed `vpn-proxy` | resource | `Zaentrum.spec.vpn.proxy` |
 | The only networks a pod on the VPN may connect to directly `vpn-cluster-networks` | resource | `Zaentrum.spec.vpn.clusterCIDRs` |
 | The shared secrets services prove themselves to each other with `service-tokens` | env | `STREAM_SIGNING_KEY`, `ACCOUNT_DELETION_TOKEN`, `STREAM_SIGNING_KEY`, `LIVE_WORKER_TOKEN` and 3 more |
