@@ -1376,8 +1376,9 @@ too ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
 actions declares them in its capability descriptor, as an addon does
 ([the CLI](../../docs/extending/cli.md)), and `zae` runs what the instance
 declares. portal-api declares the registry, people, mail, alerts, backups,
-storage and the database, named `portal`; katalog-manager the catalog's titles, rules, processing and
-settings, named `catalog`. An addon's commands come and go with the addon.
+storage and the database, named `portal`; katalog-manager the catalog's
+titles, rules, processing and settings, named `catalog`. An addon's commands
+come and go with the addon.
 
 What has to run where no instance answers for it stays compiled into `zae`,
 each for its reason:
