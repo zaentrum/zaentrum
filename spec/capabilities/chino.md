@@ -89,10 +89,10 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 | See which account is signed in | person | built | built | built | built | — | — | [2.3](../chino/frame.md#23-the-frame-on-a-computer), [3.5.4](../chino/start.md#354-the-avatar), [16.5](../chino/settings.md#165-the-account) |
 | Keep what matters inside a TV's safe area | system | — | — | partial | no | — | — | [2.5](../chino/frame.md#25-the-frame-on-a-tv) |
 | Get the web app's new version with one reload | person | built | — | — | — | — | — | [17.7](../chino/errors.md#177-the-causes) |
-| Use every screen with a screen reader | person | partial | partial | partial | no | ? | ? | — |
-| Read every screen at the text size set on the device, up to 200 % | person | partial | partial | partial | — | ? | ? | — |
-| See nothing move on its way where the device asks for less motion | system | partial | no | no | no | ? | ? | — |
-| Use every screen of the web apps with a keyboard alone | person | partial | — | — | — | ? | ? | — |
+| Use every screen with a screen reader | person | partial | partial | partial | no | partial | partial | — |
+| Read every screen at the text size set on the device, up to 200 % | person | partial | partial | partial | — | partial | partial | — |
+| See nothing move on its way where the device asks for less motion | system | partial | no | no | no | partial | partial | — |
+| Use every screen of the web apps with a keyboard alone | person | partial | — | — | — | partial | partial | — |
 
 - Move between home, movies, shows, watchlist, zap and settings: web: a rail, tabs below 768 px; phone: tabs, a rail from 600 dp, downloads on Android; TVs: a rail of icons that never opens
 - Open a view, a title or a list again from a link, a reload or the browser's back: titles, people, the watchlist, search and the account have addresses; movies, shows, zap, settings and an opened list don't
@@ -100,10 +100,10 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 - See which account is signed in: initials in the avatar, name and email on the account page; phone and Android TV fetch a picture from an outside service
 - Keep what matters inside a TV's safe area: Android TV keeps it in the player and zap only; the frame starts at the screen's edge
 - Get the web app's new version with one reload: a toast offers reload once a new version is waiting
-- Use every screen with a screen reader: web cards aren't controls; iOS player buttons unnamed; Android TV untried with TalkBack; Samsung focus misses the voice guide (2.C14)
-- Read every screen at the text size set on the device, up to 200 %: not tried at a larger size on any app; a Samsung TV has no text size to follow
-- See nothing move on its way where the device asks for less motion: the web honours it in a few places; the phone and TV apps read no such setting
-- Use every screen of the web apps with a keyboard alone: on the web a poster card opens its title by pointer alone; the portal and the console were not checked
+- Use every screen with a screen reader: web cards aren't controls; iOS player unnamed; portal and console lack skip links; TVs untried, Samsung misses the voice guide
+- Read every screen at the text size set on the device, up to 200 %: portal and console size much text in px; not tried at a larger size on any app; a Samsung TV has no text size to follow
+- See nothing move on its way where the device asks for less motion: the web, the portal and the console honour it in places; the phone and TV apps read no such setting
+- Use every screen of the web apps with a keyboard alone: web poster cards open by pointer alone; portal and console have no skip link and weren't tried by keyboard alone
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

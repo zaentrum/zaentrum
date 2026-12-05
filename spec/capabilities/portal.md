@@ -15,7 +15,7 @@ Where everyone signs in: the spaces, their tiles, the search across them, an app
 |---|---|---|---|
 | Sign in to the portal once, stay signed in, and sign out | person | built | [As deployed](../portal/home.md#as-deployed), [States](../portal/home.md#states) |
 | Open an app one may use from its tile on the home page | person | partial | [As deployed](../portal/home.md#as-deployed), [What an admin sees](../portal/home.md#what-an-admin-sees), [Spaces](../portal/home.md#spaces), [States](../portal/home.md#states) |
-| Move between spaces in a bar, each space at an address of its own | person | no | [Spaces](../portal/home.md#spaces), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [The home page on a phone](../portal/home.md#the-home-page-on-a-phone), [For the keyboard and screen readers](../portal/home.md#for-the-keyboard-and-screen-readers) |
+| Move between spaces in a bar, each space at an address of its own | person | built | [Spaces](../portal/home.md#spaces), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [The home page on a phone](../portal/home.md#the-home-page-on-a-phone), [For the keyboard and screen readers](../portal/home.md#for-the-keyboard-and-screen-readers) |
 | Find a tile by its name or description across every space | person | no | [Search across spaces](../portal/home.md#search-across-spaces) |
 | Use an app's console inside the portal, on the portal's sign-in | person | built | [As deployed](../portal/home.md#as-deployed), [console](../../docs/extending/console.md) |
 | Read the notifications addons sent in the portal's bell, mark them read, delete them | person | built | [As deployed](../portal/home.md#as-deployed), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [notices](../../docs/extending/notices.md) |
@@ -31,7 +31,7 @@ Where everyone signs in: the spaces, their tiles, the search across them, an app
 |---|---|---|---|---|
 | `sign-in-portal` | H.C2 | — | `zaentrum-portal GET /api/portal/me`, `chino-api GET /api/config` | — |
 | `open-app-from-tile` | H.C1, H.C4, H.C5, H.C6, H.C7, H.C8, H.C9, H.C10, H.C14, H.C15, H.C16 | build | `zaentrum-portal GET /api/portal/launchpad` | `app-entry`, `space-entry`, `tile-entry`, `registry-seed` |
-| `switch-space` | H.C3 | build | — | `space-entry` |
+| `switch-space` | H.C3 | — | — | `space-entry` |
 | `search-tiles` | H.C2, H.C11 | build | — | `tile-entry` |
 | `open-console-in-portal` | — | — | `zaentrum-portal ANY /api/portal/apps/{key}/*` | `app-entry`, `app-proxy-timeout` |
 | `read-portal-notifications` | — | — | `zaentrum-portal GET /api/portal/me/notices`, `zaentrum-portal POST /api/portal/me/notices/{id}/read`, `zaentrum-portal POST /api/portal/me/notices/read-all` and 1 more | `notification-retention`, `notifications-kept`, `portal-bell-refresh` |
@@ -88,7 +88,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - See each addon's parts and their state, its version and whether a refresh waits: a chart addon's phase, plan and running chart too; the operator console groups addon parts apart from the platform's
 - See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for an address addon only
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
-- Use the commands services and addons declare, from the CLI: zae discover lists them, zae require asserts one, zae <service> <command> runs it with one's bearer; none compiled in
+- Use the commands services and addons declare, from the CLI: zae discover, require and <service> <command> run an addon's; platform services declare none and aren't reached
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link
 - Count each addon's notifications, read and unread, never what they say: GET /api/portal/notices answers it; no screen or command shows it
 - Look through the addons there are, and install one from the list: an addon is added by its address or its chart's; there is no list
@@ -131,7 +131,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
-| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | no | — | [portal operations](../portal/operations.md) |
+| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | — | [portal operations](../portal/operations.md) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
@@ -143,7 +143,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Say what each person may do: which libraries, downloads and the highest quality: a person has a role and a rating cap, nothing finer
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
 - Send a person a mail: an invite, a reset link, a notice: the identity provider sends the reset link, portal-api an invite to an address; no page sets an address or sends the invite
-- Give a person an e-mail address, for their invite and a forgotten password: a person is made with no address
+- Give a person an e-mail address, for their invite and a forgotten password: portal-api takes an address on add and change; the people page has no field for it
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -190,7 +190,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | no | — | partial | [portal operations](../portal/operations.md) |
+| Name the mail server the platform sends through, and test it | admin | partial | — | partial | [portal operations](../portal/operations.md) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | — | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | no | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
@@ -214,7 +214,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
-- Name the mail server the platform sends through, and test it: the resource names the mail server and portal-api and the bundled identity provider send through it; no page sets it up or sends a test mail
+- Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends; no page sets it up or sends a test mail
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
 - Measure each volume's size and free space, every hour and on request: the status says nothing of how full a volume is
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
