@@ -1450,7 +1450,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken: a list of them, or a map from the word typed to the value sent (section How an answer is shown); `default`, never for a `file` input or a `secret` one; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
 | `commands[].body` | the request's body as JSON, with `"{name}"` where an input's value goes and `"{plan.<path>}"` where a value of the plan's answer goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled the same way, and `result`, the path to the answer under `data`; a GraphQL error is the service's refusal |
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
-| `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
+| `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path, or a list of paths, whose values together are a row's key in the command's own answer |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, with `default`, 50 where it names none, and `max`, the most `--limit` takes, 500 where it names none and never more; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one. The inputs it names are filled by `zae`, from `--limit` and `--all`, and take no flag of their own, so they may carry any name, `limit` and `offset` included |
 | `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none |
@@ -1755,10 +1755,16 @@ descriptor's, and `zae` knows none of them.
   body, so that the password kept stays.
 - **Following.** `--follow` keeps the stream of `output.follow` open until
   Ctrl-C. Where it names a `key`, `zae` makes the command's call again at each
-  event and prints only the rows whose key it hasn't printed, oldest first, so
-  that a note telling a view to read again becomes the rows that are new.
-  Where it names none, `zae` prints each event as it comes. A stream that
-  breaks is opened again within 30 seconds, and the call made once.
+  event and prints only the rows whose key, the values of its paths together,
+  it hasn't printed, oldest first, so that a note telling a view to read
+  again becomes the rows that are new. A row that changes in place, such as a
+  step that goes from running to done, is printed again with each change
+  where its key holds what changes: `zae catalog activity` keys a step by its
+  id, its state and when it changed. Where it names none, `zae` prints each
+  event as it comes. A stream that breaks is opened again within 30 seconds,
+  and the call made once. A command that declares `follow` changes nothing,
+  as its call is made again: its call is a GET or a GraphQL query, and it has
+  no `confirm`; portal-api leaves out a descriptor where it isn't so.
 - **Waiting.** `--wait` follows `wait` once the call is answered: `zae` makes
   its read every 5 seconds until `until` holds, and prints what it read last.
   `failed` is read on that same read, once `until` holds: one of its values
@@ -1994,6 +2000,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | A declared command sends a file | the line that names the file and its size, before anything is sent |
 | A declared command's call, or a read, a stream, a file or a check of its, answered with a redirect | the line for it; the redirect is not followed and nothing further is sent; exit code 1 |
 | `--follow`, and the stream breaks | opens it again within 30 seconds, reads once, and goes on |
+| `--follow`, a row changed in place | printed again, as a row of its own, where its key holds what changed |
 | `zae doctor` without `--sign-in` | says how many checks the services declare, and runs none |
 | A declared check whose role the person lacks, or answered 401 or 403 | the check is skipped, and says so |
 
