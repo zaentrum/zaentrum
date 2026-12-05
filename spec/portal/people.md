@@ -80,6 +80,15 @@ There is no page for one person, no search and no filter.
 | `POST /api/portal/people/{id}/invite` | a new invite link, mailed to their address with `send`; the older ones stop working |
 | `GET` and `POST /api/portal/invites/{token}` | without a sign-in: whose invite it is, and setting the password, once |
 
+A deletion that chino-api refuses deletes nothing. Where the account's own
+deletion fails after chino-api has deleted the data, the admin is answered the
+failure, and portal-api asks the identity provider whether the account is
+still there: if it is, portal-api asks chino-api to forget that deletion
+(`DELETE /api/v1/admin/accounts/{sub}/deleted`), so the person, who keeps the
+account, can write again at once rather than after an hour. Their data stays
+deleted. Where the look fails, or chino-api named no deletion, nothing is
+undone, and its log says so.
+
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes
 themselves here. An account that administers Keycloak itself, such as the
