@@ -8,7 +8,11 @@
 > where an installation made a read-only role itself), the network policy and the CI check.
 > The media workers report to katalog-manager's worker protocol directly rather than through
 > the ingest scheduler, and the core keeps no wanted state. portal-api's database console also
-> reads four catalog tables directly, on the login the chart gives every service.
+> reads four catalog tables directly, on the login the chart gives every service, against this
+> record (story zaentrum-portal#19). Change R.C27 of
+> [Running the platform](../../spec/portal/operations.md#the-database-page), approved by the
+> owner on 2026-12-05, has it read them through katalog-manager instead, and only after that
+> does the CLI get a command for the database page.
 
 ## Context
 

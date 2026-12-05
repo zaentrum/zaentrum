@@ -7,7 +7,8 @@ room on its volumes, and how every service declares what an admin does as
 commands of the CLI. It covers the platform's resource, the operator,
 portal-api, the catalog's writer, the portal's pages and the CLI. The pages
 for the platform's parts, its logs, its events, its database and the support
-bundle stay as they are built.
+bundle stay as they are built, but for where the database page reads the
+catalog's tables: through the catalog's own service.
 
 The section As built describes what the platform does today. The sections after it are
 the target, and the section Changes lists every difference between the two as a numbered
@@ -57,7 +58,7 @@ The portal's settings group has seven tiles, for admins alone
 | operator | `/portal/operator` | the platform's version, phase, channel and update mode; every part with its image, replicas, state and restarts; scale and restart; apply an update; the self-check's result and **verify now**; the operator's own controller | `GET` and `PATCH /api/portal/operator`, `POST /api/portal/operator/apply-update`, `POST /api/portal/operator/verify`, `POST /api/portal/operator/instances/{name}/scale`, `POST /api/portal/operator/instances/{name}/restart` |
 | logs | `/portal/logs` | a part's container logs, credentials scrubbed, as they come or as a file | `GET /api/portal/debug/pods`, `GET /api/portal/debug/logs` |
 | events | `/portal/events` | the event bus's topics and consumers, and the latest events | `GET /api/portal/debug/kafka/topology`, `GET /api/portal/debug/kafka/events` |
-| database | `/portal/database` | seven chosen tables of the catalog's and the portal's databases, read-only | `GET /api/portal/debug/db/tables`, `GET /api/portal/debug/db/rows` |
+| database | `/portal/database` | seven chosen tables of the catalog's and the portal's databases, read-only; portal-api reads the catalog's four from the catalog's database itself | `GET /api/portal/debug/db/tables`, `GET /api/portal/debug/db/rows` |
 | export | `/portal/export` | a support bundle as one file, credentials scrubbed | `GET /api/portal/debug/support-bundle` |
 
 The first-run checklist, “Set Up Your Server”, stands on the home page for
@@ -490,7 +491,7 @@ about a minute.
 |---|---|
 | `GET /api/portal/mail` | the settings without the password, `passwordSet`, `setUp`, `ready`, `secretMissing` (the condition `Mail` says so), `runByOperator` (false where the operator does not run the platform), `identity` (`bundled` or `external`), `alertMail`, and `recipients`: each admin's name and address, and the further addresses |
 | `PUT /api/portal/mail` | takes `host`, `port`, `encryption`, `from`, `fromName`, `user`, `password` (left out: the one kept stays) and `alertsTo`; answers the resource's new generation |
-| `PATCH /api/portal/mail` | R.C24: takes the fields `PUT` takes, each optional, and changes only those it is given (section Mail and the database); answers as `PUT` does |
+| `PATCH /api/portal/mail` | R.C24: takes the fields `PUT` takes, each optional, and changes only those it is given (section Mail from a terminal); answers as `PUT` does |
 | `DELETE /api/portal/mail` | removes `spec.mail` |
 | `POST /api/portal/mail/test` | takes `to`; sends the test mail; 200, or 502 with the reason as a sentence |
 
@@ -1382,6 +1383,56 @@ declares them as commands of `zae`
 | `zae portal storage` | the volumes, the library's four rows, the databases and the 10 largest titles; `--limit` and `--all` for more titles | `GET /api/portal/storage` |
 | `zae portal storage measure` | has the operator measure at once; `--wait` waits for it, 2 minutes at most, until `request` is the answer's, and prints what `zae portal storage` prints | `POST /api/portal/storage/measure` |
 
+## The database page
+
+The database page, `/portal/database`, stays as it is built: seven chosen
+tables, read-only, a page of rows at a time, a secret masked and a long value
+cut. Four of them are the catalog's: its items, the pipeline's status of each
+item, the processing steps and the playback assets. portal-api reads those
+from the catalog's database itself, on the login the chart gives it, which
+[ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out:
+nothing but katalog-api and katalog-manager touches the catalog's database
+(story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)).
+With R.C27 it reads them through katalog-manager, the catalog's own service.
+
+### Where each table is read
+
+| Tables | Read by | From |
+|---|---|---|
+| `portal.apps`, `portal.spaces`, `portal.tiles` | portal-api, as today | the portal's database |
+| `katalog.items`, `katalog.status`, `katalog.steps`, `katalog.playback` | katalog-manager, asked by portal-api with the admin's bearer at `/api/manage/query` | the catalog's database |
+
+katalog-manager offers admins two queries for it:
+
+| Operation | Takes | Answers | Refuses with |
+|---|---|---|---|
+| `debugTables` | nothing | the four tables, each its key, its label, its description and how many rows it holds, or -1 where they couldn't be counted | |
+| `debugRows` | `table`, a key `debugTables` answers; `limit`, 100 when left out and 500 at most; `offset` | the table's columns, and a page of its rows, each value as text, a secret masked and a value longer than 400 characters cut, as portal-api's browser writes them today; the total, the limit and the offset | `NOT_FOUND`, for a key it doesn't know |
+
+- **The same tables.** Each answers the columns and the order the page reads
+  today, the labels and descriptions with them. They are katalog-manager's
+  own, kept in its code and never taken from the request, so that a
+  migration that changes a column changes the read with it, in the one
+  service that owns the schema.
+- **Read-only.** Each read runs in a read-only transaction that may take 6
+  seconds, as portal-api's does today.
+- **portal-api** lists its own three tables and the four `debugTables`
+  answers at `GET /api/portal/debug/db/tables`, and reads a catalog table's
+  rows with `debugRows` at `GET /api/portal/debug/db/rows`, each in the
+  shape it answers today. Where katalog-manager doesn't answer within 6
+  seconds, the list holds the catalog's four with -1 rows, and their rows are
+  answered 502 with “The catalog did not answer.”; a refusal of
+  katalog-manager's is answered with its status and its sentence. portal-api
+  opens no connection to the catalog's database any more.
+
+### The database page from a terminal
+
+The database page has no command of `zae` yet. A command for it follows
+R.C27, declared by portal-api as the section Commands from a terminal sets
+out, in a change of its own: declared before it, it would carry portal-api's
+read of the catalog's database to the command line as well
+([scope](../capabilities/scope.md)).
+
 ## Commands from a terminal
 
 Everything an admin does in the portal or in a console can be done with `zae`
@@ -1389,10 +1440,12 @@ too ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
 `zae` doesn't learn these commands one by one: each service with an admin's
 actions declares them in its capability descriptor, as an addon does
 ([the CLI](../../docs/extending/cli.md)), and `zae` runs what the instance
-declares. portal-api declares the registry, people, mail, alerts, backups,
-storage and the database, named `portal`; katalog-manager the catalog's
-titles, rules, processing, settings, collections, libraries and scans, named
-`catalog`. An addon's commands come and go with the addon.
+declares. portal-api declares the registry, people, mail, alerts, backups
+and storage, named `portal`, and the database page once it reads the
+catalog through katalog-manager (section The database page);
+katalog-manager the catalog's titles, rules, processing, settings,
+collections, libraries and scans, named `catalog`. An addon's commands come
+and go with the addon.
 
 What has to run where no instance answers for it stays compiled into `zae`,
 each for its reason:
@@ -1825,7 +1878,7 @@ descriptor's, and `zae` knows none of them.
   5 the sign-in is missing or no admin's; 6 the command needs a newer version
   of the descriptor than this `zae` knows.
 
-### Mail and the database
+### Mail from a terminal
 
 portal-api declares, as `portal`:
 
@@ -1835,8 +1888,6 @@ portal-api declares, as `portal`:
 | `zae portal mail set` | changes what it is given of the server and the sender, and keeps the rest as it is set: `--host`, `--port`, `none` for the encryption's own, `--encryption`, `--from`, `--from-name`, `--user`, empty for none, `--password`, a secret input asked for only when the flag is given, so that left out the password kept stays, and `--alerts-to`, once for each further address alerts go to, given once and empty for none; asks first | `PATCH /api/portal/mail` |
 | `zae portal mail test <address>` | sends the test mail to the address, and prints what the mail server answered | `POST /api/portal/mail/test` |
 | `zae portal mail remove` | removes the mail settings; asks first | `DELETE /api/portal/mail` |
-| `zae portal database` | the chosen tables the database page lists | `GET /api/portal/debug/db/tables` |
-| `zae portal database rows <table>` | a table's rows, read-only, 50 at a time | `GET /api/portal/debug/db/rows` |
 
 `PUT /api/portal/mail` writes the whole setting, as the mail page sends it: a
 field it leaves out is emptied, the password alone kept. So portal-api serves
@@ -1857,12 +1908,9 @@ field it leaves out is emptied, the password alone kept. So portal-api serves
   `PUT` does, where the platform is not run by the operator or the cluster
   refuses; `mail set` then prints “Saved.”, the mail page's word.
 
-The database page is one of the diagnostics, beside logs, events and the
-support bundle, which `zae debug` reads, compiled in. Its tables are
-portal-api's to choose and to mask, and it can be read only while portal-api
-answers, as every page portal-api declares, so portal-api declares it with
-them. `zae debug help` names `zae portal database` beside logs, events and
-bundle, so that the diagnostics are found in one place.
+The database page has no command yet: it follows once the page reads the
+catalog's tables through katalog-manager (section The database page,
+R.C27).
 
 The other commands portal-api and katalog-manager declare are set out
 where their pages are: the registry's in [the home page](./home.md#from-a-terminal),
@@ -1902,9 +1950,10 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, How an answer is shown, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; a descriptor of version 2 is served at `/.well-known/zaentrum-capability-v2.json`, beside the path of version 1, a path a portal-api older than R.C23 never reads; portal-api reads it first, for discovery and an install alike, and leaves out a descriptor of version 2 at the path of version 1; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, reads an addon's descriptor only at its own registry entry and writes its `proxyKey` as that entry's key, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, or gives a `file` or `secret` input a `default` (`{"name": "report", "type": "file", "default": "~/.config/zae/credentials.json"}`), or declares a path that breaks the rule of a path (`/../../people/{id}`, `/%2e%2e/x`, `//host/x`), or a sentence that names a `secret` input, and two descriptors of one name, to being left out and not run, no file read, a call answered with a redirect, to `/api/portal/people/username:mia` or to `http://127.0.0.1:8080/`, to being refused with nothing further sent, a value or a summary that holds an escape sequence to being printed with spaces in its place, a file its answer names `../.profile` or `.profile` to nothing being written, a descriptor whose `service` is not its app's key to being kept, with that key as its `proxyKey`, a descriptor's own `proxyKey` naming another app to being replaced by its app's key, the document of version 1 to holding no command whose name has more than one word and to leaving out only the words a `zae` of version 1 keeps, and `zae` to running neither of two services reached under one proxy key; the release notes name what the rules take from version 1, a release ahead; [the CLI](../../docs/extending/cli.md) documents version 2, its path and from which release of the platform an addon may serve it, as the release notes say too, and that a command run through the app proxy hands the addon the admin's whole bearer ([releases one can trust](../platform/trust.md#what-an-addon-builds-on)). Every command of an admin's that a service declares rests on it (ADR-0025; proposed 2026-12-05, for the owner's approval) | proposed |
-| R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls, and `PUT /api/portal/mail` writes the whole setting, emptying every field it leaves out but the password; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; portal-api serves `PATCH /api/portal/mail`, which `mail set` calls: it changes only the fields the body holds and keeps the rest, checked as a body of `PUT` is; `zae debug help` names `zae portal database` (ADR-0025; proposed 2026-12-05, for the owner's approval) | proposed |
+| R.C24 | Mail from the CLI | CLI, Server | portal-api serves the mail routes, which no page and no command calls, and `PUT /api/portal/mail` writes the whole setting, emptying every field it leaves out but the password; `zae` has no command for mail | section Commands from a terminal, Mail from a terminal: portal-api declares `zae portal mail`, `mail set`, `mail test` and `mail remove` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; portal-api serves `PATCH /api/portal/mail`, which `mail set` calls: it changes only the fields the body holds and keeps the rest, checked as a body of `PUT` is. The database page's commands are not part of it: the owner dropped them on 2026-12-05, as they follow R.C27 (ADR-0025; proposed 2026-12-05, for the owner's approval) | proposed |
 | R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) | proposed |
 | R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) | proposed |
+| R.C27 | The database page reads the catalog through katalog-manager | Server | portal-api's database browser reads four of the catalog's tables, its items, the pipeline's status, the steps and the playback assets, from the catalog's database itself, on the login the chart gives it, which [ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out (story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)) | section The database page: katalog-manager offers admins `debugTables` and `debugRows`, the four tables with the columns, the order, the labels, the masking, the cut and the page sizes the page reads today, each read in a read-only transaction of 6 seconds at most; portal-api lists and reads the catalog's tables through them with the admin's bearer, and its own three from its database as today, answering both routes in the shape it answers today, and 502 with its sentence where katalog-manager doesn't answer; it opens no connection to the catalog's database any more; the page stays as it is built. Only after it does a command of `zae` for the database page follow, declared by portal-api (R.C23) in a change of its own; until then the page alone has it (ADR-0003, ADR-0025; the owner 2026-12-05) | approved |
 
 ## States
 

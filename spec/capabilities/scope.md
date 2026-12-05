@@ -52,18 +52,18 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 470 |
+| Numbered changes | 471 |
 | proposed | 28 |
-| approved | 417 |
+| approved | 418 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 48 |
+| Rows of scope.csv | 49 |
 | proposed | 8 |
-| approved | 40 |
+| approved | 41 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -160,6 +160,7 @@ None.
 | Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | proposed |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
 | See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now | proposed |
+| Browse chosen tables of the platform's databases, read-only, secrets masked (what R.C27 leave open) | `browse-database` | [Running the platform](./portal.md#running-the-platform) | the CLI's command follows R.C27, once the page reads the catalog through katalog-manager as ADR-0003 asks; until then the page alone has it | approved |
 | Call the platform's APIs from a script with a token of one's own | `use-personal-token` | [Running the platform](./portal.md#running-the-platform) | needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser | approved |
 | Fill titles' details without a key of the admin's own | `enrich-without-own-key` | [The catalog](./catalog.md#the-catalog) | needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key | approved |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | `retire-list` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |

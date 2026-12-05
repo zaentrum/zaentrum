@@ -174,7 +174,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 3 | 10 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 1 | 15 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 2 | 21 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 2 | 11 | 8 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 2 | 12 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 2 | 23 | 0 | 0 |
@@ -751,6 +751,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
 | [R.C26](../portal/operations.md#changes) | The event bus's consumers and its live tail from the CLI | CLI | proposed |
+| [R.C27](../portal/operations.md#changes) | The database page reads the catalog through katalog-manager | Server | approved |
 
 ## A restore at the first run, and backups off one machine
 
@@ -892,7 +893,7 @@ Version 2 of the descriptor in which services and addons declare their commands:
 
 ## Everything an admin does, also from a terminal
 
-Each service declares what an admin does as commands in its capability descriptor, and zae runs them: the registry, people and who is watching, mail, the database, the catalog's titles, rules, processing, settings, collections, libraries and scans (ADR-0025). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+Each service declares what an admin does as commands in its capability descriptor, and zae runs them: the registry, people and who is watching, mail, the catalog's titles, rules, processing, settings, collections, libraries and scans (ADR-0025). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -905,7 +906,7 @@ Each service declares what an admin does as commands in its capability descripto
 | [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | proposed |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | proposed |
 | [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | proposed |
-| [R.C24](../portal/operations.md#changes) | Mail and the database from the CLI | CLI, Server | proposed |
+| [R.C24](../portal/operations.md#changes) | Mail from the CLI | CLI, Server | proposed |
 
 ## Backups, storage and alerts, also from a terminal
 

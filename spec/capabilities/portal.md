@@ -179,7 +179,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Check an instance from outside: its certificate, routes, sign-in, image pulls, commands | operator | — | built | — | — |
 | Read a part's logs, credentials scrubbed, as they come or as a download | admin | built | built | — | — |
 | Watch the event bus: its topics, their consumers and the latest events | admin | built | partial | — | [The event bus from a terminal](../portal/operations.md#the-event-bus-from-a-terminal) |
-| Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | [Mail and the database](../portal/operations.md#mail-and-the-database) |
+| Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | [The database page](../portal/operations.md#the-database-page) |
 | Download a support bundle for a bug report, credentials scrubbed | admin | built | built | — | — |
 | Set up a fresh platform through a first-run checklist, and mark it done | admin | built | built | — | [First run](../portal/settings.md#first-run), [What an admin sees](../portal/home.md#what-an-admin-sees), [self hosting](../../docs/self-hosting.md) |
 | Sign in with the CLI by a code in any browser, see who one is, sign out | operator | — | built | — | [cli](../../docs/extending/cli.md) |
@@ -190,7 +190,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | partial | no | partial | [portal operations](../portal/operations.md), [Mail and the database](../portal/operations.md#mail-and-the-database) |
+| Name the mail server the platform sends through, and test it | admin | partial | no | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | no | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
@@ -204,7 +204,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Check an instance from outside: its certificate, routes, sign-in, image pulls, commands: each check ends in a fix line; --sign-in goes on as a person, read-only; --report writes one line of JSON
 - Read a part's logs, credentials scrubbed, as they come or as a download: a pod and a container, a filter, live or downloaded; zae merges a workload's pods and follows them
 - Watch the event bus: its topics, their consumers and the latest events: what passed since portal-api started, never a topic's history, scrubbed; zae lists events, no consumers, no live tail
-- Browse chosen tables of the platform's databases, read-only, secrets masked: 7 tables: the catalog's items, status, steps and playback assets, the registry's apps, spaces and tiles
+- Browse chosen tables of the platform's databases, read-only, secrets masked: 7 tables: the registry's apps, spaces and tiles, and the catalog's items, status, steps and playback assets, read from its database itself
 - Download a support bundle for a bug report, credentials scrubbed: logs, parts and operator state, the bus, the registry, settings; any section left out; the portal adds the browser's
 - Set up a fresh platform through a first-run checklist, and mark it done: metadata key, library and a scan, media pipeline, https for devices, people; shown to admins until marked done; settings reopens it
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
@@ -231,7 +231,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `check-instance-outside` | — | — | `doctor` | — |
 | `read-logs` | — | — | `zaentrum-portal GET /api/portal/debug/pods`, `zaentrum-portal GET /api/portal/debug/logs`, `debug` and 1 more | `log-tail-lines`, `log-live-refresh` |
 | `watch-events` | R.C26 | build | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
-| `browse-database` | R.C24 | build | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
+| `browse-database` | R.C27 | build, the rest later | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
 | `download-support-bundle` | — | — | `zaentrum-portal GET /api/portal/debug/support-bundle`, `debug bundle` | `bundle-timeout` |
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
 | `sign-in-cli` | — | — | `login`, `logout`, `whoami` and 2 more | `cli-config-folder` |
