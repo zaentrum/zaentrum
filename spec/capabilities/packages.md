@@ -684,7 +684,7 @@ A phone and a TV on the home network reach the platform and sign in with no name
 | [N.C3](../platform/home.md#changes) | chino on the web on plain http | Web | approved |
 | [N.C4](../platform/home.md#changes) | The portal on plain http | Portal | approved |
 | [N.C5](../platform/home.md#changes) | The catalog consoles on plain http | Catalog console | approved |
-| [N.C6](../platform/home.md#changes) | The platform's origin with its scheme, and the devices step | Server, Portal | approved |
+| [N.C6](../platform/home.md#changes) | The platform's origin with its scheme, and the devices step | Server, Portal, CLI | approved |
 | [N.C7](../platform/home.md#changes) | The phone app on Android reaches a home address | Phone app | approved |
 | [N.C8](../platform/home.md#changes) | The phone app on iOS reaches a home address | Phone app | approved |
 | [N.C9](../platform/home.md#changes) | Android TV reaches a home address | Android TV | approved |
@@ -746,7 +746,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
 | [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | approved |
 | [R.C15](../portal/operations.md#changes) | The backups page | Portal | approved |
-| [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal | approved |
+| [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | approved |
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
