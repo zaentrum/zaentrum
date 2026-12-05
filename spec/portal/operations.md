@@ -1418,7 +1418,9 @@ that holds a GraphQL query.
   number, `true` or `false`, a list of strings. A list's flag given once and
   empty is `[]`.
 - **An input's `clear` value**, given, is sent as `null`, and a list's as `[]`:
-  `--rating-cap none` takes a rating cap off, `--email ""` an address.
+  `--rating-cap none` takes a rating cap off, `--max-height none` a limit. A
+  value the route itself reads as empty, such as an empty `--email`, is sent
+  as it is given.
 - **A path's placeholder `{name}`** is filled with the value, escaped as one
   segment of a path.
 - **A `file` input** is sent as the body itself, with the media type its name's
@@ -1568,11 +1570,18 @@ portal-api declares, as `portal`:
 | Command | Does | Calls |
 |---|---|---|
 | `zae portal mail` | the server, the port, the encryption, the sender's address and name and the user, as the mail page shows them; whether a password is kept; whether mail is set up and ready; whether alerts are mailed, and to whom | `GET /api/portal/mail` |
-| `zae portal mail set` | sets the server and the sender: `--host`, `--port`, `--encryption`, `--from`, `--from-name`, `--user`, the password, a secret input, and `--alerts-to`, once for each further address alerts go to; asks first | `PUT /api/portal/mail` |
+| `zae portal mail set` | sets the server and the sender: `--host`, `--port`, `--encryption`, `--from`, `--from-name`, `--user`, `--password`, a secret input asked for only when the flag is given, so that left out the password kept stays, and `--alerts-to`, once for each further address alerts go to; asks first | `PUT /api/portal/mail` |
 | `zae portal mail test <address>` | sends the test mail to the address, and prints what the mail server answered | `POST /api/portal/mail/test` |
 | `zae portal mail remove` | removes the mail settings; asks first | `DELETE /api/portal/mail` |
 | `zae portal database` | the chosen tables the database page lists | `GET /api/portal/debug/db/tables` |
 | `zae portal database rows <table>` | a table's rows, read-only, 50 at a time | `GET /api/portal/debug/db/rows` |
+
+The database page is one of the diagnostics, beside logs, events and the
+support bundle, which `zae debug` reads, compiled in. Its tables are
+portal-api's to choose and to mask, and it can be read only while portal-api
+answers, as every page portal-api declares, so portal-api declares it with
+them. `zae debug help` names `zae portal database` beside logs, events and
+bundle, so that the diagnostics are found in one place.
 
 The other commands portal-api and katalog-manager declare are set out
 where their pages are: the registry's in [the home page](./home.md#from-a-terminal),
@@ -1612,7 +1621,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
-| R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input (ADR-0025, the owner 2026-12-05) | approved |
+| R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; `zae debug help` names `zae portal database` (ADR-0025, the owner 2026-12-05) | approved |
 
 ## States
 
