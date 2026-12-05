@@ -1477,17 +1477,17 @@ graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchIt
 graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1148
 graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1164
 graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1140
-path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api/portal,path,zaentrum-operator,/api/portal,portal-api,"service portal-api:80, Prefix",operator/platform/chart/templates/ingress.yaml:27
-path:zaentrum-operator:/auth/callback,path,zaentrum-operator,/auth/callback,chino-web,"service chino-web:80, Prefix",operator/platform/chart/templates/ingress.yaml:89
-path:zaentrum-operator:/auth/realms,path,zaentrum-operator,/auth/realms,keycloak,"service keycloak:80, Prefix",operator/platform/chart/templates/ingress.yaml:1
-path:zaentrum-operator:/auth/resources,path,zaentrum-operator,/auth/resources,keycloak,"service keycloak:80, Prefix",operator/platform/chart/templates/ingress.yaml:1
-path:zaentrum-operator:/chino,path,zaentrum-operator,/chino,chino-web,"service chino-web:80, Prefix",operator/platform/chart/templates/ingress.yaml:58
-path:zaentrum-operator:/katalog,path,zaentrum-operator,/katalog,katalog-manager-ui,"service katalog-manager-ui:80, Prefix",operator/platform/chart/templates/ingress.yaml:41
-path:zaentrum-operator:/katalog-manage,path,zaentrum-operator,/katalog-manage,katalog-manage-ui,"service katalog-manage-ui:80, Prefix",operator/platform/chart/templates/ingress.yaml:41
-path:zaentrum-operator:/portal,path,zaentrum-operator,/portal,zaentrum-portal,"service zaentrum-portal:80, Prefix",operator/platform/chart/templates/ingress.yaml:66
+path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-demo-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-demo-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-demo-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api/portal,path,zaentrum-operator,/api/portal,portal-api,"service portal-api:80, Prefix; OpenShift Route zaentrum-demo-portal-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
+path:zaentrum-operator:/auth/callback,path,zaentrum-operator,/auth/callback,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-demo-auth-callback, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:89
+path:zaentrum-operator:/auth/realms,path,zaentrum-operator,/auth/realms,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-demo-auth, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
+path:zaentrum-operator:/auth/resources,path,zaentrum-operator,/auth/resources,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-demo-auth-resources, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
+path:zaentrum-operator:/chino,path,zaentrum-operator,/chino,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-demo-chino, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:58
+path:zaentrum-operator:/katalog,path,zaentrum-operator,/katalog,katalog-manager-ui,"service katalog-manager-ui:80, Prefix; OpenShift Route zaentrum-demo-katalog, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
+path:zaentrum-operator:/katalog-manage,path,zaentrum-operator,/katalog-manage,katalog-manage-ui,"service katalog-manage-ui:80, Prefix; OpenShift Route zaentrum-demo-katalog-manage, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
+path:zaentrum-operator:/portal,path,zaentrum-operator,/portal,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-demo-portal, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:66
 repo:.github:.github,repo,.github,.github,active,Files every repository of zaentrum shares,
 repo:analyzer:analyzer,repo,analyzer,analyzer,active,"analyzer — media analysis (intro/credit detection, trickplay, fingerprinting) for the zaentrum platform",
 repo:api-gateway:api-gateway,repo,api-gateway,api-gateway,archived,api-gateway — Envoy + oauth2-proxy edge gateway for the zaentrum platform,

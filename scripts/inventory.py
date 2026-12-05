@@ -37,7 +37,8 @@ database and a broker log on a claim, for those Jobs alone:
   workload  a Deployment, StatefulSet, Job or CronJob: its images, and the value
             it needs, if a plain install leaves it off
   service   a Service: the workload it leads to, its ports
-  path      a path of the Ingress a plain install has: the workload it leads to
+  path      a path of the Ingress a plain install has: the workload it leads to,
+            and the OpenShift Route that serves it, by name, where Routes are on
   volume    a PersistentVolumeClaim
   wire      how the chart sets a workload up: an environment variable it gives it
             (a secret's or a config map's by name and key, never the value) or a
@@ -765,7 +766,7 @@ def chart(repo):
 
     def names(docs, kinds):
         return {(d['kind'], d['metadata']['name']) for _, d in docs if d['kind'] in kinds}
-    kinds = WORKLOADS + ('PersistentVolumeClaim',)
+    kinds = WORKLOADS + ('PersistentVolumeClaim', 'Route')
     found_base, found_every = names(base, kinds), names(every, kinds)
     when = {}
     for i, (k, v) in enumerate(CHART_ON):
@@ -872,6 +873,20 @@ def chart(repo):
                 path, line = where(source, f'path: {p.get("path")}')
                 add('path', repo, p.get('path', '/'), path, line, services.get(svc.get('name'), ''),
                     f'service {svc.get("name")}:{port.get("number") or port.get("name")}, {p.get("pathType", "")}')
+    # the OpenShift Routes, by name, on the path each serves: a path of the Ingress, or
+    # one of its own where the Ingress has none
+    for source, d in every:
+        if d['kind'] != 'Route':
+            continue
+        name, spec = d['metadata']['name'], d.get('spec') or {}
+        cond = when.get(('Route', name), '')
+        said = f'OpenShift Route {name}' + (f', {cond}' if cond else '')
+        rid = f'path:{repo.name}:{spec.get("path") or "/"}'
+        if rid in rows:
+            rows[rid]['note'] = clean(f'{rows[rid]["note"]}; {said}')
+        else:
+            path, line = where(source, 'kind: Route', f'name: {name}')
+            add('path', repo, spec.get('path') or '/', path, line, services.get((spec.get('to') or {}).get('name'), ''), said)
 
 
 # ------------------------------------------------- the organisation's repositories

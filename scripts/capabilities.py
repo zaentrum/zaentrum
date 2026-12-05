@@ -1595,6 +1595,22 @@ class Arch:
                 out.append({'kind': 'the demo in the product', 'about': [k],
                             'what': f'{k}\'s {env} {said}: a name of the reference demo, set by the chart every install uses',
                             'via': [r['id']]})
+        # and in the names of the OpenShift Routes the chart renders, which the inventory
+        # gives on the paths they serve
+        routes = defaultdict(list)
+        for r in self.inventory:
+            if r['kind'] != 'path':
+                continue
+            for name, cond in re.findall(r'OpenShift Route ([\w.-]+)(?:, (with [^;]+))?', r['note']):
+                if re.search(r'demo', name, re.I):
+                    routes[(r['repo'], cond)].append((name, r['id']))
+        for (repo, cond), xs in sorted(routes.items()):
+            names = sorted(n for n, _ in xs)
+            named = f'{os.path.commonprefix(names)}*' if len(names) > 1 else names[0]
+            whose = [key for rp, prefix, key in self.code if rp == repo and not prefix]
+            which = f'every install {re.sub(r" true$", "", cond)} renders' if cond else 'every install renders'
+            out.append({'kind': 'the demo in the product', 'about': whose[:1],
+                        'what': f'the OpenShift Routes {which} are named {named}', 'via': [i for _, i in xs]})
         # a decision record that is accepted, and governs a capability nothing serves
         caps_by_key = {c['key']: c for c in self.caps}
         for d in self.decisions:
