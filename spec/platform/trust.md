@@ -178,8 +178,9 @@ The portal's app proxy hands it the person's bearer whole, for its console
 and for every command it declares, so an admin's command run through it
 hands the addon the admin's rights on the whole platform. Narrowing the
 bearer to the addon alone takes a token exchange at the identity provider,
-which nothing does yet. Until then the rules of a descriptor keep an addon's
-commands to its own proxy and away from the admin's machine
+which nothing does yet. Until then the rules of a descriptor, and `zae`,
+which follows no redirect an addon answers, keep an addon's commands to its
+own proxy and away from the admin's machine
 ([running the platform](../portal/operations.md#whose-descriptor-it-is)),
 and nothing keeps the admin's bearer from the addon: an admin installs only
 an addon they would trust with their own sign-in.
