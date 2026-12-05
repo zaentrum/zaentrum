@@ -1091,7 +1091,12 @@ A title and a person are named by their ids, a stored setting by its id, as
 the lists show them. Each command makes one call, so where the console
 chooses an operation by what is ticked, the CLI has a command for each. What
 a command did is said in the server's own words, as the console says it under
-its buttons. The descriptor is the service's own, so a command calls the
+its buttons. A value the operation takes as a GraphQL enum is typed as a word
+of the CLI, in lowercase with hyphens, `--kind movie`, `--rule not-packaged`,
+`--sort package-size`, which the descriptor's `values` map to the
+operation's own, `MOVIE`, `NOT_PACKAGED`, `PACKAGE_SIZE`; a value the answer
+gives as one is written the same way, through `values`
+([how an answer is shown](../portal/operations.md#how-an-answer-is-shown)). The descriptor is the service's own, so a command calls the
 operation of the version that runs: once a change below is built, its
 operation.
 
@@ -1119,7 +1124,7 @@ Rules, processing and activity:
 | `zae catalog rules` | the titles that break a rule of the transcoder or the packager, as the view rules has them: the last check, the count by rule, and the titles, 100 at a time after a cursor, with the count of all; `--search`, `--kind`, `--rule`, once for each rule, `--sort` and `--descending` | `libraryCompliance` |
 | `zae catalog rules check` | checks every title again; `--kind` checks those of one kind | `refreshCompliance` |
 | `zae catalog rules csv` | writes the report as CSV, with the filters of `rules`, to `--output` | `GET /api/manage/compliance.csv` |
-| `zae catalog rework <id>…` | queues the titles named to be processed again; asks first; then says how many were queued, and which weren't and why | `queueRework` |
+| `zae catalog rework <id>…` | queues the titles named to be processed again; asks first; then prints the server's sentence, `message`, and the titles it didn't queue as a table, id, title and why, from `skippedTitles` | `queueRework` |
 | `zae catalog rework matching` | queues every title that the filters of `rules` match and that a request queues; asks first, with the count the plan reads, and sends that count and its fingerprint back, so that nothing is queued where the titles changed meanwhile | `queueReworkMatching`; the plan `libraryCompliance` |
 | `zae catalog reencode-queue` | the re-encode queue's counts and pace, as the view rules shows them | `processingOverview` |
 | `zae catalog processing` | every step with how many titles are pending, running, done, failed, retrying, stalled, skipped and N/A, its timeout, and the line on automatic retries | `processingOverview` |
@@ -1147,7 +1152,7 @@ of this chapter is built, or today where the operation is there already:
 |---|---|---|
 | `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
 | `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
-| `zae catalog edit <id>` | once K.C6 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with a line for each field that changes | the write of the section A title's fields, and `setMinAgeOverride` |
+| `zae catalog edit <id>` | once K.C6 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with the title's fields as they are now, which its plan `item` reads, and each value given | the write of the section A title's fields, and `setMinAgeOverride` |
 | `zae catalog artwork <id>` | once K.C10 is built: for the poster and the backdrop, the picture in use and the other choices, each with its id, its source and its size | the choices of the section Pictures |
 | `zae catalog artwork use <id> <kind> <choice>` | once K.C10 is built: makes a choice the title's poster or backdrop, kept by hand | `setPicture` |
 | `zae catalog artwork upload <id> <kind> <file>` | once K.C10 is built: a JPEG or a PNG of 25 MB or less becomes the title's poster or backdrop, kept by hand | `POST /api/manage/artwork/{itemId}/{kind}` |

@@ -994,7 +994,7 @@ resource alone.
 | Route | Does |
 |---|---|
 | `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it |
-| `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup` |
+| `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup`; answers the four as they are now written |
 | `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202 with `request`, the value it set, or 409 with the reason |
 | `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
 | `POST /api/portal/backups/{name}/restore` | takes `confirm`, the platform's name as typed, and `anyVersion` (true or false); sets the restore's annotations; 202 with the request's value; 400 when the name is not the platform's; 404 for a set the claim does not hold; 409 while a restore runs or when the version rule refuses it |
@@ -1006,9 +1006,12 @@ All are for admins. portal-api declares them as commands of `zae`, named
 | Command | Does | Calls |
 |---|---|---|
 | `zae portal backups` | the summary and the table, the newest first: name, made, size, version, state, and whether it can be restored here | `GET /api/portal/backups` |
-| `zae portal backups look` | has the operator read what the claim holds; `--wait` waits for the reading, 2 minutes at most, until `claim.request` is the answer's `request`, and prints the table | `POST /api/portal/backups/look` |
-| `zae portal backups now` | a backup now; `--wait` follows it to its end, until `request` is the answer's `request`, and fails where `state` is then `failed` | `POST /api/portal/backups` |
-| `zae portal backups set` | changes what it is given: `--enabled`, `--schedule`, a cron schedule, `--keep`, from 1 to 365, and `--claim`, empty for the platform's own; asks first | `PATCH /api/portal/backups` |
+| `zae portal backups look` | has the operator read what the claim holds; `--wait` waits for the reading, 2 minutes at most, until `claim.request` is the answer's `request`, and prints what `zae portal backups` prints | `POST /api/portal/backups/look` |
+| `zae portal backups now` | a backup now; `--wait` follows it to its end, until `request` is the answer's `request`, and fails where `state` is then `failed`, with the sentence of its end | `POST /api/portal/backups` |
+| `zae portal backups set` | changes what it is given: `--enabled`, `--schedule`, a cron schedule, `--keep`, from 1 to 365, and `--claim`, empty for the platform's own; asks first; prints the settings as they are now | `PATCH /api/portal/backups` |
+
+Each prints in the words of the section Words, as its `output` declares them
+(section How an answer is shown).
 
 A restore is the one command for backups that stays compiled into `zae`:
 `zae backup restore`, as the section Restoring, From the CLI, has it.
@@ -1414,12 +1417,12 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `base` | a platform service's path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager. `zae` calls the instance's address, then `base`, then the command's `path`, never another host. Only a platform service names one, and only its own (section Whose descriptor it is); an addon's commands go through the portal's app proxy, as with version 1 |
 | `commands[].name` | one to three words of lowercase letters, digits and hyphens, separated by spaces: `people add` is run as `zae portal people add`. No two commands of a service have one name |
 | `commands[].role` | as in version 1, `user` or `admin`; or `none`, for a route that takes no sign-in, such as the first-run page's: `zae` then sends no bearer and asks for no sign-in |
-| `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken; `default`, never for a `file` input or a `secret` one; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
+| `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken: a list of them, or a map from the word typed to the value sent (section How an answer is shown); `default`, never for a `file` input or a `secret` one; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
 | `commands[].body` | the request's body as JSON, with `"{name}"` where an input's value goes and `"{plan.<path>}"` where a value of the plan's answer goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled the same way, and `result`, the path to the answer under `data`; a GraphQL error is the service's refusal |
-| `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it; `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
-| `commands[].output` | how the answer is shown: `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
+| `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
+| `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, and its default, 50 where it names none, 500 at most; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one |
-| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
 
@@ -1470,6 +1473,57 @@ is empty, `.` or `..` before anything is sent, as usage.
   question showed it: `zae catalog rework matching` sends back the count and
   the fingerprint of the titles it asked about, so that nothing is queued when
   the titles changed meanwhile.
+
+### How an answer is shown
+
+A command's `output` says how its answer is printed; a plan's and a wait's
+read are printed the same way. So the words of a declared command are the
+descriptor's, and `zae` knows none of them.
+
+- **The parts.** `items` is a table: the path to its rows, and `columns`, each
+  a `heading` and a `path` in a row. `fields` are lines of a `label` and a
+  value, each with a `path`. `lines` are sentences, each a `text` and, where
+  it is printed only sometimes, a `when`. A column and a field may name a
+  `format` and `values`. An `output` is one part, or `sections`, parts printed
+  one after another, each with a `title` above it where it has one:
+  `zae portal storage` prints the volumes as a table, the library as a
+  sentence, then the databases and the largest titles as tables.
+- **A sentence's text** holds `{<path>}` where a value of the answer goes,
+  `{<path>|<format>}` where it is written in a format, and `{input.<name>}`
+  where an input's value goes as it was given:
+  `"last backup: {last.name}, {last.at|age} ago"`. Its `values` name, for a
+  path, the words its values are written as.
+- **`when`** holds a `path` and one of `is`, the values for which it holds;
+  `not`, the values for which it doesn't; or `set`, `true` where the path
+  holds a value that is not `null`, empty, `0` or `false`, and `false` where it
+  holds none: `{"path": "state", "is": ["none-yet"]}`,
+  `{"path": "last", "set": true}`. A sentence, a field or a section whose
+  `when` doesn't hold is left out. So “1 title” and “2 titles” are two
+  sentences, one for `is` 1, the other for `not` 1.
+- **The formats.** `bytes`: in decimal units, in MB below 1 GB, then in GB
+  with one decimal and no trailing zero, and in TB from 1,000 GB, as the
+  storage page writes sizes. `age`: how long ago a time was, in its largest
+  whole unit, “45 seconds”, “12 minutes”, “3 hours”, “2 days”. `date`: a time
+  as the section Words writes one, “15 November 2026, 00:00”, in the time zone
+  of the machine `zae` runs on. `count`: a whole number with a comma between
+  thousands, “1,204”, and of a list how many it holds. A value without a format is written as it comes; a list
+  of strings joined by “, ”; `null` as “—”.
+- **`values`**, on a column, a field or for a sentence's path, map a value of
+  the answer to the words it is written as, `null` included:
+  `{"true": "whole", "false": "incomplete"}`; a value they don't name is
+  written as it comes. On an input they map the word typed to the value sent,
+  as for a GraphQL enum, `{"movie": "MOVIE", "package-size": "PACKAGE_SIZE"}`;
+  then only those words are taken, and `--help` lists them.
+- **A plan and a wait** are printed with an `output` of their own, or with
+  `as`, the name of a command of the same service whose read is the same route
+  and whose output they borrow: `zae portal backups look --wait` ends with
+  what `zae portal backups` prints (`"as": "backups"`). A wait's own sentences
+  say how a run ended, by `when`: “a backup was made: {last.name},
+  {last.bytes|bytes}” where `state` is `ok`, “the backup failed:
+  {failure.reason}” where it is `failed`. A plan without either is printed as
+  fields, a label for each value at the top of its answer.
+- **`--json`** prints the service's answer as it came, whatever `output`
+  says; a plan's and a wait's too.
 
 ### Whose descriptor it is
 
@@ -1596,9 +1650,12 @@ is empty, `.` or `..` before anything is sent, as usage.
   that value to be typed instead, and with `typeWhen` only while that input is
   given. `--yes` goes on without asking. Without a terminal to ask on, such a
   command needs `--yes`, and exits 2 before anything is sent.
-- **A list** prints as a table, its headings in capitals as in `zae`'s other
-  tables; one thing as lines of a label and its value. `--json` prints the
-  service's answer as it came.
+- **An answer** prints as its `output` says (section How an answer is shown):
+  a table with its headings in capitals as in `zae`'s other tables, lines of
+  a label and its value, sentences. Without an `output`, a list prints as a
+  table, a column for each value of its first row, and one thing as lines of
+  a label and its value.
+  `--json` prints the service's answer as it came.
 - **Pages.** A list prints as many rows as its `page` declares, and after them
   the count of all where the service gives one, or that there are more where
   it gives none; `--limit` sets how many, and `--all` follows every page.
@@ -1708,12 +1765,12 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C15 | The backups page | Portal | no page shows a backup | sections Backups, The backups page, and Restoring, From the portal: the tile backups in the settings group and the page at `/portal/backups`, with the summary, the warnings, **back up now**, **settings**, **look again**, the table of the backups with **restore**, the restore's dialog with the platform's name typed, the page while the platform restores, and the last restore | approved |
 | R.C16 | The setup checklist offers a restore | Portal | the first-run checklist has five steps and no way to bring a platform over | section Moving to another machine, The first run: the checklist ends with the line “Moving from another machine?” and **restore from a backup**, which opens the backups page | approved |
 | R.C17 | The first-run page offers a restore | Server, Portal | the first page a browser opens is the sign-in page; nothing can be restored before somebody has signed in | once I.C13 and I.C14 of [Installing and updating](../platform/install.md) are built: section Moving to another machine, The first run: portal-api serves `POST /api/portal/first-run/backups` and `POST /api/portal/first-run/restore`, without a sign-in, the setup code counted and locked with the first-run page's own tries; the first-run page gets the line, **restore from a backup**, the second form with **setup code**, **claim** and **look for backups**, the list of the sets and the restore's dialog | approved |
-| R.C18 | Backups and storage from the CLI | CLI, Server | `zae` has no command for backups or for storage | sections Backups, The backups' interface, Restoring, From the CLI, and Storage, The storage interface: portal-api declares `zae portal backups`, `backups look`, `backups now`, `backups set`, `storage` and `storage measure` in its descriptor of version 2 (R.C23), `--wait` following a request until its answer, for which the routes answer the requests they set and answered (`request`); `zae backup restore` stays compiled into the CLI, as a restore stops portal-api and the identity provider and the command goes on while nothing answers: signed in, and, once R.C17 is built, on the first run with the setup code, where it lists the sets and restores one; their words and exit codes as the sections States and Words have them | approved |
+| R.C18 | Backups and storage from the CLI | CLI, Server | `zae` has no command for backups or for storage | sections Backups, The backups' interface, Restoring, From the CLI, and Storage, The storage interface: portal-api declares `zae portal backups`, `backups look`, `backups now`, `backups set`, `storage` and `storage measure` in its descriptor of version 2 (R.C23), `--wait` following a request until its answer, for which the routes answer the requests they set and answered (`request`), and `PATCH /api/portal/backups` answers the settings it wrote; each command's words as its `output` declares them (section How an answer is shown); `zae backup restore` stays compiled into the CLI, as a restore stops portal-api and the identity provider and the command goes on while nothing answers: signed in, and, once R.C17 is built, on the first run with the setup code, where it lists the sets and restores one; their words and exit codes as the sections States and Words have them | approved |
 | R.C19 | Sets onto and off one machine | CLI | on a one-machine install the sets are copied off the machine, and onto a new one, with the container runtime's own commands, as the image's README shows | once I.C9 of [Installing and updating](../platform/install.md) is built: section Moving to another machine, On one machine: `zae machine backup <folder>` and `zae machine restore <folder>`, on the machine itself, through the container, with no sign-in | approved |
 | R.C20 | The catalog adds up what the library takes | Server | the catalog keeps each title's and each extra's sizes; no query adds up the library, and titles are ordered by size in the rules report alone | katalog-manager: section Storage, The library: the query `libraryStorage`, for admins, with the sums of the packages, of the originals kept and of the extras, and the movies and shows ordered by what they take, a show as one row | approved |
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
-| R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, reads an addon's descriptor only at its own registry entry and writes its `proxyKey` as that entry's key, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, or a `service` other than its app's key, or gives a `file` or `secret` input a `default` (`{"name": "report", "type": "file", "default": "~/.config/zae/credentials.json"}`), or declares a path that breaks the rule of a path (`/../../people/{id}`, `/%2e%2e/x`, `//host/x`), and two descriptors of one name, to being left out and not run, no file read, a descriptor's own `proxyKey` naming another app to being replaced by its app's key, and `zae` to running no addon's command whose `proxyKey` is another service's name; [the CLI](../../docs/extending/cli.md) documents version 2, and that a command run through the app proxy hands the addon the admin's whole bearer ([releases one can trust](../platform/trust.md#what-an-addon-builds-on)). Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
+| R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, How an answer is shown, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, reads an addon's descriptor only at its own registry entry and writes its `proxyKey` as that entry's key, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, or a `service` other than its app's key, or gives a `file` or `secret` input a `default` (`{"name": "report", "type": "file", "default": "~/.config/zae/credentials.json"}`), or declares a path that breaks the rule of a path (`/../../people/{id}`, `/%2e%2e/x`, `//host/x`), and two descriptors of one name, to being left out and not run, no file read, a descriptor's own `proxyKey` naming another app to being replaced by its app's key, and `zae` to running no addon's command whose `proxyKey` is another service's name; [the CLI](../../docs/extending/cli.md) documents version 2, and that a command run through the app proxy hands the addon the admin's whole bearer ([releases one can trust](../platform/trust.md#what-an-addon-builds-on)). Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
 | R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls, and `PUT /api/portal/mail` writes the whole setting, emptying every field it leaves out but the password; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; portal-api serves `PATCH /api/portal/mail`, which `mail set` calls: it changes only the fields the body holds and keeps the rest, checked as a body of `PUT` is; `zae debug help` names `zae portal database` (ADR-0025, the owner 2026-12-05) | approved |
 | R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) | proposed |
 | R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) | proposed |
@@ -2070,13 +2127,13 @@ words it. No line holds an address, a title or a text.
 
 | Command | Text |
 |---|---|
-| `zae portal backups` | “backups of {name} · {schedule} · the newest {n} kept · claim {claim}, {free} free” · the columns “MADE”, “SIZE”, “VERSION”, “STATE” · “last backup: {name}, {age} ago” · “no backup yet: the first runs at {time}” · “backups are off” |
-| `zae portal backups now` | “a backup was asked for” · “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
-| `zae portal backups set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}” |
+| `zae portal backups` | “backups of {platform} · {schedule}, the cluster's time · the newest {n} kept · claim {claim}, {free} free” · where `state` says so: “a backup runs” · “the last backup failed: {reason}” · “backups are off” · where `last` is set: “last backup: {name}, {age} ago”, else “no backup yet: the first runs on the schedule” · the columns “NAME”, “MADE”, “SIZE”, “VERSION”, “STATE”, “RESTORE”; a state “whole” or “incomplete”; restore “yes”, “newer”, “not comparable” or “incomplete” |
+| `zae portal backups now` | “a backup was asked for” · with `--wait`, where it ends: “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
+| `zae portal backups set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}”, {on or off} “on” or “off”, and {claim} “the platform's own” where the claim is empty |
 | `zae backup restore` | “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae portal backups to see how it went.” · on the first run: “setup code (not shown):” · “looking for backups on {claim}…” · the table of `zae portal backups` · “no backup on {claim}: copy the old platform's backups into it, then run this again” |
-| `zae portal backups look` | “the claim {claim} is being read” · then the table of `zae portal backups` |
-| `zae portal storage measure` | “the volumes are being measured” · then what `zae portal storage` prints |
-| `zae portal storage` | the columns “VOLUME”, “SIZE”, “USED”, “FREE”, “MEASURED” · “library: packages {size} · originals kept {size} · extras {size} · everything else {size}” · “databases: catalog {size} · apps {size} · identity {size} · portal {size}” · the columns “TITLE”, “KIND”, “TOTAL” |
+| `zae portal backups look` | “the backups' claim is being read” · with `--wait`, then what `zae portal backups` prints |
+| `zae portal storage measure` | “the volumes are being measured” · with `--wait`, then what `zae portal storage` prints |
+| `zae portal storage` | the columns “VOLUME”, “SIZE”, “FREE”, “MEASURED”, a volume named as the storage page names it and measured “{age} ago” or “not measured” · “library: packages {size} · originals kept {size} · extras {size} · everything else {size}”, or where the catalog didn't answer “library: the catalog did not answer, so its figures are missing” · the columns “DATABASE”, “SIZE”, the databases “catalog”, “apps”, “identity”, “portal” · the columns “TITLE”, “KIND”, “TOTAL”, a kind “movie” or “show” |
 | `zae machine backup` | “a backup was made: {name}, {size}” · “copied {n} backups to {folder}” · “nothing new to copy” · “{folder} is not a folder this command can write” |
 | `zae machine restore` | “copied {n} backups from {folder}” · “no backup in {folder}” · the question of `zae backup restore` · “restored from {name}” · “the platform answers at {address}” · “The platform did not come back in 30 minutes. Run zae machine status.” |
 | An older platform | “This platform does not offer this command yet. Update it.” |
@@ -2093,3 +2150,8 @@ words it. No line holds an address, a title or a text.
 | A secret asked for | “{name} (not shown):” |
 | `zae doctor` without a sign-in | “{n} declared checks: run them with --sign-in” |
 | A declared check | as `zae doctor`'s own, with “skipped: {role} only” where the person lacks the role, and an addon's failure as a warning |
+
+The lines of a declared command are sentences of its `output` (section How
+an answer is shown): {size} and {free} are written in the format `bytes`,
+{age} in `age` and a date in `date`, and the words of a value, “on”, “whole”
+or “show”, are its `values`.

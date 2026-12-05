@@ -759,15 +759,22 @@ today. So a username shaped like an id is never taken for one.
 | Command | Does | Calls |
 |---|---|---|
 | `zae portal people` | everyone, as the page lists them: name, username, email address, role, rating cap, status and invite; `--role`, `user` or `admin`, and `--status`, `enabled` or `disabled`, narrow the list, which portal-api narrows by its parameters `role` and `status` | `GET /api/portal/people` |
-| `zae portal people add <username>` | adds a person with `--name`, `--role`, `user` or `admin`, `--rating-cap`, an age from 0 to 21, and `--email`; `--send` mails the link where mail is set up. Asks first; then prints the first invite link once, with the dialog's sentences | `POST /api/portal/people`, `--send` as `sendInvite` |
-| `zae portal people invite <username>` | makes a new invite link, which stops the older ones, and prints it once, with the dialog's sentences; `--send` mails it. Asks first | `POST /api/portal/people/username:{username}/invite` |
-| `zae portal people set <username>` | changes what it is given: `--name`, `--role`, `--rating-cap`, `none` taking the cap off, `--email`, empty taking the address off, and `--enabled`, `--enabled=false` switching the account off. Asks first, with a line for each value that changes | `PATCH /api/portal/people/username:{username}` |
+| `zae portal people add <username>` | adds a person with `--name`, `--role`, `user` or `admin`, `--rating-cap`, an age from 0 to 21, and `--email`; `--send` mails the link where mail is set up. Asks first; then prints the first invite link once, with the dialog's sentences and what became of the mail | `POST /api/portal/people`, `--send` as `sendInvite` |
+| `zae portal people invite <username>` | makes a new invite link, which stops the older ones, and prints it once, with the dialog's sentences and what became of the mail; `--send` mails it. Asks first | `POST /api/portal/people/username:{username}/invite` |
+| `zae portal people set <username>` | changes what it is given: `--name`, `--role`, `--rating-cap`, `none` taking the cap off, `--email`, empty taking the address off, and `--enabled`, `--enabled=false` switching the account off. Asks first, with the person as they are now, which its plan reads, and each value given | `PATCH /api/portal/people/username:{username}`; the plan `GET /api/portal/people/username:{username}` |
 | `zae portal people remove <username>` | deletes the person with what the apps keep of them; asks for the username to be typed | `DELETE /api/portal/people/username:{username}` |
 
 Once P.C2 is built, `people set` takes the rights too: `--libraries`, once
 for each library's id and given empty for every library, `--downloads`,
 `--max-height` and `--max-streams`, each `none` for no limit; and `people`
 shows them in a column limits, as the page does.
+
+What each command prints is the descriptor's `output`, in the words of the
+section Words ([how an answer is shown](./operations.md#how-an-answer-is-shown)):
+the link and the dialog's sentences as lines on the answer, the link's end
+written as a date; what became of the mail as the sentence `mail` picks;
+the question of `people set` as the person's fields read by its plan, each
+right written as the column limits writes it, then the values given.
 
 Who is watching, an account's code and a second factor (P.C18), each once
 the change it rests on is built:
@@ -878,7 +885,8 @@ stand for any.
 | The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “cancel” · “save changes” · “unsaved changes” |
 | The rights tab | “Libraries” · “every library” · “None chosen: every library, and each one added later.” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
 | The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
-| `zae portal people set`'s question, a line for each right that changes | “Mia sees every library.” · “Mia sees 2 libraries: Kids and Shows.” · the cap's line, as today · “Mia can download titles.” · “Mia can't download titles.” · “Mia plays every quality.” · “Mia plays nothing sharper than High (1080p).” · “Mia plays on any number of devices at once.” · “Mia plays on 1 device at a time.” · “Mia plays on 2 devices at once.” |
+| `zae portal people set`'s question | “now” and the person's fields: “name”, “role”, “rating cap” (“none”, “up to 12”), “status” (“enabled”, “disabled”), and once P.C2 is built “libraries” (“every library”, “1 library”, “2 libraries”), “downloads” (“on”, “no downloads”), “highest quality” (“no limit”, “High (1080p)”) and “streams at once” (“no limit”, “1 stream”, “2 streams”) · “given” and each value given, as typed · “go on? [y/N]” |
+| `zae portal people add` and `people invite`, after the question | “invite link for {username}:” and the link · “Send {username} this link. With it they choose their own password, then sign in on any app with their username.” · “Works once, until {date}. It is shown only now; a new one replaces it.” · with `--send`, by `mail`, the sentences of the link's dialog in [Running the platform](./operations.md#words-of-the-people-page-and-the-sign-in-page), {address} the address given, {name} the username |
 | The security tab | “account lock” · “A code is set, since 3 Nov 2026.” · “No code is set.” · “clear code” · “second factor” · “On: an authenticator app.” · “Off.” · “remove second factor” · “password” · “A new invite link lets Mia choose a new password. The old one works until then.” · “new invite link” |
 | clear code | “clear code” · “Mia's account opens without a code on a shared device until Mia sets a new one.” · “cancel” · “clear code” · the toast “Code cleared” |
 | remove second factor | “remove second factor” · “Mia signs in with the password alone until Mia adds a second factor again.” · “cancel” · “remove second factor” · the toast “Second factor removed” |
