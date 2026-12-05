@@ -117,6 +117,14 @@ load again keeps what it shows, without a word. A list action that fails shows,
 in its dialog, the error's own message or “Could not create list”, “Could not
 rename list” or “Could not delete list”.
 
+Where the browser has a service worker, the web keeps its page and its bundles
+in the browser. A load asks the network first and takes the kept page where the
+network fails, answers with an error, or hasn't answered in 4 seconds, so the
+page itself opens without a connection, and what it then asks of the server
+fails as any request does. Posters and backdrops are kept for long and come
+from the browser; nothing else the server answers is kept, and playback, the
+account's own routes and the events always go to the server.
+
 ### 17.2.2 The phone app
 
 The phone app tells the cases apart by the status as well, with two
