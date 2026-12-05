@@ -394,7 +394,9 @@ seconds after the last of them. The screen keeps what it shows until the new
 answer is in, as the phone's home does when it is pulled down. When the
 connection is lost the app connects again, waiting longer each time and never
 more than 30 seconds, and reads once when it is back, as it may have missed a
-change meanwhile. The web does this today. A TV reads a screen again when it
+change meanwhile. Coming back to the front is such a return: the app connects
+again and reads once, as the web reads again when its tab comes back. The web
+does this today. A TV reads a screen again when it
 opens.
 
 ## 4.7 Changes
@@ -433,7 +435,7 @@ menu opens, in every row and grid, to [chapter 5](./browse.md).
 | 4.C20 | Couldn't load the library | Web, Samsung TV | Web: “couldn't load the movies and shows”, above continue watching. Samsung TV: “Couldn’t load your library. ” and the error's text, no try again | figure 4.10: the design system's empty state, its couldn't-load kind at the size for a page, in place of the hero and the rows: “couldn't load the library”, the reason by cause, try again, and details as its quiet second button | approved |
 | 4.C21 | A row that couldn't load says so | Web, Phone app, Android TV, Samsung TV | the row is left out; the phone app says “couldn't load continue watching” for that row alone | the row keeps its name, and in place of its cards the design system's empty state at its small size says “couldn't load”, with the reason and try again (section 4.8) | approved |
 | 4.C22 | An empty library says so | Web, Phone app, Android TV, Samsung TV | Web, Phone app: nothing. Android TV: “No items yet.” Samsung TV: “Your library is empty. Add titles on your server to see them here.” | figure 4.11: the design system's empty state, its nothing-yet kind: “no movies or shows yet”, with nothing to press | approved |
-| 4.C23 | Phone app: what the library holds now, without a reload | Phone app | the app asks the server again when a screen opens, and home also when it is pulled down; it hears nothing of the catalog's changes, which the web follows at `GET /api/v1/events` | section 4.6.3, as the web does: while in front and signed in, the app listens to `GET /api/v1/events` and reads home's rows, the grids, an open title's page and the search's results again 1.5 seconds after the last change of a burst, keeping what it shows until the answer is in; after a lost connection it connects again, waiting at most 30 seconds, and reads once (ADR-0025, the owner 2026-12-05) | approved |
+| 4.C23 | Phone app: what the library holds now, without a reload | Phone app | the app asks the server again when a screen opens, and home also when it is pulled down; it hears nothing of the catalog's changes, which the web follows at `GET /api/v1/events` | section 4.6.3, as the web does: while in front and signed in, the app listens to `GET /api/v1/events` and reads home's rows, the grids, an open title's page and the search's results again 1.5 seconds after the last change of a burst, keeping what it shows until the answer is in; after a lost connection, and when it comes back to the front, it connects again, waiting at most 30 seconds, and reads once (ADR-0025, the owner 2026-12-05) | approved |
 
 ## 4.8 States
 
