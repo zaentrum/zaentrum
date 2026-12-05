@@ -101,7 +101,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `upgrade-addon` | — | — | `zaentrum-portal GET /api/portal/addon-charts/{name}`, `zaentrum-portal PATCH /api/portal/addon-charts/{name}`, `zaentrum-portal POST /api/portal/addon-charts/{name}/install` and 7 more | `values-path-length`, `addon-wait-timeout` |
 | `remove-addon` | — | — | `zaentrum-portal DELETE /api/portal/addons/{key}`, `zaentrum-portal DELETE /api/portal/addon-charts/{name}`, `addon remove` | — |
 | `see-addon-state` | — | — | `zaentrum-portal GET /api/portal/addons`, `zaentrum-portal GET /api/portal/addons/{key}`, `zaentrum-portal GET /api/portal/addon-charts/{name}` and 3 more | `parts-selector`, `operator-console-refresh` |
-| `check-addon-setup` | H.C17 | build, the rest later | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
+| `check-addon-setup` | H.C17, H.C22 | build | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
 | `add-slot-buttons` | 9.C7 | — | `zaentrum-portal GET /api/portal/slots/{slot}`, `chino-api GET /api/v1/extensions`, `zaentrum-portal POST /api/portal/addons` and 5 more | `slot-row`, `addon-role` |
 | `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
 | `notify-person` | — | — | `zaentrum-portal POST /api/portal/notices`, `zaentrum-portal POST /api/portal/me/notices` | `notification-title-length`, `notification-body-length`, `notification-post-rate`, `notification-retention`, `notifications-kept`, `addon-role` |
@@ -178,7 +178,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Have the platform verify itself, after each update or on request, and see its checks | admin | built | built | built | — |
 | Check an instance from outside: its certificate, routes, sign-in, image pulls, commands | operator | — | built | — | — |
 | Read a part's logs, credentials scrubbed, as they come or as a download | admin | built | built | — | — |
-| Watch the event bus: its topics, their consumers and the latest events | admin | built | partial | — | — |
+| Watch the event bus: its topics, their consumers and the latest events | admin | built | partial | — | [The event bus from a terminal](../portal/operations.md#the-event-bus-from-a-terminal) |
 | Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | [Mail and the database](../portal/operations.md#mail-and-the-database) |
 | Download a support bundle for a bug report, credentials scrubbed | admin | built | built | — | — |
 | Set up a fresh platform through a first-run checklist, and mark it done | admin | built | built | — | [First run](../portal/settings.md#first-run), [What an admin sees](../portal/home.md#what-an-admin-sees), [self hosting](../../docs/self-hosting.md) |
@@ -230,7 +230,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `verify-platform` | I.C10 | — | `zaentrum-portal POST /api/portal/operator/verify`, `zaentrum-portal GET /api/portal/operator`, `platform verify` and 2 more | `platform-wait-timeout`, `verification-switch`, `verification-account` |
 | `check-instance-outside` | — | — | `doctor` | — |
 | `read-logs` | — | — | `zaentrum-portal GET /api/portal/debug/pods`, `zaentrum-portal GET /api/portal/debug/logs`, `debug` and 1 more | `log-tail-lines`, `log-live-refresh` |
-| `watch-events` | — | later | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
+| `watch-events` | R.C26 | build | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
 | `browse-database` | R.C24 | build | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
 | `download-support-bundle` | — | — | `zaentrum-portal GET /api/portal/debug/support-bundle`, `debug bundle` | `bundle-timeout` |
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |

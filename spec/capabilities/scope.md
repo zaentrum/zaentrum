@@ -43,17 +43,17 @@ the targets, and the decision records the changes rest on.
 | Of the capabilities |  |
 |---|---|
 | Capabilities that are not built | 228 |
-| a numbered change builds them | 197 |
+| a numbered change builds them | 198 |
 | to be built, the change still to write | 0 |
-| left for later | 27 |
+| left for later | 26 |
 | left to an addon | 3 |
 | ruled out | 1 |
 | nothing says | 0 |
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 468 |
-| proposed | 5 |
+| Numbered changes | 470 |
+| proposed | 7 |
 | approved | 438 |
 | built | 24 |
 | verified | 0 |
@@ -61,9 +61,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 50 |
+| Rows of scope.csv | 48 |
 | proposed | 2 |
-| approved | 48 |
+| approved | 46 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -157,11 +157,9 @@ None.
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |
 | Start chino on a TV on the same network from a phone, playing as the person who sent it (what 14.C5, 14.C6, 14.C7, 14.C8, 14.C9 leave open) | `find-tv-app` | [Casting](./chino.md#casting) | Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised | approved |
 | Be told on the phone while the app is closed | `get-push-notification` | [Notifications](./chino.md#notifications) | a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own | approved |
-| See an addon's setup checklist and open where each section is configured (what H.C17 leave open) | `check-addon-setup` | [Addons](./portal.md#addons) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
 | Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | approved |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
 | See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now | approved |
-| Watch the event bus: its topics, their consumers and the latest events | `watch-events` | [Running the platform](./portal.md#running-the-platform) | the portal shows the bus; the CLI lists its events, and a live tail there can wait | approved |
 | Call the platform's APIs from a script with a token of one's own | `use-personal-token` | [Running the platform](./portal.md#running-the-platform) | needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser | approved |
 | Fill titles' details without a key of the admin's own | `enrich-without-own-key` | [The catalog](./catalog.md#the-catalog) | needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key | approved |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | `retire-list` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |

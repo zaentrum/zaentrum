@@ -319,7 +319,9 @@ These are the rules for the spaces:
   [settings and setup](./settings.md)), where **configure** leads into the
   addon's own console. The values stay in the addon
   ([ADR-0010](../../docs/adr/0010-addon-component-groups-and-setup.md)); an
-  addon without setup sections has no tile there (H.C17).
+  addon without setup sections has no tile there (H.C17). `zae addon status`
+  shows the same checklist, for an addon installed from a chart as for one
+  added by its address (H.C22).
 - **A product that isn't installed has no tile**, and nothing says it is
   coming. A tile that can't be opened isn't shown.
 - **No badge says who a tile is for**: only the people a tile is for see it.
@@ -536,6 +538,7 @@ or takes away something the portal has today.
 | H.C19 | Tiles for mail, alerts, backups and storage | Server | none: the four consoles do not exist | in the settings space's group platform, after operator: **mail**, **alerts**, **backups** and **storage**, each built with its page and with the words that page gives its tile ([running the platform](./operations.md), changes R.C3, R.C9, R.C15 and R.C21); shown to admins alone, as the group is | approved |
 | H.C20 | The registry from the CLI | CLI, Server | the apps, spaces, tiles with who sees them and slot rows are kept in the registry's console alone; each addon's notices are counted at `GET /api/portal/notices`, which nothing shows; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal apps`, `spaces`, `tiles` and `slots`, each with `add`, `set` and `remove`, and `zae portal notices`, in its capability descriptor of version 2 ([running the platform](./operations.md), R.C23); `GET /api/portal/tiles` takes `space` (ADR-0025, the owner 2026-12-05) | approved |
 | H.C21 | The design system 0.6.0, one copy for the shell and its consoles | Web, Docs | 0.5.0, a copy kept in the portal's code (H.C1); the federation shares `react` and `react-dom` alone, so a console the shell hosts that brings 0.6.0 loads a second copy of the components and of their stylesheet into the page; the bar lacks 0.6.0's fix for the user menu at 200 % text on a phone | 0.6.0, the version with the app layout and the side navigation an app's views are in; the shell shares it with every console it hosts as one copy, a singleton of the federation as `react` is, and links its stylesheet once, so a hosted console takes the design system from the shell and brings none of its own; every part this page calls the design system's is that version's component; [hosted consoles](../../docs/extending/console.md) names it among the shared dependencies and says that a console's `console.css` leaves the design system's styles out | approved |
+| H.C22 | An addon's setup from the CLI | CLI | `zae addon status` shows an addon added by its address with its setup sections and the state of each, and one installed from a chart without them | `zae addon status <name>` shows a chart addon's setup as an address addon's: the sections its manifest declares, as portal-api lists them for settings → addons, each with the state the addon answers at its setup path, asked through the portal's app proxy with the admin's sign-in, and “unknown” where it doesn't answer; an addon that declares none says so; `zae addon` stays compiled into the CLI (section Spaces; [running the platform](./operations.md#commands-from-a-terminal); ADR-0025) | proposed |
 
 ## States
 

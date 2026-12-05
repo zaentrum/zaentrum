@@ -138,11 +138,11 @@ model, each reference, change and id resolved, written by the same program.
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 153 | 139 | 3 | 11 | 147 | 15 |
-| [the portal](./portal.md) | 64 | 46 | 7 | 11 | 44 | 17 |
+| [the portal](./portal.md) | 64 | 47 | 7 | 10 | 45 | 17 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 33 | 13 | 9 | 31 | 14 |
 | [the platform](./platform.md) | 37 | 20 | 15 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 312 | 240 | 38 | 34 | 250 | 57 |
+| all | 312 | 241 | 38 | 33 | 251 | 57 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -157,7 +157,7 @@ model, each reference, change and id resolved, written by the same program.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 468 | 450 | 18 | 5 | 438 | 24 | 0 |
+| 470 | 452 | 18 | 7 | 438 | 24 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

@@ -1392,6 +1392,16 @@ each for its reason:
 | `zae machine` ([installing and updating](../platform/install.md), I.C9; R.C19) | it runs on the machine itself, through the container: before there is an instance, and while it is replaced |
 | `zae backup restore` (R.C18) | a restore stops portal-api, which declares every other command, and the identity provider: the command goes on while nothing answers, and says when the platform is back and whether its sign-in went with the restore; on the first run nobody has an account to sign in with |
 
+### The event bus from a terminal
+
+`zae debug events`, compiled in, lists what the portal's event tap has read,
+as the events page's table has it. With R.C26 it shows the rest of the page
+too: `--topics` prints the bus's topics with their consumers, as
+`GET /api/portal/debug/kafka/topology` answers them and the page shows them;
+and `--follow` reads the tap again every 4 seconds, as the page's live tail
+does, and prints only the events it hasn't printed, oldest first, until
+Ctrl-C.
+
 ### What a service declares
 
 The capability descriptor's version 2 says what an admin's command needs. A
@@ -1634,6 +1644,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
 | R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; `zae debug help` names `zae portal database` (ADR-0025, the owner 2026-12-05) | approved |
 | R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) | proposed |
+| R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) | proposed |
 
 ## States
 
