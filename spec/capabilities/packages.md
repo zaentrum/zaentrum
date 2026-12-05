@@ -897,7 +897,7 @@ Each service declares what an admin does as commands in its capability descripto
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server | approved |
+| [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server, Docs | approved |
 | [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | approved |
 | [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | approved |
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
