@@ -1690,8 +1690,11 @@ descriptor's, and `zae` knows none of them.
   through the app proxy for an addon, answered within 10 seconds. A 2xx
   answer passes; one that is `{"status": …, "detail": …}`, its status `ok`,
   `warn` or `fail`, says which, and its detail is printed after the check's
-  name. A check whose `role` the person lacks, and one answered 401 or 403, is
-  skipped. Any other answer, or none in time, fails.
+  name. A check whose `role` the person lacks is skipped, and says so; one
+  that names no `role` is anybody's who signs in. A check answered 401 or 403
+  for a person who has its role fails, as a sign-in that no longer reaches
+  the service is what the verification after an update is there to find. Any
+  other answer, or none in time, fails.
 - **A platform service's check counts as `zae doctor`'s own**: one that fails
   fails the run, and with it the platform's verification after an update. An
   addon's counts as a warning at most: it is printed, and never fails the run
@@ -2002,7 +2005,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | `--follow`, and the stream breaks | opens it again within 30 seconds, reads once, and goes on |
 | `--follow`, a row changed in place | printed again, as a row of its own, where its key holds what changed |
 | `zae doctor` without `--sign-in` | says how many checks the services declare, and runs none |
-| A declared check whose role the person lacks, or answered 401 or 403 | the check is skipped, and says so |
+| A declared check whose role the person lacks | the check is skipped, and says so |
+| A declared check answered 401 or 403 for a person who has its role | it fails: a platform service's fails the run, an addon's is a warning |
 
 ## Words
 
