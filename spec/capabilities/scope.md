@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 463 |
-| proposed | 0 |
+| Numbered changes | 468 |
+| proposed | 5 |
 | approved | 438 |
 | built | 24 |
 | verified | 0 |
@@ -61,8 +61,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 49 |
-| proposed | 1 |
+| Rows of scope.csv | 50 |
+| proposed | 2 |
 | approved | 48 |
 | Qualities | 23 |
 | with a target | 23 |
@@ -160,7 +160,7 @@ None.
 | See an addon's setup checklist and open where each section is configured (what H.C17 leave open) | `check-addon-setup` | [Addons](./portal.md#addons) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
 | Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | approved |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
-| See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time comes after the page of who is watching now | approved |
+| See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now | approved |
 | Watch the event bus: its topics, their consumers and the latest events | `watch-events` | [Running the platform](./portal.md#running-the-platform) | the portal shows the bus; the CLI lists its events, and a live tail there can wait | approved |
 | Call the platform's APIs from a script with a token of one's own | `use-personal-token` | [Running the platform](./portal.md#running-the-platform) | needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser | approved |
 | Fill titles' details without a key of the admin's own | `enrich-without-own-key` | [The catalog](./catalog.md#the-catalog) | needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key | approved |
@@ -212,6 +212,7 @@ None.
 | Find the servers on the home network without typing an address (what N.C12, 3.C14, 3.C15 leave open) | `find-server-on-network` | [Connecting and signing in](./chino.md#connecting-and-signing-in) | the Samsung TV: a web app there can't look for services on the network; it keeps the typed address and the recent ones | approved |
 | See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | approved |
 | See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | approved |
+| Choose the first administrator's name and password in the browser (what I.C9, I.C12, I.C13, I.C14 leave open) | `create-first-admin` | [Running the platform](./portal.md#running-the-platform) | in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows | proposed |
 | Update the operator itself, and the one-container install, from the portal or the CLI (what I.C15, I.C16, I.C17, I.C18, I.C19 leave open) | `update-operator` | [Running the platform](./portal.md#running-the-platform) | in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster | approved |
 | Back up the library's files along with the databases | `back-up-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the library's files are large and on storage with tools of its own; the platform backs up what only it can restore, and the documentation says what to copy | approved |
 <!-- end: out -->

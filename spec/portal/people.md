@@ -769,6 +769,17 @@ for each library's id and given empty for every library, `--downloads`,
 `--max-height` and `--max-streams`, each `none` for no limit; and `people`
 shows them in a column limits, as the page does.
 
+Who is watching, an account's code and a second factor (P.C18), each once
+the change it rests on is built:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal watching` | once P.C10 is built: the streams that are alive, newest first, as the page watching now has them: the stream's id, person, title, device, quality, since | `GET /api/portal/streams` |
+| `zae portal watching stop <id>` | once P.C10 is built: ends a stream, with the admin's name, as **stop** does; asks first | `DELETE /api/portal/streams/{id}` |
+| `zae portal people security <username>` | once P.C14 is built: whether a code is set and since when, and whether a second factor is on, as the security tab says them | `GET /api/portal/people/username:{username}`, its `security` |
+| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first | `DELETE /api/portal/people/username:{username}/lock` |
+| `zae portal people remove-second-factor <username>` | once P.C14 is built: removes the person's second factor, as **remove second factor** does; asks first | `DELETE /api/portal/people/username:{username}/second-factor` |
+
 ## Changes
 
 Every difference between the section As built and the target is one change in
@@ -800,6 +811,7 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | P.C15 | Sign-in and security: one address, one entry | Operator, Server, Portal | the identity provider's account page is on the public host and nothing leads to it; the platform's resource has no field for it; the portal's bar has no user menu | the platform's resource takes `spec.identity.accountUrl` for an outside identity provider; the chart gives chino-api `ACCOUNT_URL`, derived with the bundled one; `GET /api/config` answers `accountUrl`; the portal's user menu, which H.C2 builds, holds sign-in and security while there is an address (section Sign-in and security). chino's entry is 16.C22 | approved |
 | P.C16 | A new stream pass when the account changes | Web, Android TV | Android TV keeps one stream pass while the app runs and drops it only when an account is deleted; the web keeps it with the browser tab and not by account, also after a sign-out | both drop the pass when the account changes or signs out, and ask for a new one as the account now active, as the phone app does; so nobody's streams and pictures are served under another person's rights | built |
 | P.C17 | People from the CLI | CLI, Server | the people page alone lists people, adds one, makes an invite link, changes a name, a role, a rating cap or the switch, and deletes one; portal-api's routes also take an address and mail a link, which the page doesn't offer; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal people`, `people add`, `people invite`, `people set` and `people remove` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23); its people routes take `username:` and a username in the place of an account's id, and `GET /api/portal/people` takes `role` and `status`; an invite link printed once, with the dialog's sentences; the rights as flags of `people set` once P.C2 is built (ADR-0025, the owner 2026-12-05) | approved |
+| P.C18 | Who is watching, a code and a second factor from the CLI | CLI, Server | the page watching now and the security tab will be the portal's alone | section From a terminal: portal-api declares `zae portal watching`, `watching stop`, `people security`, `people clear-code` and `people remove-second-factor` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23), each once P.C10 or P.C14 is built, with the questions and words of the page and the tab (ADR-0025) | proposed |
 
 ## States
 

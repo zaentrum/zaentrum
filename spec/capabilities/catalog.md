@@ -16,7 +16,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 |---|---|---|---|---|---|
 | Scan the library for new, moved and missing files | admin | built | partial | built | [self hosting](../../docs/self-hosting.md), [extras](../../docs/extending/extras.md), [First run](../portal/settings.md#first-run), [catalog library](../catalog/library.md) |
 | Hand a file on disk to the catalog as a title, by its outside identity | addon | — | — | — | [ingest](../../docs/extending/ingest.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md) |
-| Add a trailer or other extra to a title, remove one, or package them again | admin | — | no | — | [extras](../../docs/extending/extras.md), [catalog console](../catalog/console.md) |
+| Add a trailer or other extra to a title, remove one, or package them again | admin | — | no | no | [extras](../../docs/extending/extras.md), [catalog console](../catalog/console.md) |
 | Set the metadata key the catalog looks titles up with | admin | built | built | built | [self hosting](../../docs/self-hosting.md), [First run](../portal/settings.md#first-run) |
 | Fill titles' texts, artwork, cast and crew and age ratings from a reference database | system | — | partial | no | [metadata](../../docs/library/metadata.md), [self hosting](../../docs/self-hosting.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Match a title by hand: search again by a corrected title, or pin its TMDB id | admin | — | built | no | [From a terminal](../catalog/console.md#from-a-terminal) |
@@ -29,15 +29,15 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Read what the library holds, by catalog id or by a title's outside identity | addon | — | — | — | [holdings](../../docs/extending/holdings.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md), [0003 catalog cqrs sole writer](../../docs/adr/0003-catalog-cqrs-sole-writer.md) |
 | Read a title's original or its subtitles straight from the catalog | system | — | — | — | — |
 | Add a folder that already holds films or shows to the library, from the console | admin | — | no | no | [Getting content in](../../docs/self-hosting.md#getting-content-in), [catalog library](../catalog/library.md) |
-| Keep several libraries, each with its own folders, kind and audience | admin | — | no | — | [catalog library](../catalog/library.md) |
+| Keep several libraries, each with its own folders, kind and audience | admin | — | no | no | [catalog library](../catalog/library.md) |
 | Take in new files by themselves, on a schedule or as they arrive | system | — | no | — | [catalog library](../catalog/library.md) |
 | Read a title's details and artwork from the files kept beside it | system | — | no | — | [catalog library](../catalog/library.md) |
 | Fill titles' details without a key of the admin's own | system | — | no | — | [First run](../../docs/self-hosting.md#first-run) |
-| Choose a title's poster and backdrop, or give it one's own | admin | — | no | — | [catalog console](../catalog/console.md) |
-| Put titles into a collection everyone sees | admin | — | no | — | [catalog library](../catalog/library.md) |
-| Add a subtitle file to a title from the console | admin | — | no | — | [catalog console](../catalog/console.md) |
-| List the titles enrichment could not match, and describe one by hand | admin | — | no | — | [catalog console](../catalog/console.md) |
-| Move a title into another library | admin | — | no | — | [catalog library](../catalog/library.md) |
+| Choose a title's poster and backdrop, or give it one's own | admin | — | no | no | [catalog console](../catalog/console.md) |
+| Put titles into a collection everyone sees | admin | — | no | no | [catalog library](../catalog/library.md) |
+| Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
+| List the titles enrichment could not match, and describe one by hand | admin | — | no | no | [catalog console](../catalog/console.md) |
+| Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: Never on a schedule: a scan runs when started. The console lists the last 25 scans, not the files a scan passed over
 - Hand a file on disk to the catalog as a title, by its outside identity: In-cluster only; idempotent on the path. A title the library holds already is refused (409), never relinked
@@ -64,7 +64,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 |---|---|---|---|---|
 | `scan-library` | L.C6, K.C21, K.C22 | build | `katalog-manager mutation triggerScan`, `katalog-manager query scanJobs`, `katalog-manager query scanJob` and 2 more | `extras-scan`, `step-timeouts`, `scan-report-limit`, `episodes-per-file`, `catalog-events` |
 | `hand-over-file` | — | — | `katalog-manager POST /api/ingest` | `episodes-per-file` |
-| `manage-extras` | K.C17, K.C18 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 2 more | `removed-extra-grace`, `extras-scan` |
+| `manage-extras` | K.C17, K.C18, K.C31 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 2 more | `removed-extra-grace`, `extras-scan` |
 | `set-metadata-key` | — | — | `katalog-manager mutation setSecretSetting`, `katalog-manager mutation clearSecretSetting`, `zaentrum-portal POST /api/portal/setup/metadata` and 1 more | `metadata-key`, `key-check-timeout` |
 | `enrich-titles` | 12.C10, K.C28 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
 | `match-title` | K.C8, K.C9, K.C28 | build | `katalog-manager mutation identify` | — |
@@ -77,15 +77,15 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `read-library-holdings` | — | — | `katalog-api ANY /api/v1`, `katalog-api GET /api/v1/holdings` | `holdings-page-size` |
 | `read-originals-directly` | — | — | `katalog-manager GET /api/play/{itemId}`, `katalog-manager GET /api/subtitles/items/{itemId}`, `katalog-manager GET /api/subtitles/{subId}` | — |
 | `add-library-folder` | L.C4, L.C5, L.C18, L.C19, K.C20 | build | — | — |
-| `keep-several-libraries` | L.C1, L.C2, L.C3, K.C3, K.C4, K.C20, K.C21, P.C5 | build | — | — |
+| `keep-several-libraries` | L.C1, L.C2, L.C3, K.C3, K.C4, K.C20, K.C21, P.C5, L.C18, K.C32 | build | — | — |
 | `scan-by-itself` | L.C7, L.C8, K.C20, K.C21 | build | — | — |
 | `read-local-metadata` | L.C9, L.C10, L.C11 | build | — | — |
 | `enrich-without-own-key` | — | later | — | — |
-| `choose-artwork` | K.C10, K.C11 | build | — | — |
-| `curate-collections` | L.C12, L.C13, K.C10, K.C19 | build | — | — |
-| `add-own-subtitle` | K.C15, K.C16 | build | — | — |
-| `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9 | build | — | — |
-| `move-title-library` | L.C3, K.C7 | build | — | — |
+| `choose-artwork` | K.C10, K.C11, K.C31 | build | — | — |
+| `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | — | — |
+| `add-own-subtitle` | K.C15, K.C16, K.C31 | build | — | — |
+| `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | — | — |
+| `move-title-library` | L.C3, K.C7, K.C32 | build | — | — |
 
 ## The library and its originals
 
@@ -96,7 +96,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Retire an original once its package is verified and lacks nothing the spec keeps | system | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md) |
 | Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
-| Hold a title's originals so that none is retired | admin | — | no | — | — | — |
+| Hold a title's originals so that none is retired | admin | — | no | no | — | — |
 | Decide whether an original another file replaced may go when it gives up more | admin | — | no | — | — | — |
 | Give a title another file and keep its id, history, ratings and progress | addon | — | — | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Encode queued titles again at a set pace and in set hours | system | — | partial | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
@@ -131,7 +131,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `retire-originals` | K.C13 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
 | `verify-versions` | K.C12, K.C13 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |
-| `hold-originals` | K.C13 | build | `katalog-manager mutation holdOriginal` | — |
+| `hold-originals` | K.C13, K.C31 | build | `katalog-manager mutation holdOriginal` | — |
 | `decide-superseded` | — | later | `katalog-manager query supersededOriginals`, `katalog-manager mutation decideSupersededOriginal` | `superseded-accept`, `superseded-delay`, `retire-rate` |
 | `replace-title-file` | — | — | `katalog-manager mutation replaceSource`, `katalog-manager query replaceSourceDone` | `replace-clients`, `superseded-delay`, `superseded-accept`, `superseded-grace`, `library-layout` |
 | `reencode-queue` | K.C29 | build, the rest later | `katalog-manager POST /api/library/reencode`, `katalog-manager GET /api/library/reencode`, `katalog-manager mutation clearReencodeQueue` and 1 more | `reencode-rate`, `reencode-inflight`, `reencode-window`, `retry-interval` |

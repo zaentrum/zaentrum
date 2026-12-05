@@ -152,12 +152,12 @@ model, each reference, change and id resolved, written by the same program.
 | Samsung TV | 43 | 30 | 56 | 182 | 1 |
 | Portal | 38 | 16 | 40 | 218 | 0 |
 | Catalog console | 14 | 12 | 28 | 258 | 0 |
-| CLI | 22 | 5 | 65 | 220 | 0 |
+| CLI | 22 | 5 | 77 | 208 | 0 |
 | Resource | 33 | 4 | 9 | 266 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 463 | 446 | 17 | 0 | 438 | 24 | 0 |
+| 468 | 450 | 18 | 5 | 438 | 24 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

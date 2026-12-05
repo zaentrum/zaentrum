@@ -125,12 +125,12 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | Limit how many streams a person plays at once | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See who is watching what right now, and stop a stream | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
-| See what was watched over time: by title, by person, by device | admin | — | — | — | — | no | — | — |
+| See what was watched over time: by title, by person, by device | admin | — | — | — | — | no | no | — |
 | Send a person a mail: an invite, a reset link, a notice | system | — | — | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Bring people, their watch history and their lists from another media server | admin | — | — | — | — | no | no | — |
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
-| Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
-| Remove a person's second factor when they lost it | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
+| Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
+| Remove a person's second factor when they lost it | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | no | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
@@ -154,15 +154,15 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `change-person` | P.C2, P.C3, P.C14, P.C17 | build | `zaentrum-portal PATCH /api/portal/people/{id}` | `user-role`, `person-name-length` |
 | `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17, P.C17 | build | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
 | `delete-person` | P.C17 | build | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` | `admin-subjects` |
-| `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16 | build | — | — |
-| `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16 | build | — | — |
-| `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12 | build | — | — |
+| `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16, P.C17 | build | — | — |
+| `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16, P.C17 | build | — | — |
+| `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12, P.C18 | build | — | — |
 | `see-watch-statistics` | — | later | — | — |
 | `mail-person` | R.C1, R.C2, R.C3, R.C4, R.C5, R.C22 | build | — | — |
 | `import-people-and-history` | — | an addon's | — | — |
 | `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
-| `clear-account-code` | P.C14 | build | — | — |
-| `remove-second-factor` | P.C14 | build | — | — |
+| `clear-account-code` | P.C14, P.C18 | build | — | — |
+| `remove-second-factor` | P.C14, P.C18 | build | — | — |
 | `set-person-address` | R.C4, P.C17 | build | — | — |
 
 ## Running the platform
@@ -191,7 +191,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
 | Name the mail server the platform sends through, and test it | admin | partial | no | partial | [portal operations](../portal/operations.md), [Mail and the database](../portal/operations.md#mail-and-the-database) |
-| See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | — | partial | [portal operations](../portal/operations.md) |
+| See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | no | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
 | Refuse an update whose image the project did not sign | system | — | no | — | [platform install](../platform/install.md) |
@@ -238,12 +238,12 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `report-health` | — | — | `* GET /healthz`, `* GET /readyz`, `* GET /metrics` and 4 more | — |
 | `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | build | — | — |
 | `see-storage-use` | R.C7, R.C18, R.C20, R.C21 | build | — | — |
-| `create-first-admin` | I.C9, I.C12, I.C13, I.C14 | build | — | — |
+| `create-first-admin` | I.C9, I.C12, I.C13, I.C14 | build, the rest ruled out | — | — |
 | `update-operator` | I.C15, I.C16, I.C17, I.C18, I.C19 | build, the rest ruled out | — | — |
 | `use-personal-token` | — | later | — | — |
 | `send-webhooks` | — | an addon's | — | — |
 | `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
-| `review-alerts` | R.C6, R.C8, R.C9 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
+| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
 | `measure-volumes` | R.C7 | — | — | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |

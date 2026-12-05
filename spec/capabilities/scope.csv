@@ -8,7 +8,7 @@ get-push-notification,later,approved,"a push to a phone needs keys of the app's 
 check-addon-setup,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
 count-addon-notifications,later,approved,the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications
 browse-addons,later,approved,there are too few addons for a list; one is added by its address or its chart's
-see-watch-statistics,later,approved,the apps send how playback went and the server counts it; a page over time comes after the page of who is watching now
+see-watch-statistics,later,approved,"the apps send how playback went and the server counts it; a page over time, and its command, come after the page of who is watching now"
 watch-events,later,approved,"the portal shows the bus; the CLI lists its events, and a live tail there can wait"
 use-personal-token,later,approved,needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser
 enrich-without-own-key,later,approved,"needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key"
@@ -48,3 +48,4 @@ rebuild-catalog-from-library,later,approved,the records the files carry leave ou
 match-catalog-to-library,later,approved,it follows the rebuild of the catalog from the library's files
 see-genre-rows,out,approved,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
 see-analyzed-parts,out,approved,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
+create-first-admin,out,proposed,"in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows"

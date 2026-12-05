@@ -106,6 +106,19 @@ Every repository's workflow runs its build and its tests on every pull request
 and on the main branch. A repository without a test gets one that at least
 builds it and starts it.
 
+The specification's own check holds its model together on every pull request
+([capabilities](../capabilities/README.md#what-is-checked)). It also says
+where a face lacks what its kind offers
+([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)),
+as it says today where the code offers what no capability claims: it fails
+where a capability is `built` or `partial` on one face of its kind and `no`
+on another, the viewer apps one kind and the portal, the catalog console and
+the CLI the other, unless one of the capability's numbered changes names that
+face or a row of scope.csv answers for it; and where an admin's capability
+that the portal or the catalog console has, `built`, `partial` or `no`, is
+`—` on the CLI without such a row. Its report names the capability, the face
+that has it and the face that lacks it.
+
 What never belongs in a public repository is checked, not only read for. One
 check, kept in the organisation's shared repository, runs in every repository's
 workflow on every pull request and on the main branch. It reads every tracked
@@ -171,6 +184,7 @@ library format, which are published contracts already.
 | T.C5 | The typefaces in the apps' own bundles | Web, Samsung TV, Portal, Catalog console | each loads its two typefaces from a public font service in its page's head | the section What the apps call: the font files are in each app's bundle and its page asks no other host for them; [what the apps send](../../docs/releases.md#what-the-apps-send) no longer names a font service | approved |
 | T.C6 | The addon interfaces, each with a version | Docs | the pages under extending describe the interfaces; none has a version, and nothing says what may change | Recommended: the section What an addon builds on: one table in [extending](../../docs/extending/README.md) with each interface's name, version and whether it is settled; for a settled one the three rules (a breaking change takes a new version, the version before is served one further release, the notes announce it a release ahead); the other choice is to promise nothing until version 1 of the platform | approved |
 | T.C7 | The neutrality check in every repository | Images | seven repositories check it in their own workflows, each with its own copy of the rules, two of them reading only some kinds of file; nineteen have no check, while [architecture](../../docs/architecture.md) says the boundary is enforced by CI | the section Changing it: one check in the organisation's shared repository, called by every repository's workflow on every pull request and on the main branch; every tracked text file, hidden ones included, read for other media products, download tools and the vocabulary of acquiring content, and for nothing of any one installation; a repository's exceptions named in its own workflow, each with its reason; a log that names file, line and rule, never the text; the check's own test cases run with it | built |
+| T.C8 | The capabilities check reports what a face lacks | Docs | the check fails on a route, an operation, a screen or a command no capability claims, and says nothing of a face that lacks what another of its kind has | the section Changing it: `scripts/capabilities.py --check` fails on a capability built or partial on one face of its kind and `no` on another, where none of its numbered changes names that face in its Where and scope.csv has no row for it, and on an admin's capability the portal or the catalog console has and the CLI's `—` without a row; the report names the capability and both faces; [capabilities](../capabilities/README.md) lists the two in What is checked (ADR-0025, part 5) | proposed |
 
 ## States
 

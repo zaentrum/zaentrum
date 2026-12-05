@@ -1116,6 +1116,53 @@ The settings:
 | `zae catalog keys set <key>` | sets one of the four keys, `tmdb.api_key`, `omdb.api_key`, `fanart.api_key` or `fanart.client_key`, its value a secret input, never shown again; asks first | `setSecretSetting` |
 | `zae catalog keys clear <key>` | clears a key; asks first | `clearSecretSetting` |
 
+A title's pages, from its matches to its extras (K.C31), each where a change
+of this chapter is built, or today where the operation is there already:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
+| `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
+| `zae catalog edit <id>` | once K.C6 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with a line for each field that changes | the write of the section A title's fields, and `setMinAgeOverride` |
+| `zae catalog artwork <id>` | once K.C10 is built: for the poster and the backdrop, the picture in use and the other choices, each with its id, its source and its size | the choices of the section Pictures |
+| `zae catalog artwork use <id> <kind> <choice>` | once K.C10 is built: makes a choice the title's poster or backdrop, kept by hand | `setPicture` |
+| `zae catalog artwork upload <id> <kind> <file>` | once K.C10 is built: a JPEG or a PNG of 25 MB or less becomes the title's poster or backdrop, kept by hand | `POST /api/manage/artwork/{itemId}/{kind}` |
+| `zae catalog artwork reset <id> <kind>` | once K.C10 is built: the picture is again the one the title's sources give; asks first | `clearPicture` |
+| `zae catalog files <id>` | what the library holds of the title, as the tab files has it: whether it is held, its originals and its versions with their states, and once K.C12 is built a verification that failed | `item`, its `library` |
+| `zae catalog hold <id>` | holds the title's originals, so that the catalog never deletes them by itself | `holdOriginal`, `hold` true |
+| `zae catalog unhold <id>` | lets the title's originals go as the settings say; asks first | `holdOriginal`, `hold` false |
+| `zae catalog subtitles <id>` | once K.C15 is built: the title's subtitles, its own first: id, language, kind, format, from, added | `GET /api/manage/library/items/{itemId}/subtitles` |
+| `zae catalog subtitles add <id> <file>` | once K.C15 is built: adds a `.srt` or `.vtt` file of 5 MB or less, in UTF-8, as the tab subtitles does: `--language`, a language tag, `--format`, `srt` or `vtt`, and `--forced` or `--sdh` for the two other kinds | the attach route, its `content` the file's text and its origin `manual` |
+| `zae catalog subtitles remove <id> <subtitle>` | once K.C15 is built: removes a subtitle that was added; asks first | the route that removes one attached |
+| `zae catalog extras <id>` | the title's extras that are not removed: id, title, kind, language, season, state, its last error | `item`, its `extras` |
+| `zae catalog extras add <id> <path>` | takes a file that lies on the storage the platform mounts in as an extra of the title: `--kind`, `--title`, `--language`, `--season`. Once K.C17 is built, `zae catalog extras sources [<path>]` lists one level of the folders an extra can be taken in from | `addExtra`; `extraSources` |
+| `zae catalog extras remove <extra>` | removes an extra; asks first | `removeExtra` |
+| `zae catalog extras package <extra>`, `extras package-all <id>` | packages an extra, or every extra of the title, again | `packageExtra`, `packageExtras` |
+
+Collections, libraries and scans (K.C32), each once the change of
+[the library](./library.md) it rests on is built. Listing the libraries and
+adding a folder are `zae library list` and `zae library add-folder`, as L.C18
+has them:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog collections` | once L.C12 is built: the collections, 50 at a time with the count of all: id, name, titles, made by, changed; `--search`, `--by`, `--sort` and `--descending` | `collections` |
+| `zae catalog collection <id>` | once L.C12 is built: a collection, its description, who made it, and its titles in order | `collection` |
+| `zae catalog collections add <name>`, `collections set <id>` | once L.C12 is built: a collection with `--name` and `--description`; `set` asks first | `createCollection`, `updateCollection` |
+| `zae catalog collections remove <id>` | once L.C12 is built: deletes the collection, its titles staying; asks first | `deleteCollection` |
+| `zae catalog collections add-titles <id> <title>…`, `collections remove-title <id> <title>`, `collections move <id> <title> <position>` | once L.C12 is built: puts titles at the end of its order, takes one out, or moves one to a place, 1 for the first | `addToCollection`, `removeFromCollection`, `moveInCollection` |
+| `zae catalog collections hand-back <id>` | once L.C12 is built: the catalog sets the collection's name, description and titles again; asks first | `releaseCollection` |
+| `zae catalog libraries add <name>` | once L.C3 is built: a library with `--kind`, `movies` or `shows`, `--id`, `--scans`, `watch`, `schedule` or `manual`, and `--every`, its interval; asks first | `createLibrary` |
+| `zae catalog libraries set <id>` | once L.C3 is built: changes what it is given of `--name`, `--scans` and `--every`; asks first | `updateLibrary` |
+| `zae catalog libraries remove <id>` | once L.C3 is built: deletes the library, its titles moved with `--move-titles-to` to another of its kind; asks for the library's id to be typed | `deleteLibrary` |
+| `zae catalog libraries remove-folder <id> <folder>` | once L.C5 is built: the catalog stops looking in the folder; its titles stay; asks first | `removeLibraryFolder` |
+| `zae catalog folders [<volume> [<path>]]` | once L.C5 is built: one level of the folders the platform mounts, each with whether a library given with `--for-library` would take it, and why not | `folderChoices` |
+| `zae catalog move <title>… --library <id>` | once L.C3 is built: moves movies and series into another library of their kind; asks first | `moveTitles` |
+| `zae catalog scan [<library>…]` | once L.C6 is built: a full scan of the libraries named, or of every library; a library being scanned answers with its running scan | `scanLibraries` |
+| `zae catalog scans` | once L.C6 is built: the scans, the newest first, 50 at a time: id, when, library, started by, state, added, changed, gone, passed over, took; `--library`, `--by`, `--state`, `--changes`, `--sort` and `--descending` | `scans` |
+| `zae catalog scans files <scan>` | once L.C6 is built: a scan's files, 50 at a time: file, what happened, the scan's sentence for it, title; `--show` and `--search` | `scanFiles` |
+| `zae catalog scans csv <scan>` | once L.C6 is built: writes the scan's files as CSV, with `--show` and `--search`, to `--output` | `GET /api/manage/scans/{id}/files.csv` |
+
 ## The design system's parts, and the console's own
 
 The lists, forms, dialogs, banners, toasts, empty states and statuses of this
@@ -1214,6 +1261,8 @@ that is the owner's, or takes away something the console has today.
 | K.C28 | A title from the CLI | CLI, Server | the console alone lists titles, shows a title and a person, matches, edits, removes, enriches, checks, packages and re-encodes a title and sets a track's language; katalog-manager declares no command, and `zae` has none of it | section From a terminal, The titles: katalog-manager declares `zae catalog titles`, `title`, `person`, `match`, `edit`, `unlock`, `remove`, `track-language`, `enrich`, `check`, `package` and `reencode`, each a GraphQL operation the console calls, in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23) (ADR-0025, the owner 2026-12-05) | approved |
 | K.C29 | Rules, processing and activity from the CLI | CLI, Server | the views rules, processing and activity alone show the titles that break a rule, check again, save the report, queue titles to be processed again, show the re-encode queue, the steps and the failed ones, retry them, and follow the pipeline; `zae` has none of it | section From a terminal, Rules, processing and activity: katalog-manager declares `zae catalog rules`, `rules check`, `rules csv`, `rework`, `rework matching`, `reencode-queue`, `processing`, `failed`, `retry`, `retry all` and `activity` in its capability descriptor of version 2 (R.C23), the report written whole to a file and the activity followed on the catalog's stream (ADR-0025, the owner 2026-12-05) | approved |
 | K.C30 | The catalog's settings from the CLI | CLI, Server | the view settings alone sets the four keys and the stored settings; `zae setup metadata` sets one key, the reference database's | section From a terminal, The settings: katalog-manager declares `zae catalog settings`, `settings add`, `settings set`, `settings remove`, `keys set` and `keys clear` in its capability descriptor of version 2 (R.C23), a key a secret input; once K.C23 is built the settings by name, `settings reset`, and no `settings add` (ADR-0025, the owner 2026-12-05) | approved |
+| K.C31 | A title's pages from the CLI | CLI, Server | the console's tabs alone will show a title's matches, fields, pictures, files, subtitles and extras, and change them; katalog-manager's `holdOriginal`, `addExtra`, `removeExtra`, `packageExtra` and `packageExtras` are reached through the API alone | section From a terminal, A title's pages: katalog-manager declares `zae catalog matches`, `describe`, `artwork`, `artwork use`, `artwork upload`, `artwork reset`, `files`, `hold`, `unhold`, `subtitles`, `subtitles add`, `subtitles remove`, `extras`, `extras add`, `extras remove`, `extras package` and `extras package-all` in its capability descriptor of version 2 (R.C23), and `edit` keeps fields by hand one by one; each once the change of this chapter it rests on is built, `files`, `hold`, `unhold` and the extras' today (ADR-0025) | proposed |
+| K.C32 | Collections, libraries and scans from the CLI | CLI, Server | the views collections, libraries and scans will be the console's alone; `zae library` lists the libraries and adds a folder (L.C18) | section From a terminal, Collections, libraries and scans: katalog-manager declares `zae catalog collections`, `collection`, `collections add`, `set`, `remove`, `add-titles`, `remove-title`, `move` and `hand-back`, `libraries add`, `set`, `remove` and `remove-folder`, `folders`, `move`, `scan`, `scans`, `scans files` and `scans csv` in its capability descriptor of version 2 (R.C23), each once the change of [the library](./library.md) it rests on is built (ADR-0025) | proposed |
 
 ## States
 

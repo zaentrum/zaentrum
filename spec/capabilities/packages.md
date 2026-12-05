@@ -69,7 +69,8 @@ flowchart LR
   p_open_product["What an open product owes"]
   p_descriptor_v2["The capability descriptor's version 2"]
   p_admin_commands["Everything an admin does, also from a terminal"]
-  p_running_commands["Backups and storage, also from a terminal"]
+  p_running_commands["Backups, storage and alerts, also from a terminal"]
+  p_parity["What a face lacks"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -141,6 +142,7 @@ flowchart LR
   p_descriptor_v2 --> p_admin_commands
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
+  p_groundwork --> p_parity
 ```
 <!-- end: order -->
 
@@ -182,8 +184,9 @@ flowchart LR
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
-| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 7 | 0 | 7 | 0 | 0 |
-| 37 | [Backups and storage, also from a terminal](#backups-and-storage-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 1 | 0 | 1 | 0 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 3 | 7 | 0 | 0 |
+| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 1 | 1 | 0 | 0 |
+| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -896,14 +899,26 @@ Each service declares what an admin does as commands in its capability descripto
 | [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | approved |
 | [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | approved |
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
+| [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | proposed |
+| [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | proposed |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
+| [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | proposed |
 | [R.C24](../portal/operations.md#changes) | Mail and the database from the CLI | CLI, Server | approved |
 
-## Backups and storage, also from a terminal
+## Backups, storage and alerts, also from a terminal
 
-portal-api declares the backups and storage as commands of zae on the descriptor's version 2; a restore stays compiled into zae, as it goes on while the platform is down (ADR-0025). After: [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+portal-api declares the backups, storage and alerts as commands of zae on the descriptor's version 2; a restore stays compiled into zae, as it goes on while the platform is down (ADR-0025). After: [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
+| [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | proposed |
+
+## What a face lacks
+
+The capabilities check fails where a face lacks what another of its kind has and nothing says why, and where the CLI is said not to be meant for what an admin does in a console (ADR-0025). After: [Groundwork in every repository](#groundwork-in-every-repository).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | proposed |
 <!-- end: by-package -->

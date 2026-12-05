@@ -806,6 +806,15 @@ operator does not run the platform, the answer has `available` false with the
 and where the cluster does not know alert settings it writes nothing and says
 so, as **save** on the mail page does.
 
+Once R.C8 is built, portal-api declares them as commands of `zae` too
+([commands from a terminal](#commands-from-a-terminal), R.C25):
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal alerts` | what is watched, with each threshold and what the status says now, and the alerts of the last 90 days, the active ones first: id, state, title, started, ended, mail | `GET /api/portal/alerts` |
+| `zae portal alerts set` | changes the thresholds it is given, `--part-not-ready-minutes`, `--volume-full-percent`, `--certificate-days` and `--backup-age-days`, and `--mail`, `--mail=false` for no alert mail; asks first | `PATCH /api/portal/alerts/settings` |
+| `zae portal alerts read <id>`, `alerts read-all` | marks one alert, or all, seen by the admin who asks, as the bell does | `POST /api/portal/alerts/{id}/read`, `POST /api/portal/alerts/read-all` |
+
 ### What a one-machine install sees
 
 On one machine every claim is a folder of one disk. The measuring jobs then
@@ -1366,8 +1375,8 @@ too ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
 `zae` doesn't learn these commands one by one: each service with an admin's
 actions declares them in its capability descriptor, as an addon does
 ([the CLI](../../docs/extending/cli.md)), and `zae` runs what the instance
-declares. portal-api declares the registry, people, mail, backups, storage
-and the database, named `portal`; katalog-manager the catalog's titles, rules, processing and
+declares. portal-api declares the registry, people, mail, alerts, backups,
+storage and the database, named `portal`; katalog-manager the catalog's titles, rules, processing and
 settings, named `catalog`. An addon's commands come and go with the addon.
 
 What has to run where no instance answers for it stays compiled into `zae`,
@@ -1424,7 +1433,9 @@ that holds a GraphQL query.
 - **A path's placeholder `{name}`** is filled with the value, escaped as one
   segment of a path.
 - **A `file` input** is sent as the body itself, with the media type its name's
-  ending says; a command has one at most, and then no `body`.
+  ending says, where the command has no `body`; a command has one at most.
+  Where it has a `body`, `"{name}"` stands for the file's text, read as UTF-8,
+  as a string: `zae catalog subtitles add` sends a subtitle's text so.
 - **`"{plan.<path>}"`** is the value at that path of the plan's answer, as the
   question showed it: `zae catalog rework matching` sends back the count and
   the fingerprint of the titles it asked about, so that nothing is queued when
@@ -1622,6 +1633,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | approved |
 | R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; `zae debug help` names `zae portal database` (ADR-0025, the owner 2026-12-05) | approved |
+| R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) | proposed |
 
 ## States
 
