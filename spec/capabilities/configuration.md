@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 219 |
+| keep | 220 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -62,7 +62,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Whether downloads wait for Wi-Fi `download-wifi-only`, for `download-titles` | person | app | phone on (on, off) | keep |
 | Whether the server offers downloads to the phone app `downloads-switch`, for `download-titles`, `manage-downloads`, `play-downloads-offline` | operator | env | on (on, off) | setting |
 | How many warm-ups chino-stream runs at once for zap and the next episode `zap-warm-slots`, for `zap-through-titles`, `play-next-episode` | operator | env | 2 (a number) | keep |
-| Whether a person with an age cap sees titles that have no age rating `unrated-for-capped`, for `limit-to-age-cap`, `cap-person-rating` | admin | catalog | — (on, off) | — |
+| Whether a person with an age cap sees titles that have no age rating `unrated-for-capped`, for `limit-to-age-cap`, `cap-person-rating` | admin | catalog | hide (show, hide (any other value hides)) | keep |
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
 - `audio-language`: 16.C18: Original first everywhere; Original plays the file's default track, as the catalog keeps no original language
@@ -75,6 +75,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `download-wifi-only`: the Android app only; downloads never wait for a charger
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it
 - `zap-warm-slots`: a pool apart from the titles playing, so a warm-up never takes their slot; the operator's resource doesn't set it
+- `unrated-for-capped`: katalog-api and katalog-manager read it at most every 30 s; unset or unreadable, unrated titles stay hidden from a capped person
 <!-- end: choices-chino -->
 
 ## Choices: the portal
@@ -145,7 +146,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Whether each new version is verified in full once, ahead of its retirement `verify-new`, for `verify-versions` | admin | catalog | on (on, off) | keep |
 | How long a version a newer one replaced stays before it is removed `superseded-grace`, for `process-again`, `package-title`, `replace-title-file` | admin | catalog | 24 h (a duration) | keep |
 | How long a replaced title's new master is complete before its old original is retired `superseded-delay`, for `decide-superseded`, `replace-title-file` | admin | catalog | 7 d (a duration; 0 none) | keep |
-| What a replaced original may give up against its title's master before an admin decides `superseded-accept`, for `decide-superseded`, `replace-title-file` | admin | catalog | maxAudioChannels, surround, losslessAudio, objectAudio, stereo3d (names of the deletion gate, by commas or spaces; none) | keep |
+| What a replaced original may give up against its title's master before an admin decides `superseded-accept`, for `decide-superseded`, `replace-title-file` | admin | catalog | surround, maxAudioChannels, losslessAudio, objectAudio, dolbyVision, stereo3d (some of those names, by commas or spaces; none (a name beyond them is refused when set)) | keep |
 | The addons that may give a title another file and have its old original go `replace-clients`, for `replace-title-file` | admin | catalog | none (OIDC client ids of addons' service accounts) | keep |
 | How many queued titles the sweep sends to be encoded again a pass `reencode-rate`, for `reencode-queue` | admin | catalog | 4 a pass (a number; 0 sends none) | keep |
 | How many queued titles may be sent and not done at once `reencode-inflight`, for `reencode-queue` | admin | catalog | 4 (a number) | keep |
@@ -172,7 +173,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How many originals the captions backfill hands out an hour `captions-backfill-rate`, for `read-closed-captions` | admin | catalog | 600 an hour (a number; 0 none) | keep |
 | How long an original handed out to be read is the worker's before it counts as lost `captions-backfill-lease`, for `read-closed-captions` | admin | catalog | 10 min (a duration) | keep |
 | Whether an analyzer asks the catalog for originals to read for closed captions (the catalog still decides whether it hands any out) `captions-backfill-reader`, for `read-closed-captions` | operator | env | true (true, false) | keep |
-| How long the read of one original may take as a whole before it counts as not answering `captions-read-timeout`, for `read-closed-captions` | operator | env | 1800 s (seconds) | keep |
+| How long the read of one original may take as a whole before it counts as not answering `captions-read-timeout`, for `read-closed-captions` | operator | env | 1800 s (seconds, 5 to 3600) | keep |
 | The countries whose certifications rate a title by age, in the order asked `ratings-countries`, for `enrich-titles`, `edit-title` | admin | catalog | CH, DE, US (country codes, ISO 3166-1) | keep |
 | The languages whose audio and subtitle tracks the apps list; others are packaged hidden `shown-languages`, for `package-title`, `check-compliance`, `make-subtitles` | admin | catalog | none: every track listed (a list of language codes) | keep |
 | Whether a title whose every track is in a hidden language lists them all `keep-single-language`, for `package-title` | admin | catalog | on (on, off) | keep |
@@ -225,7 +226,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `originals-policy`: A list of originals to retire leaves it as it is
 - `trash-grace`: The space is freed only when it leaves the trash
 - `superseded-delay`: So that a wrong file given in its place can be taken back; the trash's grace follows
-- `superseded-accept`: The inventory's value column holds a parse slip; this is the code's default
+- `superseded-accept`: The code's default. maxAudioChannels is given up only while the master keeps a stereo track, dolbyVision only while it keeps the HDR
 - `replace-clients`: An addon not named is refused, whatever its role
 - `reencode-window`: Local time, where the backfills' windows are UTC
 - `retire-list-mode`: The inventory's value column holds a parse slip; dry-run is the code's default
