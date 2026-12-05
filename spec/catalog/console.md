@@ -167,16 +167,20 @@ name on a phone; every view has an address of its own under the app's
 address. Tabs are left for the parts of one thing, a title's page and a scan's
 page.
 
-| App | View | Address | Is |
-|---|---|---|---|
-| catalog | **titles** | the app's own | the list of today, as the section Titles sets it out |
-| catalog | **collections** | `collections` | new |
-| catalog admin | **scans** | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
-| catalog admin | **activity** | `activity` | as built |
-| catalog admin | **processing** | `processing` | as built, its name in lowercase |
-| catalog admin | **rules** | `rules` | as built |
-| catalog admin | **libraries** | `libraries` | new |
-| catalog admin | **settings** | `settings` | the form of the section Settings |
+| App | View | Icon | Address | Is |
+|---|---|---|---|---|
+| catalog | **titles** | `film` | the app's own | the list of today, as the section Titles sets it out |
+| catalog | **collections** | `layers` | `collections` | new |
+| catalog admin | **scans** | `folder-search` | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
+| catalog admin | **activity** | `activity` | `activity` | as built |
+| catalog admin | **processing** | `workflow` | `processing` | as built, its name in lowercase |
+| catalog admin | **rules** | `list-checks` | `rules` | as built |
+| catalog admin | **libraries** | `folders` | `libraries` | new |
+| catalog admin | **settings** | `settings` | `settings` | the form of the section Settings |
+
+Each view's icon is named as the design system's set of line icons names it;
+the side navigation shows it beside the view's name, and alone where the list
+is shrunk.
 
 - **The order** is the table's, in the groups of the design system's
   [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
@@ -209,7 +213,27 @@ page.
   ([the home page](../portal/home.md), change H.C2): zaentrum, which leads to
   the portal's home page, the app's name, the search, the bell and the avatar
   with its user menu. The badge with the account's name, the button sign out
-  and the lockup whose cursor blinks go.
+  and the lockup whose cursor blinks go. The console is a page of its own,
+  hosted in no shell, so it gives the bar what the shell gives it inside the
+  portal, from portal-api, with the admin's own sign-in:
+  - **The search**, “search apps…”, finds the tiles the admin may open, in
+    `GET /api/portal/launchpad`, read when the console opens: a short list
+    under the field, the apps first, as the portal's search does while an app
+    is open (H.C11), and a result opens its tile as the registry says. A
+    title is found with the view titles' own search, not in the bar.
+  - **The bell** counts the admin's unread notices, from
+    `GET /api/portal/me/notices`, read when the console opens and every 60
+    seconds, as the portal's bell does. Pressing it opens the same panel the
+    portal's shell draws, drawn by the console from the same answer, where a
+    notice is marked read with `POST /api/portal/me/notices/{id}/read` and
+    all of them with `POST /api/portal/me/notices/read-all`; once R.C9 is
+    built, the admin's alerts stand above the notices, as in the portal's
+    bell.
+  - **The user menu** holds what the portal's holds (H.C2, P.C15), its
+    **settings** opening the portal's settings space,
+    `/portal/spaces/settings`.
+  - Where portal-api doesn't answer, the search says that nothing was found,
+    the bell shows no count, and the console works on.
 
 ## Lists
 
@@ -1232,7 +1256,7 @@ that is the owner's, or takes away something the console has today.
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | K.C1 | The design system 0.6.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.6.0, the version the portal and the consoles it hosts take ([the home page](../portal/home.md), change H.C21), with the app layout and the side navigation an app's views are in; every part this chapter calls the design system's is that version's component, in every view: the rules view's own banner, toasts, empty states, selection toolbar and sortable table give way to the package's (section The design system's parts, and the console's own) | approved |
-| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin scans, activity, processing and rules in work, libraries and settings in setup; the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2); signing in keeps the address; the other choice is one app with all eight views in one navigation | approved |
+| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all eight views in one navigation | approved |
 | K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title and the original title, five orders, 1 to 200 rows after a cursor, and the count of all that match | approved |
 | K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | approved |
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
@@ -1316,6 +1340,7 @@ built keeps its words.
 | The apps | the headings “catalog” · “catalog admin” · under them “Every title and its files” · “Scans, processing and rules” · in the top bar “/ catalog” · “/ catalog admin” |
 | The side navigation of catalog | the group “work”: “titles” · “collections” |
 | The side navigation of catalog admin | the group “work”: “scans” · “activity” · “processing” · “rules” · the group “setup”: “libraries” · “settings” |
+| The top bar | the search “search apps…”, its results and the bell's words as [the home page](../portal/home.md#words) and the portal's bell have them · where portal-api doesn't answer, under the search “Can't reach the portal.” |
 | The window's title | “titles · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “scans · catalog admin · zaentrum” |
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
 | titles, the filter bar | “search titles” · “type” · “all” · “movie” · “series” · “episode” · “album” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |
