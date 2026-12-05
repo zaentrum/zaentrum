@@ -33,6 +33,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | Give addons a VPN their pods reach the internet through | operator | no | no | built | — |
 | Provide the platform's secrets yourself instead of generated ones | operator | no | no | built | [operator](../../docs/operator.md), [self hosting](../../docs/self-hosting.md), [reference demo](../../docs/reference-demo.md) |
 | Install the whole platform on one machine as a single container | operator | — | — | built | [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [Appliance](../../docs/prerequisites.md#appliance), [0006 operator owned runtime](../../docs/adr/0006-operator-owned-runtime.md) |
+| Get the CLI for one's own computer, checked against the release it comes from | operator | — | built | — | [What a release publishes](../../docs/releases.md#what-a-release-publishes) |
 | Reach it from the home's phones and TVs with no name or certificate of one's own | operator | no | no | no | [0008 single origin deployment profiles](../../docs/adr/0008-single-origin-deployment-profiles.md), [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [platform home](../platform/home.md) |
 | Reach it from outside the home with no router or DNS setup | operator | no | no | no | — |
 | Run the platform on an ARM machine | operator | — | — | no | [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [platform install](../platform/install.md) |
@@ -65,6 +66,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Give addons a VPN their pods reach the internet through: Pods labelled zaentrum.io/vpn reach only the cluster networks directly; addons get the proxy in their values. No platform pod uses it
 - Provide the platform's secrets yourself instead of generated ones: Off: the operator generates each Secret once and never rotates it; on: it makes, reads and reports none
 - Install the whole platform on one machine as a single container: a cluster of its own in one privileged container; amd64; answers on the machine it runs on alone
+- Get the CLI for one's own computer, checked against the release it comes from: install.sh takes the newest release's archive and checks its checksum; Linux, macOS, Windows on amd64 and arm64; or the zae image
 - Reach it from the home's phones and TVs with no name or certificate of one's own: sign-in needs https on every name but localhost, and the Android apps refuse plain http
 - Run the platform on an ARM machine: every image is built for amd64 alone
 - Encode on an Intel or AMD graphics chip: the encoders are NVIDIA's and the CPU's
@@ -95,6 +97,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `connect-vpn` | — | later | `Zaentrum.spec.vpn.proxy`, `Zaentrum.spec.vpn.clusterCIDRs` | `vpn-proxy`, `vpn-cluster-networks` |
 | `bring-own-secrets` | — | later | `Zaentrum.spec.secrets.external` | `external-secrets`, `service-tokens` |
 | `install-on-one-machine` | I.C9, I.C15 | — | — | — |
+| `get-cli` | — | — | `zae` | — |
 | `reach-on-home-network` | N.C1, N.C2, N.C3, N.C4, N.C5, N.C6, N.C7, N.C8, N.C9, N.C10, N.C11, N.C13, N.C14 | build | — | — |
 | `reach-from-outside` | — | an addon's | — | — |
 | `run-on-arm` | I.C1, I.C2, I.C3 | build | — | — |

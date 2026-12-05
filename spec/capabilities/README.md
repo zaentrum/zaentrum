@@ -140,20 +140,20 @@ model, each reference, change and id resolved, written by the same program.
 | [chino](./chino.md) | 153 | 138 | 3 | 12 | 146 | 15 |
 | [the portal](./portal.md) | 64 | 40 | 10 | 14 | 36 | 18 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 22 | 19 | 14 | 22 | 14 |
-| [the platform](./platform.md) | 36 | 19 | 15 | 2 | 26 | 11 |
+| [the platform](./platform.md) | 37 | 19 | 16 | 2 | 26 | 11 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 311 | 221 | 47 | 43 | 232 | 59 |
+| all | 312 | 221 | 48 | 43 | 232 | 59 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 87 | 20 | 22 | 182 | 0 |
-| Phone | 76 | 43 | 27 | 165 | 0 |
-| Android TV | 81 | 24 | 26 | 180 | 0 |
-| Samsung TV | 44 | 30 | 56 | 181 | 0 |
-| Portal | 38 | 16 | 40 | 217 | 0 |
-| Catalog console | 14 | 12 | 28 | 257 | 0 |
-| CLI | 21 | 5 | 48 | 237 | 0 |
-| Resource | 33 | 3 | 9 | 266 | 0 |
+| Web | 87 | 20 | 22 | 183 | 0 |
+| Phone | 76 | 43 | 27 | 166 | 0 |
+| Android TV | 81 | 24 | 26 | 181 | 0 |
+| Samsung TV | 44 | 30 | 56 | 182 | 0 |
+| Portal | 38 | 16 | 40 | 218 | 0 |
+| Catalog console | 14 | 12 | 28 | 258 | 0 |
+| CLI | 22 | 5 | 48 | 237 | 0 |
+| Resource | 33 | 3 | 9 | 267 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
@@ -182,7 +182,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 2 | 1 | 1 | 0 | 0 |
 | all | 61 | 9 | 29 | 22 | 0 | 1 |
 
-Nothing serves 59 of the 311 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 59 of the 312 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

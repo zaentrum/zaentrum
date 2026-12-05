@@ -98,7 +98,7 @@ flowchart TD
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
 | [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 5 partly, 5 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 4, 4 with a target, 4 approved |
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 1 there, 6 partly, 4 not there | 17 in 1 area, 8 served by nothing | 2, 2 with a target, 2 approved |
-| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 6 partly, 4 not there | 66 in 4 areas, 18 served by nothing | 5, 5 with a target, 5 approved |
+| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 6 partly, 4 not there | 67 in 4 areas, 18 served by nothing | 5, 5 with a target, 5 approved |
 | [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 5: 2 there, 1 partly, 2 not there | 12 in 1 area, 2 served by nothing | 1, 1 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 2 there, 1 partly, 1 not there | 5 in 1 area, 1 served by nothing | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
@@ -173,7 +173,7 @@ A household is several people: each signs in, sees what they may, and keeps a pl
 Somebody runs it: installs it, makes it reachable, keeps it up to date, backs it up, and learns when it fails. It needs: [Trust it](#trust-it). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels), [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Make it one's own](#make-it-ones-own).
 
 - **Expected of it:** [12 expectations](../capabilities/expectations.md#run-it-oneself): 2 there, 6 partly, 4 not there.
-- **Capabilities:** [The portal's home](../capabilities/portal.md#the-portals-home) (6), [Apps, spaces, tiles and extensions](../capabilities/portal.md#apps-spaces-tiles-and-extensions) (5), [Running the platform](../capabilities/portal.md#running-the-platform) (24), [Installing and configuring](../capabilities/platform.md#installing-and-configuring) (31).
+- **Capabilities:** [The portal's home](../capabilities/portal.md#the-portals-home) (6), [Apps, spaces, tiles and extensions](../capabilities/portal.md#apps-spaces-tiles-and-extensions) (5), [Running the platform](../capabilities/portal.md#running-the-platform) (24), [Installing and configuring](../capabilities/platform.md#installing-and-configuring) (32).
 - **Served by:** `zaentrum-portal`, `portal-api`, `chino-api`, `chino-stream`, `live-worker`, `katalog-api`, `katalog-manager`, `katalog-ingest`, `zaentrum-operator`, `zae`.
 
 | It has to | Quality | Measured by | Today | Target | Says so |

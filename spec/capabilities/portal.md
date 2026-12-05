@@ -81,14 +81,14 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | Look through the addons there are, and install one from the list | admin | — | — | — | — | no | no | — | — |
 | Build an addon on interfaces that say their version and how they change | addon | — | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 
-- Add an addon deployed elsewhere by its address, or refresh it after a redeploy: checked first: app, tiles, slot rows and CLI commands from its manifest; moving it to another address needs consent
+- Add an addon deployed elsewhere by its address, or refresh it after a redeploy: checked first: app, tiles, slots and CLI commands from its manifest; tiles into a space picked there or by --space; a move needs consent
 - Install an addon from its chart, after reviewing the operator's plan: planned suspended, installed once the plan is clean, registered from its primary Service when Ready; a committed resource works too
 - Upgrade an addon's chart or change its values, planned before anything applies: secret inputs are write-only, never shown again; putting a plan back restores chart and values, not secret inputs
 - Remove an addon and what the platform made for it, keeping its secrets if wanted: a chart addon's parts and data go with it; an address addon's containers keep running; its notifications go too
 - See each addon's parts and their state, its version and whether a refresh waits: a chart addon's phase, plan and running chart too; the operator console groups addon parts apart from the platform's
 - See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for an address addon only
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
-- Use the commands services and addons declare, from the CLI: zae discover, require and <service> <command> run an addon's; platform services declare none and aren't reached
+- Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run an addon's; no check is run; platform services declare none
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link
 - Count each addon's notifications, read and unread, never what they say: GET /api/portal/notices answers it; no screen or command shows it
 - Look through the addons there are, and install one from the list: an addon is added by its address or its chart's; there is no list
