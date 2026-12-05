@@ -25,7 +25,7 @@ cuts,watch,Choose between the cuts of a title,choose-cut,,,
 trailers-and-extras,watch,Trailers and extras,play-trailer ; manage-extras,,,
 every-subtitle,watch,Subtitles of every kind show,choose-subtitles ; show-pgs-subtitles ; show-vobsub-subtitles ; show-dvb-subtitles ; show-styled-subtitles,,,
 missing-subtitles,library,A title that lacks subtitles gets them,make-subtitles ; attach-subtitle ; add-own-subtitle,,,
-surround,watch,Surround sound where the room has it,play-surround,,,
+surround,watch,Surround sound where the room has it,play-surround,,,a 5.1 rendition only where an instance sets spec.pipeline.surroundAudio (off by default)
 as-the-original,library,Lossless sound and Dolby Vision as the original has them,,,0015,"The master is stereo, 5.1 where turned on, and HDR10; an instance may keep its originals"
 player-comforts,watch,"Skip the intro, set the speed, picture in picture, a still while seeking",skip-intro ; set-volume-speed ; play-in-background ; seek-title,,,
 offline,watch,Download to watch without a connection,download-titles ; play-downloads-offline,,,

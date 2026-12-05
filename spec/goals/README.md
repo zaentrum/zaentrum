@@ -93,14 +93,14 @@ flowchart TD
 <!-- generated: goals -->
 | Goal | Is | Needs | Expected of it | Capabilities | Qualities |
 |---|---|---|---|---|---|
-| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 1 there, 10 partly, 3 not there | 153 in 15 areas, 15 served by nothing | 6, 6 with a target, 6 approved |
+| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 10 partly, 3 not there, 1 not checked | 153 in 15 areas, 15 served by nothing | 6, 6 with a target, 6 approved |
 | [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 2: 2 not there | 2 in 1 area, 1 served by nothing | — |
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
-| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 5 partly, 5 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 4, 4 with a target, 4 approved |
+| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 6 partly, 4 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 4, 4 with a target, 4 approved |
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 1 there, 6 partly, 4 not there | 17 in 1 area, 8 served by nothing | 2, 2 with a target, 2 approved |
-| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 6 partly, 4 not there | 67 in 4 areas, 18 served by nothing | 6, 6 with a target, 6 approved |
+| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 1 there, 7 partly, 4 not there | 67 in 4 areas, 17 served by nothing | 6, 6 with a target, 6 approved |
 | [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 5: 2 there, 1 partly, 2 not there | 12 in 1 area, 2 served by nothing | 1, 1 with a target, 1 approved |
-| [Trust it](#trust-it) | what being open adds | — | 4: 2 there, 1 partly, 1 not there | 5 in 1 area, 1 served by nothing | 4, 4 with a target, 4 approved |
+| [Trust it](#trust-it) | what being open adds | — | 4: 3 there, 1 partly | 5 in 1 area | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
 
 <!-- generated: by-goal -->
@@ -108,7 +108,7 @@ flowchart TD
 
 A household watches the films and shows it owns, on every screen it has. It needs: [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself).
 
-- **Expected of it:** [14 expectations](../capabilities/expectations.md#watch-films-and-shows): 1 there, 10 partly, 3 not there.
+- **Expected of it:** [14 expectations](../capabilities/expectations.md#watch-films-and-shows): 10 partly, 3 not there, 1 not checked.
 - **Capabilities:** [Connecting and signing in](../capabilities/chino.md#connecting-and-signing-in) (20), [The frame](../capabilities/chino.md#the-frame) (10), [Home](../capabilities/chino.md#home) (11), [Movies and shows](../capabilities/chino.md#movies-and-shows) (11), [The title page](../capabilities/chino.md#the-title-page) (11), [People](../capabilities/chino.md#people) (2), [Watchlist and lists](../capabilities/chino.md#watchlist-and-lists) (12), [Search](../capabilities/chino.md#search) (7), [Zap](../capabilities/chino.md#zap) (9), [The player](../capabilities/chino.md#the-player) (24), [Subtitles](../capabilities/chino.md#subtitles) (9), [Downloads and offline](../capabilities/chino.md#downloads-and-offline) (5), [Casting](../capabilities/chino.md#casting) (6), [Notifications](../capabilities/chino.md#notifications) (5), [Settings and account](../capabilities/chino.md#settings-and-account) (11).
 - **Served by:** `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `portal-api`, `chino-api`, `chino-stream`, `katalog-api`.
 
@@ -145,7 +145,7 @@ No quality is stated for it yet.
 
 To watch or listen, the platform has to know what the household owns: take it in, describe it, and make it ready to play on every device. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
 
-- **Expected of it:** [12 expectations](../capabilities/expectations.md#keep-the-library): 1 there, 5 partly, 5 not there, 1 decided otherwise.
+- **Expected of it:** [12 expectations](../capabilities/expectations.md#keep-the-library): 1 there, 6 partly, 4 not there, 1 decided otherwise.
 - **Capabilities:** [The catalog](../capabilities/catalog.md#the-catalog) (24), [The library and its originals](../capabilities/catalog.md#the-library-and-its-originals) (16), [Preparing titles to play](../capabilities/catalog.md#preparing-titles-to-play) (15).
 - **Served by:** `zaentrum-portal`, `portal-api`, `katalog-manager-ui`, `chino-api`, `live-worker`, `katalog-api`, `katalog-manager`, `zae`.
 
@@ -173,7 +173,7 @@ A household is several people: each signs in, sees what they may, and keeps a pl
 
 Somebody runs it: installs it, makes it reachable, keeps it up to date, backs it up, and learns when it fails. It needs: [Trust it](#trust-it). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels), [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Make it one's own](#make-it-ones-own).
 
-- **Expected of it:** [12 expectations](../capabilities/expectations.md#run-it-oneself): 2 there, 6 partly, 4 not there.
+- **Expected of it:** [12 expectations](../capabilities/expectations.md#run-it-oneself): 1 there, 7 partly, 4 not there.
 - **Capabilities:** [The portal's home](../capabilities/portal.md#the-portals-home) (6), [Apps, spaces, tiles and extensions](../capabilities/portal.md#apps-spaces-tiles-and-extensions) (5), [Running the platform](../capabilities/portal.md#running-the-platform) (24), [Installing and configuring](../capabilities/platform.md#installing-and-configuring) (32).
 - **Served by:** `zaentrum-portal`, `portal-api`, `chino-api`, `chino-stream`, `live-worker`, `katalog-api`, `katalog-manager`, `katalog-ingest`, `zaentrum-operator`, `zae`.
 
@@ -202,9 +202,9 @@ The platform leaves things out on purpose; anyone adds them as an addon, without
 
 Anyone can see what it does, check it, change it, and count on it staying open. Needed by: [Run it oneself](#run-it-oneself).
 
-- **Expected of it:** [4 expectations](../capabilities/expectations.md#trust-it): 2 there, 1 partly, 1 not there.
+- **Expected of it:** [4 expectations](../capabilities/expectations.md#trust-it): 3 there, 1 partly.
 - **Capabilities:** [Releases one can trust](../capabilities/platform.md#releases-one-can-trust) (5).
-- **Served by:** `shared-files`.
+- **Served by:** `chino-web`, `zaentrum-portal`, `katalog-manager-ui`, `chino-api`, `chino-stream`, `live-worker`, `katalog-api`, `katalog-manager`, `katalog-ingest`, `analyzer`, `transcoder`, `packager`, `zaentrum-operator`, `zae`, `shared-files`.
 
 | It has to | Quality | Measured by | Today | Target | Says so |
 |---|---|---|---|---|---|

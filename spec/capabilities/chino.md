@@ -49,7 +49,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Find the servers on the home network without typing an address: every app asks for an address; nothing announces a server on the network
 - Get the app from the device's own store: Android on Google Play for internal testing only; iOS, Samsung and a public listing not yet
 - Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the security tab and the one sign-in entry are not built
-- Sign in with a second factor: left to the identity provider's console; no app or console of the platform offers it
+- Sign in with a second factor: no app or console offers or links to it; bundled identity's account page under /auth/realms lets one add an authenticator app, by default
 - Lock an account on a shared device behind a code: switching accounts asks for nothing, so a rating cap ends at the account chooser
 - Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; none knows a home address
 - Sign in on a page in one's own language: the sign-in pages are in English whatever the device or the app says
@@ -411,7 +411,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | Control the player with the keyboard or the remote's keys | person | built | — | built | partial | [11.3](../chino/playback.md#113-the-player-on-a-computer), [11.5](../chino/playback.md#115-the-player-on-a-tv) |
 | Choose the audio track a title plays in | person | built | built | built | built | [12.3](../chino/subtitles.md#123-the-panel-on-a-computer), [12.6](../chino/subtitles.md#126-the-audio-column), [11.14](../chino/playback.md#1114-the-audio-setting) |
 | Watch a title together from different places, in step | person | no | no | no | no | — |
-| Hear a title in surround where the device and the room play it | person | built | built | built | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
+| Hear a title in surround where the device and the room play it | person | ? | ? | ? | ? | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Keep a session for every stream: who plays what, on which device | system | — | — | — | — | [portal people](../portal/people.md) |
 
 - Play a movie or an episode: the package, or a version converted as it plays; Samsung has no top and no home; what a start shows differs per app
@@ -462,7 +462,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | `use-player-keys` | 11.C12, 11.C13 | build | — | `seek-step` |
 | `choose-audio` | 11.C2, 11.C4, 11.C30, 12.C1, 12.C10 | — | `chino-api GET /api/v1/items/{id}/play/info`, `chino-api GET /api/v1/items/{id}/play/audio/*`, `chino-stream GET /audio/*` and 2 more | `audio-language` |
 | `watch-together` | — | later | — | — |
-| `play-surround` | 11.C50, 11.C51 | — | — | `surround-audio` |
+| `play-surround` | 11.C50, 11.C51 | build | — | `surround-audio` |
 | `keep-play-sessions` | P.C7, P.C9, P.C12 | build | — | — |
 
 ## Subtitles
@@ -611,7 +611,7 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 - File a bug report by itself when the app crashes: iOS files none
 - Delete one's account and what the server keeps of it: offered on every server, also one that deletes none; the web asks to type DELETE; the TVs show a screen of their own
 - Use the apps and the consoles in one's own language: every app and console is in English alone
-- See the devices one is signed in on, and sign one out from afar: signing out is done on the device itself
+- See the devices one is signed in on, and sign one out from afar: no app or console offers or links to it; bundled identity's account page under /auth/realms lists and signs out sessions; else on the device
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

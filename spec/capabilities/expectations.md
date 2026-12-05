@@ -54,7 +54,7 @@ For the goal [Watch films and shows](../goals/README.md#watch-films-and-shows).
 | Choose between the cuts of a title | not there | later | [`choose-cut`](./chino.md#the-title-page) no | — |
 | Trailers and extras | partly | build | [`play-trailer`](./chino.md#the-title-page) built, [`manage-extras`](./catalog.md#the-catalog) partial | — |
 | Subtitles of every kind show | partly | build; later: `show-dvb-subtitles` | [`choose-subtitles`](./chino.md#subtitles) built, [`show-pgs-subtitles`](./chino.md#subtitles) partial, [`show-vobsub-subtitles`](./chino.md#subtitles) no, [`show-dvb-subtitles`](./chino.md#subtitles) no, [`show-styled-subtitles`](./chino.md#subtitles) no | — |
-| Surround sound where the room has it | there | — | [`play-surround`](./chino.md#the-player) built | — |
+| Surround sound where the room has it | not checked | build | [`play-surround`](./chino.md#the-player) not checked | a 5.1 rendition only where an instance sets spec.pipeline.surroundAudio (off by default) |
 | Skip the intro, set the speed, picture in picture, a still while seeking | partly | build | [`skip-intro`](./chino.md#the-player) built, [`set-volume-speed`](./chino.md#the-player) partial, [`play-in-background`](./chino.md#the-player) partial, [`seek-title`](./chino.md#the-player) partial | — |
 | Download to watch without a connection | partly | build | [`download-titles`](./chino.md#downloads-and-offline) partial, [`play-downloads-offline`](./chino.md#downloads-and-offline) partial | — |
 | Play on a TV from a phone or a computer | partly | build | [`cast-title`](./chino.md#casting) partial, [`control-cast`](./chino.md#casting) partial, [`find-tv-app`](./chino.md#casting) no | — |
@@ -95,7 +95,7 @@ For the goal [Keep the library](../goals/README.md#keep-the-library).
 | Collections everyone sees: a film series, a theme | not there | build | [`see-collections`](./chino.md#movies-and-shows) no, [`curate-collections`](./catalog.md#the-catalog) no | — |
 | Any file plays right away, whatever its format | there | — | [`play-title`](./chino.md#the-player) built, [`encode-while-playing`](./catalog.md#preparing-titles-to-play) built | — |
 | Get a title back as an ordinary file once its original is gone | not there | build | [`export-title`](./catalog.md#the-library-and-its-originals) no | Originals are kept unless an admin sets them to go once packaged |
-| See how much room the library takes and what is free | not there | build | [`see-storage-use`](./portal.md#running-the-platform) no | — |
+| See how much room the library takes and what is free | partly | build | [`see-storage-use`](./portal.md#running-the-platform) partial | — |
 | A title that lacks subtitles gets them | partly | build | [`make-subtitles`](./catalog.md#preparing-titles-to-play) partial, [`attach-subtitle`](./catalog.md#preparing-titles-to-play) built, [`add-own-subtitle`](./catalog.md#the-catalog) no | — |
 | Lossless sound and Dolby Vision as the original has them | decided otherwise | ruled out | [ADR-0015](../../docs/adr/0015-the-package-is-the-master.md) | The master is stereo, 5.1 where turned on, and HDR10; an instance may keep its originals |
 
@@ -123,7 +123,7 @@ For the goal [Run it oneself](../goals/README.md#run-it-oneself).
 
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
-| Install it on one machine with one command | there | — | [`install-on-one-machine`](./platform.md#installing-and-configuring) built, [`install-platform`](./platform.md#installing-and-configuring) built | — |
+| Install it on one machine with one command | partly | build | [`install-on-one-machine`](./platform.md#installing-and-configuring) partial, [`install-platform`](./platform.md#installing-and-configuring) built | — |
 | Run it on the machine a household has | partly | build | [`run-on-arm`](./platform.md#installing-and-configuring) no, [`encode-on-other-gpus`](./platform.md#installing-and-configuring) no, [`choose-encoder`](./platform.md#installing-and-configuring) partial | The documentation names no smallest machine |
 | Reach it from a phone or a TV at home right after installing | partly | build | [`reach-on-home-network`](./platform.md#installing-and-configuring) no, [`set-public-host`](./platform.md#installing-and-configuring) partial, [`provide-certificates`](./platform.md#installing-and-configuring) partial | Today with a name and an https certificate of one's own |
 | The apps find the server by themselves | not there | build | [`find-server-on-network`](./chino.md#connecting-and-signing-in) no | — |
@@ -155,7 +155,7 @@ For the goal [Trust it](../goals/README.md#trust-it).
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
 | Report a security hole in private | there | — | [`report-security-hole`](./platform.md#releases-one-can-trust) built | — |
-| Check where an image comes from and what it holds | not there | build | [`trace-image-to-source`](./platform.md#releases-one-can-trust) no | — |
+| Check where an image comes from and what it holds | there | — | [`trace-image-to-source`](./platform.md#releases-one-can-trust) built | — |
 | The apps send nothing to anyone but the server | partly | build | [`call-only-the-server`](./platform.md#releases-one-can-trust) partial | — |
 | Change it and have the change taken in | there | — | [`contribute-change`](./platform.md#releases-one-can-trust) built | — |
 <!-- end: expectations -->

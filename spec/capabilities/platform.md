@@ -32,7 +32,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | Choose the release channel, and whether its updates apply themselves | operator | built | built | built | [operator](../../docs/operator.md), [updating](../../docs/updating.md), [releases](../../docs/releases.md) |
 | Give addons a VPN their pods reach the internet through | operator | no | no | built | — |
 | Provide the platform's secrets yourself instead of generated ones | operator | no | no | built | [operator](../../docs/operator.md), [self hosting](../../docs/self-hosting.md), [reference demo](../../docs/reference-demo.md) |
-| Install the whole platform on one machine as a single container | operator | — | — | built | [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [Appliance](../../docs/prerequisites.md#appliance), [0006 operator owned runtime](../../docs/adr/0006-operator-owned-runtime.md) |
+| Install the whole platform on one machine as a single container | operator | — | no | built | [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [Appliance](../../docs/prerequisites.md#appliance), [0006 operator owned runtime](../../docs/adr/0006-operator-owned-runtime.md) |
 | Get the CLI for one's own computer, checked against the release it comes from | operator | — | built | — | [What a release publishes](../../docs/releases.md#what-a-release-publishes) |
 | Reach it from the home's phones and TVs with no name or certificate of one's own | operator | no | no | no | [0008 single origin deployment profiles](../../docs/adr/0008-single-origin-deployment-profiles.md), [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [platform home](../platform/home.md) |
 | Reach it from outside the home with no router or DNS setup | operator | no | no | no | — |
@@ -65,7 +65,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Choose the release channel, and whether its updates apply themselves: stable: the newest release; edge: latest. manual reports status.availableUpdate; auto rolls to it
 - Give addons a VPN their pods reach the internet through: Pods labelled zaentrum.io/vpn reach only the cluster networks directly; addons get the proxy in their values. No platform pod uses it
 - Provide the platform's secrets yourself instead of generated ones: Off: the operator generates each Secret once and never rotates it; on: it makes, reads and reports none
-- Install the whole platform on one machine as a single container: a cluster of its own in one privileged container; amd64; answers on the machine it runs on alone
+- Install the whole platform on one machine as a single container: a cluster of its own in one privileged container; amd64; answers on the machine it runs on alone; zae machine install comes with I.C9
 - Get the CLI for one's own computer, checked against the release it comes from: install.sh takes the newest release's archive and checks its checksum; Linux, macOS, Windows on amd64 and arm64; or the zae image
 - Reach it from the home's phones and TVs with no name or certificate of one's own: sign-in needs https on every name but localhost, and the Android apps refuse plain http
 - Run the platform on an ARM machine: every image is built for amd64 alone
@@ -96,7 +96,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `choose-update-channel` | — | — | `Zaentrum.spec.channel`, `Zaentrum.spec.update.mode`, `zaentrum-portal PATCH /api/portal/operator` and 1 more | `release-channel`, `update-mode`, `releases-url`, `digest-pinning` |
 | `connect-vpn` | — | later | `Zaentrum.spec.vpn.proxy`, `Zaentrum.spec.vpn.clusterCIDRs` | `vpn-proxy`, `vpn-cluster-networks` |
 | `bring-own-secrets` | — | later | `Zaentrum.spec.secrets.external` | `external-secrets`, `service-tokens` |
-| `install-on-one-machine` | I.C9, I.C15 | — | — | — |
+| `install-on-one-machine` | I.C9, I.C15 | build | — | — |
 | `get-cli` | — | — | `zae` | — |
 | `reach-on-home-network` | N.C1, N.C2, N.C3, N.C4, N.C5, N.C6, N.C7, N.C8, N.C9, N.C10, N.C11, N.C13, N.C14 | build | — | — |
 | `reach-from-outside` | — | an addon's | — | — |
@@ -133,7 +133,7 @@ What an open product owes the people who run it, check it and build on it. Speci
 |---|---|---|---|---|
 | `report-security-hole` | T.C1 | — | `.github` | — |
 | `contribute-change` | T.C2, T.C3 | — | `.github` | — |
-| `trace-image-to-source` | T.C4 | build | — | — |
+| `trace-image-to-source` | T.C4 | — | `analyzer`, `chino-api`, `chino-stream` and 11 more | — |
 | `keep-code-neutral` | T.C7 | — | `.github` | — |
 | `call-only-the-server` | T.C5, 3.C13 | build | — | — |
 

@@ -185,7 +185,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Sign in with the CLI by a code in any browser, see who one is, sign out | operator | — | built | — | [cli](../../docs/extending/cli.md) |
 | Report each service's liveness, readiness and metrics, and the API's description | system | — | — | — | — |
 | Tell the admins when a part fails, a volume fills or a certificate nears its end | system | no | — | — | [portal operations](../portal/operations.md) |
-| See how much room the library, its packages and the databases take, and what is free | admin | no | no | — | [portal operations](../portal/operations.md) |
+| See how much room the library, its packages and the databases take, and what is free | admin | no | no | partial | [portal operations](../portal/operations.md) |
 | Choose the first administrator's name and password in the browser | admin | no | — | — | [First run](../../docs/self-hosting.md#first-run), [platform install](../platform/install.md) |
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
@@ -210,6 +210,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
 - Report each service's liveness, readiness and metrics, and the API's description: for probes and for what collects the metrics; portal-api's own /healthz and /actuator/health/* are not in the inventory
 - Tell the admins when a part fails, a volume fills or a certificate nears its end: the portal shows a part's state to whoever looks; nothing is sent
+- See how much room the library, its packages and the databases take, and what is free: status.storage holds each claim's size and free space and the bundled databases' sizes; what the library takes and the page come with R.C21
 - Choose the first administrator's name and password in the browser: the first sign-in is admin, with a one-time password read from a secret of the cluster
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
