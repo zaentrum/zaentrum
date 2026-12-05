@@ -18,9 +18,9 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Sign in on a TV with a code entered on a phone or a computer | person | — | — | built | partial | — | — | [3.4.3](../chino/start.md#343-on-a-tv) |
 | Stay signed in while the sign-in renews itself | system | built | built | built | partial | — | — | [3.4.4](../chino/start.md#344-on-the-web), [17.11](../chino/errors.md#1711-a-sign-in-that-expired) |
 | Come back to the page a link named, once signed in | person | partial | — | — | — | — | — | [3.4.4](../chino/start.md#344-on-the-web) |
-| Choose who's watching as the app starts on a shared device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
-| Switch to another account on this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
-| Add another account to this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
+| Choose who's watching as the app starts on a shared device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
+| Switch to another account on this device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
+| Add another account to this device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
 | Remove an account from this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Sign out of this server | person | built | built | no | built | — | — | [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server), [2.3](../chino/frame.md#23-the-frame-on-a-computer) |
 | Change to another server | person | — | built | built | partial | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright), [16.4.4](../chino/settings.md#1644-server), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
@@ -29,7 +29,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Get the app from the device's own store | person | — | partial | partial | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
 | Reset a forgotten password by oneself | person | partial | partial | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Sign in with a second factor | person | no | no | — | — | no | — | [First run](../../docs/self-hosting.md#first-run), [portal people](../portal/people.md) |
-| Lock an account on a shared device behind a code | person | — | no | no | no | — | — | [portal people](../portal/people.md) |
+| Lock an account on a shared device behind a code | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Refuse a server over plain http unless its address is a home address | system | no | partial | partial | no | no | no | [platform home](../platform/home.md) |
 | Sign in on a page in one's own language | person | no | no | no | no | — | — | [platform home](../platform/home.md) |
 
@@ -62,9 +62,9 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
-| `choose-account-at-start` | 3.C4, 3.C10, 3.C11 | build | — | — |
-| `switch-account` | 3.C11, 16.C12, 16.C13 | build | — | — |
-| `add-account` | 3.C10, 3.C11 | build | — | — |
+| `choose-account-at-start` | 3.C4, 3.C10, 3.C11, 3.C19 | build | — | — |
+| `switch-account` | 3.C11, 16.C12, 16.C13, 3.C19 | build | — | — |
+| `add-account` | 3.C10, 3.C11, 3.C19 | build | — | — |
 | `remove-account` | 3.C10, 16.C14 | build | — | — |
 | `sign-out` | 2.C1, 16.C12, 16.C13, 16.C14 | build | — | — |
 | `change-server` | 16.C6, 16.C14 | build | `chino-api GET /api/config` | — |
@@ -73,7 +73,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `get-app-from-store` | 3.C18 | build | — | — |
 | `reset-own-password` | R.C1, R.C5, P.C14, P.C15 | build | — | — |
 | `use-second-factor` | P.C14, P.C15, 16.C22 | build | — | — |
-| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21 | build | — | — |
+| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19 | build | — | — |
 | `refuse-plain-http-elsewhere` | N.C3, N.C4, N.C5, N.C7, N.C8, N.C9, N.C10 | build | — | — |
 | `sign-in-in-own-language` | N.C15, 16.C23 | build | — | — |
 

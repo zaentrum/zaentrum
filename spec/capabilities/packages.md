@@ -146,7 +146,7 @@ flowchart LR
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
-| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
+| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 0 | 14 | 0 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 22 | 0 | 22 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
@@ -275,6 +275,7 @@ Adding a server, signing in, who's watching. After: [The frame, and the design s
 | [3.C11](../chino/start.md#37-changes) | Samsung TV: who's watching | Samsung TV | approved |
 | [3.C12](../chino/start.md#37-changes) | The avatar's look | Web, Phone app, Android TV, Samsung TV | approved |
 | [3.C13](../chino/start.md#37-changes) | No picture in the avatar | Web, Phone app, Android TV | approved |
+| [3.C19](../chino/start.md#37-changes) | Web: several accounts, after the code | Web | approved |
 
 ## Home
 
