@@ -718,7 +718,7 @@ Images for both processors, encoders for Intel and AMD chips, the smallest machi
 | [I.C16](../platform/install.md#changes) | The updater | CLI | approved |
 | [I.C17](../platform/install.md#changes) | The update request and the updater's report | Server, Operator | approved |
 | [I.C18](../platform/install.md#changes) | Updates on the operator console of one machine | Portal, CLI | approved |
-| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal | approved |
+| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | approved |
 | [I.C20](../platform/install.md#changes) | The database mode single goes | Operator, Docs | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [I.C22](../platform/install.md#changes) | The documentation names every field of spec.pipeline | Docs | approved |

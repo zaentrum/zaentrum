@@ -123,7 +123,7 @@ Approving the change takes the recommendation.
 | [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
-| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal | approved |
+| [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C18](../catalog/console.md#changes) | extras | Catalog console | approved |
