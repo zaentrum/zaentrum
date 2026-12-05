@@ -423,7 +423,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Skip intros and recaps by themselves on episodes watched in a row: the web skips the intro only; the phone app's player reads no setting; the TVs skip on every episode, the first too, and credits
 - Go on to the next episode with up next: phone: up next only with auto-play on, without the name; Android TV: a note without buttons; Samsung: no card
 - Go to the previous or the next episode from the player: Android TV shows both on every episode, doing nothing at a season's ends; Samsung has next episode only
-- Choose the picture's quality, or Auto: the phone app has no Auto; Samsung's Auto doesn't name the quality playing; the apps reload the stream on a pick
+- Choose the picture's quality, or Auto: Android's phone app has no Auto; iOS's and Samsung's Auto don't name the quality playing; the apps reload the stream on a pick
 - Keep a title playing when the stream falters, stepping down and saying why: iOS gives up at the first error; Android TV doesn't ask again after a long pause; Samsung: only its engine's own recovery
 - Set the volume and the playback speed in the player: Android TV: the volume is one focus stop, up and down 5 % a press; Samsung has neither
 - Fit the picture without its baked-in black bars, or fill the screen: Android: a pinch fills any title; iOS and the TVs fit the whole frame, as the spec has it
