@@ -1539,11 +1539,20 @@ class Arch:
                     published[t].append(x)
                 elif x['kind'] == 'consumes' and t != '*':
                     consumed[t].append(x)
+        # a component whose note says it is a scaffold: the chart wires it, and its code
+        # does none of what the wires are for
+        def scaffold(k):
+            return re.search(r'(?:^|\. )A scaffold\b', self.comp[k]['note']) is not None
         for t, xs in sorted(published.items()):
             if not any(fnmatch.fnmatchcase(t, c) or fnmatch.fnmatchcase(c, t) for c in consumed):
-                who = sorted({x['from'] for x in xs})
-                out.append({'kind': 'unread topic', 'about': who, 'what': f'{" and ".join(who)} publishes {t}, and no component consumes it',
-                            'via': [i for x in xs for i in split(x['via'])]})
+                for k in sorted({x['from'] for x in xs if scaffold(x['from'])}):
+                    out.append({'kind': 'wired, unused', 'about': [k],
+                                'what': f'{k} is wired to publish {t}, and publishes nothing: it is a scaffold',
+                                'via': [i for x in xs if x['from'] == k for i in split(x['via'])]})
+                who = sorted({x['from'] for x in xs if not scaffold(x['from'])})
+                if who:
+                    out.append({'kind': 'unread topic', 'about': who, 'what': f'{" and ".join(who)} publishes {t}, and no component consumes it',
+                                'via': [i for x in xs if x['from'] in who for i in split(x['via'])]})
         for t, xs in sorted(consumed.items()):
             if not any(fnmatch.fnmatchcase(t, p) or fnmatch.fnmatchcase(p, t) for p in published):
                 who = sorted({x['from'] for x in xs})

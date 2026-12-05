@@ -44,9 +44,9 @@ katalog-manager,kafka,consumes,catalog.item.discovered,wire:zaentrum-operator:ka
 katalog-manager,keycloak,signs in,,wire:zaentrum-operator:katalog-manager-api SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI;env:katalog-manager:OIDC_ISSUER;env:katalog-manager:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,
 katalog-manager,metadata-service,calls,metadata,wire:zaentrum-operator:katalog-manager-api TMDB_API_KEY;env:katalog-manager:TMDB_API_KEY,With a key
 katalog-manager,chapters-service,calls,chapter names,env:katalog-manager:CHAPTERSDB_BASE_URL,Off in the chart
-katalog-ingest,katalog-api,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_API_URL;env:katalog-ingest:KATALOG_API_URL,
-katalog-ingest,katalog-manager,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_MANAGER_API_URL;env:katalog-ingest:KATALOG_MANAGER_API_URL,
-katalog-ingest,kafka,publishes,processing.task.*,wire:zaentrum-operator:katalog-ingest KAFKA_BROKERS;env:katalog-ingest:KAFKA_BROKERS,On a fixed cadence
+katalog-ingest,katalog-api,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_API_URL;env:katalog-ingest:KATALOG_API_URL,Wired by the chart only: the scaffold's client is a stub and sends no request
+katalog-ingest,katalog-manager,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_MANAGER_API_URL;env:katalog-ingest:KATALOG_MANAGER_API_URL,Wired by the chart only: the scaffold's client is a stub and sends no request
+katalog-ingest,kafka,publishes,processing.task.*,wire:zaentrum-operator:katalog-ingest KAFKA_BROKERS;env:katalog-ingest:KAFKA_BROKERS,Wired by the chart only: the scaffold's producer is a no-op and publishes nothing
 analyzer,kafka,consumes,catalog.item.enriched,wire:zaentrum-operator:analyzer CONSUME_TOPIC;wire:zaentrum-operator:analyzer KAFKA_BROKERS;env:analyzer:CONSUME_TOPIC;env:analyzer:KAFKA_BROKERS,
 analyzer,kafka,publishes,catalog.item.analyzed,wire:zaentrum-operator:analyzer PRODUCE_TOPIC;env:analyzer:PRODUCE_TOPIC,
 analyzer,katalog-manager,calls,claims and results,wire:zaentrum-operator:analyzer KATALOG_API_URL;env:analyzer:KATALOG_API_URL,

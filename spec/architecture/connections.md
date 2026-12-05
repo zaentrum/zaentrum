@@ -41,8 +41,8 @@ events on the bus, and the stores. Each is a row of
 | `chino-stream` | calls | `live-worker` | — | As far as LIVE_WORKER_MODE says: off, shadow or on |
 | `chino-stream` | signs in | `keycloak` | — | — |
 | `katalog-api` | signs in | `keycloak` | — | — |
-| `katalog-ingest` | calls | `katalog-api` | — | — |
-| `katalog-ingest` | calls | `katalog-manager` | — | — |
+| `katalog-ingest` | calls | `katalog-api` | — | Wired by the chart only: the scaffold's client is a stub and sends no request |
+| `katalog-ingest` | calls | `katalog-manager` | — | Wired by the chart only: the scaffold's client is a stub and sends no request |
 | `katalog-manager` | calls | `chapters-service` | chapter names | Off in the chart |
 | `katalog-manager` | calls | `metadata-service` | metadata | With a key |
 | `katalog-manager` | signs in | `keycloak` | — | — |

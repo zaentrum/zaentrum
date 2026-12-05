@@ -206,7 +206,7 @@ a change to the code, to a decision, or to the model.
 |---|---|---|---|
 | two writers | `katalog-manager`, `demo-seed`, `postgres` | the database katalog is written by katalog-manager and demo-seed (the reference demo's); each database is one service's | `katalog-manager-api SPRING_DATASOURCE_URL`, `DATABASE_URL` and 2 more |
 | unconnected | `valkey` | valkey runs, and no component connects to it | `valkey` |
-| unread topic | `katalog-ingest` | katalog-ingest publishes processing.task.*, and no component consumes it | `katalog-ingest KAFKA_BROKERS`, `KAFKA_BROKERS` |
+| wired, unused | `katalog-ingest` | katalog-ingest is wired to publish processing.task.*, and publishes nothing: it is a scaffold | `katalog-ingest KAFKA_BROKERS`, `KAFKA_BROKERS` |
 | named for another | `chino-api`, `katalog-manager` | chino-api's ARTWORK_BASE_URL is named for artwork (retired), and leads to katalog-manager | `chino-api ARTWORK_BASE_URL` |
 | named for another | `chino-api`, `katalog-manager` | chino-api's ANALYZER_BASE_URL is named for analyzer, and leads to katalog-manager | `ANALYZER_BASE_URL` |
 | named for another | `analyzer`, `katalog-manager` | analyzer's KATALOG_API_URL is named for katalog-api, and leads to katalog-manager | `analyzer KATALOG_API_URL` |

@@ -57,7 +57,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `katalog-ingest` | the ingest scheduler | worker | runs | [katalog-ingest](https://github.com/zaentrum/katalog-ingest) | `katalog-ingest` | 2 | 3 | — |
 
 - `katalog-manager`: Runs as katalog-manager-api, the name of the service it replaced
-- `katalog-ingest`: With features.pipeline
+- `katalog-ingest`: With features.pipeline. A scaffold: its tick, its two clients and its producer are stubs, so it reads, writes and publishes nothing
 
 ## The pipeline
 

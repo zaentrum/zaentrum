@@ -15,7 +15,7 @@ live-worker,warm GPU workers for the renditions made while playing,chino,service
 notifications,push to the apps,chino,service,idle,notifications,,A scaffold: built once the phone apps take pushes
 katalog-api,the catalog's read side,catalog,service,runs,katalog-api,workload:zaentrum-operator:katalog-api,
 katalog-manager,"the catalog's only writer: scan, ingest, enrichment, the management API",catalog,service,runs,katalog-manager,workload:zaentrum-operator:katalog-manager-api,"Runs as katalog-manager-api, the name of the service it replaced"
-katalog-ingest,the ingest scheduler,catalog,worker,runs,katalog-ingest,workload:zaentrum-operator:katalog-ingest,With features.pipeline
+katalog-ingest,the ingest scheduler,catalog,worker,runs,katalog-ingest,workload:zaentrum-operator:katalog-ingest,"With features.pipeline. A scaffold: its tick, its two clients and its producer are stubs, so it reads, writes and publishes nothing"
 analyzer,"analysis: intro and credits, chapters, the picture area",pipeline,worker,runs,analyzer,workload:zaentrum-operator:analyzer,With features.pipeline
 transcoder,the transcode to the package's rules,pipeline,worker,runs,transcoder,workload:zaentrum-operator:transcoder,With features.pipeline
 packager,HLS and CMAF packaging,pipeline,worker,runs,packager,workload:zaentrum-operator:packager,With features.pipeline
