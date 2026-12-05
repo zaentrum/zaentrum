@@ -91,7 +91,7 @@ For the goal [Keep the library](../goals/README.md#keep-the-library).
 | New files appear by themselves | partly | build | [`scan-by-itself`](./catalog.md#the-catalog) no, [`scan-library`](./catalog.md#the-catalog) partial | — |
 | Titles get their details with no account elsewhere | partly | build; later: `enrich-without-own-key` | [`enrich-without-own-key`](./catalog.md#the-catalog) no, [`enrich-titles`](./catalog.md#the-catalog) partial, [`set-metadata-key`](./catalog.md#the-catalog) built | — |
 | Details and artwork kept beside the files are used | not there | build | [`read-local-metadata`](./catalog.md#the-catalog) no | — |
-| Correct a title's match, details and artwork by hand | partly | build | [`match-title`](./catalog.md#the-catalog) built, [`edit-title`](./catalog.md#the-catalog) partial, [`choose-artwork`](./catalog.md#the-catalog) no | — |
+| Correct a title's match, details and artwork by hand | partly | build | [`match-title`](./catalog.md#the-catalog) partial, [`edit-title`](./catalog.md#the-catalog) partial, [`choose-artwork`](./catalog.md#the-catalog) no | — |
 | Collections everyone sees: a film series, a theme | not there | build | [`see-collections`](./chino.md#movies-and-shows) no, [`curate-collections`](./catalog.md#the-catalog) no | — |
 | Any file plays right away, whatever its format | there | — | [`play-title`](./chino.md#the-player) built, [`encode-while-playing`](./catalog.md#preparing-titles-to-play) built | — |
 | Get a title back as an ordinary file once its original is gone | not there | build | [`export-title`](./catalog.md#the-library-and-its-originals) no | Originals are kept unless an admin sets them to go once packaged |

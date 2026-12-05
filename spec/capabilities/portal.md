@@ -131,7 +131,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
-| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | — | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | no | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
@@ -190,7 +190,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | partial | — | partial | [portal operations](../portal/operations.md), [Mail and the database](../portal/operations.md#mail-and-the-database) |
+| Name the mail server the platform sends through, and test it | admin | partial | no | partial | [portal operations](../portal/operations.md), [Mail and the database](../portal/operations.md#mail-and-the-database) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | — | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
