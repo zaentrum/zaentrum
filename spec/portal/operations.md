@@ -1419,7 +1419,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it; `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
 | `commands[].output` | how the answer is shown: `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, and its default, 50 where it names none, 500 at most; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one |
-| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
 
@@ -1625,9 +1625,12 @@ is empty, `.` or `..` before anything is sent, as usage.
   breaks is opened again within 30 seconds, and the call made once.
 - **Waiting.** `--wait` follows `wait` once the call is answered: `zae` makes
   its read every 5 seconds until `until` holds, and prints what it read last.
-  A value of `failed` ends it with exit 1; at its limit, or at `--timeout`, it
-  prints where it stood and ends with exit 4. A read that gets no answer is
-  made again.
+  `failed` is read on that same read, once `until` holds: one of its values
+  ends the wait with exit 1, any other with exit 0. While `until` doesn't
+  hold, `failed` isn't read, so what an earlier run left, such as a backup
+  that failed before, doesn't end the wait for the one asked for now. At its
+  limit, or at `--timeout`, it prints where it stood and ends with exit 4. A
+  read that gets no answer is made again.
 - **Exit codes** are the CLI's contract
   ([the CLI](../../docs/extending/cli.md#exit-codes--the-scripting-contract)):
   0 done; 1 the service refused, with its sentence, or the question was
@@ -1825,6 +1828,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | The result could not be read, as after a restore that took the sign-in with it | prints what to do; exit code 4 |
 | Not an admin | exit code 5 |
 | `--wait` and the time is up | prints where it stood; exit code 4 |
+| `--wait`, while the request isn't answered yet, an earlier run failed | waits on; the earlier failure ends nothing |
+| `--wait`, the request answered, and the run failed | prints what it read, with the reason; exit code 1 |
 | `zae machine backup`, the folder cannot be written | the sentence; nothing is made; exit code 1 |
 | `zae machine backup`, nothing new | says so; exit code 0 |
 | `zae machine restore`, no set in the folder | the sentence; nothing is changed; exit code 1 |
