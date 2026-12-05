@@ -192,7 +192,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
 | Name the mail server the platform sends through, and test it | admin | partial | — | partial | [portal operations](../portal/operations.md) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | — | partial | [portal operations](../portal/operations.md) |
-| Measure each volume's size and free space, every hour and on request | system | — | — | no | [portal operations](../portal/operations.md) |
+| Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
 | Refuse an update whose image the project did not sign | system | — | no | — | [platform install](../platform/install.md) |
 
@@ -216,7 +216,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
 - Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends; no page sets it up or sends a test mail
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
-- Measure each volume's size and free space, every hour and on request: the status says nothing of how full a volume is
+- Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets and StorageMeasured; no page shows them
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
 - Refuse an update whose image the project did not sign: releases are signed from v0.6.4 on; nothing that updates the platform checks a signature yet: the updater is I.C16
 
@@ -243,7 +243,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `send-webhooks` | — | an addon's | — | — |
 | `set-up-mail` | R.C1, R.C2, R.C3 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
 | `review-alerts` | R.C6, R.C8, R.C9 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
-| `measure-volumes` | R.C7 | build | — | — |
+| `measure-volumes` | R.C7 | — | — | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |
 <!-- end: areas -->
