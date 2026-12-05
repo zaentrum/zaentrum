@@ -165,7 +165,10 @@ what is free and its filesystem's id, and the size of each database;
   update when the backup has ended. A backup that still runs after 30 minutes
   is stopped, and the update is applied at 35 minutes at the latest. A failed
   backup does not stop the update; the condition `Backup` says so. Not on a
-  one-machine install, whose updater keeps its own copy.
+  one-machine install, which the operator knows by the install source it reads
+  of itself: it leaves the copy to the updater, and no updater exists yet
+  ([installing and updating](../platform/install.md), I.C16), so an update
+  there runs without a backup before it.
 - **Where.** A dump is a directory on the claim `backups` (`spec.backup.size`,
   5Gi; or an existing claim named in `spec.backup.claimName`), named after the
   moment it began, in UTC, such as `2026-11-15T00-00-05Z`. It holds
