@@ -490,10 +490,11 @@ about a minute.
 |---|---|
 | `GET /api/portal/mail` | the settings without the password, `passwordSet`, `setUp`, `ready`, `secretMissing` (the condition `Mail` says so), `runByOperator` (false where the operator does not run the platform), `identity` (`bundled` or `external`), `alertMail`, and `recipients`: each admin's name and address, and the further addresses |
 | `PUT /api/portal/mail` | takes `host`, `port`, `encryption`, `from`, `fromName`, `user`, `password` (left out: the one kept stays) and `alertsTo`; answers the resource's new generation |
+| `PATCH /api/portal/mail` | R.C24: takes the fields `PUT` takes, each optional, and changes only those it is given (section Mail and the database); answers as `PUT` does |
 | `DELETE /api/portal/mail` | removes `spec.mail` |
 | `POST /api/portal/mail/test` | takes `to`; sends the test mail; 200, or 502 with the reason as a sentence |
 
-All four are for admins.
+All five are for admins.
 
 A value of the wrong kind in a body, a port that is no whole number for
 instance, is refused with its field's sentence and code like any other value,
@@ -1752,8 +1753,9 @@ field it leaves out is emptied, the password alone kept. So portal-api serves
   writes it as `PUT` does. So `zae portal mail set --host smtp.example.org`
   changes the server and nothing else, and where mail is not set up yet the
   body has to give `host` and `from`, as `PUT`'s does.
-- It answers as `GET /api/portal/mail` does, and as `PUT` where the platform
-  is not run by the operator or the cluster refuses.
+- It answers as `PUT` does, the resource's new generation, and refuses as
+  `PUT` does, where the platform is not run by the operator or the cluster
+  refuses; `mail set` then prints “Saved.”, the mail page's word.
 
 The database page is one of the diagnostics, beside logs, events and the
 support bundle, which `zae debug` reads, compiled in. Its tables are
