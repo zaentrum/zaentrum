@@ -42,11 +42,11 @@ What the home page shows and where: the registry admins edit. Specified in [port
 
 | Capability | Who | Portal | CLI | Spec |
 |---|---|---|---|---|
-| Register an app, change it, switch it off, or delete it with its tiles | admin | built | no | [portal settings](../portal/settings.md) |
-| Add, rename, reorder or delete a space of the home page | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md) |
-| Place a tile for an app in a space, with its words, icon, order and how it opens | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md) |
-| Show a space or a tile only to the people who hold given roles | admin | built | no | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces) |
-| Edit the buttons addons add to the apps' screens, or add one by hand | admin | built | no | [slots](../../docs/extending/slots.md) |
+| Register an app, change it, switch it off, or delete it with its tiles | admin | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Add, rename, reorder or delete a space of the home page | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Place a tile for an app in a space, with its words, icon, order and how it opens | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Show a space or a tile only to the people who hold given roles | admin | built | no | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces), [From a terminal](../portal/home.md#from-a-terminal) |
+| Edit the buttons addons add to the apps' screens, or add one by hand | admin | built | no | [slots](../../docs/extending/slots.md), [From a terminal](../portal/home.md#from-a-terminal) |
 
 - Register an app, change it, switch it off, or delete it with its tiles: a core app (chino) can be switched off, never deleted; a proxy address makes an app open inside the portal
 - Add, rename, reorder or delete a space of the home page: a deleted space takes its tiles; apps and manage are core, never deleted; any number of spaces, any name (H.C12: five)
@@ -56,11 +56,11 @@ What the home page shows and where: the registry admins edit. Specified in [port
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `register-app` | — | later | `zaentrum-portal GET /api/portal/apps`, `zaentrum-portal POST /api/portal/apps`, `zaentrum-portal PATCH /api/portal/apps/{key}` and 1 more | `app-entry`, `registry-seed` |
-| `arrange-spaces` | H.C4, H.C12 | build, the rest later | `zaentrum-portal GET /api/portal/spaces`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 1 more | `space-entry`, `registry-seed` |
-| `place-tiles` | H.C7, H.C9, H.C10 | build, the rest later | `zaentrum-portal GET /api/portal/tiles`, `zaentrum-portal POST /api/portal/tiles`, `zaentrum-portal PATCH /api/portal/tiles/{key}` and 1 more | `tile-entry`, `registry-seed` |
-| `limit-tile-audience` | — | later | `zaentrum-portal GET /api/portal/launchpad`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 2 more | `space-entry`, `tile-entry` |
-| `edit-slot-rows` | — | later | `zaentrum-portal GET /api/portal/extensions`, `zaentrum-portal POST /api/portal/extensions`, `zaentrum-portal PATCH /api/portal/extensions/{key}` and 1 more | `slot-row` |
+| `register-app` | H.C20 | build | `zaentrum-portal GET /api/portal/apps`, `zaentrum-portal POST /api/portal/apps`, `zaentrum-portal PATCH /api/portal/apps/{key}` and 1 more | `app-entry`, `registry-seed` |
+| `arrange-spaces` | H.C4, H.C12, H.C20 | build | `zaentrum-portal GET /api/portal/spaces`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 1 more | `space-entry`, `registry-seed` |
+| `place-tiles` | H.C7, H.C9, H.C10, H.C20 | build | `zaentrum-portal GET /api/portal/tiles`, `zaentrum-portal POST /api/portal/tiles`, `zaentrum-portal PATCH /api/portal/tiles/{key}` and 1 more | `tile-entry`, `registry-seed` |
+| `limit-tile-audience` | H.C20 | build | `zaentrum-portal GET /api/portal/launchpad`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 2 more | `space-entry`, `tile-entry` |
+| `edit-slot-rows` | H.C20 | build | `zaentrum-portal GET /api/portal/extensions`, `zaentrum-portal POST /api/portal/extensions`, `zaentrum-portal PATCH /api/portal/extensions/{key}` and 1 more | `slot-row` |
 
 ## Addons
 
@@ -77,7 +77,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | Add an addon's buttons to the apps' screens, as where a search found nothing | addon | built | built | built | built | built | — | — | [9.2.5](../chino/search.md#925-feature-by-feature), [9.8](../chino/search.md#98-states), [slots](../../docs/extending/slots.md) |
 | Use the commands services and addons declare, from the CLI | operator | — | — | — | — | — | built | — | [cli](../../docs/extending/cli.md), [Commands from a terminal](../portal/operations.md#commands-from-a-terminal) |
 | Tell one person something, shown in the bell of every app they use | addon | built | built | built | built | built | — | — | [chapter 15](../chino/notifications.md), [notices](../../docs/extending/notices.md) |
-| Count each addon's notifications, read and unread, never what they say | admin | — | — | — | — | partial | no | — | [notices](../../docs/extending/notices.md) |
+| Count each addon's notifications, read and unread, never what they say | admin | — | — | — | — | partial | no | — | [notices](../../docs/extending/notices.md), [From a terminal](../portal/home.md#from-a-terminal) |
 | Look through the addons there are, and install one from the list | admin | — | — | — | — | no | no | — | — |
 | Build an addon on interfaces that say their version and how they change | addon | — | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 
@@ -105,7 +105,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `add-slot-buttons` | 9.C7 | — | `zaentrum-portal GET /api/portal/slots/{slot}`, `chino-api GET /api/v1/extensions`, `zaentrum-portal POST /api/portal/addons` and 5 more | `slot-row`, `addon-role` |
 | `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
 | `notify-person` | — | — | `zaentrum-portal POST /api/portal/notices`, `zaentrum-portal POST /api/portal/me/notices` | `notification-title-length`, `notification-body-length`, `notification-post-rate`, `notification-retention`, `notifications-kept`, `addon-role` |
-| `count-addon-notifications` | — | later | `zaentrum-portal GET /api/portal/notices` | `notification-retention`, `notifications-kept` |
+| `count-addon-notifications` | H.C20 | build, the rest later | `zaentrum-portal GET /api/portal/notices` | `notification-retention`, `notifications-kept` |
 | `browse-addons` | — | later | — | — |
 | `rely-on-addon-interfaces` | T.C6 | build | — | — |
 
@@ -115,13 +115,13 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Portal | CLI | Spec |
 |---|---|---|---|---|---|---|---|---|
-| See everyone who may use the platform, with role, rating cap, status and invite | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md) |
-| Add an account for a person, as a user or as an admin | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md) |
-| Give a person an invite link to choose their own password | admin | — | — | — | — | built | no | — |
+| See everyone who may use the platform, with role, rating cap, status and invite | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Add an account for a person, as a user or as an admin | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Give a person an invite link to choose their own password | admin | — | — | — | — | built | no | [From a terminal](../portal/people.md#from-a-terminal) |
 | Choose one's password from an invite link, then sign in on every app | person | — | — | — | — | built | — | — |
-| Change a person's name or role, or switch their account off and on | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md) |
-| Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | no | — |
-| Delete a person's account, with their data in the apps | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md) |
+| Change a person's name or role, or switch their account off and on | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | no | [From a terminal](../portal/people.md#from-a-terminal) |
+| Delete a person's account, with their data in the apps | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
 | Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | Limit how many streams a person plays at once | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See who is watching what right now, and stop a stream | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
@@ -131,7 +131,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | no | — | [portal people](../portal/people.md) |
-| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | — | [portal operations](../portal/operations.md) |
+| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | — | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
@@ -147,13 +147,13 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-people` | P.C3 | build, the rest later | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
-| `add-person` | P.C3, R.C4 | build, the rest later | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
-| `invite-person` | P.C3, P.C14, R.C4 | build, the rest later | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
+| `see-people` | P.C3, P.C17 | build | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
+| `add-person` | P.C3, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
+| `invite-person` | P.C3, P.C14, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
 | `accept-invite` | — | — | `zaentrum-portal GET /api/portal/invites/{token}`, `zaentrum-portal POST /api/portal/invites/{token}` | `invite-lifetime` |
-| `change-person` | P.C2, P.C3, P.C14 | build, the rest later | `zaentrum-portal PATCH /api/portal/people/{id}` | `user-role`, `person-name-length` |
-| `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17 | build, the rest later | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
-| `delete-person` | — | later | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` | `admin-subjects` |
+| `change-person` | P.C2, P.C3, P.C14, P.C17 | build | `zaentrum-portal PATCH /api/portal/people/{id}` | `user-role`, `person-name-length` |
+| `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17, P.C17 | build | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
+| `delete-person` | P.C17 | build | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` | `admin-subjects` |
 | `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16 | build | — | — |
 | `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16 | build | — | — |
 | `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12 | build | — | — |
@@ -163,7 +163,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
 | `clear-account-code` | P.C14 | build | — | — |
 | `remove-second-factor` | P.C14 | build | — | — |
-| `set-person-address` | R.C4 | build | — | — |
+| `set-person-address` | R.C4, P.C17 | build | — | — |
 
 ## Running the platform
 
@@ -179,7 +179,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Check an instance from outside: its certificate, routes, sign-in, image pulls, commands | operator | — | built | — | — |
 | Read a part's logs, credentials scrubbed, as they come or as a download | admin | built | built | — | — |
 | Watch the event bus: its topics, their consumers and the latest events | admin | built | partial | — | — |
-| Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | — |
+| Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | [Mail and the database](../portal/operations.md#mail-and-the-database) |
 | Download a support bundle for a bug report, credentials scrubbed | admin | built | built | — | — |
 | Set up a fresh platform through a first-run checklist, and mark it done | admin | built | built | — | [First run](../portal/settings.md#first-run), [What an admin sees](../portal/home.md#what-an-admin-sees), [self hosting](../../docs/self-hosting.md) |
 | Sign in with the CLI by a code in any browser, see who one is, sign out | operator | — | built | — | [cli](../../docs/extending/cli.md) |
@@ -190,7 +190,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | partial | — | partial | [portal operations](../portal/operations.md) |
+| Name the mail server the platform sends through, and test it | admin | partial | — | partial | [portal operations](../portal/operations.md), [Mail and the database](../portal/operations.md#mail-and-the-database) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | — | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
@@ -230,7 +230,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `check-instance-outside` | — | — | `doctor` | — |
 | `read-logs` | — | — | `zaentrum-portal GET /api/portal/debug/pods`, `zaentrum-portal GET /api/portal/debug/logs`, `debug` and 1 more | `log-tail-lines`, `log-live-refresh` |
 | `watch-events` | — | later | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
-| `browse-database` | — | later | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
+| `browse-database` | R.C24 | build | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
 | `download-support-bundle` | — | — | `zaentrum-portal GET /api/portal/debug/support-bundle`, `debug bundle` | `bundle-timeout` |
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
 | `sign-in-cli` | — | — | `login`, `logout`, `whoami` and 2 more | `cli-config-folder` |
@@ -241,7 +241,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `update-operator` | I.C15, I.C16, I.C17, I.C18, I.C19 | build, the rest ruled out | — | — |
 | `use-personal-token` | — | later | — | — |
 | `send-webhooks` | — | an addon's | — | — |
-| `set-up-mail` | R.C1, R.C2, R.C3 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
+| `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
 | `review-alerts` | R.C6, R.C8, R.C9 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
 | `measure-volumes` | R.C7 | — | — | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |

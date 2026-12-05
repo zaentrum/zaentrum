@@ -5,28 +5,16 @@ choose-cut,later,approved,"a library seldom holds two cuts of one film, and it n
 watch-together,later,approved,a feature with a design of its own; nothing else waits for it
 show-dvb-subtitles,later,approved,"they come with recordings of broadcasts, so they wait for live channels"
 get-push-notification,later,approved,"a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own"
-register-app,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-limit-tile-audience,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-edit-slot-rows,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-arrange-spaces,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-place-tiles,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
 check-addon-setup,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-see-people,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-add-person,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-invite-person,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-change-person,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-cap-person-rating,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-delete-person,later,approved,the portal has it; the CLI gets it once a script can sign in with a token of its own
-count-addon-notifications,later,approved,the count is served; no screen needs it until addons send more than a few notifications
+count-addon-notifications,later,approved,the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications
 browse-addons,later,approved,there are too few addons for a list; one is added by its address or its chart's
 see-watch-statistics,later,approved,the apps send how playback went and the server counts it; a page over time comes after the page of who is watching now
 watch-events,later,approved,"the portal shows the bus; the CLI lists its events, and a live tail there can wait"
-browse-database,later,approved,a look into the tables is the portal's; a script reads the APIs
 use-personal-token,later,approved,needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser
 enrich-without-own-key,later,approved,"needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key"
 retire-list,later,approved,whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original
 decide-superseded,later,approved,whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original
-reencode-queue,later,approved,the rules view shows the queue's counts and pace; clearing it stays with the API
+reencode-queue,later,approved,the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API
 take-in-title,later,approved,the platform's own work; the console needs no screen for it beyond what a title's files tab shows
 measure-picture-area,later,approved,the platform's own work; the console needs no screen for it beyond what a title's files tab shows
 read-closed-captions,later,approved,"the platform's own work; how far the reading is stays with the API, and the console needs no screen for it"

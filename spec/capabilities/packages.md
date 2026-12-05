@@ -67,6 +67,8 @@ flowchart LR
   p_people_and_rights["People and what they may do"]
   p_consoles_words["The portal and the consoles in the person's language"]
   p_open_product["What an open product owes"]
+  p_descriptor_v2["The capability descriptor's version 2"]
+  p_admin_commands["Everything an admin does, also from a terminal"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -134,6 +136,8 @@ flowchart LR
   p_portal_home --> p_consoles_words
   p_catalog_console --> p_consoles_words
   p_groundwork --> p_open_product
+  p_groundwork --> p_descriptor_v2
+  p_descriptor_v2 --> p_admin_commands
 ```
 <!-- end: order -->
 
@@ -165,7 +169,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 17 | 0 | 11 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 22 | 0 | 22 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 0 | 14 | 8 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 13 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 14 | 0 | 14 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -174,6 +178,8 @@ flowchart LR
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 0 | 20 | 1 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
+| 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 7 | 0 | 7 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -735,7 +741,6 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
-| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | approved |
 
 ## A restore at the first run, and backups off one machine
 
@@ -867,4 +872,26 @@ The typefaces in the apps' own bundles, and the addon interfaces listed with a v
 |---|---|---|---|
 | [T.C5](../platform/trust.md#changes) | The typefaces in the apps' own bundles | Web, Samsung TV, Portal, Catalog console | approved |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
+
+## The capability descriptor's version 2
+
+Version 2 of the descriptor in which services and addons declare their commands: a platform service reached on the instance's own origin, inputs, a question before a write, tables, pages, files, secrets, streams, checks that run (ADR-0025). After: [Groundwork in every repository](#groundwork-in-every-repository).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | approved |
+
+## Everything an admin does, also from a terminal
+
+Each service declares what an admin does as commands in its capability descriptor, and zae runs them: the registry, people, mail, the database, the catalog's titles, rules, processing and settings (ADR-0025). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server | approved |
+| [I.C23](../platform/install.md#changes) | `zae setup` says where people get their accounts | CLI | approved |
+| [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | approved |
+| [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | approved |
+| [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
+| [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
+| [R.C24](../portal/operations.md#changes) | Mail and the database from the CLI | CLI, Server | approved |
 <!-- end: by-package -->

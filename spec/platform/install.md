@@ -516,6 +516,16 @@ the platform reports and not from a field nothing reads.
 - The portal and `zae setup` say it in the words of the section Words. No
   sentence says that the transcoder needs an NVIDIA GPU.
 
+The **People** step says where the people who use the server get their
+accounts, in `zae setup` as in the portal. Both read `people.mode` and
+`people.manageUrl` of portal-api's setup document: with the bundled identity
+provider the portal's people page, with an outside one the identity provider
+and its address, and where the people page isn't set up the reason portal-api
+gives. Today the portal says so, and `zae setup` says, whatever the mode, that
+accounts are made in the identity provider's admin console. `zae setup` stays
+compiled into the CLI
+([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+
 ## The smallest machine
 
 The smallest machine zaentrum is installed on:
@@ -1063,6 +1073,7 @@ needs I.C17.
 | I.C20 | The database mode single goes | Operator, Docs | `databases.mode` takes any text; `single` is documented as one shared database and renders exactly as `perApp` | the resource's schema takes `perApp` and `external` alone; the operator renders a stored resource that still says `single` as `perApp`, as today; the chart's comments and the documentation drop `single`, and the release notes tell an install that says it to say `perApp` (section Settings that go, and the documentation) | approved |
 | I.C21 | The setting identity.loginTheme goes | Operator, Docs | `spec.identity.loginTheme` is passed to the chart and read by no template; the realm import always names the theme `zaentrum`; the documentation says an empty value gives the identity provider's default theme | Recommended: the field goes from the resource, the chart's values and the documentation, and the sign-in pages keep the one theme the chart lays out; the release notes say that a resource which still sets it is refused by a strict apply; the other choice is to have the realm import and the realm Job write it, for a chart that holds one theme (section Settings that go, and the documentation) | approved |
 | I.C22 | The documentation names every field of spec.pipeline | Docs | the reference of the resource has no section for `spec.pipeline`; the documentation names one of its fields, `pipeline.surroundAudio`, and three of its pages tell the reader to set `features.gpu`, which no template reads, for NVENC | the reference of the resource has a section `spec.pipeline` with every field, its values, its default and what a change reaches, as the table under The pipeline's fields has them (section Settings that go, and the documentation); the pages that tell the reader to set `features.gpu` name `pipeline.encoder` in its place, and the reference says that `features.gpu` changes nothing | approved |
+| I.C23 | `zae setup` says where people get their accounts | CLI | the portal's checklist reads `people.mode` and `people.manageUrl` of `GET /api/portal/setup` and names the people page or the identity provider; `zae setup` says, whatever the mode, that accounts are made in the identity provider's admin console | section The setup checklist: `zae setup` reads the same two fields and says what the portal says, with the words of the section Words: the people page with the bundled identity provider, the identity provider and its address with an outside one, portal-api's note where the page isn't set up; `--json` as today; a command compiled into the CLI, which needs no descriptor (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 
@@ -1211,3 +1222,9 @@ The encoder:
 | Processing, a named encoder is not the one in use | “The encoder is set to nvenc, and titles are encoded on the processor: the graphics card did not open.” · “The encoder is set to vaapi, and titles are encoded on the processor: the graphics chip did not open.” |
 | Processing, a worker waits for a device | “The transcoder waits for an NVIDIA graphics card, and no machine here offers one. Set spec.pipeline.encoder to auto to encode on what there is.” · “The transcoder waits for a graphics chip, and no machine here offers one. Set spec.pipeline.encoder to auto to encode on what there is.” |
 | Turning the pipeline on: the dialog's line for the encoder | “Titles will be encoded on the NVIDIA graphics card.” · “Titles will be encoded on the graphics chip.” · “Titles will be encoded on the processor. A title that can't be copied as it is can take hours.” |
+
+The setup checklist's people step, in `zae setup`:
+
+| Where | Text |
+|---|---|
+| `zae setup`, People, by the identity mode | bundled: “people — everyone who uses the server gets an account of their own on the people page, and a child a rating cap; they choose their password with an invite link” · external: “people — people sign in with your identity provider: add them and give them roles there”, and under it “open: {the identity provider's address}” · unavailable: “people — ” and portal-api's note |

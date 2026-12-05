@@ -43,27 +43,27 @@ the targets, and the decision records the changes rest on.
 | Of the capabilities |  |
 |---|---|
 | Capabilities that are not built | 218 |
-| a numbered change builds them | 180 |
+| a numbered change builds them | 187 |
 | to be built, the change still to write | 0 |
-| left for later | 34 |
+| left for later | 27 |
 | left to an addon | 3 |
 | ruled out | 1 |
 | nothing says | 0 |
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 455 |
+| Numbered changes | 462 |
 | proposed | 0 |
-| approved | 430 |
+| approved | 437 |
 | built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 60 |
+| Rows of scope.csv | 48 |
 | proposed | 0 |
-| approved | 60 |
+| approved | 48 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -157,28 +157,16 @@ None.
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |
 | Start chino on a TV on the same network from a phone, playing as the person who sent it (what 14.C5, 14.C6, 14.C7, 14.C8, 14.C9 leave open) | `find-tv-app` | [Casting](./chino.md#casting) | Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised | approved |
 | Be told on the phone while the app is closed | `get-push-notification` | [Notifications](./chino.md#notifications) | a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own | approved |
-| Register an app, change it, switch it off, or delete it with its tiles | `register-app` | [Apps, spaces, tiles and extensions](./portal.md#apps-spaces-tiles-and-extensions) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Add, rename, reorder or delete a space of the home page (what H.C4, H.C12 leave open) | `arrange-spaces` | [Apps, spaces, tiles and extensions](./portal.md#apps-spaces-tiles-and-extensions) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Place a tile for an app in a space, with its words, icon, order and how it opens (what H.C7, H.C9, H.C10 leave open) | `place-tiles` | [Apps, spaces, tiles and extensions](./portal.md#apps-spaces-tiles-and-extensions) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Show a space or a tile only to the people who hold given roles | `limit-tile-audience` | [Apps, spaces, tiles and extensions](./portal.md#apps-spaces-tiles-and-extensions) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Edit the buttons addons add to the apps' screens, or add one by hand | `edit-slot-rows` | [Apps, spaces, tiles and extensions](./portal.md#apps-spaces-tiles-and-extensions) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
 | See an addon's setup checklist and open where each section is configured (what H.C17 leave open) | `check-addon-setup` | [Addons](./portal.md#addons) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Count each addon's notifications, read and unread, never what they say | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served; no screen needs it until addons send more than a few notifications | approved |
+| Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | approved |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
-| See everyone who may use the platform, with role, rating cap, status and invite (what P.C3 leave open) | `see-people` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Add an account for a person, as a user or as an admin (what P.C3, R.C4 leave open) | `add-person` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Give a person an invite link to choose their own password (what P.C3, P.C14, R.C4 leave open) | `invite-person` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Change a person's name or role, or switch their account off and on (what P.C2, P.C3, P.C14 leave open) | `change-person` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Keep titles rated above an age from a person, on every app (what P.C3, P.C4, P.C16, 3.C16, 3.C17 leave open) | `cap-person-rating` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
-| Delete a person's account, with their data in the apps | `delete-person` | [People and roles](./portal.md#people-and-roles) | the portal has it; the CLI gets it once a script can sign in with a token of its own | approved |
 | See what was watched over time: by title, by person, by device | `see-watch-statistics` | [People and roles](./portal.md#people-and-roles) | the apps send how playback went and the server counts it; a page over time comes after the page of who is watching now | approved |
 | Watch the event bus: its topics, their consumers and the latest events | `watch-events` | [Running the platform](./portal.md#running-the-platform) | the portal shows the bus; the CLI lists its events, and a live tail there can wait | approved |
-| Browse chosen tables of the platform's databases, read-only, secrets masked | `browse-database` | [Running the platform](./portal.md#running-the-platform) | a look into the tables is the portal's; a script reads the APIs | approved |
 | Call the platform's APIs from a script with a token of one's own | `use-personal-token` | [Running the platform](./portal.md#running-the-platform) | needs a way to issue and check tokens that every service accepts: a decision record of its own; until then the CLI signs in with a code in a browser | approved |
 | Fill titles' details without a key of the admin's own | `enrich-without-own-key` | [The catalog](./catalog.md#the-catalog) | needs a key of the project's in the images, or sources that ask for none: a decision record of its own; until then the first-run checklist asks for a key | approved |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | `retire-list` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |
 | Decide whether an original another file replaced may go when it gives up more | `decide-superseded` | [The library and its originals](./catalog.md#the-library-and-its-originals) | whoever runs the platform retires chosen originals through the API; a screen for it comes after the files tab shows what happened to an original | approved |
-| Encode queued titles again at a set pace and in set hours | `reencode-queue` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the rules view shows the queue's counts and pace; clearing it stays with the API | approved |
+| Encode queued titles again at a set pace and in set hours (what K.C29 leave open) | `reencode-queue` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the rules view and zae show the queue's counts and pace (K.C29); clearing it stays with the API | approved |
 | Keep a title that gets no package playable from its original in the library | `take-in-title` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the platform's own work; the console needs no screen for it beyond what a title's files tab shows | approved |
 | Fill in what the catalog records of titles' originals: probe, size and tracks | `backfill-source-facts` | [The library and its originals](./catalog.md#the-library-and-its-originals) | a repair run once through the API; it needs no screen | approved |
 | Rebuild the catalog from the library's files after the database is lost | `rebuild-catalog-from-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the records the files carry leave out the age rating and what a hand locked; a rebuild from them comes once they are complete | approved |

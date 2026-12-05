@@ -1043,6 +1043,59 @@ stays as it is.
   the rows whose key is not in the list, and `deleteSetting` to remove one.
   The secrets stay as they are.
 
+## From a terminal
+
+What an admin does in catalog and catalog admin can be done with `zae` too.
+katalog-manager declares the commands in its capability descriptor, named
+`catalog`, as [Running the platform](../portal/operations.md#commands-from-a-terminal)
+sets out ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+Each is a GraphQL operation the console calls, fixed in the descriptor and
+sent to `/api/manage/query` with the admin's sign-in; the report as CSV is
+`/api/manage/compliance.csv`, and the activity's stream `/api/manage/stream`.
+A title, a person and a failed step are named by their ids, which the lists
+show. What a command did is said in the server's own words, as the console
+says it under its buttons.
+
+The titles:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog titles` | the list as the console has it, the newest first: id, title, type, year, original, package, packaged, status; `--type`, `--genre`, `--year`, `--search` and `--has-original` as its filters. Once K.C3 is built, every title that matches, 50 at a time, with the count of all and `--sort` | `items`; `titles` once K.C3 is built |
+| `zae catalog title <id>` | a title: its type, year, rating, whether it is packaged and locked, the pipeline's status with its steps done, its tagline, and what the tab details shows | `item` |
+| `zae catalog person <id>` | a person: what the catalog keeps of them, and the titles that credit them | `person` |
+| `zae catalog match <id>` | matches the title again, by `--title` and `--year` or by `--tmdb-id`, as identify does | `identify` |
+| `zae catalog edit <id>` | changes `--title`, `--year`, `--tagline` and `--description`, which locks the title as edit does in the console, or with `--unlock` lets enrichment change them again; asks first | `updateItem` |
+| `zae catalog remove <id>` | removes the title from the catalog, a series with its episodes; asks first. With `--files` its files and package leave the disk too, and the title's name has to be typed | `deleteItem` |
+| `zae catalog track-language <id> <track> <language>` | sets the language a track of the title plays as | `setTrackLanguage` |
+| `zae catalog enrich <id>` | asks enrichment for the title again | `enrichOne` |
+| `zae catalog check <id>` | checks the title's files and prints what it found | `validateItem` |
+| `zae catalog package <id>` | has the title packaged | `packageItem` |
+| `zae catalog reencode <id>` | encodes a movie, an episode or a series again with today's settings; asks first, as the console does | `reencodeItem` |
+
+Rules, processing and activity:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog rules` | the titles that break a rule of the transcoder or the packager, as the view rules has them: the last check, the count by rule, and the titles, 100 at a time, with `--search`, `--kind`, `--rule` and `--sort` | `libraryCompliance` |
+| `zae catalog rules check` | checks every title again | `refreshCompliance` |
+| `zae catalog rules csv` | writes the report as CSV, to `--output` | `GET /api/manage/compliance.csv` |
+| `zae catalog rework <id>…` | queues the titles to be processed again, or with `--matching` and the filters of `rules` every title they match; asks first, with the count; then says how many were queued, and which weren't and why | `queueRework`, `queueReworkMatching` |
+| `zae catalog reencode-queue` | the re-encode queue's counts and pace, as the view rules shows them | `processingOverview` |
+| `zae catalog processing` | every step with how many titles are pending, running, done, failed, retrying, stalled, skipped and N/A, its timeout, and the line on automatic retries | `processingOverview`, `retryPolicy` |
+| `zae catalog failed` | the failed steps: id, title, step, attempts, last error, when it failed, its next retry | `processingOverview` |
+| `zae catalog retry <id>` | retries one failed step; with `--all` every failed step, after asking | `retryStep`, `retryFailed` |
+| `zae catalog activity` | the last 100 changes of the pipeline's steps, in plain words, or with `--technical` as the view's table; `--follow` goes on printing them as the catalog's stream tells of them | `activity`, `/api/manage/stream` |
+
+The settings:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog settings` | the four keys of the reference data services, each set or not set, and every stored setting with its key, value, type and description. Once K.C23 is built, every setting the catalog knows, with its group, its default and its value | `settings`; `knownSettings` once K.C23 is built |
+| `zae catalog settings set <key> <value>` | stores a setting, with `--type` and `--description`; once K.C23 is built, a setting the catalog knows, within its limits; asks first | `createSetting`, `updateSetting`; `setSetting` once K.C23 is built |
+| `zae catalog settings remove <key>` | removes a stored setting; once K.C23 is built, gives a setting its default; asks first | `deleteSetting`; `resetSetting` once K.C23 is built |
+| `zae catalog keys set <name>` | sets one of the four keys, a secret input, never shown again; asks first | `setSecretSetting` |
+| `zae catalog keys clear <name>` | clears a key; asks first | `clearSecretSetting` |
+
 ## The design system's parts, and the console's own
 
 The lists, forms, dialogs, banners, toasts, empty states and statuses of this
@@ -1136,6 +1189,9 @@ that is the owner's, or takes away something the console has today.
 | K.C25 | Loading and couldn't load, said by cause | Catalog console | every view but rules: a loader and “loading catalog…” at once; “error:” and the error as it came, in red, with no way to try again; “no items match.”, “item not found.” | the section States, in every view of this chapter: nothing for 0.4 seconds, then the data table's own line; the design system's empty states for nothing yet, no matches and couldn't load, the last with the reason by cause, try again and details, as the rules view has it; a list that couldn't be read again keeps its rows under a banner | approved |
 | K.C26 | The catalog console in the person's language, and to WCAG 2.2 AA | Catalog console, Server | about 290 texts typed into its code, in English; numbers fixed to US English; katalog-manager writes each finding of the compliance check, each reason and each result of an action as an English sentence, 853 lines of wording, and the console shows those and the messages of its GraphQL errors as they come; no test draws a page: a harness started by hand | the section Language and accessibility, and ADR-0023: every text of the console from the message catalogue; the language the portal's shell hands it, on its own page the browser's, else English; katalog-manager gives each finding, reason and result a code and its values (`code`, `values`; in a GraphQL error `extensions.code` and `extensions.values`) and keeps its sentence as the detail, which the console shows under **details** and only for a code it doesn't know; the report as a CSV file is written in the language of the request (`Accept-Language`), from the same message catalogue; every view meets WCAG 2.2 AA, with the portal's test (H.C18) over every view and state | approved |
 | K.C27 | A key for every genre | Server | a genre is a name in the one language the catalog reads its reference database in; a title's `genres` and `GET /api/v1/genres` are lists of names | katalog-manager keeps a key beside each genre's name, the reference database's own genre as lowercase words joined by hyphens (`science-fiction`); katalog-api and chino-api give the keys beside the names, in the same order (`genre_keys` on a title, `keys` in `GET /api/v1/genres`), and take a key as the filter (`genre_key`); an app names a key it knows from the message catalogue and shows the stored name for any other (ADR-0023, part 4) | approved |
+| K.C28 | A title from the CLI | CLI, Server | the console alone lists titles, shows a title and a person, matches, edits, removes, enriches, checks, packages and re-encodes a title and sets a track's language; katalog-manager declares no command, and `zae` has none of it | section From a terminal, The titles: katalog-manager declares `zae catalog titles`, `title`, `person`, `match`, `edit`, `remove`, `track-language`, `enrich`, `check`, `package` and `reencode`, each a GraphQL operation the console calls, in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23) (ADR-0025, the owner 2026-12-06) | approved |
+| K.C29 | Rules, processing and activity from the CLI | CLI, Server | the views rules, processing and activity alone show the titles that break a rule, check again, save the report, queue titles to be processed again, show the re-encode queue, the steps and the failed ones, retry them, and follow the pipeline; `zae` has none of it | section From a terminal, Rules, processing and activity: katalog-manager declares `zae catalog rules`, `rules check`, `rules csv`, `rework`, `reencode-queue`, `processing`, `failed`, `retry` and `activity` in its capability descriptor of version 2 (R.C23), the report written whole to a file and the activity followed on the catalog's stream (ADR-0025, the owner 2026-12-06) | approved |
+| K.C30 | The catalog's settings from the CLI | CLI, Server | the view settings alone sets the four keys and the stored settings; `zae setup metadata` sets one key, the reference database's | section From a terminal, The settings: katalog-manager declares `zae catalog settings`, `settings set`, `settings remove`, `keys set` and `keys clear` in its capability descriptor of version 2 (R.C23), a key a secret input; the settings by name once K.C23 is built (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 

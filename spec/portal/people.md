@@ -730,6 +730,33 @@ a title plays.
   opens no session cannot go around the limit: it plays nothing for that
   person.
 
+## From a terminal
+
+What an admin does on the people page can be done with `zae` too. portal-api
+declares the commands in its capability descriptor, named `portal`, as
+[Running the platform](./operations.md#commands-from-a-terminal) sets out
+([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+Each calls the route the page calls, with the admin's sign-in. A person is
+named by their username, which portal-api takes wherever its people routes
+take an account's id. The rules of the page hold, in portal-api: the last
+enabled admin stays one, nobody changes their own role, switches themselves
+off or deletes themselves, an account that administers the identity provider
+is changed there alone, and with an outside identity provider every change is
+refused with the page's sentence.
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal people` | everyone, as the page lists them: name, username, email address, role, rating cap, status and invite; `--role` and `--status` narrow the list | `GET /api/portal/people` |
+| `zae portal people add <username>` | adds a person with `--name`, `--role`, `user` or `admin`, `--rating-cap`, an age from 0 to 21, and `--email`; `--send-invite` mails the link where mail is set up. Asks first; then prints the first invite link once, with the dialog's sentences | `POST /api/portal/people` |
+| `zae portal people invite <username>` | makes a new invite link, which stops the older ones, and prints it once, with the dialog's sentences; `--send` mails it. Asks first | `POST /api/portal/people/{id}/invite` |
+| `zae portal people set <username>` | changes what it is given: `--name`, `--role`, `--rating-cap`, `none` taking the cap off, `--email`, empty taking the address off, and `--enabled`, `false` switching the account off. Asks first, with a line for each value that changes | `PATCH /api/portal/people/{id}` |
+| `zae portal people remove <username>` | deletes the person with what the apps keep of them; asks for the username to be typed | `DELETE /api/portal/people/{id}` |
+
+Once P.C2 is built, `people set` takes the rights too: `--libraries`, once
+for each library's id and empty for every library, `--downloads`,
+`--max-height` and `--max-streams`, each `none` for no limit; and `people`
+shows them in a column limits, as the page does.
+
 ## Changes
 
 Every difference between the section As built and the target is one change in
@@ -760,6 +787,7 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | P.C14 | The security tab: clearing a code, removing a second factor | Server, Portal | an admin cannot see or change either; a lost second factor needs the identity provider's admin console, which is not on the public host | portal-api: `security` in `GET /api/portal/people/{id}`, `DELETE /api/portal/people/{id}/lock` and `DELETE /api/portal/people/{id}/second-factor`; the portal: the security tab with account lock, second factor and password, each with its question (sections An admin clears a code and Sign-in and security) | approved |
 | P.C15 | Sign-in and security: one address, one entry | Operator, Server, Portal | the identity provider's account page is on the public host and nothing leads to it; the platform's resource has no field for it; the portal's bar has no user menu | the platform's resource takes `spec.identity.accountUrl` for an outside identity provider; the chart gives chino-api `ACCOUNT_URL`, derived with the bundled one; `GET /api/config` answers `accountUrl`; the portal's user menu, which H.C2 builds, holds sign-in and security while there is an address (section Sign-in and security). chino's entry is 16.C22 | approved |
 | P.C16 | A new stream pass when the account changes | Web, Android TV | Android TV keeps one stream pass while the app runs and drops it only when an account is deleted; the web keeps it with the browser tab and not by account, also after a sign-out | both drop the pass when the account changes or signs out, and ask for a new one as the account now active, as the phone app does; so nobody's streams and pictures are served under another person's rights | built |
+| P.C17 | People from the CLI | CLI, Server | the people page alone lists people, adds one, makes an invite link, changes a name, a role, a rating cap or the switch, and deletes one; portal-api's routes also take an address and mail a link, which the page doesn't offer; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal people`, `people add`, `people invite`, `people set` and `people remove` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23), and takes a username wherever its people routes take an account's id; an invite link printed once, with the dialog's sentences; the rights as flags of `people set` once P.C2 is built (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 

@@ -467,6 +467,40 @@ none is typed into a page's code, and none is a sentence the server sent.
 - Every text is whole at a zoom of 200 % and in a window 320 px wide, and
   nothing moves on its way where the browser asks for less motion.
 
+## From a terminal
+
+What an admin does in settings → registry, the apps, the spaces, the tiles
+with who sees each, and the slot rows, can be done with `zae` too. portal-api
+declares the commands in its capability descriptor, named `portal`, as
+[Running the platform](./operations.md#commands-from-a-terminal) sets out
+([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+Each calls the route the registry's console calls, with the admin's sign-in,
+and portal-api keeps the rules it keeps there: the platform's own apps and
+spaces are not deleted, and a key is a key the registry takes. A command that
+adds, changes or removes asks first; one that removes asks for the key to be
+typed.
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal apps` | every app of the registry: key, name, kind, address, proxy address, on or off | `GET /api/portal/apps` |
+| `zae portal apps add <key>` | registers an app: `--title`, `--description`, `--base-url`, `--kind`, `--icon`, `--proxy-url`, `--health-url`, `--enabled` | `POST /api/portal/apps` |
+| `zae portal apps set <key>` | changes the fields it is given of the same | `PATCH /api/portal/apps/{key}` |
+| `zae portal apps remove <key>` | removes the app | `DELETE /api/portal/apps/{key}` |
+| `zae portal spaces` | every space: key, name, order, who sees it | `GET /api/portal/spaces` |
+| `zae portal spaces add <key>`, `spaces set <key>` | a space with `--title`, `--order` and `--audience` | `POST /api/portal/spaces`, `PATCH /api/portal/spaces/{key}` |
+| `zae portal spaces remove <key>` | removes the space | `DELETE /api/portal/spaces/{key}` |
+| `zae portal tiles` | every tile, or with `--space` a space's: key, space, app, name, target, order, who sees it, on or off | `GET /api/portal/tiles` |
+| `zae portal tiles add <key>`, `tiles set <key>` | a tile with `--app`, `--space`, `--title`, `--description`, `--icon`, `--target`, `--order`, `--open`, `--enabled` and `--audience` | `POST /api/portal/tiles`, `PATCH /api/portal/tiles/{key}` |
+| `zae portal tiles remove <key>` | removes the tile | `DELETE /api/portal/tiles/{key}` |
+| `zae portal slots` | every slot row: key, addon, slot, kind, label, order, on or off | `GET /api/portal/extensions` |
+| `zae portal slots add <key>`, `slots set <key>` | a slot row with `--addon`, `--slot`, `--kind`, `--label`, `--icon`, `--url`, `--method`, `--status-url`, `--order` and `--enabled` | `POST /api/portal/extensions`, `PATCH /api/portal/extensions/{key}` |
+| `zae portal slots remove <key>` | removes the slot row | `DELETE /api/portal/extensions/{key}` |
+| `zae portal notices` | each addon's notices, counted: how many, how many unread, for how many people, and when the newest came; never what one says or whom it is for. `--addon` names one | `GET /api/portal/notices` |
+
+`--audience` names a realm role that may see the space or the tile, once for
+each; given empty, it clears them, and everyone signed in sees it. Left out,
+the audience stays as it is.
+
 ## Changes
 
 Every difference between the section As deployed and the target is one change
@@ -498,6 +532,7 @@ or takes away something the portal has today.
 | H.C17 | An addon's setup in the settings space | Server, Web | an addon's setup is only a checklist in settings → registry → addons, inside the registry console; nothing in the settings group shows it | Recommended: settings' third group, addons: one tile for each installed addon that declares setup sections in its manifest, its name, the state the addon reports (a warning badge counting the sections that aren't ready, “2 sections need setup” in its description), opening its setup checklist; the server's answer carries these tiles (H.C4); the values stay in the addon (ADR-0010) (figure 9) | approved |
 | H.C18 | The portal in the person's language, and to WCAG 2.2 AA | Portal, Server | about 480 texts typed into the code of the portal and its consoles, in English, the page saying `lang="en"`; one and many by a helper written three times, dates fixed to British English; the pages show the text portal-api sends for a refusal or a failure, about 100 sentences; the tiles' and spaces' words are the registry's, seeded in English; no test draws a page: a harness draws each view against recorded answers when started by hand | the sections Language and For the keyboard and screen readers, and ADR-0023: every text of the portal, its consoles and the invite page from the message catalogue (`src/words/`), plurals, numbers and dates by the language's rules; the language as in chino: the account's choice, which portal-api reads from chino-api and answers as `language` in `GET /api/portal/me`, else the browser's, else English, with no setting of its own; the shell hands each console it hosts the language (`language`); portal-api answers a refusal or a failure with a code and its values; the launchpad's answer names the key of each tile and space whose words are still the platform's own (`titleKey`, `descriptionKey`), and an admin's and an addon's words show as they are; every page meets WCAG 2.2 AA, and a test in the repository opens every view and state from the harness's recorded answers in a browser, in English and German, 1280 px and 360 px wide, and fails on any finding of the accessibility checker or of its keys | approved |
 | H.C19 | Tiles for mail, alerts, backups and storage | Server | none: the four consoles do not exist | in the settings space's group platform, after operator: **mail**, **alerts**, **backups** and **storage**, each built with its page and with the words that page gives its tile ([running the platform](./operations.md), changes R.C3, R.C9, R.C15 and R.C21); shown to admins alone, as the group is | approved |
+| H.C20 | The registry from the CLI | CLI, Server | the apps, spaces, tiles with who sees them and slot rows are kept in the registry's console alone; each addon's notices are counted at `GET /api/portal/notices`, which nothing shows; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal apps`, `spaces`, `tiles` and `slots`, each with `add`, `set` and `remove`, and `zae portal notices`, in its capability descriptor of version 2 ([running the platform](./operations.md), R.C23) (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 

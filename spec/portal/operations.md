@@ -1402,9 +1402,28 @@ Version 1 stays readable, and a descriptor of version 1 runs as it does today.
   until Ctrl-C.
 - **Exit codes** are the CLI's contract
   ([the CLI](../../docs/extending/cli.md#exit-codes--the-scripting-contract)):
-  0 done; 1 the service refused, with its sentence; 2 usage; 3 not offered by
+  0 done; 1 the service refused, with its sentence, or the question was
+  answered no; 2 usage; 3 not offered by
   this instance; 4 couldn't find out; 5 the sign-in is missing or no admin's;
   6 a newer schema.
+
+### Mail and the database
+
+portal-api declares, as `portal`:
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae portal mail` | the server, the port, the encryption, the sender's address and name and the user, as the mail page shows them; whether a password is kept; whether mail is set up and ready; whether alerts are mailed, and to whom | `GET /api/portal/mail` |
+| `zae portal mail set` | sets the server and the sender: `--host`, `--port`, `--encryption`, `--from`, `--from-name`, `--user`, the password, a secret input, and `--alerts-to`, once for each further address alerts go to; asks first | `PUT /api/portal/mail` |
+| `zae portal mail test <address>` | sends the test mail to the address, and prints what the mail server answered | `POST /api/portal/mail/test` |
+| `zae portal mail remove` | removes the mail settings; asks first | `DELETE /api/portal/mail` |
+| `zae portal database` | the chosen tables the database page lists | `GET /api/portal/debug/db/tables` |
+| `zae portal database rows <table>` | a table's rows, read-only, 50 at a time | `GET /api/portal/debug/db/rows` |
+
+The other commands portal-api and katalog-manager declare are set out
+where their pages are: the registry's in [the home page](./home.md#from-a-terminal),
+people's in [People and what they may do](./people.md#from-a-terminal), and
+the catalog's in [the catalog console](../catalog/console.md#from-a-terminal).
 
 ## Changes
 
@@ -1439,6 +1458,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C21 | The storage page | Server, Portal | no page shows a volume's size, what is free, or what the library takes | section Storage: portal-api serves `GET /api/portal/storage`, which joins `status.storage` with the catalog's `libraryStorage`, asked with the admin's own sign-in, and `POST /api/portal/storage/measure`; the portal gets the tile storage in the settings group and the page at `/portal/storage`, with the volumes, the library, the databases and the largest titles | approved |
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | sections Commands from a terminal, What a service declares and How zae runs a declared command: `zae` reads version 2 and runs its commands as that section sets out, a platform service's at its `base` on the instance's own origin, and `zae doctor` runs the declared checks; portal-api's discovery answers version 2, takes a platform service's descriptor with its `base`, and declares its own; version 1 stays readable and served; [the CLI](../../docs/extending/cli.md) documents version 2. Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-06) | approved |
+| R.C24 | Mail and the database from the CLI | CLI, Server | the database page reads the chosen tables; portal-api serves the mail routes, which no page and no command calls; `zae` has no command for either | section Commands from a terminal, Mail and the database: portal-api declares `zae portal mail`, `mail set`, `mail test`, `mail remove`, `database` and `database rows` in its descriptor of version 2 (R.C23), the mail's password a secret input (ADR-0025, the owner 2026-12-06) | approved |
 
 ## States
 
@@ -1554,6 +1574,9 @@ starts with “Recommended” holds a choice that is the owner's.
 | `zae machine backup`, nothing new | says so; exit code 0 |
 | `zae machine restore`, no set in the folder | the sentence; nothing is changed; exit code 1 |
 | `zae machine restore`, the platform did not come back in 30 minutes | says so, and names `zae machine status`; exit code 1 |
+| A declared command that asks, with no terminal and no `--yes` | the line that asks for `--yes`; nothing is sent; exit code 2 |
+| A declared command's question, answered no | “nothing changed”; nothing is sent; exit code 1, as for `zae platform` and `zae addon` |
+| The instance declares a command in a newer version of the descriptor | the line for a newer schema; exit code 6 |
 
 ## Words
 
@@ -1783,3 +1806,6 @@ words it. No line holds an address, a title or a text.
 | `zae machine backup` | “a backup was made: {name}, {size}” · “copied {n} backups to {folder}” · “nothing new to copy” · “{folder} is not a folder this command can write” |
 | `zae machine restore` | “copied {n} backups from {folder}” · “no backup in {folder}” · the question of `zae backup restore` · “restored from {name}” · “the platform answers at {address}” · “The platform did not come back in 30 minutes. Run zae machine status.” |
 | An older platform | “This platform does not offer this command yet. Update it.” |
+| A declared command's question | “go on? [y/N]” · “type {value} to go on:” · “nothing changed” |
+| A declared command, no terminal | “stdin is not a terminal, so zae will not ask before {what the command does} — add --yes” |
+| A newer schema | “zae: this instance declares {service} {command} in a newer capability schema; update zae” |
