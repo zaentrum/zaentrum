@@ -56,10 +56,10 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout` |
+| `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
-| `sign-in` | 3.C6, 3.C8 | — | `chino-api GET /api/config` | `server-check-timeout` |
-| `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout` |
+| `sign-in` | 3.C6, 3.C8 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
+| `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
 | `choose-account-at-start` | 3.C4, 3.C10, 3.C11, 3.C19 | build | — | — |
@@ -67,7 +67,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `add-account` | 3.C10, 3.C11, 3.C19 | build | — | — |
 | `remove-account` | 3.C10, 16.C14 | build | — | — |
 | `sign-out` | 2.C1, 16.C12, 16.C13, 16.C14 | build | — | — |
-| `change-server` | 16.C6, 16.C14 | build | `chino-api GET /api/config` | — |
+| `change-server` | 16.C6, 16.C14 | build | `chino-api GET /api/config` | `server-address` |
 | `install-web-app` | — | — | — | — |
 | `find-server-on-network` | N.C12, 3.C14, 3.C15 | build, the rest ruled out | — | — |
 | `get-app-from-store` | 3.C18 | build | — | — |

@@ -30,8 +30,8 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | env | 68 | 66 | 0 | 0 | 2 | 14 |
 | catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
-| app | 9 | 0 | 0 | 9 | 0 | 0 |
-| code | 127 | 0 | 0 | 0 | 127 | 9 |
+| app | 10 | 0 | 0 | 10 | 0 | 0 |
+| code | 131 | 0 | 0 | 0 | 131 | 9 |
 <!-- end: summary -->
 
 ## The proposals
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 220 |
+| keep | 225 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -52,6 +52,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Setting | Who | Where | Default (values) | Proposal |
 |---|---|---|---|---|
 | Whether every list shows its movies and its shows apart `watchlist-by-kind`, for `see-lists-by-kind` | person | app | off in every app (on, off) | keep |
+| The server an app connects to, and the ones it connected to before `server-address`, for `connect-server`, `change-server` | person | app | none: the app asks at first start; the web app uses the address it was served from (an address) | keep |
 | The audio language titles start in `audio-language`, for `set-play-languages`, `choose-audio` | person | app | web English; phone English; androidtv English; samsung Original (Original, or a language) | keep |
 | The subtitle language that comes on when the audio is in another `subtitle-language`, for `set-play-languages`, `choose-subtitles`, `switch-on-subtitles` | person | app | web English; phone off; androidtv off; samsung off (off, or one of the server's subtitle languages) | keep |
 | Whether the player skips intros and recaps by itself `auto-skip-intros`, for `auto-skip-intro`, `set-binge-watching` | person | app | on in every app (on, off) | keep |
@@ -65,6 +66,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Whether a person with an age cap sees titles that have no age rating `unrated-for-capped`, for `limit-to-age-cap`, `cap-person-rating` | admin | catalog | hide (show, hide (any other value hides)) | keep |
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
+- `server-address`: Kept by each app; change server keeps the recent addresses
 - `audio-language`: 16.C18: Original first everywhere; Original plays the file's default track, as the catalog keeps no original language
 - `subtitle-language`: Samsung offers eight fixed languages; 16.C18: the device's language where the server offers it, else off
 - `auto-skip-intros`: the phone app's player doesn't read it
@@ -465,6 +467,10 @@ apps fix the same thing, the default names each app's value.
 | Whether each service checks sign-in tokens, and their audience `token-checks`, for `choose-identity` | tokens checked; audience not required by katalog-manager and portal-api (on, off) | constant |
 | The theme of the bundled provider's sign-in pages `login-theme`, for `choose-identity` | zaentrum (a theme name) | — |
 | The realm's password policy the invite page states `password-policy-hint`, for `choose-identity` | the realm import's (a Keycloak password policy) | keep |
+| What a password must be `password-policy`, for `choose-identity`, `sign-in` | at least 8 characters, not the username or the address (a Keycloak password policy) | keep |
+| How long a sign-in lasts: the access token, a browser session idle and at most, an app's offline session idle `sign-in-lifetimes`, for `sign-in`, `sign-in-with-code` | 5 min; 30 min idle, 10 h at most; 30 days idle, no limit (durations) | keep |
+| How long a TV's sign-in code holds, and how often the TV asks whether it was entered `sign-in-code-lifetime`, for `sign-in-with-code` | 10 min; every 5 s (durations) | keep |
+| Whether repeated wrong passwords lock an account for a while `sign-in-lockout`, for `sign-in` | on (on, off) | keep |
 | Where the services find the library, the packages and their caches `media-paths`, for `configure-storage` | /var/lib/katalog: media/ and packages/ (paths) | constant |
 | The hardware encoder's preset and quality `nvenc-quality`, for `choose-encoder`, `enable-live-worker` | p5, CQ 23 (a preset; a quality, 0 to 51) | — |
 | Whether the analyzer runs speech recognition `speech-recognition`, for `configure-pipeline` | off (on, off) | — |
@@ -551,6 +557,10 @@ apps fix the same thing, the default names each app's value.
 - `token-checks`: The chart fixes OIDC_ENABLED and AUTH_ENABLED true; the others keep their defaults
 - `login-theme`: identity.loginTheme is read by no template: the realm import always names the zaentrum theme
 - `password-policy-hint`: Bundled identity only; Keycloak enforces the realm's own
+- `password-policy`: The realm import's; the realm Job sets it where the realm has none; password-policy-hint states it on the invite page
+- `sign-in-lifetimes`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
+- `sign-in-code-lifetime`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
+- `sign-in-lockout`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
 - `media-paths`: The chart mounts the media claim at /var/lib/katalog; portal-api reads katalog-manager's roots to show them
 - `nvenc-quality`: Fixed in the operator's chart for both
 - `speech-recognition`: Fixed off in the operator's chart; the model's settings are left to the pipeline The model, device and precision are read; no pass uses them
