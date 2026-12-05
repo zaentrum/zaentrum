@@ -329,7 +329,7 @@ Finding a title or a person by name. Specified in [chapter 9](../chino/search.md
 | Use what an addon offers when a search finds nothing | person | built | built | built | built | [9.8](../chino/search.md#98-states) |
 
 - Find a movie or a show by its name: from the top bar of every view; one list for both kinds, ranked by how well the name matches, close spellings too
-- Find a person by name: cast & crew stands over the titles today
+- Find a person by name: titles stand over cast & crew on the web, the phone and Android TV (9.C16), Samsung's above; the web's list under the field has no people
 - Find an episode by its name: the server finds episodes; every app asks for movies and shows only
 - See the results change while typing: web: eight titles under the field, the results page only on Enter; Samsung's keyboard covers the results
 - Come back to the results as they were after opening one: the phone runs the search again; Android TV keeps them but focuses the field; Samsung forgets the words

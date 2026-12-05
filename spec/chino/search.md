@@ -128,7 +128,8 @@ search again, with its spinner.
 Android TV's search is a view of its own, with the rail and the top bar; on the
 other views a field like it in the top bar opens it, and the rail has no search
 ([chapter 2](./frame.md)). The field takes the focus, and the system's keyboard
-types into it. With nothing typed, the view says “Search the library” and
+types into it; its search key closes the keyboard and puts the focus on the
+first result. With nothing typed, the view says “Search the library” and
 “Type a movie or show title to look it up.” It searches as the person types, a
 quarter of a second after the last key: “Searching for “s”…”, then “cast &
 crew”, a row of people, and the titles under “4 results for “s””, which counts
@@ -184,6 +185,32 @@ doesn't have.
 | Back from a result | the results again, from the address | the search again, with its spinner | the results as they were, the focus on the field | the words gone, “Search the library” |
 | The keyboard | the computer's, or the phone's own | the phone's own | the system's | the app's own, over the whole screen: 1–0, q–p, a–l and @, z–m and . - /, signs, space, delete, done |
 | A screen reader | not told the count | not told | not told | not told |
+
+### 9.2.6 What the server finds
+
+The apps' search is katalog-api's, through chino-api. It reads a name in lower
+case, without accents and marks, so “leon” finds “Léon” and “spiderman”
+“Spider-Man”, and ranks the titles in tiers, the best first:
+
+1. The name is what was typed.
+2. The name begins with it, word by word.
+3. The name holds every word typed, each the beginning of one of its words, in
+   any order.
+4. Another name of a show matches so: the one the library files it under.
+5. An episode whose own name matches as in 1 to 3, after every movie and show,
+   for a search that asks for episodes.
+6. A name spelled close to what was typed, while the tiers above fill no page,
+   movies and shows before episodes. While nothing matched above, the last
+   word, still being typed, may also be close to the beginning of a word.
+7. A description that holds every word, only when no name matched in the tiers
+   above; after a match by its spelling, only whole words count.
+
+Within a tier, the closer name comes first, then the higher rating, then the
+name. Fewer than three characters match the beginnings of names alone, tiers 1
+and 2. People are ranked by the same tiers of their names, another name they
+are known by among them, without a description, and spelled close only as
+whole words; within a tier, the one with more titles first. Someone no title
+credits isn't found.
 
 ## 9.3 Search on a computer
 
