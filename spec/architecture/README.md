@@ -161,16 +161,16 @@ to render the chart.
 | the pipeline | 4 | 3 |  | 1 |  |  |  |  |  |  |
 | bundled services | 5 | 5 |  |  |  |  |  |  |  |  |
 | running the platform | 3 | 1 | 2 |  |  |  |  |  |  |  |
-| outside the platform | 8 |  |  |  |  | 8 |  |  |  |  |
+| outside the platform | 9 |  |  |  |  | 9 |  |  |  |  |
 | the reference demo | 1 |  |  |  |  |  | 1 |  |  |  |
 | beside the platform | 5 |  |  |  |  |  |  | 5 |  |  |
 | later products | 4 |  |  |  |  |  |  |  | 4 |  |
 | retired | 4 |  |  |  |  |  |  |  |  | 4 |
-| all | 51 | 19 | 4 | 3 | 3 | 8 | 1 | 5 | 4 | 4 |
+| all | 52 | 19 | 4 | 3 | 3 | 9 | 1 | 5 | 4 | 4 |
 
 | Connections | Rows | Made by the chart's wiring | Only in the code |
 |---|---|---|---|
-| calls | 37 | 27 | 10 |
+| calls | 39 | 29 | 10 |
 | signs in | 15 | 14 | 1 |
 | manages | 4 | 2 | 2 |
 | links | 3 | 0 | 3 |
@@ -178,7 +178,7 @@ to render the chart.
 | consumes | 6 | 6 | 0 |
 | writes | 10 | 10 | 0 |
 | reads | 4 | 4 | 0 |
-| all | 83 | 67 | 16 |
+| all | 85 | 69 | 16 |
 
 | What the chart runs, and the code | Rows | Claimed by |
 |---|---|---|
@@ -186,7 +186,7 @@ to render the chart.
 | volumes | 3 | a component |
 | services | 18 | listed: each leads to a workload |
 | paths of the Ingress | 11 | listed: each leads to a workload |
-| wires | 247 | 44 lead to another component, each a connection's via |
+| wires | 259 | 44 lead to another component, each a connection's via |
 | repositories of the organisation | 32 | a component: 28 active, 4 archived |
 
 | Decision records | Accepted | Proposed |

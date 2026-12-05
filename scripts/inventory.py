@@ -711,7 +711,8 @@ CHART = 'operator/platform/chart'
 # the values that turn on what a plain install leaves off, and the switches that make
 # a bundled part someone else's (each with what the chart needs then)
 CHART_ON = [('features.pipeline', 'true'), ('liveWorker.enabled', 'true'), ('backup.enabled', 'true'),
-            ('routing.provisionRoutes', 'true'), ('jobs.seed', 'true')]
+            ('routing.provisionRoutes', 'true'), ('jobs.seed', 'true'),
+            ('mail.host', 'smtp.example.org'), ('mail.from', 'zaentrum@example.org')]
 CHART_OFF = [(('identity.mode', 'external'), ('identity.issuer', 'https://id.example.com/realms/zaentrum')),
              (('eventStreaming.mode', 'external'), ('eventStreaming.bootstrap', 'kafka.example.com:9093')),
              (('databases.mode', 'external'), ('databases.external.host', 'postgres.example.com'))]

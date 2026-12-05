@@ -106,6 +106,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 |---|---|---|---|---|---|---|---|---|
 | `kubernetes` | the Kubernetes API of the cluster | service | outside | — | — | — | — | — |
 | `issue-tracker` | an issue tracker for bug reports | service | outside | — | — | — | — | — |
+| `mail-server` | the mail server the resource names | service | outside | — | — | — | — | — |
 | `metadata-service` | an outside metadata service | service | outside | — | — | — | — | — |
 | `fallback-metadata` | a second outside metadata service | service | outside | — | — | — | — | — |
 | `artwork-service` | an outside artwork service | service | outside | — | — | — | — | — |
@@ -114,6 +115,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `registries` | the image registry and the addons' chart sources | service | outside | — | — | — | — | — |
 
 - `issue-tracker`: Optional: OpenProject, when the secret zaentrum-feedback names one
+- `mail-server`: Only where spec.mail names a server and a sender
 - `metadata-service`: TMDB, its API and its image host, with the key the secret katalog-tmdb holds or the catalog setting tmdb.api_key
 - `fallback-metadata`: OMDb, asked where TMDB has nothing; only with a key of the admin's own
 - `artwork-service`: fanart.tv, asked where TMDB has no picture; only with a key of the admin's own

@@ -31,6 +31,7 @@ appliance,"the one-container install: a cluster of its own, the operator and a r
 demo-seed,"the reference demo's content: fetched, scanned and queued",demo,job,demo,,workload:zaentrum-operator:seed-demo-content;workload:zaentrum-operator:scan-catalog;workload:zaentrum-operator:enqueue-processing,"Only with jobs.seed, which the reference demo sets: a plain install runs none of it"
 kubernetes,the Kubernetes API of the cluster,outside,service,outside,,,
 issue-tracker,an issue tracker for bug reports,outside,service,outside,,,"Optional: OpenProject, when the secret zaentrum-feedback names one"
+mail-server,the mail server the resource names,outside,service,outside,,,Only where spec.mail names a server and a sender
 metadata-service,an outside metadata service,outside,service,outside,,,"TMDB, its API and its image host, with the key the secret katalog-tmdb holds or the catalog setting tmdb.api_key"
 fallback-metadata,a second outside metadata service,outside,service,outside,,,"OMDb, asked where TMDB has nothing; only with a key of the admin's own"
 artwork-service,an outside artwork service,outside,service,outside,,,"fanart.tv, asked where TMDB has no picture; only with a key of the admin's own"

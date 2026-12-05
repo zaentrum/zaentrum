@@ -2179,11 +2179,18 @@ wire:zaentrum-operator:portal-api PG_URL,wire,zaentrum-operator,portal-api PG_UR
 wire:zaentrum-operator:portal-api PORTAL_ACCOUNT_DELETION_TOKEN,wire,zaentrum-operator,portal-api PORTAL_ACCOUNT_DELETION_TOKEN,secret zaentrum-people deletion-token,,operator/platform/chart/templates/portal-api.yaml:125
 wire:zaentrum-operator:portal-api PORTAL_ADMIN_ROLE,wire,zaentrum-operator,portal-api PORTAL_ADMIN_ROLE,zaentrum-admin,,operator/platform/chart/templates/portal-api.yaml:90
 wire:zaentrum-operator:portal-api PORTAL_CHINO_API_URL,wire,zaentrum-operator,portal-api PORTAL_CHINO_API_URL,http://chino-api,,operator/platform/chart/templates/portal-api.yaml:127
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ALERTS_TO,wire,zaentrum-operator,portal-api PORTAL_MAIL_ALERTS_TO,,,operator/platform/chart/templates/portal-api.yaml:168
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ENCRYPTION,wire,zaentrum-operator,portal-api PORTAL_MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/portal-api.yaml:161
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/portal-api.yaml:163
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM_NAME,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/portal-api.yaml:165
+wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST,wire,zaentrum-operator,portal-api PORTAL_MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/portal-api.yaml:157
+wire:zaentrum-operator:portal-api PORTAL_MAIL_PORT,wire,zaentrum-operator,portal-api PORTAL_MAIL_PORT,587,,operator/platform/chart/templates/portal-api.yaml:159
 wire:zaentrum-operator:portal-api PORTAL_PASSWORD_POLICY,wire,zaentrum-operator,portal-api PORTAL_PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/portal-api.yaml:119
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_ID,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_ID,zaentrum-people,,operator/platform/chart/templates/portal-api.yaml:113
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/portal-api.yaml:115
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_KEYCLOAK_URL,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_KEYCLOAK_URL,http://keycloak:80/auth,,operator/platform/chart/templates/portal-api.yaml:109
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_REALM,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_REALM,zaentrum,,operator/platform/chart/templates/portal-api.yaml:111
+wire:zaentrum-operator:portal-api PORTAL_PUBLIC_URL,wire,zaentrum-operator,portal-api PORTAL_PUBLIC_URL,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:180
 wire:zaentrum-operator:portal-api SERVER_PORT,wire,zaentrum-operator,portal-api SERVER_PORT,8080,,operator/platform/chart/templates/portal-api.yaml:84
 wire:zaentrum-operator:postgres PGDATA,wire,zaentrum-operator,postgres PGDATA,/var/lib/postgresql/data/pgdata,,operator/platform/chart/templates/data.yaml:58
 wire:zaentrum-operator:postgres POSTGRES_DB,wire,zaentrum-operator,postgres POSTGRES_DB,zaentrum,,operator/platform/chart/templates/data.yaml:55
@@ -2228,6 +2235,11 @@ wire:zaentrum-operator:zaentrum-realm KC_ADMIN_USER,wire,zaentrum-operator,zaent
 wire:zaentrum-operator:zaentrum-realm KC_CLI_PASSWORD,wire,zaentrum-operator,zaentrum-realm KC_CLI_PASSWORD,secret zaentrum-keycloak-admin password,,operator/platform/chart/templates/realm.yaml:76
 wire:zaentrum-operator:zaentrum-realm KC_OPTS,wire,zaentrum-operator,zaentrum-realm KC_OPTS,-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:-UsePerfData -XX:MaxRAMPercentage=50,,operator/platform/chart/templates/realm.yaml:184
 wire:zaentrum-operator:zaentrum-realm KC_SERVER,wire,zaentrum-operator,zaentrum-realm KC_SERVER,http://keycloak:80/auth,,operator/platform/chart/templates/realm.yaml:71
+wire:zaentrum-operator:zaentrum-realm MAIL_ENCRYPTION,wire,zaentrum-operator,zaentrum-realm MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/realm.yaml:164
+wire:zaentrum-operator:zaentrum-realm MAIL_FROM,wire,zaentrum-operator,zaentrum-realm MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/realm.yaml:166
+wire:zaentrum-operator:zaentrum-realm MAIL_FROM_NAME,wire,zaentrum-operator,zaentrum-realm MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/realm.yaml:168
+wire:zaentrum-operator:zaentrum-realm MAIL_HOST,wire,zaentrum-operator,zaentrum-realm MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/realm.yaml:160
+wire:zaentrum-operator:zaentrum-realm MAIL_PORT,wire,zaentrum-operator,zaentrum-realm MAIL_PORT,587,,operator/platform/chart/templates/realm.yaml:162
 wire:zaentrum-operator:zaentrum-realm MASTER_FRONTEND_URL,wire,zaentrum-operator,zaentrum-realm MASTER_FRONTEND_URL,http://localhost:8080/auth,,operator/platform/chart/templates/realm.yaml:152
 wire:zaentrum-operator:zaentrum-realm PASSWORD_POLICY,wire,zaentrum-operator,zaentrum-realm PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/realm.yaml:139
 wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT,zaentrum-people,,operator/platform/chart/templates/realm.yaml:101

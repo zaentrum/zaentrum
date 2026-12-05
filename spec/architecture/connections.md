@@ -26,6 +26,7 @@ events on the bus, and the stores. Each is a row of
 | `katalog-manager-ui` | signs in | `keycloak` | — | — |
 | `portal-api` | calls | `chino-api` | a person's data | Deletes the data of someone an admin deletes |
 | `portal-api` | calls | `katalog-manager` | setting up | The library's volume and its scan, while the platform is set up |
+| `portal-api` | calls | `mail-server` | invites, the test mail | Only where mail is set up |
 | `portal-api` | signs in | `keycloak` | — | — |
 | `portal-api` | manages | `keycloak` | people | Adds, changes and deletes people in the bundled realm |
 | `portal-api` | manages | `kubernetes` | the platform's parts | Its parts, the Zaentrum resource, addons |
@@ -61,6 +62,7 @@ events on the bus, and the stores. Each is a row of
 | `subtitler` | calls | `live-worker` | its metrics | Leaves the GPU to live playback |
 | `transcoder` | calls | `katalog-manager` | claims and results | — |
 | `transcoder` | signs in | `keycloak` | a service's token | — |
+| `keycloak` | calls | `mail-server` | reset mails | The realm Job writes the server into the realm |
 | `zae` | calls | `portal-api` | /api/portal | The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps |
 | `zae` | signs in | `keycloak` | — | — |
 | `zae` | manages | `keycloak` | the self-test's account | — |
