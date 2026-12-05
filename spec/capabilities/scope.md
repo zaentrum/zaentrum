@@ -62,8 +62,8 @@ the targets, and the decision records the changes rest on.
 | Of the proposals |  |
 |---|---|
 | Rows of scope.csv | 48 |
-| proposed | 2 |
-| approved | 46 |
+| proposed | 0 |
+| approved | 48 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -188,7 +188,7 @@ None.
 | The component an app for Apple TV | `chino-tvos` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
 | The component an app for LG TVs | `chino-webos` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
 | The component an app for Roku players | `chino-roku` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
-| The component the Samsung TV app | `chino-tizen` | [components](../architecture/components.md) | published once 3.C18 brings it to Samsung's store | proposed |
+| The component the Samsung TV app | `chino-tizen` | [components](../architecture/components.md) | published once 3.C18 brings it to Samsung's store | approved |
 | The component push to the apps | `notifications` | [components](../architecture/components.md) | the push service waits for the decision on how a push reaches a phone | approved |
 <!-- end: later -->
 
@@ -210,7 +210,7 @@ None.
 | Find the servers on the home network without typing an address (what N.C12, 3.C14, 3.C15 leave open) | `find-server-on-network` | [Connecting and signing in](./chino.md#connecting-and-signing-in) | the Samsung TV: a web app there can't look for services on the network; it keeps the typed address and the recent ones | approved |
 | See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | approved |
 | See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | approved |
-| Choose the first administrator's name and password in the browser (what I.C9, I.C12, I.C13, I.C14 leave open) | `create-first-admin` | [Running the platform](./portal.md#running-the-platform) | in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows | proposed |
+| Choose the first administrator's name and password in the browser (what I.C9, I.C12, I.C13, I.C14 leave open) | `create-first-admin` | [Running the platform](./portal.md#running-the-platform) | in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows | approved |
 | Update the operator itself, and the one-container install, from the portal or the CLI (what I.C15, I.C16, I.C17, I.C18, I.C19 leave open) | `update-operator` | [Running the platform](./portal.md#running-the-platform) | in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster | approved |
 | Back up the library's files along with the databases | `back-up-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the library's files are large and on storage with tools of its own; the platform backs up what only it can restore, and the documentation says what to copy | approved |
 <!-- end: out -->

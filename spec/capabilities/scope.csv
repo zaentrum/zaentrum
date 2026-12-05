@@ -34,7 +34,7 @@ watch-live-channels,later,approved,"live channels are a product of their own, de
 chino-tvos,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
 chino-webos,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
 chino-roku,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
-chino-tizen,later,proposed,published once 3.C18 brings it to Samsung's store
+chino-tizen,later,approved,published once 3.C18 brings it to Samsung's store
 notifications,later,approved,the push service waits for the decision on how a push reaches a phone
 import-people-and-history,addon,approved,an importer reads the other server and writes through the platform's interfaces: the platform stays free of other products' formats
 send-webhooks,addon,approved,events are on the bus for addons; one that calls addresses outside the platform is an addon
@@ -46,4 +46,4 @@ rebuild-catalog-from-library,later,approved,the records the files carry leave ou
 match-catalog-to-library,later,approved,it follows the rebuild of the catalog from the library's files
 see-genre-rows,out,approved,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
 see-analyzed-parts,out,approved,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
-create-first-admin,out,proposed,"in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows"
+create-first-admin,out,approved,"in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows"
