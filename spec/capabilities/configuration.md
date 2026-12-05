@@ -28,7 +28,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 |---|---|---|---|---|---|---|
 | resource | 72 | 63 | 8 | 0 | 1 | 21 |
 | env | 69 | 67 | 0 | 0 | 2 | 15 |
-| catalog | 47 | 0 | 47 | 0 | 0 | 3 |
+| catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 9 | 0 | 0 | 9 | 0 | 0 |
 | code | 126 | 0 | 0 | 0 | 126 | 8 |
@@ -219,7 +219,6 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | The languages the subtitler makes subtitles in when a run names none `subtitler-languages`, for `make-subtitles` | operator | env | en, de, zh-Hans (a list of language tags) | shared |
 | How many CPU threads speech recognition uses where it runs on the CPU `asr-threads`, for `make-subtitles` | operator | env | 0, the library's own choice (a number) | keep |
 | The live worker's diagnostics: its filter chains logged, the media libraries' log level, faults for tests `live-diagnostics`, for `encode-while-playing` | operator | env | off; error; none (on, off; a log level; a list of faults) | keep |
-| Which audio languages a package keeps, and whether a lone original-language track always stays `audio-language-rules`, for `check-compliance`, `package-title` | admin | catalog | every language; on (a list of language codes; on, off) | — |
 
 - `extras-scan`: Typed into the settings table by hand; applies from the next scan
 - `library-layout`: Switched once, by the migration; refused while a transcode waits for its packager
@@ -236,9 +235,9 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `captions-backfill-reader`: On analyzer main; held from the release with the captions reader
 - `captions-read-timeout`: On analyzer main; held from the release with the captions reader
 - `ratings-countries`: The inventory's value column holds a parse slip; CH, DE, US is the code's default
-- `shown-languages`: packager.language_whitelist: not in the inventory. Also the default of the languages to make subtitles in
-- `keep-single-language`: packager.keep_original_if_single: not in the inventory
-- `subtitle-languages`: subtitles.languages (ADR-0014): not in the inventory; any signed-in caller reads it
+- `shown-languages`: Also the default of the languages to make subtitles in
+- `keep-single-language`: true, 1 or yes is on; unset is on, a blank value is off
+- `subtitle-languages`: subtitles.languages (ADR-0014), else packager.language_whitelist; any signed-in caller reads it
 - `small-file-threshold`: validate.small_file_threshold_mb: not in the inventory
 - `chapter-backfill-claims`: The catalog's chapters.backfill decides whether any are handed out
 - `keyframe-artwork`: An episode gets a still of its own as its backdrop
