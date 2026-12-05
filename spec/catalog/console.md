@@ -195,8 +195,10 @@ is shrunk.
   where a processing step has failed or a title breaks a rule, and on
   **scans** where nothing does. It is the app's own address that decides so,
   as the app opens: from its tile on the home page, the top bar's search, or
-  the address typed. An address that names a view opens that view, whatever
-  needs attention.
+  the address typed. It decides once both counts of section What needs
+  attention have come, showing the page's loading state meanwhile; where one
+  can't be read, it opens on needs attention, which says why. An address
+  that names a view opens that view, whatever needs attention.
 - **The names.** The catalog app's heading is “catalog”, with “Every title and
   its files” under it; catalog admin's is “catalog admin”, with “Scans,
   processing and rules” under it: the words of each app's tile on the home
@@ -1212,9 +1214,10 @@ of this chapter is built, or today where the operation is there already:
 
 Collections, libraries and scans (K.C32), each once the change of
 [the library](./library.md) it rests on is built. Listing the libraries,
-finding a title and adding a folder are `zae catalog libraries`,
-`zae catalog find` and `zae catalog libraries add-folder`, as L.C18 has them
-in [the library](./library.md#the-cli):
+finding a title, adding a folder and exporting a title are
+`zae catalog libraries`, `zae catalog find`, `zae catalog libraries add-folder`
+and `zae catalog export`, as L.C18 has them in
+[the library](./library.md#the-cli):
 
 | Command | Does | Calls |
 |---|---|---|
