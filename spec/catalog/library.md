@@ -770,8 +770,8 @@ walks its episodes itself (L.C18): the caller asks once and gets one file.
   would be refused (no package yet, a package not whole, an original no
   longer kept), is left out. Where any is, the archive's last entry is
   `Pioneer One/not exported.txt`: one line for each, its number, its title and
-  the refusal's sentence, “S01E03 Earthfall: This title has no package yet.
-  Take its original instead.” Where no episode can be had, the export is
+  the refusal's sentence, “S01E03 Alone in the Night: This title has no
+  package yet. Take its original instead.” Where no episode can be had, the export is
   refused before its first byte, with `EXPORT_NO_EPISODE`.
 - **One join at a time.** The episodes are joined one after another, and the
   archive counts as one of the two joins that may run (section Limits); an
@@ -1176,5 +1176,5 @@ as every declared command's is, with the lines
 | `zae catalog find` | the columns “ID”, “TYPE”, “YEAR”, “TITLE”, “LIBRARY” · the types “movie” · “series” · “episode” · “no title matches “pioneer”” · after a page, as every paged list prints it, how many match in all, or that there are more |
 | `zae catalog libraries add-folder` | the question's line for what it does: “adds the folder to the library; the catalog scans it, and the titles it finds join the library” · the plan's fields “library” and “kind” · then “added archive:/kids to Kids; a scan has started, and zae catalog libraries shows when it has ended” |
 | `zae catalog export options` | the fields “file”, “Big Buck Bunny (2008).mkv” · “from its package”, its size, “about 3.4 GB”, or the refusal's sentence · “from its original”, the same · “holds”, “1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · “lacks”, “surround, lossless audio”, or “—” where the library keeps no record of the title · for a season or a series “Pioneer One.zip” · “from their packages: 6 episodes, about 21.4 GB” · “from their originals: 4 episodes, about 30.2 GB” · then the columns “EPISODE”, “TITLE”, “IN THE ARCHIVE”, “PACKAGE”, “ORIGINAL”, a source its size, or “no” and the refusal's sentence |
-| `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Earthfall: This title has no package yet. Take its original instead.” |
+| `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Alone in the Night: This title has no package yet. Take its original instead.” |
 | every command | the catalog's sentence where it refuses, as every declared command prints a service's refusal · where the instance doesn't declare the command, `zae`'s line for a command not offered |
