@@ -385,9 +385,9 @@ out, and the rows keep their order when one is missing.
 ### 4.6.3 When the library changes
 
 On every app, what a screen shows of the library follows the catalog without
-a reload. While the app is in front and an account is signed
-in, it listens to chino-api's `GET /api/v1/events`, with the account's bearer,
-and reads again what it shows when the catalog says that titles changed:
+a reload. While the app is in front and an account is signed in, it listens
+to chino-api's `GET /api/v1/events`, with the account's bearer, and reads
+again what it shows when the catalog says that titles changed:
 home's rows, the grid of movies or of shows, a title's page with its seasons
 and episodes, and the search's results. A burst of changes is read once, 1.5
 seconds after the last of them. The screen keeps what it shows until the new
@@ -400,7 +400,7 @@ does this today; the phone app and the TVs read a screen again only when it
 opens (4.C23, 4.C24).
 
 A TV is where it matters most: home stands open there for hours, and a new
-episode should show up on it without anyone opening it again. On Android TV
+episode shows up on it without anyone opening it again. On Android TV
 and on a Samsung TV the app is in front while its screen is shown, and not
 while the TV's own home, another app or the TV's standby has the screen. A
 read there keeps the remote's focus where it is:
@@ -408,7 +408,7 @@ read there keeps the remote's focus where it is:
 - **On its card**, where that card is still in its row; else on the card that
   took its place, the row's last where the row is shorter now; else, where
   the row is gone, on the first card of the row that took its place, or on
-  **play** where no row is left. The same holds for a grid, and for the
+  the hero's **play** where no row is left. The same holds for a grid, and for the
   seasons and the episodes of a title's page.
 - **Still.** A row that comes or goes above the focus moves the page only as
   far as the focus needs to stay in view, and the focused card neither
