@@ -1451,7 +1451,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].body` | the request's body as JSON, with `"{name}"` where an input's value goes and `"{plan.<path>}"` where a value of the plan's answer goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled the same way, and `result`, the path to the answer under `data`; a GraphQL error is the service's refusal |
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
 | `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path of a row's key in the command's own answer |
-| `commands[].page` | how a list is paged: `size`, the input that carries how many, and its default, 50 where it names none, 500 at most; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one |
+| `commands[].page` | how a list is paged: `size`, the input that carries how many, with `default`, 50 where it names none, and `max`, the most `--limit` takes, 500 where it names none and never more; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one. The inputs it names are filled by `zae`, from `--limit` and `--all`, and take no flag of their own, so they may carry any name, `limit` and `offset` included |
 | `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
@@ -1593,11 +1593,11 @@ descriptor's, and `zae` knows none of them.
   `whoami`, `doctor`, `discover`, `require`, `addon`, `platform`, `setup`,
   `debug`, `version` or `help`, and in the document of version 2 also a
   platform service's name, `portal` or `catalog`, or a word a newer `zae`
-  keeps, `backup`, `library` or `machine`; where
-  an input takes the name of one of `zae`'s own flags (section How zae runs a
-  declared command); where a `file` input or a `secret` one has a `default`;
-  where a path breaks the rule of a path (section What a service declares);
-  and where a platform service names another base than its own.
+  keeps, `backup`, `library` or `machine`; where an input that takes a flag
+  has the name of one of `zae`'s own flags (section How zae runs a declared
+  command); where a `file` input or a `secret` one has a `default`; where a
+  path breaks the rule of a path (section What a service declares); and
+  where a platform service names another base than its own.
 - **`zae` holds to the same**: it calls a `base` only for a service the
   document marks `platform`. A command of a service marked `addon` that names
   a `base`, a command whose `file` or `secret` input has a `default`, and a
@@ -1707,7 +1707,10 @@ descriptor's, and `zae` knows none of them.
 - **`zae`'s own flags** are `--url`, `--json`, `--yes`, `--limit`, `--all`,
   `--output`, `--force`, `--follow`, `--wait`, `--timeout` and `--help`, and
   version 1's `--arg`, `--query` and `--data`. No input of a declared command
-  takes one of their names, or a name that ends in `-file` or `-stdin`.
+  takes one of their names, or a name that ends in `-file` or `-stdin`, but
+  the inputs its `page` names, which `zae` fills from `--limit` and `--all`
+  and which take no flag: `GET /api/portal/storage` is paged by its own
+  `limit` and `offset` so.
 - **Inputs** are flags named after them in kebab-case, `--proxy-url` for
   `proxyUrl`, and the positional ones arguments, in their order. A list takes
   its flag again for each value. A `bool` is `--name` for true and
@@ -1725,9 +1728,16 @@ descriptor's, and `zae` knows none of them.
   a label and its value, sentences. Without an `output`, a list prints as a
   table, a column for each value of its first row, and one thing as lines of
   a label and its value. `--json` prints the service's answer as it came.
-- **Pages.** A list prints as many rows as its `page` declares, and after them
-  the count of all where the service gives one, or that there are more where
-  it gives none; `--limit` sets how many, and `--all` follows every page.
+- **Pages.** A list prints as many rows as its `page` declares; `--limit`
+  sets how many, and `--all` follows every page. After the rows it prints
+  the count of all where the page names a `total`, or that there are more.
+  Where the page names a `next`, there are more while the answer gives a
+  cursor. Where it names neither, `zae` asks for one row more than it
+  prints, and there are more where that row comes; the next page starts
+  after the last row printed, and `--all` stops at a page that brings no row
+  more. So a list without either takes, for its `size` input, one more than
+  its `max`: `zae catalog titles` names `max` 199, as `items` takes 200 at
+  most.
 - **A file.** An answer that is a file goes to `--output FILE`, written to a
   name ending `.part` and renamed once the answer ended whole; nothing of it
   is cut, and a file that is there already is written over only with
@@ -2228,6 +2238,7 @@ words it. No line holds an address, a title or a text.
 | Two services behind one proxy | “zae: {service} and {other} are reached under one proxy key, {key}, so zae runs neither's commands; nothing was sent” |
 | A name claimed twice | “zae: not offered: this instance declares {service} twice, so zae runs neither” |
 | A placeholder's value refused | “zae: usage: {input} cannot be empty, . or ..” |
+| A declared list, after its rows | where the page names a total: “{n} of {total}” · where there are more and no total: “more: --all lists them all” |
 | A secret asked for | “{name} (not shown):” |
 | `zae doctor` without a sign-in | “{n} declared checks: run them with --sign-in” |
 | A declared check | as `zae doctor`'s own, with “skipped: {role} only” where the person lacks the role, and an addon's failure as a warning |

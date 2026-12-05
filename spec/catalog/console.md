@@ -1104,7 +1104,7 @@ The titles:
 
 | Command | Does | Calls |
 |---|---|---|
-| `zae catalog titles` | the list as the console has it, the newest first: id, title, type, year, original, package, packaged, status; `--type`, `--genre`, `--year`, `--search` and `--has-original` as its filters, 50 at a time by `limit` and `offset`. Once K.C3 is built, every title that matches, 50 at a time after a cursor, with the count of all, `--library`, `--match`, `--missing`, `--sort` and `--descending` | `items`; `titles` once K.C3 is built |
+| `zae catalog titles` | the list as the console has it, the newest first: id, title, type, year, original, package, packaged, status; `--type`, `--genre`, `--year`, `--search` and `--has-original` as its filters, 50 at a time by `limit` and `offset`, 199 at most with `--limit`, and without the count of all. Once K.C3 is built, every title that matches, 50 at a time after a cursor, with the count of all, `--library`, `--match`, `--missing`, `--sort` and `--descending` | `items`; `titles` once K.C3 is built |
 | `zae catalog title <id>` | a title: its type, year, rating, whether it is packaged and locked, the pipeline's status with its steps done, its tagline, and what the tab details shows | `item` |
 | `zae catalog person <id>` | a person: what the catalog keeps of them, and the titles that credit them | `person` |
 | `zae catalog match <id>` | matches the title again, by `--title` or by `--tmdb-id`, as identify does | `identify` |
