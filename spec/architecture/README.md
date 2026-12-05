@@ -161,16 +161,16 @@ to render the chart.
 | the pipeline | 4 | 3 |  | 1 |  |  |  |  |  |  |
 | bundled services | 5 | 5 |  |  |  |  |  |  |  |  |
 | running the platform | 3 | 1 | 2 |  |  |  |  |  |  |  |
-| outside the platform | 4 |  |  |  |  | 4 |  |  |  |  |
+| outside the platform | 8 |  |  |  |  | 8 |  |  |  |  |
 | the reference demo | 1 |  |  |  |  |  | 1 |  |  |  |
 | beside the platform | 5 |  |  |  |  |  |  | 5 |  |  |
 | later products | 4 |  |  |  |  |  |  |  | 4 |  |
 | retired | 4 |  |  |  |  |  |  |  |  | 4 |
-| all | 47 | 19 | 5 | 2 | 3 | 4 | 1 | 5 | 4 | 4 |
+| all | 51 | 19 | 5 | 2 | 3 | 8 | 1 | 5 | 4 | 4 |
 
 | Connections | Rows | Made by the chart's wiring | Only in the code |
 |---|---|---|---|
-| calls | 33 | 27 | 6 |
+| calls | 37 | 27 | 10 |
 | signs in | 15 | 14 | 1 |
 | manages | 4 | 2 | 2 |
 | links | 3 | 0 | 3 |
@@ -178,7 +178,7 @@ to render the chart.
 | consumes | 6 | 6 | 0 |
 | writes | 10 | 10 | 0 |
 | reads | 4 | 4 | 0 |
-| all | 79 | 67 | 12 |
+| all | 83 | 67 | 16 |
 
 | What the chart runs, and the code | Rows | Claimed by |
 |---|---|---|
@@ -252,7 +252,7 @@ hand, and a component's fact sheet lists its own beside what the model finds.
 | Backups are dumps of the bundled databases onto a claim; the library and an external database are left to their storage. The documentation of this repository does not describe backups | `postgres`, `media`, `zaentrum-operator` | `back-up-library`, `move-platform`, `schedule-backups`, `restore-backup` | [zaentrum-operator, README.md](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#backups-of-the-bundled-postgres-specbackup) |
 | The platform sends nothing to a person or an admin outside its apps: no mail, no push. An invite link is handed over by hand; a password is reset by an admin, in the identity provider's console | `portal-api`, `keycloak`, `notifications` | `mail-person`, `alert-admins`, `reset-own-password`, `get-push-notification` | [First run](../../docs/self-hosting.md#first-run) |
 | The catalog scans one folder of one volume, when it is told to | `katalog-manager`, `media` | `add-library-folder`, `keep-several-libraries`, `scan-by-itself` | [Getting content in](../../docs/self-hosting.md#getting-content-in) |
-| Titles' details come from one outside service, with a key of the admin's own | `katalog-manager`, `metadata-service` | `enrich-without-own-key`, `read-local-metadata`, `choose-artwork` | [First run](../../docs/self-hosting.md#first-run), [Network egress](../../docs/prerequisites.md#network-egress) |
+| Titles' details come from TMDB; OMDb fills details and matches it lacks, fanart.tv artwork; each only with a key of the admin's own. Without a key a plain install looks nothing up | `katalog-manager`, `metadata-service`, `fallback-metadata`, `artwork-service` | `enrich-without-own-key`, `read-local-metadata`, `choose-artwork` | [First run](../../docs/self-hosting.md#first-run), [Network egress](../../docs/prerequisites.md#network-egress) |
 | Where originals are retired a title is its package alone: renditions in segments, stereo and HDR10, and deleting is final. Originals are kept unless an admin sets them to go once packaged | `packager`, `katalog-manager`, `media` | `export-title`, `play-surround` | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | The apps are for the web, Android and iOS phones and tablets, Android TV and Samsung TVs, none from a public store yet | `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `chino-tvos`, `chino-webos`, `chino-roku` | `get-app-from-store` | [The apps](../../docs/releases.md#the-apps) |
 | A title is sent to a Google Cast device or an AirPlay screen alone: the TV apps can't be reached from a phone or a computer. The TV apps take nothing from another device: none is a cast receiver, none announces itself, and the server keeps no list of screens | `chino-api`, `chino-mobile`, `chino-web`, `chino-androidtv`, `chino-tizen` | `find-tv-app` | [14.2.2](../chino/casting.md#1422-feature-by-feature) |

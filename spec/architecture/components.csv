@@ -31,8 +31,12 @@ appliance,"the one-container install: a cluster of its own, the operator and a r
 demo-seed,"the reference demo's content: fetched, scanned and queued",demo,job,demo,,workload:zaentrum-operator:seed-demo-content;workload:zaentrum-operator:scan-catalog;workload:zaentrum-operator:enqueue-processing,"Only with jobs.seed, which the reference demo sets: a plain install runs none of it"
 kubernetes,the Kubernetes API of the cluster,outside,service,outside,,,
 issue-tracker,an issue tracker for bug reports,outside,service,outside,,,"Optional: OpenProject, when the secret zaentrum-feedback names one"
-metadata-service,an outside metadata service,outside,service,outside,,,"TMDB, with the key the secret katalog-tmdb holds"
+metadata-service,an outside metadata service,outside,service,outside,,,"TMDB, its API and its image host, with the key the secret katalog-tmdb holds or the catalog setting tmdb.api_key"
+fallback-metadata,a second outside metadata service,outside,service,outside,,,"OMDb, asked where TMDB has nothing; only with a key of the admin's own"
+artwork-service,an outside artwork service,outside,service,outside,,,"fanart.tv, asked where TMDB has no picture; only with a key of the admin's own"
 chapters-service,an outside database of chapter names,outside,service,outside,,,"ChaptersDB, when CHAPTERSDB_ENABLED is on: the chart has it off"
+intro-service,an outside database of intro and credits times,outside,service,outside,,,"Asked by each title's TMDB id, season and episode, with no key needed; on unless TIDB_ENABLED is false"
+registries,the image registry and the addons' chart sources,outside,service,outside,,,ghcr.io for the platform's images; an addon's chart at its oci:// or https:// address
 zaentrum,"the front door: the docs, the specification, the releases",beside,docs,beside,zaentrum,,
 zaentrum-site,"the site: the product page, the docs and the specification",beside,docs,beside,zaentrum.github.io,,
 shared-files,the files every repository shares: the security policy and the guide to contributing,beside,docs,beside,.github,,

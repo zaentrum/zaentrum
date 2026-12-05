@@ -47,7 +47,9 @@ katalog-manager,media,writes,,wire:zaentrum-operator:katalog-manager-api volume 
 katalog-manager,kafka,publishes,catalog.item.discovered;catalog.item.enriched;catalog.item.analyzed;catalog.item.transcoded;catalog.item.packaged;catalog.item.removed;catalog.extra.queued;catalog.extra.packaged,wire:zaentrum-operator:katalog-manager-api KAFKA_BROKERS;env:katalog-manager:KAFKA_BROKERS,"analyzed and transcoded only to start a step again: retries, a re-encode, the item actions"
 katalog-manager,kafka,consumes,catalog.item.discovered;catalog.item.enriched;catalog.item.analyzed;catalog.item.transcoded;catalog.item.packaged;catalog.item.removed;catalog.extra.packaged,wire:zaentrum-operator:katalog-manager-api KAFKA_ENRICHER_GROUP,"Its enricher (discovered); the console's live stream tails all of them from the newest offset, a group per pod"
 katalog-manager,keycloak,signs in,,wire:zaentrum-operator:katalog-manager-api SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI;env:katalog-manager:OIDC_ISSUER;env:katalog-manager:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,
-katalog-manager,metadata-service,calls,metadata,wire:zaentrum-operator:katalog-manager-api TMDB_API_KEY;env:katalog-manager:TMDB_API_KEY,With a key
+katalog-manager,metadata-service,calls,metadata,wire:zaentrum-operator:katalog-manager-api TMDB_API_KEY;env:katalog-manager:TMDB_API_KEY;setting:katalog-manager:tmdb.api_key,With a key
+katalog-manager,fallback-metadata,calls,details and matches TMDB lacks,env:katalog-manager:OMDB_API_KEY;setting:katalog-manager:omdb.api_key,Only with a key
+katalog-manager,artwork-service,calls,artwork TMDB lacks,env:katalog-manager:FANART_API_KEY;env:katalog-manager:FANART_CLIENT_KEY;setting:katalog-manager:fanart.api_key;setting:katalog-manager:fanart.client_key,Only with a key
 katalog-manager,chapters-service,calls,chapter names,env:katalog-manager:CHAPTERSDB_BASE_URL,Off in the chart
 katalog-ingest,katalog-api,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_API_URL;env:katalog-ingest:KATALOG_API_URL,Wired by the chart only: the scaffold's client is a stub and sends no request
 katalog-ingest,katalog-manager,calls,,wire:zaentrum-operator:katalog-ingest KATALOG_MANAGER_API_URL;env:katalog-ingest:KATALOG_MANAGER_API_URL,Wired by the chart only: the scaffold's client is a stub and sends no request
@@ -57,6 +59,7 @@ analyzer,kafka,publishes,catalog.item.analyzed,wire:zaentrum-operator:analyzer P
 analyzer,katalog-manager,calls,claims and results,wire:zaentrum-operator:analyzer KATALOG_API_URL;env:analyzer:KATALOG_API_URL,
 analyzer,keycloak,signs in,a service's token,wire:zaentrum-operator:analyzer OIDC_TOKEN_URL;env:analyzer:OIDC_TOKEN_URL,
 analyzer,media,writes,,wire:zaentrum-operator:analyzer volume media,
+analyzer,intro-service,calls,intro and credits times,env:analyzer:TIDB_ENABLED;env:analyzer:TIDB_API_KEY,On by default; a key is optional
 transcoder,kafka,consumes,catalog.item.analyzed;catalog.extra.queued,wire:zaentrum-operator:transcoder CONSUME_TOPIC;wire:zaentrum-operator:transcoder EXTRAS_GROUP_ID;wire:zaentrum-operator:transcoder KAFKA_BROKERS;env:transcoder:CONSUME_TOPIC;env:transcoder:KAFKA_BROKERS,
 transcoder,kafka,publishes,catalog.item.transcoded;catalog.extra.transcoded,wire:zaentrum-operator:transcoder PRODUCE_TOPIC;env:transcoder:PRODUCE_TOPIC,
 transcoder,katalog-manager,calls,claims and results,wire:zaentrum-operator:transcoder KATALOG_API_URL;env:transcoder:KATALOG_API_URL,
@@ -71,6 +74,7 @@ subtitler,live-worker,calls,its metrics,env:subtitler:LIVE_METRICS_URL,Leaves th
 keycloak,postgres,writes,keycloak,wire:zaentrum-operator:keycloak KC_DB_URL_HOST,
 zaentrum-operator,kubernetes,manages,the platform,env:zaentrum-operator:KUBERNETES_SERVICE_HOST,"The chart's parts, addons' charts"
 zaentrum-operator,zaentrum,calls,releases.json,env:zaentrum-operator:RELEASES_URL,The versions it may update to
+zaentrum-operator,registries,calls,"image digests, addon charts",env:zaentrum-operator:PIN_DIGESTS;field:zaentrum-operator:ZaentrumAddon.spec.chart.ref,"Pins each ghcr.io/zaentrum image to its digest before applying, unless PIN_DIGESTS=false; fetches addons' charts"
 zae,portal-api,calls,/api/portal,command:zae:platform;command:zae:addon;command:zae:setup;command:zae:debug;command:zae:doctor;command:zae:discover;command:zae:require;command:zae:whoami,"The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps"
 zae,keycloak,signs in,,command:zae:login,
 zae,keycloak,manages,the self-test's account,wire:zaentrum-operator:zaentrum-verify KC_SERVER,

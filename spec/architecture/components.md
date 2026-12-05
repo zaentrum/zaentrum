@@ -106,11 +106,19 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `kubernetes` | the Kubernetes API of the cluster | service | outside | — | — | — | — | — |
 | `issue-tracker` | an issue tracker for bug reports | service | outside | — | — | — | — | — |
 | `metadata-service` | an outside metadata service | service | outside | — | — | — | — | — |
+| `fallback-metadata` | a second outside metadata service | service | outside | — | — | — | — | — |
+| `artwork-service` | an outside artwork service | service | outside | — | — | — | — | — |
 | `chapters-service` | an outside database of chapter names | service | outside | — | — | — | — | — |
+| `intro-service` | an outside database of intro and credits times | service | outside | — | — | — | — | — |
+| `registries` | the image registry and the addons' chart sources | service | outside | — | — | — | — | — |
 
 - `issue-tracker`: Optional: OpenProject, when the secret zaentrum-feedback names one
-- `metadata-service`: TMDB, with the key the secret katalog-tmdb holds
+- `metadata-service`: TMDB, its API and its image host, with the key the secret katalog-tmdb holds or the catalog setting tmdb.api_key
+- `fallback-metadata`: OMDb, asked where TMDB has nothing; only with a key of the admin's own
+- `artwork-service`: fanart.tv, asked where TMDB has no picture; only with a key of the admin's own
 - `chapters-service`: ChaptersDB, when CHAPTERSDB_ENABLED is on: the chart has it off
+- `intro-service`: Asked by each title's TMDB id, season and episode, with no key needed; on unless TIDB_ENABLED is false
+- `registries`: ghcr.io for the platform's images; an addon's chart at its oci:// or https:// address
 
 ## The reference demo
 

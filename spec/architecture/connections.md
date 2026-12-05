@@ -47,9 +47,12 @@ events on the bus, and the stores. Each is a row of
 | `katalog-api` | signs in | `keycloak` | — | — |
 | `katalog-ingest` | calls | `katalog-api` | — | Wired by the chart only: the scaffold's client is a stub and sends no request |
 | `katalog-ingest` | calls | `katalog-manager` | — | Wired by the chart only: the scaffold's client is a stub and sends no request |
+| `katalog-manager` | calls | `artwork-service` | artwork TMDB lacks | Only with a key |
 | `katalog-manager` | calls | `chapters-service` | chapter names | Off in the chart |
+| `katalog-manager` | calls | `fallback-metadata` | details and matches TMDB lacks | Only with a key |
 | `katalog-manager` | calls | `metadata-service` | metadata | With a key |
 | `katalog-manager` | signs in | `keycloak` | — | — |
+| `analyzer` | calls | `intro-service` | intro and credits times | On by default; a key is optional |
 | `analyzer` | calls | `katalog-manager` | claims and results | — |
 | `analyzer` | signs in | `keycloak` | a service's token | — |
 | `packager` | calls | `katalog-manager` | packaging complete | It publishes nothing: katalog-manager announces the package |
@@ -61,6 +64,7 @@ events on the bus, and the stores. Each is a row of
 | `zae` | calls | `portal-api` | /api/portal | The admin API: the platform, addons, setup, debug, discovery; an addon's commands through /api/portal/apps |
 | `zae` | signs in | `keycloak` | — | — |
 | `zae` | manages | `keycloak` | the self-test's account | — |
+| `zaentrum-operator` | calls | `registries` | image digests, addon charts | Pins each ghcr.io/zaentrum image to its digest before applying, unless PIN_DIGESTS=false; fetches addons' charts |
 | `zaentrum-operator` | calls | `zaentrum` | releases.json | The versions it may update to |
 | `zaentrum-operator` | manages | `kubernetes` | the platform | The chart's parts, addons' charts |
 | `demo-seed` | calls | `katalog-manager` | a scan | — |
