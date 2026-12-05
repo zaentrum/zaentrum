@@ -1169,9 +1169,10 @@ of this chapter is built, or today where the operation is there already:
 | `zae catalog extras package <extra>`, `extras package-all <id>` | packages an extra, or every extra of the title, again | `packageExtra`, `packageExtras` |
 
 Collections, libraries and scans (K.C32), each once the change of
-[the library](./library.md) it rests on is built. Listing the libraries and
-adding a folder are `zae library list` and `zae library add-folder`, as L.C18
-has them:
+[the library](./library.md) it rests on is built. Listing the libraries,
+finding a title and adding a folder are `zae catalog libraries`,
+`zae catalog find` and `zae catalog libraries add-folder`, as L.C18 has them
+in [the library](./library.md#the-cli):
 
 | Command | Does | Calls |
 |---|---|---|
@@ -1291,7 +1292,7 @@ that is the owner's, or takes away something the console has today.
 | K.C29 | Rules, processing and activity from the CLI | CLI, Server | the views rules, processing and activity alone show the titles that break a rule, check again, save the report, queue titles to be processed again, show the re-encode queue, the steps and the failed ones, retry them, and follow the pipeline; `zae` has none of it | section From a terminal, Rules, processing and activity: katalog-manager declares `zae catalog rules`, `rules check`, `rules csv`, `rework`, `rework matching`, `reencode-queue`, `processing`, `failed`, `retry`, `retry all` and `activity` in its capability descriptor of version 2 (R.C23), the report written whole to a file and the activity followed on the catalog's stream (ADR-0025, the owner 2026-12-05) | approved |
 | K.C30 | The catalog's settings from the CLI | CLI, Server | the view settings alone sets the four keys and the stored settings; `zae setup metadata` sets one key, the reference database's | section From a terminal, The settings: katalog-manager declares `zae catalog settings`, `settings add`, `settings set`, `settings remove`, `keys set` and `keys clear` in its capability descriptor of version 2 (R.C23), a key a secret input; once K.C23 is built the settings by name, `settings reset`, and no `settings add` (ADR-0025, the owner 2026-12-05) | approved |
 | K.C31 | A title's pages from the CLI | CLI, Server | the console's tabs alone will show a title's matches, fields, pictures, files, subtitles and extras, and change them; katalog-manager's `holdOriginal`, `addExtra`, `removeExtra`, `packageExtra` and `packageExtras` are reached through the API alone | section From a terminal, A title's pages: katalog-manager declares `zae catalog matches`, `describe`, `artwork`, `artwork use`, `artwork upload`, `artwork reset`, `files`, `hold`, `unhold`, `subtitles`, `subtitles add`, `subtitles remove`, `extras`, `extras add`, `extras remove`, `extras package` and `extras package-all` in its capability descriptor of version 2 (R.C23), and `edit` keeps fields by hand one by one; each once the change of this chapter it rests on is built, `files`, `hold`, `unhold` and the extras' today (ADR-0025) | proposed |
-| K.C32 | Collections, libraries and scans from the CLI | CLI, Server | the views collections, libraries and scans will be the console's alone; `zae library` lists the libraries and adds a folder (L.C18) | section From a terminal, Collections, libraries and scans: katalog-manager declares `zae catalog collections`, `collection`, `collections add`, `set`, `remove`, `add-titles`, `remove-title`, `move` and `hand-back`, `libraries add`, `set`, `remove` and `remove-folder`, `folders`, `move`, `scan`, `scans`, `scans files` and `scans csv` in its capability descriptor of version 2 (R.C23), each once the change of [the library](./library.md) it rests on is built (ADR-0025) | proposed |
+| K.C32 | Collections, libraries and scans from the CLI | CLI, Server | the views collections, libraries and scans will be the console's alone; L.C18 lists the libraries and adds a folder from the CLI | section From a terminal, Collections, libraries and scans: katalog-manager declares `zae catalog collections`, `collection`, `collections add`, `set`, `remove`, `add-titles`, `remove-title`, `move` and `hand-back`, `libraries add`, `set`, `remove` and `remove-folder`, `folders`, `move`, `scan`, `scans`, `scans files` and `scans csv` in its capability descriptor of version 2 (R.C23), each once the change of [the library](./library.md) it rests on is built (ADR-0025) | proposed |
 
 ## States
 

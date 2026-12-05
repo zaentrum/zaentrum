@@ -176,7 +176,7 @@ flowchart LR
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 1 | 12 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
-| 28 | [The library](#the-library) | Groundwork in every repository | 14 | 0 | 14 | 0 | 0 |
+| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
@@ -184,7 +184,7 @@ flowchart LR
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
-| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 9 | 3 | 6 | 0 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 3 | 7 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 1 | 1 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
@@ -763,7 +763,7 @@ The first-run page offers a restore from a backup, and a one-machine install cop
 
 ## The library
 
-Several libraries with their folders, scans that run by themselves, collections kept by the catalog, a title back as one file, the command line and the documentation. After: [Groundwork in every repository](#groundwork-in-every-repository).
+Several libraries with their folders, scans that run by themselves, collections kept by the catalog, a title back as one file, and the documentation; its commands are among an admin's, from a terminal. After: [Groundwork in every repository](#groundwork-in-every-repository).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -779,7 +779,6 @@ Several libraries with their folders, scans that run by themselves, collections 
 | [L.C13](../catalog/library.md#changes) | Collections made from enrichment | Server | approved |
 | [L.C16](../catalog/library.md#changes) | The media tool in the catalog's image | Images | approved |
 | [L.C17](../catalog/library.md#changes) | A title as one file | Server | approved |
-| [L.C18](../catalog/library.md#changes) | `zae library` | CLI | approved |
 | [L.C19](../catalog/library.md#changes) | The documentation | Docs | approved |
 
 ## The catalog console
@@ -903,6 +902,7 @@ Each service declares what an admin does as commands in its capability descripto
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
 | [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | proposed |
 | [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | proposed |
+| [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | approved |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
 | [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | proposed |
 | [R.C24](../portal/operations.md#changes) | Mail and the database from the CLI | CLI, Server | approved |

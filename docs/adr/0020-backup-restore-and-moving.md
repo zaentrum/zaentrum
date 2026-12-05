@@ -2,6 +2,16 @@
 
 **Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
 
+> **Status — the commands renamed by ADR-0025.** Since
+> [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md) the commands for
+> backups are declared by portal-api: what decision 5 calls `zae backup`,
+> listing the sets, changing the schedule and how many are kept, and a backup
+> now, is `zae portal backups`, `backups look`, `backups set` and
+> `backups now` (change R.C18 of
+> [Running the platform](../../spec/portal/operations.md#the-backups-interface)).
+> A restore alone stays compiled into `zae`, as `zae backup restore`, because
+> it stops portal-api and goes on while nothing answers.
+
 ## Context
 
 The platform backs up its bundled databases every day, and only somebody with `kubectl` can use what it keeps.

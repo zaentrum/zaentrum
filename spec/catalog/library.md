@@ -903,16 +903,34 @@ one is not there.
 
 ### The CLI
 
-`zae library` is a static group of commands, as `zae setup` is. It calls
-katalog-manager's GraphQL at `/api/manage/query` and its export route with the
-admin's bearer.
+What an admin does with the libraries can be done with `zae` too
+([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
+katalog-manager declares the commands in its capability descriptor, named
+`catalog`, as [Running the platform](../portal/operations.md#commands-from-a-terminal)
+sets out, beside those of [the catalog console](./console.md#from-a-terminal),
+each once the change it rests on is built. Each calls `/api/manage/query`
+with the admin's bearer, and prints what its `output` declares, in the words
+of the section Words.
+
+| Command | Does | Calls |
+|---|---|---|
+| `zae catalog libraries` | once L.C3 is built: lists the libraries: name, id, kind, the number of titles, how it is scanned, its last scan, and its folders | `libraries` |
+| `zae catalog find <words>` | lists the titles whose name holds the words, 50 at a time: id, type, year, title, and once L.C3 is built their library | `items` with `search`; `titles` once K.C3 is built |
+| `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it. Asks first, with the library its plan reads | `addLibraryFolder`; the plan `library` |
+
+One command stays compiled into `zae`, for its reason, as the table of
+[Running the platform](../portal/operations.md#commands-from-a-terminal) has
+it:
 
 | Command | Does |
 |---|---|
-| `zae library list --url …` | lists the libraries: name, id, kind, the number of titles, when it is scanned, its last scan, and its folders. `--json` prints the server's answer |
-| `zae library find <words> --url …` | lists the titles whose name holds the words, 50 at most: id, type, year, title, library |
-| `zae library add-folder <library> <volume> <path> --url …` | says what it will add, asks, then adds the folder to the library, which is named by its id or its name. `--move-titles` moves the titles already taken in from it. Without a terminal it needs `--yes` |
-| `zae library export <id> --url …` | writes a movie or an episode as one file. `--output` names the file, or a folder to put it in; without it, the current folder. `--original` takes the original. It writes to a name ending `.part` and renames the file when the download ended whole. It never writes over a file unless `--force` says so. For a series' id it writes each episode that has a file into `--output`, which is then a folder, as `Pioneer One/Season 01/Pioneer One - S01E01 - Earthfall.mkv` |
+| `zae library export <id> --url …` | once L.C17 is built: writes a movie or an episode as one file. `--output` names the file, or a folder to put it in; without it, the current folder. `--original` takes the original. It writes to a name ending `.part` and renames the file when the download ended whole. It never writes over a file unless `--force` says so. For a series' id it writes each episode that has a file into `--output`, which is then a folder, as `Pioneer One/Season 01/Pioneer One - S01E01 - Earthfall.mkv` |
+
+It is compiled in because a series is written as many files, each episode
+into folders of its own under `--output`, each fetched with a ticket of its
+own from `requestExport`, which a declared command, one call and at most one
+file, can't do. It calls `exportOptions`, `requestExport` and the export
+route with the admin's bearer.
 
 `zae setup scan` stays as it is and scans every library. The exit codes are
 the CLI's contract: 0 done; 1 the catalog refused, or a download broke off; 2
@@ -947,7 +965,7 @@ other choice last.
 | L.C15 | Collections for the apps | Server | chino-api has no route for a collection | chino-api serves `GET /api/v1/collections`, `GET /api/v1/collections/{id}`, and a collection's `poster` and `backdrop` beside a title's artwork routes; a title's detail carries its `collections` (section What the server offers, The read side) | approved |
 | L.C16 | The media tool in the catalog's image | Images | katalog-manager's image holds its one program, on a base without a media tool | katalog-manager's image carries `ffmpeg`, the release the transcoder's and chino-stream's images pin. The service starts without it, and then refuses an export from a package with `EXPORT_UNAVAILABLE` | approved |
 | L.C17 | A title as one file | Server | a title's original can be read whole only while it exists, at a route no app calls and the platform does not publish; once it is retired, the title is its package's segments alone | Recommended: katalog-manager serves `GET /api/manage/export/{itemId}` to admins, by their bearer or by a ticket from `requestExport`. For `source=package` it joins the package into a Matroska file as it sends it, nothing encoded again, holding what the section Getting a title back as a file lists; for `source=original` it sends the original with byte ranges. `exportOptions` says what can be had and what the package lacks. Two joins run at a time, and a join that fails breaks the connection. The other choice is to join into the work folder first and serve the finished file: the file then has an index and the download a length and a resume, and it needs free room of the title's size and a wait before the first byte (ADR-0021, To prove first) | approved |
-| L.C18 | `zae library` | CLI | the CLI starts a scan, `zae setup scan`, and does nothing else with the library | `zae library list`, `find`, `add-folder` and `export`, as the section What the server offers, The CLI sets them out, with the texts of the section Words and the states of the section States | approved |
+| L.C18 | The library from the CLI | CLI, Server | the CLI starts a scan, `zae setup scan`, and does nothing else with the library | as the section What the server offers, The CLI sets them out: katalog-manager declares `zae catalog libraries`, `find` and `libraries add-folder` in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23), each once the change it rests on is built; `zae library export` is compiled into `zae`, once L.C17 is built, as a series is written as many files into a folder; with the texts of the section Words and the states of the section States (ADR-0025) | approved |
 | L.C19 | The documentation | Docs | `docs/self-hosting.md` says the catalog reads one folder and is scanned by hand; `docs/operator.md` lists no further volume; `docs/extending/ingest.md` holds a path to the media root | `docs/self-hosting.md` (First run, Getting content in) describes the default folder, libraries and their folders, scans that start by themselves, the files read beside a title and a title had back as a file; `docs/operator.md` lists `storage.libraryVolumes` and the condition `LibraryVolumes`; `docs/extending/ingest.md` says a path lies in a library's folder. Each says only what is built by then | approved |
 
 ## States
@@ -1002,17 +1020,17 @@ chapter adds, as the server answers them, and of the commands.
 
 | Command | State | What it prints | Exit |
 |---|---|---|---|
-| `zae library list` | no library yet | the line for an install without a library | 0 |
-| `zae library find` | nothing matches | the line for no match | 0 |
-| `zae library add-folder` | the catalog refuses the folder | “zae: the catalog refused:” and the server's sentence | 1 |
-| `zae library add-folder` | no library has that id or name | the line for a library that is not there, with the names there are | 2 |
-| `zae library add-folder` | no terminal and no `--yes` | the line that asks for `--yes`; nothing is written | 2 |
+| `zae catalog libraries` | no library yet | the line for an install without a library | 0 |
+| `zae catalog find` | nothing matches | the line for no match | 0 |
+| `zae catalog libraries add-folder` | the catalog refuses the folder | the catalog's sentence, as for every declared command | 1 |
+| `zae catalog libraries add-folder` | no library has that id | the catalog's sentence for a library that is not there | 1 |
+| `zae catalog libraries add-folder` | no terminal and no `--yes` | the line that asks for `--yes`; nothing is written | 2 |
 | `zae library export` | the catalog refuses | “zae: the catalog refused:” and the server's sentence | 1 |
 | `zae library export` | the file is there already | the line that names `--force`; nothing is written | 2 |
 | `zae library export` | the download broke off | the line for a download that broke off; the `.part` file is deleted | 1 |
 | every command | the instance can't be reached | zae's line for an instance it could not reach, as its other commands print it | 4 |
 | every command | the bearer is missing or no admin's | zae's line for a refused bearer | 5 |
-| every command | the instance's catalog is older than this chapter | “zae: not offered:” and what the catalog lacks | 3 |
+| every command | the instance's catalog is older than this chapter | “zae: not offered:” and what the catalog lacks, or, for a declared command, `zae`'s line for a command the instance doesn't declare | 3 |
 
 ## Words
 
@@ -1105,14 +1123,18 @@ inside one is filled in.
 
 ### The commands
 
-The commands write in the voice of zae's other commands: the instance first,
-then lines of a label and its value. `https://media.example.org` stands for
-the address given with `--url`.
+The commands write in the voice of zae's other commands. A declared command
+prints what its `output` declares
+([how an answer is shown](../portal/operations.md#how-an-answer-is-shown)):
+a table, lines of a label and its value, sentences; a date in the format
+`date`. `zae library export` writes the instance first, then lines of a label
+and its value; `https://media.example.org` stands for the address given with
+`--url`.
 
 | Command | Text |
 |---|---|
-| `zae library list` | the head “https://media.example.org — 3 libraries” · “https://media.example.org — 1 library” · “https://media.example.org — no library yet; files put into the default folder, media:/media, make the first ones” · a library's line “Movies (movies)   movies · 1,204 titles · when files change · last scan 15 Nov 2026 03:00, nothing changed”, the id in brackets · the kinds “movies” · “shows” · the scans “when files change” · “every 1 hour” · “only by hand” · the last scan “never scanned” · “nothing changed” · “3 added, 1 changed, 0 gone, 2 passed over” · “failed” and the scan's error · a folder's line “media:/media (the default folder)” · “archive:/films” · “archive:/films — can't be reached” |
-| `zae library find` | “https://media.example.org — 2 titles match “pioneer”” · “https://media.example.org — 1 title matches “pioneer”” · “https://media.example.org — no title matches “pioneer”” · “https://media.example.org — the first 50 of 212 titles that match “the”; use more words” · a row: the id, “movie” or “series” or “episode”, the year, the title, the library |
-| `zae library add-folder` | “https://media.example.org — add a folder to Kids” · “folder       archive:/kids” · “then         the catalog scans it, and the movies it finds join Kids” · for a shows library “the shows it finds” · with `--move-titles` “moves        the titles already taken in from this folder” · the question “add this folder? [y/N]” · “added archive:/kids to Kids — a scan has started; follow it with zae library list --url https://media.example.org” · “nothing added” · “zae: no library is named “Kid”; there are: Kids, Movies, Shows” · “zae: this needs a terminal to ask, or --yes” |
+| `zae catalog libraries` | “3 libraries” · “1 library” · “no library yet; files put into the default folder, media:/media, make the first ones” · the columns “NAME”, “ID”, “KIND”, “TITLES”, “SCANS”, “LAST SCAN”, “FOLDERS” · the kinds “movies” · “shows” · the scans “when files change” · “on a schedule” · “only by hand” · the last scan its date, or “never scanned” · the folders by their names, “media:/media, archive:/films” |
+| `zae catalog find` | the columns “ID”, “TYPE”, “YEAR”, “TITLE”, “LIBRARY” · the types “movie” · “series” · “episode” · “no title matches “pioneer”” · after a page, as every paged list prints it, how many match in all, or that there are more |
+| `zae catalog libraries add-folder` | the question's line for what it does: “adds the folder to the library; the catalog scans it, and the titles it finds join the library” · the plan's fields “library” and “kind” · then “added archive:/kids to Kids; a scan has started, and zae catalog libraries shows when it has ended” |
 | `zae library export` | “https://media.example.org — export Big Buck Bunny (2008)” · “from         its package” · “from         its original” · “writes       ./Big Buck Bunny (2008).mkv” · “holds        1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · while it writes, on a terminal, “written      3.1 GB” · “exported Big Buck Bunny (2008) to ./Big Buck Bunny (2008).mkv — 3.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · for a series “https://media.example.org — export Pioneer One: 6 episodes” · “exported 6 of 6 episodes to ./Pioneer One” · “exported 5 of 6 episodes to ./Pioneer One; 1 failed: S01E03, This title has no package yet. Take its original instead.” |
 | every command | “zae: the catalog refused:” and the server's sentence · “zae: not offered: this instance's catalog has no libraries” · “zae: not offered: this instance's catalog has no export” |
