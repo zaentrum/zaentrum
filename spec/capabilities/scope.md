@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 452 |
 | proposed | 0 |
-| approved | 431 |
-| built | 20 |
+| approved | 427 |
+| built | 24 |
 | verified | 0 |
 | withdrawn | 1 |
 
@@ -116,7 +116,7 @@ Approving the change takes the recommendation.
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
-| [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | approved |
+| [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
 | [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
 | [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | built |

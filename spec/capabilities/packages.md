@@ -140,12 +140,12 @@ flowchart LR
 <!-- generated: packages -->
 |  | Package | After | Changes | proposed | approved | built | verified |
 |---|---|---|---|---|---|---|---|
-| 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 1 | 4 | 0 |
+| 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 0 | 5 | 0 |
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
 | 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 11 | 0 | 11 | 0 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
-| 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 15 | 0 | 0 |
+| 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 22 | 0 | 22 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
@@ -165,7 +165,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 17 | 0 | 11 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 22 | 0 | 22 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 14 | 7 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 21 | 0 | 13 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 14 | 0 | 14 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -186,7 +186,7 @@ Each repository says how it is built, tested and changed, runs its tests and the
 | [T.C1](../platform/trust.md#changes) | A security policy in every repository | Docs | built |
 | [T.C2](../platform/trust.md#changes) | A guide to contributing, and each repository's own | Docs | built |
 | [T.C3](../platform/trust.md#changes) | Every repository's tests on every change | Images | built |
-| [T.C4](../platform/trust.md#changes) | Images signed, with the record of their build and a list of what they hold | Images, Docs | approved |
+| [T.C4](../platform/trust.md#changes) | Images signed, with the record of their build and a list of what they hold | Images, Docs | built |
 | [T.C7](../platform/trust.md#changes) | The neutrality check in every repository | Images | built |
 
 ## The design system's missing parts
@@ -251,10 +251,10 @@ What a screen says when it can't do its job, by cause. Every page uses it. After
 | [17.C9](../chino/errors.md#1715-changes) | A failure never reads as empty | Android TV, Samsung TV | approved |
 | [17.C10](../chino/errors.md#1715-changes) | No access, in one sentence | Web, Phone app, Android TV | approved |
 | [17.C11](../chino/errors.md#1715-changes) | A sign-in that no longer holds | Phone app, Android TV, Samsung TV | approved |
-| [17.C12](../chino/errors.md#1715-changes) | Android TV: movies and shows say why instead of closing | Android TV | approved |
+| [17.C12](../chino/errors.md#1715-changes) | Android TV: movies and shows say why instead of closing | Android TV | built |
 | [17.C13](../chino/errors.md#1715-changes) | A refresh that fails keeps the screen, under a warning | Web, Phone app, Android TV, Samsung TV | approved |
 | [17.C14](../chino/errors.md#1715-changes) | A failed action in an error banner, by cause | Web, Phone app, Android TV, Samsung TV | approved |
-| [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | approved |
+| [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 
 ## Getting started
 
@@ -719,7 +719,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C4](../portal/operations.md#changes) | An address, and the invite by mail | Server, Portal | approved |
 | [R.C5](../portal/operations.md#changes) | “Forgot password?” only where mail is ready | Operator | built |
 | [R.C6](../portal/operations.md#changes) | The status says since when, and until when | Operator | built |
-| [R.C7](../portal/operations.md#changes) | The volumes are measured | Operator | approved |
+| [R.C7](../portal/operations.md#changes) | The volumes are measured | Operator | built |
 | [R.C8](../portal/operations.md#changes) | Alerts are raised | Server | approved |
 | [R.C9](../portal/operations.md#changes) | Alerts in the bell and on a page | Portal | approved |
 | [R.C10](../portal/operations.md#changes) | A backup says what made it, and a restore checks it | Operator | built |

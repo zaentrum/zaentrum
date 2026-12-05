@@ -137,19 +137,19 @@ model, each reference, change and id resolved, written by the same program.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 153 | 138 | 3 | 12 | 146 | 16 |
+| [chino](./chino.md) | 153 | 138 | 3 | 12 | 146 | 15 |
 | [the portal](./portal.md) | 64 | 40 | 10 | 14 | 36 | 20 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 22 | 19 | 14 | 22 | 14 |
 | [the platform](./platform.md) | 36 | 19 | 15 | 2 | 26 | 11 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 311 | 221 | 47 | 43 | 232 | 62 |
+| all | 311 | 221 | 47 | 43 | 232 | 61 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 86 | 19 | 22 | 182 | 2 |
-| Phone | 77 | 39 | 28 | 165 | 2 |
-| Android TV | 80 | 23 | 26 | 180 | 2 |
-| Samsung TV | 44 | 31 | 53 | 181 | 2 |
+| Web | 87 | 20 | 22 | 182 | 0 |
+| Phone | 76 | 43 | 27 | 165 | 0 |
+| Android TV | 81 | 24 | 26 | 180 | 0 |
+| Samsung TV | 44 | 30 | 56 | 181 | 0 |
 | Portal | 37 | 10 | 43 | 217 | 4 |
 | Catalog console | 14 | 8 | 28 | 257 | 4 |
 | CLI | 21 | 2 | 51 | 237 | 0 |
@@ -157,7 +157,7 @@ model, each reference, change and id resolved, written by the same program.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 452 | 435 | 17 | 0 | 431 | 20 | 0 |
+| 452 | 435 | 17 | 0 | 427 | 24 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -172,7 +172,7 @@ a decision record rules it out.
 <!-- generated: expected -->
 | Expected, for the goal | Expectations | there | partly | not there | not checked | decided otherwise |
 |---|---|---|---|---|---|---|
-| [Watch films and shows](./expectations.md#watch-films-and-shows) | 14 | 0 | 9 | 4 | 1 | 0 |
+| [Watch films and shows](./expectations.md#watch-films-and-shows) | 14 | 1 | 10 | 3 | 0 | 0 |
 | [Listen to music, audiobooks and podcasts](./expectations.md#listen-to-music-audiobooks-and-podcasts) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [Watch live channels](./expectations.md#watch-live-channels) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [Keep the library](./expectations.md#keep-the-library) | 12 | 1 | 5 | 5 | 0 | 1 |
@@ -180,9 +180,9 @@ a decision record rules it out.
 | [Run it oneself](./expectations.md#run-it-oneself) | 12 | 2 | 6 | 4 | 0 | 0 |
 | [Make it one's own](./expectations.md#make-it-ones-own) | 5 | 2 | 1 | 2 | 0 | 0 |
 | [Trust it](./expectations.md#trust-it) | 4 | 2 | 1 | 1 | 0 | 0 |
-| all | 61 | 8 | 28 | 23 | 1 | 1 |
+| all | 61 | 9 | 29 | 22 | 0 | 1 |
 
-Nothing serves 62 of the 311 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 61 of the 311 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

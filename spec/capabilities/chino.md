@@ -19,14 +19,14 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Stay signed in while the sign-in renews itself | system | built | built | built | partial | — | — | [3.4.4](../chino/start.md#344-on-the-web), [17.11](../chino/errors.md#1711-a-sign-in-that-expired) |
 | Come back to the page a link named, once signed in | person | partial | — | — | — | — | — | [3.4.4](../chino/start.md#344-on-the-web) |
 | Choose who's watching as the app starts on a shared device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
-| Switch to another account on this device | person | — | built | built | partial | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
+| Switch to another account on this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
 | Add another account to this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
 | Remove an account from this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Sign out of this server | person | built | built | no | built | — | — | [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server), [2.3](../chino/frame.md#23-the-frame-on-a-computer) |
 | Change to another server | person | — | built | built | partial | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright), [16.4.4](../chino/settings.md#1644-server), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Add the web app to a phone's home screen | person | built | — | — | — | — | — | — |
 | Find the servers on the home network without typing an address | person | — | no | no | no | — | — | [platform home](../platform/home.md) |
-| Get the app from the device's own store | person | — | no | no | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
+| Get the app from the device's own store | person | — | partial | no | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
 | Reset a forgotten password by oneself | person | partial | partial | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Sign in with a second factor | person | no | no | — | — | no | — | [First run](../../docs/self-hosting.md#first-run), [portal people](../portal/people.md) |
 | Lock an account on a shared device behind a code | person | — | no | no | no | — | — | [portal people](../portal/people.md) |
@@ -40,14 +40,14 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Stay signed in while the sign-in renews itself: Samsung renews ahead but not when a request is refused, and shows “chino-api 401”
 - Come back to the page a link named, once signed in: the first sign-in opens home, a title's link too; only a sign-in refused later returns to its page
 - Choose who's watching as the app starts on a shared device: with two accounts or more; Samsung opens the active one's home, its who's watching in the code but never opened
-- Switch to another account on this device: from settings to who's watching, on Android TV from the avatar too; Samsung: a list over settings, its add account adds none
+- Switch to another account on this device: from settings to who's watching, on Android TV from the avatar too; Samsung holds one account: its add account adds none
 - Add another account to this device: the phone in the browser, Android TV with a code; Samsung's add account goes to home without signing in
 - Remove an account from this device: phone: the ✕, Android TV: holding OK, both asking first; Samsung can only sign the active account out
 - Sign out of this server: web at the sign-in service too; the phone asks where downloads go or a cast stops; Samsung asks nothing; Android TV has none
 - Change to another server: signs every account out; the phone asks first where downloads go; Samsung signs out before an address is typed, without cancel
 - Add the web app to a phone's home screen: a hint where the browser offers no install of its own; once closed it stays away
 - Find the servers on the home network without typing an address: every app asks for an address; nothing announces a server on the network
-- Get the app from the device's own store: no app is in a public store yet; each is built from its repository
+- Get the app from the device's own store: Android on Google Play for internal testing only; iOS, Samsung and a public listing not yet
 - Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the security tab and the one sign-in entry are not built
 - Sign in with a second factor: left to the identity provider's console; no app or console of the platform offers it
 - Lock an account on a shared device behind a code: switching accounts asks for nothing, so a rating cap ends at the account chooser
@@ -89,7 +89,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 | See which account is signed in | person | built | built | built | built | — | — | [2.3](../chino/frame.md#23-the-frame-on-a-computer), [3.5.4](../chino/start.md#354-the-avatar), [16.5](../chino/settings.md#165-the-account) |
 | Keep what matters inside a TV's safe area | system | — | — | partial | no | — | — | [2.5](../chino/frame.md#25-the-frame-on-a-tv) |
 | Get the web app's new version with one reload | person | built | — | — | — | — | — | [17.7](../chino/errors.md#177-the-causes) |
-| Use every screen with a screen reader | person | ? | ? | ? | ? | ? | ? | — |
+| Use every screen with a screen reader | person | partial | partial | partial | no | ? | ? | — |
 | Read every screen at the text size set on the device, up to 200 % | person | partial | partial | partial | — | ? | ? | — |
 | See nothing move on its way where the device asks for less motion | system | partial | no | no | no | ? | ? | — |
 | Use every screen of the web apps with a keyboard alone | person | partial | — | — | — | ? | ? | — |
@@ -100,7 +100,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 - See which account is signed in: initials in the avatar, name and email on the account page; phone and Android TV fetch a picture from an outside service
 - Keep what matters inside a TV's safe area: Android TV keeps it in the player and zap only; the frame starts at the screen's edge
 - Get the web app's new version with one reload: a toast offers reload once a new version is waiting
-- Use every screen with a screen reader: not checked on any app; search is known not to say its result count
+- Use every screen with a screen reader: web cards aren't controls; iOS player buttons unnamed; Android TV untried with TalkBack; Samsung focus misses the voice guide (2.C14)
 - Read every screen at the text size set on the device, up to 200 %: not tried at a larger size on any app; a Samsung TV has no text size to follow
 - See nothing move on its way where the device asks for less motion: the web honours it in a few places; the phone and TV apps read no such setting
 - Use every screen of the web apps with a keyboard alone: on the web a poster card opens its title by pointer alone; the portal and the console were not checked
@@ -176,7 +176,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 | Clear every filter at once | person | built | built | built | no | [5.7.1](../chino/browse.md#571-the-filters) |
 | Narrow movies or shows by a name typed in the view | person | no | no | — | — | [5.7.1](../chino/browse.md#571-the-filters) |
 | See how many titles the view holds, and how many fit the filters | person | partial | partial | partial | partial | [5.8](../chino/browse.md#58-the-grid) |
-| Find movies or shows as they were left: filters, sort and place | person | no | built | partial | partial | [5.7.3](../chino/browse.md#573-where-the-view-starts) |
+| Find movies or shows as they were left: filters, sort and place | person | no | built | partial | no | [5.7.3](../chino/browse.md#573-where-the-view-starts) |
 | Play or resume a title from its card, without opening its page | person | partial | partial | partial | no | [5.8](../chino/browse.md#58-the-grid), [6.5.4](../chino/title-actions.md#654-nothing-on-artwork) |
 | See the collections everyone shares: a film series, a theme | person | no | no | no | no | [catalog library](../catalog/library.md) |
 
@@ -188,7 +188,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 - Clear every filter at once: today it sets the sort back too; the target leaves the sort
 - Narrow movies or shows by a name typed in the view: the target's filter bar search; on a TV the rail's search finds names
 - See how many titles the view holds, and how many fit the filters: a total under the grid once all of it is in, “26 movies in all.”; nothing counts what the filters keep
-- Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV keeps them for a title's page only; Samsung only between movies and shows
+- Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV keeps them for a title's page only; Samsung keeps nothing, movies and shows share filters
 - Play or resume a title from its card, without opening its page: the card's menu; a grid's plays, never resumes; Android TV only a movie's; list cards in the apps and Samsung's have none
 - See the collections everyone shares: a film series, a theme: lists are each person's own; the catalog keeps no collection
 
@@ -273,7 +273,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
 |---|---|---|---|---|---|---|
-| Put a title on the Watchlist, or take it off | person | built | built | built | built | [6.5.2](../chino/title-actions.md#652-add-to-list), [8.1](../chino/watchlist.md#81-purpose) |
+| Put a title on the Watchlist, or take it off | person | built | built | built | partial | [6.5.2](../chino/title-actions.md#652-add-to-list), [8.1](../chino/watchlist.md#81-purpose) |
 | See the Watchlist and one's own lists, and open one with all its titles | person | built | built | built | built | [8.3](../chino/watchlist.md#83-the-watchlist-on-a-computer), [8.6](../chino/watchlist.md#86-a-list), [8.8](../chino/watchlist.md#88-what-a-list-holds) |
 | See every list's movies and shows apart | person | built | built | built | no | [8.8.1](../chino/watchlist.md#881-movies-and-shows-apart), [16.4.7](../chino/settings.md#1647-watchlist) |
 | Put a title in one's own lists, or take it out of them | person | built | built | built | no | [6.5.2](../chino/title-actions.md#652-add-to-list) |
@@ -286,7 +286,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | See what was watched, newest first | person | built | built | built | no | [16.5](../chino/settings.md#165-the-account) |
 | See on a poster whether a title is on the Watchlist, watched or begun | person | partial | partial | partial | partial | [6.5.3](../chino/title-actions.md#653-on-and-off), [6.5.4](../chino/title-actions.md#654-nothing-on-artwork), [5.8](../chino/browse.md#58-the-grid) |
 
-- Put a title on the Watchlist, or take it off: the bookmark on a title's page and its episode rows; Samsung: a “+” for the default list, none on episodes Zap saves to it too.
+- Put a title on the Watchlist, or take it off: the bookmark on a title's page and its episode rows; Samsung: its + reads any list, so one in another list can't be added
 - See the Watchlist and one's own lists, and open one with all its titles: a row each, the Watchlist first, then by creation; the same lists in every app
 - See every list's movies and shows apart: the web, the phone and Android TV apps split every list where the server answers by kind; the Samsung TV app has no setting
 - Put a title in one's own lists, or take it out of them: the list picker beside the bookmark; Samsung has none
@@ -301,7 +301,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `keep-on-watchlist` | 6.C8, 6.C9, 6.C20 | — | `chino-api PUT /api/v1/me/watchlist/{id}`, `chino-api DELETE /api/v1/me/watchlist/{id}`, `chino-api GET /api/v1/me/watchlist` and 2 more | — |
+| `keep-on-watchlist` | 6.C8, 6.C9, 6.C20 | build | `chino-api PUT /api/v1/me/watchlist/{id}`, `chino-api DELETE /api/v1/me/watchlist/{id}`, `chino-api GET /api/v1/me/watchlist` and 2 more | — |
 | `see-lists` | 8.C1, 8.C2, 8.C3, 8.C9, 8.C10, 8.C11, 8.C12, 8.C15, 8.C16 | — | `chino-api GET /api/v1/me/watchlists`, `chino-api GET /api/v1/me/watchlists/{listId}` | `watchlist-shelf-size` |
 | `see-lists-by-kind` | 8.C18, 16.C25 | build | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
 | `put-title-in-lists` | 6.C8, 6.C9, 6.C10 | build | `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api DELETE /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api GET /api/v1/me/watchlists/memberships` | — |
@@ -399,7 +399,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | Go on to the next episode with up next | person | built | partial | partial | partial | [11.8.3](../chino/playback.md#1183-up-next), [11.8.4](../chino/playback.md#1184-going-on-to-the-next-episode) |
 | Go to the previous or the next episode from the player | person | built | built | partial | partial | [11.3](../chino/playback.md#113-the-player-on-a-computer) |
 | Choose the picture's quality, or Auto | person | built | partial | built | partial | [11.9](../chino/playback.md#119-quality-names), [11.10](../chino/playback.md#1110-the-players-menus) |
-| Keep a title playing when the stream falters, stepping down and saying why | system | built | built | partial | partial | [11.13](../chino/playback.md#1113-when-the-quality-changes-by-itself), [11.13.1](../chino/playback.md#11131-when-the-stream-falters) |
+| Keep a title playing when the stream falters, stepping down and saying why | system | built | partial | partial | partial | [11.13](../chino/playback.md#1113-when-the-quality-changes-by-itself), [11.13.1](../chino/playback.md#11131-when-the-stream-falters) |
 | Set the volume and the playback speed in the player | person | built | built | built | no | [11.3](../chino/playback.md#113-the-player-on-a-computer), [11.5](../chino/playback.md#115-the-player-on-a-tv), [11.10](../chino/playback.md#1110-the-players-menus) |
 | Fit the picture without its baked-in black bars, or fill the screen | person | built | built | — | — | [11.11](../chino/playback.md#1111-the-picture) |
 | Keep a title playing in picture in picture, with controls on the lock screen | person | built | partial | — | — | [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
@@ -411,7 +411,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | Control the player with the keyboard or the remote's keys | person | built | — | built | partial | [11.3](../chino/playback.md#113-the-player-on-a-computer), [11.5](../chino/playback.md#115-the-player-on-a-tv) |
 | Choose the audio track a title plays in | person | built | built | built | built | [12.3](../chino/subtitles.md#123-the-panel-on-a-computer), [12.6](../chino/subtitles.md#126-the-audio-column), [11.14](../chino/playback.md#1114-the-audio-setting) |
 | Watch a title together from different places, in step | person | no | no | no | no | — |
-| Hear a title in surround where the device and the room play it | person | ? | ? | ? | ? | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
+| Hear a title in surround where the device and the room play it | person | built | built | built | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Keep a session for every stream: who plays what, on which device | system | — | — | — | — | [portal people](../portal/people.md) |
 
 - Play a movie or an episode: the package, or a version converted as it plays; Samsung has no top and no home; what a start shows differs per app
@@ -424,7 +424,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Go on to the next episode with up next: phone: up next only with auto-play on, without the name; Android TV: a note without buttons; Samsung: no card
 - Go to the previous or the next episode from the player: Android TV shows both on every episode, doing nothing at a season's ends; Samsung has next episode only
 - Choose the picture's quality, or Auto: the phone app has no Auto; Samsung's Auto doesn't name the quality playing; the apps reload the stream on a pick
-- Keep a title playing when the stream falters, stepping down and saying why: Android TV doesn't ask again after a long pause; Samsung: its engine's own recovery, none on the TV's player, no notices
+- Keep a title playing when the stream falters, stepping down and saying why: iOS gives up at the first error; Android TV doesn't ask again after a long pause; Samsung: only its engine's own recovery
 - Set the volume and the playback speed in the player: Android TV: the volume is one focus stop, up and down 5 % a press; Samsung has neither
 - Fit the picture without its baked-in black bars, or fill the screen: Android: a pinch fills any title; iOS and the TVs fit the whole frame, as the spec has it
 - Keep a title playing in picture in picture, with controls on the lock screen: the web: the browser's own picture in picture; iOS has it, with AirPlay; the Android app has none
@@ -462,7 +462,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | `use-player-keys` | 11.C12, 11.C13 | build | — | `seek-step` |
 | `choose-audio` | 11.C2, 11.C4, 11.C30, 12.C1, 12.C10 | — | `chino-api GET /api/v1/items/{id}/play/info`, `chino-api GET /api/v1/items/{id}/play/audio/*`, `chino-stream GET /audio/*` and 2 more | `audio-language` |
 | `watch-together` | — | later | — | — |
-| `play-surround` | 11.C50, 11.C51 | build | — | `surround-audio` |
+| `play-surround` | 11.C50, 11.C51 | — | — | `surround-audio` |
 | `keep-play-sessions` | P.C7, P.C9, P.C12 | build | — | — |
 
 ## Subtitles
@@ -477,7 +477,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 | Show DVD subtitles made as pictures (VobSub) on the picture | person | no | no | no | no | [12.7](../chino/subtitles.md#127-the-subtitles-column), [12.8](../chino/subtitles.md#128-the-look), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Show broadcast subtitles made as pictures (DVB) on the picture | person | no | no | no | no | — |
 | Show styled subtitles (ASS) as they were made, with the title's fonts | person | no | no | no | no | [12.8](../chino/subtitles.md#128-the-look), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
-| Show text subtitles in one readable look, sized by the picture, clear of the controls | system | built | built | built | partial | [12.8](../chino/subtitles.md#128-the-look), [11.10](../chino/playback.md#1110-the-players-menus) |
+| Show text subtitles in one readable look, sized by the picture, clear of the controls | system | built | partial | built | partial | [12.8](../chino/subtitles.md#128-the-look), [11.10](../chino/playback.md#1110-the-players-menus) |
 | Follow the caption preferences set on the device | system | — | partial | built | no | [12.8](../chino/subtitles.md#128-the-look) |
 | Move the subtitles earlier or later while a title plays | person | built | no | no | no | [11.10](../chino/playback.md#1110-the-players-menus) |
 
@@ -487,7 +487,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 - Show DVD subtitles made as pictures (VobSub) on the picture: the web and Samsung leave them out; Android and Android TV list them and show nothing; iOS greys them
 - Show broadcast subtitles made as pictures (DVB) on the picture: the server hands them out by their format; no app draws them, and the spec names only PGS and VobSub
 - Show styled subtitles (ASS) as they were made, with the title's fonts: every app shows the plain copy the package keeps beside them, in the one look
-- Show text subtitles in one readable look, sized by the picture, clear of the controls: Samsung: a dark box at one size, italics dropped; an open menu covers the line on the web, the phone and Samsung
+- Show text subtitles in one readable look, sized by the picture, clear of the controls: iOS: sized by the screen, italics dropped; Samsung: a dark box at one size; an open menu covers the line on web, phone, Samsung
 - Follow the caption preferences set on the device: a web page can't read them; iOS draws its own overlay without them; Samsung: not found in its code
 - Move the subtitles earlier or later while a title plays: the web, in its subtitles menu, for subtitles made as text
 

@@ -48,19 +48,19 @@ For the goal [Watch films and shows](../goals/README.md#watch-films-and-shows).
 
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
-| Get the apps from each device's store | not there | build | [`get-app-from-store`](./chino.md#connecting-and-signing-in) no | — |
+| Get the apps from each device's store | partly | build | [`get-app-from-store`](./chino.md#connecting-and-signing-in) partial | — |
 | An app for the TV or the box a household owns | partly | later | [`chino-androidtv`](../architecture/components.md#the-apps) ships, [`chino-tizen`](../architecture/components.md#the-apps) ships, [`chino-tvos`](../architecture/components.md#the-apps) missing, [`chino-webos`](../architecture/components.md#the-apps) missing, [`chino-roku`](../architecture/components.md#the-apps) missing | — |
-| Browse, search, resume, the next episode, a watchlist, a history | partly | build | [`browse-library`](./chino.md#movies-and-shows) built, [`search-titles`](./chino.md#search) built, [`resume-title`](./chino.md#the-player) partial, [`see-next-up`](./chino.md#home) built, [`keep-on-watchlist`](./chino.md#watchlist-and-lists) built, [`see-watch-history`](./chino.md#watchlist-and-lists) partial | — |
+| Browse, search, resume, the next episode, a watchlist, a history | partly | build | [`browse-library`](./chino.md#movies-and-shows) built, [`search-titles`](./chino.md#search) built, [`resume-title`](./chino.md#the-player) partial, [`see-next-up`](./chino.md#home) built, [`keep-on-watchlist`](./chino.md#watchlist-and-lists) partial, [`see-watch-history`](./chino.md#watchlist-and-lists) partial | — |
 | Choose between the cuts of a title | not there | later | [`choose-cut`](./chino.md#the-title-page) no | — |
 | Trailers and extras | partly | build | [`play-trailer`](./chino.md#the-title-page) built, [`manage-extras`](./catalog.md#the-catalog) partial | — |
 | Subtitles of every kind show | partly | build; later: `show-dvb-subtitles` | [`choose-subtitles`](./chino.md#subtitles) built, [`show-pgs-subtitles`](./chino.md#subtitles) partial, [`show-vobsub-subtitles`](./chino.md#subtitles) no, [`show-dvb-subtitles`](./chino.md#subtitles) no, [`show-styled-subtitles`](./chino.md#subtitles) no | — |
-| Surround sound where the room has it | not checked | build | [`play-surround`](./chino.md#the-player) not checked | — |
+| Surround sound where the room has it | there | — | [`play-surround`](./chino.md#the-player) built | — |
 | Skip the intro, set the speed, picture in picture, a still while seeking | partly | build | [`skip-intro`](./chino.md#the-player) built, [`set-volume-speed`](./chino.md#the-player) partial, [`play-in-background`](./chino.md#the-player) partial, [`seek-title`](./chino.md#the-player) partial | — |
 | Download to watch without a connection | partly | build | [`download-titles`](./chino.md#downloads-and-offline) partial, [`play-downloads-offline`](./chino.md#downloads-and-offline) partial | — |
 | Play on a TV from a phone or a computer | partly | build | [`cast-title`](./chino.md#casting) partial, [`control-cast`](./chino.md#casting) partial, [`find-tv-app`](./chino.md#casting) no | — |
 | Watch together from different places | not there | later | [`watch-together`](./chino.md#the-player) no | — |
 | The interface in one's own language | not there | build | [`choose-interface-language`](./chino.md#settings-and-account) no | — |
-| Usable with a screen reader and the device's accessibility settings | partly | build | [`use-with-screen-reader`](./chino.md#the-frame) not checked, [`hear-result-count`](./chino.md#search) no, [`follow-caption-preferences`](./chino.md#subtitles) partial | — |
+| Usable with a screen reader and the device's accessibility settings | partly | build | [`use-with-screen-reader`](./chino.md#the-frame) partial, [`hear-result-count`](./chino.md#search) no, [`follow-caption-preferences`](./chino.md#subtitles) partial | — |
 | Suggestions of what to watch | partly | build | [`see-similar-titles`](./chino.md#the-title-page) built, [`see-top-rated`](./chino.md#home) built, [`zap-through-titles`](./chino.md#zap) partial | — |
 
 ## Listen to music, audiobooks and podcasts
