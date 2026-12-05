@@ -61,8 +61,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 48 |
-| proposed | 0 |
+| Rows of scope.csv | 49 |
+| proposed | 1 |
 | approved | 48 |
 | Qualities | 23 |
 | with a target | 23 |
@@ -190,6 +190,7 @@ None.
 | The component an app for Apple TV | `chino-tvos` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
 | The component an app for LG TVs | `chino-webos` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
 | The component an app for Roku players | `chino-roku` | [components](../architecture/components.md) | an app for a further TV system is a product of its own; Android TV and Samsung TVs come first | approved |
+| The component the Samsung TV app | `chino-tizen` | [components](../architecture/components.md) | published once 3.C18 brings it to Samsung's store | proposed |
 | The component push to the apps | `notifications` | [components](../architecture/components.md) | the push service waits for the decision on how a push reaches a phone | approved |
 <!-- end: later -->
 

@@ -14,13 +14,14 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 90 | 24 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
 | `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 103 | 25 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
 | `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 88 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
-| `chino-tizen` | the Samsung TV app | app | ships | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 74 | 20 | ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
+| `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 74 | 20 | ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
 | `chino-tvos` | an app for Apple TV | app | missing | — | — | — | — | — |
 | `chino-webos` | an app for LG TVs | app | missing | — | — | — | — | — |
 | `chino-roku` | an app for Roku players | app | missing | — | — | — | — | — |
 
 - `chino-web`: Served at /chino, signed in at /auth/callback
 - `chino-mobile`: For Android and iOS, at the server address a person gives it
+- `chino-tizen`: Built: CI signs a .wgt where the author certificate is set, kept as a workflow artifact; published in no store yet
 - `chino-tvos`: Expected of a media server; not begun
 - `chino-webos`: Expected of a media server; not begun
 - `chino-roku`: Expected of a media server; not begun

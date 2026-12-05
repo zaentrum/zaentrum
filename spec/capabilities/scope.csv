@@ -36,6 +36,7 @@ watch-live-channels,later,approved,"live channels are a product of their own, de
 chino-tvos,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
 chino-webos,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
 chino-roku,later,approved,an app for a further TV system is a product of its own; Android TV and Samsung TVs come first
+chino-tizen,later,proposed,published once 3.C18 brings it to Samsung's store
 notifications,later,approved,the push service waits for the decision on how a push reaches a phone
 import-people-and-history,addon,approved,an importer reads the other server and writes through the platform's interfaces: the platform stays free of other products' formats
 send-webhooks,addon,approved,events are on the bus for addons; one that calls addresses outside the platform is an addon

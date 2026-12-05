@@ -154,7 +154,7 @@ to render the chart.
 <!-- generated: state -->
 | Layer | Components | runs | ships | idle | missing | outside | demo | beside | later | retired |
 |---|---|---|---|---|---|---|---|---|---|---|
-| the apps | 7 | 1 | 3 |  | 3 |  |  |  |  |  |
+| the apps | 7 | 1 | 2 | 1 | 3 |  |  |  |  |  |
 | the portal and its consoles | 3 | 3 |  |  |  |  |  |  |  |  |
 | chino's services | 4 | 3 |  | 1 |  |  |  |  |  |  |
 | the catalog | 3 | 3 |  |  |  |  |  |  |  |  |
@@ -166,7 +166,7 @@ to render the chart.
 | beside the platform | 5 |  |  |  |  |  |  | 5 |  |  |
 | later products | 4 |  |  |  |  |  |  |  | 4 |  |
 | retired | 4 |  |  |  |  |  |  |  |  | 4 |
-| all | 51 | 19 | 5 | 2 | 3 | 8 | 1 | 5 | 4 | 4 |
+| all | 51 | 19 | 4 | 3 | 3 | 8 | 1 | 5 | 4 | 4 |
 
 | Connections | Rows | Made by the chart's wiring | Only in the code |
 |---|---|---|---|

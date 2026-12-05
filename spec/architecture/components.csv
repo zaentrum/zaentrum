@@ -2,7 +2,7 @@ key,component,layer,kind,status,code,runs,note
 chino-web,the web app,apps,web,runs,chino-web,workload:zaentrum-operator:chino-web,"Served at /chino, signed in at /auth/callback"
 chino-mobile,the phone and tablet app,apps,app,ships,chino-mobile,,"For Android and iOS, at the server address a person gives it"
 chino-androidtv,the Android TV app,apps,app,ships,chino-androidtv,,
-chino-tizen,the Samsung TV app,apps,app,ships,chino-tizen,,
+chino-tizen,the Samsung TV app,apps,app,idle,chino-tizen,,"Built: CI signs a .wgt where the author certificate is set, kept as a workflow artifact; published in no store yet"
 chino-tvos,an app for Apple TV,apps,app,missing,,,Expected of a media server; not begun
 chino-webos,an app for LG TVs,apps,app,missing,,,Expected of a media server; not begun
 chino-roku,an app for Roku players,apps,app,missing,,,Expected of a media server; not begun

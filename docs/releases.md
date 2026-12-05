@@ -277,8 +277,9 @@ operator first takes a cluster of its own, or the pre-release's appliance
 ## The apps
 
 The TV, phone and tablet apps (`chino-androidtv`, `chino-mobile`,
-`chino-tizen`) ship through their stores, on their own versions, and are not
-part of a platform release yet.
+`chino-tizen`) are built on versions of their own and are not part of a platform
+release yet: the Android apps reach testers through Google Play; the iOS and Samsung
+apps are in no store yet.
 
 ### App identity
 

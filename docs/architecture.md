@@ -18,7 +18,7 @@ An arrow from a lane is every component's in it; a dotted one carries events.
 ```mermaid
 flowchart LR
   subgraph apps["the apps"]
-    chino_web["chino-web"]; chino_mobile["chino-mobile"]; chino_androidtv["chino-androidtv"]; chino_tizen["chino-tizen"]
+    chino_web["chino-web"]; chino_mobile["chino-mobile"]; chino_androidtv["chino-androidtv"]
   end
   subgraph portal["the portal and its consoles"]
     zaentrum_portal["zaentrum-portal"]; portal_api["portal-api"]; katalog_manager_ui["katalog-manager-ui"]
