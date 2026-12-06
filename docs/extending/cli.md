@@ -220,7 +220,17 @@ A descriptor of version 2 is served at
 - **A platform from the first release after `v0.6.5` reads it.** portal-api
   reads the path of version 2 first — for discovery and for an
   [install](./installing.md)'s manifest alike — and the path of version 1
-  where that answers `404`.
+  where that one serves no descriptor: it answers `404`, a refusal (`401`,
+  `403`, `405` or `410`), or something that is no JSON object, as an addon
+  does that serves its console's page for every path it doesn't know. So an
+  addon written before version 2 is read as it always was. A redirect is not
+  followed, and is no way to the path of version 1; a JSON object there that
+  breaks a rule is left out, and the descriptor of version 1 beside it does
+  not stand in for it.
+- **Where it is read.** The descriptor of version 2 is read at the app's
+  proxy address — its scheme, its host and its path, and nothing else of it —
+  which is where the app's commands go. The one of version 1 is read at that
+  address's origin, where it was always read.
 - **An older platform never reads it.** It reads the path of version 1 alone,
   and reads every descriptor there as one of version 1: a command of version 2
   would lose its inputs, its body, its question and its output, and go to
@@ -257,8 +267,10 @@ what changes for an addon a release ahead.
 
 A **read** — in `plan`, `wait` and a check — is a call that changes nothing: a
 `path` that is a GET at the service, its placeholders filled from the
-command's inputs; or a `body` that holds a GraphQL query, posted to the
-read's `path` or, where it names none, to the command's.
+command's inputs. For katalog-manager alone it may be a `body` that holds a
+GraphQL query instead, which `zae` posts to the read's `path` or, where it
+names none, to the command's. An addon's read is a path: portal-api leaves
+out an addon's descriptor whose read declares a `body`.
 
 ### Inputs
 
@@ -300,10 +312,16 @@ The inputs a `page` names are filled by `zae` and may carry any name.
 - **`"{plan.<path>}"`** is the value at that path of the plan's answer, as the
   question showed it — so that a command can send back what it asked about,
   and the service refuse when that changed meanwhile.
-- **A GraphQL operation** is a body of `query`, fixed in the descriptor,
-  `variables`, filled the same way, and `result`, the path to the answer
-  under `data`. A GraphQL error is the service's refusal.
-- **Without a `body`**, the inputs that go `in` the body are sent as one JSON
+- **A GraphQL operation**, as katalog-manager's commands are, is a body of
+  `query`, fixed in the descriptor, `variables`, filled the same way, and
+  `result`, the path to the answer under `data`. A GraphQL error is the
+  service's refusal.
+- **A `secret` input goes into the body**, and never into an address: a
+  descriptor that declares one `in` the path or the query, or names one in a
+  path, is left out.
+- **Without a `body`** — the specification does not say what is sent then,
+  so this is what `zae` does today, and a command whose route minds the shape
+  declares its `body`: the inputs that go `in` the body are sent as one JSON
   object, each under its name.
 
 ### How an answer is shown
@@ -359,7 +377,10 @@ Every path a descriptor declares — a command's, a read's in `plan` and
 no `\` and no encoded `/` or `\`; it names no scheme or host; it has no `#`
 fragment, no space and no control character. A query is allowed. So a path
 never leaves the service it is declared for, whatever a proxy in front of the
-platform does with dot segments.
+platform does with dot segments. portal-api and `zae` read the rule against
+every spelling of such a segment: decoded once, a path holds no `%` — nothing
+in it is encoded twice (`%252e`) — no control character (`%00`, `%0a`), and no
+`.` or `..` with a parameter after it (`/a/.;x/b`).
 
 ### Declared checks
 
@@ -403,13 +424,38 @@ descriptor:
     `machine`;
   - gives an input that takes a flag the name of one of `zae`'s own flags;
   - gives a `file` or a `secret` input a `default`;
-  - names a `secret` input in a sentence;
+  - names a `secret` input in a sentence — its own, or one it borrows with
+    `as` — or asks for one to be typed, in `confirm.type`;
   - declares a path that breaks the rule of a path;
   - declares `follow` for a command that is no GET and no GraphQL query, or
     that has a `confirm`.
+- **portal-api is stricter than that list** where a descriptor is not shaped
+  as one, and leaves it out too, where:
+  - its `service` is not one word of lowercase letters, digits and hyphens
+    that starts with a letter — so none is another's name in capitals, in
+    another script's letters or with a space after it;
+  - a command is not named in one to three words of lowercase letters,
+    digits and hyphens with one space between them — in one word, for a
+    descriptor of version 1;
+  - an input's `in` or `type`, or a `role`, is none of those named above;
+  - it puts a `secret` input into an address: declares it `in` the path or
+    the query, or names it in a path;
+  - an `as` names no command of the service;
+  - a read declares a `body` and the service is not the platform's own, or
+    a read names neither a path nor a body;
+  - a JSON object in it names a key twice, or two keys that differ only by
+    case; or it holds bytes that are no UTF-8.
 
-`zae` holds to the same, whoever wrote the document: a command that breaks
-one of these is not run — nothing is sent and no file is read.
+`zae` holds to the same, whoever wrote the document. It calls a `base` only
+for a service the document marks `platform`. A command of a service marked
+`addon` that names a `base`, a command whose `file` or `secret` input has a
+`default`, and a command with a path, or a read of its, that breaks the rule
+of a path, is not run: `zae` sends nothing, reads no file, says which rule it
+is and ends with exit `1`. Where the document holds two services reached
+under one proxy key, `zae` runs neither's commands, the same way. Where it
+holds two services of one name, `zae` runs neither's commands and answers as
+for a command not offered, exit `3`. A sentence that names a `secret` input
+does not stop a command: `zae` writes *set* in the secret's place.
 
 ### What a CLI of version 1 is given
 
@@ -556,7 +602,9 @@ marks `platform`.
 **What an addon is given.** A command run through the app proxy reaches the
 addon with the admin's bearer, whole, as every request through the proxy
 does: an installed addon is trusted with the sign-in of whoever uses it, as
-its console in the portal's page is. The rules of a descriptor, and `zae`,
+its console in the portal's page is
+([releases one can trust](../../spec/platform/trust.md#what-an-addon-builds-on)).
+The rules of a descriptor, and `zae`,
 which follows no redirect, keep an addon's commands to its own proxy and to
 the instance, and keep the admin's own machine out of its reach; they do not
 keep the admin's bearer from an addon that is installed. An admin installs
@@ -776,9 +824,9 @@ stable and part of this contract:
 | exit | meaning |
 |---|---|
 | `0` | ran |
-| `1` | ran; the service refused, with its sentence — or the question was answered no, or a command breaks a [rule](#whose-descriptor-it-is) and was not run |
+| `1` | ran; the service refused, with its sentence — or the question was answered no. Also a command `zae` does not run: of an addon that names a `base`, with a `default` for a `file` or `secret` input, with a path that breaks the rule of a path, or of one of two services under one proxy key ([whose descriptor it is](#whose-descriptor-it-is)) |
 | `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied, a command that asks with no terminal and no `--yes` |
-| `3` | **not offered** — discovery answered and the instance declares no such service or command |
+| `3` | **not offered** — discovery answered and the instance declares no such service or command, or declares the service twice |
 | `4` | **undetermined** — discovery unreachable, or the instance predates it; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
 | `5` | declared, but the instance refused the caller (401/403) |
 | `6` | the instance speaks a newer capability schema than the binary, or declares this command in one |
