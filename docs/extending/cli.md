@@ -227,10 +227,16 @@ A descriptor of version 2 is served at
   followed, and is no way to the path of version 1; a JSON object there that
   breaks a rule is left out, and the descriptor of version 1 beside it does
   not stand in for it.
-- **Where it is read.** The descriptor of version 2 is read at the app's
-  proxy address — its scheme, its host and its path, and nothing else of it —
-  which is where the app's commands go. The one of version 1 is read at that
-  address's origin, where it was always read.
+- **Where it is read**, by discovery and by an install alike. A descriptor of
+  either version is read at the app's address — its scheme, its host and its
+  path, and nothing else of it — which is where the app's commands go: the
+  path of version 2 under it first, then the path of version 1. Where the
+  address has a path and serves no descriptor under it, the path of version 1
+  is read at the address's origin too, where a platform before version 2 read
+  every descriptor. Apps of one origin share what it serves there, read once;
+  where an app is registered at the origin itself, what that app's address
+  serves is the origin's answer — its descriptor of version 2 is its own, and
+  the one of version 1 beside it is not read for another app in its place.
 - **An older platform never reads it.** It reads the path of version 1 alone,
   and reads every descriptor there as one of version 1: a command of version 2
   would lose its inputs, its body, its question and its output, and go to
@@ -378,14 +384,16 @@ Every path a descriptor declares — a command's, a read's in `plan` and
 no `\` and no encoded `/` or `\`; it names no scheme or host; it has no `#`
 fragment, no space and no control character. A query is allowed. So a path
 never leaves the service it is declared for, whatever a proxy in front of the
-platform does with dot segments. portal-api and `zae` read the rule against
-every spelling of such a segment: decoded once, a path holds no `%` — nothing
-in it is encoded twice (`%252e`) — no control character (`%00`, `%0a`), no
-bytes that are no UTF-8 (`%c0%ae`, a dot in more bytes than it takes), none
-of the characters another form of text reads as a dot or a slash — the one
-dot leader, the small and the full-width full stop, the full-width solidus
-and reverse solidus — and no `.` or `..` with a parameter after it
-(`/a/.;x/b`).
+platform does with dot segments. portal-api reads the rule against every
+spelling of such a segment. A path is printable ASCII and nothing else, as it
+is written and once it is decoded: so it holds no control character (`%00`,
+`%0a`), no byte past ASCII — not a dot in more bytes than it takes
+(`%c0%ae`), not a character another form of text reads as a dot or a slash,
+such as the two dot leader or a full-width solidus, and none that turns the
+direction of a line or takes no room in it. Decoded once it holds no `%` —
+nothing in it is encoded twice (`%252e`) — and no `.` or `..` with a
+parameter after it (`/a/.;x/b`). `..` is refused inside a segment too
+(`/a..b`).
 
 ### Declared checks
 
@@ -398,8 +406,8 @@ with the rule, and without one it is not counted.
 - **A check is one read**, answered within 10 seconds. A 2xx answer passes;
   one that is `{"status": …, "detail": …}`, its status `ok`, `warn` or `fail`,
   says which, and its detail is printed after the check's name. A check that
-  gets no answer fails, and says what happened: *no answer within 10s*, or
-  what closed the connection.
+  gets no answer fails, and says what happened and nothing else, never the
+  address: *no answer within 10s*, or *no answer: connection refused*.
 - **`role`**: a check whose role the person lacks is skipped, and says so;
   one that names none is anybody's who signs in. A check answered `401` or
   `403` for a person who has its role fails.
@@ -438,24 +446,43 @@ descriptor:
     `as` — or asks for one to be typed, in `confirm.type`;
   - declares a path that breaks the rule of a path;
   - declares `follow` for a command that is no GET and no GraphQL query, or
-    that has a `confirm`.
-- **portal-api is stricter than that list** where a descriptor is not shaped
-  as one, and leaves it out too, where:
+    that has a `confirm`. Where the command's body is a GraphQL operation,
+    it is a query whatever the method says; a command that names no method
+    is a GET.
+- **portal-api is stricter than that list** for a descriptor of version 2
+  that is not shaped as one, and leaves it out too, where:
   - its `service` is not one word of lowercase letters, digits and hyphens
     that starts with a letter — so none is another's name in capitals, in
     another script's letters or with a space after it;
   - a command is not named in one to three words of lowercase letters,
-    digits and hyphens with one space between them — in one word, for a
-    descriptor of version 1;
-  - an input's `in` or `type`, or a `role`, is none of those named above;
+    digits and hyphens with one space between them;
+  - an input's `in` or `type`, or a `role`, is none of those named above — a
+    check's `role` is `user` or `admin`, as a check is read with a sign-in;
   - it puts a `secret` input into an address: declares it `in` the path or
     the query, names it in a path, or declares it for a call that carries no
     body;
   - an `as` names no command of the service;
   - a read declares a `body` and the service is not the platform's own, or
-    a read names neither a path nor a body;
-  - a JSON object in it names a key twice, or two keys that differ only by
-    case; or it holds bytes that are no UTF-8.
+    a read names neither a path nor a body.
+
+  And, for a descriptor of either version, where a JSON object in it names a
+  key twice, or two keys that differ only by case, or it holds bytes that are
+  no UTF-8.
+- **A descriptor of version 1 is not held to that shape.** An addon written
+  before version 2 whose service is called `My_Addon`, whose command is
+  called `list_all`, or whose command names a role of its own, is in both
+  documents as it was. It is held to what the list above names for it: the
+  words `zae` keeps, a `base`, the rule of a path. Of such a descriptor the
+  document of version 1 leaves out a command whose name is more than one
+  word, and that command alone, as a `zae` of version 1 takes one word for a
+  command; the document of version 2 holds the descriptor as it is.
+- **An install follows discovery.** A manifest that discovery would leave
+  out — of both documents, or of the one a `zae` of this platform's version
+  asks for — is refused at [install](./installing.md), with the reason, for
+  a check before the install and for the install alike, and for a chart
+  addon when it is registered. Nothing is installed whose commands would
+  never be offered. What an install cannot see is another app's descriptor of
+  the same name: that is left out by discovery, which reads them all.
 
 `zae` holds to the same, whoever wrote the document. It calls a `base` only
 for a service the document marks `platform`. A command of a service marked
@@ -479,7 +506,8 @@ exit `1`, where the command:
   GraphQL query: a read is a GET, or one query and nothing else — a document
   that also holds a mutation is none;
 - declares `follow` and is no read itself: no GET and no GraphQL query, or
-  it has a `confirm`. It is not run with `--follow` or without;
+  it has a `confirm` — read as portal-api reads it, a GraphQL operation a
+  query whatever the method says. It is not run with `--follow` or without;
 - asks for a value to be typed, in `confirm.type`, and there is none to
   type: the plan's answer does not hold it, or the input is not given or is
   a secret. The question does not become one that *y* answers.
@@ -663,19 +691,23 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
   typed. `--yes` goes on without asking. Without a terminal to ask on, such a
   command needs `--yes`, and exits `2` before anything is sent.
 - **A secret** is asked for, or read from `--<name>-file FILE` or
-  `--<name>-stdin`. Its flag takes no value: `--password=value` is usage, and
-  so is a word after the bare flag that is no flag, which is neither taken
-  as an argument nor sent — a command's arguments stand before it. What a
-  service says back is printed without the secret, in whatever form it says
-  it: as it was sent, on one line, or as JSON holds it.
+  `--<name>-stdin`. Its flag, alone or as `--<name>-stdin`, takes no value:
+  `--password=value` is usage, exit `2`, and so is whatever follows the flag
+  that is no flag of the command — a word, a `--` and what comes after it, a
+  flag the command does not have. It is neither taken as an argument nor
+  sent, and the line that says so does not repeat it; a command's arguments
+  stand before the flag. What a service says back is printed without the
+  secret, in whatever form it says it: as it was sent, on one line, or as
+  JSON holds it.
 - **`--json`** prints the service's answer as it came — a plan's and a wait's
   too — whatever `output` says.
 - **Pages.** A list prints as many rows as its `page` declares; `--limit`
   sets how many, and `--all` follows every page. After the rows `zae` prints
   the count of all, *2 of 7*, or that there are more. `--all` makes the
   command's call once for each page, so it is taken only for a list whose
-  call is a read — a GET or a GraphQL query, with no `confirm` — and is
-  usage, exit `2`, for another.
+  call is a read — a GET or a GraphQL query, with no `confirm`. For a
+  command that is no read, `--all` is a usage error, exit `2`, and nothing
+  is sent; `--limit` still sets how many rows its one call lists.
 - **A file out.** An answer that is a file goes to `--output FILE`, written
   beside it to a name of `zae`'s own that ends `.part` and renamed once the
   answer ended whole; a file that is there already is written over only with
@@ -698,8 +730,9 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
 - **`--follow`** keeps the command's stream open until Ctrl-C and prints what
   is new; a stream that breaks is opened again within 30 seconds. A stream
   that ends at once — within 5 seconds, before an event — is opened again
-  after a wait that doubles, and after five such in a row `zae` stops, with
-  exit `1`: a route that answers and closes is no stream.
+  after a wait that doubles, and where it ends at once five times in a row
+  `zae` gives up, with exit `1`: a route that answers and closes is no
+  stream.
   **`--wait`** reads every 5 seconds until what the command waits for holds,
   prints what it read last, and ends with `1` where the run failed and `4`
   where its time is up.
