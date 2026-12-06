@@ -176,11 +176,11 @@ what is free and its filesystem's id, and the size of each database;
   before it applies another version than the one that runs, and applies the
   update when the backup has ended. A backup that still runs after 30 minutes
   is stopped, and the update is applied at 35 minutes at the latest. A failed
-  backup does not stop the update; the condition `Backup` says so. Not on a
-  one-machine install, which the operator knows by the install source it reads
-  of itself: it leaves the copy to the updater, and no updater exists yet
-  ([installing and updating](../platform/install.md), I.C16), so an update
-  there runs without a backup before it.
+  backup does not stop the update; the condition `Backup` says so. A
+  one-machine install is no exception since v0.6.5: no updater there keeps a
+  copy of the databases' files yet
+  ([installing and updating](../platform/install.md), I.C16), so this backup
+  is the only one made before its update.
 - **Where.** A dump is a directory on the claim `backups` (`spec.backup.size`,
   5Gi; or an existing claim named in `spec.backup.claimName`), named after the
   moment it began, in UTC, such as `2026-11-15T00-00-05Z`. It holds
@@ -922,9 +922,11 @@ A set does not hold:
   one that runs, where backups are on, it makes a backup and applies the
   update when the backup has ended. It waits 30 minutes at the most, and up
   to five more for a backup it then stops. A backup that fails does not stop
-  the update; the `Backup` condition says that it failed. Not on a one-machine install: there the updater keeps a copy of
+  the update; the `Backup` condition says that it failed. A one-machine
+  install backs up the same way for as long as its updater keeps no copy of
   the databases' files itself while it updates
-  ([Installing and updating](../platform/install.md)).
+  ([Installing and updating](../platform/install.md)); once it does, the
+  operator can leave that copy to it.
   - **Another version** is another tag than the one that runs. New images
     under the same tag, as an install that follows `latest` gets them,
     another operator, another image for the identity provider and a new
@@ -1938,7 +1940,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C9 | Alerts in the bell and on a page | Portal | the bell shows what addons told the person; no page shows what is wrong | section Alerts, In the bell and The alerts page: the bell lists an admin's alerts above the notices, under **alerts**, each with **open**, and counts the unseen ones; the tile alerts in the settings group and the page at `/portal/alerts`, with what is watched, its thresholds and **save**, and the alerts of the last 90 days | approved |
 | R.C10 | A backup says what made it, and a restore checks it | Operator | a dump holds the roles, the four databases and their checksums; nothing in it names the platform or the version that made it; the restore refuses a dump with any other file | sections Backups, The set, and Restoring, The version rule: each set also holds `backup.json`, listed in `SHA256SUMS`, written from a ConfigMap the operator keeps; the restore takes a set with or without it; the operator applies the version rule before it stops anything and refuses with the words of the section Words; the annotation `zaentrum.io/restore-any-version`, holding the set's name, lifts the rule for a version that cannot be compared, never for a newer release | built |
 | R.C11 | A backup on request | Operator | a backup runs on its schedule alone | section Backups, When a backup is made: the annotation `zaentrum.io/backup-request`, with a value not yet answered, starts one backup from the schedule's own job once no backup and no restore runs, the schedule standing still meanwhile; `status.backup.request` holds the value answered, and `status.backup.running` the job of a backup that runs; where the platform makes no backups it is refused, and the `Backup` condition says so where there is one | built |
-| R.C12 | A backup before an update | Operator | an update is applied at once; the newest dump is up to a day old | Recommended: section Backups, When a backup is made: before the operator applies another version than the one that runs, where backups are on, it makes a backup and applies the update when that has ended, after 30 minutes at the latest, stopping a backup that still runs then; a failure does not stop the update and shows in the `Backup` condition; another version is another tag; not on a one-machine install, whose updater keeps its own copy; the other choice is no backup before an update, with **back up now** left to the admin | built |
+| R.C12 | A backup before an update | Operator | an update is applied at once; the newest dump is up to a day old | Recommended: section Backups, When a backup is made: before the operator applies another version than the one that runs, where backups are on, it makes a backup and applies the update when that has ended, after 30 minutes at the latest, stopping a backup that still runs then; a failure does not stop the update and shows in the `Backup` condition; another version is another tag; a one-machine install too, as long as its updater keeps no copy of its own; the other choice is no backup before an update, with **back up now** left to the admin | built |
 | R.C13 | A restore brings the identity provider in step | Operator | after a restore the realm job writes the sign-in addresses and the people client's secret; the identity provider's own admin and the `zaentrum-manager` client keep the password and the secret of the dump, so a dump of another install locks the operator's jobs out | Recommended: section Restoring, What a restore does, step 6: after every restore, with the bundled identity provider, the provider's own admin signs in with this install's Secret `zaentrum-keycloak-admin` and the `zaentrum-manager` client has the secret of Secret `zaentrum-keycloak`; an account whose password the platform keeps in a Secret of its own has this install's, and every person keeps the password the set holds; then the realm job runs as today; proven first as [ADR-0020](../../docs/adr/0020-backup-restore-and-moving.md#to-prove-first) says; the other choice is the platform's Secrets in every set, sealed with a passphrase the admin keeps | approved |
 | R.C14 | Backups through portal-api | Server | portal-api reads nothing of `status.backup`; a backup is set, and a restore asked for, in the resource with `kubectl` | portal-api: section Backups, The backups' interface: `GET /api/portal/backups`, `PATCH /api/portal/backups`, `POST /api/portal/backups`, `POST /api/portal/backups/look` and `POST /api/portal/backups/{name}/restore`, which takes the platform's name as typed and sets the operator's annotations | approved |
 | R.C15 | The backups page | Portal | no page shows a backup | sections Backups, The backups page, and Restoring, From the portal: the tile backups in the settings group and the page at `/portal/backups`, with the summary, the warnings, **back up now**, **settings**, **look again**, the table of the backups with **restore**, the restore's dialog with the platform's name typed, the page while the platform restores, and the last restore | approved |
