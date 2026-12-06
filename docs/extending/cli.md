@@ -10,20 +10,26 @@ it leaves no trace.
 
 ## How discovery works
 
-1. Any service or addon MAY serve a **capability descriptor** at
-   `/.well-known/zaentrum-capability.json` on its own origin. It is metadata,
+1. A service MAY serve a **capability descriptor** on its own origin: one of
+   [version 1](#descriptor-schema-v1) at
+   `/.well-known/zaentrum-capability.json`, one of
+   [version 2](#descriptor-schema-v2) at
+   `/.well-known/zaentrum-capability-v2.json`, or both. It is metadata,
    served unauthenticated (like `/healthz`), versioned with the service image —
    a deployed service declares its own surface, so the CLI can never describe
    an unshipped platform.
-2. portal-api aggregates: `GET /api/portal/cli/discovery` fans out to every
-   workload the platform knows — the operator console's instance list
-   (platform services) and the app registry's proxy URLs (addons) — and
-   returns one document. **Installing an addon is what registers its CLI
-   surface** — the install creates the app with its proxy URL. Candidates
-   never come from the request, which is what keeps a fanning-out endpoint
-   SSRF-proof.
+2. portal-api aggregates: `GET /api/portal/cli/discovery` reads the
+   descriptors of everything that may declare and returns one document. Who
+   may declare is the platform's own state: the platform's own services,
+   which portal-api knows in its code — itself and katalog-manager — and the
+   apps of the registry that are switched on and carry a proxy address
+   (addons). **Installing an addon is what registers its CLI surface** — the
+   install creates the app with its proxy URL. No other workload is read, and
+   candidates never come from the request, which is what keeps a fanning-out
+   endpoint SSRF-proof. A descriptor that breaks the rules of
+   [whose descriptor it is](#whose-descriptor-it-is) is left out.
 3. `zae discover --url https://…` renders the document; `zae doctor` reports
-   how many services declare capabilities.
+   how many services declare capabilities, and how many checks.
 
 The aggregate document also says **where a CLI signs in**, because a CLI
 cannot guess it:
@@ -47,8 +53,13 @@ cannot guess it:
 `auth` is absent when there is nothing to sign in to: no issuer configured, or
 auth disabled. That is also what an instance that predates the field looks
 like, and `zae login` says so and asks for `--issuer` and `--client-id`
-instead. `capabilityVersion` stays `1`: nothing a v1 client already reads
-changed shape, and a client that does not know `auth` ignores it.
+instead. A client that does not know `auth` ignores it.
+
+The document has a version too. Asked for nothing more, the endpoint answers
+version 1, as above; `?capabilityVersion=2` answers version 2, which holds
+the platform's own services and every descriptor in its own version —
+[what a CLI of version 1 is given](#what-a-cli-of-version-1-is-given) says
+what each holds.
 
 ## Descriptor schema (v1)
 
@@ -83,17 +94,22 @@ changed shape, and a client that does not know `auth` ignores it.
 ```
 
 - `service` — required; a descriptor that cannot name itself is dropped.
-- `kind` — `platform` or `addon`.
-- `proxyKey` — optional; the app-registry key the service is reached under
-  through the portal proxy, when it differs from `service` (see
+- `kind` — `platform` or `addon`. portal-api writes it into the document
+  itself: `addon` for every descriptor but those of the platform's own
+  services, whatever a descriptor says.
+- `proxyKey` — the app-registry key the service is reached under through the
+  portal proxy. portal-api writes it into the document itself, as the key of
+  the app the descriptor was read at; what a descriptor says here only
+  chooses among several apps at one address (see
   [below](#reaching-a-command-from-outside)).
 - `commands[]` — a curated surface, not a route dump. `path` is
   **service-relative**; `role` lets the CLI hide or fail early, but the API
   enforces authorization regardless of what the descriptor claims.
-- `checks[]` — GET endpoints returning structured check results, for
-  `doctor`. Prefer making these unauthenticated the way acquire's
-  `/api/health/system` is: a health surface that needs working auth is useless
-  exactly when auth is what broke.
+- `checks[]` — GET endpoints returning structured check results, which
+  `zae doctor --sign-in` runs ([declared checks](#declared-checks)). Prefer
+  making these unauthenticated the way acquire's `/api/health/system` is: a
+  health surface that needs working auth is useless exactly when auth is what
+  broke.
 - `topics[]` — event topics the service emits (logical names; the tenant
   prefix is instance configuration).
 - `ui` — optional; what the addon contributes to the portal and product apps.
@@ -112,6 +128,303 @@ changed shape, and a client that does not know `auth` ignores it.
 anyone's terminal. The worst a descriptor can do is describe an HTTP call the
 CLI then makes with the caller's own token against the instance's own APIs —
 no new surface beyond what those APIs already gate.
+
+## Descriptor schema (v2)
+
+Version 1 declares one call for a command and nothing about it. Version 2
+says what an admin's command needs: its inputs, a question before it changes
+something, how its answer is shown and paged, files in and out, secrets, a
+stream to follow, a state to wait for. With it the platform's own services
+declare their commands too — `zae portal …` is portal-api's descriptor,
+`zae catalog …` katalog-manager's — and an addon's commands can do what
+theirs do ([ADR-0025](../adr/0025-every-face-offers-what-it-is-meant-to.md)).
+
+```json
+{
+  "capabilityVersion": 2,
+  "service": "example",
+  "version": "0.5.0",
+  "commands": [
+    { "name": "things", "summary": "the things, newest first",
+      "method": "GET", "path": "/api/things", "role": "user",
+      "params": [
+        { "name": "kind", "in": "query", "summary": "only this kind",
+          "values": ["plain", "special"] },
+        { "name": "limit", "in": "query", "type": "int" },
+        { "name": "offset", "in": "query", "type": "int" }
+      ],
+      "page": { "size": "limit", "offset": "offset", "total": "total" },
+      "output": {
+        "items": "items",
+        "columns": [
+          { "heading": "title", "path": "title" },
+          { "heading": "size", "path": "bytes", "format": "bytes" },
+          { "heading": "made", "path": "createdAt", "format": "date" },
+          { "heading": "state", "path": "done",
+            "values": { "true": "done", "false": "open" } }
+        ]
+      } },
+    { "name": "things add", "summary": "adds a thing",
+      "method": "POST", "path": "/api/things", "role": "admin",
+      "params": [
+        { "name": "title", "in": "body", "required": true, "positional": true,
+          "summary": "what it is called" },
+        { "name": "kind", "in": "body", "values": ["plain", "special"],
+          "default": "plain" },
+        { "name": "apiKey", "in": "body", "secret": true,
+          "summary": "the key of the service it is kept at" }
+      ],
+      "body": { "title": "{title}", "kind": "{kind}", "apiKey": "{apiKey}" },
+      "confirm": {},
+      "output": { "lines": [ { "text": "added {title}" } ] } },
+    { "name": "things remove", "summary": "removes a thing and its files",
+      "method": "DELETE", "path": "/api/things/{id}", "role": "admin",
+      "params": [
+        { "name": "id", "in": "path", "required": true, "positional": true }
+      ],
+      "confirm": {
+        "plan": { "path": "/api/things/{id}/removal",
+                  "output": { "lines": [
+                    { "text": "removes {title} and {files} files, {bytes|bytes}" } ] } },
+        "type": { "plan": "title" }
+      },
+      "output": { "lines": [ { "text": "removed {input.id}" } ] } }
+  ],
+  "checks": [
+    { "name": "system", "path": "/api/health/system" },
+    { "name": "storage", "path": "/api/health/storage", "role": "admin" }
+  ]
+}
+```
+
+```
+$ zae example things --limit 2 --url https://media.example.org
+TITLE   SIZE    MADE                     STATE
+second  1.4 GB  15 November 2026, 00:00  open
+first   512 MB  14 November 2026, 09:30  done
+2 of 7
+$ zae example things remove 4 --url https://media.example.org
+https://media.example.org — example things remove
+  removes a thing and its files
+  id            4
+removes second and 3 files, 1.4 GB
+type second to go on:
+```
+
+### Where it is served, and from which release
+
+A descriptor of version 2 is served at
+`/.well-known/zaentrum-capability-v2.json`, **beside** version 1's
+`/.well-known/zaentrum-capability.json` and never in its place.
+
+- **A platform from the first release after `v0.6.5` reads it.** portal-api
+  reads the path of version 2 first — for discovery and for an
+  [install](./installing.md)'s manifest alike — and the path of version 1
+  where that answers `404`.
+- **An older platform never reads it.** It reads the path of version 1 alone,
+  and reads every descriptor there as one of version 1: a command of version 2
+  would lose its inputs, its body, its question and its output, and go to
+  every `zae` to run as a bare call. So a descriptor at the path of version 1
+  that says `capabilityVersion` 2 is left out of discovery, and refused at
+  install, by a platform that knows version 2.
+- **An addon that is to run on older platforms too** serves a descriptor of
+  version 1 at the path of version 1 as well, with the commands version 1 runs
+  and the same `ui`, `components` and `setup`.
+- **A descriptor without `capabilityVersion` is of version 1**, at either
+  path.
+
+Version 1 stays served and stays run. The descriptor is one of the interfaces
+an addon builds on: version 2 is its next version, and the release notes say
+what changes for an addon a release ahead.
+
+### What a command declares
+
+| Field | Says |
+|---|---|
+| `capabilityVersion` | `2` |
+| `base` | A **platform service's** path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager. An addon names none — see [whose descriptor it is](#whose-descriptor-it-is) |
+| `commands[].name` | One to three words of lowercase letters, digits and hyphens, separated by spaces: `things add` is run as `zae example things add`. No two commands of a service have one name |
+| `commands[].method`, `.path` | The call, as in version 1. Every path a descriptor declares holds to [the rule of a path](#the-rule-of-a-path) |
+| `commands[].role` | `user` or `admin`, as in version 1; or `none`, for a route that takes no sign-in: `zae` then sends no bearer |
+| `commands[].params[]` | The command's inputs — [below](#inputs) |
+| `commands[].body` | The request's body as JSON — [below](#the-body) |
+| `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `"confirm": {}` asks with nothing more |
+| `commands[].output` | [How the answer is shown](#how-an-answer-is-shown) |
+| `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own |
+| `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].timeout` | How long one call may take: a number of seconds, or a text such as `"90s"`; 10 minutes at most, 60 seconds where it says none. For an answer that is a file, how long it may go without a byte |
+| `checks[]` | `name` and `path`, as in version 1; and `role`, who may run one — [below](#declared-checks) |
+
+A **read** — in `plan`, `wait` and a check — is a call that changes nothing: a
+`path` that is a GET at the service, its placeholders filled from the
+command's inputs; or a `body` that holds a GraphQL query, posted to the
+read's `path` or, where it names none, to the command's.
+
+### Inputs
+
+Each input is a flag named after it in kebab-case — `--display-name` for
+`displayName` — or, with `positional`, an argument in the order declared.
+
+| Field | Says |
+|---|---|
+| `name` | In camelCase |
+| `in` | Where it goes: `path`, `query` or `body` |
+| `type` | `string`, `int`, `bool`, `list` or `file`. A `bool` is `--name` for true and `--name=false` for false; a `list` takes its flag again for each value, and as an argument only as the last, which takes every argument left |
+| `required`, `summary` | Whether it must be given, and its line in `--help` |
+| `values` | Where only some values are taken: a list of them, or a map from the word typed to the value sent, `{"plain": "PLAIN", "special": "SPECIAL"}`. `--help` lists the words |
+| `default` | The value where none is given. **Never for a `file` or a `secret` input** |
+| `clear` | The value that empties it: given, `null` is sent, and for a list `[]` |
+| `secret` | A value that never goes on the command line: asked for on the terminal without echo, or read from `--<name>-file FILE` or `--<name>-stdin`, and never printed. A required secret given neither way is asked for; an optional one only when its flag is given, bare — otherwise it is left out, so what the service keeps stays |
+
+No input that takes a flag has the name of one of `zae`'s own flags — `url`,
+`json`, `yes`, `limit`, `all`, `output`, `force`, `follow`, `wait`, `timeout`,
+`help`, `arg`, `query`, `data` — or a name that ends in `-file` or `-stdin`.
+The inputs a `page` names are filled by `zae` and may carry any name.
+
+### The body
+
+- **An input that is not given is left out**: its key leaves the body, its
+  variable the operation and its parameter the query. So a command that
+  changes what it is given changes nothing else. A `default` counts as given.
+- **`"{name}"` stands for the input's value as JSON** of its type: a string, a
+  number, `true` or `false`, a list of strings. Only a string that is the
+  placeholder and nothing else is replaced.
+- **A path's placeholder `{name}`** is filled with the value, escaped as one
+  segment of a path. A value that is empty, `.` or `..` is refused, as usage,
+  before anything is sent.
+- **A `file` input** is sent as the body itself, with the media type its
+  name's ending says, where the command has no `body`. Where it has one,
+  `"{name}"` stands for the file's text, read as UTF-8. `zae` reads the file
+  only from the path typed for it, or from stdin where that path is `-`, and
+  names the file and its size before it sends anything.
+- **`"{plan.<path>}"`** is the value at that path of the plan's answer, as the
+  question showed it — so that a command can send back what it asked about,
+  and the service refuse when that changed meanwhile.
+- **A GraphQL operation** is a body of `query`, fixed in the descriptor,
+  `variables`, filled the same way, and `result`, the path to the answer
+  under `data`. A GraphQL error is the service's refusal.
+- **Without a `body`**, the inputs that go `in` the body are sent as one JSON
+  object, each under its name.
+
+### How an answer is shown
+
+The words of a declared command are the descriptor's: `zae` knows a table,
+lines of a label and a value, sentences, and four formats.
+
+- **`items`** is a table: the path to its rows, and `columns`, each a
+  `heading` and a `path` in a row. With `columns` and no `items`, the answer
+  itself is the rows.
+- **`fields`** are lines of a `label` and the value at a `path`.
+- **`lines`** are sentences, each a `text` and, where it is printed only
+  sometimes, a `when`. A text holds `{<path>}` where a value of the answer
+  goes, `{<path>|<format>}` where it is written in a format, and
+  `{input.<name>}` where an input's value goes as it was given. A sentence's
+  `values` name, for a path, the words its values are written as.
+- **`sections`** are parts printed one after another, each with a `title`
+  above it where it has one.
+- **`when`** holds a `path` and one of `is`, the values for which it holds;
+  `not`, the values for which it doesn't; or `set`, `true` where the path
+  holds a value that is not `null`, empty, `0` or `false`. A sentence, a
+  field or a section whose `when` doesn't hold is left out — so *1 thing* and
+  *2 things* are two sentences.
+- **The formats.** `bytes`: in decimal units, in MB below 1 GB, then in GB
+  with one decimal and no trailing zero, and in TB from 1,000 GB. `age`: how
+  long ago a time was, in its largest whole unit — *45 seconds*, *12 minutes*.
+  `date`: *15 November 2026, 00:00*, in the time zone of the machine `zae`
+  runs on. `count`: a whole number with a comma between thousands, and of a
+  list how many it holds. A value without a format is written as it comes: a
+  list of strings joined by a comma, `null` as —.
+- **`values`**, on a column, a field or for a sentence's path, map a value to
+  the words it is written as, `null` included:
+  `{"true": "done", "false": "open"}`.
+- **`file`: `true`** — the answer is a file to write, [below](#running-a-declared-command).
+- **`follow`** is what `--follow` follows: `stream`, a path at the service
+  that sends server-sent events, and `key`, the path, or a list of paths,
+  whose values together are a row's key in the command's own answer. A
+  command that declares it changes nothing, as its call is made again at each
+  event: it is a GET or a GraphQL query, and has no `confirm`.
+- **A plan and a wait** are printed with an `output` of their own, or with
+  `as`, the name of a command of the same service whose output they borrow.
+  A plan without either is printed as fields, a label for each value at the
+  top of its answer.
+- **Without an `output`**, a list prints as a table, a column for each value
+  of its first row, and one thing as lines of a label and its value.
+
+### The rule of a path
+
+Every path a descriptor declares — a command's, a read's in `plan` and
+`wait`, a stream's and a check's — holds to the rule of
+[`setup.path`](#components-and-setup): it starts with `/`; it has no `//`, no
+`.` or `..` segment, spelled out or percent-encoded (`%2e`, `%2e%2e`, `.%2e`),
+no `\` and no encoded `/` or `\`; it names no scheme or host; it has no `#`
+fragment, no space and no control character. A query is allowed. So a path
+never leaves the service it is declared for, whatever a proxy in front of the
+platform does with dot segments.
+
+### Declared checks
+
+`zae doctor --sign-in` runs the declared checks, as the person it signs in
+as; plain `zae doctor` says how many are declared and runs none.
+
+- **A check is one read**, answered within 10 seconds. A 2xx answer passes;
+  one that is `{"status": …, "detail": …}`, its status `ok`, `warn` or `fail`,
+  says which, and its detail is printed after the check's name.
+- **`role`**: a check whose role the person lacks is skipped, and says so;
+  one that names none is anybody's who signs in. A check answered `401` or
+  `403` for a person who has its role fails.
+- **A platform service's check fails the run**, and with it the platform's
+  verification after an update. **An addon's is a warning at most**: no
+  update of the platform is undone for an addon.
+
+### Whose descriptor it is
+
+A descriptor is data a service serves about itself, and a service may say
+anything. So portal-api decides what goes into the document, never the
+descriptor:
+
+- **Which service is the platform's.** portal-api knows the platform's own
+  services in its code. These alone are marked `platform` and may name a
+  `base`, each its own. Every other descriptor is marked `addon`, whatever it
+  says of itself.
+- **An addon's descriptor is the one its registry entry serves.** It is read
+  at the proxy address of an app of the registry that is switched on, and
+  tied to that app: portal-api writes `proxyKey` itself, as the app's key,
+  whatever the descriptor says. The `service` may differ from that key and
+  still names the addon's commands.
+- **A name is one service's.** Where two descriptors would carry one
+  `service`, both are left out.
+- **A descriptor is left out, whole**, and portal-api's log says which and
+  why, where it:
+  - is not the platform's and names a `base`;
+  - calls itself by a word `zae` keeps for its own commands — `login`,
+    `logout`, `whoami`, `doctor`, `discover`, `require`, `addon`, `platform`,
+    `setup`, `debug`, `version`, `help` — or, for a `zae` of version 2, by a
+    platform service's name, `portal` or `catalog`, or by `backup` or
+    `machine`;
+  - gives an input that takes a flag the name of one of `zae`'s own flags;
+  - gives a `file` or a `secret` input a `default`;
+  - names a `secret` input in a sentence;
+  - declares a path that breaks the rule of a path;
+  - declares `follow` for a command that is no GET and no GraphQL query, or
+    that has a `confirm`.
+
+`zae` holds to the same, whoever wrote the document: a command that breaks
+one of these is not run — nothing is sent and no file is read.
+
+### What a CLI of version 1 is given
+
+`GET /api/portal/cli/discovery`, asked for nothing more, answers version 1 as
+it always has: every addon's descriptor of version 1 as it is, and of an
+addon's descriptor of version 2 its service, kind, version, topics and checks,
+and those of its commands that version 1 runs the same way — a name of one
+word; no input but its path's placeholders; no body, question, page, output,
+wait or follow; and the role `user` or `admin`. The platform's services are
+left out of it. `GET /api/portal/cli/discovery?capabilityVersion=2` answers
+version 2, every descriptor in its own version, which it names. A `zae` asks
+for the newest version it knows and is answered with that one or an older
+one, never a newer; a document lists in `newer` the commands it left out
+because they need a newer version, and `zae` answers such a command with exit
+`6`.
 
 ## Components and setup
 
@@ -227,11 +540,82 @@ secrets, encryption at rest, the endpoint itself — is
 ## Reaching a command from outside
 
 Descriptor paths are service-relative. From outside the cluster, `zae` reaches
-them through the portal's app proxy: `/api/portal/apps/<key>/<path>`, where
-`<key>` is the service's app-registry key — by default its `service` name; a
-descriptor may set `proxyKey` when they differ. So an addon that wants CLI
-commands needs to be [installed](./installing.md) — which registers its app
-with a `proxyUrl` — and nothing else: no route, no origin.
+an addon's through the portal's app proxy: `/api/portal/apps/<key>/<path>`,
+where `<key>` is the key of the addon's app in the registry. portal-api writes
+that key into the document as `proxyKey`: an install keys an addon's app by
+its `service`, and where the two differ the descriptor is still read at its
+own app and reached under that app's key, and no other addon's. So an addon
+that wants CLI commands needs to be [installed](./installing.md) — which
+registers its app with a `proxyUrl` — and nothing else: no route, no origin.
+
+A platform service's commands are reached at its `base` on the instance's
+own origin: `zae` calls the instance's address, then the `base`, then the
+command's path, never another host — and only for a service the document
+marks `platform`.
+
+**What an addon is given.** A command run through the app proxy reaches the
+addon with the admin's bearer, whole, as every request through the proxy
+does: an installed addon is trusted with the sign-in of whoever uses it, as
+its console in the portal's page is. The rules of a descriptor, and `zae`,
+which follows no redirect, keep an addon's commands to its own proxy and to
+the instance, and keep the admin's own machine out of its reach; they do not
+keep the admin's bearer from an addon that is installed. An admin installs
+only an addon they would trust with their own sign-in.
+
+## Running a declared command
+
+```sh
+zae <service> <words…> [arguments] [flags] --url https://media.example.org
+```
+
+- **Its name.** The words are matched against the service's commands, the
+  longest name first: `zae portal people add mia` runs `people add` with
+  `mia` as its first argument, and `zae portal people` runs `people`.
+  `zae require` names a command with dots between its words:
+  `zae require portal.people.add`.
+- **`zae`'s own flags** are `--url`, `--json`, `--yes`, `--limit`, `--all`,
+  `--output`, `--force`, `--follow`, `--wait`, `--timeout` and `--help`, and
+  version 1's `--arg`, `--query` and `--data`. They may stand anywhere on the
+  line; the command's words come before the first flag that is its own.
+  `zae <service> <command> --help` lists the command's inputs with their
+  lines.
+- **A command of version 1** is one call: `--arg name=value` fills a path's
+  placeholder, `--query name=value` adds a parameter, `--data '{…}'` sends a
+  body, and the answer is printed as it came.
+- **A command that changes something shows its plan and asks**: the instance,
+  what the command does, each input with its value, a secret as *set*, and
+  the answer of its `plan`; then *go on? [y/N]*, or the value that has to be
+  typed. `--yes` goes on without asking. Without a terminal to ask on, such a
+  command needs `--yes`, and exits `2` before anything is sent.
+- **`--json`** prints the service's answer as it came — a plan's and a wait's
+  too — whatever `output` says.
+- **Pages.** A list prints as many rows as its `page` declares; `--limit`
+  sets how many, and `--all` follows every page. After the rows `zae` prints
+  the count of all, *2 of 7*, or that there are more.
+- **A file out.** An answer that is a file goes to `--output FILE`, written
+  to a name ending `.part` and renamed once the answer ended whole; a file
+  that is there already is written over only with `--force`. Where `--output`
+  names a folder, and on a terminal where it is left out, the file goes there
+  under the name the answer's `Content-Disposition` gives — a name that holds
+  a `/`, a `\` or a control character, or that starts with a dot, is
+  refused. Without `--output` it goes to stdout where that is no terminal.
+  An answer that breaks off leaves nothing. No answer is cut.
+- **A file in** is read from the path typed for it, or from stdin where that
+  path is `-`. Before anything is sent, `zae` prints the file's path and its
+  size: *sends ./poster.png, 2 MB*.
+- **`--follow`** keeps the command's stream open until Ctrl-C and prints what
+  is new; a stream that breaks is opened again within 30 seconds.
+  **`--wait`** reads every 5 seconds until what the command waits for holds,
+  prints what it read last, and ends with `1` where the run failed and `4`
+  where its time is up.
+- **Text, and nothing else.** What `zae` prints of a descriptor and of an
+  answer holds no control character and no bidirectional formatting
+  character: each is written as a space, so no service sets the terminal's
+  colours, its title or its clipboard, or rewrites the plan and the question.
+  With `--json` such a character in a string is an escape, `\u001b`.
+- **No redirect is followed**, for a command of either version: its call, the
+  reads of its plan and its wait, its stream, a file it fetches, and a check.
+  An answer of 3xx is the service's refusal, and nothing further is sent.
 
 ## Signing in — `zae login`
 
@@ -392,15 +776,16 @@ stable and part of this contract:
 | exit | meaning |
 |---|---|
 | `0` | ran |
-| `1` | ran; the instance returned an error |
-| `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied |
+| `1` | ran; the service refused, with its sentence — or the question was answered no, or a command breaks a [rule](#whose-descriptor-it-is) and was not run |
+| `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied, a command that asks with no terminal and no `--yes` |
 | `3` | **not offered** — discovery answered and the instance declares no such service or command |
-| `4` | **undetermined** — discovery unreachable, or the instance predates it; do **not** conclude the command is gone |
+| `4` | **undetermined** — discovery unreachable, or the instance predates it; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
 | `5` | declared, but the instance refused the caller (401/403) |
-| `6` | the instance speaks a newer capability schema than the binary |
+| `6` | the instance speaks a newer capability schema than the binary, or declares this command in one |
 
 `zae require <service>[.<command>] --url …` answers with `0`/`3`/`4`/`6` and
-prints nothing on stdout, so scripts assert prerequisites before doing work.
+prints nothing on stdout, so scripts assert prerequisites before doing work;
+a command of more than one word is named with dots, `portal.people.add`.
 A `404` during execution triggers one re-discovery and is reclassified as `3`
 if the command is now absent.
 
@@ -714,6 +1099,13 @@ What makes it safe to script:
 - The same test holds `setup` honest: `setup.path` is a GET route the router
   serves, every section `target` is a view the console has, and component
   names and workloads are unique with exactly one primary.
+- In version 2 the same test holds the reads: a `plan`'s and a `wait`'s path
+  is a GET the router serves, a `follow`'s stream a route that sends events,
+  and a GraphQL operation one the schema has.
+- Declare `confirm` for everything that changes something, and `type` for
+  what can't be got back. A script passes `--yes`; a person sees the plan.
+- Never ask for a secret in a plain input. A `secret` input stays out of the
+  command line, the shell's history and the process list.
 - Curate. Ten commands an operator actually reaches for beat eighty generated
   ones.
 - Keep the schema boring. If a command needs conditionals or loops to
@@ -728,8 +1120,11 @@ What makes it safe to script:
 | `components[]` and `setup` read on install; containers and setup checklist in settings → addons | ✅ shipped in portal-api — see [installing](./installing.md#what-settings--addons-shows) |
 | `zae discover` / doctor integration | ✅ shipped in zae v0.1 |
 | Executing discovered commands + the exit-code contract + `zae require` | ✅ zae v0.2 |
+| Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | 🔶 built in portal-api; from the first release after `v0.6.5` |
+| Running commands of version 2 (inputs, the plan and its question, tables and pages, files, secrets, `--follow`, `--wait`) | 🔶 built in zae; needs a portal-api that answers version 2 |
+| A platform service's own commands (`zae portal …`, `zae catalog …`) | 🧭 portal-api declares its descriptor; its commands, and katalog-manager's, come with the changes that declare them |
 | `zae addon add`, `list`, `status`, `upgrade`, `remove` | 🔶 built in zae against the [addon chart](./charts.md) API; needs a portal-api and operator that ship it |
 | `zae platform status`, `update`, `restart`, `scale` | 🔶 built in zae against the portal's operator console; needs an operator-managed instance. The controller's own image stays out of scope — that is its [install bundle](../operator.md#install) |
 | `auth` in the discovery document (`PORTAL_CLI_CLIENT_ID`) | ✅ shipped in portal-api |
 | `zae login`, `logout`, `whoami` (device grant with PKCE, refresh, per-instance sessions) | 🔶 built in zae; needs a portal-api that advertises `auth` and the [operator-created client](#what-an-operator-must-configure) |
-| Registered checks executed by doctor | 🧭 next, now that login exists (the portal will not expose in-cluster check endpoints unauthenticated) |
+| Declared checks run by `zae doctor --sign-in` | 🔶 built in zae: a platform service's at its base, an addon's through the app proxy |
