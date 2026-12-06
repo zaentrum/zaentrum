@@ -1709,18 +1709,21 @@ descriptor's, and `zae` knows none of them.
   run as a bare call. At a path of its own, no older platform sees it.
   portal-api reads the path of version 2 first, for discovery and for an
   install's manifest alike, and the path of version 1 where that one serves
-  no descriptor: it answers 404, a refusal, 401, 403, 405 or 410, or
+  no descriptor: it answers 404 or a refusal (401, 403, 405 or 410), or
   something that is no JSON object, as an addon does that serves its
-  console's page for every path it doesn't know. So an addon written before
-  version 2 is read as it was. A redirect there is not followed and leads
-  to no other path: the descriptor is left out, and so is a JSON object at
-  the path of version 2 that breaks a rule, with the descriptor of version 1
-  beside it not read in its place. A descriptor at the path of version 1
-  that says `capabilityVersion` 2 is left out, and the log says why. An
-  addon that is to run on older platforms too serves a descriptor of
-  version 1 there as well, with the commands version 1 runs and the same
-  `ui`, `components` and `setup`; katalog-manager serves its descriptor at
-  the path of version 2 alone.
+  console's page for every path it doesn't know. Both paths are read at the
+  app's address, its scheme, its host and its path; and the path of version
+  1 at that address's origin too, where the address has a path and serves no
+  descriptor under it, as a portal-api before R.C23 read it there. So an
+  addon written before version 2 is read as it was. A redirect there is not
+  followed and leads to no other path: the descriptor is left out, and so is
+  a JSON object at the path of version 2 that breaks a rule, with the
+  descriptor of version 1 beside it not read in its place. A descriptor at
+  the path of version 1 that says `capabilityVersion` 2 is left out, and the
+  log says why. An addon that is to run on older platforms too serves a
+  descriptor of version 1 there as well, with the commands version 1 runs
+  and the same `ui`, `components` and `setup`; katalog-manager serves its
+  descriptor at the path of version 2 alone.
   [The CLI](../../docs/extending/cli.md) and the release notes say from
   which release of the platform an addon may serve the path of version 2, as
   they say it of a hosted console of version 2 ([the home page](./home.md),
