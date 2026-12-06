@@ -384,9 +384,10 @@ Every path a descriptor declares — a command's, a read's in `plan` and
 no `\` and no encoded `/` or `\`; it names no scheme or host; it has no `#`
 fragment, no space and no control character. A query is allowed. So a path
 never leaves the service it is declared for, whatever a proxy in front of the
-platform does with dot segments. portal-api reads the rule against every
-spelling of such a segment. A path is printable ASCII and nothing else, as it
-is written and once it is decoded: so it holds no control character (`%00`,
+platform does with dot segments. portal-api and `zae` read the rule against
+every spelling of such a segment, and a platform service's `base` is held to
+it too. A path is printable ASCII and nothing else, as it is written and once
+it is decoded: so it holds no control character (`%00`,
 `%0a`), no byte past ASCII — not a dot in more bytes than it takes
 (`%c0%ae`), not a character another form of text reads as a dot or a slash,
 such as the two dot leader or a full-width solidus, and none that turns the
