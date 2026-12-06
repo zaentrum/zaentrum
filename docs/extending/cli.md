@@ -317,8 +317,9 @@ The inputs a `page` names are filled by `zae` and may carry any name.
   `result`, the path to the answer under `data`. A GraphQL error is the
   service's refusal.
 - **A `secret` input goes into the body**, and never into an address: a
-  descriptor that declares one `in` the path or the query, or names one in a
-  path, is left out.
+  descriptor that declares one `in` the path or the query, names one in a
+  path, or declares one for a call that carries no body — a GET without a
+  `body` — is left out. A secret that names no `in` goes into the body.
 - **Without a `body`** — the specification does not say what is sent then,
   so this is what `zae` does today, and a command whose route minds the shape
   declares its `body`: the inputs that go `in` the body are sent as one JSON
@@ -379,17 +380,26 @@ fragment, no space and no control character. A query is allowed. So a path
 never leaves the service it is declared for, whatever a proxy in front of the
 platform does with dot segments. portal-api and `zae` read the rule against
 every spelling of such a segment: decoded once, a path holds no `%` — nothing
-in it is encoded twice (`%252e`) — no control character (`%00`, `%0a`), and no
-`.` or `..` with a parameter after it (`/a/.;x/b`).
+in it is encoded twice (`%252e`) — no control character (`%00`, `%0a`), no
+bytes that are no UTF-8 (`%c0%ae`, a dot in more bytes than it takes), none
+of the characters another form of text reads as a dot or a slash — the one
+dot leader, the small and the full-width full stop, the full-width solidus
+and reverse solidus — and no `.` or `..` with a parameter after it
+(`/a/.;x/b`).
 
 ### Declared checks
 
 `zae doctor --sign-in` runs the declared checks, as the person it signs in
-as; plain `zae doctor` says how many are declared and runs none.
+as; plain `zae doctor` says how many it would run and runs none. A check
+that breaks a rule of [whose descriptor it is](#whose-descriptor-it-is), or
+whose service does, is not read: with a sign-in it is listed as not run,
+with the rule, and without one it is not counted.
 
 - **A check is one read**, answered within 10 seconds. A 2xx answer passes;
   one that is `{"status": …, "detail": …}`, its status `ok`, `warn` or `fail`,
-  says which, and its detail is printed after the check's name.
+  says which, and its detail is printed after the check's name. A check that
+  gets no answer fails, and says what happened: *no answer within 10s*, or
+  what closed the connection.
 - **`role`**: a check whose role the person lacks is skipped, and says so;
   one that names none is anybody's who signs in. A check answered `401` or
   `403` for a person who has its role fails.
@@ -439,7 +449,8 @@ descriptor:
     descriptor of version 1;
   - an input's `in` or `type`, or a `role`, is none of those named above;
   - it puts a `secret` input into an address: declares it `in` the path or
-    the query, or names it in a path;
+    the query, names it in a path, or declares it for a call that carries no
+    body;
   - an `as` names no command of the service;
   - a read declares a `body` and the service is not the platform's own, or
     a read names neither a path nor a body;
@@ -456,6 +467,22 @@ under one proxy key, `zae` runs neither's commands, the same way. Where it
 holds two services of one name, `zae` runs neither's commands and answers as
 for a command not offered, exit `3`. A sentence that names a `secret` input
 does not stop a command: `zae` writes *set* in the secret's place.
+
+`zae` is stricter than that too, for a document that reaches it from a
+portal-api older than these rules, or past one. It answers as for a service
+not offered, exit `3`, where a service is called by a word `zae` keeps for
+its own commands. And it does not run a command, sends nothing and ends with
+exit `1`, where the command:
+
+- would put a `secret` input into an address, as above;
+- declares a read, for its `plan` or its `wait`, with a `body` that is no
+  GraphQL query: a read is a GET, or one query and nothing else — a document
+  that also holds a mutation is none;
+- declares `follow` and is no read itself: no GET and no GraphQL query, or
+  it has a `confirm`. It is not run with `--follow` or without;
+- asks for a value to be typed, in `confirm.type`, and there is none to
+  type: the plan's answer does not hold it, or the input is not given or is
+  a secret. The question does not become one that *y* answers.
 
 ### What a CLI of version 1 is given
 
@@ -635,24 +662,44 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
   the answer of its `plan`; then *go on? [y/N]*, or the value that has to be
   typed. `--yes` goes on without asking. Without a terminal to ask on, such a
   command needs `--yes`, and exits `2` before anything is sent.
+- **A secret** is asked for, or read from `--<name>-file FILE` or
+  `--<name>-stdin`. Its flag takes no value: `--password=value` is usage, and
+  so is a word after the bare flag that is no flag, which is neither taken
+  as an argument nor sent — a command's arguments stand before it. What a
+  service says back is printed without the secret, in whatever form it says
+  it: as it was sent, on one line, or as JSON holds it.
 - **`--json`** prints the service's answer as it came — a plan's and a wait's
   too — whatever `output` says.
 - **Pages.** A list prints as many rows as its `page` declares; `--limit`
   sets how many, and `--all` follows every page. After the rows `zae` prints
-  the count of all, *2 of 7*, or that there are more.
+  the count of all, *2 of 7*, or that there are more. `--all` makes the
+  command's call once for each page, so it is taken only for a list whose
+  call is a read — a GET or a GraphQL query, with no `confirm` — and is
+  usage, exit `2`, for another.
 - **A file out.** An answer that is a file goes to `--output FILE`, written
-  to a name ending `.part` and renamed once the answer ended whole; a file
-  that is there already is written over only with `--force`. Where `--output`
-  names a folder, and on a terminal where it is left out, the file goes there
-  under the name the answer's `Content-Disposition` gives — a name that holds
-  a `/`, a `\` or a control character, or that starts with a dot, is
-  refused. Without `--output` it goes to stdout where that is no terminal.
-  An answer that breaks off leaves nothing. No answer is cut.
+  beside it to a name of `zae`'s own that ends `.part` and renamed once the
+  answer ended whole; a file that is there already is written over only with
+  `--force`, and a file that is there under another name ending `.part` is
+  left as it is. Where `--output` names a folder, and on a terminal where it
+  is left out, the file goes there under the name the answer's
+  `Content-Disposition` gives — a name that holds a `/`, a `\` or a control
+  character, or that starts with a dot, is refused. Without `--output` it
+  goes to stdout where that is no terminal. An answer that breaks off leaves
+  nothing.
+- **No answer is cut.** A file is written whole, whatever its length. What
+  `zae` holds in memory it reads to a bound, and past it the command fails
+  with the line that names the bound, exit `1`, and prints no part that
+  would look whole: 64 MiB of an answer that is no file, 1 MiB of one event
+  of a stream, and with `--all` 1,000 pages or 100,000 rows. The discovery
+  document is read to 8 MiB.
 - **A file in** is read from the path typed for it, or from stdin where that
   path is `-`. Before anything is sent, `zae` prints the file's path and its
   size: *sends ./poster.png, 2 MB*.
 - **`--follow`** keeps the command's stream open until Ctrl-C and prints what
-  is new; a stream that breaks is opened again within 30 seconds.
+  is new; a stream that breaks is opened again within 30 seconds. A stream
+  that ends at once — within 5 seconds, before an event — is opened again
+  after a wait that doubles, and after five such in a row `zae` stops, with
+  exit `1`: a route that answers and closes is no stream.
   **`--wait`** reads every 5 seconds until what the command waits for holds,
   prints what it read last, and ends with `1` where the run failed and `4`
   where its time is up.
@@ -664,6 +711,9 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
 - **No redirect is followed**, for a command of either version: its call, the
   reads of its plan and its wait, its stream, a file it fetches, and a check.
   An answer of 3xx is the service's refusal, and nothing further is sent.
+  Nor is one followed for the discovery document, which says where the
+  bearer goes: an instance that answers its discovery with a redirect is
+  undetermined, exit `4`, and `zae` names where it pointed.
 
 ## Signing in — `zae login`
 
@@ -824,7 +874,7 @@ stable and part of this contract:
 | exit | meaning |
 |---|---|
 | `0` | ran |
-| `1` | ran; the service refused, with its sentence — or the question was answered no. Also a command `zae` does not run: of an addon that names a `base`, with a `default` for a `file` or `secret` input, with a path that breaks the rule of a path, or of one of two services under one proxy key ([whose descriptor it is](#whose-descriptor-it-is)) |
+| `1` | ran; the service refused, with its sentence — or the question was answered no. Also a command `zae` does not run: of an addon that names a `base`, with a `default` for a `file` or `secret` input, with a path that breaks the rule of a path, of one of two services under one proxy key, with a `secret` input an address would carry, with a read or a `follow` that could change something, or with a value to type that is not there ([whose descriptor it is](#whose-descriptor-it-is)). And an answer, an event or a list past the bound `zae` reads, or a stream that keeps ending at once ([running a declared command](#running-a-declared-command)) |
 | `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied, a command that asks with no terminal and no `--yes` |
 | `3` | **not offered** — discovery answered and the instance declares no such service or command, or declares the service twice |
 | `4` | **undetermined** — discovery unreachable, or the instance predates it; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
