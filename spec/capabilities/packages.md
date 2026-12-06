@@ -183,7 +183,7 @@ flowchart LR
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 0 | 20 | 1 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
-| 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
+| 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
@@ -891,7 +891,7 @@ Version 2 of the descriptor in which services and addons declare their commands:
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | approved |
+| [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | built |
 
 ## Everything an admin does, also from a terminal
 
