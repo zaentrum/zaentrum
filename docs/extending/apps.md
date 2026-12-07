@@ -196,24 +196,32 @@ call, `401`, where one fails:
 1. **The signature**, ES256 alone, against the JWK Set your platform's
    portal-api answers at `GET /api/portal/pass/keys`, without a sign-in: in
    the cluster, `http://portal-api/api/portal/pass/keys`. Read it at start,
-   and again when a pass names a key (`kid`) the set doesn't hold — at most
-   every few seconds, so that passes of a key nobody holds don't flood it.
+   again when a pass names a key (`kid`) the set doesn't hold — at most
+   every few seconds, so that passes of a key nobody holds don't flood it —
+   and at the latest every five minutes, keeping exactly what the latest read
+   answers: a key portal-api no longer publishes is not to be trusted. A read
+   that fails is no read: don't trust an old set for it.
 2. **`aud` is your addon's key.** A pass for another addon is not one for
    you.
 3. **`exp` has not passed**, give or take a few seconds between the clocks.
 4. **`iss`**, where your addon is told its platform's address: that address
    followed by `/api/portal`.
 
-`role` is the person's role on the platform; what they may do in your addon
-is still your API's to decide. The pass is good at your addon, for a minute,
-and nowhere else: no service of the platform takes one.
+`role` is the person's role on the platform: `admin` for a person who holds
+the platform's admin role, in whichever app they signed in to. That is less
+than an admin of the portal, whose requests count only from the portal's own
+sign-in: don't read `admin` as leave to change the platform, and decide in
+your own API what it may do there. The pass is good at your addon, for a
+minute, and nowhere else: no service of the platform takes one.
 
 **When the key is replaced** — an admin deletes the Secret
 `zaentrum-portal-pass`, and the operator makes a new one
 ([the operator's reference](../operator.md#specsecrets)) — portal-api signs
 with the new key within about a minute, and its set holds the one before for
-a day, so a pass signed just before is still checked. An addon that reads the
-set again for a key it doesn't know needs nothing else.
+ten minutes, so a pass signed just before is still checked, and not after: a
+key replaced because it leaked is trusted no longer. An addon that reads the
+set again for a key it doesn't know, and every five minutes, needs nothing
+else.
 
 The [sample addon](https://github.com/zaentrum/sample-addon) checks the pass
 in `internal/api/pass.go`, which is made to be copied. Your console and your
