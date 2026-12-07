@@ -1,0 +1,843 @@
+<!doctype html>
+<!--
+  Chapter 19, addons in the apps: the target's figures of spec/chino/addons.md.
+  Each <figure class="shot" id="…"> becomes spec/chino/img/<id>.png:
+    node scripts/render-mockups.mjs chino [id …]
+  The look is screens.css with the nalet design system's own stylesheet; the
+  <ds-*> tags are the design system's components (ds.js), the frame (top bar,
+  tabs, rail) is frame.js, the icons are icons.js. Pink numbers mark the parts
+  the chapter's text explains.
+  The addon drawn is one that takes requests for titles the library doesn't
+  hold; its name on the server is "requests". Every word under that name is the
+  addon's own: the headings after the dot, the badges, the statuses, the
+  buttons' labels. What is chino's own: the cards, rows and posters as the
+  other chapters draw them, the heading that names the addon, the facts' lines,
+  the list's row and the page for one thing. Inside them: the design system's
+  badge, status, buttons, action menu, dialog, toast and empty state.
+  The films the library holds are the reference demo's; the ones it doesn't
+  hold are open films too.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chino · 19 addons in the apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screens.css">
+<script src="icons.js"></script>
+<style>
+  /* artwork for the films home doesn't draw (as in chapters 5 and 9), and for the ones the library doesn't hold */
+  .x1 { background: linear-gradient(160deg, #1f5e60 0%, #11332f 55%, #0a1a19 100%); }
+  .x5 { background: linear-gradient(160deg, #7a4a5f 0%, #432836 58%, #1f1219 100%); }
+  .n1 { background: linear-gradient(160deg, #4f6f2e 0%, #2b3e19 58%, #131c0b 100%); }
+  .n2 { background: linear-gradient(160deg, #703434 0%, #3f1d1d 58%, #1c0d0d 100%); }
+  .n3 { background: linear-gradient(160deg, #2e6170 0%, #19373f 58%, #0b191c 100%); }
+  .n4 { background: linear-gradient(160deg, #70602e 0%, #3f3619 58%, #1c180b 100%); }
+  .n5 { background: linear-gradient(160deg, #4e2e70 0%, #2b193f 58%, #130b1c 100%); }
+
+  /* the addon's name before what it adds, quieter than the contribution's own title */
+  .by { color: var(--fg-muted); font-weight: 500; }
+  /* a card's badge: the design system's badge on a line of its own under the card's line */
+  .card { position: relative; }
+  .card .bg { margin-top: 5px; display: flex; width: fit-content; max-width: 100%; }
+
+  /* search, as chapter 9 draws it: the library's groups, then the addon's */
+  .grp { margin-bottom: 32px; }
+  .grp .h2 { margin-bottom: 12px; }
+  .computer .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .computer .grid .card.poster { width: auto; } .computer .grid .card.poster .img { height: 233px; }
+  .sbar { height: 56px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 6px; background: var(--bg-2); border-bottom: 1px solid var(--border); position: relative; z-index: 10; }
+  .sbar .fw { flex: 1; min-width: 0; position: relative; }
+  .sbar .fw .xb { position: absolute; right: 4px; top: 4px; }
+  .phone .pg { padding: 16px; }
+  .phone .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+  .phone .grid .card.poster { width: auto; } .phone .grid .card.poster .img { height: 152px; }
+  .phone .card .tt { font-size: 13px; }
+  .phone .grp { margin-bottom: 24px; }
+  .phone .t { font-size: 26px; } .phone .meta { font-size: 12px; }
+  .tv .inner { width: 768px; padding-top: 4px; }
+  .tvs { display: flex; gap: 32px; margin-top: 18px; }
+  .keys { flex: none; display: grid; grid-template-columns: repeat(6, 42px); gap: 12px; align-content: start; }
+  .key { height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-2);
+         font: 600 15px/1 var(--ff-mono); color: var(--fg-2); }
+  .key.w { grid-column: span 3; font-size: 13px; }
+  .tv .key.focus { background: var(--surface-focus); color: var(--fg); }
+  .tv .res { flex: 1; min-width: 0; }
+  .tv .res .h2 { margin-bottom: 10px; }
+  .tv .res .cards { margin-bottom: 16px; }
+  .tv .res .card.poster { width: 136px; } .tv .res .card.poster .img { height: 204px; }
+
+  /* a row of cards: a title's page, an addon's page, a page for one thing */
+  .shelf { margin-bottom: 28px; }
+  .shelf .h2 { margin-bottom: 12px; }
+  .computer .pg.low { padding-top: 10px; }
+  .computer .pg.low .shelf { margin-bottom: 22px; }
+  .computer .pg.page { padding-top: 14px; }
+  .computer .pg.page .shelf { margin-bottom: 22px; }
+  /* 59 down, so that the line of the first mark passes between the rail's icons */
+  .computer .pg.one { padding-top: 59px; }
+  .computer .pg.one .dh { margin-bottom: 20px; }
+  .pgh { margin: 0 0 12px; font: 600 24px/1.2 var(--ff-mono); }
+  .phone .shelf { margin-bottom: 24px; }
+  .phone .cards { gap: 12px; }
+  .phone .cards .card.poster { width: 101px; } .phone .cards .card.poster .img { height: 152px; }
+  .tv .shelf { margin-bottom: 18px; }
+  .tv .shelf .h2 { margin-bottom: 10px; }
+  .tv .pgh { font-size: 22px; margin-bottom: 14px; }
+
+  /* facts: lines of a label and a value, the label in the body face, as chapter 6's labelled facts */
+  .facts { display: flex; gap: 48px; width: fit-content; }
+  .facts .k { font: 500 13px/1.3 var(--ff-ui); color: var(--fg-muted); }
+  .facts .v { margin-top: 3px; font: 400 14px/1.45 var(--ff-ui); color: var(--fg); }
+  .phone .facts { flex-direction: column; gap: 12px; }
+
+  /* a list's row: the picture, the name and its lines, the status, how long ago, the row's menu */
+  .list { max-width: 920px; border-top: 1px solid var(--border); }
+  .lr { display: flex; align-items: center; gap: 16px; padding: 12px 4px 12px 0; border-bottom: 1px solid var(--border); }
+  .lr .th { position: relative; width: 48px; height: 72px; flex: none; overflow: hidden; }
+  .lr .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .lr .ttl { font: 500 15px/1.3 var(--ff-ui); color: var(--fg); }
+  .lr .ln { font: 500 12px/1.4 var(--ff-mono); color: var(--fg-dim); }
+  .lr .nt { font: 400 13px/1.4 var(--ff-ui); color: var(--fg-muted); }
+  .lr .when { width: 56px; flex: none; text-align: right; font: 500 12px/1 var(--ff-mono); color: var(--fg-dim); }
+  .phone .list { border-top: 0; }
+  .phone .lr { gap: 12px; padding: 12px 4px 12px 16px; align-items: flex-start; }
+  .phone .lr .th { width: 40px; height: 60px; }
+  .phone .lr .sw { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+  .phone .lr .when { width: auto; }
+  .phone .lr > .nc-actionmenu__trigger { margin-top: -4px; }
+  .tv .list { width: 712px; max-width: none; border-top: 0; display: flex; flex-direction: column; gap: 8px; }
+  .tv .lr { padding: 8px 16px; background: var(--surface); border: 0; }
+  .tv .lr .th { width: 40px; height: 60px; }
+
+  /* a page for one thing: the addon's name, the picture, the name, the facts, the text, the buttons */
+  .byline { margin: 0 0 12px; font: 500 13px/1.3 var(--ff-mono); color: var(--fg-muted); }
+  .dh { display: flex; gap: 32px; margin-bottom: 28px; }
+  .dh .pos { position: relative; width: 200px; height: 300px; flex: none; overflow: hidden; }
+  .dh .info { min-width: 0; max-width: 720px; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .dh .info .desc { margin: 0; }
+  .phone .dh { gap: 14px; margin-bottom: 14px; align-items: flex-end; }
+  .phone .dh .pos { width: 96px; height: 144px; }
+  .phone .dh .info { padding: 0 0 4px; gap: 6px; }
+  .phone .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+  .phone .stack .nc-btn { align-self: stretch; }
+  .tv .byline { margin-bottom: 10px; }
+  .tv .dh { gap: 24px; margin-bottom: 20px; }
+  .tv .dh .pos { width: 120px; height: 180px; }
+  .tv .dh .info { max-width: 600px; padding-top: 2px; gap: 10px; }
+
+  /* reaching a page: the avatar's menu, as chapter 2 draws it (the sheet, its header, the design
+     system's action menus one under the other), and a page's place as quiet blocks */
+  .ph { background: var(--surface); border: 1px dashed var(--border-2); display: flex; align-items: center; justify-content: center;
+        font: 500 13px/1 var(--ff-mono); color: var(--fg-dim); }
+  .computer .ph { position: absolute; left: 48px; right: 128px; top: 88px; bottom: 32px; }
+  .usermenu { position: absolute; z-index: 150; top: 60px; right: 104px; width: 248px; display: flex; flex-direction: column;
+              box-shadow: 0 8px 24px #00000073; }
+  .usermenu .who { display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 11px; background: var(--surface);
+                   border: 1px solid var(--border-2); border-bottom: 0; }
+  .usermenu .nc-actionmenu { position: relative; box-shadow: none; }
+  .usermenu .nc-actionmenu + .nc-actionmenu { margin-top: -1px; }
+  .usermenu .nc-actionmenu__label { display: flex; flex: 1; justify-content: space-between; gap: 12px; }
+  .usermenu .of { color: var(--fg-dim); font-weight: 400; }
+  /* more, on a TV: the pages the server's addons add, a row each */
+  .tv .mrs { width: 520px; display: flex; flex-direction: column; gap: 8px; }
+  .tv .mr { height: 48px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--surface); font: 500 15px/1 var(--ff-mono); color: var(--fg); }
+  .tv .mr .of { margin-left: auto; color: var(--fg-dim); font-weight: 400; font-size: 13px; }
+
+  /* the states */
+  .state { display: flex; justify-content: center; padding-top: 48px; }
+  .tv .state { width: 712px; padding-top: 36px; }
+  .phone .state { padding-top: 8px; }
+  .card .ln1 { height: 12px; margin-top: 10px; width: 80%; }
+  .card .ln2 { height: 10px; margin-top: 6px; width: 40px; }
+
+  /* settings on a phone, as chapter 16 draws them: the design system's cards, one a group */
+  .pstk { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .stk { display: flex; flex-direction: column; gap: 18px; }
+  .stk.tight { gap: 12px; }
+  .kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .adds { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; }
+</style>
+</head>
+<body>
+
+<!-- Figure 19.1 · an addon's group in search, on a computer -->
+<figure class="shot" id="addons-search-computer">
+  <div class="computer typing" data-view="none" data-query="ee">
+    <div class="pg">
+      <section class="grp">
+        <h2 class="h2">titles</h2>
+        <div class="grid">
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Pioneer One</div><div class="st">2010</div></div>
+        </div>
+      </section>
+      <section class="grp">
+        <h2 class="h2" style="display:inline-block" data-co="1"><span class="by">requests ·</span> not in the library</h2>
+        <div class="grid">
+          <div class="card poster" data-co="2"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.2 · an addon's group in search, on a phone held upright -->
+<figure class="shot" id="addons-search-phone">
+  <div class="phone" data-view="none" data-bar="none">
+    <header class="sbar">
+      <span class="icon-b"><i data-i="arrow-left"></i></span>
+      <div class="fw"><ds-input size="lg" icon="search" value="ee"></ds-input><ds-iconbutton variant="ghost" icon="x" label="clear search" class="xb"></ds-iconbutton></div>
+    </header>
+    <div class="pg">
+      <section class="grp">
+        <h2 class="h2">titles</h2>
+        <div class="grid">
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Pioneer One</div><div class="st">2010</div></div>
+        </div>
+      </section>
+      <section class="grp">
+        <h2 class="h2" data-co="1"><span class="by">requests ·</span> not in the library</h2>
+        <div class="cards">
+          <div class="card poster" data-co="2"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.3 · an addon's group in search, on a TV -->
+<figure class="shot" id="addons-search-tv">
+  <div class="tv hasmore" data-view="search">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page"><div class="inner">
+      <ds-input size="lg" icon="search" value="ee"></ds-input>
+      <div class="tvs">
+        <div class="keys">
+          <span class="key">a</span><span class="key">b</span><span class="key">c</span><span class="key">d</span><span class="key focus">e</span><span class="key">f</span>
+          <span class="key">g</span><span class="key">h</span><span class="key">i</span><span class="key">j</span><span class="key">k</span><span class="key">l</span>
+          <span class="key">m</span><span class="key">n</span><span class="key">o</span><span class="key">p</span><span class="key">q</span><span class="key">r</span>
+          <span class="key">s</span><span class="key">t</span><span class="key">u</span><span class="key">v</span><span class="key">w</span><span class="key">x</span>
+          <span class="key">y</span><span class="key">z</span><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span>
+          <span class="key">5</span><span class="key">6</span><span class="key">7</span><span class="key">8</span><span class="key">9</span><span class="key">0</span>
+          <span class="key w">space</span><span class="key w"><i data-i="delete" class="s16"></i>delete</span>
+        </div>
+        <div class="res">
+          <h2 class="h2">titles</h2>
+          <div class="cards">
+            <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+            <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+            <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Pioneer One</div><div class="st">2010</div></div>
+          </div>
+          <h2 class="h2" style="display:inline-block" data-co="1" data-co-side="right"><span class="by">requests ·</span> not in the library</h2>
+          <div class="cards">
+            <div class="card poster" data-co="2" data-co-side="right"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- Figure 19.4 · an addon's sections on a title's page, on a computer: the page of Sintel, further down -->
+<figure class="shot" id="addons-title-computer">
+  <div class="computer" data-view="none">
+    <div class="pg low">
+      <section class="shelf">
+        <h2 class="h2">more like this</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art a5"></div></div><div class="tt">Elephants Dream</div><div class="st">2006</div></div>
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div><div class="tt">Cosmos Laundromat</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div><div class="tt">Spring</div><div class="st">2019</div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div><div class="tt">Sprite Fright</div><div class="st">2021</div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div><div class="tt">Charge</div><div class="st">2022</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Big Buck Bunny</div><div class="st">2008</div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="1"><span class="by">requests ·</span> this title</h2>
+        <div class="facts" data-co="2">
+          <div><div class="k">asked by</div><div class="v">Anna</div></div>
+          <div><div class="k">asked</div><div class="v">28 Oct</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="3"><span class="by">requests ·</span> similar, not in the library</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.5 · an addon's sections on a title's page, on a phone held upright -->
+<figure class="shot" id="addons-title-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="Sintel">
+    <div class="pg">
+      <section class="shelf">
+        <h2 class="h2">more like this</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art a5"></div></div><div class="tt">Elephants Dream</div><div class="st">2006</div></div>
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div><div class="tt">Cosmos Laundromat</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div><div class="tt">Spring</div><div class="st">2019</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" data-co="1"><span class="by">requests ·</span> this title</h2>
+        <div class="facts">
+          <div><div class="k">asked by</div><div class="v">Anna</div></div>
+          <div><div class="k">asked</div><div class="v">28 Oct</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" data-co="2"><span class="by">requests ·</span> similar</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.6 · an addon's sections on a title's page, on a TV -->
+<figure class="shot" id="addons-title-tv">
+  <div class="tv hasmore" data-view="none">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <section class="shelf">
+        <h2 class="h2">more like this</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art a5"></div></div><div class="tt">Elephants Dream</div><div class="st">2006</div></div>
+          <div class="card poster focus" data-co="1"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div><div class="tt">Cosmos Laundromat</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div><div class="tt">Spring</div><div class="st">2019</div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div><div class="tt">Sprite Fright</div><div class="st">2021</div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div><div class="tt">Charge</div><div class="st">2022</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="2"><span class="by">requests ·</span> this title</h2>
+        <div class="facts">
+          <div><div class="k">asked by</div><div class="v">Anna</div></div>
+          <div><div class="k">asked</div><div class="v">28 Oct</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="3"><span class="by">requests ·</span> similar, not in the library</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.7 · a page with rows of cards, on a computer -->
+<figure class="shot" id="addons-rows-computer">
+  <div class="computer" data-view="none">
+    <div class="pg page">
+      <h1 class="pgh"><span class="by">requests ·</span> discover</h1>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="1">trending this week</h2>
+        <div class="cards">
+          <div class="card poster" data-co="2"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div><div class="bg"><ds-badge tone="blue">asked for</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div><div class="tt">Sintel</div><div class="st">2010</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Big Buck Bunny</div><div class="st">2008</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div><div class="tt">Cosmos Laundromat</div><div class="st">2015</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a5"></div></div><div class="tt">Elephants Dream</div><div class="st">2006</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="3">new releases</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div><div class="tt">Charge</div><div class="st">2022</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div><div class="tt">Sprite Fright</div><div class="st">2021</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div><div class="tt">Spring</div><div class="st">2019</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div><div class="tt">Agent 327: Operation Barbershop</div><div class="st">2017</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a5"></div></div><div class="tt">Caminandes</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.8 · a page with rows of cards, on a phone held upright -->
+<figure class="shot" id="addons-rows-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · discover" data-co-parts="back:1">
+    <div class="pg">
+      <section class="shelf">
+        <h2 class="h2">trending this week</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div><div class="bg"><ds-badge tone="blue">asked for</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div><div class="tt">Sintel</div><div class="st">2010</div><div class="bg" data-co="2" data-co-side="right"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Big Buck Bunny</div><div class="st">2008</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2">new releases</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div><div class="tt">Charge</div><div class="st">2022</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div><div class="tt">Sprite Fright</div><div class="st">2021</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" data-co="3">coming soon</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.9 · a page with rows of cards, on a phone held sideways -->
+<figure class="shot" id="addons-rows-side-phone">
+  <div class="phone side" data-view="none" data-bar="back" data-title="requests · discover">
+    <div class="pg">
+      <section class="shelf">
+        <h2 class="h2">trending this week</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div><div class="bg"><ds-badge tone="blue">asked for</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div><div class="tt">Sintel</div><div class="st">2010</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Big Buck Bunny</div><div class="st">2008</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a4"></div></div><div class="tt">Cosmos Laundromat</div><div class="st">2015</div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2">new releases</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.10 · a page with rows of cards, on a TV -->
+<figure class="shot" id="addons-rows-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <h1 class="pgh"><span class="by">requests ·</span> discover</h1>
+      <section class="shelf">
+        <h2 class="h2">trending this week</h2>
+        <div class="cards">
+          <div class="card poster focus" data-co="1"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div><div class="bg"><ds-badge tone="blue">asked for</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art a2"></div></div><div class="tt">Sintel</div><div class="st">2010</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art a1"></div></div><div class="tt">Big Buck Bunny</div><div class="st">2008</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art steel"></div></div><div class="tt">Tears of Steel</div><div class="st">2012</div><div class="bg"><ds-badge tone="green">in library</ds-badge></div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="2">new releases</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n1"></div></div><div class="tt">Wing It!</div><div class="st">2023</div></div>
+          <div class="card poster"><div class="img"><div class="art a3"></div></div><div class="tt">Charge</div><div class="st">2022</div></div>
+          <div class="card poster"><div class="img"><div class="art a6"></div></div><div class="tt">Sprite Fright</div><div class="st">2021</div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+          <div class="card poster"><div class="img"><div class="art x5"></div></div><div class="tt">Spring</div><div class="st">2019</div></div>
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.11 · a page with a list, on a computer -->
+<figure class="shot" id="addons-list-computer">
+  <div class="computer" data-view="none">
+    <div class="pg page">
+      <h1 class="pgh"><span class="by">requests ·</span> requests</h1>
+      <div class="list">
+        <div class="lr" data-co="1" data-co-side="right">
+          <div class="th"><div class="art n1"></div></div>
+          <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span></div>
+          <ds-status>waiting for approval</ds-status><span class="when">5m</span>
+          <ds-menubutton size="md" label="actions for Wing It!"></ds-menubutton>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n5"></div></div>
+          <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span></div>
+          <ds-status state="information">on its way</ds-status><span class="when">3h</span>
+          <ds-menubutton size="md" label="actions for Monkaa"></ds-menubutton>
+        </div>
+        <div class="lr" data-co="2" data-co-side="right">
+          <div class="th"><div class="art a2"></div></div>
+          <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span></div>
+          <ds-status state="success">in the library</ds-status><span class="when">2d</span>
+          <ds-menubutton size="md" label="actions for Sintel"></ds-menubutton>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n2"></div></div>
+          <div class="main"><span class="ttl">Hero</span><span class="ln">2018</span></div>
+          <ds-status state="warning">declined</ds-status><span class="when">28 Oct</span>
+          <ds-menubutton size="md" label="actions for Hero"></ds-menubutton>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.12 · a page with a list, on a phone held upright -->
+<figure class="shot" id="addons-list-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
+    <div class="list">
+      <div class="lr">
+        <div class="th"><div class="art n1"></div></div>
+        <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span><span class="sw" data-co="1"><ds-status>waiting for approval</ds-status><span class="when">5m</span></span></div>
+        <ds-menubutton size="lg" label="actions for Wing It!" data-co="2" data-co-side="right"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art n5"></div></div>
+        <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><span class="sw"><ds-status state="information">on its way</ds-status><span class="when">3h</span></span></div>
+        <ds-menubutton size="lg" label="actions for Monkaa"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art a2"></div></div>
+        <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span><span class="sw"><ds-status state="success">in the library</ds-status><span class="when">2d</span></span></div>
+        <ds-menubutton size="lg" label="actions for Sintel"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art n2"></div></div>
+        <div class="main"><span class="ttl">Hero</span><span class="ln">2018</span><span class="sw"><ds-status state="warning">declined</ds-status><span class="when">28 Oct</span></span></div>
+        <ds-menubutton size="lg" label="actions for Hero"></ds-menubutton>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.13 · a page with a list, on a TV -->
+<figure class="shot" id="addons-list-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <h1 class="pgh"><span class="by">requests ·</span> requests</h1>
+      <div class="list">
+        <div class="lr focus-row" data-co="1">
+          <div class="th"><div class="art n1"></div></div>
+          <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span></div>
+          <ds-status>waiting for approval</ds-status><span class="when">5m</span>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n5"></div></div>
+          <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span></div>
+          <ds-status state="information">on its way</ds-status><span class="when">3h</span>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art a2"></div></div>
+          <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span></div>
+          <ds-status state="success">in the library</ds-status><span class="when">2d</span>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n2"></div></div>
+          <div class="main"><span class="ttl">Hero</span><span class="ln">2018</span></div>
+          <ds-status state="warning">declined</ds-status><span class="when">28 Oct</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.14 · a page for one thing, on a computer -->
+<figure class="shot" id="addons-detail-computer">
+  <div class="computer" data-view="none">
+    <div class="pg one">
+      <p class="byline" style="display:inline-block" data-co="1">requests</p>
+      <div class="dh">
+        <div class="pos"><div class="art n1"></div></div>
+        <div class="info">
+          <h1 class="t">Wing It!</h1>
+          <p class="meta" data-co="2" data-co-side="right">2023 · 4 min · animation, comedy</p>
+          <p class="desc">An engineer and her eager helper build a rocket in a barn. One of them wants it tested first; the other wants to fly tonight.</p>
+          <div class="row" data-co="3" data-co-side="right"><ds-button variant="primary">request</ds-button></div>
+        </div>
+      </div>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="4">similar</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.15 · a page for one thing, on a phone held upright -->
+<figure class="shot" id="addons-detail-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests" data-co-parts="back:1">
+    <div class="pg">
+      <div class="dh">
+        <div class="pos"><div class="art n1"></div></div>
+        <div class="info"><h1 class="t">Wing It!</h1><p class="meta">2023 · 4 min · animation, comedy</p></div>
+      </div>
+      <div class="stack">
+        <p class="desc" style="margin:0;font-size:14px">An engineer and her eager helper build a rocket in a barn. One of them wants it tested first; the other wants to fly tonight.</p>
+        <ds-button variant="primary" size="lg" data-co="2">request</ds-button>
+      </div>
+      <section class="shelf">
+        <h2 class="h2">similar</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.16 · a page for one thing, on a TV -->
+<figure class="shot" id="addons-detail-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <p class="byline">requests</p>
+      <div class="dh">
+        <div class="pos"><div class="art n1"></div></div>
+        <div class="info">
+          <h1 class="t">Wing It!</h1>
+          <p class="meta">2023 · 4 min · animation, comedy</p>
+          <p class="desc">An engineer and her eager helper build a rocket in a barn. One of them wants it tested first; the other wants to fly tonight.</p>
+          <div class="row"><ds-button variant="primary" size="lg" class="focus" data-co="1">request</ds-button></div>
+        </div>
+      </div>
+      <section class="shelf">
+        <h2 class="h2" style="display:inline-block" data-co="2">similar</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+          <div class="card poster"><div class="img"><div class="art x1"></div></div><div class="tt">Coffee Run</div><div class="st">2020</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.17 · an addon's pages in the avatar's menu, on a computer -->
+<figure class="shot" id="addons-menu-computer">
+  <div class="computer" data-view="movies">
+    <div class="ph">the page</div>
+    <div class="usermenu">
+      <div class="who"><span class="nc-text nc-text--ui">Alex Urban</span><span class="nc-text nc-text--dim">alex@example.com</span></div>
+      <ds-menu><ds-item icon="user">account</ds-item><ds-item icon="settings">settings</ds-item></ds-menu>
+      <ds-menu data-co="1" data-co-side="right"><ds-item icon="globe">discover<span class="of">requests</span></ds-item><ds-item icon="list-video">requests<span class="of">requests</span></ds-item></ds-menu>
+      <ds-menu data-co="2" data-co-side="right"><ds-item icon="log-out">sign out</ds-item></ds-menu>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.18 · more, on a TV: the pages the server's addons add -->
+<figure class="shot" id="addons-more-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more" data-co="1"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <h1 class="pgh">more</h1>
+      <div class="mrs">
+        <div class="mr focus-row" data-co="2" data-co-side="right"><i data-i="globe"></i>discover<span class="of">requests</span></div>
+        <div class="mr"><i data-i="list-video"></i>requests<span class="of">requests</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.19 · the question before an action, on a phone -->
+<figure class="shot" id="addons-question-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
+    <div class="list">
+      <div class="lr">
+        <div class="th"><div class="art n1"></div></div>
+        <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="sw"><ds-status>waiting for approval</ds-status><span class="when">5m</span></span></div>
+        <ds-menubutton size="lg" label="actions for Wing It!"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art n5"></div></div>
+        <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><span class="sw"><ds-status state="information">on its way</ds-status><span class="when">3h</span></span></div>
+        <ds-menubutton size="lg" label="actions for Monkaa"></ds-menubutton>
+      </div>
+    </div>
+    <ds-modal title="withdraw" width="320" data-co="1">
+      <ds-body><p style="margin:0" data-co="2">Your request for Wing It! is taken back.</p></ds-body>
+      <ds-footer><ds-button size="lg" variant="ghost">cancel</ds-button><ds-button size="lg" variant="danger" data-co="3" data-co-side="right">withdraw</ds-button></ds-footer>
+    </ds-modal>
+  </div>
+</figure>
+
+<!-- Figure 19.20 · after an action, on a computer: the toast, and the page read again -->
+<figure class="shot" id="addons-done-computer">
+  <div class="computer" data-view="none">
+    <div class="pg one">
+      <p class="byline">requests</p>
+      <div class="dh">
+        <div class="pos"><div class="art n1"></div></div>
+        <div class="info">
+          <h1 class="t">Wing It!</h1>
+          <p class="meta">2023 · 4 min · animation, comedy</p>
+          <ds-status data-co="1" data-co-side="right">waiting for approval</ds-status>
+          <p class="desc">An engineer and her eager helper build a rocket in a barn. One of them wants it tested first; the other wants to fly tonight.</p>
+        </div>
+      </div>
+      <section class="shelf">
+        <h2 class="h2">similar</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n3"></div></div><div class="tt">Glass Half</div><div class="st">2015</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+          <div class="card poster"><div class="img"><div class="art n5"></div></div><div class="tt">Monkaa</div><div class="st">2013</div></div>
+        </div>
+      </section>
+    </div>
+    <ds-toasts data-co="2" data-co-side="right"><ds-toast state="success">Asked for Wing It!</ds-toast></ds-toasts>
+  </div>
+</figure>
+
+<!-- Figure 19.21 · a page loading, on a phone -->
+<figure class="shot" id="addons-loading-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · discover">
+    <div class="pg">
+      <section class="shelf">
+        <div class="sk" style="width:150px;height:16px;margin-bottom:12px"></div>
+        <div class="cards">
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+        </div>
+      </section>
+      <section class="shelf">
+        <div class="sk" style="width:110px;height:16px;margin-bottom:12px"></div>
+        <div class="cards">
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+          <div class="card poster"><div class="img sk"></div><div class="sk ln1"></div><div class="sk ln2"></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.22 · a list with nothing in it, on a TV: the design system's empty state, with the addon's sentence -->
+<figure class="shot" id="addons-empty-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <h1 class="pgh"><span class="by">requests ·</span> requests</h1>
+      <div class="state">
+        <ds-empty illustration="empty" title="nothing here yet" description="Nobody has asked for a title yet." data-co-in=".nc-illu__title 1 right, .nc-illu__description 2 right"></ds-empty>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.23 · a page that couldn't load, on a computer -->
+<figure class="shot" id="addons-couldnt-load-computer">
+  <div class="computer" data-view="none">
+    <div class="pg page">
+      <h1 class="pgh"><span class="by">requests ·</span> discover</h1>
+      <div class="state">
+        <ds-empty illustration="error" size="lg" title="couldn't load this page" description="requests didn't answer." data-co-in=".nc-illu__description 1 right"><ds-button data-co="2" data-co-side="right">try again</ds-button></ds-empty>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.24 · a search the library has nothing for, and the addon has, on a phone -->
+<figure class="shot" id="addons-no-match-phone">
+  <div class="phone" data-view="none" data-bar="none">
+    <header class="sbar">
+      <span class="icon-b"><i data-i="arrow-left"></i></span>
+      <div class="fw"><ds-input size="lg" icon="search" value="he"></ds-input><ds-iconbutton variant="ghost" icon="x" label="clear search" class="xb"></ds-iconbutton></div>
+    </header>
+    <div class="pg">
+      <div class="state">
+        <ds-empty illustration="search" size="sm" title="no matches" description="Nothing in the library fits this search." data-co-in=".nc-illu__title 1"><ds-button size="lg">clear search</ds-button></ds-empty>
+      </div>
+      <section class="grp" style="margin-top:24px">
+        <h2 class="h2" data-co="2"><span class="by">requests ·</span> not in the library</h2>
+        <div class="cards">
+          <div class="card poster"><div class="img"><div class="art n2"></div></div><div class="tt">Hero</div><div class="st">2018</div></div>
+          <div class="card poster"><div class="img"><div class="art n4"></div></div><div class="tt">The Daily Dweebs</div><div class="st">2017</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.25 · settings on a phone, further down: what the server's addons add -->
+<figure class="shot" id="addons-settings-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="settings">
+    <div class="pstk">
+      <div class="nc-card"><div class="nc-card__header"><div class="nc-card__title">server</div></div><div class="nc-card__body"><div class="stk tight"><span class="nc-text nc-text--ui">Connected to media.example.com.</span><ds-button size="lg" style="align-self:flex-start">change server</ds-button></div></div></div>
+      <div class="nc-card"><div class="nc-card__header"><div class="nc-card__title">feedback</div></div><div class="nc-card__body"><div class="stk tight"><span class="nc-text nc-text--muted">Reports go to the people who run this server, with details of the app and the device. Crashes and playback failures are reported on their own.</span><ds-button size="lg" icon="bug" style="align-self:flex-start">report a bug</ds-button></div></div></div>
+      <div class="nc-card" data-co="1"><div class="nc-card__header"><div class="nc-card__title">addons</div></div><div class="nc-card__body"><div class="stk tight"><span class="nc-text nc-text--muted">What the people who run this server added to the app.</span><div class="adds" data-co="2"><span class="nc-text nc-text--ui">requests</span><span class="nc-text nc-text--muted">search · pages · a title's page</span></div></div></div></div>
+      <div class="nc-card"><div class="nc-card__header"><div class="nc-card__title">about</div></div><div class="nc-card__body"><div class="kv"><span class="nc-text nc-text--ui">Version</span><span class="nc-text nc-text--code">0.2.1</span></div></div></div>
+    </div>
+  </div>
+</figure>
+
+<script src="ds.js"></script>
+<script src="frame.js"></script>
+<script>
+  // frame.js draws the top bar's field; while the person types, it has the focus (the kit's drawn focus)
+  for (const f of document.querySelectorAll('.computer.typing > .tb .search-field')) f.classList.add('is-focused');
+  // a server whose addons add a page: the TV's rail has more at its foot, over notifications. frame.js draws
+  // the rail without it, so each such figure brings the item, and it is moved into the rail here, current
+  // while one of those pages shows
+  for (const tv of document.querySelectorAll('.tv.hasmore')) {
+    const it = tv.querySelector(':scope > .it-more'), rail = tv.querySelector(':scope > .rail');
+    const bell = rail && rail.querySelector('.it-notifications');
+    if (!it || !bell) continue;
+    if (tv.dataset.view === 'more') it.classList.add('cur');
+    rail.insertBefore(it, bell);
+  }
+</script>
+</body>
+</html>

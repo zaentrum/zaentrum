@@ -61,11 +61,26 @@ it, not when a doc mentions it.
 
 | Slot | Rendered by | When it shows |
 |---|---|---|
-| `search.empty` | chino-web (search page) | A search returned no titles and no people |
+| `search.empty` | all four chino apps: the web, the phone app, Android TV and the Samsung TV app | A search returned no titles and no people |
 
-That is the entire catalog today — one slot. 🧭 Roadmap: item detail actions
-and portal-shell slots; they will be added to this table when a client actually
-renders them, and not before.
+That is the entire catalog today — one slot, in every app. Each app reads the
+rows through chino-api, checks every row again by the rule of
+[where a row may lead](#where-a-row-may-lead), and draws what passes as its
+own buttons. What a button does depends on what the device can do:
+
+| App | A `link` | An `action` |
+|---|---|---|
+| The web | opens in the same tab | a POST with the person's bearer; nothing says how it went |
+| The phone app | opens in the phone's browser | the same POST; the button rests while it is sent |
+| Android TV | opens nothing: the button shows the link's address, as a QR code and as text, for a phone | the same POST; the button shows a check once the addon took it, an alert when it didn't |
+| The Samsung TV app | opens nothing: the link's address shows under the buttons | the same POST; a line under the buttons says how it went |
+
+🔶 More places in the apps are decided and specified, not built: a group in
+search, sections on a title's page and pages of an addon's own, declared as
+data and drawn by each app
+([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md),
+[extending the apps](./apps.md)). A place is added to this table when a
+client actually renders it, and not before.
 
 ## Worked example
 

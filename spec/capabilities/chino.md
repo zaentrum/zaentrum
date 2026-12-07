@@ -626,4 +626,39 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | `choose-interface-language` | 2.C13, 16.C23, 16.C24, 17.C17, H.C18, K.C26, K.C27, N.C15 | build | — | — |
 | `see-own-devices` | P.C15, 16.C22 | build | — | — |
 | `see-own-limits` | P.C4, 17.C16 | build | — | — |
+
+## Addons in the apps
+
+What the addons on a server add to the apps: a group in search, sections on a title's page, pages of their own. Specified in [chapter 19](../chino/addons.md). Depth: deep. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
+
+| Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
+|---|---|---|---|---|---|---|
+| See what an addon finds for the words typed, under the library's results | person | no | no | no | no | [19.5.1](../chino/addons.md#1951-a-group-in-search) |
+| See what an addon knows of a title, on the title's page | person | no | no | no | no | [19.5.2](../chino/addons.md#1952-sections-on-a-titles-page) |
+| Open a page an addon adds, and a page for one thing it shows | person | no | no | no | no | [19.5.3](../chino/addons.md#1953-a-page-of-the-addons-own), [19.5.4](../chino/addons.md#1954-a-page-for-one-thing), [19.5.5](../chino/addons.md#1955-reaching-a-page) |
+| Use an action an addon offers on what it shows | person | no | no | no | no | [19.7](../chino/addons.md#197-actions) |
+| Open the page of an addon that a notification names | person | no | no | no | no | [19.5.6](../chino/addons.md#1956-a-notification-that-opens-a-page) |
+| See which addons add to the app, and what | person | no | no | no | no | [19.10](../chino/addons.md#1910-what-the-server-adds-in-settings) |
+| See a row an addon adds on home | person | no | no | no | no | [19.5.7](../chino/addons.md#1957-what-comes-later) |
+| See titles an addon suggests from what one watched | person | no | no | no | no | [19.5.7](../chino/addons.md#1957-what-comes-later) |
+
+- See what an addon finds for the words typed, under the library's results: a group of its own after the library's results; today an addon shows only under a search that found nothing
+- See what an addon knows of a title, on the title's page: facts or a row of cards after more like this; nothing of an addon is on a title's page today
+- Open a page an addon adds, and a page for one thing it shows: from the avatar's menu, on a TV from more; today a slot's link opens the addon's console in a browser
+- Use an action an addon offers on what it shows: a declared POST to the addon's own API, with a question first where it declares one; no typed text
+- Open the page of an addon that a notification names: in the app, on a TV too; today a notification leads to a title or to a link
+- See which addons add to the app, and what: a group in settings; nothing names an addon there today
+- See a row an addon adds on home: the second round, proposed
+- See titles an addon suggests from what one watched: proposed: needs the person's recent viewing handed over, an admin's approval and a switch for each person
+
+| Key | Changes | Next | Served by | Settings |
+|---|---|---|---|---|
+| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `open-notification-page` | 19.C6, 19.C13, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-what-server-adds` | 19.C14, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-addon-home-row` | 19.C18 | build | — | — |
+| `see-addon-suggestions` | 19.C19 | build | — | — |
 <!-- end: areas -->

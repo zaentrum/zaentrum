@@ -71,6 +71,9 @@ flowchart LR
   p_admin_commands["Everything an admin does, also from a terminal"]
   p_running_commands["Backups, storage and alerts, also from a terminal"]
   p_parity["What a face lacks"]
+  p_app_addons["Addons in the apps: the server and the web"]
+  p_app_addons_ports["Addons in the apps: the phone and the TVs"]
+  p_app_addons_later["Addons in the apps: a row on home, and suggestions"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -143,6 +146,9 @@ flowchart LR
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
   p_groundwork --> p_parity
+  p_descriptor_v2 --> p_app_addons
+  p_app_addons --> p_app_addons_ports
+  p_app_addons_ports --> p_app_addons_later
 ```
 <!-- end: order -->
 
@@ -187,6 +193,9 @@ flowchart LR
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
+| 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 14 | 0 | 0 |
+| 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 3 | 0 | 3 | 0 | 0 |
+| 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -929,4 +938,44 @@ The capabilities check fails where a face lacks what another of its kind has and
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | approved |
+
+## Addons in the apps: the server and the web
+
+What an addon declares for the apps, what portal-api checks, approves, serves and signs, and the web drawing it: a group in search, sections on a title's page, pages, actions, settings (ADR-0026). The first addon that takes requests is its example. After: [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [19.C1](../chino/addons.md#1911-changes) | The descriptor's section for the apps | Server, Docs | approved |
+| [19.C2](../chino/addons.md#1911-changes) | An install says what an addon adds to the apps, and an admin approves it | Server, Portal, CLI | approved |
+| [19.C3](../chino/addons.md#1911-changes) | A switch for each contribution | Server, Portal, CLI | approved |
+| [19.C4](../chino/addons.md#1911-changes) | portal-api serves a person's contributions | Server, Docs | approved |
+| [19.C5](../chino/addons.md#1911-changes) | The pass | Server, Operator, Docs | approved |
+| [19.C6](../chino/addons.md#1911-changes) | A notification names a page | Server | approved |
+| [19.C7](../chino/addons.md#1911-changes) | The web asks what the server's addons add | Web | approved |
+| [19.C8](../chino/addons.md#1911-changes) | The templates | Web | approved |
+| [19.C9](../chino/addons.md#1911-changes) | An addon's group in search | Web | approved |
+| [19.C10](../chino/addons.md#1911-changes) | An addon's sections on a title's page | Web | approved |
+| [19.C11](../chino/addons.md#1911-changes) | An addon's pages, and the way to them | Web | approved |
+| [19.C12](../chino/addons.md#1911-changes) | Actions | Web | approved |
+| [19.C13](../chino/addons.md#1911-changes) | A notification opens an addon's page | Web | approved |
+| [19.C14](../chino/addons.md#1911-changes) | Settings say what the server adds | Web | approved |
+
+## Addons in the apps: the phone and the TVs
+
+The phone app, Android TV and the Samsung TV app draw what the web draws, in that order, the Samsung TV app last; the web is the reference they follow (ADR-0026). After: [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [19.C15](../chino/addons.md#1911-changes) | The phone app draws what the web draws | Phone app | approved |
+| [19.C16](../chino/addons.md#1911-changes) | Android TV draws what the web draws | Android TV | approved |
+| [19.C17](../chino/addons.md#1911-changes) | The Samsung TV app draws what the web draws | Samsung TV | approved |
+
+## Addons in the apps: a row on home, and suggestions
+
+A row an addon adds on home, and an addon's suggestions from what a person watched. Both are proposals: each is specified in full, with its figures, before it is approved. After: [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [19.C18](../chino/addons.md#1911-changes) | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | proposed |
+| [19.C19](../chino/addons.md#1911-changes) | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | proposed |
 <!-- end: by-package -->

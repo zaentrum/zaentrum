@@ -183,7 +183,10 @@ which follows no redirect an addon answers, keep an addon's commands to its
 own proxy and away from the admin's machine
 ([running the platform](../portal/operations.md#whose-descriptor-it-is)),
 and nothing keeps the admin's bearer from the addon: an admin installs only
-an addon they would trust with their own sign-in.
+an addon they would trust with their own sign-in. What an addon adds to the
+apps goes another way: for those calls portal-api hands the addon a short
+pass of its own, never the person's bearer
+([chino, chapter 19](../chino/addons.md#1942-the-pass), change 19.C5).
 
 ## Changes
 

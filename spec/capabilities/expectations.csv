@@ -51,6 +51,7 @@ another-machine,run,Move the server to another machine,move-platform,,,
 told-when-wrong,run,Be told when something is wrong,alert-admins ; verify-platform ; see-platform-parts,,,
 look-inside,run,"A first-run checklist, logs, a self-check, a support bundle",set-up-platform ; read-logs ; verify-platform ; download-support-bundle,,,
 addons,extend,Extend it with addons,install-addon-chart ; add-slot-buttons ; notify-person,,,
+apps-extended,extend,"Addons that add to the apps too, with no new release of the apps",declare-app-contributions ; see-addon-search-group ; see-addon-title-sections ; open-addon-page ; act-on-addon-content ; run-addon-code-in-apps ; show-addon-page-in-app,,,Data the server prepares and each app draws (ADR-0026); code or a web page of an addon's inside an app is ruled out
 addon-list,extend,Browse the addons there are,browse-addons,,,
 scripts-and-tools,extend,"Scripts and other tools: a token, a webhook",sign-in-cli ; run-declared-commands ; use-personal-token ; send-webhooks,,,
 bring-from-elsewhere,run,Bring people and their watch history from another media server,import-people-and-history,,,

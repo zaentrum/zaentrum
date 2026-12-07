@@ -47,3 +47,5 @@ match-catalog-to-library,later,approved,it follows the rebuild of the catalog fr
 see-genre-rows,out,approved,"the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none"
 see-analyzed-parts,out,approved,"the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none"
 create-first-admin,out,approved,"in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows"
+run-addon-code-in-apps,out,approved,"the stores forbid code an app downloads, and an extension compiled into an app breaks its neutrality: an addon adds to the apps as data the server prepares (ADR-0026)"
+show-addon-page-in-app,out,approved,"an addon's own web page opens in a browser, as a slot's link does; inside an app it would be software the stores want listed, with the app answering for it (ADR-0026)"

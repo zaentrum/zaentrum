@@ -14,7 +14,8 @@ import sys
 
 d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'spec', 'chino')
 ORDER = ['README', 'frame', 'start', 'home', 'browse', 'title-actions', 'person', 'watchlist', 'search',
-         'zap', 'playback', 'subtitles', 'downloads', 'casting', 'notifications', 'settings', 'errors', 'words']
+         'zap', 'playback', 'subtitles', 'downloads', 'casting', 'notifications', 'settings', 'errors', 'words',
+         'addons']
 
 # marks per figure id, from every drawing source
 marks = {}

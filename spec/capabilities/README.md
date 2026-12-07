@@ -137,27 +137,27 @@ model, each reference, change and id resolved, written by the same program.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 153 | 139 | 3 | 11 | 147 | 15 |
-| [the portal](./portal.md) | 64 | 47 | 7 | 10 | 45 | 17 |
+| [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 23 |
+| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 23 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 33 | 13 | 9 | 31 | 14 |
 | [the platform](./platform.md) | 37 | 20 | 15 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 312 | 241 | 38 | 33 | 251 | 57 |
+| all | 326 | 253 | 40 | 33 | 263 | 71 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 86 | 20 | 27 | 178 | 1 |
-| Phone | 75 | 43 | 27 | 166 | 1 |
-| Android TV | 80 | 25 | 25 | 181 | 1 |
-| Samsung TV | 43 | 30 | 56 | 182 | 1 |
-| Portal | 38 | 16 | 40 | 218 | 0 |
-| Catalog console | 14 | 12 | 28 | 258 | 0 |
-| CLI | 22 | 5 | 77 | 208 | 0 |
-| Resource | 33 | 4 | 9 | 266 | 0 |
+| Web | 86 | 20 | 38 | 181 | 1 |
+| Phone | 75 | 43 | 38 | 169 | 1 |
+| Android TV | 80 | 25 | 36 | 184 | 1 |
+| Samsung TV | 43 | 30 | 67 | 185 | 1 |
+| Portal | 38 | 16 | 42 | 230 | 0 |
+| Catalog console | 14 | 12 | 28 | 272 | 0 |
+| CLI | 22 | 5 | 79 | 220 | 0 |
+| Resource | 33 | 4 | 9 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 476 | 455 | 21 | 0 | 447 | 28 | 0 |
+| 495 | 473 | 22 | 2 | 464 | 28 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -178,11 +178,11 @@ a decision record rules it out.
 | [Keep the library](./expectations.md#keep-the-library) | 12 | 1 | 6 | 4 | 0 | 1 |
 | [Share it with a household](./expectations.md#share-it-with-a-household) | 11 | 1 | 6 | 4 | 0 | 0 |
 | [Run it oneself](./expectations.md#run-it-oneself) | 12 | 1 | 7 | 4 | 0 | 0 |
-| [Make it one's own](./expectations.md#make-it-ones-own) | 5 | 2 | 1 | 2 | 0 | 0 |
+| [Make it one's own](./expectations.md#make-it-ones-own) | 6 | 2 | 1 | 3 | 0 | 0 |
 | [Trust it](./expectations.md#trust-it) | 4 | 3 | 1 | 0 | 0 | 0 |
-| all | 61 | 8 | 31 | 20 | 1 | 1 |
+| all | 62 | 8 | 31 | 21 | 1 | 1 |
 
-Nothing serves 57 of the 312 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 71 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

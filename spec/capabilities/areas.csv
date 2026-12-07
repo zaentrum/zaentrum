@@ -14,6 +14,7 @@ offline,chino,watch,Downloads and offline,deep,chino/downloads,Keeping a title o
 casting,chino,watch,Casting,deep,chino/casting,Playing on a TV from a phone or a computer.
 notices,chino,watch,Notifications,deep,chino/notifications,"What the server tells a person, in the bell."
 account,chino,watch,Settings and account,deep,chino/settings,"A person's settings, reporting a problem, and the account itself."
+app-addons,chino,extend,Addons in the apps,deep,chino/addons,"What the addons on a server add to the apps: a group in search, sections on a title's page, pages of their own."
 launchpad,portal,run,The portal's home,deep,portal/home,"Where everyone signs in: the spaces, their tiles, the search across them, an app opened in place."
 registry,portal,run,"Apps, spaces, tiles and extensions",deep,portal/settings,What the home page shows and where: the registry admins edit.
 addons,portal,extend,Addons,deep,portal/settings,"Adding, installing, setting up and removing addons, and what an addon may add to the platform."

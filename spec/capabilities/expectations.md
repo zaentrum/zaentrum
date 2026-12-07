@@ -143,6 +143,7 @@ For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
 | Extend it with addons | there | — | [`install-addon-chart`](./portal.md#addons) built, [`add-slot-buttons`](./portal.md#addons) built, [`notify-person`](./portal.md#addons) built | — |
+| Addons that add to the apps too, with no new release of the apps | not there | build; ruled out: `run-addon-code-in-apps`, `show-addon-page-in-app` | [`declare-app-contributions`](./portal.md#addons) no, [`see-addon-search-group`](./chino.md#addons-in-the-apps) no, [`see-addon-title-sections`](./chino.md#addons-in-the-apps) no, [`open-addon-page`](./chino.md#addons-in-the-apps) no, [`act-on-addon-content`](./chino.md#addons-in-the-apps) no, [`run-addon-code-in-apps`](./portal.md#addons) no, [`show-addon-page-in-app`](./portal.md#addons) no | Data the server prepares and each app draws (ADR-0026); code or a web page of an addon's inside an app is ruled out |
 | Browse the addons there are | not there | later | [`browse-addons`](./portal.md#addons) no | — |
 | Scripts and other tools: a token, a webhook | partly | later; an addon's: `send-webhooks` | [`sign-in-cli`](./portal.md#running-the-platform) built, [`run-declared-commands`](./portal.md#addons) built, [`use-personal-token`](./portal.md#running-the-platform) no, [`send-webhooks`](./portal.md#running-the-platform) no | — |
 | Ask for a title the library lacks | there | — | [`act-on-empty-search`](./chino.md#search) built | The asking is an addon's |

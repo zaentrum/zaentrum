@@ -21,7 +21,7 @@ flowchart LR
     A["addon<br/>descriptor v2: extends.chino"] -- "read at install,<br/>checked, approved" --> P["portal-api"]
     P -- "the person's contributions" --> C["chino apps"]
     C -- "a contribution's name,<br/>typed values" --> P
-    P -- "declared read or action,<br/>narrowed token" --> A
+    P -- "declared read or action,<br/>with a pass" --> A
     P -- "the template's fields" --> C
 ```
 
@@ -39,7 +39,7 @@ flowchart LR
 
 **Later, each with its own change:** the row on home; and suggestions an addon makes for one person from what that person watched ("because you watched …, not in the library"). That needs a new thing handed over, the person's recent viewing, with the admin's approval at install and a switch for each person, and it is decided when it is specified. The platform's own row of titles from the library for one person, made from what they watched, is not a contribution: it is the platform's own change (story [#660](https://github.com/zaentrum/zaentrum/issues/660)).
 
-The chapter (to be written) sets out the slots, the templates at each size, the limits, the states and every word.
+The chapter [Addons in the apps](../../spec/chino/addons.md) sets out the slots, the templates at each size, the limits, the states and every word.
 
 ## Consequences
 

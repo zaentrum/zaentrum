@@ -1520,6 +1520,11 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none. For an answer that is a file, how long it may go without a byte, so that a file of any length is written whole |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
 
+A descriptor of version 2 may also hold `extends`: what an addon adds to the
+apps people watch in. [Chino's chapter 19](../chino/addons.md#193-what-an-addon-declares)
+specifies the section and what portal-api does with it; `zae` ignores it,
+and nothing of it is built yet.
+
 A **read**, in `plan`, `wait` and a check, is a call that changes nothing,
 declared as a command's call is: a `path` that is a GET at the service, its
 placeholders filled from the command's inputs, or for katalog-manager a `body`

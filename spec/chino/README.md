@@ -80,10 +80,10 @@ order:
    ones that matter.
 6. **Words**: every text the screen shows, exactly.
 
-Chapters 2 to 17 have this form; chapter 18 holds the words they share. A
-change the owner approves is named by its number, as in “approve 11.C2”; its
-status then moves to approved, built once it is in the apps, and verified once
-the deployed apps show it.
+Chapters 2 to 17 and chapter 19 have this form; chapter 18 holds the words
+they share. A change the owner approves is named by its number, as in
+“approve 11.C2”; its status then moves to approved, built once it is in the
+apps, and verified once the deployed apps show it.
 
 ## 1.4 The chapters
 
@@ -107,6 +107,7 @@ the deployed apps show it.
 | 16 | [Settings and account](./settings.md) | settings, the account, signing out, reporting a bug |
 | 17 | [When something goes wrong](./errors.md) | what a screen says when it can't do its job, by cause |
 | 18 | [Words](./words.md) | the words chino uses for its own things |
+| 19 | [Addons in the apps](./addons.md) | what the addons on a server add to the apps: a group in search, sections on a title's page, pages of their own |
 
 ## 1.5 The design system
 

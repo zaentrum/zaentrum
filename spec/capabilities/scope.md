@@ -42,28 +42,28 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 228 |
-| a numbered change builds them | 198 |
+| Capabilities that are not built | 242 |
+| a numbered change builds them | 210 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
-| ruled out | 1 |
+| ruled out | 3 |
 | nothing says | 0 |
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 476 |
-| proposed | 0 |
-| approved | 447 |
+| Numbered changes | 495 |
+| proposed | 2 |
+| approved | 464 |
 | built | 28 |
 | verified | 0 |
 | withdrawn | 1 |
 
 | Of the proposals |  |
 |---|---|
-| Rows of scope.csv | 48 |
+| Rows of scope.csv | 50 |
 | proposed | 0 |
-| approved | 48 |
+| approved | 50 |
 | Qualities | 23 |
 | with a target | 23 |
 | with an approved target | 23 |
@@ -210,6 +210,8 @@ None.
 | Find the servers on the home network without typing an address (what N.C12, 3.C14, 3.C15 leave open) | `find-server-on-network` | [Connecting and signing in](./chino.md#connecting-and-signing-in) | the Samsung TV: a web app there can't look for services on the network; it keeps the typed address and the recent ones | approved |
 | See rows of a genre's titles on home (what 4.C12 leave open) | `see-genre-rows` | [Home](./chino.md#home) | the target has no genre rows on any app's home: 4.C12 takes the Samsung TV's away, and the web, the phone app and Android TV gain none | approved |
 | See which parts of a title the server found: intro, credits, recap (what 6.C14 leave open) | `see-analyzed-parts` | [The title page](./chino.md#the-title-page) | the target leaves the Analyzed line off every title page, as the seek bar marks the parts (6.C14); so Android TV, which has none, gains none | approved |
+| Run code of its own inside the apps | `run-addon-code-in-apps` | [Addons](./portal.md#addons) | the stores forbid code an app downloads, and an extension compiled into an app breaks its neutrality: an addon adds to the apps as data the server prepares (ADR-0026) | approved |
+| Show a web page of its own inside an app | `show-addon-page-in-app` | [Addons](./portal.md#addons) | an addon's own web page opens in a browser, as a slot's link does; inside an app it would be software the stores want listed, with the app answering for it (ADR-0026) | approved |
 | Choose the first administrator's name and password in the browser (what I.C9, I.C12, I.C13, I.C14 leave open) | `create-first-admin` | [Running the platform](./portal.md#running-the-platform) | in the CLI: the first administrator chooses a password in the browser the platform first opens, which signs them in; zae machine install prints the setup code, and zae login follows | approved |
 | Update the operator itself, and the one-container install, from the portal or the CLI (what I.C15, I.C16, I.C17, I.C18, I.C19 leave open) | `update-operator` | [Running the platform](./portal.md#running-the-platform) | in a cluster a cluster admin updates the operator, with the release's manifest: the portal and the CLI hold no rights over the cluster | approved |
 | Back up the library's files along with the databases | `back-up-library` | [The library and its originals](./catalog.md#the-library-and-its-originals) | the library's files are large and on storage with tools of its own; the platform backs up what only it can restore, and the documentation says what to copy | approved |
