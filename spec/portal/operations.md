@@ -687,7 +687,12 @@ check that fails stops no later one.
 An alert whose subject stops being watched while it is active ends at the
 next check, with a sentence that says so: a part that was stopped or is gone,
 a certificate the platform no longer serves, backups switched off, a volume
-no longer measured.
+no longer measured, and a part's alert under an operator found older than the
+check that started it: “{part} is not watched now: the platform's operator is
+older than this check.” A part that is ready again ends its alert whatever is
+known of the operator, as readiness is a fact every operator writes. The mail
+page and the alert mail name the same people: the admins whose accounts are
+enabled and whose addresses are real, and the further addresses.
 
 A rollout that has given up is raised whatever started it, an update or a
 restart, and names the parts whose rollout has given up (`stalled`). Under an
