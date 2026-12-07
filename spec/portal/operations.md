@@ -1516,7 +1516,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
 | `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path, or a list of paths, whose values together are a row's key in the command's own answer |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, with `default`, 50 where it names none, and `max`, the most `--limit` takes, 500 where it names none and never more; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one. The inputs it names are filled by `zae`, from `--limit` and `--all`, and take no flag of their own, so they may carry any name, `limit` and `offset` included |
-| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a path in its answer and the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a path and the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `when` (section How an answer is shown), its `path` in the read's answer and in `is` the values that end the wait, one of which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `when` of the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none. For an answer that is a file, how long it may go without a byte, so that a file of any length is written whole |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
 
@@ -1541,6 +1541,24 @@ it is declared for, whatever a proxy in front of the platform does with dot
 segments. A placeholder's value is held to it too: `zae` refuses a value that
 is empty, `.` or `..` before anything is sent, as usage.
 
+**The shape of version 2.** A service is called by one word of lowercase
+letters, digits and hyphens that starts with a letter, so that no name is
+another's in capitals, in another script's letters or with a space after
+it. A command's name is one to three such words with one space between
+them, none starting with a hyphen, as a flag does. An input's `in` is
+`path`, `query` or `body`, or says nothing; its `type` one of those the
+table names, or nothing, a `string`; a command's `role` `user`, `admin` or
+`none`, and a check's `user` or `admin`. No object of a descriptor names a
+key twice, nor two keys that differ only by case. A descriptor that breaks
+one of these is left out (section Whose descriptor it is). These hold for
+version 2 alone: a descriptor of version 1, a service `My_Addon` or a
+command `list_all` among them, is held to what it was held to before, and
+to the words `zae` keeps, the base and the rule of a path.
+
+**Where an input goes** where its `in` says nothing: into the path where the
+path names it, else into the body where the body names it or it is a `file`
+or a `secret`, else into the query.
+
 ### The body
 
 - **An input that is not given is left out**: its key leaves the body, its
@@ -1559,6 +1577,13 @@ is empty, `.` or `..` before anything is sent, as usage.
 - **A path's placeholder `{name}`** is filled with the value, escaped as one
   segment of a path; a value that is empty, `.` or `..` is refused, as the
   rule of a path has it.
+- **A `secret` input goes into a body, never into an address**, as a path
+  and a query are written into every log on their way. A descriptor whose
+  secret input is declared `in` `path` or `query`, whose secret a path of
+  the command holds as a placeholder, its call's, its plan's, its wait's or
+  its stream's, or whose secret is an input of a call that carries no body,
+  a GET or a HEAD that declares none, is left out by portal-api, and `zae`
+  does not run such a command: it sends nothing.
 - **A `file` input** is sent as the body itself, with the media type its name's
   ending says, where the command has no `body`; a command has one at most.
   Where it has a `body`, `"{name}"` stands for the file's text, read as UTF-8,
@@ -1697,6 +1722,12 @@ descriptor's, and `zae` knows none of them.
   sentence names a `secret` input (section How an answer is shown); where a
   path breaks the rule of a path (section What a service declares); and
   where a platform service names another base than its own.
+- **An install follows discovery.** portal-api refuses an addon's install
+  whose descriptor discovery would leave out of either document, with the
+  reason its log would give, so that no admin sees an install go well whose
+  commands no `zae` is given: an addon that calls itself `portal`,
+  `catalog`, `backup` or `machine` among them, though a `zae` of version 1
+  would run its commands.
 - **`zae` holds to the same**: it calls a `base` only for a service the
   document marks `platform`. A command of a service marked `addon` that names
   a `base`, a command whose `file` or `secret` input has a `default`, and a
@@ -1863,7 +1894,13 @@ descriptor's, and `zae` knows none of them.
   after the last row printed, and `--all` stops at a page that brings no row
   more. So a list without either takes, for its `size` input, one more than
   its `max`: `zae catalog titles` names `max` 199, as `items` takes 200 at
-  most.
+  most. The list paged is the `output`'s table, or among its `sections` the
+  last that is a table. `--all` makes the command's call again for each
+  page, and only a read is made again: on a command whose call is no GET and
+  no GraphQL query, or that asks before it runs, `--all` is usage, exit 2,
+  and `--limit` sets how many rows its one call lists. `--all` reads 1,000
+  pages or 100,000 rows at most; a list that goes on past them is not cut:
+  the command prints its line and ends with exit 1.
 - **A file.** An answer that is a file goes to `--output FILE`, written to a
   name ending `.part` and renamed once the answer ended whole; nothing of it
   is cut, and a file that is there already is written over only with
@@ -1897,8 +1934,12 @@ descriptor's, and `zae` knows none of them.
   step that goes from running to done, is printed again with each change
   where its key holds what changes: `zae catalog activity` keys a step by its
   id, its state and when it changed. Where it names none, `zae` prints each
-  event as it comes. A stream that breaks is opened again within 30 seconds,
-  and the call made once. A command that declares `follow` changes nothing,
+  event as it comes. A list is read as holding its newest row first, so the
+  rows that are new are printed from the last of them to the first. A
+  stream that breaks is opened again within 30 seconds, and the call made
+  once. A stream that ends before it sends an event, within 5 seconds of
+  being opened, five times in a row, is no stream: `zae` opens it no more,
+  prints its line and ends with exit 1. A command that declares `follow` changes nothing,
   as its call is made again: its call is a GET or a GraphQL query, and it has
   no `confirm`; portal-api leaves out a descriptor where it isn't so.
 - **Waiting.** `--wait` follows `wait` once the call is answered: `zae` makes
@@ -1918,6 +1959,15 @@ descriptor's, and `zae` knows none of them.
   sends a call, its method, its body or the admin's bearer to another route
   of the instance or to another host, the admin's own machine included, as
   portal-api's discovery follows none when it reads a descriptor.
+- **Limits.** `zae` reads the discovery document up to 8 MiB, an answer
+  that is no file up to 64 MiB, and one event of a stream up to 1 MiB; a
+  file written with `--output` has none. What goes past one is never cut:
+  the command prints its line, shows nothing of the answer, and ends with
+  exit 1, or exit 4 for the document. portal-api reads an addon's
+  descriptor up to 256 KiB and a platform service's up to 1 MiB, and
+  leaves a larger one out, its log saying so.
+- **A command of version 1** runs as before R.C23: its answer is printed as
+  the service sent it, as compact JSON, and never as a table.
 - **Exit codes** are the CLI's contract
   ([the CLI](../../docs/extending/cli.md#exit-codes--the-scripting-contract)):
   0 done; 1 the service refused, with its sentence, or the question was
@@ -2141,6 +2191,10 @@ starts with “Recommended” holds a choice that is the owner's.
 | `zae doctor` without `--sign-in` | says how many checks the services declare, and runs none |
 | A declared check whose role the person lacks | the check is skipped, and says so |
 | A declared check answered 401 or 403 for a person who has its role | it fails: a platform service's fails the run, an addon's is a warning |
+| `--all` on a declared command whose call is no read | the usage line for it; nothing is sent; exit code 2 |
+| `--all`, and the list goes on past 1,000 pages or 100,000 rows | the line for it; exit code 1 |
+| A declared command's answer, or an event of its stream, past what `zae` reads | the line for it; nothing of it is printed; exit code 1 |
+| `--follow`, and the stream ends at once five times in a row | the line for it; it is not opened again; exit code 1 |
 | A command of a platform service the document names as not answered | the line for it; nothing is sent; exit code 4 |
 | `zae doctor --sign-in`, a platform service named as not answered | its line; the run fails |
 
@@ -2387,6 +2441,11 @@ words it. No line holds an address, a title or a text.
 | A path that breaks the rule | “zae: {service} {command} declares the path {path}, which can leave its service; nothing was sent” |
 | Two services behind one proxy | “zae: {service} and {other} are reached under one proxy key, {key}, so zae runs neither's commands; nothing was sent” |
 | A name claimed twice | “zae: not offered: this instance declares {service} twice, so zae runs neither” |
+| `--all` on a call that is no read | “zae: usage: {service} {command} is a list whose call is no read, and zae makes a call again only where it reads: it takes no --all. --limit sets how many rows its one call lists” |
+| A list past what `--all` reads | “zae: failed: {service} {command}: the list goes on past what --all reads, 1000 pages or 100000 rows; none of it was printed. Narrow the list with its inputs” · where rows were printed already: “what was printed is not the whole list” in place of “none of it was printed” |
+| An answer past what `zae` reads | “zae: failed: {service} {command}: the answer is larger than {size}, the most zae reads of an answer that is no file; none of it was printed” |
+| An event past what `zae` reads | “zae: failed: {service} {command}: an event of its stream is larger than {size}, the most zae reads of one; the stream was closed” |
+| A stream that ends at once | “zae: failed: {service} {command}: its stream ended {n} times in a row before it sent an event; zae stops opening it” |
 | A placeholder's value refused | “zae: usage: {input} cannot be empty, . or ..” |
 | A declared list, after its rows | where the page names a total: “{n} of {total}” · where there are more and no total: “more: --all lists them all” |
 | A secret asked for | “{name} (not shown):” |
