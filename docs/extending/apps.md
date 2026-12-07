@@ -184,7 +184,7 @@ that one call, and names this and nothing else:
 
 | Claim | Is |
 |---|---|
-| `iss` | the platform's public origin, followed by `/api/portal` |
+| `iss` | the platform's public origin, followed by `/api/portal`: the address the operator gives portal-api from the platform's hostname, never what a request names |
 | `aud` | your addon's key |
 | `sub` | the person's subject, as their sign-in has it |
 | `role` | `user` or `admin` |
@@ -208,11 +208,12 @@ call, `401`, where one fails:
 is still your API's to decide. The pass is good at your addon, for a minute,
 and nowhere else: no service of the platform takes one.
 
-**When the key is replaced** — deleting the Secret `zaentrum-portal-pass`
-makes the operator make a new one — portal-api signs with the new key, and
-its set holds the one before for a day, so a pass signed just before is still
-checked. An addon that reads the set again for a key it doesn't know needs
-nothing else.
+**When the key is replaced** — an admin deletes the Secret
+`zaentrum-portal-pass`, and the operator makes a new one
+([the operator's reference](../operator.md#specsecrets)) — portal-api signs
+with the new key within about a minute, and its set holds the one before for
+a day, so a pass signed just before is still checked. An addon that reads the
+set again for a key it doesn't know needs nothing else.
 
 The [sample addon](https://github.com/zaentrum/sample-addon) checks the pass
 in `internal/api/pass.go`, which is made to be copied. Your console and your
