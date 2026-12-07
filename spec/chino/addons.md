@@ -984,7 +984,7 @@ The words of the portal and of `zae`:
 | A contribution only admins are answered, in the check | admins only |
 | Where a contribution goes | a group in search · a section on a title's page · a page · a page for one thing |
 | What an addon is handed | the words people type in search · the title a person has open · who the person is |
-| A contribution that waits | waits for your approval · approve |
+| A contribution that waits | waits for your approval · approve; on the addon's row in settings, addons, while any of its contributions waits, folded or not |
 | A section of a schema the platform doesn't know | This platform doesn't know what this addon adds to the apps: nothing is added. |
 | `zae portal contributions`, its columns | addon · key · where · title · approved · on |
-| `zae portal contributions approve`, its question | approve what {addon} adds to the apps? |
+| `zae portal contributions approve`, its plan | the columns key · where · title · handed, and “admins only” beside one for admins alone; as its last line “approve what {addon} adds to the apps?”, then `zae`'s own question, “go on? [y/N]” |
