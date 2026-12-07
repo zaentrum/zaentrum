@@ -525,11 +525,12 @@ a GitLab project. Create Secret `zaentrum-feedback` for one of the two
   `project-id`, `bug-type-id`. The token belongs to a user of its own, a member of the project
   with a role that may add work packages, comment and attach files. That user is the author of
   every report.
-- **GitLab:** `kind` `gitlab`, and `url` (the GitLab's address), `project` (the project's
-  path, or its numeric id) and `token`, a project access token of that project with the role
-  Reporter and the scope `api`: it may open issues, comment and upload files in that project,
-  and reaches nothing outside it. Its bot user is the author of every report. Keep the project
-  private, as a report names an account and a device.
+- **GitLab:** `kind` `gitlab`, and `url` (the GitLab's https address, without `/api/v4`),
+  `project` (the project's path, or its numeric id) and `token`, a project access token of
+  that project with the role Reporter and the scope `api`: it may open issues, comment and
+  upload files in that project, and reaches nothing outside it. Its bot user is the author of
+  every report. Keep the project private, as a report names an account and a device. The token
+  expires within a year; once GitLab refuses it, `chino-api`'s log says so at ERROR.
 
 ```bash
 kubectl -n zaentrum create secret generic zaentrum-feedback \
@@ -547,10 +548,12 @@ values.
 - **A report** is one work package, or one issue: the subject `[web|mobile|tv][manual|error|crash|player]`
   and the report's title or first line, then the account's username, a table of app and device
   details, the text (fenced for an automatic report) and any screenshot, with credentials
-  redacted. In GitLab the screenshot is uploaded to the project and shown in the issue's text,
-  and the issue has the labels `report`, the app (`web`, `mobile` or `tv`) and the way it came
-  (`manual`, `error`, `crash` or `player`); GitLab makes a label the project doesn't have yet.
-  A screenshot the tracker doesn't take is left out, and the report is filed without it.
+  redacted. In GitLab the person's words are quoted and nothing from the app can run a quick
+  action, mention anyone or show an outside image; the issue has the labels `report`, the app
+  (`web`, `mobile` or `tv`) and the way it came (`manual`, `error`, `crash` or `player`), and
+  GitLab makes a label the project doesn't have yet; the screenshot is uploaded to the project
+  and shown in the issue's first comment. A screenshot the tracker doesn't take is left out,
+  and the report is filed without it.
 - **The same failure again.** An automatic report of a failure seen within the last 14 days
   adds a *Recurred* comment (reporter, app version, count) to its work package or issue instead
   of a new one; if that work package or issue was deleted, a new one opens.
