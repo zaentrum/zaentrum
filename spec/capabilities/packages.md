@@ -192,7 +192,7 @@ flowchart LR
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
-| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 1 | 0 | 0 |
+| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 11 | 3 | 0 |
 | 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 3 | 0 | 3 | 0 | 0 |
 | 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
@@ -937,7 +937,7 @@ The capabilities check fails where a face lacks what another of its kind has and
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | approved |
+| [T.C8](../platform/trust.md#changes) | The capabilities check reports what a face lacks | Docs | built |
 
 ## Addons in the apps: the server and the web
 

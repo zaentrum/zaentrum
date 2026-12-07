@@ -1,6 +1,6 @@
 # ADR-0025: Every face offers what it is meant to: the viewer apps the same features, and the CLI everything an admin does, through commands each service declares
 
-**Status:** Accepted · 2026-12-05, by the owner. Amended 2026-12-05 by the owner: point 3 also keeps compiled in what must run while the instance is down (`zae backup restore`). Nothing of it is built yet; the gaps it names are stories on the board.
+**Status:** Accepted · 2026-12-05, by the owner. Amended 2026-12-05 by the owner: point 3 also keeps compiled in what must run while the instance is down (`zae backup restore`). Its part 5, the check that reports what a face lacks, is built (T.C8, 2026-12-07); the descriptor of version 2 that its CLI part rests on is built (R.C23); the gaps it names are stories on the board.
 
 ## Context
 
