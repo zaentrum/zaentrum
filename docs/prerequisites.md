@@ -171,8 +171,8 @@ the ffmpeg-nvenc ↔ driver version coupling applies to you.
     [ADR-0007](./adr/0007-identity-modes.md) is not built.
   - A person's rights, as claims of the access token with the names and types the bundled realm
     gives them ([what a person may do](../spec/portal/people.md#on-the-account-and-in-the-token)),
-    for the people you limit; a claim a token does not carry limits nothing, and of the five the
-    services read only `max_rating` today:
+    for the people you limit; a claim a token does not carry limits nothing, and of the five only
+    `max_rating` limits a person today:
     - `libraries`, a list of strings: the ids of the libraries the person sees, at least one;
     - `max_rating`, a whole number: an age from 0 to 21, the person's rating cap;
     - `downloads`, the boolean `false`: downloads are switched off for the person;
