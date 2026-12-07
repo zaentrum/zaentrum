@@ -169,7 +169,19 @@ the ffmpeg-nvenc ↔ driver version coupling applies to you.
     `identity.clientId` and `zae`; `zaentrum-addon` marks an addon's service account
     ([addon identity](./extending/identity.md)). The claim-to-role mapping of
     [ADR-0007](./adr/0007-identity-modes.md) is not built.
-  - A person's rating cap, where you want one, as the integer claim `max_rating`.
+  - A person's rights, as claims of the access token with the names and types the bundled realm
+    gives them ([what a person may do](../spec/portal/people.md#on-the-account-and-in-the-token)),
+    for the people you limit; a claim a token does not carry limits nothing, and of the five the
+    services read only `max_rating` today:
+    - `libraries`, a list of strings: the ids of the libraries the person sees, at least one;
+    - `max_rating`, a whole number: an age from 0 to 21, the person's rating cap;
+    - `downloads`, the boolean `false`: downloads are switched off for the person;
+    - `max_height`, a whole number: 480, 720, 1080 or 2160, the highest quality the person plays;
+    - `max_streams`, a whole number from 1 to 10: how many streams the person plays at once.
+  - The time of the sign-in, `auth_time`, in the access token, in seconds since 1970, and in a
+    renewed token the time of the sign-in it goes back to, never the time of the renewal.
+    chino-api lets a sign-in with the password at most 5 minutes old stand in for a person's
+    account code where they change it; without the claim the code is changed only with the code.
 
 ### Network egress
 
