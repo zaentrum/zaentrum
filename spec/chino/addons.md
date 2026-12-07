@@ -362,18 +362,26 @@ who asked that what they asked for is there.
 An admin approves what an addon adds to the apps and what it is handed.
 
 - **The check.** The install's check lists each contribution in words: where
-  it goes, its title, and what the addon is handed for it (section 19.13).
-  `zae addon add` shows the same in its plan.
+  it goes, its title, what the addon is handed for it, and, for one only
+  admins are answered, that it is for admins only (section 19.13).
+  `zae addon add` shows the same in its plan. The check names the manifest it
+  read by its hash, and an install that approves names that hash: an addon
+  that serves another manifest since is refused, and nothing is approved.
 - **The install.** Confirming the install in the portal approves what the
   check listed. A scripted install approves it with `approveContributions`,
   `true`; without it the addon is installed and its contributions wait.
 - **A refresh that asks for more.** A contribution that is new, that moved to
-  another slot, or that is handed more than was approved, waits. No app is
+  another slot, that is handed more than was approved, or that is answered to
+  more people than admins where admins only were approved, waits. No app is
   answered it until an admin approves it, in settings, addons, or with
   `zae portal contributions approve`. A chart addon's upgrade is such a
   refresh. What was approved before stays as it is.
 - **What is kept.** portal-api keeps, for each contribution, its slot, what it
-  is handed, whether it is approved and whether it is on. It keeps no content.
+  is handed, who is answered it, what of these was approved, for which
+  manifest, and whether it is on. A contribution counts as approved only where
+  what was approved covers what the manifest says now; where the manifest
+  changed without a check, as by an older portal-api, it is decided again as a
+  refresh is. It keeps no content.
 
 ### 19.4.4 The switches
 
@@ -973,6 +981,7 @@ The words of the portal and of `zae`:
 | Where | Text |
 |---|---|
 | The install's check, over the list | adds to the apps |
+| A contribution only admins are answered, in the check | admins only |
 | Where a contribution goes | a group in search · a section on a title's page · a page · a page for one thing |
 | What an addon is handed | the words people type in search · the title a person has open · who the person is |
 | A contribution that waits | waits for your approval · approve |
