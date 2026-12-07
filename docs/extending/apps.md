@@ -95,7 +95,13 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   than `user` or `admin`, a value's `in` other than `path` or `query`, and
   its `type` other than `string` or `int`: they decide who is answered and
   what is sent. A field of another kind than schema 1 gives it, such as a
-  `title` that is a list.
+  `title` that is a list. An action's `key` that is not of a contribution's
+  key's shape, or that two actions of one contribution share: it becomes a
+  segment of the path an app runs the action at. A placeholder in a read's
+  path that no value of the contribution fills and its slot doesn't hand
+  over, one in an action's `call` that no value of the action fills, and a
+  brace that opens or closes no placeholder: no call goes out with braces in
+  its path.
 - **A section of a schema the platform doesn't know** is set aside: the
   install goes through without it, and its check says *This platform doesn't
   know what this addon adds to the apps: nothing is added.* A refresh on a
