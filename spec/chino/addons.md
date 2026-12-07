@@ -131,7 +131,12 @@ still declares the whole addon. `zae` ignores the section, as it ignores
           "show": { "template": "cards",
             "when": { "path": "held", "is": [false] },
             "card": { "title": "{title}", "line": "{year}", "picture": "{poster}",
-              "open": { "key": "title", "with": { "kind": "{kind}", "id": "{id}" } } } } }
+              "open": { "key": "title", "with": { "kind": "{kind}", "id": "{id}" } } } } },
+        { "key": "title", "slot": "detail", "title": "a title",
+          "params": [ { "name": "kind", "in": "path" }, { "name": "id", "in": "path" } ],
+          "read": { "path": "/api/titles/{kind}/{id}" },
+          "show": { "template": "detail", "title": "{title}", "picture": "{poster}",
+            "text": "{overview}" } }
       ]
     }
   }
@@ -236,11 +241,18 @@ each.
 portal-api reads the section at install and at every refresh. It refuses an
 install whose section breaks a rule, with the reason, and writes nothing:
 
-- two contributions have one key, or a key is not of its shape;
+- two contributions have one key, or a key is not of its shape; two actions
+  of one contribution have one key, or an action's key is not of a key's
+  shape, as it becomes a segment of the action's route;
 - a slot is none of schema 1's, or a template is not one its slot takes;
 - a path breaks the rule of a path; a `read` names a method or a body; an
-  action's `call` is not a POST;
-- a text or a path names a scheme or a host: a description holds no address;
+  action's `call` is not a POST; a placeholder in a read's or a call's path
+  that no value of the contribution fills and its slot doesn't hand over;
+- a text or a path names a scheme or a host: a description holds no address.
+  A scheme is a word followed by `:` and `/` or `\`, or one of `javascript:`,
+  `data:`, `mailto:`, `tel:`, `sms:`, `file:`, `blob:`, `about:` and
+  `vbscript:` followed by anything but a space; a host is `//` or `\\` or
+  `www.` at the start of a word;
 - `from` names what the contribution's slot doesn't hand over, or a
   contribution to `search.group`, `title.section` or `page` takes a value with
   no `from`;
@@ -741,8 +753,9 @@ Which slot takes which:
 - **Every control** has the height of the design system's size for the
   screen, as the title page's row has it ([chapter 6](./title-actions.md)).
 
-A description holds no markup, colour, size or address, and an app draws
-nothing it wasn't given a field for.
+A description holds no colour, size or address, and an app draws nothing it
+wasn't given a field for. Its texts are plain: whatever they hold is kept as
+written and shown as text, never read as markup.
 
 ## 19.7 Actions
 
