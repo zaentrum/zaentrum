@@ -90,18 +90,39 @@ contribution, the field and what it breaks. Nothing is written.
 the addon's manifest is invalid: extends.chino: the contribution "find" takes the value "q" from "title.id", which the slot search.group doesn't hand over: it hands over search.words
 ```
 
-- **What else is refused.** An action with no label, and a group, a section
-  or a page with no title, which a screen reader names it by. A `role` other
-  than `user` or `admin`, a value's `in` other than `path` or `query`, and
-  its `type` other than `string` or `int`: they decide who is answered and
-  what is sent. A field of another kind than schema 1 gives it, such as a
-  `title` that is a list. An action's `key` that is not of a contribution's
-  key's shape, or that two actions of one contribution share: it becomes a
-  segment of the path an app runs the action at. A placeholder in a read's
-  path that no value of the contribution fills and its slot doesn't hand
-  over, one in an action's `call` that no value of the action fills, and a
-  brace that opens or closes no placeholder: no call goes out with braces in
-  its path.
+- **What else is refused.**
+  - An action with no label, and a group, a section or a page with no title,
+    which a screen reader names it by; a question, a toast or a badge with
+    no text.
+  - A `role` other than `user` or `admin`; a value's `in` other than `path`
+    or `query`, or for an action's value also `body`; its `type` other than
+    `string` or `int`; its name not in camelCase, or another value's; and
+    `values` that are no map from each value given to the value sent, of
+    the value's type. They decide who is answered and what is sent.
+  - A field of another kind than schema 1 gives it, such as a `title` that
+    is a list.
+  - A contribution keyed `pictures`, `actions` or `contributions`, words the
+    routes the apps ask keep; an action's `key` that is not of a
+    contribution's key's shape, or that two actions of one contribution
+    share, as it becomes a segment of the path an app runs the action at.
+  - A placeholder in a read's path that no value of the contribution fills,
+    one in an action's `call` that no value of the action fills, and a brace
+    that opens or closes no placeholder or is percent-encoded: no call goes
+    out with a brace in its path. What a slot hands over reaches a path only
+    through a value that takes it with `from`, under that value's own name,
+    so `{search.words}` in a path is refused too: what an admin approves is
+    what the values take.
+  - A path that names an address as it is written, beyond the
+    [rule of a path](./cli.md#the-rule-of-a-path): `/api/https:/elsewhere`,
+    `/www.elsewhere/x`.
+  - `pictures` with a query or a brace, as they are one path under which
+    every picture lies, and a picture written out with no placeholder that
+    breaks the rule of a path.
+  - An `icon` that is no name of the portal's palette: a word of lowercase
+    letters, digits and hyphens.
+  - A badge's tone other than neutral, blue, green or amber, and a status's
+    state other than neutral, information, success, warning or error: the
+    design system's.
 - **A section of a schema the platform doesn't know** is set aside: the
   install goes through without it, and its check says *This platform doesn't
   know what this addon adds to the apps: nothing is added.* A refresh on a
@@ -110,8 +131,12 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   manifest. A field schema 1 doesn't declare, or one of another template, is
   not kept, and changing only that offers no refresh.
 - **Every text is plain text.** Markup in it is drawn as the characters it
-  is written in; a control character, a bidirectional formatting character
-  and an address are refused.
+  is written in. A control character, a bidirectional formatting character,
+  a character that shows nothing, such as a space of no width or a soft
+  hyphen, a line or paragraph separator, and an address are refused. The
+  apps' own words and an address are looked for in the text as it reads: a
+  full-width letter as its plain one. A letter of another script that only
+  looks like a Latin one is not.
 - **A descriptor of version 1** declares no section: one it carries is not
   read, and the addon is installed as before.
 - **An older platform** ignores the section, and installs the addon as it
