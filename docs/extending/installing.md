@@ -181,12 +181,14 @@ curl -X POST https://<instance>/api/portal/addons \
 #  "setup":null,"refresh":false,"adopt":false,"previousAddress":"","dryRun":false}
 ```
 
-`space`, `publicBase`, `dryRun`, `replaceAddress` and `approveContributions`
-are optional fields of that body; `publicBase` overrides the origin used for
-absolutising when the call is made from inside the cluster rather than
-through the public route, `replaceAddress` confirms moving an installed addon
-to a new address (see below), and `approveContributions`, `true`, approves
-what the addon adds to the apps, as **install** in the check does. A check
+`space`, `publicBase`, `dryRun`, `replaceAddress`, `approveContributions`
+and `manifestSha256` are optional fields of that body; `publicBase` overrides
+the origin used for absolutising when the call is made from inside the
+cluster rather than through the public route, `replaceAddress` confirms
+moving an installed addon to a new address (see below), and
+`approveContributions`, `true`, approves what the addon adds to the apps, as
+**install** in the check does, with `manifestSha256`, the hash the check
+answered of the manifest it read. A check
 answers with `previousAddress` when the install would move the addon, and
 `adopt` when it records an app from an earlier install as the addon.
 `contributions` is how many contributions to the apps the manifest's
@@ -195,7 +197,8 @@ that section aside, `contributionsNote` says so: *This platform doesn't know
 what this addon adds to the apps: nothing is added.* `adds` lists them, each
 with its `key` and `slot`, `where` it goes and what the addon is `handed`, in
 the words the check shows, its `title`, and `waits`: `true` where, written
-with this body, it waits for an admin's approval.
+with this body, it waits for an admin's approval. `manifestSha256` is the hash
+of the manifest read, the one the install keeps.
 
 ```json
 {"key":"find","slot":"search.group","where":"a group in search","title":"not in the library",
@@ -209,21 +212,27 @@ An admin approves what an addon adds to the apps and what it is handed
 contribution that waits.
 
 - **An install confirmed in the check**, and one with `approveContributions`,
-  approves each contribution the check lists. A scripted install without it
-  installs the addon, and its contributions wait.
+  approves each contribution the check lists, and names the `manifestSha256`
+  that check answered. Where the addon serves another manifest since, the
+  install is refused, `409`, *the addon changed since the check*, and nothing
+  is written or approved: check again. An approval that names no hash is
+  refused, `400`. A scripted install without `approveContributions` installs
+  the addon, and its contributions wait.
 - **A refresh approves nothing.** A contribution that is new, that moved to
-  another slot, or that is handed more than was approved waits. One that
-  asks for nothing more — unchanged, retitled, or handed less — stays
-  approved, and what was approved of it is kept as it was approved. One the
-  manifest no longer declares goes. A refresh with `approveContributions`
+  another slot, that is handed more than was approved, or whose `role` widens
+  from `admin` to `user` or to none, so more people are answered it, waits.
+  One that asks for nothing more — unchanged, retitled, handed less, or
+  narrowed to `admin` — stays approved, and what was approved of it is kept
+  as it was approved. One the manifest no longer declares goes. A refresh with `approveContributions`
   approves them all, as an install does.
 - **A chart addon's registration approves nothing**, since its chart's plan
   holds no manifest to list: what it adds waits, and an upgrade that brings a
   new manifest is a refresh.
 - **A refresh that is refused**, because its section breaks a rule, writes
   nothing: what was approved stays.
-- **What is kept** is each contribution's slot, what it is handed, whether it
-  is approved and the slot and handover an admin approved. No content.
+- **What is kept** is each contribution's slot, what it is handed, its role,
+  whether it is approved, and the slot, handover and role an admin approved.
+  No content.
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
