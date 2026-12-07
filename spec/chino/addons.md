@@ -392,8 +392,8 @@ answered it, and it goes from the apps the next time they ask.
 |---|---|
 | The portal, settings, addons | the addon's row lists its contributions, each with where it goes, its title, whether it waits for approval, and its switch |
 | `zae portal contributions` | every addon's contributions: addon, key, where it goes, title, approved or waiting, on or off |
-| `zae portal contributions on`, `off` | the switch of one contribution, named by its addon and its key |
-| `zae portal contributions approve` | approves the contributions of one addon that wait, after showing what each is handed |
+| `zae portal contributions on`, `off` | the switch of one contribution, named by its addon and its key; each asks first, and on shows what the contribution is handed |
+| `zae portal contributions approve` | approves the contributions of one addon that wait, after showing what each is handed; it approves only what it showed: where what waits changed since, it is refused and approves nothing |
 
 portal-api declares these commands in its own descriptor
 ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md)).
@@ -987,4 +987,5 @@ The words of the portal and of `zae`:
 | A contribution that waits | waits for your approval · approve; on the addon's row in settings, addons, while any of its contributions waits, folded or not |
 | A section of a schema the platform doesn't know | This platform doesn't know what this addon adds to the apps: nothing is added. |
 | `zae portal contributions`, its columns | addon · key · where · title · approved · on |
-| `zae portal contributions approve`, its plan | the columns key · where · title · handed, and “admins only” beside one for admins alone; as its last line “approve what {addon} adds to the apps?”, then `zae`'s own question, “go on? [y/N]” |
+| `zae portal contributions approve`, its plan | under “waits for your approval”, the columns key · where · title · handed, and “admins only” beside one for admins alone; as its last line “approve what {addon} adds to the apps?”, then `zae`'s own question, “go on? [y/N]”; where nothing waits, “nothing waits for your approval” alone, and the answer “nothing was approved” |
+| `zae portal contributions on` and `off`, their plan | on: the contribution's where · title · handed, and “admins only” where it is so, then “go on? [y/N]”; off: “go on? [y/N]” |
