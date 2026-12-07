@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 495 |
 | proposed | 2 |
-| approved | 455 |
-| built | 37 |
+| approved | 454 |
+| built | 38 |
 | verified | 0 |
 | withdrawn | 1 |
 
@@ -115,7 +115,7 @@ Approving the change takes the recommendation.
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
-| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
+| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | built |
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
 | [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |

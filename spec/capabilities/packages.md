@@ -160,7 +160,7 @@ flowchart LR
 | 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 11 | 0 | 11 | 0 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
-| 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
+| 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 15 | 0 | 15 | 0 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 0 | 24 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
@@ -263,7 +263,7 @@ What a screen says when it can't do its job, by cause. Every page uses it. After
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [17.C1](../chino/errors.md#1715-changes) | The causes, by the server's answer | Phone app, Samsung TV | approved |
-| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
+| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | built |
 | [17.C3](../chino/errors.md#1715-changes) | The way on: one standard button | Web, Phone app, Android TV, Samsung TV | approved |
 | [17.C4](../chino/errors.md#1715-changes) | The design system's empty state, with its drawing | Web, Phone app, Android TV, Samsung TV | approved |
 | [17.C5](../chino/errors.md#1715-changes) | The message in the page's place, centred | Web, Android TV, Samsung TV | approved |
