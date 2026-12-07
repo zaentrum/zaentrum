@@ -356,7 +356,7 @@ identity provider's page.
 
 | Attribute | In the user profile | The mapper, on each client whose tokens chino-api takes | The claim |
 |---|---|---|---|
-| `libraries` | several values, each a library id: 1 to 32 lowercase letters, digits and hyphens | `libraries`, several values | a list of strings |
+| `libraries` | several values, each a library id: 1 to 32 lowercase letters, digits and hyphens, starting with a letter | `libraries`, several values | a list of strings |
 | `max_rating` | as built: a whole number from 0 to 21 | as built: `max-rating` | a whole number |
 | `downloads` | one value, `false` | `downloads` | false |
 | `max_height` | one value of `480`, `720`, `1080`, `2160` | `max-height` | a whole number |
@@ -368,9 +368,18 @@ that makes a client's tokens ones chino-api takes. A realm made before this
 change gets them at the next upgrade. ADR-0018 asks for a short trial of the
 list and of the value false before P.C1 is built.
 
+Beside them, each of the five clients carries the time of the sign-in,
+`auth_time`, in seconds since 1970, by a mapper `auth-time` that reads it
+from the sign-in's session, not from when a token was made: so a renewed
+token keeps the time of the sign-in it renews, and the account lock's fresh
+sign-in (section What chino-api keeps and checks) reads it. It is in the
+access, ID and introspection tokens.
+
 With an outside identity provider the admin maps the same five claims there,
-with the same names and types, for the people to be limited. The people view
-lists them, and [the prerequisites](../../docs/prerequisites.md#identity) do.
+with the same names and types, for the people to be limited, and `auth_time`
+in the access token, kept by a renewed token; without it a person changes
+their account's code only by giving the current one. The people view lists
+them, and [the prerequisites](../../docs/prerequisites.md#identity) do.
 
 ### What chino-api does with them
 
