@@ -469,12 +469,13 @@ descriptor:
   still names the addon's commands.
 - **An app's key is one segment of a path**, as the app proxy builds
   `/api/portal/apps/<key>/` from it: printable ASCII, no `/`, `\`, `%`,
-  space or control character, and neither `.` nor `..`. The registry refuses
-  another key with `400` and the reason, an install refuses a manifest whose
-  `service` — the key its app is given — is another, and discovery reads no
-  descriptor of an app whose key, or whose recorded `setup.path`, breaks the
-  rule of a path, an app kept from before included; portal-api's log names
-  the app.
+  space or control character, no `?` or `#`, which would cut the address
+  there, and no `;`, which starts a parameter, and neither `.` nor `..`, as
+  `zae` holds a proxy key. The registry refuses another key with `400` and
+  the reason, an install refuses a manifest whose `service` — the key its
+  app is given — is another, and discovery reads no descriptor of an app
+  whose key, or whose recorded `setup.path`, breaks the rule of a path, an
+  app kept from before included; portal-api's log names the app.
 - **A name is one service's.** Where two descriptors would carry one
   `service`, both are left out.
 - **A descriptor is left out, whole**, and portal-api's log says which and
