@@ -648,11 +648,16 @@ never see which. The Secret names one of two kinds:
 - `kind` `gitlab`: an issue in a GitLab project, with `url`, the GitLab's
   address; `project`, the project's path or id; and `token`, a project access
   token of that project alone, with the narrowest rights GitLab gives for
-  creating issues and uploading files: the role Reporter and the scope `api`. The issue's title and text are the work package's
-  ([self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional));
-  a screenshot is uploaded to the project and shown in the text, and where
-  the upload fails the report is filed without it and chino-api's log says
-  so; the answer to the app names no address of the tracker; the labels
+  creating issues and uploading files: the role Reporter and the scope `api`.
+  The issue's title and text are the work package's
+  ([self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional)),
+  with what came from the app made inert: the person's words quoted, every
+  line of them, and nothing of the app's able to run one of GitLab's quick
+  actions, mention anyone or show a picture from elsewhere. The issue is filed
+  first; a screenshot is then uploaded to the project and shown in the
+  issue's first comment, and where the upload fails the issue stays without
+  it and chino-api's log says so. A refused token or project is logged as an
+  error. The answer to the app carries an empty address; the labels
   `report`, the face (`web`, `mobile` or `tv`) and the way it came
   (`manual`, `error`, `crash` or `player`) go with it. The project is meant
   to be private, as a report names an account and a device.
