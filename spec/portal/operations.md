@@ -1529,9 +1529,12 @@ that holds a GraphQL query.
 and `wait`, a stream's in `output.follow` and a check's, holds to the rule of
 an addon's `setup.path` ([the CLI](../../docs/extending/cli.md#components-and-setup)):
 it starts with `/`; it has no `//`, no `.` or `..` segment, spelled out or
-percent-encoded (`%2e`, `%2e%2e`, `.%2e`), no `\` and no encoded `/` or `\`;
-it names no scheme or host; it has no `#` fragment, no space and no control
-character. A query is allowed. A placeholder `{name}` is filled inside one
+percent-encoded (`%2e`, `%2e%2e`, `.%2e`), and no segment that holds `..`
+anywhere in it, as `/api/range/1..5` does; no `\` and no encoded `/` or `\`;
+it names no scheme or host; it has no `#` fragment, no space, no control
+character and no character outside printable ASCII, as it is written and once
+it is decoded, so that no letter that looks like another's leads elsewhere.
+A query is allowed. A placeholder `{name}` is filled inside one
 segment, never across a `/`. The rule holds for a platform service's paths under its `base` as
 for an addon's under the app proxy, so that a path never leaves the service
 it is declared for, whatever a proxy in front of the platform does with dot
@@ -1663,6 +1666,24 @@ descriptor's, and `zae` knows none of them.
 - **portal-api writes each service's `kind`** into the document itself:
   `platform` for these, `addon` for every other, whatever a descriptor says of
   itself.
+- **A platform service that doesn't answer is named so** (R.C28). The
+  document of version 2 names every platform service portal-api knows. One
+  whose descriptor it could not read, as katalog-manager's when it is down or
+  slower than the reading's bound, is named with its `service`, its `kind` and
+  `answered`, `false`, and `why`, `no answer`, and holds no command, check or
+  topic; one whose descriptor these rules leave out is named the same way,
+  with `why` `left out`. So the document tells a service that doesn't answer
+  from one that declares nothing, and a `zae` that reads it answers a command
+  of that service with the line for it and exit 4, sending nothing, not as a
+  command not offered; `zae require` answers it so too. The document of
+  version 1, which names no platform service, stays as it is.
+- **An app's key is one segment of a path** (R.C29), as the app proxy builds
+  `/api/portal/apps/<key>/` from it: printable ASCII, no `/`, `\`, `%`, space
+  or control character, and neither `.` nor `..`. The registry refuses
+  another key, and an app's setup path that breaks the rule of a path
+  ([the CLI](../../docs/extending/cli.md#components-and-setup)); discovery
+  reads no descriptor of an app whose key or setup path breaks it, an app
+  kept from before included, and its log names the app.
 - **It leaves a descriptor out of the document**, whole, and its log says which
   and why, where one that is not the platform's names a `base`; where it
   calls itself by a word `zae` keeps for its own commands: in the documents
@@ -1740,6 +1761,14 @@ descriptor's, and `zae` knows none of them.
   `capabilityVersion` 2, and every descriptor in its own version, which it
   names. A portal-api that knows version 1 alone doesn't read the parameter
   and answers version 1, which a newer `zae` reads as such.
+- **A reading that fails** (R.C29), as one that breaks off before its end or
+  stops on a fault, answers the last complete reading where one is kept, in
+  either version, and the document of version 2 says in `readAt` when that
+  reading was made; the log says that the new one failed, and the next
+  request reads again. Only where no complete reading is kept does discovery
+  answer 503. A fault in the read of one descriptor is that descriptor's
+  alone: it counts as a descriptor that could not be read, and the log names
+  the app.
 - **A `zae` asks for the newest version it knows**, and is answered with that
   one or an older one, never a newer. A document of an older version than
   portal-api knows lists in `newer` the commands it left out because they need
@@ -1787,6 +1816,12 @@ descriptor's, and `zae` knows none of them.
   fails the run, and with it the platform's verification after an update. An
   addon's counts as a warning at most: it is printed, and never fails the run
   or the verification, as no update of the platform is undone for an addon.
+- **A platform service that doesn't answer fails the run** (R.C28): where the
+  document names one with `answered` `false`, `zae doctor --sign-in` prints
+  its line and fails, as for a platform service's check that fails, since its
+  checks could not run. So a verification after an update never passes
+  without the checks of a platform service that is down. Plain `zae doctor`
+  says so too, and runs no check.
 
 ### How zae runs a declared command
 
@@ -1966,6 +2001,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) (the owner 2026-12-05) | approved |
 | R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) (the owner 2026-12-05) | approved |
 | R.C27 | The database page reads the catalog through katalog-manager | Server | portal-api's database browser reads four of the catalog's tables, its items, the pipeline's status, the steps and the playback assets, from the catalog's database itself, on the login the chart gives it, which [ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out (story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)) | section The database page: katalog-manager offers admins `debugTables` and `debugRows`, the four tables with the columns, the order, the labels, the masking, the cut and the page sizes the page reads today, each read in a read-only transaction of 6 seconds at most; portal-api lists and reads the catalog's tables through them with the admin's bearer, and its own three from its database as today, answering both routes in the shape it answers today, and 502 with its sentence where katalog-manager doesn't answer; it opens no connection to the catalog's database any more; the page stays as it is built. Only after it does a command of `zae` for the database page follow, declared by portal-api (R.C23) in a change of its own; until then the page alone has it (ADR-0003, ADR-0025; the owner 2026-12-05) | approved |
+| R.C28 | A platform service that doesn't answer is named so | CLI, Server | discovery lists the platform services whose descriptors portal-api could read; one that doesn't answer is left out, as one that declares nothing is, so `zae` answers its commands as not offered, and `zae doctor --sign-in`, and with it the platform's verification after an update, passes without its checks (story [zaentrum#653](https://github.com/zaentrum/zaentrum/issues/653)) | sections Whose descriptor it is and Declared checks: the document of version 2 names each platform service portal-api knows, one it could not read with `answered` `false` and `why` `no answer`, one the rules leave out with `why` `left out`, neither with a command, a check or a topic; `zae` answers a command of it, and `zae require`, with its line and exit code 4, sending nothing; `zae doctor --sign-in` fails the run for it with its line, and plain `zae doctor` prints the line; the document of version 1 stays as it is; tests in portal-api and `zae` that fail before (the owner 2026-12-07) | approved |
+| R.C29 | Discovery keeps its last reading, and holds an app's key to a path | Server | a reading of the descriptors that fails answers 503, though a complete one is kept; a fault in one descriptor's read isn't caught; the registry takes any key that isn't empty and a setup path with a `.` segment, and an install reads the origin's descriptor of version 1 where discovery reads none (story [zaentrum-portal#21](https://github.com/zaentrum/zaentrum-portal/issues/21)) | sections Which version a zae is given and Whose descriptor it is: a reading that fails answers the last complete one, with `readAt` in the document of version 2, and 503 only where none is kept; a fault in one descriptor's read counts as that descriptor unread, and is logged; an app's key is one segment of a path, and the registry refuses another key and a setup path that breaks the rule of a path; discovery reads no descriptor of an app that breaks either; an install reads the places discovery reads, and none it leaves out; tests in portal-api that fail before (the owner 2026-12-07) | approved |
 
 ## States
 
@@ -2104,6 +2141,8 @@ starts with “Recommended” holds a choice that is the owner's.
 | `zae doctor` without `--sign-in` | says how many checks the services declare, and runs none |
 | A declared check whose role the person lacks | the check is skipped, and says so |
 | A declared check answered 401 or 403 for a person who has its role | it fails: a platform service's fails the run, an addon's is a warning |
+| A command of a platform service the document names as not answered | the line for it; nothing is sent; exit code 4 |
+| `zae doctor --sign-in`, a platform service named as not answered | its line; the run fails |
 
 ## Words
 
@@ -2336,7 +2375,9 @@ words it. No line holds an address, a title or a text.
 | `zae machine restore` | “copied {n} backups from {folder}” · “no backup in {folder}” · the question of `zae backup restore` · “restored from {name}” · “the platform answers at {address}” · “The platform did not come back in 30 minutes. Run zae machine status.” |
 | An older platform | “This platform does not offer this command yet. Update it.” |
 | A declared command's question | “go on? [y/N]” · “type {value} to go on:” · “nothing changed” |
-| A declared command, no terminal | “stdin is not a terminal, so zae will not ask before {what the command does} — add --yes” |
+| A declared command, no terminal | “stdin is not a terminal, so zae will not ask before zae {service} {command} — add --yes” |
+| A platform service named as not answered | “zae: {service} did not answer the platform, so its commands can't run now; nothing was sent” · with `why` `left out`: “zae: the platform left {service}'s descriptor out, so its commands can't run; portal-api's log says why; nothing was sent” |
+| `zae doctor`, a platform service named as not answered | “{service}: did not answer, so its declared checks did not run” · with `why` `left out`: “{service}: its descriptor was left out, so its declared checks did not run” |
 | A newer schema | “zae: this instance declares {service} {command} in a newer capability schema; update zae” |
 | An addon that names a base | “zae: {service} is an addon and names a base of its own, which zae never calls; nothing was sent” |
 | A file or a secret with a default | “zae: {service} {command} declares a default for {input}, which zae fills only from this command line; nothing was sent” |

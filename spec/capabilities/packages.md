@@ -174,7 +174,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 22 | 0 | 14 | 8 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 16 | 8 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -754,6 +754,8 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
 | [R.C26](../portal/operations.md#changes) | The event bus's consumers and its live tail from the CLI | CLI | approved |
 | [R.C27](../portal/operations.md#changes) | The database page reads the catalog through katalog-manager | Server | approved |
+| [R.C28](../portal/operations.md#changes) | A platform service that doesn't answer is named so | CLI, Server | approved |
+| [R.C29](../portal/operations.md#changes) | Discovery keeps its last reading, and holds an app's key to a path | Server | approved |
 
 ## A restore at the first run, and backups off one machine
 
