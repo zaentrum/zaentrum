@@ -234,18 +234,25 @@ contribution that waits.
   title, what the addon is handed for it, whether it waits for approval and
   its switch; **approve** beside one that waits approves it.
   `zae portal contributions approve <addon>` approves every one of the
-  addon's that waits, after showing what each is handed. Either approves it
-  as the manifest declares it now, and names the `manifestSha256` the list
-  showed: where the addon was refreshed since, nothing is approved, `409`,
-  *what the addon adds to the apps changed since it was listed*: list it
-  again.
+  addon's that waits, after showing what each is handed, and says *nothing
+  waits for your approval* where nothing does. Either approves it as the
+  manifest declares it now, and names the `manifestSha256` the list showed
+  and the `waitingSha256` of what waited there: where the addon was
+  refreshed since, nothing is approved, `409`, *what the addon adds to the
+  apps changed since it was listed*; and where what waits is not what the
+  list showed, under the same manifest too, as when the addon was removed and
+  installed again or a chart addon upgraded and rolled back meanwhile,
+  nothing is approved either, `409`, *what waits for your approval changed
+  since it was listed*: list it again.
 - **Each contribution has a switch**, on once it is approved. Switched off,
   in the addon's row or with `zae portal contributions off <addon> <key>`, no
   app is answered it, approved or not, until it is switched on again
-  (`zae portal contributions on`). A refresh and an approval leave each
-  switch as it is; one the manifest no longer declares goes with its switch,
-  and one that is new is on. `zae portal contributions` lists every addon's
-  contributions: addon, key, where, title, approved or waiting, on or off.
+  (`zae portal contributions on`, which shows where it goes, its title and
+  what it is handed before it asks; both ask first). A refresh and an
+  approval leave each switch as it is; one the manifest no longer declares
+  goes with its switch, and one that is new is on.
+  `zae portal contributions` lists every addon's contributions: addon, key,
+  where, title, approved or waiting, on or off.
 - **A chart addon's registration approves nothing**, since its chart's plan
   holds no manifest to list: what it adds waits, and an upgrade that brings a
   new manifest is a refresh.
@@ -262,12 +269,15 @@ contribution that waits.
 
 Scripted, with an admin bearer: `GET /api/portal/contributions` lists every
 addon's contributions, and `GET /api/portal/addons/<key>/contributions` one
-addon's, with the `manifestSha256` they hold for, only what waits with
-`?waits=true`. `PATCH /api/portal/addons/<key>/contributions/<contribution>`
-with `{"on": false}` or `{"on": true}` switches one.
+addon's, with the `manifestSha256` they hold for and the `waitingSha256` of
+what of them waits, only what waits with `?waits=true`; each contribution
+carries its own `waitingSha256`.
+`PATCH /api/portal/addons/<key>/contributions/<contribution>` with
+`{"on": false}` or `{"on": true}` switches one.
 `POST /api/portal/addons/<key>/contributions/approve` with
-`{"manifestSha256": …}` approves what waits, and with `"key"` too that
-contribution alone.
+`{"manifestSha256": …, "waitingSha256": …}` approves what waits, and with
+`"key"` and that contribution's own `waitingSha256` that contribution alone;
+it answers in `approved` what it approved.
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
