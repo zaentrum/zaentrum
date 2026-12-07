@@ -308,10 +308,12 @@ Mail is **set up** when `host` and `from` are set. The operator then:
    `PORTAL_MAIL_FROM`, `PORTAL_MAIL_FROM_NAME`, `PORTAL_MAIL_ALERTS_TO`,
    `PORTAL_MAIL_USERNAME` from `user`, `PORTAL_MAIL_PASSWORD` from the Secret,
    and `PORTAL_MAIL_SECRET`, the Secret's name, so that portal-api can tell a
-   password that changed without reading any Secret) and the
+   password that changed without reading any Secret), and starts portal-api
+   again when one of them changes or the Secret named appears. The
    platform's public address (`PORTAL_PUBLIC_URL`), which the links in a mail
-   start with, and starts portal-api again when one of them changes or the
-   Secret named appears;
+   start with and the issuer of an addon's pass names
+   ([chino, chapter 19](../chino/addons.md#1942-the-pass)), is given always,
+   mail or not;
 2. with the bundled identity provider, has the realm job write the server,
    the port, the encryption, the sender, the user and the password into the
    realm's mail settings, and switch the realm's password reset on; without
