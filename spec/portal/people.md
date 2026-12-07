@@ -479,18 +479,30 @@ or the hash. It deletes them with the account.
 | `DELETE /api/v1/admin/accounts/{sub}/lock` | an admin | clears the code; 204, also when there was none |
 
 - **Wrong tries.** A wrong `code` to the check, and a wrong `current`, answer
-  403 `wrong_code` with `triesLeft`. chino-api counts them by account and
-  device. After 5 wrong tries it answers 429 `locked` with `retryAfterSeconds`
-  and a `Retry-After` header for 15 minutes, whatever is sent; then the
-  count starts again. A right code sets the count to nothing.
+  403 `wrong_code` with `values.triesLeft`, 4 to 1. chino-api counts them by
+  account and device, and by account: the fifth wrong try on one device, or
+  the tenth on any of the account's devices within 15 minutes, answers 429
+  `locked` with `values.retryAfterSeconds` and a `Retry-After` header, and no
+  try is taken on that device, or on any of the account's, for 15 minutes,
+  whatever is sent; the later of the two ends counts. So a code can't be
+  guessed by naming new devices. A count ends with a right code, when the
+  code is set, changed or cleared (every count of the account), and 15
+  minutes after its last wrong try.
+- **A change without the current code** where one is set, and without a
+  fresh sign-in, answers 403 `current_needed`, and isn't a try. A `current`
+  that is sent is checked, and a wrong one is a try, a fresh sign-in or not.
+- **The bearer** comes in the `Authorization` header alone: these routes
+  refuse one in the address, 401.
 - **The device** is the app's installation id: 16 random bytes in hex, which
   an app makes at its first start and keeps with its own data.
 - **A code that is no code**, anything but 4 to 8 digits, answers 400
   `code_form`.
 - **A fresh sign-in stands in for the code.** A bearer whose sign-in, its
   `auth_time`, is at most 5 minutes old may set or remove the code without
-  `current`. So a person who forgot the code signs in again with their
-  password and chooses a new one. ADR-0018 asks for a trial of this before
+  `current`, while tries are stopped too, and the counts end with it. An
+  `auth_time` up to 60 seconds ahead of the server's clock counts as now, one
+  further ahead as not fresh. So a person who forgot the code signs in again
+  with their password and chooses a new one. ADR-0018 asks for a trial of this before
   16.C21 offers it.
 - **Without a database** chino-api answers these routes 503, and
   `lock.set` is false.
@@ -858,8 +870,9 @@ What the servers answer, and what each answer means to a client:
 | Answer | From | Means |
 |---|---|---|
 | 400 `code_form` | chino-api, the lock | the code is not 4 to 8 digits |
-| 403 `wrong_code`, with `triesLeft` | chino-api, the lock | a wrong code |
-| 429 `locked`, with `retryAfterSeconds` | chino-api, the lock | 5 wrong tries: no try is taken for 15 minutes |
+| 403 `wrong_code`, with `values.triesLeft` | chino-api, the lock | a wrong code, tries 1 to 4 |
+| 403 `current_needed` | chino-api, the lock | a change without the current code where one is set, and without a fresh sign-in; not a try |
+| 429 `locked`, with `values.retryAfterSeconds` | chino-api, the lock | the fifth wrong try on a device, or the tenth on the account's devices within 15 minutes: no try is taken for 15 minutes |
 | 409 `no_code` | chino-api, the check | the account has no code: it is chosen without one |
 | 404 | chino-api, opening a session | the title is not one the person may see |
 | 403 `downloads_off` | chino-api, opening a session | downloads are switched off for the account |
