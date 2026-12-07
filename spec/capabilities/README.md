@@ -129,8 +129,18 @@ model, each reference, change and id resolved, written by the same program.
 - a capability nothing serves is named by no change and no expectation;
 - a capability is not built, no numbered change names it, and
   [scope.csv](./scope.csv) has no row for it;
+- a capability is `built` or `partial` on one face of its kind and `no` on
+  another, the viewer apps one kind and the portal, the catalog console and the
+  CLI the other, none of its numbered changes names that face in its Where, and
+  scope.csv has no row for it
+  ([ADR-0025](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md));
+- an admin's capability that the portal or the catalog console has, `built`,
+  `partial` or `no`, is `—` on the CLI, and scope.csv has no row for it;
 - a value is none of those the model allows;
 - a table on these pages is not what the data says.
+
+Where a face lacks what another of its kind has, the report names the
+capability, the face that has it and the face that lacks it.
 
 ## The state of the model
 

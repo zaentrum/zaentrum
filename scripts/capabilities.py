@@ -57,6 +57,11 @@ It checks, and fails on the first kind of problem it finds in each row:
     exists, and every capability nothing serves is named by a change or an expectation;
   - every capability that is not built is named by a numbered change or has a row of
     scope.csv that says what becomes of it, so nothing is left without an answer;
+  - no face lacks what another of its kind has (ADR-0025): a capability built or partial
+    on one viewer app, or on one of the portal, the catalog console and the CLI, and no on
+    another of them, has a numbered change that names that face in its Where, or a row of
+    scope.csv; and so has an admin's capability that the portal or the catalog console has
+    (built, partial or no) and the CLI's —;
   - every numbered change that is not withdrawn is in exactly one work package, and no
     package waits for itself;
   - every limit names its components, and where the documentation or a decision
@@ -92,6 +97,12 @@ DOCS = os.path.join(ROOT, 'docs')
 APPS = [('web', 'Web'), ('phone', 'Phone'), ('androidtv', 'Android TV'), ('samsung', 'Samsung TV')]
 FACES = [('portal', 'Portal'), ('catalog', 'Catalog console'), ('cli', 'CLI'), ('resource', 'Resource')]
 STATUS = ['built', 'partial', 'no', '—', '?']
+# the faces of one kind offer the same capabilities (ADR-0025): the viewer apps, and the admin's faces
+KINDS = [['web', 'phone', 'androidtv', 'samsung'], ['portal', 'catalog', 'cli']]
+# how the Where of a numbered change names each face of a kind
+WHERE_NAMES = {'web': {'Web'}, 'phone': {'Phone app', 'Phone app (Android)', 'Phone app (iOS)'},
+               'androidtv': {'Android TV'}, 'samsung': {'Samsung TV'}, 'portal': {'Portal'},
+               'catalog': {'Catalog console'}, 'cli': {'CLI'}}
 WHO = ['person', 'admin', 'operator', 'addon', 'system']
 PARTS = [('chino', 'chino', 'chino.md'), ('portal', 'the portal', 'portal.md'),
          ('catalog', 'the catalog and the pipeline', 'catalog.md'),
@@ -510,6 +521,48 @@ def becomes(c, scope, changes):
     if live_changes(c, changes):
         return 'change'
     return row['scope'] if row else 'undecided'
+
+
+# ------------------------------------------------------------- what a face lacks
+def named_faces(c, rows):
+    """the faces the Where of a capability's numbered changes names, of those not withdrawn"""
+    out = set()
+    for n in split(c['changes']):
+        if n in rows and rows[n]['status'] != 'withdrawn':
+            where = {x.strip() for x in re.split(r'[,;]', rows[n]['apps'])}
+            out |= {f for f, names in WHERE_NAMES.items() if where & names}
+    return out
+
+
+def faces_list(fs, c):
+    """'Android TV (built)', 'Web (built) and Phone (partial)', ..."""
+    label = dict(APPS + FACES)
+    named = [f'{label[f]} ({c[f]})' for f in fs]
+    return named[0] if len(named) == 1 else ', '.join(named[:-1]) + ' and ' + named[-1]
+
+
+def check_parity(caps, scope, rows):
+    """ADR-0025, part 5: where a face lacks what another of its kind has. A capability built
+    or partial on one face of its kind and no on another fails, unless one of its numbered
+    changes names that face in its Where or scope.csv has a row for it; and so does an admin's
+    capability that the portal or the catalog console has (built, partial or no) and the
+    CLI's —, without a row. rows is change_rows()"""
+    label = dict(APPS + FACES)
+    for c in caps:
+        if c['key'] in scope:
+            continue
+        w = f'capabilities.csv {c["key"]}'
+        named = named_faces(c, rows)
+        for kind in KINDS:
+            has = [f for f in kind if c[f] in ('built', 'partial')]
+            for f in kind:
+                if has and c[f] == 'no' and f not in named:
+                    problem(w, f'{faces_list(has, c)} {"has" if len(has) == 1 else "have"} it and {label[f]} lacks it (no): '
+                               f'none of its numbered changes names {label[f]} and scope.csv has no row for it')
+        has = [f for f in ('portal', 'catalog') if c[f] in ('built', 'partial', 'no')]
+        if c['who'] == 'admin' and has and c['cli'] == '—':
+            problem(w, f'{faces_list(has, c)} {"has" if len(has) == 1 else "have"} it and CLI lacks it (—), '
+                       "an admin's capability: scope.csv has no row for it")
 
 
 # ------------------------------------------------------------- the order of the work
@@ -1869,6 +1922,7 @@ def main():
     arch.check({c['key'] for c in caps})
     check_expectations(expectations, caps, arch.comp, arch.adrs, goal_keys)
     scope = check_scope(read('scope.csv', SCOPE_COLS), caps, arch.comp, changes)
+    check_parity(caps, scope, change_rows())
     for e in expectations:
         for k in split(e['components']):
             if k in arch.comp and COMP_THERE.get(arch.comp[k]['status']) != 'built' and k not in scope:
