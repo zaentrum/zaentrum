@@ -1037,7 +1037,9 @@ since the check is refused, nothing is approved, and zae exits `1`; `--yes`
 approves them only with `--approve-contributions`,
 and without it the addon is installed, its contributions wait, and zae says
 which. `zae addon refresh` approves nothing: what is new, moved or handed more
-waits ([what an admin approves](./installing.md#what-an-admin-approves)). A
+waits until an admin approves it, in settings or with
+`zae portal contributions approve <addon>`
+([what an admin approves](./installing.md#what-an-admin-approves)). A
 chart's plan holds no manifest, so `--approve-contributions` with a chart is a
 usage error, and a chart addon's contributions wait once it is registered.
 

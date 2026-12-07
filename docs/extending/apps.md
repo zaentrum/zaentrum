@@ -3,6 +3,7 @@
 > 🔶 **Design ahead of the code, in part.** portal-api reads and checks the
 > section at install ([what an install checks](#what-an-install-checks)),
 > from the first release after `v0.6.5`, and an admin approves what it adds
+> and switches each contribution
 > ([what an admin approves](./installing.md#what-an-admin-approves)), in no
 > release yet; the rest of this page is not built.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
@@ -154,7 +155,8 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   approves them, as the check read them. A refresh that moves one to another
   slot, hands it more, answers it to more people than its `role` did, or adds
   one leaves that one waiting for an admin, and no app is answered it until
-  then; what was approved stays
+  then; what was approved stays. Each contribution has a switch, on once it
+  is approved: an admin may switch one off, and then no app is answered it
   ([what an admin approves](./installing.md#what-an-admin-approves)).
 
 ## What your addon does
@@ -191,7 +193,7 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
 | The decision ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) and the specification ([chapter 19](../../spec/chino/addons.md)) | ✅ written |
 | The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | 🔶 built in portal-api (19.C1); from the first release after `v0.6.5` |
 | What an addon adds listed at install and approved there, waiting where a refresh asks for more | 🔶 built in portal-api, the portal and `zae` (19.C2); in no release yet |
-| A switch for each contribution, and approving what waits | 🔶 next, in portal-api, the portal and `zae` (19.C3) |
+| A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
 | The routes for the apps, and the pass | 🔶 next, in portal-api (19.C4 to 19.C6) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |

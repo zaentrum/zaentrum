@@ -229,18 +229,45 @@ contribution that waits.
   narrowed to `admin` — stays approved, and what was approved of it is kept
   as it was approved. One the manifest no longer declares goes. A refresh with `approveContributions`
   approves them all, as an install does.
+- **What waits is approved later**, in settings → **addons** or with `zae`.
+  An addon's row there lists each contribution with where it goes, its
+  title, what the addon is handed for it, whether it waits for approval and
+  its switch; **approve** beside one that waits approves it.
+  `zae portal contributions approve <addon>` approves every one of the
+  addon's that waits, after showing what each is handed. Either approves it
+  as the manifest declares it now, and names the `manifestSha256` the list
+  showed: where the addon was refreshed since, nothing is approved, `409`,
+  *what the addon adds to the apps changed since it was listed*: list it
+  again.
+- **Each contribution has a switch**, on once it is approved. Switched off,
+  in the addon's row or with `zae portal contributions off <addon> <key>`, no
+  app is answered it, approved or not, until it is switched on again
+  (`zae portal contributions on`). A refresh and an approval leave each
+  switch as it is; one the manifest no longer declares goes with its switch,
+  and one that is new is on. `zae portal contributions` lists every addon's
+  contributions: addon, key, where, title, approved or waiting, on or off.
 - **A chart addon's registration approves nothing**, since its chart's plan
   holds no manifest to list: what it adds waits, and an upgrade that brings a
   new manifest is a refresh.
 - **A refresh that is refused**, because its section breaks a rule, writes
   nothing: what was approved stays.
 - **What is kept** is each contribution's slot, what it is handed, its role,
-  whether it is approved, and the slot, handover and role an admin approved;
-  one with no role approved counts as nothing approved. No content. It is kept
+  whether it is approved, the slot, handover and role an admin approved, and
+  its switch; one with no role approved counts as nothing approved. No
+  content. Removing the addon removes them all. It is kept
   for the manifest it was decided for: where an older portal-api, in a rolling
   update or after a rollback, changed the manifest since, it is decided again
   for the manifest kept, by the rule of a refresh, when it is read and at the
   next start.
+
+Scripted, with an admin bearer: `GET /api/portal/contributions` lists every
+addon's contributions, and `GET /api/portal/addons/<key>/contributions` one
+addon's, with the `manifestSha256` they hold for, only what waits with
+`?waits=true`. `PATCH /api/portal/addons/<key>/contributions/<contribution>`
+with `{"on": false}` or `{"on": true}` switches one.
+`POST /api/portal/addons/<key>/contributions/approve` with
+`{"manifestSha256": …}` approves what waits, and with `"key"` too that
+contribution alone.
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
