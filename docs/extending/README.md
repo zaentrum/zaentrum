@@ -67,7 +67,7 @@ ahead of the shipped platform, it is marked, not asserted:
 | Slots rendered in product apps | 🔶 one slot today (`search.empty`) — see [slots](./slots.md) |
 | Contributions to the apps: a search group, sections, pages, actions ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) | 🔶 decided and specified, not built — see [extending the apps](./apps.md) |
 | Notices: posting, reading, limits, retention, gone with the person and the addon; the portal's bell; chino-api's `/api/v1/notices` | ✅ shipped — see [notices](./notices.md) |
-| Notices shown in chino on the web, TVs and phones | 🔶 next — see [notices](./notices.md#reading-notices--what-a-client-does) |
+| Notices shown in chino on the web, TVs and phones | ✅ shipped — the bell in every app, see [notices](./notices.md#reading-notices--what-a-client-does) |
 | Portal-hosted console via runtime federation | ✅ shipped |
 | Neutral catalog ingest | ✅ shipped |
 | Ingest by identity, holdings by identity, identities on items and item events ([ADR-0012](../adr/0012-catalog-identity-for-addons.md)) | 🔶 on `edge`, in the next release — see [ingest](./ingest.md#by-identity) and [holdings](./holdings.md) |
