@@ -692,7 +692,11 @@ check that started it: “{part} is not watched now: the platform's operator is
 older than this check.” A part that is ready again ends its alert whatever is
 known of the operator, as readiness is a fact every operator writes. The mail
 page and the alert mail name the same people: the admins whose accounts are
-enabled and whose addresses are real, and the further addresses.
+enabled and whose addresses are real, and the further addresses. Where the
+volumes of two active alerts come to report one disk, they become one alert:
+the one of the volume first in order stays, and the other ends with “{volumes}
+are on one disk with {other volumes}; one alert watches it now.” and sends no
+end mail, as the disk is still full.
 
 A rollout that has given up is raised whatever started it, an update or a
 restart, and names the parts whose rollout has given up (`stalled`). Under an
