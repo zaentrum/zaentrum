@@ -346,6 +346,13 @@ What a store's data-safety form asks, as the apps are built today:
   can leave out. The Android phone app's own report of a playback failure
   includes a screenshot of the app. Reports go to the tracker the server's
   operators chose, and stay there when the account is deleted.
+- On a server with an addon that adds to the apps — a group in search, a
+  section on a title's page — what a slot hands over goes on to that addon,
+  from the server: the words typed in search, the title a person has open,
+  and who the person is, their subject and their role
+  ([extending the apps](./extending/apps.md)). An admin of that server
+  approved it when they installed the addon. Nothing goes to an addon on a
+  server without one, and an account with a rating cap sends none.
 - Offline titles on Android stay in the app's own storage; nothing of the
   Android apps goes into a device backup.
 - The phone and Android TV apps fetch an avatar from an outside avatar service

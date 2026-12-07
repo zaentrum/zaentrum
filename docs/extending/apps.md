@@ -5,8 +5,9 @@
 > from the first release after `v0.6.5`, and an admin approves what it adds
 > and switches each contribution
 > ([what an admin approves](./installing.md#what-an-admin-approves)), and
-> portal-api signs [the pass](#the-pass) and publishes its keys, in no
-> release yet; the rest of this page is not built.
+> portal-api signs [the pass](#the-pass) and serves the apps what it adds
+> ([what portal-api serves](#what-portal-api-serves)), in no release yet; no
+> app draws it yet.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
 > decided and what the specification sets out
 > ([addons in the apps](../../spec/chino/addons.md)), so that an addon's
@@ -160,6 +161,42 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   is approved: an admin may switch one off, and then no app is answered it
   ([what an admin approves](./installing.md#what-an-admin-approves)).
 
+## What portal-api serves
+
+An app names one of your contributions and sends typed values; portal-api
+makes your declared read or action, and answers the app the template's
+fields. Your answer never reaches an app as it is.
+
+- **To whom.** A signed-in person, and nobody else: what is approved and on,
+  of an addon installed and switched on; a contribution whose `role` is
+  `admin` to an admin alone. An account with a rating cap is answered none of
+  it: the catalog can't rate your titles. Of all addons, an app shows two
+  groups in search, three sections on a title's page and four pages, those of
+  the addons installed first.
+- **What your API is called with.** Only what a contribution declares: its
+  `read`, a row's `read`, an action's `call`, a picture under `pictures`,
+  each with the values the contribution declares, held to their `type` and
+  their `values`, and a [pass](#the-pass). For a section on a title's page,
+  portal-api reads the title at the catalog with the person's own token, and
+  hands you its kind and its identities; a title that lacks one your section
+  takes is not asked for.
+- **The bounds.** A read has 5 seconds, 3 for a group in search; an action
+  10. An answer is 256 KiB at the most. A person calls your addon 60 times
+  and runs 10 actions a minute at the most. Two of your contributions that
+  name the same read with the same values are one call: portal-api keeps a
+  read's answer for ten seconds, for the person it was made for.
+- **Your answer** is mapped as `show` says. Every value is plain text, cut
+  to its field's limit with “…”; a list holds 20 cards, a page's list 50
+  rows. An answer that is no JSON, larger than the bound, a failure, or a
+  list where `show` takes one and it is none, is your addon failing: the app
+  leaves the group, the section or the row out.
+- **An action** your API refuses with a 4xx is “refused” in the app; any
+  other failure is “didn't answer”.
+- **A picture** is a path under `pictures`; the app is given an address of
+  portal-api's own for it, which holds for 24 hours, and portal-api fetches
+  it from you with a pass: a JPEG, PNG or WebP of 2 MiB at the most. One you
+  name on another host is left out.
+
 ## What your addon does
 
 - **Serve the reads you declare**: GET routes that answer JSON, within a few
@@ -248,7 +285,8 @@ addon the person's token as before ([identity](./identity.md)).
 | What an addon adds listed at install and approved there, waiting where a refresh asks for more | 🔶 built in portal-api, the portal and `zae` (19.C2); in no release yet |
 | A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
 | The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | 🔶 built in portal-api, the operator and the sample addon (19.C5); in no release yet |
-| The routes for the apps | 🔶 next, in portal-api (19.C4, 19.C6) |
+| The routes for the apps: the list, the content, actions and pictures; `features.extensions` | 🔶 built in portal-api and chino-api (19.C4); in no release yet |
+| A notification that names a page | 🔶 next, in portal-api (19.C6) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |
