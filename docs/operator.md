@@ -229,6 +229,22 @@ says how the hosts are served.
 |---|---|---|---|
 | `secrets.external` | bool | `false` | `true` → the platform's Secrets are pre-created (e.g. by CI) and left alone: the operator makes, reads and reports none of them. `false` → the operator generates each Secret the platform needs once, from `crypto/rand`, owns it and never rotates it — `zaentrum-db`, `zaentrum-stream-signing` and, with bundled identity, `zaentrum-keycloak`, `zaentrum-keycloak-admin` (the first administrator's one-time password among them) and `zaentrum-demo-user`. |
 
+### Bug reports: the Secret `zaentrum-feedback`
+
+An optional Secret you make in the platform's namespace; the operator never makes it, and
+without it the apps offer no bug reports and nothing fails. It names the tracker reports go
+into, by its `kind`, and the operator passes its keys on to chino-api, each optional:
+
+| `kind` | Keys | Reports become |
+|---|---|---|
+| `openproject`, or no `kind` | `url`, `token`, `project-id`, `bug-type-id` | work packages of that type in that OpenProject project |
+| `gitlab` | `url`, `project` (path or numeric id), `token` (a project access token) | issues in that GitLab project, which should be private |
+
+A `kind` that is neither, or a key its kind needs left out, takes no reports, and chino-api's
+log says why. chino-api reads the Secret when it starts: after you create or change it, run
+`kubectl -n zaentrum rollout restart deploy/chino-api`. What a report holds, and an example:
+[self-hosting](./self-hosting.md#bug-reports-from-the-apps-optional).
+
 ### `spec.databases`
 
 | Field | Type | Default | Meaning |

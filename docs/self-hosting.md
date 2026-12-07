@@ -516,21 +516,44 @@ transcode/package pipeline for adaptive streaming.
 
 ## Bug reports from the apps (optional)
 
-The apps can file bug reports, by hand and when playback fails, into an OpenProject project.
-Create Secret `zaentrum-feedback` with all four keys — `url`, `token`, `project-id`,
-`bug-type-id` ([operator.md](./operator.md)) — and restart `chino-api`. Without it the apps
-offer no reports.
+The apps can file bug reports, by hand and when playback fails, into an OpenProject project or
+a GitLab project. Create Secret `zaentrum-feedback` for one of the two
+([operator.md](./operator.md#bug-reports-the-secret-zaentrum-feedback)) and restart
+`chino-api`. Without it the apps offer no reports.
 
-- **The tracker's user.** The token belongs to a user of its own, a member of the project with
-  a role that may add work packages, comment and attach files. That user is the author of
+- **OpenProject:** `kind` `openproject`, or no `kind`, and all four keys `url`, `token`,
+  `project-id`, `bug-type-id`. The token belongs to a user of its own, a member of the project
+  with a role that may add work packages, comment and attach files. That user is the author of
   every report.
-- **A report** is one work package: the subject `[web|mobile|tv][manual|error|crash|player]`
+- **GitLab:** `kind` `gitlab`, and `url` (the GitLab's address), `project` (the project's
+  path, or its numeric id) and `token`, a project access token of that project with the role
+  Reporter and the scope `api`: it may open issues, comment and upload files in that project,
+  and reaches nothing outside it. Its bot user is the author of every report. Keep the project
+  private, as a report names an account and a device.
+
+```bash
+kubectl -n zaentrum create secret generic zaentrum-feedback \
+  --from-literal=kind=gitlab \
+  --from-literal=url=https://gitlab.example.org \
+  --from-literal=project=group/reports \
+  --from-literal=token=<the project access token>
+kubectl -n zaentrum rollout restart deploy/chino-api
+```
+
+A `kind` that is neither, or a Secret without a key its kind needs, takes no reports, as no
+Secret does, and `chino-api`'s log says why when it starts, naming the keys and never their
+values.
+
+- **A report** is one work package, or one issue: the subject `[web|mobile|tv][manual|error|crash|player]`
   and the report's title or first line, then the account's username, a table of app and device
   details, the text (fenced for an automatic report) and any screenshot, with credentials
-  redacted.
+  redacted. In GitLab the screenshot is uploaded to the project and shown in the issue's text,
+  and the issue has the labels `report`, the app (`web`, `mobile` or `tv`) and the way it came
+  (`manual`, `error`, `crash` or `player`); GitLab makes a label the project doesn't have yet.
+  A screenshot the tracker doesn't take is left out, and the report is filed without it.
 - **The same failure again.** An automatic report of a failure seen within the last 14 days
-  adds a *Recurred* comment (reporter, app version, count) to its work package instead of a
-  new one; if that work package was deleted, a new one opens.
+  adds a *Recurred* comment (reporter, app version, count) to its work package or issue instead
+  of a new one; if that work package or issue was deleted, a new one opens.
 - **Limits.** A person may file 5 reports in 10 minutes, counted per `chino-api` replica and
   reset when it restarts; each app files at most 3 by itself in a session.
 
