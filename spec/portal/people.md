@@ -373,7 +373,10 @@ Beside them, each of the five clients carries the time of the sign-in,
 from the sign-in's session, not from when a token was made: so a renewed
 token keeps the time of the sign-in it renews, and the account lock's fresh
 sign-in (section What chino-api keeps and checks) reads it. It is in the
-access, ID and introspection tokens.
+access and introspection tokens and not in the ID token: a web app's sign-in
+library compares a renewed ID token's time of the sign-in with the first one's
+and refuses the renewal where it moved, which a fresh sign-in in another app of
+the same browser does.
 
 With an outside identity provider the admin maps the same five claims there,
 with the same names and types, for the people to be limited, and `auth_time`
