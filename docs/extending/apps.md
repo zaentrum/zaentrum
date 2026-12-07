@@ -117,7 +117,7 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
     `/www.elsewhere/x`.
   - `pictures` with a query or a brace, as they are one path under which
     every picture lies, and a picture written out with no placeholder that
-    breaks the rule of a path.
+    breaks the rule of a path or lies outside `pictures`.
   - An `icon` that is no name of the portal's palette: a word of lowercase
     letters, digits and hyphens.
   - A badge's tone other than neutral, blue, green or amber, and a status's
@@ -132,11 +132,13 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   not kept, and changing only that offers no refresh.
 - **Every text is plain text.** Markup in it is drawn as the characters it
   is written in. A control character, a bidirectional formatting character,
-  a character that shows nothing, such as a space of no width or a soft
-  hyphen, a line or paragraph separator, and an address are refused. The
-  apps' own words and an address are looked for in the text as it reads: a
-  full-width letter as its plain one. A letter of another script that only
-  looks like a Latin one is not.
+  a line or paragraph separator, and an address are refused. A character
+  that shows nothing by itself — a joiner in Persian, a soft hyphen, an
+  emoji's selector or joiner — is the text's own and kept as written; the
+  apps' own words, an address and a title of nothing are looked for in the
+  text as it reads, without such characters and with a full-width letter as
+  its plain one. A letter of another script that only looks like a Latin one
+  is not.
 - **A descriptor of version 1** declares no section: one it carries is not
   read, and the addon is installed as before.
 - **An older platform** ignores the section, and installs the addon as it
