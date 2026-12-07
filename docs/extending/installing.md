@@ -38,7 +38,7 @@ sequenceDiagram
     Admin->>Settings: addons → address http://my-addon → install
     Settings->>API: POST /api/portal/addons {proxyUrl}
     API->>Addon: GET /.well-known/zaentrum-capability.json
-    Addon-->>API: manifest (commands, checks, topics, ui, components, setup)
+    Addon-->>API: manifest (commands, checks, topics, ui, components, setup, extends)
     API->>API: validate · check ownership
     API->>API: create app, tiles, slot rows, addon + components — one transaction
     API-->>Settings: what was created
@@ -146,6 +146,7 @@ What the platform creates from the manifest:
 | `ui.slots[]` | One [slot row](./slots.md) per entry, keyed `<service>.<key>`, `addon = service` | the `addon` column |
 | `components[]` | An **addon record** — address, version, the manifest it was installed from — and one row per component: name, workload, role, summary. Without `components`, one implicit primary at the address | the app key |
 | `setup` | Nothing but the declaration, kept with the manifest. The checklist is read live from the addon | |
+| `extends.chino` | Nothing in the apps yet: the section, held to the [rules of schema 1](./apps.md#what-an-install-checks), is kept with the manifest as schema 1 reads it. One of a schema the platform doesn't know is set aside, and **check** says so | |
 | `commands[]`, `checks[]` | Nothing to create — registering the app is what puts the addon on the [CLI discovery](./cli.md) list | |
 
 All of it is written in **one transaction**: an install that fails leaves
@@ -169,7 +170,7 @@ curl -X POST https://<instance>/api/portal/addons \
 curl -X POST https://<instance>/api/portal/addons \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"proxyUrl":"http://my-addon"}'
-# {"key":"my-addon","app":{…},"space":null,"tiles":1,"slots":1,"commands":2,"checks":1,
+# {"key":"my-addon","app":{…},"space":null,"tiles":1,"slots":1,"commands":2,"checks":1,"contributions":0,
 #  "version":"0.4.0","components":[{"name":"my-addon","workload":"my-addon","role":"primary",
 #  "summary":"","phase":"ready","ready":1,"desired":1,"restarts":0,"reason":""}],
 #  "setup":null,"refresh":false,"adopt":false,"previousAddress":"","dryRun":false}
@@ -181,6 +182,10 @@ call is made from inside the cluster rather than through the public route, and
 `replaceAddress` confirms moving an installed addon to a new address (see
 below). A check answers with `previousAddress` when the install would move the
 addon, and `adopt` when it records an app from an earlier install as the addon.
+`contributions` is how many contributions to the apps the manifest's
+[section](./apps.md#what-an-install-checks) adds; where the platform sets
+that section aside, `contributionsNote` says so: *This platform doesn't know
+what this addon adds to the apps: nothing is added.*
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
@@ -192,7 +197,9 @@ refused with `422`.
 ### What install refuses
 
 Beyond a manifest that breaks the [component and setup
-rules](./cli.md#components-and-setup), install answers `409` when the addon
+rules](./cli.md#components-and-setup), or whose section for the apps breaks a
+[rule of schema 1](./apps.md#what-an-install-checks), which it refuses with
+`422` and the reason, install answers `409` when the addon
 would take something it does not own. **check** shows the same, except where a
 case below says otherwise:
 

@@ -1,11 +1,13 @@
 # Extending the apps — a search group, sections, pages
 
-> 🔶 **Design ahead of the code.** Nothing on this page is built. It says
-> what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md) decided and
-> what the specification sets out
+> 🔶 **Design ahead of the code, in part.** portal-api reads and checks the
+> section at install ([what an install checks](#what-an-install-checks)),
+> from the first release after `v0.6.5`; the rest of this page is not built.
+> It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
+> decided and what the specification sets out
 > ([addons in the apps](../../spec/chino/addons.md)), so that an addon's
-> author knows what is coming. Until portal-api and the web have it, an addon
-> shows in the apps as a [slot's button](./slots.md) and in the
+> author knows what is coming. Until portal-api and the web serve and draw
+> it, an addon shows in the apps as a [slot's button](./slots.md) and in the
 > [bell](./notices.md), and nowhere else.
 
 An addon can add to the apps people watch in: a group of its own results in
@@ -75,6 +77,42 @@ fields, so a route you already serve often needs no change.
 [The specification](../../spec/chino/addons.md#193-what-an-addon-declares)
 has every field, the rules a section is held to and its limits.
 
+## What an install checks
+
+portal-api reads the section when an admin installs the addon, at every
+refresh, and when a [chart addon](./charts.md) is registered. It holds it to
+every rule and limit of
+[schema 1](../../spec/chino/addons.md#1935-the-rules-and-the-limits), and an
+install whose section breaks one is refused, `422`, with the reason: the
+contribution, the field and what it breaks. Nothing is written.
+
+```
+the addon's manifest is invalid: extends.chino: the contribution "find" takes the value "q" from "title.id", which the slot search.group doesn't hand over: it hands over search.words
+```
+
+- **What else is refused.** An action with no label, and a group, a section
+  or a page with no title, which a screen reader names it by. A `role` other
+  than `user` or `admin`, a value's `in` other than `path` or `query`, and
+  its `type` other than `string` or `int`: they decide who is answered and
+  what is sent. A field of another kind than schema 1 gives it, such as a
+  `title` that is a list.
+- **A section of a schema the platform doesn't know** is set aside: the
+  install goes through without it, and its check says *This platform doesn't
+  know what this addon adds to the apps: nothing is added.* A refresh on a
+  platform that knows the schema reads it, and holds it to the rules then.
+- **What is kept** is the section as schema 1 reads it, with the addon's
+  manifest. A field schema 1 doesn't declare, or one of another template, is
+  not kept, and changing only that offers no refresh.
+- **Every text is plain text.** Markup in it is drawn as the characters it
+  is written in; a control character, a bidirectional formatting character
+  and an address are refused.
+- **A descriptor of version 1** declares no section: one it carries is not
+  read, and the addon is installed as before.
+- **An older platform** ignores the section, and installs the addon as it
+  did.
+- **`zae` is never given the section**: the discovery document holds none of
+  it, in either version.
+
 ## What your addon does
 
 - **Serve the reads you declare**: GET routes that answer JSON, within a few
@@ -107,7 +145,8 @@ has every field, the rules a section is held to and its limits.
 | Capability | Status |
 |---|---|
 | The decision ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) and the specification ([chapter 19](../../spec/chino/addons.md)) | ✅ written |
-| The `extends` section read, checked and approved at install | 🔶 next, in portal-api (19.C1 to 19.C3) |
+| The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | 🔶 built in portal-api (19.C1); from the first release after `v0.6.5` |
+| What an addon adds approved at install, and a switch for each contribution | 🔶 next, in portal-api, the portal and `zae` (19.C2, 19.C3) |
 | The routes for the apps, and the pass | 🔶 next, in portal-api (19.C4 to 19.C6) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |

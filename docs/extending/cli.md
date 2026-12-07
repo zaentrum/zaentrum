@@ -299,6 +299,7 @@ what changes for an addon a release ahead.
 | `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | How long one call may take: a number of seconds, or a text such as `"90s"`; 10 minutes at most, 60 seconds where it says none. For an answer that is a file, how long it may go without a byte |
 | `checks[]` | `name` and `path`, as in version 1; and `role`, who may run one — [below](#declared-checks) |
+| `extends` | What an addon adds to the apps people watch in — [extending the apps](./apps.md). portal-api reads it at install; the discovery document holds none of it, and `zae` is never given it |
 
 A **read** — in `plan`, `wait` and a check — is a call that changes nothing: a
 `path` that is a GET at the service, its placeholders filled from the
