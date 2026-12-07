@@ -28,7 +28,7 @@ everything on this page.
 | **[Extras](./extras.md)** | "This file is a title's trailer" — or its teaser, featurette or deleted scene, packaged and played from the server beside the title | `POST /api/extras` on katalog-manager |
 | **[Event bus](./events.md)** | React to pipeline stages; publish your own domain events | Kafka topics under the tenant prefix |
 | **[Identity](./identity.md)** | A service account for calling platform APIs (ingest, events, notices) — not needed to install | OIDC client-credentials + the addon role |
-| **[CLI capability](./cli.md)** | Commands and checks in the [`zae`](https://github.com/zaentrum/zae) CLI on any instance running the addon | A descriptor at `/.well-known/zaentrum-capability.json` |
+| **[CLI capability](./cli.md)** | Commands and checks in the [`zae`](https://github.com/zaentrum/zae) CLI on any instance running the addon | A descriptor at `/.well-known/zaentrum-capability-v2.json` (version 2) or `/.well-known/zaentrum-capability.json` (version 1), or both: [where each is read](./cli.md#where-it-is-served-and-from-which-release) |
 | **[Configuration](./configuration.md)** | Settings the addon owns and edits in its console, with a setup checklist in settings → addons that links there | `components` and `setup` in the descriptor, plus a status endpoint |
 | **[Addon charts](./charts.md)** | The platform deploys the addon itself: a plan to confirm, an install form from the chart's schema, removal that deletes what it created | A Helm chart with `zaentrum.io` annotations and `values.schema.json`, installed through one `ZaentrumAddon` resource |
 
