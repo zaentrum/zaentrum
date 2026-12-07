@@ -81,8 +81,8 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | Look through the addons there are, and install one from the list | admin | — | — | — | — | no | no | — | — |
 | Build an addon on interfaces that say their version and how they change | addon | — | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 | Add a search group, sections, pages and actions to the apps, from the manifest | addon | no | no | no | no | — | — | — | [19.3](../chino/addons.md#193-what-an-addon-declares), [apps](../../docs/extending/apps.md) |
-| See what an addon adds to the apps and is handed, and approve it | admin | — | — | — | — | no | no | — | [19.4.3](../chino/addons.md#1943-approval) |
-| Switch off one thing an addon adds to the apps | admin | — | — | — | — | no | no | — | [19.4.4](../chino/addons.md#1944-the-switches) |
+| See what an addon adds to the apps and is handed, and approve it | admin | — | — | — | — | built | built | — | [19.4.3](../chino/addons.md#1943-approval) |
+| Switch off one thing an addon adds to the apps | admin | — | — | — | — | built | built | — | [19.4.4](../chino/addons.md#1944-the-switches) |
 | Know whom a call for a contribution is for, by a pass the platform signs | addon | — | — | — | — | — | — | — | [19.4.2](../chino/addons.md#1942-the-pass) |
 | Run code of its own inside the apps | addon | no | no | no | no | — | — | — | [0026 addons extend the viewer apps](../../docs/adr/0026-addons-extend-the-viewer-apps.md) |
 | Show a web page of its own inside an app | addon | no | no | no | no | — | — | — | [0026 addons extend the viewer apps](../../docs/adr/0026-addons-extend-the-viewer-apps.md) |
@@ -100,8 +100,8 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - Look through the addons there are, and install one from the list: an addon is added by its address or its chart's; there is no list
 - Build an addon on interfaces that say their version and how they change: the interfaces are described; none has a version
 - Add a search group, sections, pages and actions to the apps, from the manifest: the descriptor's extends section: data the server prepares and each app draws, never code
-- See what an addon adds to the apps and is handed, and approve it: at install, and again where a refresh asks for more
-- Switch off one thing an addon adds to the apps: today only a slot row has a switch, in the registry's console
+- See what an addon adds to the apps and is handed, and approve it: at install, and again where a refresh asks for more; the check shows the manifest it read, and an approval approves only what it showed
+- Switch off one thing an addon adds to the apps: in settings, addons, and zae portal contributions on/off; off is answered to no app once 19.C4 answers the apps
 - Know whom a call for a contribution is for, by a pass the platform signs: a minute long, for that addon alone; the app proxy still hands an addon the person's token whole
 - Run code of its own inside the apps: ruled out: an app downloads no code, and none of an addon's is compiled into it
 - Show a web page of its own inside an app: ruled out: an addon's own page opens in a browser, as a slot's link does
@@ -121,8 +121,8 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `browse-addons` | — | later | — | — |
 | `rely-on-addon-interfaces` | T.C6 | build | — | — |
 | `declare-app-contributions` | 19.C1, 19.C4, 19.C8, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `approve-app-contributions` | 19.C2 | build | — | — |
-| `switch-app-contribution` | 19.C3 | build | — | — |
+| `approve-app-contributions` | 19.C2 | — | — | — |
+| `switch-app-contribution` | 19.C3 | — | — | — |
 | `check-contribution-pass` | 19.C5 | build | — | — |
 | `run-addon-code-in-apps` | — | ruled out | — | — |
 | `show-addon-page-in-app` | — | ruled out | — | — |

@@ -138,11 +138,11 @@ model, each reference, change and id resolved, written by the same program.
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 23 |
-| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 23 |
+| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 21 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 33 | 13 | 9 | 31 | 14 |
 | [the platform](./platform.md) | 37 | 20 | 15 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 326 | 253 | 40 | 33 | 263 | 71 |
+| all | 326 | 253 | 40 | 33 | 263 | 69 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -150,14 +150,14 @@ model, each reference, change and id resolved, written by the same program.
 | Phone | 75 | 43 | 38 | 169 | 1 |
 | Android TV | 80 | 25 | 36 | 184 | 1 |
 | Samsung TV | 43 | 30 | 67 | 185 | 1 |
-| Portal | 38 | 16 | 42 | 230 | 0 |
+| Portal | 40 | 16 | 40 | 230 | 0 |
 | Catalog console | 14 | 12 | 28 | 272 | 0 |
-| CLI | 22 | 5 | 79 | 220 | 0 |
+| CLI | 24 | 5 | 77 | 220 | 0 |
 | Resource | 33 | 4 | 9 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 495 | 473 | 22 | 2 | 459 | 33 | 0 |
+| 495 | 473 | 22 | 2 | 458 | 34 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -182,7 +182,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 3 | 1 | 0 | 0 | 0 |
 | all | 62 | 8 | 31 | 21 | 1 | 1 |
 
-Nothing serves 71 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 69 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
