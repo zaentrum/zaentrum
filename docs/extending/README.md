@@ -21,7 +21,7 @@ everything on this page.
 | Surface | What it gives an addon | Contract |
 |---|---|---|
 | **[UI slots](./slots.md)** | A native button inside a product app (e.g. "Request this" on an empty search) | `ui_extensions` registry in portal-api |
-| **[The apps](./apps.md)** | A group in search, sections on a title's page, pages and actions in the apps people watch in, with no code in any app — 🔶 specified; portal-api reads and checks the section at install, and nothing of it shows in an app yet | A section `extends` of the descriptor, prepared by portal-api and drawn by each app |
+| **[The apps](./apps.md)** | A group in search, sections on a title's page, pages and actions in the apps people watch in, with no code in any app — 🔶 specified; portal-api reads and checks the section at install, an admin approves what it adds, and nothing of it shows in an app yet | A section `extends` of the descriptor, prepared by portal-api and drawn by each app |
 | **[Notices](./notices.md)** | Telling one person something — "your title is ready" — in every client they use | `notices` in portal-api, posted by the addon's service account |
 | **[Hosted console](./console.md)** | A full admin UI inside the portal shell — no own origin, route, or session | Module federation, attached at runtime |
 | **[Catalog ingest](./ingest.md)** | "This file on disk is now a library item" — a title handed over by its identity (TMDB, TVDB, IMDb), the pipeline takes it from there | `POST /api/ingest` on katalog-manager |
@@ -65,7 +65,7 @@ ahead of the shipped platform, it is marked, not asserted:
 |---|---|
 | UI slot registry + per-slot read API | ✅ shipped |
 | Slots rendered in product apps | 🔶 one slot today (`search.empty`) — see [slots](./slots.md) |
-| Contributions to the apps: a search group, sections, pages, actions ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) | 🔶 specified; the section read and checked at install is built in portal-api, from the first release after `v0.6.5`, and nothing of it shows in an app yet — see [extending the apps](./apps.md) |
+| Contributions to the apps: a search group, sections, pages, actions ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) | 🔶 specified; the section read and checked at install is built in portal-api, from the first release after `v0.6.5`; approving what it adds is built in portal-api, the portal and `zae`, in no release yet; nothing of it shows in an app yet — see [extending the apps](./apps.md) |
 | Notices: posting, reading, limits, retention, gone with the person and the addon; the portal's bell; chino-api's `/api/v1/notices` | ✅ shipped — see [notices](./notices.md) |
 | Notices shown in chino on the web, TVs and phones | ✅ shipped — the bell in every app, see [notices](./notices.md#reading-notices--what-a-client-does) |
 | Portal-hosted console via runtime federation | ✅ shipped |

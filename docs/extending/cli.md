@@ -1028,6 +1028,17 @@ Secret inputs are stored in a values Secret and never shown again. They are
 added to the ones already set; a path longer than 250 characters, or an empty
 value, is refused.
 
+An addon added by its address, `zae addon add http://<service>`, is checked
+first, and the check lists under *adds to the apps* each contribution of its
+[section for the apps](./apps.md): where it goes, its title, and what the
+addon is handed for it. Answering yes approves them, as confirming the install
+in the portal does; `--yes` approves them only with `--approve-contributions`,
+and without it the addon is installed, its contributions wait, and zae says
+which. `zae addon refresh` approves nothing: what is new, moved or handed more
+waits ([what an admin approves](./installing.md#what-an-admin-approves)). A
+chart's plan holds no manifest, so `--approve-contributions` with a chart is a
+usage error, and a chart addon's contributions wait once it is registered.
+
 What makes it safe to script:
 
 - **A blocked plan is never installed.** Violations or values errors exit `1`,

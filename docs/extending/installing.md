@@ -132,7 +132,12 @@ and an addon may bring its own.
 **check** runs the whole install without writing anything: it shows what
 would be created, each declared component with the live state of its
 workload — a worker you forgot to deploy shows up here as *not deployed* —
-and whatever install would refuse.
+and whatever install would refuse. Under *adds to the apps* it lists each
+contribution of the addon's [section for the apps](./apps.md): where it goes,
+its title, and what the addon is handed for it. **install** in the check
+approves that list. The **install** beside **check**, which shows no check,
+approves nothing, and so does **refresh**: see
+[what an admin approves](#what-an-admin-approves).
 
 What the platform creates from the manifest:
 
@@ -146,7 +151,7 @@ What the platform creates from the manifest:
 | `ui.slots[]` | One [slot row](./slots.md) per entry, keyed `<service>.<key>`, `addon = service` | the `addon` column |
 | `components[]` | An **addon record** — address, version, the manifest it was installed from — and one row per component: name, workload, role, summary. Without `components`, one implicit primary at the address | the app key |
 | `setup` | Nothing but the declaration, kept with the manifest. The checklist is read live from the addon | |
-| `extends.chino` | Nothing in the apps yet: the section, held to the [rules of schema 1](./apps.md#what-an-install-checks), is kept with the manifest as schema 1 reads it. One of a schema the platform doesn't know is set aside, and **check** says so | |
+| `extends.chino` | Nothing in the apps yet: the section, held to the [rules of schema 1](./apps.md#what-an-install-checks), is kept with the manifest as schema 1 reads it, and each contribution with its slot, what it is handed and whether an admin approved it. One of a schema the platform doesn't know is set aside, and **check** says so | the app key |
 | `commands[]`, `checks[]` | Nothing to create — registering the app is what puts the addon on the [CLI discovery](./cli.md) list | |
 
 All of it is written in **one transaction**: an install that fails leaves
@@ -176,16 +181,49 @@ curl -X POST https://<instance>/api/portal/addons \
 #  "setup":null,"refresh":false,"adopt":false,"previousAddress":"","dryRun":false}
 ```
 
-`space`, `publicBase`, `dryRun` and `replaceAddress` are optional fields of
-that body; `publicBase` overrides the origin used for absolutising when the
-call is made from inside the cluster rather than through the public route, and
-`replaceAddress` confirms moving an installed addon to a new address (see
-below). A check answers with `previousAddress` when the install would move the
-addon, and `adopt` when it records an app from an earlier install as the addon.
+`space`, `publicBase`, `dryRun`, `replaceAddress` and `approveContributions`
+are optional fields of that body; `publicBase` overrides the origin used for
+absolutising when the call is made from inside the cluster rather than
+through the public route, `replaceAddress` confirms moving an installed addon
+to a new address (see below), and `approveContributions`, `true`, approves
+what the addon adds to the apps, as **install** in the check does. A check
+answers with `previousAddress` when the install would move the addon, and
+`adopt` when it records an app from an earlier install as the addon.
 `contributions` is how many contributions to the apps the manifest's
 [section](./apps.md#what-an-install-checks) adds; where the platform sets
 that section aside, `contributionsNote` says so: *This platform doesn't know
-what this addon adds to the apps: nothing is added.*
+what this addon adds to the apps: nothing is added.* `adds` lists them, each
+with its `key` and `slot`, `where` it goes and what the addon is `handed`, in
+the words the check shows, its `title`, and `waits`: `true` where, written
+with this body, it waits for an admin's approval.
+
+```json
+{"key":"find","slot":"search.group","where":"a group in search","title":"not in the library",
+ "handed":["the words people type in search","who the person is"],"waits":true}
+```
+
+### What an admin approves
+
+An admin approves what an addon adds to the apps and what it is handed
+([chapter 19](../../spec/chino/addons.md#1943-approval)); no app is answered a
+contribution that waits.
+
+- **An install confirmed in the check**, and one with `approveContributions`,
+  approves each contribution the check lists. A scripted install without it
+  installs the addon, and its contributions wait.
+- **A refresh approves nothing.** A contribution that is new, that moved to
+  another slot, or that is handed more than was approved waits. One that
+  asks for nothing more — unchanged, retitled, or handed less — stays
+  approved, and what was approved of it is kept as it was approved. One the
+  manifest no longer declares goes. A refresh with `approveContributions`
+  approves them all, as an install does.
+- **A chart addon's registration approves nothing**, since its chart's plan
+  holds no manifest to list: what it adds waits, and an upgrade that brings a
+  new manifest is a refresh.
+- **A refresh that is refused**, because its section breaks a rule, writes
+  nothing: what was approved stays.
+- **What is kept** is each contribution's slot, what it is handed, whether it
+  is approved and the slot and handover an admin approved. No content.
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
@@ -304,7 +342,9 @@ Settings → addons → **refresh** is the same call as install. Tiles, slot row
 and components are **replaced, not merged**, so a card, button or component
 the addon dropped disappears instead of lingering, and the ownership checks run
 again. Commands and checks need nothing — the CLI reads the live descriptor on
-every discovery.
+every discovery. What the addon adds to the apps is not approved again: what
+asks for more waits, and the refresh's answer lists it as waiting
+([what an admin approves](#what-an-admin-approves)).
 
 ## Uninstall
 

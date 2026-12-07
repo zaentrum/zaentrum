@@ -2,7 +2,9 @@
 
 > 🔶 **Design ahead of the code, in part.** portal-api reads and checks the
 > section at install ([what an install checks](#what-an-install-checks)),
-> from the first release after `v0.6.5`; the rest of this page is not built.
+> from the first release after `v0.6.5`, and an admin approves what it adds
+> ([what an admin approves](./installing.md#what-an-admin-approves)), in no
+> release yet; the rest of this page is not built.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
 > decided and what the specification sets out
 > ([addons in the apps](../../spec/chino/addons.md)), so that an addon's
@@ -145,6 +147,13 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   did.
 - **`zae` is never given the section**: the discovery document holds none of
   it, in either version.
+- **An admin approves what it adds.** The install's check, in the portal and
+  in `zae addon add`'s plan, lists each contribution: where it goes, its
+  title, and what your addon is handed for it. Confirming the install
+  approves them. A refresh that moves one to another slot, hands it more, or
+  adds one leaves that one waiting for an admin, and no app is answered it
+  until then; what was approved stays
+  ([what an admin approves](./installing.md#what-an-admin-approves)).
 
 ## What your addon does
 
@@ -179,7 +188,8 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
 |---|---|
 | The decision ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) and the specification ([chapter 19](../../spec/chino/addons.md)) | ✅ written |
 | The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | 🔶 built in portal-api (19.C1); from the first release after `v0.6.5` |
-| What an addon adds approved at install, and a switch for each contribution | 🔶 next, in portal-api, the portal and `zae` (19.C2, 19.C3) |
+| What an addon adds listed at install and approved there, waiting where a refresh asks for more | 🔶 built in portal-api, the portal and `zae` (19.C2); in no release yet |
+| A switch for each contribution, and approving what waits | 🔶 next, in portal-api, the portal and `zae` (19.C3) |
 | The routes for the apps, and the pass | 🔶 next, in portal-api (19.C4 to 19.C6) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |
