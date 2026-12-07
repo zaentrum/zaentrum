@@ -342,10 +342,14 @@ token never reaches the addon on these routes.
 - **The key.** The operator makes the key at install and keeps it in a Secret
   of the platform, which every replica of portal-api reads.
   `GET /api/portal/pass/keys` answers the public half as a JWK Set, without a
-  sign-in. When the key is replaced, the set holds the one before for a day.
+  sign-in. When the key is replaced, by deleting its Secret, the set holds the
+  one before for 10 minutes, as a pass lives 60 seconds; a key the set no
+  longer holds is trusted nowhere. An addon chart can't render an object named
+  after a platform Secret, so no addon can plant a key.
 - **What an addon checks.** The signature, against the set, which it reads
-  from the portal-api of its own platform, and again when it meets a key it
-  doesn't know; that `aud` is its own key; and that `exp` has not passed. An
+  from the portal-api of its own platform, again when it meets a key it
+  doesn't know and at least every 5 minutes, keeping only the keys the set
+  holds now; that `aud` is its own key; and that `exp` has not passed. An
   addon that is told its platform's address checks `iss` against it too.
 - **What it is good for.** The addon's own API, for a minute. No service of
   the platform takes a pass, as each checks tokens of the identity provider.
