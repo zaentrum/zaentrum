@@ -1697,14 +1697,18 @@ descriptor's, and `zae` knows none of them.
   slower than the reading's bound, is named with its `service`, its `kind` and
   `answered`, `false`, and `why`, `no answer`, and holds no command, check or
   topic; one whose descriptor these rules leave out is named the same way,
-  with `why` `left out`. So the document tells a service that doesn't answer
-  from one that declares nothing, and a `zae` that reads it answers a command
+  with `why` `left out`. One that answers and serves no descriptor declares
+  nothing, and is not named, as katalog-manager before it declares a
+  command. A service that answered carries no `answered` key, as every
+  service did before R.C28, so a `zae` reads a missing key as answered. So
+  the document tells a service that doesn't answer from one that declares
+  nothing, and a `zae` that reads it answers a command
   of that service with the line for it and exit 4, sending nothing, not as a
   command not offered; `zae require` answers it so too. The document of
   version 1, which names no platform service, stays as it is.
 - **An app's key is one segment of a path** (R.C29), as the app proxy builds
-  `/api/portal/apps/<key>/` from it: printable ASCII, no `/`, `\`, `%`, space
-  or control character, and neither `.` nor `..`. The registry refuses
+  `/api/portal/apps/<key>/` from it: printable ASCII, no `/`, `\`, `%`, `?`,
+  `#`, `;`, space or control character, and neither `.` nor `..`. The registry refuses
   another key, and an app's setup path that breaks the rule of a path
   ([the CLI](../../docs/extending/cli.md#components-and-setup)); discovery
   reads no descriptor of an app whose key or setup path breaks it, an app
@@ -2197,6 +2201,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | `--follow`, and the stream ends at once five times in a row | the line for it; it is not opened again; exit code 1 |
 | A command of a platform service the document names as not answered | the line for it; nothing is sent; exit code 4 |
 | `zae doctor --sign-in`, a platform service named as not answered | its line; the run fails |
+| `zae doctor` without `--sign-in`, a platform service named as not answered | its line, as a warning; the run doesn't fail for it |
 
 ## Words
 
@@ -2431,6 +2436,7 @@ words it. No line holds an address, a title or a text.
 | A declared command's question | “go on? [y/N]” · “type {value} to go on:” · “nothing changed” |
 | A declared command, no terminal | “stdin is not a terminal, so zae will not ask before zae {service} {command} — add --yes” |
 | A platform service named as not answered | “zae: {service} did not answer the platform, so its commands can't run now; nothing was sent” · with `why` `left out`: “zae: the platform left {service}'s descriptor out, so its commands can't run; portal-api's log says why; nothing was sent” |
+| `zae discover`, a platform service named as not answered | under its name: “did not answer the platform, so its commands can't run now” · with `why` `left out`: “the platform left its descriptor out, so its commands can't run; portal-api's log says why” |
 | `zae doctor`, a platform service named as not answered | “{service}: did not answer, so its declared checks did not run” · with `why` `left out`: “{service}: its descriptor was left out, so its declared checks did not run” |
 | A newer schema | “zae: this instance declares {service} {command} in a newer capability schema; update zae” |
 | An addon that names a base | “zae: {service} is an addon and names a base of its own, which zae never calls; nothing was sent” |
