@@ -61,6 +61,35 @@ the platform's own services and every descriptor in its own version —
 [what a CLI of version 1 is given](#what-a-cli-of-version-1-is-given) says
 what each holds.
 
+**A platform service that doesn't answer is named so.** The document of
+version 2 names every platform service portal-api knows. One whose
+descriptor it could not read — down, slower than the reading's bound, or
+answering a failure — is named with its `service`, its `kind`,
+`"answered": false` and `"why": "no answer"`, and holds no command, check or
+topic; one whose descriptor the rules of
+[whose descriptor it is](#whose-descriptor-it-is) leave out is named the
+same way, with `"why": "left out"`:
+
+```json
+{ "service": "catalog", "kind": "platform", "answered": false, "why": "no answer" }
+```
+
+A service that answered carries no `answered` key, as no service did before:
+a script reads a missing key as answered. So the document tells a service
+that doesn't answer from one that declares nothing. The document of version
+1 names no platform service, and stays as it was.
+
+**Discovery keeps its last reading.** The document of version 2 says in
+`readAt` when its reading was made, in RFC 3339 and UTC
+(`"readAt": "2026-12-07T09:30:00Z"`). Where a new reading fails — it breaks
+off on a fault, or the request ends before it does — discovery answers the
+last reading it made to its end, in either version, and the next request
+reads again; only where it keeps none does it answer `503`. A reading in
+which a platform service did not answer is made to its end: it names that
+service as not answered, and is what a failure after it answers with too. A
+fault in the read of one descriptor is that descriptor's alone: it counts as
+one that could not be read, and portal-api's log names the app.
+
 ## Descriptor schema (v1)
 
 ```json
@@ -415,6 +444,13 @@ with the rule, and without one it is not counted.
 - **A platform service's check fails the run**, and with it the platform's
   verification after an update. **An addon's is a warning at most**: no
   update of the platform is undone for an addon.
+- **A platform service named as not answered fails the run** too, as its
+  checks could not run: `zae doctor --sign-in` prints *catalog: did not
+  answer, so its declared checks did not run* — or, where its descriptor was
+  left out, *catalog: its descriptor was left out, so its declared checks did
+  not run*. So a verification after an update never passes without the
+  checks of a platform service that is down. Plain `zae doctor` prints the
+  line too, as a warning, and runs no check.
 
 ### Whose descriptor it is
 
@@ -431,6 +467,14 @@ descriptor:
   tied to that app: portal-api writes `proxyKey` itself, as the app's key,
   whatever the descriptor says. The `service` may differ from that key and
   still names the addon's commands.
+- **An app's key is one segment of a path**, as the app proxy builds
+  `/api/portal/apps/<key>/` from it: printable ASCII, no `/`, `\`, `%`,
+  space or control character, and neither `.` nor `..`. The registry refuses
+  another key with `400` and the reason, an install refuses a manifest whose
+  `service` — the key its app is given — is another, and discovery reads no
+  descriptor of an app whose key, or whose recorded `setup.path`, breaks the
+  rule of a path, an app kept from before included; portal-api's log names
+  the app.
 - **A name is one service's.** Where two descriptors would carry one
   `service`, both are left out.
 - **A descriptor is left out, whole**, and portal-api's log says which and
@@ -482,8 +526,14 @@ descriptor:
   asks for — is refused at [install](./installing.md), with the reason, for
   a check before the install and for the install alike, and for a chart
   addon when it is registered. Nothing is installed whose commands would
-  never be offered. What an install cannot see is another app's descriptor of
-  the same name: that is left out by discovery, which reads them all.
+  never be offered. An install reads the places discovery reads, and none it
+  leaves out: where the install address has a path and serves no descriptor
+  under it, and another app is registered at its origin itself, the address
+  shares what that app reads there — a descriptor of version 1 — as it does
+  in discovery; where that app reads a descriptor of version 2 there, or
+  anything else, the install is refused, `409`, with the reason. What an
+  install cannot see is another app's descriptor of the same name: that is
+  left out by discovery, which reads them all.
 
 `zae` holds to the same, whoever wrote the document. It calls a `base` only
 for a service the document marks `platform`. A command of a service marked
@@ -494,7 +544,14 @@ is and ends with exit `1`. Where the document holds two services reached
 under one proxy key, `zae` runs neither's commands, the same way. Where it
 holds two services of one name, `zae` runs neither's commands and answers as
 for a command not offered, exit `3`. A sentence that names a `secret` input
-does not stop a command: `zae` writes *set* in the secret's place.
+does not stop a command: `zae` writes *set* in the secret's place. Where it
+names a platform service as not answered, `zae` answers a command of it, and
+`zae require` of it or of a command of it, with *zae: catalog did not answer
+the platform, so its commands can't run now; nothing was sent* — or, left
+out, *zae: the platform left catalog's descriptor out, so its commands can't
+run; portal-api's log says why; nothing was sent* — and exit `4`, sending
+nothing: what it offers can't be found out now, which is not "not offered".
+`zae discover` names it, and says so.
 
 `zae` is stricter than that too, for a document that reaches it from a
 portal-api older than these rules, or past one. It answers as for a service
@@ -591,7 +648,7 @@ its host is a DNS-1123 label (or starts with one, as in
 
 | Field | Rule |
 |---|---|
-| `path` | A GET route on the primary, relative: starts with `/`, no `//`, no `..` — spelled out or percent-encoded (`%2e%2e`, `.%2e`) — no `\` or encoded `/` or `\`, no scheme or host, no `#` fragment, spaces or control characters. A query is allowed |
+| `path` | A GET route on the primary, relative, that holds to [the rule of a path](#the-rule-of-a-path): starts with `/`, no `//`, no `.` or `..` segment — spelled out or percent-encoded (`/./x`, `%2e%2e`, `.%2e`) — no `\` or encoded `/` or `\`, no scheme or host, no `#` fragment, spaces or control characters, and printable ASCII only. A query is allowed |
 | `sections[].key` | A DNS-1123 label; the status document reports the section under this key |
 | `sections[].title` | At most 60 characters |
 | `sections[].description` | One line saying what the section covers |
@@ -911,7 +968,7 @@ stable and part of this contract:
 | `1` | ran; the service refused, with its sentence — or the question was answered no. Also a command `zae` does not run: of an addon that names a `base`, with a `default` for a `file` or `secret` input, with a path that breaks the rule of a path, of one of two services under one proxy key, with a `secret` input an address would carry, with a read or a `follow` that could change something, or with a value to type that is not there ([whose descriptor it is](#whose-descriptor-it-is)). And an answer, an event or a list past the bound `zae` reads, or a stream that keeps ending at once ([running a declared command](#running-a-declared-command)) |
 | `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied, a command that asks with no terminal and no `--yes` |
 | `3` | **not offered** — discovery answered and the instance declares no such service or command, or declares the service twice |
-| `4` | **undetermined** — discovery unreachable, or the instance predates it; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
+| `4` | **undetermined** — discovery unreachable, or the instance predates it; a platform service the instance names as not answered (`"answered": false`), for its commands and for `zae require`; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
 | `5` | declared, but the instance refused the caller (401/403) |
 | `6` | the instance speaks a newer capability schema than the binary, or declares this command in one |
 
