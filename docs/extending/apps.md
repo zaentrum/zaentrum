@@ -149,7 +149,8 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   it, in either version.
 - **An admin approves what it adds.** The install's check, in the portal and
   in `zae addon add`'s plan, lists each contribution: where it goes, its
-  title, and what your addon is handed for it. Confirming the install
+  title, what your addon is handed for it, and *admins only* where its `role`
+  is `admin`. Confirming the install
   approves them, as the check read them. A refresh that moves one to another
   slot, hands it more, answers it to more people than its `role` did, or adds
   one leaves that one waiting for an admin, and no app is answered it until

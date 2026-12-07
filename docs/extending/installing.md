@@ -134,8 +134,9 @@ would be created, each declared component with the live state of its
 workload — a worker you forgot to deploy shows up here as *not deployed* —
 and whatever install would refuse. Under *adds to the apps* it lists each
 contribution of the addon's [section for the apps](./apps.md): where it goes,
-its title, and what the addon is handed for it. **install** in the check
-approves that list. The **install** beside **check**, which shows no check,
+its title, and what the addon is handed for it, with *admins only* beside one
+only the admins are answered. **install** in the check approves that list, and
+installs from the address and into the space the check was made with. The **install** beside **check**, which shows no check,
 approves nothing, and so does **refresh**: see
 [what an admin approves](#what-an-admin-approves).
 
@@ -196,13 +197,16 @@ answers with `previousAddress` when the install would move the addon, and
 that section aside, `contributionsNote` says so: *This platform doesn't know
 what this addon adds to the apps: nothing is added.* `adds` lists them, each
 with its `key` and `slot`, `where` it goes and what the addon is `handed`, in
-the words the check shows, its `title`, and `waits`: `true` where, written
-with this body, it waits for an admin's approval. `manifestSha256` is the hash
-of the manifest read, the one the install keeps.
+the words the check shows, its `title`, its `role`, `user` or `admin`, and
+`waits`: `true` where, written with this body, it waits for an admin's
+approval. `manifestSha256` is the hash of the manifest read, the one the
+install keeps: 64 lowercase hexadecimal digits, and a body that names another
+shape is refused, `400`. So is a field of another JSON type than it takes,
+naming it; a body is 64 KiB at the most, `413`.
 
 ```json
 {"key":"find","slot":"search.group","where":"a group in search","title":"not in the library",
- "handed":["the words people type in search","who the person is"],"waits":true}
+ "handed":["the words people type in search","who the person is"],"role":"user","waits":true}
 ```
 
 ### What an admin approves
@@ -231,8 +235,12 @@ contribution that waits.
 - **A refresh that is refused**, because its section breaks a rule, writes
   nothing: what was approved stays.
 - **What is kept** is each contribution's slot, what it is handed, its role,
-  whether it is approved, and the slot, handover and role an admin approved.
-  No content.
+  whether it is approved, and the slot, handover and role an admin approved;
+  one with no role approved counts as nothing approved. No content. It is kept
+  for the manifest it was decided for: where an older portal-api, in a rolling
+  update or after a rollback, changed the manifest since, it is decided again
+  for the manifest kept, by the rule of a refresh, when it is read and at the
+  next start.
 
 The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.

@@ -1030,8 +1030,8 @@ value, is refused.
 
 An addon added by its address, `zae addon add http://<service>`, is checked
 first, and the check lists under *adds to the apps* each contribution of its
-[section for the apps](./apps.md): where it goes, its title, and what the
-addon is handed for it. Answering yes approves them, as confirming the install
+[section for the apps](./apps.md): where it goes, its title, what the addon is
+handed for it, and *admins only* beside one only the admins are answered. Answering yes approves them, as confirming the install
 in the portal does, naming the manifest the check read: an addon that changed
 since the check is refused, nothing is approved, and zae exits `1`; `--yes`
 approves them only with `--approve-contributions`,
