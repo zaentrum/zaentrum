@@ -4,7 +4,8 @@
 > section at install ([what an install checks](#what-an-install-checks)),
 > from the first release after `v0.6.5`, and an admin approves what it adds
 > and switches each contribution
-> ([what an admin approves](./installing.md#what-an-admin-approves)), in no
+> ([what an admin approves](./installing.md#what-an-admin-approves)), and
+> portal-api signs [the pass](#the-pass) and publishes its keys, in no
 > release yet; the rest of this page is not built.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
 > decided and what the specification sets out
@@ -165,15 +166,58 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   seconds.
 - **Check the pass.** A call for a contribution carries no token of the
   person's. It carries a short pass portal-api signs, which names the
-  person's subject, their role and your addon, for a minute. Check its
-  signature against the keys portal-api publishes, and that it is for you
-  ([the pass](../../spec/chino/addons.md#1942-the-pass)). The subject is the
-  one you post a [notification](./notices.md) to.
+  person's subject, their role and your addon, for a minute: check it
+  ([the pass](#the-pass)). The subject is the one you post a
+  [notification](./notices.md) to.
 - **Serve your pictures yourself**, under one path of your API. An app
   fetches a picture through the platform and never from another host.
 - **Write your own words.** Headings, badges, statuses and labels are yours,
   within their limits; the app writes times, counts and sizes in the person's
   language.
+
+## The pass
+
+Every call portal-api makes at your addon for a contribution — a read, an
+action, a picture — carries a pass as its bearer, never the person's token. A
+pass is a JSON Web Token signed with ES256 by a key of portal-api's own, for
+that one call, and names this and nothing else:
+
+| Claim | Is |
+|---|---|
+| `iss` | the platform's public origin, followed by `/api/portal` |
+| `aud` | your addon's key |
+| `sub` | the person's subject, as their sign-in has it |
+| `role` | `user` or `admin` |
+| `iat`, `exp` | when it was made, and 60 seconds later |
+
+No name, no email address, no rating cap. Check four things, and refuse the
+call, `401`, where one fails:
+
+1. **The signature**, ES256 alone, against the JWK Set your platform's
+   portal-api answers at `GET /api/portal/pass/keys`, without a sign-in: in
+   the cluster, `http://portal-api/api/portal/pass/keys`. Read it at start,
+   and again when a pass names a key (`kid`) the set doesn't hold — at most
+   every few seconds, so that passes of a key nobody holds don't flood it.
+2. **`aud` is your addon's key.** A pass for another addon is not one for
+   you.
+3. **`exp` has not passed**, give or take a few seconds between the clocks.
+4. **`iss`**, where your addon is told its platform's address: that address
+   followed by `/api/portal`.
+
+`role` is the person's role on the platform; what they may do in your addon
+is still your API's to decide. The pass is good at your addon, for a minute,
+and nowhere else: no service of the platform takes one.
+
+**When the key is replaced** — deleting the Secret `zaentrum-portal-pass`
+makes the operator make a new one — portal-api signs with the new key, and
+its set holds the one before for a day, so a pass signed just before is still
+checked. An addon that reads the set again for a key it doesn't know needs
+nothing else.
+
+The [sample addon](https://github.com/zaentrum/sample-addon) checks the pass
+in `internal/api/pass.go`, which is made to be copied. Your console and your
+commands are still reached through the portal's proxy, which hands your
+addon the person's token as before ([identity](./identity.md)).
 
 ## What it can't do
 
@@ -194,7 +238,8 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
 | The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | 🔶 built in portal-api (19.C1); from the first release after `v0.6.5` |
 | What an addon adds listed at install and approved there, waiting where a refresh asks for more | 🔶 built in portal-api, the portal and `zae` (19.C2); in no release yet |
 | A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
-| The routes for the apps, and the pass | 🔶 next, in portal-api (19.C4 to 19.C6) |
+| The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | 🔶 built in portal-api, the operator and the sample addon (19.C5); in no release yet |
+| The routes for the apps | 🔶 next, in portal-api (19.C4, 19.C6) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |

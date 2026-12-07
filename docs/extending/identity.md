@@ -17,7 +17,10 @@ without one, with the bearer the shell hands it — to that person only; see
 
 Users never authenticate *to* an addon — the portal proxy forwards the
 signed-in user's bearer to the addon's own API, and the addon validates it
-against the same issuer as every other service.
+against the same issuer as every other service. A call portal-api makes for
+what an addon adds to the apps carries a pass of portal-api's own instead,
+which the addon checks against portal-api's keys
+([the pass](./apps.md#the-pass)).
 
 ## The design
 
