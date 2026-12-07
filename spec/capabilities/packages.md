@@ -170,7 +170,7 @@ flowchart LR
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
 | 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
-| 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 54 | 1 | 0 |
+| 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 6 | 0 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 9 | 0 | 9 | 0 | 0 |
@@ -535,7 +535,7 @@ Watching, and the player's controls and menus; what the player tells the server;
 | [11.C35](../chino/playback.md#1116-changes) | Getting the stream going again, by one rule | Phone app, Android TV, Samsung TV | approved |
 | [11.C36](../chino/playback.md#1116-changes) | Back after a long pause | Android TV, Samsung TV | approved |
 | [11.C37](../chino/playback.md#1116-changes) | Android: picture in picture and the lock screen | Phone app (Android) | approved |
-| [11.C38](../chino/playback.md#1116-changes) | Samsung TV: no screen saver while the player shows | Samsung TV | approved |
+| [11.C38](../chino/playback.md#1116-changes) | Samsung TV: no screen saver while the player shows | Samsung TV | built |
 | [11.C39](../chino/playback.md#1116-changes) | Finished by the server alone, from the credits | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [11.C40](../chino/playback.md#1116-changes) | Saving the place | Web, Android TV, Samsung TV | approved |
 | [11.C41](../chino/playback.md#1116-changes) | Phone app: a trailer without subtitles | Phone app | approved |

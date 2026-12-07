@@ -403,7 +403,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | Set the volume and the playback speed in the player | person | built | built | built | no | [11.3](../chino/playback.md#113-the-player-on-a-computer), [11.5](../chino/playback.md#115-the-player-on-a-tv), [11.10](../chino/playback.md#1110-the-players-menus) |
 | Fit the picture without its baked-in black bars, or fill the screen | person | built | built | — | — | [11.11](../chino/playback.md#1111-the-picture) |
 | Keep a title playing in picture in picture, with controls on the lock screen | person | built | partial | — | — | [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
-| Keep the screen on and the screen saver away while a title plays | system | — | built | built | no | [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
+| Keep the screen on and the screen saver away while a title plays | system | — | built | built | built | [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
 | See how a title plays and reaches the screen | person | built | partial | partial | no | [11.15](../chino/playback.md#1115-playback-info) |
 | Say why a title couldn't play, also when no picture comes within 20 seconds | system | built | partial | partial | partial | [11.17](../chino/playback.md#1117-states), [17.7](../chino/errors.md#177-the-causes), [17.9](../chino/errors.md#179-a-removed-title-or-person) |
 | File a bug report by itself when a title won't play, showing its number | system | built | partial | partial | no | [11.17](../chino/playback.md#1117-states) |
@@ -428,7 +428,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Set the volume and the playback speed in the player: Android TV: the volume is one focus stop, up and down 5 % a press; Samsung has neither
 - Fit the picture without its baked-in black bars, or fill the screen: Android: a pinch fills any title; iOS and the TVs fit the whole frame, as the spec has it
 - Keep a title playing in picture in picture, with controls on the lock screen: the web: the browser's own picture in picture; iOS has it, with AirPlay; the Android app has none
-- Keep the screen on and the screen saver away while a title plays: Samsung: not found in its code
+- Keep the screen on and the screen saver away while a title plays: Samsung: webapis.appcommon.setScreenSaver held off while the player is on the screen, paused included (11.C38)
 - See how a title plays and reaches the screen: for the people who fix things; the phone's dialog lacks the quality changes; Android TV's card closes after 8 s
 - Say why a title couldn't play, also when no picture comes within 20 seconds: iOS gives up after 20 s too, Android never; Android TV shows the raw error without try again; Samsung the error's text
 - File a bug report by itself when a title won't play, showing its number: the phone app files one for each failure shown, Android TV one for every player error; neither shows the number
@@ -454,7 +454,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | `set-volume-speed` | 11.C6, 11.C11, 11.C29 | build | — | — |
 | `fit-picture` | — | — | `chino-api GET /api/v1/items/{id}/play/info` | `fill-carry-limit` |
 | `play-in-background` | 11.C10, 11.C37 | build | — | — |
-| `keep-screen-awake` | 11.C38 | build | — | — |
+| `keep-screen-awake` | 11.C38 | — | — | — |
 | `show-playback-info` | 11.C48 | build | `chino-api GET /api/v1/items/{id}/play/info` | — |
 | `explain-playback-failure` | 11.C44, 11.C45, 11.C47 | build | — | `startup-deadline` |
 | `report-playback-failure` | 11.C46 | build | `chino-api POST /api/v1/feedback` | `auto-report-limit`, `report-dedup-window`, `report-rate-limit` |
