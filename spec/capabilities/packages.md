@@ -169,7 +169,7 @@ flowchart LR
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 6 | 0 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 9 | 0 | 9 | 0 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
-| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
+| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
@@ -638,6 +638,7 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C19](../chino/settings.md#167-changes) | Loading and couldn't load | Web, Phone app, Android TV | approved |
 | [16.C20](../chino/settings.md#167-changes) | iOS: a crash files a report | Phone app (iOS) | approved |
+| [16.C26](../chino/settings.md#167-changes) | Reports into a GitLab project | Server, Operator | approved |
 
 ## The apps in their devices' stores
 

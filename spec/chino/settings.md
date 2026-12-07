@@ -639,6 +639,29 @@ the report. Can't reach the server.” A server that has stopped taking reports
 since says “Bug reporting is switched off on this server, so this report can't
 be sent.”
 
+**Where a report goes** is the server's (16.C26): chino-api files each report
+into the issue tracker its Secret `zaentrum-feedback` names, and the apps
+never see which. The Secret names one of two kinds:
+
+- `kind` `openproject`, or no `kind`: a work package in an OpenProject project,
+  as before 16.C26, with `url`, `token`, `project-id` and `bug-type-id`.
+- `kind` `gitlab`: an issue in a GitLab project, with `url`, the GitLab's
+  address; `project`, the project's path or id; and `token`, a project access
+  token that may create issues and upload files in that project and nothing
+  else. The issue's title and text are the work package's
+  ([self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional));
+  a screenshot is uploaded to the project and shown in the text; the labels
+  `report`, the face (`web`, `mobile` or `tv`) and the way it came
+  (`manual`, `error`, `crash` or `player`) go with it. The project is meant
+  to be private, as a report names an account and a device.
+
+Either way the limits on reports, their rate and the window in which a
+second report of the same failure is joined to the first, are the same, and
+a tracker that doesn't answer leaves the report to be sent again as today.
+A Secret with an unknown `kind`, or without a key its kind needs, takes no
+reports, and chino-api's log says why, as a Secret without its keys does
+today.
+
 The same dialog opens from the player when a title won't play
 ([chapter 17](./errors.md)). What the player knows of the failure is then under
 **details** in the dialog: it goes with the report, but never into the box the
@@ -972,6 +995,7 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C23 | The app's language | Web, Phone app, Android TV, Samsung TV | no setting: every app is in English whatever the device's language; the group language is to hold Audio and Subtitles alone, and every setting is kept on the device | section 16.4.1: **App language**, the first field of the group language, the design system's select: “Same as the phone” (the tablet, the TV, on the web the browser), then each language the app has by its own name, “Deutsch”, “English”; the app speaks the choice, else the first of the device's languages it has, else English, and before anyone is signed in the device's; a choice applies at once and is kept with the account (16.C24), so the next device speaks it; the app names its language when it opens the sign-in page (`ui_locales`) and first in `Accept-Language`; on a server that keeps no language the choice stays on the device. Built after 2.C13 and 16.C24 | approved |
 | 16.C24 | chino-api keeps the app's language and answers with codes | Server | chino-api keeps nothing of a person's settings, and `GET /api/v1/me` answers the subject alone. `DELETE /api/v1/me` answers a refusal or a failure with a sentence for the person in `message`, portal-api's among them, beside a code of its own in `error`: `bearer_in_url`, `account_deletion_unavailable`, `data_not_deleted`, `refused` and `account_not_deleted` (section 16.2.6). Every other failure is a line of English text, and two are read for a word: `POST /api/v1/me/watchlists` and `PATCH /api/v1/me/watchlists/{listId}` (“name exists” and “too many lists”, both 409), and the sign-in check of every route (“invalid token: …”); `POST /api/v1/feedback` says “feedback not configured” with 503 | chino-api: `GET /api/v1/me/settings` answers `{"language": "de"}`, with `null` while nothing is chosen; `PATCH /api/v1/me/settings` sets it or, with `null`, clears it, and answers the settings; any language tag of at most 35 characters is kept, another value is 400 `language_invalid`; kept by the account's subject, deleted with its data. A failure that is a case of its own answers `{"error": code, "detail": "…"}`, with `values` where the code has any, and no `message` (ADR-0023, part 4): `list_name_taken` with `name`, `list_limit` with `limit`, `account_last_admin`, `account_identity_admin`, `account_deletion_unavailable`, `feedback_off`, `token_audience`. portal-api names why it refuses to delete an account (`DELETE /api/portal/me`: `last_admin`, `identity_admin`), and chino-api passes that on. The codes are listed in chino-api's `openapi.yaml`. Every other failure keeps its status and its line | approved |
 | 16.C25 | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | no app has the setting, and chino-api keeps nothing of a person's settings | Section 16.4.7: the group watchlist after binge watching, with Separate movies and shows, off at first, kept by the account; section 8.8.1 and change 8.C18 say what it does. chino-api keeps it as `watchlist_by_kind` in the store of change 16.C24: `GET /api/v1/me/settings` answers `{"watchlist_by_kind": false}` and `PATCH /api/v1/me/settings` sets it and answers the settings, kept by the account's subject and deleted with its data, a field the store doesn't know refused as `setting_unknown` with its `name`, a value that is no boolean as `watchlist_by_kind_invalid`, both in the form of ADR-0023, part 4, and listed in chino-api's `openapi.yaml`. This change brings the store's server half with this one field; 16.C24 adds `language` to it in its own turn. The apps offer the group where `/api/config` says `features.watchlist_kinds`, which a server with this store says too. Brought forward and approved by the owner on 17 November 2026 | approved |
+| 16.C26 | Reports into a GitLab project | Server, Operator | chino-api files reports into an OpenProject project alone, named by the Secret `zaentrum-feedback` with `url`, `token`, `project-id` and `bug-type-id` | section 16.4.5, Where a report goes: the Secret's `kind`, `openproject` as before or `gitlab`, with `url`, `project` and `token`; an issue with the work package's title and text, the screenshot uploaded to the project, the labels `report`, the face and the way it came; the same limits; an unknown kind or a missing key takes no reports and is logged; the operator passes the Secret's keys on as it does today; [self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional) says both; tests in chino-api that fail before (the owner 2026-12-07) | approved |
 
 ## 16.8 States
 
