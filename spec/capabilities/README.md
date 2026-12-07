@@ -157,7 +157,7 @@ model, each reference, change and id resolved, written by the same program.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 476 | 455 | 21 | 0 | 450 | 25 | 0 |
+| 476 | 455 | 21 | 0 | 448 | 27 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
