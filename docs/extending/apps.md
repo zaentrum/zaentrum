@@ -176,7 +176,9 @@ fields. Your answer never reaches an app as it is.
 - **What your API is called with.** Only what a contribution declares: its
   `read`, a row's `read`, an action's `call`, a picture under `pictures`,
   each with the values the contribution declares, held to their `type` and
-  their `values`, and a [pass](#the-pass). For a section on a title's page,
+  their `values`, a [pass](#the-pass), and the person's language as
+  `Accept-Language`: the first five ranges the app sent, each with its
+  weight, and nothing else of it. Answer in it, or in your own. For a section on a title's page,
   portal-api reads the title at the catalog with the person's own token, and
   hands you its kind and its identities; a title that lacks one your section
   takes is not asked for.
@@ -184,7 +186,8 @@ fields. Your answer never reaches an app as it is.
   10. An answer is 256 KiB at the most. A person calls your addon 60 times
   and runs 10 actions a minute at the most. Two of your contributions that
   name the same read with the same values are one call: portal-api keeps a
-  read's answer for ten seconds, for the person it was made for.
+  read's answer for ten seconds, for the person and the language it was made
+  for.
 - **Your answer** is mapped as `show` says. Every value is plain text, cut
   to its field's limit with “…”; a list holds 20 cards, a page's list 50
   rows. An answer that is no JSON, larger than the bound, a failure, or a
