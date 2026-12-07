@@ -11,10 +11,10 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 90 | 24 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
-| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 103 | 25 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
-| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 88 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
-| `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 74 | 20 | ADR-0023, ADR-0016, ADR-0018, ADR-0025 |
+| `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 90 | 24 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
+| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 103 | 25 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
+| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 88 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
+| `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 74 | 20 | ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
 | `chino-tvos` | an app for Apple TV | app | missing | — | — | — | — | — |
 | `chino-webos` | an app for LG TVs | app | missing | — | — | — | — | — |
 | `chino-roku` | an app for Roku players | app | missing | — | — | — | — | — |
@@ -31,7 +31,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `zaentrum-portal` | the portal: its launchpad, its settings and the consoles of addons | web | runs | [zaentrum-portal](https://github.com/zaentrum/zaentrum-portal) | `zaentrum-portal` | 43 | 9 | ADR-0001, ADR-0010, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020 |
-| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 52 | 51 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025 |
+| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 52 | 51 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026 |
 | `katalog-manager-ui` | the catalog console | web | runs | [katalog-manager-ui](https://github.com/zaentrum/katalog-manager-ui) | `katalog-manager-ui`, `katalog-manage-ui` | 22 | 4 | ADR-0023, ADR-0016, ADR-0021 |
 
 - `portal-api`: Built from the portal's repository, its server/, as an image of its own
@@ -139,7 +139,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `zaentrum-site` | the site: the product page, the docs and the specification | docs | beside | [zaentrum.github.io](https://github.com/zaentrum/zaentrum.github.io) | — | — | — | — |
 | `shared-files` | the files every repository shares: the security policy and the guide to contributing | docs | beside | [.github](https://github.com/zaentrum/.github) | — | 3 | — | — |
 | `schemas` | the event contracts | contracts | beside | [schemas](https://github.com/zaentrum/schemas) | — | — | — | ADR-0005 |
-| `sample-addon` | the reference addon | addon | beside | [sample-addon](https://github.com/zaentrum/sample-addon) | — | — | — | ADR-0001 |
+| `sample-addon` | the reference addon | addon | beside | [sample-addon](https://github.com/zaentrum/sample-addon) | — | — | — | ADR-0001, ADR-0026 |
 
 - `schemas`: Records of an earlier design: the item events are JSON today (ADR-0005)
 
