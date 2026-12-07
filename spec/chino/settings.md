@@ -647,10 +647,12 @@ never see which. The Secret names one of two kinds:
   as before 16.C26, with `url`, `token`, `project-id` and `bug-type-id`.
 - `kind` `gitlab`: an issue in a GitLab project, with `url`, the GitLab's
   address; `project`, the project's path or id; and `token`, a project access
-  token that may create issues and upload files in that project and nothing
-  else. The issue's title and text are the work package's
+  token of that project alone, with the narrowest rights GitLab gives for
+  creating issues and uploading files: the role Reporter and the scope `api`. The issue's title and text are the work package's
   ([self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional));
-  a screenshot is uploaded to the project and shown in the text; the labels
+  a screenshot is uploaded to the project and shown in the text, and where
+  the upload fails the report is filed without it and chino-api's log says
+  so; the answer to the app names no address of the tracker; the labels
   `report`, the face (`web`, `mobile` or `tv`) and the way it came
   (`manual`, `error`, `crash` or `player`) go with it. The project is meant
   to be private, as a report names an account and a device.
@@ -658,9 +660,12 @@ never see which. The Secret names one of two kinds:
 Either way the limits on reports, their rate and the window in which a
 second report of the same failure is joined to the first, are the same, and
 a tracker that doesn't answer leaves the report to be sent again as today.
-A Secret with an unknown `kind`, or without a key its kind needs, takes no
-reports, and chino-api's log says why, as a Secret without its keys does
-today.
+A Secret with an unknown `kind`, or of the kind `gitlab` without a key it
+needs, takes no reports, and chino-api's log says why, once, naming the keys
+and never their values; one of the kind `openproject`, or of none, is read as
+before 16.C26. A report that recurs is joined to the issue of the tracker it
+was first filed in only while that tracker is still the one named; after a
+change of tracker it opens a new issue.
 
 The same dialog opens from the player when a title won't play
 ([chapter 17](./errors.md)). What the player knows of the failure is then under
