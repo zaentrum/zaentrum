@@ -193,7 +193,7 @@ flowchart LR
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 8 | 6 | 0 |
+| 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 6 | 8 | 0 |
 | 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 3 | 0 | 3 | 0 | 0 |
 | 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 <!-- end: packages -->
@@ -951,8 +951,8 @@ What an addon declares for the apps, what portal-api checks, approves, serves an
 | [19.C4](../chino/addons.md#1911-changes) | portal-api serves a person's contributions | Server, Docs | built |
 | [19.C5](../chino/addons.md#1911-changes) | The pass | Server, Operator, Docs | built |
 | [19.C6](../chino/addons.md#1911-changes) | A notification names a page | Server | built |
-| [19.C7](../chino/addons.md#1911-changes) | The web asks what the server's addons add | Web | approved |
-| [19.C8](../chino/addons.md#1911-changes) | The templates | Web | approved |
+| [19.C7](../chino/addons.md#1911-changes) | The web asks what the server's addons add | Web | built |
+| [19.C8](../chino/addons.md#1911-changes) | The templates | Web | built |
 | [19.C9](../chino/addons.md#1911-changes) | An addon's group in search | Web | approved |
 | [19.C10](../chino/addons.md#1911-changes) | An addon's sections on a title's page | Web | approved |
 | [19.C11](../chino/addons.md#1911-changes) | An addon's pages, and the way to them | Web | approved |
