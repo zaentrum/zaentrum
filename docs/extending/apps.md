@@ -6,8 +6,10 @@
 > and switches each contribution
 > ([what an admin approves](./installing.md#what-an-admin-approves)), and
 > portal-api signs [the pass](#the-pass) and serves the apps what it adds
-> ([what portal-api serves](#what-portal-api-serves)), in no release yet; no
-> app draws it yet.
+> ([what portal-api serves](#what-portal-api-serves)), and takes a
+> notification that opens one of its pages
+> ([opening a page of yours](./notices.md#opening-a-page-of-yours)), in no
+> release yet; no app draws it yet.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
 > decided and what the specification sets out
 > ([addons in the apps](../../spec/chino/addons.md)), so that an addon's
@@ -47,8 +49,9 @@ sequenceDiagram
 
 A button on a page or in a row's menu is an **action**: a POST to your own
 API with a body you declare. It may ask first, and it takes no text a person
-types, so it works with a TV's remote. A [notification](./notices.md) may
-name one of your pages, and then opens it in the app, on a TV too.
+types, so it works with a TV's remote. A [notification](./notices.md#opening-a-page-of-yours)
+may name one of your pages for one thing, and then opens it in the app, on a
+TV too.
 
 ## Declaring it
 
@@ -289,7 +292,7 @@ addon the person's token as before ([identity](./identity.md)).
 | A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
 | The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | 🔶 built in portal-api, the operator and the sample addon (19.C5); in no release yet |
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | 🔶 built in portal-api and chino-api (19.C4); in no release yet |
-| A notification that names a page | 🔶 next, in portal-api (19.C6) |
+| A notification that names a page | 🔶 built in portal-api and chino-api (19.C6); in no release yet; no app opens one yet (19.C13) |
 | The web draws contributions | 🔶 next (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |

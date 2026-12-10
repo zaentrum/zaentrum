@@ -20,6 +20,7 @@ or the addon's own [console](./console.md).
 | `body` | Plain text, at most 280 characters; line breaks allowed |
 | `link` | `""` for none, else where the notice leads: a path on the instance, or an absolute http(s) URL on its own origin |
 | `itemId` | `""` for none, else the id of a catalog item a client can open |
+| `open` | `null` for none, else a page of the addon's own the notice opens in the apps, in place of a link: `{"key": …, "with": {…}}` ([opening a page of yours](#opening-a-page-of-yours)) |
 | `createdAt`, `readAt` | RFC 3339, UTC; `readAt` is `null` while unread |
 
 Whom a notice is for is never in an answer: a person reads their own.
@@ -54,10 +55,55 @@ reads it — and keeps it with whatever it is doing for them.
 | Answer | When |
 |---|---|
 | `201` with the notice | posted |
-| `400` | the body breaks a [rule](#the-rules), or names a field it does not take — `addon` among them |
+| `400` | the body breaks a [rule](#the-rules), names a field it does not take — `addon` among them — or names a page that is none of the addon's ([opening a page of yours](#opening-a-page-of-yours)) |
 | `403` | the token is no addon's service account (an admin's is not either), or the addon is not installed here |
 | `409` | the addon was removed while the notice was posted |
 | `429` with `Retry-After` | the addon posted more than its limit |
+
+### Opening a page of yours
+
+An addon that adds a page for one thing to the apps — a `detail`
+contribution ([extending the apps](./apps.md)) — may post a notice that opens
+it, in place of a link: `open`, the page's `key` and, in `with`, every value
+that page takes, each as text, as an app sends it. A card of yours names the
+same in its `open`.
+
+```json
+{"sub": "<the person's token subject>", "title": "Ready to ask for",
+ "body": "It is not in the library yet.",
+ "open": {"key": "title", "with": {"kind": "movie", "id": "4711"}}}
+```
+
+portal-api holds it to your manifest as the notice is posted, and refuses it,
+`400` with the reason, where:
+
+- `key` names no `detail` contribution of your addon, as the install accepted
+  your `extends.chino`: a page of another addon is none of yours, and the
+  addon is always the one your token binds;
+- `with` leaves out a value the page takes, names one it doesn't, gives one
+  as no text, or gives one the page wouldn't take from an app: not of its
+  `type`, not among its `values`, or one that doesn't fill a segment of its
+  path;
+- a value is longer than 200 characters or holds a control character, the
+  values are longer than 1,000 characters together, or `with` gives more
+  than 8 values;
+- the notice also has a `link`: `open` takes the link's place.
+
+portal-api holds the page to your manifest again each time it serves the
+person their notices. A notice whose page no longer fits — an upgrade of your
+addon removed it, or it no longer takes the notice's values — comes back with
+`open: null`, as a notice that names none.
+
+The page need not be approved or on when you post. An app that opens such
+pages — none does yet ([honest status](#honest-status)) — looks the page up
+among the contributions the server answers the person when they open the
+notice, and opens it with those values where it finds it; where the server no
+longer offers it to them — switched off, waiting for approval, for admins
+only, or gone — opening the notice only marks it read. A notice's `itemId`
+still comes first: the app opens the library's title where the notice names
+one. Until an app opens pages, a notice whose only way is `open` leads nowhere
+there, and opening it only marks it read. A notice to yourself names no page:
+`open` is refused there.
 
 ### To yourself, without a credential
 
@@ -65,7 +111,8 @@ An addon that holds no credential — the sample addon holds none — can still
 tell the person at its console something: `POST /api/portal/me/notices` with
 `{addon, title, body, link?, itemId?}` and the person's own bearer, which the
 shell hands every console (`token`). The notice goes to that bearer's person
-and nobody else: the body names no person, and one that does is refused.
+and nobody else: the body names no person, and one that does is refused, as
+is one that names a page to open.
 
 ```ts
 // inside a console: apiBase is <portal API>/apps/<key>/
@@ -109,8 +156,9 @@ A person reads their own on portal-api, with their bearer:
 | `DELETE /api/portal/me/notices/{id}` | one of theirs, deleted: `204` |
 
 Someone else's notice is `404`, as one there is not. The product apps use
-chino-api's copy of the same routes, which forwards their bearer and keeps
-nothing: `GET /api/v1/notices` (adding `available`),
+chino-api's copy of the same routes, which forwards their bearer, passes each
+notice on as portal-api serves it, `open` with it, and keeps nothing:
+`GET /api/v1/notices` (adding `available`),
 `POST /api/v1/notices/{noticeId}/read`, `POST /api/v1/notices/read-all`,
 `DELETE /api/v1/notices/{noticeId}`. It is best effort: with no portal-api, or
 one that does not answer, the list is empty with `"available": false` and the
@@ -147,6 +195,8 @@ counted — `notices`, `unread`, `people`, `latest`, with the `kept` cap and
 | The bell in the portal's header | ✅ shipped |
 | chino-api's `/api/v1/notices` for the apps | ✅ shipped |
 | Notices in chino on the web, the TV apps and the phone apps | 🔶 next — each reads `/api/v1/notices` as above |
+| A notice that opens a page of the addon's own: posted and checked by portal-api, served with the notices, and passed on by chino-api | 🔶 built in portal-api and chino-api (19.C6); in no release yet |
+| The apps open such a page | 🔶 next, on the web (19.C13); the phone app and the TVs after it |
 | Push to a device that is not open | 🧭 not designed |
 | Addon service accounts made by the platform | 🧭 roadmap — made by hand today, see [identity](./identity.md) |
 
