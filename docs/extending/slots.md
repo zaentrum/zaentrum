@@ -18,10 +18,20 @@ the UI is gone, and the core never knew the addon's name.
 | `slot` | Where it appears (see the catalog below) |
 | `kind` | `link` (navigate) or `action` (the client POSTs to `url`) |
 | `method` | For an `action`: `POST`, or empty, which is stored as `POST`; no other method is accepted, in a manifest's `ui.slots[]` too |
-| `label`, `icon` | Button text and a [lucide](https://lucide.dev) icon name (safe fallback if unknown) |
+| `label`, `icon` | Button text and its icon: a name of the portal's palette (see [Icons](#icons)); any other name, or none, is the puzzle |
 | `url` | Destination. Placeholders are substituted client-side: `{q}` = the current search query |
 | `status_url` | Optional: a feed the client may poll to decorate the button with live state |
 | `ord`, `enabled` | Ordering within the slot; kill-switch |
+
+## Icons
+
+An addon names an icon; it never ships one. `icon` is a name of the portal's
+palette, the names in zaentrum-portal's
+[`src/lib/icons.tsx`](https://github.com/zaentrum/zaentrum-portal/blob/main/src/lib/icons.tsx):
+`download`, `globe`, `list-video` and the others listed there. Any other name,
+or none, is the puzzle, the portal's icon for an installed addon. A `page` an
+addon adds to the apps names its icon in the menu the same way
+([addons in the apps](../../spec/chino/addons.md#1931-the-section-and-a-contribution), 19.3.1).
 
 ## The API
 
