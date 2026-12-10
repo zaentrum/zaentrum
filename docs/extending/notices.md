@@ -194,9 +194,9 @@ counted — `notices`, `unread`, `people`, `latest`, with the `kept` cap and
 | Notices in portal-api: posting, reading, limits, retention, deletion with the person and the addon | ✅ shipped |
 | The bell in the portal's header | ✅ shipped |
 | chino-api's `/api/v1/notices` for the apps | ✅ shipped |
-| Notices in chino on the web, the TV apps and the phone apps | 🔶 next — each reads `/api/v1/notices` as above |
+| Notices in chino on the web, the TV apps and the phone apps | ✅ shipped on the web since v0.5.0; built in the phone app, Android TV and the Samsung TV app, each reading `/api/v1/notices` as above |
 | A notice that opens a page of the addon's own: posted and checked by portal-api, served with the notices, and passed on by chino-api | 🔶 built in portal-api and chino-api (19.C6); in no release yet |
-| The apps open such a page | 🔶 next, on the web (19.C13); the phone app and the TVs after it |
+| The apps open such a page | 🔶 built on the web (19.C13); in no release yet; the phone app and the TVs after it (19.C15 to 19.C17) |
 | Push to a device that is not open | 🧭 not designed |
 | Addon service accounts made by the platform | 🧭 roadmap — made by hand today, see [identity](./identity.md) |
 

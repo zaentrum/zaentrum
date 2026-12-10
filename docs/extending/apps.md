@@ -292,7 +292,7 @@ addon the person's token as before ([identity](./identity.md)).
 | A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
 | The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | 🔶 built in portal-api, the operator and the sample addon (19.C5); in no release yet |
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | 🔶 built in portal-api and chino-api (19.C4); in no release yet |
-| A notification that names a page | 🔶 built in portal-api and chino-api (19.C6); in no release yet; no app opens one yet (19.C13) |
-| The web draws contributions | 🔶 next (19.C7 to 19.C14) |
+| A notification that names a page | 🔶 built in portal-api and chino-api (19.C6), and opened by the web (19.C13); in no release yet; the phone app and the TVs after it (19.C15 to 19.C17) |
+| The web draws contributions | 🔶 built on the web (19.C7 to 19.C14); in no release yet |
 | The phone app, Android TV and the Samsung TV app draw them | 🧭 after the web (19.C15 to 19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |
