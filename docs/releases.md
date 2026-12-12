@@ -291,12 +291,23 @@ package `zaentrumio`, application `zaentrumio.Chino` (`config.xml`).
 
 A store never lets a published id change, so a fork publishes under its own:
 `-PchinoAppId` (Android), `CHINO_BUNDLE_ID` in `iosApp/Configuration/` (iOS),
-the ids in `config.xml` (Samsung). Two identifiers don't follow the app id: the
-code's Kotlin namespace, and the phone app's OAuth redirect URI, which identity
-providers register exactly as written ([chino-mobile, redirect URI](https://github.com/zaentrum/chino-mobile#redirect-uri)).
-A new redirect URI breaks sign-in wherever it isn't registered yet: it goes
-into the operator's realm, and is announced for external providers, one release
-before a build uses it.
+the ids in `config.xml` (Samsung). The code's Kotlin namespace doesn't follow the
+app id.
+
+The phone app's OAuth redirect URI is to follow it: the app id and
+`:/oauth/callback`, `io.github.zaentrum.chino:/oauth/callback` for the published
+app ([section 3.4.5](../spec/chino/start.md#345-the-way-back-to-the-phone-app)).
+Identity providers register a redirect URI exactly as written, and a new one
+breaks sign-in wherever it isn't registered yet, so the server and the operator
+come a release before the app. As of 3.C21 chino-api names the URIs registered
+for the phone apps' client in `/api/config` (`oidcRedirectUris.mobile`). The
+operator registers the published app's own beside
+`cloud.nalet.chino:/oauth/callback` in its realm, a fork's with
+`identity.mobileRedirectUris`, and has chino-api name one only once the realm
+has it; with an external provider the admin registers the URI and lists it in
+`identity.mobileRedirectUris` ([sign-in redirects](./operator.md#sign-in-redirects)).
+The phone app itself still returns to `cloud.nalet.chino:/oauth/callback` until
+a later build ([chino-mobile, redirect URI](https://github.com/zaentrum/chino-mobile#redirect-uri)).
 
 ### Publishing the apps
 

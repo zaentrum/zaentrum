@@ -125,7 +125,8 @@ them unset.
 | `identity.issuerScheme` | enum `http` \| `https` | `http` | Scheme of the derived issuer + Keycloak `KC_HOSTNAME`. Use `https` when TLS is terminated at the edge — needed for any host but a `localhost` name, where plain http cannot sign in. |
 | `identity.clientId` | string | `chino-web` | Public OIDC client id the web SPA authenticates as. |
 | `identity.tvClientId` | string | — | Public client the TV apps sign in through, with the device authorization grant and PKCE (S256); chino-api advertises it in `/api/config`. Empty: the bundled realm's `chino-tv` with `bundled`, chino-api's own default `chino` with `external`. |
-| `identity.mobileClientId` | string | — | Public client the phone and tablet apps sign in through: the authorization code with PKCE (S256) in the system browser, returning to `cloud.nalet.chino:/oauth/callback` exactly; advertised in `/api/config`. Empty: the bundled realm's `chino-mobile` with `bundled`, `chino` with `external`. |
+| `identity.mobileClientId` | string | — | Public client the phone and tablet apps sign in through: the authorization code with PKCE (S256) in the system browser, returning to a redirect URI of the app's ([sign-in redirects](#sign-in-redirects)); chino-api advertises it in `/api/config` (`oidcClientId.mobile`). Empty: the bundled realm's `chino-mobile` with `bundled`, chino-api's own default `chino` with `external`. |
+| `identity.mobileRedirectUris` | []string | `[]` | Redirect URIs of phone and tablet apps, at most 8, each an app's id and `:/oauth/callback` and at most 255 characters; chino-api names them in `/api/config` (`oidcRedirectUris.mobile`). With the bundled realm's `chino-mobile`: a fork's, which the operator registers beside the published app's two. With `external`, or a client of your own in `mobileClientId`: what is registered at that client, and nothing else is named. The resource and the chart refuse anything else: a web address, a wildcard, a name without a dot. |
 | `identity.audience` | string | `chino` | Expected token audience services validate against. |
 | `identity.loginTheme` | string | — (Keycloak default) | Bundled Keycloak login theme name (the demo uses `zaentrum`). |
 | `identity.exposeAdminConsole` | bool | `false` | Publish the bundled Keycloak's admin console and admin API on the public host, under `/auth/admin` (the Ingress or Routes then send `/auth` whole to Keycloak). Off: the public host routes only what people sign in through — `/auth/realms` (the login and account pages, the OIDC endpoints) and `/auth/resources` — and the console answers only through a port-forward, at `http://localhost:8080/auth/admin/` after `kubectl port-forward svc/keycloak 8080:80` ([the admin console](./self-hosting.md#the-admin-console)). |
@@ -137,9 +138,11 @@ from `hostname` and the routing: the public URL — with plain `http` beside it 
 OpenShift Routes serve the host, and `https://<routing.hosts.chino>` for `chino-web` in
 subdomains routing. `chino-web` returns to `<origin>/auth/callback`; the portal and the
 catalog consoles (`zaentrum-web`) to `<origin>/portal/`, `/katalog/` and
-`/katalog-manage/`, each followed by `auth/callback`; the phone and tablet app to its own
-scheme; the TV app signs in with the device grant, and `zae` keeps its loopback
-redirects. Web origins are those origins; signed out, `chino-web` returns to the bare
+`/katalog-manage/`, each followed by `auth/callback`; the phone and tablet apps (`chino-mobile`)
+to `io.github.zaentrum.chino:/oauth/callback`, the published app's own, to
+`cloud.nalet.chino:/oauth/callback`, which every build returned to before, and to those
+of `identity.mobileRedirectUris`; the TV app signs in with the device grant, and `zae`
+keeps its loopback redirects. Web origins are those origins; signed out, `chino-web` returns to the bare
 origin, the portal and the consoles to their base paths.
 
 A new realm imports those lists. On a realm that exists the operator runs a realm Job
@@ -151,6 +154,17 @@ redirect URIs and web origins an earlier import gave `zaentrum-web`, `chino-web`
 client served from any other address needs a client of its own in the realm, made in the
 [admin console](./self-hosting.md#the-admin-console), with the audience the services
 validate (`identity.audience`).
+
+A phone app signs in through its own redirect URI, its app id and `:/oauth/callback`,
+where `/api/config` names it, and through `cloud.nalet.chino:/oauth/callback` where it
+doesn't. With bundled identity chino-api names a URI only once the realm has it: once the
+realm Job of the render that registers it has succeeded. So it is on a new install too,
+as the import skips a realm that exists, and after a restore, which brings back the realm
+of its dump; until then the apps sign in through the earlier URI. With an external
+provider, or a client of your own, chino-api names what `identity.mobileRedirectUris`
+lists, at once: register a URI at the client first, then list it, the published app's
+own, `io.github.zaentrum.chino:/oauth/callback`, among them. To take one away, take it
+off the list first, and off the client once chino-api runs without it.
 
 ### `spec.features`
 
