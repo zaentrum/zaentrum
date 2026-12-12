@@ -294,7 +294,9 @@ Figure 4.7: Home on a phone held sideways, at 780 × 360 dp.
 
 The tabs run down the left edge as a rail while the phone is sideways
 ([chapter 2](./frame.md)). The web on a phone held sideways has the layout of
-figure 4.7 without part 3.
+figure 4.7 without part 3. Until change 2.C4 is built, the phone app held
+sideways has the rail of a computer, which holds zap, and home's zap entry,
+part 3, shows only while the tabs at the bottom show.
 
 ### 4.4.3 Turning the phone
 
@@ -304,7 +306,9 @@ hero is as wide as the screen with the artwork above the name; sideways, it is
 no taller than the screen allows and the words stand left of the artwork. The
 cards keep their size, so a row shows more of them sideways. A screen less
 than 600 dp wide has the layout of figure 4.6, and from 600 dp, as a phone held
-sideways is, that of figure 4.7.
+sideways is, that of figure 4.7. Until 2.C4 is built, the zap entry goes when
+the phone is turned sideways and the rail takes the tabs' place, and comes back
+when it is turned upright.
 
 ## 4.5 Home on a TV
 
