@@ -354,6 +354,9 @@ Figure 2.8: The frame on a phone held upright, at 360 × 780 dp.
    place, because the phone keeps titles to watch offline
    ([chapter 13](./downloads.md)).
 
+The bar and the tabs are 56 dp high each and the avatar is 28 dp, as the figure
+draws them; everything in them that can be touched answers on 48 dp at least.
+
 The downloads tab is there while the server offers downloads or something is on
 the phone ([chapter 13](./downloads.md)); without it, the phone has four tabs. A
 screen opened from a view, such as settings or a title's page, shows a back

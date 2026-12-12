@@ -329,10 +329,13 @@ shows it upright and figure 10.6 sideways. The parts are those of figure 10.4;
 the numbers mark where the phone differs, and section 10.4.3 says what happens
 when the phone is turned.
 
-In the phone app, zap is a screen of its own: it covers the top bar and the
-tabs, and the phone's back returns to home, where its entry is. A swipe up
-brings the next card and a swipe down the card before, its scene again from
-where the card began. A tap anywhere is **watch**.
+In the phone app, zap is a screen of its own, held either way and on a tablet
+too: it covers the top bar, the tabs and the rail, and the phone's back returns
+to where it was opened, home's entry or the view the rail was on. An iPhone and
+an iPad have no back of their own, so there a back arrow, 48 dp and clear of
+the notch, is at the top left. A swipe up brings the next card and a swipe down
+the card before, its scene again from where the card began. A tap anywhere is
+**watch**.
 
 ### 10.4.1 Held upright
 

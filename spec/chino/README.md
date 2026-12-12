@@ -46,8 +46,9 @@ the text refers to: figure 4.2 is the second figure of chapter 4.
 | Phone | 360 dp wide | the phone app, and the web on a phone |
 | TV | 960 × 540 dp, the grid Android TV lays out on | both TV apps |
 
-A tablet runs the phone app and has the phone's layout until this specification
-draws one of its own.
+A tablet runs the phone app, in the frame of a computer
+([section 2.3](./frame.md#23-the-frame-on-a-computer)); the screens inside it
+have the phone's layout until this specification draws one of their own.
 
 Pink marks are notes on a drawing, never part of a screen. A pink number points
 at a part of the screen, and the numbered list under the figure's caption says
