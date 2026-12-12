@@ -139,10 +139,10 @@ names joined by dots, `copy.share`, not `{copy.share}`.
   once the page shows no progress, the app stops reading it again.
 - **Reading again.** An app reads a page again every 5 seconds while it shows
   a progress that is active, and every 30 seconds while all of them wait,
-  never while it is hidden. portal-api keeps a read's answer for ten seconds
-  ([the bounds](#what-portal-api-serves)), so your addon is asked at most
-  every ten seconds for one person's page, and a number moves on the screen
-  at most that often.
+  never while it is hidden. portal-api keeps an answer that carries an
+  active progress for 4 seconds, so each of those reads reaches your addon,
+  and every other answer for ten ([the bounds](#what-portal-api-serves)).
+  Your addon is asked at most once in 4 seconds for one person's page.
 - **One progress** on a row and one on a page for one thing, nowhere else.
   The [sample addon](https://github.com/zaentrum/sample-addon) shows a
   progress in every state: keep each of its titles and open its page
@@ -265,7 +265,8 @@ fields. Your answer never reaches an app as it is.
   and runs 10 actions a minute at the most. Two of your contributions that
   name the same read with the same values are one call: portal-api keeps a
   read's answer for ten seconds, for the person and the language it was made
-  for.
+  for, and one that carries a progress in the state active for 4
+  ([showing how far something is](#showing-how-far-something-is)).
 - **Your answer** is mapped as `show` says. Every value is plain text, cut
   to its field's limit with “…”; a list holds 20 cards, a page's list 50
   rows. An answer that is no JSON, larger than the bound, a failure, or a
