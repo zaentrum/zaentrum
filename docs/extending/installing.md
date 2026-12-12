@@ -283,8 +283,15 @@ The address is validated the same way the embed proxy validates its targets:
 in-cluster names only. portal-api will not fetch a manifest from the internet.
 Its host must also name the primary's Service — `http://my-addon`,
 `http://my-addon:8080` or `http://my-addon.<namespace>.svc.cluster.local` —
-because that name is the workload the portal matches; an IP address is
-refused with `422`.
+because that name is the workload the portal matches. An address portal-api
+cannot read — no URL, no http(s) scheme, no host, a host outside the
+cluster, an IP address — is refused with `400` and a sentence that names
+what is wrong with it, before anything is read. A capability descriptor the
+addon serves that breaks a rule of a descriptor — a key named twice, a field
+of another type, past its size — is refused with `422` and the reason. `502`
+is an addon that did not answer, or answered with a failure or a redirect.
+The registry holds an app's `proxyUrl` to the same in-cluster rule where it
+is written, `400`.
 
 ### What install refuses
 

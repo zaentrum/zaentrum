@@ -84,7 +84,8 @@ portal-api holds it to your manifest as the notice is posted, and refuses it,
   as no text, or gives one the page wouldn't take from an app: not of its
   `type`, not among its `values`, or one that doesn't fill a segment of its
   path;
-- a value is longer than 200 characters or holds a control character, the
+- a value is longer than 200 characters or holds a control character, a
+  bidirectional formatting character or a line or paragraph separator, the
   values are longer than 1,000 characters together, or `with` gives more
   than 8 values;
 - the notice also has a `link`: `open` takes the link's place.
@@ -136,8 +137,8 @@ They hold whoever posts.
 
 | Rule | |
 |---|---|
-| Text | `title` at most 80 characters, one line; `body` at most 280, line breaks allowed; both plain text — no control characters, no bidirectional formatting characters. Clients show them as text, never as markup |
-| Link | Held to the [slot link rule](./slots.md#where-a-row-may-lead) — one function decides both: a path on the instance, or an absolute http(s) URL on its own origin; never `javascript:`, `data:`, another host, `//host`, credentials or dot segments. A path is made absolute on the instance's public origin when portal-api knows it |
+| Text | `title` at most 80 characters, one line; `body` at most 280, line breaks allowed; both plain text — no control characters. A bidirectional formatting character (the marks U+200E, U+200F and U+061C, an embedding, an override, an isolate) and a line or paragraph separator (U+2028, U+2029) are written as a space, and the notice is kept. Clients show them as text, never as markup |
+| Link | Held to the [slot link rule](./slots.md#where-a-row-may-lead) — one function decides both: a path on the instance, or an absolute http(s) URL on its own origin, at most 2048 characters; never `javascript:`, `data:`, another host, `//host`, credentials or dot segments. A path is made absolute on the instance's public origin when portal-api knows it, and is at most 2048 characters so too |
 | Item | Letters, digits and `. _ : -`, at most 128 |
 | Limits | Per addon: 100 at once, then one a second. Per person posting to themselves: 10, then one every six seconds. Per replica of portal-api |
 | Kept | A person keeps their newest 100: a new one past that removes the oldest. Every notice goes after `PORTAL_NOTICE_RETENTION` (default `2160h`, 90 days), swept at boot and every hour |

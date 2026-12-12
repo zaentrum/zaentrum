@@ -58,11 +58,13 @@ both.
   (`/portal/app/<addon>?q={q}`) or an absolute http(s) URL on the instance's
   own origin — never another host, never `javascript:`, `data:` or any other
   scheme, never `//host`, credentials, or `.` and `..` segments, spelled out
-  or percent-encoded.
+  or percent-encoded; at most 2048 characters, and so too once a path is
+  made absolute on the instance's origin at install.
 - An action an addon contributes leads to its own API through the portal's
   proxy, `/api/portal/apps/<addon>/…`: it carries the user's token.
 
-A row written before these rules that breaks them is not served.
+A row written before these rules that breaks them is not served; nor is one
+whose `url` is longer than 2048 characters.
 
 ## Slot catalog
 

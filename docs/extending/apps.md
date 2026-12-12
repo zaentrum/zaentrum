@@ -102,6 +102,10 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   - An action with no label, and a group, a section or a page with no title,
     which a screen reader names it by; a question, a toast or a badge with
     no text.
+  - A fact with no label, or with neither a `text` nor a `time`; a card with
+    no title, in `show.card`, a row's or a section's `card`; and a list's
+    row (`show.row`) with no title. An app leaves each of them out, so the
+    install says why instead.
   - A `role` other than `user` or `admin`; a value's `in` other than `path`
     or `query`, or for an action's value also `body`; its `type` other than
     `string` or `int`; its name not in camelCase, or another value's; and
