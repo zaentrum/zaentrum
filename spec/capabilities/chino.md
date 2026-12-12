@@ -97,7 +97,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 - Move between home, movies, shows, watchlist, zap and settings: web: a rail, tabs below 768 px; phone: tabs, a rail from 600 dp, downloads on Android; TVs: a rail of icons that never opens
 - Open a view, a title or a list again from a link, a reload or the browser's back: titles, people, the watchlist, search and the account have addresses; movies, shows, zap, settings and an opened list don't
 - Go back to the screen before, as it was left: web: back from a title's page lands on home, not on movies, shows or a list; Samsung: home, the views and title pages load anew
-- See which account is signed in: initials in the avatar, name and email on the account page; phone and Android TV fetch a picture from an outside service
+- See which account is signed in: initials in the avatar, the same colour in every app; name and email on the account page
 - Keep what matters inside a TV's safe area: Android TV keeps it in the player and zap only; the frame starts at the screen's edge
 - Get the web app's new version with one reload: a toast offers reload once a new version is waiting
 - Use every screen with a screen reader: web cards aren't controls; iOS player unnamed; portal and console lack skip links; TVs untried, Samsung misses the voice guide

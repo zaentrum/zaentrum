@@ -121,13 +121,13 @@ What an open product owes the people who run it, check it and build on it. Speci
 | Change the platform and have the change taken in: a guide, and tests on every change | operator | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 | Check that an image is the project's, and see what it was built from and what it holds | operator | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 | Keep every repository free of other products' names and of acquisition, on every change | operator | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
-| Call nothing but the server one was given, unless the person starts it | system | partial | partial | partial | partial | partial | partial | [platform trust](../platform/trust.md) |
+| Call nothing but the server one was given, unless the person starts it | system | partial | built | built | partial | partial | partial | [platform trust](../platform/trust.md) |
 
 - Report a security hole in private, and get an answer: one security policy, in the organisation's shared repository; private reporting on in every repository
 - Change the platform and have the change taken in: a guide, and tests on every change: a guide in the organisation's shared repository and an AGENTS.md in each; every repository's tests run on its pull requests
 - Check that an image is the project's, and see what it was built from and what it holds: every image of a release is signed, with its build's record and list, from v0.6.4 on; the subtitler's images are not
 - Keep every repository free of other products' names and of acquisition, on every change: one check, in the organisation's shared repository, called by every repository on pull requests and on main; no installation's names
-- Call nothing but the server one was given, unless the person starts it: the web apps load their typefaces from a public font service; the phone and Android TV apps an avatar from an outside service
+- Call nothing but the server one was given, unless the person starts it: the web, the Samsung TV app, the portal and the catalog console load their typefaces from a public font service
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

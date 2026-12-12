@@ -57,10 +57,8 @@ repositories.
   its build or a list of what it holds.
 - **What the apps call.** The web, the Samsung TV app, the portal and the
   catalog console load their two typefaces from a public font service, in
-  their page's head. The phone and Android TV apps fetch an avatar from an
-  outside avatar service by a hash of the account's e-mail address
-  (change 3.C13 of [chino, chapter 3](../chino/start.md) takes that out).
-  Nothing else leaves the apps but to the server, and to what a person starts:
+  their page's head. Nothing else leaves the apps but to the server, and to
+  what a person starts:
   a cast, a trailer that is only online
   ([what the apps send](../../docs/releases.md#what-the-apps-send)).
 - **What an addon builds on.** The documentation's
@@ -152,9 +150,8 @@ was built from:
 ## What the apps call
 
 The typefaces are part of each app: their files are in the app's own bundle,
-and no page asks a font service for them. With change 3.C13 built as well, an
-app calls the server it was given, and nothing else unless the person starts
-it.
+and no page asks a font service for them. An app calls the server it was
+given, and nothing else unless the person starts it.
 
 ## What an addon builds on
 

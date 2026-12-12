@@ -157,8 +157,8 @@ capability, the face that has it and the face that lacks it.
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
 | Web | 86 | 20 | 38 | 181 | 1 |
-| Phone | 75 | 43 | 38 | 169 | 1 |
-| Android TV | 80 | 25 | 36 | 184 | 1 |
+| Phone | 76 | 42 | 38 | 169 | 1 |
+| Android TV | 81 | 24 | 36 | 184 | 1 |
 | Samsung TV | 44 | 30 | 66 | 185 | 1 |
 | Portal | 40 | 17 | 39 | 230 | 0 |
 | Catalog console | 14 | 12 | 28 | 272 | 0 |
@@ -167,7 +167,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 496 | 474 | 22 | 2 | 442 | 51 | 0 |
+| 496 | 474 | 22 | 2 | 440 | 53 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

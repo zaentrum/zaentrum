@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 496 |
 | proposed | 2 |
-| approved | 442 |
-| built | 51 |
+| approved | 440 |
+| built | 53 |
 | verified | 0 |
 | withdrawn | 1 |
 
@@ -80,7 +80,7 @@ Approving the change takes the recommendation.
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [2.C10](../chino/frame.md#27-changes) | help in the avatar's menu | Web, Phone app | approved |
-| [3.C13](../chino/start.md#37-changes) | No picture in the avatar | Web, Phone app, Android TV | approved |
+| [3.C13](../chino/start.md#37-changes) | No picture in the avatar | Web, Phone app, Android TV | built |
 | [3.C18](../chino/start.md#37-changes) | The apps in their devices' stores (needs the owner) | Phone app, Android TV, Samsung TV | approved |
 | [4.C4](../chino/home.md#47-changes) | The hero's line: year, length and genre | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C8](../chino/home.md#47-changes) | Phone app: play alone on the hero | Phone app | approved |
