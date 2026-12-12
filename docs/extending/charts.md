@@ -165,6 +165,7 @@ zaentrum:
   namespace: zaentrum
   hostname: media.example.org
   issuer: https://media.example.org/auth/realms/zaentrum
+  publicURL: https://media.example.org
   issuerHostAliasIP: ""
   imagePullSecrets: []
   partOf: zaentrum-addons
@@ -181,6 +182,7 @@ zaentrum:
 | `namespace` | The platform namespace, which is the addon's namespace |
 | `hostname` | The platform's public hostname (`spec.hostname`) |
 | `issuer` | The OIDC issuer the platform services use — the one tokens reaching the addon are issued by |
+| `publicURL` | The origin people reach the platform at, `https://` or `http://` and the hostname: the address portal-api is given, which a pass's `iss` starts with ([the pass](./apps.md#the-pass)). Derive the pass's issuer from it, never from `issuer`, whose scheme can differ |
 | `issuerHostAliasIP` | `spec.network.issuerHostAliasIP`: an IP address the platform maps its hostname to (a `hostAliases` entry), so pods validating tokens reach an issuer terminated at the edge from inside the cluster. Empty for none. A chart decides which host it aliases to it — typically the issuer's host |
 | `imagePullSecrets` | Pull secret names (`spec.imagePullSecrets`); empty for public images. Pods may use them without the chart rendering them |
 | `partOf` | `<platform part-of or namespace>-addons`, the value for `app.kubernetes.io/part-of` |

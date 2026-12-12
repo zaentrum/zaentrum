@@ -247,7 +247,8 @@ call, `401`, where one fails:
 2. **`aud` is your addon's key.** A pass for another addon is not one for
    you.
 3. **`exp` has not passed**, give or take a few seconds between the clocks.
-4. **`iss`**, where your addon is told its platform's address: that address
+4. **`iss`** is the platform's address your chart is told,
+   `zaentrum.publicURL` ([platform values](./charts.md#platform-values)),
    followed by `/api/portal`.
 
 `role` is the person's role on the platform: `admin` for a person who holds
