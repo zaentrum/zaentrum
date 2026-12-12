@@ -335,7 +335,9 @@ to where it was opened, home's entry or the view the rail was on. An iPhone and
 an iPad have no back of their own, so there a back arrow, 48 dp and clear of
 the notch, is at the top left. A swipe up brings the next card and a swipe down
 the card before, its scene again from where the card began. A tap anywhere is
-**watch**.
+**watch**. A zap that is open stays open when the server can't be reached, and
+back still returns to where it was opened: 10.C21 only stops zap from being
+offered.
 
 ### 10.4.1 Held upright
 
