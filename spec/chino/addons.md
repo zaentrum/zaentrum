@@ -267,7 +267,8 @@ install whose section breaks a rule, with the reason, and writes nothing:
 - a `progress` stands anywhere but on a list's row or a page for one thing;
   one of its values is not a path into the answer; its `states` name a state
   other than `active`, `waiting` and `failed`; or it names neither a share nor
-  any other value (19.C21, section 19.6);
+  any other value: `done`, `total`, `episodes`, `speed` or `left`, so that one
+  with a text alone is refused (19.C21, section 19.6);
 - an object names a key twice, or the section is larger than 64 KiB.
 
 The limits of schema 1:
@@ -446,7 +447,10 @@ app draws for a title without artwork.
 Two contributions of one addon that name the same read with the same values
 share one call: portal-api keeps a read's answer for ten seconds, for the
 person it was made for, so the two sections of a title's page are one request
-to the addon. It keeps no answer longer.
+to the addon. An answer that carries a progress in the state `active` is kept
+for 4 seconds alone, so that a page that reads again every 5 seconds while a
+bar moves (section 19.8) gets a new answer each time. It keeps no answer
+longer.
 
 ## 19.5 The slots
 
@@ -798,7 +802,7 @@ Which slot takes which:
 |---|---|
 | `share` | the path to how much is done, a number from 0 to 100. Where it is missing, null, no number or out of range, the share isn't known |
 | `done`, `total` | the paths to the bytes done and the bytes in all: “1.4 of 2.2 GB” |
-| `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”. It takes the place of `done` and `total` |
+| `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”. Where the answer gives both, they take the place of the size in the value line; else the size shows. More done than in all is passed on as it is, not cut |
 | `speed` | the path to the bytes a second: “12 MB/s” |
 | `left` | the path to the seconds still to go: “about 4 minutes left” |
 | `text` | the addon's own words after the numbers, a text: “waiting for a source” |
@@ -810,8 +814,10 @@ Which slot takes which:
   addon's text, with “ · ” between them. Each the addon doesn't give is left
   out, and the app guesses none: a speed of 0, and a time left while nothing
   moves, are left out too. portal-api passes the values on as numbers, and
-  leaves out one that is no number, is below 0, or is past its limit; done
-  more than total leaves out the size.
+  leaves out one that is no number, is below 0, or is past its limit; bytes
+  done more than in all leave out the size. A progress whose values and text
+  the answer leaves all missing is left out, and the row or the page shows
+  without one.
 - **A share that isn't known** draws no bar, as the design system has it,
   since a bar that doesn't move reads as stuck: while it is `active`, the
   design system's small loader stands before the value line; while it waits
@@ -873,7 +879,9 @@ person leaves the page or the action works. Nothing on the page changes.
   contribution's content when the place that shows it opens.
 - **While something is on its way** (19.C21). A page that shows a progress
   which is `active` reads its contribution again every 5 seconds, and one
-  whose progresses all wait, every 30 seconds. Five seconds is often enough
+  whose progresses all wait, every 30 seconds. portal-api keeps an answer
+  with an `active` progress for 4 seconds, not 10, so each read is new
+  (section 19.4.7). Five seconds is often enough
   for a speed and a time left to mean something, and it is one read of one
   contribution for one open screen, which portal-api and the addon bear and a
   phone's battery hardly feels while the screen is on; a number that stands
