@@ -157,7 +157,7 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 0 | 5 | 0 |
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
-| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 11 | 0 | 11 | 0 | 0 |
+| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 12 | 0 | 11 | 1 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
@@ -234,6 +234,7 @@ The rail, the bar, the tabs and the avatar's menu at every size, and the apps ta
 | [2.C9](../chino/frame.md#27-changes) | The avatar's name for a screen reader | Web, Phone app, Android TV, Samsung TV | approved |
 | [2.C10](../chino/frame.md#27-changes) | help in the avatar's menu | Web, Phone app | approved |
 | [2.C11](../chino/frame.md#27-changes) | The apps take the design system's components | Web, Phone app, Android TV, Samsung TV | approved |
+| [2.C16](../chino/frame.md#27-changes) | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | built |
 
 ## Every text from the message catalogue, in the person's language
 

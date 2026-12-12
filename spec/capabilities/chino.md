@@ -110,7 +110,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 | `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C7, 4.C16, 6.C1, 7.C1 | — | — | — |
 | `open-view-by-address` | 2.C6, 5.C12, 8.C14 | build | — | — |
 | `go-back` | 4.C18, 5.C12, 6.C23, 8.C14 | build | — | — |
-| `see-who-is-signed-in` | 2.C1, 2.C9, 3.C12, 3.C13, 16.C12 | — | `chino-api GET /api/v1/me` | — |
+| `see-who-is-signed-in` | 2.C1, 2.C9, 2.C16, 3.C12, 3.C13, 16.C12 | — | `chino-api GET /api/v1/me` | — |
 | `keep-tv-safe-area` | 2.C8 | build | — | — |
 | `reload-new-web-version` | 17.C15 | — | — | — |
 | `use-with-screen-reader` | 2.C14, H.C18, K.C26 | build | — | — |
