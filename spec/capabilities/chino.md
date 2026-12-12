@@ -50,7 +50,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Get the app from the device's own store: Android on Google Play for internal testing only; iOS, Samsung and a public listing not yet
 - Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the security tab and the one sign-in entry are not built
 - Sign in with a second factor: no app or console offers or links to it; bundled identity's account page under /auth/realms lets one add an authenticator app, by default
-- Lock an account on a shared device behind a code: switching accounts asks for nothing, so a rating cap ends at the account chooser
+- Lock an account on a shared device behind a code: the server keeps codes (P.C13); in the apps switching accounts asks for nothing, so a rating cap ends at the chooser
 - Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; none knows a home address
 - Sign in on a page in one's own language: the sign-in pages are in English whatever the device or the app says
 
@@ -73,7 +73,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `get-app-from-store` | 3.C18 | build | — | — |
 | `reset-own-password` | R.C1, R.C5, P.C14, P.C15 | build | — | — |
 | `use-second-factor` | P.C14, P.C15, 16.C22 | build | — | — |
-| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20 | build | — | — |
+| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20, P.C19 | build | — | — |
 | `refuse-plain-http-elsewhere` | N.C3, N.C4, N.C5, N.C7, N.C8, N.C9, N.C10 | build | — | — |
 | `sign-in-in-own-language` | N.C15, 16.C23 | build | — | — |
 

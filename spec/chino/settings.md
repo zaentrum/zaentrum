@@ -941,9 +941,13 @@ Each button opens the design system's dialog, its title the action:
 - **forgot code?**, a quiet button in change code and remove code, on the web and in the phone app. It
   says “Sign in again to set a new code.”, with **sign in**. The app signs the person in again, with
   their password, and then opens set a code, which the server takes without the current code for 5
-  minutes after a sign-in.
+  minutes after a sign-in. A sign-in that comes back as another account is not kept: the app stays in the
+  account it was in and says so. A new code sent after the 5 minutes says “Sign in again to set a new
+  code.” again, with **sign in**.
 - On a TV the dialogs have the pad of section 3.5.5 and no forgot code?; they say “Forgot it? Set a new
   one in chino in a browser, or ask an admin of this server.”
+- Where the server keeps no codes, the group isn't shown: a chino-api older than the lock answers its
+  routes 404, and one without its database 503.
 
 ### 16.5.8 Sign-in and security
 

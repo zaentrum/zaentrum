@@ -296,10 +296,10 @@ portal-api offers the page what it offers today, and more:
 | Route of portal-api | What it does |
 |---|---|
 | `GET /api/portal/people` | each person also carries `libraries`, `downloads`, `maxHeight` and `maxStreams`, beside `maxRating`; and the answer carries `libraries`, the catalog's libraries with id, name and kind, which portal-api asks of the catalog with the admin's own sign-in: an empty list while the catalog has none |
-| `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`) and `secondFactor` (`set`, `kinds`) |
+| `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, and `secondFactor` (`set`, `kinds`) |
 | `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null) |
-| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock) |
-| `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider (section Sign-in and security) |
+| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); with an outside identity provider too, `{id}` then the account's subject |
+| `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
 A right on an admin is refused with 400, as a cap is today: a right is for a
 user. Choosing the role admin in the form empties the rights. A library id
@@ -499,14 +499,25 @@ or the hash. It deletes them with the account.
   whatever is sent; the later of the two ends counts. So a code can't be
   guessed by naming new devices. A count ends with a right code, when the
   code is set, changed or cleared (every count of the account), and 15
-  minutes after its last wrong try.
+  minutes after its last wrong try. This count, by device and by account,
+  holds where ADR-0018 speaks of 5 tries on one device alone.
+- **How long a code holds.** At 10 tries in 15 minutes, a code of 4 digits
+  holds about five days against someone who tries all day, and one of 6
+  digits more than a year. The owner keeps 4 to 8 digits and these counts; a
+  wait that grows after each stop is P.C19.
 - **A change without the current code** where one is set, and without a
   fresh sign-in, answers 403 `current_needed`, and isn't a try. A `current`
   that is sent is checked, and a wrong one is a try, a fresh sign-in or not.
 - **The bearer** comes in the `Authorization` header alone: these routes
   refuse one in the address, 401.
 - **The device** is the app's installation id: 16 random bytes in hex, which
-  an app makes at its first start and keeps with its own data.
+  an app makes at its first start and keeps with its own data, through a
+  sign-out and a change of server. On the web it is kept in the browser's own
+  storage: one for each browser profile, made anew when the site's data are
+  cleared.
+- **Busy.** chino-api checks two codes at a time; a third, meanwhile, answers
+  503 `account lock busy` with `Retry-After: 1`. The app sends it once more
+  after a second, and then takes it as no answer.
 - **A code that is no code**, anything but 4 to 8 digits, answers 400
   `code_form`.
 - **A fresh sign-in stands in for the code.** A bearer whose sign-in, its
@@ -535,17 +546,30 @@ and removing it. Their rules:
   204.
 - **Without the server** an account with a code cannot be chosen: the app says
   that the server checks the code and cannot be reached. The account that was
-  open stays open.
+  open stays open. An account whose last answer said it has no code opens as
+  it does with the server: a code set on another device since is asked once
+  the server answers again.
 - **Back after a while.** Where an account on the device has a code, the app
   opens on who's watching whenever it starts, and whenever it comes back to
   the front after 15 minutes or more away, so that an account left open does
   not stay open.
+- **When the open account goes**, because it signs out, is removed or its
+  sign-in is refused, the app opens on who's watching, whether an account on
+  the device has a code or not, and on sign in where no account is left. It
+  never makes another account the active one by itself (3.C20).
+- **Add account asks for the password.** On the phone, and on the web once it
+  holds several accounts (3.C19), adding an account opens the identity
+  provider's sign-in with `prompt=login`, so the password is asked even where
+  the browser is still signed in, perhaps as another person, and no account
+  opens around its code. A TV signs in with a code on another device, as
+  today.
 - **The one-time request.** When a device holds an account with a rating cap
   and the account being opened has no cap and no code, the app asks its person
   once, on that device, to set a code.
 - **The web** keeps one account in a browser and has no chooser, so it asks
   for no code. Its account page sets, changes and removes the code like the
-  apps'.
+  apps'. Once 3.C19 is built it asks for the code as the phone app does,
+  where ADR-0018 still rules a code on the web out.
 - **A device with one account** asks for no code.
 
 ### An admin clears a code
@@ -555,16 +579,27 @@ since 3 Nov 2026.” or “No code is set.”, and **clear code**, the danger
 button, while one is set. It asks first, and then calls
 `DELETE /api/portal/people/{id}/lock`, which portal-api passes to chino-api
 with the admin's own bearer. The person then sets a new code in their app. An
-admin sees that a code is set, never the code.
+admin sees that a code is set, never the code. Where chino-api doesn't
+answer, `GET /api/portal/people/{id}` carries `security.lock` as null, and
+the rest of the person as always. Clearing a code keeps none of the four
+rules of the people page: an admin may clear any account's code.
 
 With an outside identity provider the portal lists no people, so there an
-admin has no page to clear a code on; the fresh sign-in above is the way.
+admin has no page to clear a code on. `DELETE /api/portal/people/{id}/lock`
+is still served there, `{id}` the account's subject as the identity provider
+names it in `sub`, and portal-api passes it on to chino-api with the admin's
+own bearer, without looking the account up; `zae portal people clear-code`
+calls it with `--sub` (P.C18). The fresh sign-in above works there only where
+the provider puts `auth_time` into the access token and keeps it when the
+token is renewed.
 
 ### What the code does not do
 
 The code keeps a person out of another account in the apps. It does not
 protect the sign-ins a device holds from someone who takes the device apart,
-and it does not sign anyone out.
+and it does not sign anyone out. An app changed so that it skips the question
+opens any account the device holds: the code is as strong as the app, as
+ADR-0018 has it, and the platform accepts that.
 
 ## Sign-in and security
 
@@ -604,9 +639,14 @@ phone, whose sign-in outlives a browser's.
 **A lost second factor.** The security tab of the person's page shows
 **second factor**: “On: an authenticator app.” or “Off.”, and **remove second
 factor**, the danger button, while one is set. It asks first, and then calls
-`DELETE /api/portal/people/{id}/second-factor`. The person then signs in with
-the password alone and may add a second factor again. A new invite link does
-not remove a second factor.
+`DELETE /api/portal/people/{id}/second-factor`, which removes every second
+factor of the account, an authenticator app and a passkey alike, and never
+the password. The person then signs in with the password alone and may add a
+second factor again. A new invite link does not remove a second factor. An
+admin can't remove their own second factor here, but does so under sign-in
+and security, nor that of an account that administers the identity provider,
+which is changed in the provider's console: portal-api answers both with
+409.
 
 ## Forgotten passwords
 
@@ -812,7 +852,7 @@ the change it rests on is built:
 | `zae portal watching` | once P.C10 is built: the streams that are alive, newest first, as the page watching now has them: the stream's id, person, title, device, quality, since | `GET /api/portal/streams` |
 | `zae portal watching stop <id>` | once P.C10 is built: ends a stream, with the admin's name, as **stop** does; asks first | `DELETE /api/portal/streams/{id}` |
 | `zae portal people security <username>` | once P.C14 is built: whether a code is set and since when, and whether a second factor is on, as the security tab says them | `GET /api/portal/people/username:{username}`, its `security` |
-| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first | `DELETE /api/portal/people/username:{username}/lock` |
+| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first. With an outside identity provider `--sub` and the account's subject in place of the username | `DELETE /api/portal/people/username:{username}/lock`; with `--sub`, `DELETE /api/portal/people/{sub}/lock` |
 | `zae portal people remove-second-factor <username>` | once P.C14 is built: removes the person's second factor, as **remove second factor** does; asks first | `DELETE /api/portal/people/username:{username}/second-factor` |
 
 ## Changes
@@ -842,11 +882,12 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | P.C11 | The page watching now | Portal | none | the section The page watching now: a table of person, title, device, quality and since, asked again every 10 seconds; stop, after a question; the banner while a stream needs no session; its states and words | approved |
 | P.C12 | A stream needs a session | Server | chino-api serves every play route for an account's own stream pass or bearer | Recommended: from the release in which the fourth app is built to P.C9, chino-api serves every play route only for the pass of a session that is alive, so every stream is listed and can be stopped; `required` in the list of P.C10 says so. The other choice is to keep serving an account's own pass for good, which leaves the page incomplete for an app that is not updated | approved |
 | P.C13 | The account lock on the server | Server | no code: nothing is kept or checked when an account is chosen | chino-api, the section What chino-api keeps and checks: the code as a salted hash by account; `PUT /api/v1/me/lock`, `POST /api/v1/me/lock/check`, `GET` and `DELETE /api/v1/admin/accounts/{sub}/lock`; 5 wrong tries, then 15 minutes, by account and device; a sign-in at most 5 minutes old in place of the current code; deleted with the account | built |
-| P.C14 | The security tab: clearing a code, removing a second factor | Server, Portal | an admin cannot see or change either; a lost second factor needs the identity provider's admin console, which is not on the public host | portal-api: `security` in `GET /api/portal/people/{id}`, `DELETE /api/portal/people/{id}/lock` and `DELETE /api/portal/people/{id}/second-factor`; the portal: the security tab with account lock, second factor and password, each with its question (sections An admin clears a code and Sign-in and security) | approved |
+| P.C14 | The security tab: clearing a code, removing a second factor | Server, Portal | an admin cannot see or change either; a lost second factor needs the identity provider's admin console, which is not on the public host | portal-api: `security` in `GET /api/portal/people/{id}`, `DELETE /api/portal/people/{id}/lock` and `DELETE /api/portal/people/{id}/second-factor`; the portal: the security tab with account lock, second factor and password, each with its question (sections An admin clears a code and Sign-in and security); `security.lock` null where chino-api didn't answer; the second factor's removal takes an authenticator app and a passkey, never the password, and answers 409 for the admin's own account and one that administers the identity provider; with an outside identity provider the clearing of a code is still served, by the account's subject (amended on 12 December 2026, the owner) | approved |
 | P.C15 | Sign-in and security: one address, one entry | Operator, Server, Portal | the identity provider's account page is on the public host and nothing leads to it; the platform's resource has no field for it; the portal's bar has no user menu | the platform's resource takes `spec.identity.accountUrl` for an outside identity provider; the chart gives chino-api `ACCOUNT_URL`, derived with the bundled one; `GET /api/config` answers `accountUrl`; the portal's user menu, which H.C2 builds, holds sign-in and security while there is an address (section Sign-in and security). chino's entry is 16.C22 | approved |
 | P.C16 | A new stream pass when the account changes | Web, Android TV | Android TV keeps one stream pass while the app runs and drops it only when an account is deleted; the web keeps it with the browser tab and not by account, also after a sign-out | both drop the pass when the account changes or signs out, and ask for a new one as the account now active, as the phone app does; so nobody's streams and pictures are served under another person's rights | built |
 | P.C17 | People from the CLI | CLI, Server | the people page alone lists people, adds one, makes an invite link, changes a name, a role, a rating cap or the switch, and deletes one; portal-api's routes also take an address and mail a link, which the page doesn't offer; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal people`, `people add`, `people invite`, `people set` and `people remove` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23); its people routes take `username:` and a username in the place of an account's id, and `GET /api/portal/people` takes `role` and `status`; portal-api serves `GET /api/portal/people/{id}`, one person as the list answers each, which `people set` reads as its plan and P.C2 names too, whichever of the two is built first serving it; an invite link printed once, with the dialog's sentences; the rights as flags of `people set` once P.C2 is built (ADR-0025, the owner 2026-12-05) | approved |
-| P.C18 | Who is watching, a code and a second factor from the CLI | CLI, Server | the page watching now and the security tab will be the portal's alone | section From a terminal: portal-api declares `zae portal watching`, `watching stop`, `people security`, `people clear-code` and `people remove-second-factor` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23), each once P.C10 or P.C14 is built, with the questions and words of the page and the tab (ADR-0025) (the owner 2026-12-05) | approved |
+| P.C18 | Who is watching, a code and a second factor from the CLI | CLI, Server | the page watching now and the security tab will be the portal's alone | section From a terminal: portal-api declares `zae portal watching`, `watching stop`, `people security`, `people clear-code` and `people remove-second-factor` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23), each once P.C10 or P.C14 is built, with the questions and words of the page and the tab; `people clear-code --sub` clears a code by the account's subject where the identity provider is an outside one (ADR-0025) (the owner 2026-12-05; amended on 12 December 2026) | approved |
+| P.C19 | A wait that grows after wrong codes | Server, Phone app, Android TV, Samsung TV, Web | after 5 wrong codes on a device, or 10 on the account's devices, no try is taken for 15 minutes, every time | the section What chino-api keeps and checks: each stop of an account's tries, on a device or over all of them, lasts longer than the one before within a day: 15 minutes, then 1 hour, then 4 hours, the count starting again a day after the last wrong try; `values.retryAfterSeconds` and `Retry-After` say the wait; the apps write it as they write the 15 minutes, “Try again in 1 hour.”, “Try again in 4 hours.” | proposed |
 
 ## States
 
@@ -886,6 +927,7 @@ What the servers answer, and what each answer means to a client:
 | 403 `current_needed` | chino-api, the lock | a change without the current code where one is set, and without a fresh sign-in; not a try |
 | 429 `locked`, with `values.retryAfterSeconds` | chino-api, the lock | the fifth wrong try on a device, or the tenth on the account's devices within 15 minutes: no try is taken for 15 minutes |
 | 409 `no_code` | chino-api, the check | the account has no code: it is chosen without one |
+| 503 `account lock busy`, with `Retry-After: 1` | chino-api, the lock | two codes are being checked: the app sends it once more after a second, then takes it as no answer |
 | 404 | chino-api, opening a session | the title is not one the person may see |
 | 403 `downloads_off` | chino-api, opening a session | downloads are switched off for the account |
 | 409 `too_many_streams`, with `sessions` | chino-api, opening a session | the person's limit of streams is reached |

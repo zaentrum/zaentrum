@@ -644,7 +644,7 @@ service for one (3.C13).
 A person may guard their account with a code of 4 to 8 digits, which they set on the account page
 ([chapter 16](./settings.md), section 16.5.7). Where a device holds two accounts or more, choosing an
 account that has a code asks for it before the account opens: on who's watching, and in the Samsung TV's
-list of accounts until 3.C11 gives it who's watching.
+list of accounts over settings. The Samsung TV gets who's watching (3.C11) before it asks for a code.
 
 The question is the design system's dialog, over who's watching:
 
@@ -654,8 +654,12 @@ The question is the design system's dialog, over who's watching:
    hint “4 to 8 digits.” On a phone the number keyboard comes up with the dialog.
 3. **unlock**, the emphasized button, busy while the server checks. **cancel**, the quiet one, goes back
    to who's watching.
-4. **On a TV** the dialog holds a pad of the ten digits, **delete** and **unlock**, with the focus on the
-   pad's first digit. A remote's own digit keys type as well. The dialog has no ✕: Back closes it.
+4. **On a TV** the dialog holds a pad in four rows: 1 2 3, 4 5 6, 7 8 9, and **delete**, 0 and
+   **unlock**, with the focus on 1. A remote's own digit keys type as well. The dialog has no ✕: Back
+   closes it, as **cancel** does.
+
+The dialog, the pad and the request of section 3.5.6 have no figures yet; they are drawn before 3.C16 is
+built.
 
 The server checks the code, never the app ([people](../portal/people.md#account-lock)). The app keeps no
 code and no copy of one.
@@ -663,9 +667,13 @@ code and no copy of one.
 | The server's answer | The dialog |
 |---|---|
 | The code is right | closes, and the account opens on home |
-| The code is wrong | the field is emptied and says, as its error, “That isn't the code. 4 tries left.”, down to “1 try left.” |
-| 5 wrong codes | the field and **unlock** go: “Too many wrong codes. Try again in 15 minutes.”, the minutes counted down to “in 1 minute” and “in less than a minute”; **cancel** reads **close** |
-| No answer | the error banner “The server checks this code, and it can't be reached.”, with **try again** |
+| The code is wrong | the field is emptied and says, as its error, “That isn't the code. 4 tries left.”, down to “1 try left.” A first wrong try may leave fewer than 4, as the account's wrong tries on its other devices count too |
+| 5 wrong codes on this device, or 10 on the account's devices | the field and **unlock** go: “Too many wrong codes. Try again in 15 minutes.”, the seconds the server says rounded up to minutes and counted down each second, “in 1 minute” at 60 seconds and “in less than a minute” under them; **cancel** reads **close**; at 0 the field and **unlock** come back |
+| Busy | the code is sent once more after a second; then as no answer |
+| No answer | the error banner “The server checks this code, and it can't be reached.”, with **try again**, which sends the code still in the field |
+
+The dialog opens with its field even while the account's tries are stopped: that shows with the answer to
+the first try.
 
 Under the field a quieter line says what to do without the code: “Forgot it? Set a new one in chino in a
 browser, or ask an admin of this server.”
@@ -673,17 +681,23 @@ browser, or ask an admin of this server.”
 - An account without a code opens as today. A device with one account asks for nothing.
 - Without the server an account with a code can't be chosen. Who's watching then shows such an account
   dimmed, with “needs the server” under its name; the phone app stays in the account that was open and
-  shows its downloads ([chapter 13](./downloads.md)).
+  shows its downloads ([chapter 13](./downloads.md)). An account whose last answer said it has no code
+  opens then as with the server.
 - Where an account on the device has a code, the app opens on who's watching every time it starts, and
   every time it comes back to the front after 15 minutes or more away, with the account that was open
   first. A cast and a download that run are not stopped by it.
 - Whether an account has a code, the app asks the server as each account when who's watching opens, and
   keeps the last answer with the account.
-- When the account that is open goes — it signs out, is removed, or its sign-in is refused — and an account
-  on the device has a code, the app opens on who's watching; it makes no other account the active one by itself.
-  Every app has one place where an account becomes the active one, and the question is asked there (change 3.C20).
+- When the account that is open goes — it signs out, is removed, or its sign-in is refused — the app opens on
+  who's watching, whether an account on the device has a code or not, and on sign in where no account is
+  left; it makes no other account the active one by itself. Every app has one place where an account becomes
+  the active one, and the question is asked there (change 3.C20).
+- **add account** on the phone, and on the web once 3.C19 is built, asks for the password: the sign-in opens
+  with `prompt=login`, so that a browser still signed in, perhaps as another person, never opens an account
+  without its code. A TV signs in with a code on another device, as today.
 - The web holds several accounts as the phone app does once change 3.C19 is built, and asks for the code the same
-  way; until then it keeps one account in a browser, has no who's watching and asks for no code.
+  way; until then it keeps one account in a browser, has no who's watching and asks for no code. ADR-0018 rules a
+  code on the web out; 3.C19 brings it.
 
 ### 3.5.6 A code where a child shares the device
 
@@ -741,11 +755,11 @@ what happens when the server refuses a sign-in later, to
 | 3.C13 | No picture in the avatar | Web, Phone app, Android TV | Web: the picture the sign-in gives the account. Phone app, Android TV: a picture looked up from an outside service by a hash of the email address, over the initials | Recommended: initials only, so that no app tells an outside service which accounts it has (section 3.5.4) | built |
 | 3.C14 | Servers found on the network | Phone app | connect to a server offers the address field, **Connect** and “Recent” alone; no code looks for a server on the network, and the iOS build names no service to look for | section 3.3.5: above **Server address** the list **on this network**, a row for each server that announces itself as `_zaentrum._tcp`, showing its name and the host of the origin in its text record; a press checks the origin, with its path, as a typed address (section 3.3.4); an origin over plain http that is no home address isn't listed; nothing found, no list; the Android app looks as the screen opens and asks nothing; the iOS app first shows “chino can look for servers on this network.” with **look for servers**, then iOS asks, showing the reason the home chapter sets (N.C8), and after a no the screen says where to allow it; the iOS build names `_zaentrum._tcp` in `NSBonjourServices` | approved |
 | 3.C15 | Android TV: servers found on the network | Android TV | the same screen with the field, **connect** and **recent** alone; no code looks for a server | section 3.3.5 on a TV: the list **on this network** above the field in the column of figure 3.4, looked for as the screen opens, with nothing asked; the focus starts on the field and moves once to the first server found, unless a key was pressed before; OK on a row checks its origin | approved |
-| 3.C16 | A code before an account opens | Phone app, Android TV, Samsung TV | choosing an account, on who's watching and in the Samsung TV's list over settings, makes it the active one at once; nothing is asked and no server is asked; an app that was not closed comes back in the account it was in | section 3.5.5: choosing an account that has a code opens the design system's dialog **enter code** over who's watching, with the account's avatar and name, the field Code, digits shown as dots, **cancel** and **unlock**; the server checks the code (P.C13) and the account opens only then; a wrong code is the field's error, “That isn't the code. 4 tries left.”; after 5 wrong codes “Too many wrong codes. Try again in 15 minutes.” and no field; without the server an account with a code can't be chosen; on a TV a pad of the ten digits; where an account on the device has a code, the app opens on who's watching at every start and whenever it comes back to the front after 15 minutes or more away; an account without a code, and a device with one account, as today; the web keeps one account and asks for no code | approved |
+| 3.C16 | A code before an account opens | Phone app, Android TV, Samsung TV | choosing an account, on who's watching and in the Samsung TV's list over settings, makes it the active one at once; nothing is asked and no server is asked; an app that was not closed comes back in the account it was in | section 3.5.5: choosing an account that has a code opens the design system's dialog **enter code** over who's watching, with the account's avatar and name, the field Code, digits shown as dots, **cancel** and **unlock**; the server checks the code (P.C13) and the account opens only then; a wrong code is the field's error, “That isn't the code. 4 tries left.”; after 5 wrong codes “Too many wrong codes. Try again in 15 minutes.” and no field; without the server an account with a code can't be chosen; on a TV a pad of the ten digits; where an account on the device has a code, the app opens on who's watching at every start and whenever it comes back to the front after 15 minutes or more away; an account without a code, and a device with one account, as today; the web keeps one account and asks for no code; on the phone **add account** signs in with `prompt=login`, so the password is asked; on a TV the pad 1 2 3, 4 5 6, 7 8 9, delete 0 unlock, the focus on 1; the Samsung TV after 3.C11 (amended on 12 December 2026, the owner) | approved |
 | 3.C17 | A request to set a code where a capped account shares the device | Phone app, Android TV, Samsung TV | no app knows whether an account has a rating cap, and none asks anything when accounts share a device | section 3.5.6: when an account that has neither a rating cap nor a code is opened on a device that also holds an account with a rating cap, the app asks once, before home, in the design system's dialog **set a code**: “Mia's account on this TV has an age limit. Without a code on your account, anyone using this TV can switch to it.”, **not now** and **set a code**, which opens the dialog of section 16.5.7; asked once for each account on each device, whatever the answer; the app learns the caps and the codes from the server (P.C4) | approved |
 | 3.C18 | The apps in their devices' stores (needs the owner) | Phone app, Android TV, Samsung TV | no app is in a public store: each is built from its repository, the Android apps signed for release only where the key's secrets are set, the iOS app by hand on a Mac, the Samsung package with Tizen Studio's own distributor certificate; no listing's graphics, texts, privacy statement or reviewers' account exist | Recommended: section 3.1.1: each app is had from its device's own store under the name chino: Google Play, in one listing for the phone app and Android TV, Apple's App Store, and Samsung's TV store, one store at a time, each once what the section's table lists is there: the store's graphics, screenshots of the demo's titles, the texts, a privacy statement at a public address with a page on deleting an account, an account on a demo server for the store's reviewers, and release signing; the store accounts, the signing keys and the reviewers' account are the owner's, so every step needs the owner; the other choice is to go on handing out builds from the repositories, which only people who build an app can install | approved |
-| 3.C19 | Web: several accounts, after the code | Web | the web keeps one account in a browser and has no who's watching: another person signs out and in again with a password | as the phone app: several accounts signed in at once in a browser, who's watching where two or more are (section 3.5), **add account** through the browser's sign-in while another stays signed in, switching from settings and the avatar, and the code of section 3.5.5 before an account that has one opens; built after 3.C16 and 3.C17, so a second account never opens a way around a rating cap (the owner, 2026-12-05) | approved |
-| 3.C20 | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | when the account that is open signs out, is removed, or its sign-in is refused, the app makes the next account on the device the active one without a question (the phone app's account store, the Samsung TV's session, the Android TV's account store): a person whose account is capped signs out and is in another person's account | section 3.5.5: where an account on the device has a code, the app opens on who's watching instead, and makes no other account the active one by itself; the check sits in each app's one place where an account becomes the active one, so 3.C11, 2.C7, 16.C13 and 3.C19 have it too; built with 3.C16 (the owner, 2026-12-06) | approved |
+| 3.C19 | Web: several accounts, after the code | Web | the web keeps one account in a browser and has no who's watching: another person signs out and in again with a password | as the phone app: several accounts signed in at once in a browser, who's watching where two or more are (section 3.5), **add account** through the browser's sign-in while another stays signed in, switching from settings and the avatar, and the code of section 3.5.5 before an account that has one opens; **add account** with `prompt=login`, so the password is asked; built after 3.C16 and 3.C17, so a second account never opens a way around a rating cap (the owner, 2026-12-05; amended on 12 December 2026) | approved |
+| 3.C20 | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | when the account that is open signs out, is removed, or its sign-in is refused, the app makes the next account on the device the active one without a question (the phone app's account store, the Samsung TV's session, the Android TV's account store): a person whose account is capped signs out and is in another person's account | section 3.5.5: the app opens on who's watching instead, whether an account on the device has a code or not, and on sign in where none is left, and makes no other account the active one by itself (amended on 12 December 2026, the owner); the check sits in each app's one place where an account becomes the active one, so 3.C11, 2.C7, 16.C13 and 3.C19 have it too; built with 3.C16 (the owner, 2026-12-06) | approved |
 | 3.C21 | The phone app's sign-in returns to the app's own id | Phone app, Server, Operator, Docs | every build returns to `cloud.nalet.chino:/oauth/callback`, fixed in the code, whatever its app id is; a fork shares it with every other build; `/api/config` names the app's client and not the addresses registered for it, so no build can tell what a server accepts | section 3.4.5: the address is the app's own id and `:/oauth/callback`; `/api/config` names the registered ones in `oidcRedirectUris.mobile`, and the app uses its own where it is named, the earlier one everywhere else; the operator registers both in the bundled realm, and `identity.mobileRedirectUris` adds a fork's, or names what one's own provider has; the server and the operator a release before the app | approved |
 
 ## 3.8 States
@@ -817,6 +831,7 @@ A sign-in that fails says why, by cause, in every app:
 | A wrong code | the field's error, with the tries left |
 | 5 wrong codes | the sentence with the minutes, and **close** |
 | The server can't be reached, and the account has a code | the error banner in the dialog; on who's watching the account dimmed, “needs the server” |
+| The server is busy checking codes | the code is sent once more after a second; then as the row above |
 
 ## 3.9 Words
 

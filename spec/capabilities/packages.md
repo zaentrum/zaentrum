@@ -186,7 +186,7 @@ flowchart LR
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
-| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 21 | 0 | 17 | 4 | 0 |
+| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 17 | 4 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -281,7 +281,7 @@ What a screen says when it can't do its job, by cause. Every page uses it. After
 
 ## Getting started
 
-Adding a server, signing in, who's watching. After: [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps), [When something goes wrong](#when-something-goes-wrong), [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language).
+Adding a server, signing in, who's watching. 3.C19 and 3.C20 wait for the account lock of People and what they may do: 3.C20 is built with 3.C16, 3.C19 after 3.C16 and 3.C17. After: [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps), [When something goes wrong](#when-something-goes-wrong), [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -854,7 +854,7 @@ Collections on the read side and in chino: a view under movies, a collection's p
 
 ## People and what they may do
 
-Rights for each person, the account's code on a shared device, sign-in and security, who is watching now, and streams at once. P.C16 mends a leak that is there today and waits for nothing. After: [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The library](#the-library), [The portal's home page](#the-portals-home-page), [Getting started](#getting-started), [Settings and account](#settings-and-account).
+Rights for each person, the account's code on a shared device, sign-in and security, who is watching now, and streams at once. P.C16 waits for nothing; the account lock is built ahead of the earlier packages, by the owner's word of 12 December 2026. After: [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The library](#the-library), [The portal's home page](#the-portals-home-page), [Getting started](#getting-started), [Settings and account](#settings-and-account).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -879,6 +879,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [P.C14](../portal/people.md#changes) | The security tab: clearing a code, removing a second factor | Server, Portal | approved |
 | [P.C15](../portal/people.md#changes) | Sign-in and security: one address, one entry | Operator, Server, Portal | approved |
 | [P.C16](../portal/people.md#changes) | A new stream pass when the account changes | Web, Android TV | built |
+| [P.C19](../portal/people.md#changes) | A wait that grows after wrong codes | Server, Phone app, Android TV, Samsung TV, Web | proposed |
 
 ## The portal and the consoles in the person's language
 
