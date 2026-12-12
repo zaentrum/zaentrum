@@ -495,7 +495,10 @@ Figure 19.3: An addon's group in search, on a TV.
 1. **The group's heading**, under the library's titles. The focus moves down
    from the library's results into the group, and the results scroll with it.
 2. **A card.** OK opens the addon's page for that title; back returns to the
-   results with the focus on the card.
+   results with the focus on the card. The focus is never on nothing: on back
+   it goes at once to the first result in search, or to **play** on a title's
+   page, and moves to the card when the card shows, unless the person moved it
+   meanwhile; a group or a section that doesn't come leaves it where it is.
 
 ### 19.5.2 Sections on a title's page
 
