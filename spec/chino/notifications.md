@@ -209,7 +209,7 @@ feature the app doesn't have.
 | Loading | none: no bell before the first answer | none | the heading alone | a spinner, “Loading notices…”, while there is no list |
 | None yet | “No notices yet.” | “No notices. An addon you use can tell you something here.” | the same as the phone app | the same as the phone app |
 | A refresh that fails | the list stays, without a word | the same | the same | the same |
-| The text | plain text as it comes, its line breaks kept | plain text, its line breaks kept; the control and bidirectional formatting characters portal-api refuses left out, a tab a space | the same as the phone app; a title on one line, its line breaks spaces, cut after two lines with “…” | the same as the phone app; a title on one line |
+| The text | plain text as it comes, its line breaks kept | plain text, its line breaks kept; the control characters portal-api refuses left out, a tab a space | the same as the phone app; a title on one line, its line breaks spaces, cut after two lines with “…” | the same as the phone app; a title on one line |
 | Left out of the list | one without a title, or with an id chino-api wouldn't take back: letters, digits and dashes, at most 64 | one without an id or a title, and one listed twice | one without an id or a title | the same as the phone app |
 | A title's id portal-api wouldn't take | opens no title | the same | the same | the same |
 
@@ -327,6 +327,11 @@ the top bar or the page down. How long ago it came reads “now”, “5m”, �
 “2d”, and from a week on the day it came, “28 Oct”, with the year when it came
 in another year: “12 Sep 2025”. The ages move on while the list is open: “now”
 becomes “1m”.
+
+portal-api keeps a notification whose title or text holds a direction mark,
+or a line or paragraph separator, and writes each of them as a space. In the
+values a notification opens a page with (`open.with`,
+[chapter 19](./addons.md)) it still refuses them.
 
 ### 15.6.2 Where it leads
 
