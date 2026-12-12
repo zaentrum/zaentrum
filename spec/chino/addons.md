@@ -477,7 +477,7 @@ Figure 19.1: An addon's group in search, on a computer.
   library's results back: the group shows when it is answered.
 - The group stands after the library's groups, **titles** and **cast &
   crew**. Where the library found nothing, it stands under **no matches**
-  (figure 19.25).
+  (figure 19.29).
 - Where an addon adds a group to search, the app shows no buttons of the old
   slot `search.empty`, even while the group is empty, failed or not yet
   answered: they stay only on a server where no addon adds a group to search
@@ -768,7 +768,7 @@ Which slot takes which:
 | `list` | `items`; `when`; `row`: `title`, `line`, `picture`, `note`, `status` (a text and its `states`), `time`, `progress`, `open`, `actions[]`; `empty` |
 | `detail` | `title`, `picture`, `facts[]`, `text`, `status`, `progress`, `actions[]`, `sections[]`: each a `title`, `items` and a `card` |
 
-`progress` comes with 19.C21. Its figures are drawn before it is built.
+`progress` comes with 19.C21; figures 19.19 to 19.22, 19.30 and 19.31 draw it.
 
 - **A card** is a poster at the size the library's have on that screen, its
   title on one line and its line under it, in the faces a library card has. A
@@ -832,6 +832,49 @@ Which slot takes which:
   by the row's or the page's title, with its value in words: “62%, 1.4 of
   2.2 GB”.
 
+Figure 19.19 shows a list with two rows on their way, on a computer.
+
+![Figure 19.19: A list's rows with a progress, on a computer](./img/addons-progress-list-computer.png)
+
+Figure 19.19: A list's rows with a progress, on a computer.
+
+1. **The progress** under the row's lines: the bar, blue while it is
+   `active`, and the value line under it, “62% · 1.4 of 2.2 GB · 12 MB/s ·
+   about 4 minutes left”.
+2. **The step**, the row's status in the addon's words, “on its way”.
+3. **A show partly there**: the episodes in the size's place, “2 of 3
+   episodes”.
+
+Figure 19.20 shows the list on a phone held upright.
+
+![Figure 19.20: A list's rows with a progress, on a phone held upright](./img/addons-progress-list-phone.png)
+
+Figure 19.20: A list's rows with a progress, on a phone held upright.
+
+1. **The progress** under the status and how long ago, as wide as the row's
+   lines.
+2. **The next row's progress**, so every row on its way moves while the page
+   reads again.
+
+Figure 19.21 shows it on a TV.
+
+![Figure 19.21: A list's rows with a progress, on a TV](./img/addons-progress-list-tv.png)
+
+Figure 19.21: A list's rows with a progress, on a TV.
+
+1. **The focused row**, focused as a whole, as before.
+2. **The progress**, as on a computer. It takes no focus, and a read keeps the
+   focus on its row.
+
+Figure 19.22 shows a page for one thing with a progress, on a phone.
+
+![Figure 19.22: A page for one thing with a progress, on a phone held upright](./img/addons-progress-detail-phone.png)
+
+Figure 19.22: A page for one thing with a progress, on a phone held upright.
+
+1. **The status**, the step in the addon's words.
+2. **The progress** under it, across the page's width.
+
 A description holds no colour, size or address, and an app draws nothing it
 wasn't given a field for. Its texts are plain: whatever they hold is kept as
 written and shown as text, never read as markup.
@@ -842,12 +885,12 @@ An action is a button: on a page for one thing, in a row's menu. It is a
 declared POST to the addon's own API and takes no typed text, so it works
 with a remote.
 
-Where the addon declares a question, the app asks first, as figure 19.19
+Where the addon declares a question, the app asks first, as figure 19.23
 shows.
 
-![Figure 19.19: The question before an action, on a phone](./img/addons-question-phone.png)
+![Figure 19.23: The question before an action, on a phone](./img/addons-question-phone.png)
 
-Figure 19.19: The question before an action, on a phone.
+Figure 19.23: The question before an action, on a phone.
 
 1. **The dialog**, the design system's, titled with the action's label.
 2. **The addon's sentence.**
@@ -856,11 +899,11 @@ Figure 19.19: The question before an action, on a phone.
    one. On a TV the dialog has no ✕ and the focus starts on **cancel**.
 
 While an action is sent its button rests, so a second press sends nothing.
-Figure 19.20 shows the page once the addon took it.
+Figure 19.24 shows the page once the addon took it.
 
-![Figure 19.20: After an action, on a computer](./img/addons-done-computer.png)
+![Figure 19.24: After an action, on a computer](./img/addons-done-computer.png)
 
-Figure 19.20: After an action, on a computer.
+Figure 19.24: After an action, on a computer.
 
 1. **The contribution is read again**, so the page shows what is true now:
    here a status in place of the button.
@@ -940,11 +983,11 @@ person leaves the page or the action works. Nothing on the page changes.
 
 Settings name the addons that add to the app
 ([chapter 16](./settings.md)), so that nothing an app shows is hidden from
-the person who uses it. Figure 19.21 shows the group on a phone.
+the person who uses it. Figure 19.25 shows the group on a phone.
 
-![Figure 19.21: Settings on a phone, further down: what the server's addons add](./img/addons-settings-phone.png)
+![Figure 19.25: Settings on a phone, further down: what the server's addons add](./img/addons-settings-phone.png)
 
-Figure 19.21: Settings on a phone, further down: what the server's addons add.
+Figure 19.25: Settings on a phone, further down: what the server's addons add.
 
 1. **addons**, a group of its own before **about**, there while the server
    has a contribution for the person.
@@ -976,29 +1019,29 @@ other apps follow. The addon's own side is the addon's, and no change here.
 | 19.C6 | A notification names a page | Server | a notification holds a title, a text, a link and a library title's id | section 19.5.6: an addon's service account may post `open`, a contribution of its own with the values it takes, in place of a link; portal-api refuses one that names no page of that addon, and chino-api's copy of the notifications passes it on (the owner 2026-12-07) | built |
 | 19.C7 | The web asks what the server's addons add | Web | the web reads the rows of the slot `search.empty` when a search found nothing, and the notifications; nothing else of an addon reaches it | section 19.8: where the server says `features.extensions`, the list of contributions once signed in, when the tab is shown again and every five minutes while it is shown, with the highest schema the web knows; the list kept for the account with its tag and dropped at sign-out; a contribution whose slot or template the web doesn't know left out whole (the owner 2026-12-07) | built |
 | 19.C8 | The templates | Web | an addon's row is drawn as one button | section 19.6 and the figures of section 19.5 at a computer's and a phone's size: `cards`, `facts`, `rows`, `list` and `detail`, built from the design system's parts and chino's own cards and rows; every text as plain text; a picture from the address the content names and from nowhere else; the states of section 19.12 (the owner 2026-12-07) | built |
-| 19.C9 | An addon's group in search | Web | an addon shows only where a search found nothing, as buttons | section 19.5.1, figures 19.1, 19.2 and 19.25: after the library's own results, a group for each contribution to `search.group`, two at the most, headed by the addon's name and the group's title; asked for with the library's search from the second character on and never holding it back; one line of up to 20 cards; left out where it is empty, failed or not answered within 3 seconds; said to a screen reader after the library's count (the owner 2026-12-07) | built |
+| 19.C9 | An addon's group in search | Web | an addon shows only where a search found nothing, as buttons | section 19.5.1, figures 19.1, 19.2 and 19.29: after the library's own results, a group for each contribution to `search.group`, two at the most, headed by the addon's name and the group's title; asked for with the library's search from the second character on and never holding it back; one line of up to 20 cards; left out where it is empty, failed or not answered within 3 seconds; said to a screen reader after the library's count (the owner 2026-12-07) | built |
 | 19.C10 | An addon's sections on a title's page | Web | the page shows nothing of an addon | section 19.5.2, figures 19.4 and 19.5: after **more like this**, or last on the page, a section for each contribution to `title.section`, three at the most, as facts or as a row of cards; asked for once the page's own parts show; left out where empty or failed; nothing in the row of actions (the owner 2026-12-07) | built |
 | 19.C11 | An addon's pages, and the way to them | Web | a slot's link opens the addon's console in the same tab; the avatar's menu holds the app's own items | sections 19.5.3 to 19.5.5, figures 19.7 to 19.9, 19.11, 19.12, 19.14, 19.15 and 19.17: a page with rows of cards or with a list, and a page for one thing, inside the frame, each with an address of its own; a card of a library title opens the app's own title page; the pages in the avatar's menu, in a group of their own before **sign out**, four at the most, each with its icon, its title and the addon's name; never a tab or a view of the rail (the owner 2026-12-07) | built |
-| 19.C12 | Actions | Web | a slot's action is sent with the person's token, and nothing says how it went | section 19.7, figures 19.19 and 19.20: the design system's button, resting while it is sent; the design system's dialog first where the addon declares a question; then the declared toast, and the contribution read again; where it failed, the warning banner with the sentence of section 19.13, never a toast (the owner 2026-12-07) | built |
+| 19.C12 | Actions | Web | a slot's action is sent with the person's token, and nothing says how it went | section 19.7, figures 19.23 and 19.24: the design system's button, resting while it is sent; the design system's dialog first where the addon declares a question; then the declared toast, and the contribution read again; where it failed, the warning banner with the sentence of section 19.13, never a toast (the owner 2026-12-07) | built |
 | 19.C13 | A notification opens an addon's page | Web | a notification leads to its title, else to its link, in the same tab | section 19.5.6: a notification that names a page opens it in the app, under **open page**; its title still comes first; one whose page the server no longer offers only marks it read (the owner 2026-12-07) | built |
-| 19.C14 | Settings say what the server adds | Web | settings name no addon | section 19.10, figure 19.21: a group **addons** before **about**, there while the server has a contribution for the person: each addon by its name with what it adds, in the words of section 19.13 (the owner 2026-12-07) | built |
-| 19.C15 | The phone app draws what the web draws | Phone app | the phone app draws the buttons of `search.empty`, a link in the phone's browser, and the notifications | built once 19.C7 to 19.C14 are built on the web: all of them in the phone app, on Android and iOS, at the phone's size held upright and sideways (figures 19.2, 19.5, 19.8, 19.9, 19.12, 19.15, 19.19, 19.21, 19.22 and 19.25); the list kept for the server and the account and dropped when either changes; no contributions while the server can't be reached; a page with a back arrow and its name in place of the bar, the tabs staying (the owner 2026-12-07) | built |
-| 19.C16 | Android TV draws what the web draws | Android TV | Android TV draws the buttons of `search.empty`, a link as a picture code and its address, and the notifications | built once 19.C15 is built: 19.C7 to 19.C14 on Android TV at the TV's size (figures 19.3, 19.6, 19.10, 19.13, 19.16, 19.18 and 19.23); **more** at the rail's foot while the server offers a page, current while one shows; the focus as sections 19.5 and 19.7 set it out; the question's focus on **cancel**; a row's actions on a held OK (the owner 2026-12-07) | built |
+| 19.C14 | Settings say what the server adds | Web | settings name no addon | section 19.10, figure 19.25: a group **addons** before **about**, there while the server has a contribution for the person: each addon by its name with what it adds, in the words of section 19.13 (the owner 2026-12-07) | built |
+| 19.C15 | The phone app draws what the web draws | Phone app | the phone app draws the buttons of `search.empty`, a link in the phone's browser, and the notifications | built once 19.C7 to 19.C14 are built on the web: all of them in the phone app, on Android and iOS, at the phone's size held upright and sideways (figures 19.2, 19.5, 19.8, 19.9, 19.12, 19.15, 19.23, 19.25, 19.26 and 19.29); the list kept for the server and the account and dropped when either changes; no contributions while the server can't be reached; a page with a back arrow and its name in place of the bar, the tabs staying (the owner 2026-12-07) | built |
+| 19.C16 | Android TV draws what the web draws | Android TV | Android TV draws the buttons of `search.empty`, a link as a picture code and its address, and the notifications | built once 19.C15 is built: 19.C7 to 19.C14 on Android TV at the TV's size (figures 19.3, 19.6, 19.10, 19.13, 19.16, 19.18 and 19.27); **more** at the rail's foot while the server offers a page, current while one shows; the focus as sections 19.5 and 19.7 set it out; the question's focus on **cancel**; a row's actions on a held OK (the owner 2026-12-07) | built |
 | 19.C17 | The Samsung TV app draws what the web draws | Samsung TV | the Samsung TV app draws the buttons of `search.empty`, a link as its address, and the notifications | built last, once 19.C16 is built: 19.C7 to 19.C14 on the Samsung TV app, as Android TV has them (the owner 2026-12-07) | approved |
 | 19.C18 | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | home shows nothing of an addon | section 19.5.7: the slot `home.row`, a row of up to 20 cards after the app's own rows, one an addon and two in all, with nothing handed over; left out where empty or failed. Its section and figures are written before it is approved | proposed |
 | 19.C19 | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | no slot hands an addon what a person watched | section 19.5.7: a slot's handover of the person's recent viewing, for an addon's suggestions of titles the library doesn't hold; approved by an admin at install, with a switch for each person, off until the person turns it on. What is handed over, and for how long, is decided when it is specified | proposed |
 | 19.C20 | An addon's cards are one size | Web, Phone app, Android TV, Samsung TV | a card is as high as what it holds: one without a line or without a badge is lower than its neighbours, so a line of cards ends on different edges and doesn't look like the library's | section 19.6: every card keeps its line's place, and every card of a group, a section or a page keeps a badge's place where one of them has a badge; without badges the cards are as high as the library's | built |
-| 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; the figures of a list's row with a progress on a computer, a phone and a TV, and of a page for one thing, are drawn before it is built (story [#733](https://github.com/zaentrum/zaentrum/issues/733); the owner 2026-12-12) | approved |
-| 19.C22 | The old buttons go where an addon has a search group | Web, Phone app, Android TV, Samsung TV | under a search that found nothing, every app draws the buttons of the slot `search.empty` (section 19.2.1) under **no matches**, also where an addon adds a group to search, after the group | sections 19.5.1 and 19.9, figure 19.25: where the app's list of contributions holds one to `search.group`, the app shows no buttons of `search.empty`, whether the group shows for these words or not; on a server where no addon adds a group to search they stay as today; no route changes (the owner 2026-12-12) | approved |
+| 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; figures 19.19 to 19.22, 19.30 and 19.31 (story [#733](https://github.com/zaentrum/zaentrum/issues/733); the owner 2026-12-12) | approved |
+| 19.C22 | The old buttons go where an addon has a search group | Web, Phone app, Android TV, Samsung TV | under a search that found nothing, every app draws the buttons of the slot `search.empty` (section 19.2.1) under **no matches**, also where an addon adds a group to search, after the group | sections 19.5.1 and 19.9, figure 19.29: where the app's list of contributions holds one to `search.group`, the app shows no buttons of `search.empty`, whether the group shows for these words or not; on a server where no addon adds a group to search they stay as today; no route changes (the owner 2026-12-12) | approved |
 
 ## 19.12 States
 
-Figures 19.1 to 19.21 show contributions with something in them.
-Figures 19.22 to 19.25 show the other states.
+Figures 19.1 to 19.25 show contributions with something in them.
+Figures 19.26 to 19.31 show the other states.
 
-![Figure 19.22: A page loading, on a phone](./img/addons-loading-phone.png)
+![Figure 19.26: A page loading, on a phone](./img/addons-loading-phone.png)
 
-Figure 19.22: A page loading, on a phone.
+Figure 19.26: A page loading, on a phone.
 
 A page shows nothing for the first 0.4 seconds, and after that grey blocks in
 the shape of what loads, as the design system's
@@ -1007,25 +1050,25 @@ describes. A group in search and a section on a title's page show no blocks:
 they appear when they are answered, so that the page around them doesn't
 jump twice.
 
-![Figure 19.23: A list with nothing in it, on a TV](./img/addons-empty-tv.png)
+![Figure 19.27: A list with nothing in it, on a TV](./img/addons-empty-tv.png)
 
-Figure 19.23: A list with nothing in it, on a TV.
+Figure 19.27: A list with nothing in it, on a TV.
 
 1. **nothing here yet**, the design system's empty state of the nothing-yet
    kind, in the list's place.
 2. **The addon's sentence**, where it declares one.
 
-![Figure 19.24: A page that couldn't load, on a computer](./img/addons-couldnt-load-computer.png)
+![Figure 19.28: A page that couldn't load, on a computer](./img/addons-couldnt-load-computer.png)
 
-Figure 19.24: A page that couldn't load, on a computer.
+Figure 19.28: A page that couldn't load, on a computer.
 
 1. **couldn't load this page**, the design system's empty state of its error
    kind, with the sentence that names the addon.
 2. **try again** asks the server again.
 
-![Figure 19.25: A search the library has nothing for, on a phone](./img/addons-no-match-phone.png)
+![Figure 19.29: A search the library has nothing for, on a phone](./img/addons-no-match-phone.png)
 
-Figure 19.25: A search the library has nothing for, on a phone.
+Figure 19.29: A search the library has nothing for, on a phone.
 
 1. **no matches**, as [chapter 9](./search.md) has it: the library's own
    answer comes first.
@@ -1033,24 +1076,39 @@ Figure 19.25: A search the library has nothing for, on a phone.
    don't show where an addon adds a group to search; they stay only on a
    server where none does (19.C22).
 
+![Figure 19.30: A download that stalls, on a phone held upright](./img/addons-progress-stalled-phone.png)
+
+Figure 19.30: A download that stalls, on a phone held upright.
+
+1. **A progress that waits**: the bar grey at the share it reached, no speed
+   and no time left, and the addon's words why, “62% · 1.4 of 2.2 GB ·
+   waiting for a source”.
+
+![Figure 19.31: A download that failed, on a phone held upright](./img/addons-progress-failed-phone.png)
+
+Figure 19.31: A download that failed, on a phone held upright.
+
+1. **The status**, the addon's “failed”.
+2. **The bar** red at the share it reached, with the addon's words why.
+
 | State | What shows |
 |---|---|
-| Loading, a page | Figure 19.22 |
+| Loading, a page | Figure 19.26 |
 | Loading, a group or a section | Nothing, until it is answered |
 | Nothing in a group, a section or a row | It is left out, with its heading |
-| Nothing in a list, or in every row of a page | Figure 19.23 |
+| Nothing in a list, or in every row of a page | Figure 19.27 |
 | A group, a section or a row that couldn't load | It is left out, without a word |
-| A page that couldn't load, or every row of it | Figure 19.24; [chapter 17](./errors.md) has the sentence where the server itself can't be reached |
+| A page that couldn't load, or every row of it | Figure 19.28; [chapter 17](./errors.md) has the sentence where the server itself can't be reached |
 | An action that failed | The warning banner on the page, and no toast |
 | An addon switched off, or removed, while its page shows | The next read answers that the page is gone: the app goes back one step, and the page leaves the menu |
 | The server has no addon that adds to the app | No group, no section, no item in the menu, no **more**, no group in settings |
 | An account with a rating cap | The same as a server without such an addon |
 | The phone app can't reach the server | No contributions; the banner of [chapter 13](./downloads.md) |
-| Something on its way (19.C21) | The bar and its value line: “62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left”; the page reads again every 5 seconds |
+| Something on its way (19.C21) | Figures 19.19 to 19.22: the bar and its value line: “62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left”; the page reads again every 5 seconds |
 | Its share isn't known | No bar: the small loader and the value line, “1.4 GB · 12 MB/s” |
-| A download that stalls | The addon says it waits: the bar grey at its share, no speed and no time left, and the addon's words, “62% · 1.4 of 2.2 GB · waiting for a source”; the page reads again every 30 seconds |
-| A download that failed | The bar red at its share, the addon's status, such as “failed”, and its words why; the page reads no more for it |
-| A show partly there | The bar at the share the addon gives, and the episodes: “3 of 8 episodes” |
+| A download that stalls | Figure 19.30. The addon says it waits: the bar grey at its share, no speed and no time left, and the addon's words, “62% · 1.4 of 2.2 GB · waiting for a source”; the page reads again every 30 seconds |
+| A download that failed | Figure 19.31. The bar red at its share, the addon's status, such as “failed”, and its words why; the page reads no more for it |
+| A show partly there | The bar at the share the addon gives, and the episodes: “3 of 8 episodes” (figure 19.19, part 3) |
 | Nothing on its way any more | The bar gone, the status the addon gives, “ready”; the page reads no more |
 
 ## 19.13 Words

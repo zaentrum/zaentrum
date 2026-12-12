@@ -158,6 +158,13 @@
   .stk.tight { gap: 12px; }
   .kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .adds { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; }
+
+  /* a progress (19.C21): the design system's progress bar under a row's lines or a page's status. Its
+     value line keeps the chapter's words as written (19.13), "GB" and "MB/s" in capitals */
+  .lr .nc-progress, .stack .nc-progress { margin-top: 6px; gap: 6px; }
+  .nc-progress__words { text-transform: none; color: var(--fg-2); }
+  .computer .lr .nc-progress { max-width: 420px; }
+  .tv .lr .nc-progress { max-width: 460px; }
 </style>
 </head>
 <body>
@@ -688,7 +695,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.19 · the question before an action, on a phone -->
+<!-- Figure 19.23 · the question before an action, on a phone -->
 <figure class="shot" id="addons-question-phone">
   <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
     <div class="list">
@@ -710,7 +717,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.20 · after an action, on a computer: the toast, and the page read again -->
+<!-- Figure 19.24 · after an action, on a computer: the toast, and the page read again -->
 <figure class="shot" id="addons-done-computer">
   <div class="computer" data-view="none">
     <div class="pg one">
@@ -738,7 +745,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.21 · a page loading, on a phone -->
+<!-- Figure 19.26 · a page loading, on a phone -->
 <figure class="shot" id="addons-loading-phone">
   <div class="phone" data-view="none" data-bar="back" data-title="requests · discover">
     <div class="pg">
@@ -764,7 +771,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.22 · a list with nothing in it, on a TV: the design system's empty state, with the addon's sentence -->
+<!-- Figure 19.27 · a list with nothing in it, on a TV: the design system's empty state, with the addon's sentence -->
 <figure class="shot" id="addons-empty-tv">
   <div class="tv hasmore" data-view="more">
     <span class="it it-more"><i data-i="ellipsis"></i></span>
@@ -777,7 +784,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.23 · a page that couldn't load, on a computer -->
+<!-- Figure 19.28 · a page that couldn't load, on a computer -->
 <figure class="shot" id="addons-couldnt-load-computer">
   <div class="computer" data-view="none">
     <div class="pg page">
@@ -789,7 +796,7 @@
   </div>
 </figure>
 
-<!-- Figure 19.24 · a search the library has nothing for, and the addon has, on a phone -->
+<!-- Figure 19.29 · a search the library has nothing for, and the addon has, on a phone -->
 <figure class="shot" id="addons-no-match-phone">
   <div class="phone" data-view="none" data-bar="none">
     <header class="sbar">
@@ -822,6 +829,155 @@
     </div>
   </div>
 </figure>
+
+<!-- Figure 19.19 · a list's row with a progress, on a computer (19.C21) -->
+<figure class="shot" id="addons-progress-list-computer">
+  <div class="computer" data-view="none">
+    <div class="pg page">
+      <h1 class="pgh"><span class="by">requests ·</span> requests</h1>
+      <div class="list">
+        <div class="lr">
+          <div class="th"><div class="art n1"></div></div>
+          <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span></div>
+          <ds-status>waiting for approval</ds-status><span class="when">5m</span>
+          <ds-menubutton size="md" label="actions for Wing It!"></ds-menubutton>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n5"></div></div>
+          <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><div data-co="1"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:62%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left</span></span></div></div></div></div>
+          <span data-co="2" data-co-side="right"><ds-status state="information">on its way</ds-status></span><span class="when">3h</span>
+          <ds-menubutton size="md" label="actions for Monkaa"></ds-menubutton>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n3"></div></div>
+          <div class="main"><span class="ttl">Caminandes</span><span class="ln">2013</span><div data-co="3"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:67%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">67% · 2 of 3 episodes · 9 MB/s · about 2 minutes left</span></span></div></div></div></div>
+          <ds-status state="information">on its way</ds-status><span class="when">1h</span>
+          <ds-menubutton size="md" label="actions for Caminandes"></ds-menubutton>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art a2"></div></div>
+          <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span></div>
+          <ds-status state="success">in the library</ds-status><span class="when">2d</span>
+          <ds-menubutton size="md" label="actions for Sintel"></ds-menubutton>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.20 · a list's row with a progress, on a phone held upright (19.C21) -->
+<figure class="shot" id="addons-progress-list-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
+    <div class="list">
+      <div class="lr">
+        <div class="th"><div class="art n1"></div></div>
+        <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span><span class="sw"><ds-status>waiting for approval</ds-status><span class="when">5m</span></span></div>
+        <ds-menubutton size="lg" label="actions for Wing It!"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art n5"></div></div>
+        <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><span class="sw"><ds-status state="information">on its way</ds-status><span class="when">3h</span></span><div data-co="1"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:62%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left</span></span></div></div></div></div>
+        <ds-menubutton size="lg" label="actions for Monkaa"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art n3"></div></div>
+        <div class="main"><span class="ttl">Caminandes</span><span class="ln">2013</span><span class="sw"><ds-status state="information">on its way</ds-status><span class="when">1h</span></span><div data-co="2"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:67%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">67% · 2 of 3 episodes · 9 MB/s · about 2 minutes left</span></span></div></div></div></div>
+        <ds-menubutton size="lg" label="actions for Caminandes"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art a2"></div></div>
+        <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span><span class="sw"><ds-status state="success">in the library</ds-status><span class="when">2d</span></span></div>
+        <ds-menubutton size="lg" label="actions for Sintel"></ds-menubutton>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.21 · a list's row with a progress, on a TV (19.C21) -->
+<figure class="shot" id="addons-progress-list-tv">
+  <div class="tv hasmore" data-view="more">
+    <span class="it it-more"><i data-i="ellipsis"></i></span>
+    <div class="page">
+      <h1 class="pgh"><span class="by">requests ·</span> requests</h1>
+      <div class="list">
+        <div class="lr">
+          <div class="th"><div class="art n1"></div></div>
+          <div class="main"><span class="ttl">Wing It!</span><span class="ln">2023</span><span class="nt">asked by Anna</span></div>
+          <ds-status>waiting for approval</ds-status><span class="when">5m</span>
+        </div>
+        <div class="lr focus-row" data-co="1">
+          <div class="th"><div class="art n5"></div></div>
+          <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><div data-co="2"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:62%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left</span></span></div></div></div></div>
+          <ds-status state="information">on its way</ds-status><span class="when">3h</span>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art n3"></div></div>
+          <div class="main"><span class="ttl">Caminandes</span><span class="ln">2013</span><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:67%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">67% · 2 of 3 episodes · 9 MB/s · about 2 minutes left</span></span></div></div></div>
+          <ds-status state="information">on its way</ds-status><span class="when">1h</span>
+        </div>
+        <div class="lr">
+          <div class="th"><div class="art a2"></div></div>
+          <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span></div>
+          <ds-status state="success">in the library</ds-status><span class="when">2d</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.22 · a page for one thing with a progress, on a phone held upright (19.C21) -->
+<figure class="shot" id="addons-progress-detail-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests">
+    <div class="pg">
+      <div class="dh">
+        <div class="pos"><div class="art n5"></div></div>
+        <div class="info"><h1 class="t">Monkaa</h1><p class="meta">2013 · 8 min · animation</p></div>
+      </div>
+      <div class="stack">
+        <p class="desc" style="margin:0;font-size:14px">A pink monkey crash-lands on an alien planet and finds out what lives there.</p>
+        <span data-co="1"><ds-status state="information">on its way</ds-status></span>
+        <div style="align-self:stretch" data-co="2"><div class="nc-progress"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:62%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left</span></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.30 · a download that stalls, on a phone held upright (19.C21) -->
+<figure class="shot" id="addons-progress-stalled-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
+    <div class="list">
+      <div class="lr">
+        <div class="th"><div class="art n5"></div></div>
+        <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><span class="sw"><ds-status>waiting</ds-status><span class="when">3h</span></span><div data-co="1"><div class="nc-progress nc-progress--paused"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:62%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">62% · 1.4 of 2.2 GB · waiting for a source</span></span></div></div></div></div>
+        <ds-menubutton size="lg" label="actions for Monkaa"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art a2"></div></div>
+        <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span><span class="sw"><ds-status state="success">in the library</ds-status><span class="when">2d</span></span></div>
+        <ds-menubutton size="lg" label="actions for Sintel"></ds-menubutton>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 19.31 · a download that failed, on a phone held upright (19.C21) -->
+<figure class="shot" id="addons-progress-failed-phone">
+  <div class="phone" data-view="none" data-bar="back" data-title="requests · requests">
+    <div class="list">
+      <div class="lr">
+        <div class="th"><div class="art n5"></div></div>
+        <div class="main"><span class="ttl">Monkaa</span><span class="ln">2013</span><span class="sw" data-co="1"><ds-status state="error">failed</ds-status><span class="when">3h</span></span><div data-co="2"><div class="nc-progress nc-progress--failed"><span class="nc-progress__track"><span class="nc-progress__fill" style="width:40%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">40% · 0.9 of 2.2 GB · the source went away</span></span></div></div></div></div>
+        <ds-menubutton size="lg" label="actions for Monkaa"></ds-menubutton>
+      </div>
+      <div class="lr">
+        <div class="th"><div class="art a2"></div></div>
+        <div class="main"><span class="ttl">Sintel</span><span class="ln">2010</span><span class="nt">asked by Anna</span><span class="sw"><ds-status state="success">in the library</ds-status><span class="when">2d</span></span></div>
+        <ds-menubutton size="lg" label="actions for Sintel"></ds-menubutton>
+      </div>
+    </div>
+  </div>
+</figure>
+
 
 <script src="ds.js"></script>
 <script src="frame.js"></script>
