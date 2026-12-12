@@ -246,7 +246,7 @@ A descriptor of version 2 is served at
 `/.well-known/zaentrum-capability-v2.json`, **beside** version 1's
 `/.well-known/zaentrum-capability.json` and never in its place.
 
-- **A platform from the first release after `v0.6.5` reads it.** portal-api
+- **A platform from `v0.6.6` on reads it.** portal-api
   reads the path of version 2 first — for discovery and for an
   [install](./installing.md)'s manifest alike — and the path of version 1
   where that one serves no descriptor: it answers `404`, a refusal (`401`,
@@ -1326,7 +1326,7 @@ What makes it safe to script:
 | `components[]` and `setup` read on install; containers and setup checklist in settings → addons | ✅ shipped in portal-api — see [installing](./installing.md#what-settings--addons-shows) |
 | `zae discover` / doctor integration | ✅ shipped in zae v0.1 |
 | Executing discovered commands + the exit-code contract + `zae require` | ✅ zae v0.2 |
-| Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | 🔶 built in portal-api; from the first release after `v0.6.5` |
+| Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | ✅ shipped in portal-api in `v0.6.6` |
 | Running commands of version 2 (inputs, the plan and its question, tables and pages, files, secrets, `--follow`, `--wait`) | 🔶 built in zae; needs a portal-api that answers version 2 |
 | A platform service's own commands (`zae portal …`, `zae catalog …`) | 🧭 portal-api declares its descriptor; its commands, and katalog-manager's, come with the changes that declare them |
 | `zae addon add`, `list`, `status`, `upgrade`, `remove` | 🔶 built in zae against the [addon chart](./charts.md) API; needs a portal-api and operator that ship it |

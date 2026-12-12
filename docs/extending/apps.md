@@ -1,21 +1,20 @@
 # Extending the apps — a search group, sections, pages
 
-> 🔶 **Design ahead of the code, in part.** portal-api reads and checks the
-> section at install ([what an install checks](#what-an-install-checks)),
-> from the first release after `v0.6.5`, and an admin approves what it adds
-> and switches each contribution
-> ([what an admin approves](./installing.md#what-an-admin-approves)), and
+> 🔶 **Shipped on the server and the web; the other apps follow.** Since
+> `v0.6.6` portal-api reads and checks the section at install
+> ([what an install checks](#what-an-install-checks)), an admin approves
+> what it adds and switches each contribution
+> ([what an admin approves](./installing.md#what-an-admin-approves)),
 > portal-api signs [the pass](#the-pass) and serves the apps what it adds
-> ([what portal-api serves](#what-portal-api-serves)), and takes a
+> ([what portal-api serves](#what-portal-api-serves)) and takes a
 > notification that opens one of its pages
-> ([opening a page of yours](./notices.md#opening-a-page-of-yours)), in no
-> release yet; the web draws it, and the phone app and Android TV as built,
-> in no store build of either yet.
+> ([opening a page of yours](./notices.md#opening-a-page-of-yours)), and the
+> web draws it. The phone app and Android TV draw it as built, in no store
+> build of either yet; the Samsung TV app is next.
 > It says what [ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)
 > decided and what the specification sets out
-> ([addons in the apps](../../spec/chino/addons.md)), so that an addon's
-> author knows what is coming. Until portal-api and the web serve and draw
-> it, an addon shows in the apps as a [slot's button](./slots.md) and in the
+> ([addons in the apps](../../spec/chino/addons.md)). In an app that doesn't
+> draw it yet, an addon shows as a [slot's button](./slots.md) and in the
 > [bell](./notices.md), and nowhere else.
 
 An addon can add to the apps people watch in: a group of its own results in
@@ -288,12 +287,12 @@ addon the person's token as before ([identity](./identity.md)).
 | Capability | Status |
 |---|---|
 | The decision ([ADR-0026](../adr/0026-addons-extend-the-viewer-apps.md)) and the specification ([chapter 19](../../spec/chino/addons.md)) | ✅ written |
-| The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | 🔶 built in portal-api (19.C1); from the first release after `v0.6.5` |
-| What an addon adds listed at install and approved there, waiting where a refresh asks for more | 🔶 built in portal-api, the portal and `zae` (19.C2); in no release yet |
-| A switch for each contribution, and approving what waits | 🔶 built in portal-api and the portal, and declared to `zae` as `zae portal contributions` (19.C3); in no release yet |
-| The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | 🔶 built in portal-api, the operator and the sample addon (19.C5); in no release yet |
-| The routes for the apps: the list, the content, actions and pictures; `features.extensions` | 🔶 built in portal-api and chino-api (19.C4); in no release yet |
-| A notification that names a page | 🔶 built in portal-api and chino-api (19.C6), and opened by the web (19.C13); in no release yet; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
-| The web draws contributions | 🔶 built on the web (19.C7 to 19.C14); in no release yet |
+| The `extends` section read and checked at install, at a refresh and at a chart addon's registration, and kept with the manifest | ✅ shipped in portal-api in `v0.6.6` (19.C1) |
+| What an addon adds listed at install and approved there, waiting where a refresh asks for more | ✅ shipped in portal-api, the portal and `zae` in `v0.6.6` (19.C2) |
+| A switch for each contribution, and approving what waits | ✅ shipped in portal-api and the portal, and declared to `zae` as `zae portal contributions`, in `v0.6.6` (19.C3) |
+| The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | ✅ shipped in portal-api, the operator and the sample addon in `v0.6.6` (19.C5) |
+| The routes for the apps: the list, the content, actions and pictures; `features.extensions` | ✅ shipped in portal-api and chino-api in `v0.6.6` (19.C4) |
+| A notification that names a page | 🔶 shipped in portal-api and chino-api (19.C6) and opened by the web (19.C13) in `v0.6.6`; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
+| The web draws contributions | ✅ shipped on the web in `v0.6.6` (19.C7 to 19.C14) |
 | The phone app, Android TV and the Samsung TV app draw them | 🔶 built in the phone app (19.C15) and Android TV (19.C16), in no store build of either yet; the Samsung TV app next (19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |
