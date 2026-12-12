@@ -609,6 +609,7 @@ shows it on a TV.
 | A title too short for a scene | Left out (section 10.6.2) |
 | Every title has had its card | No next card; the last one stays (section 10.6.1) |
 | The browser blocked the sound | **unmute** in the middle of the card (section 10.3) |
+| Zap paused | The screen isn't kept on, so the TV's or the phone's own screensaver or sleep may start; while zap plays, the screen stays on |
 | The phone app can't reach the server | Zap isn't offered: the app opens on downloads, and home with its zap entry isn't shown ([chapter 13](./downloads.md)) |
 
 ## 10.10 Words
