@@ -186,7 +186,7 @@ to render the chart.
 | volumes | 3 | a component |
 | services | 18 | listed: each leads to a workload |
 | paths of the Ingress | 11 | listed: each leads to a workload |
-| wires | 292 | 47 lead to another component, each a connection's via |
+| wires | 293 | 47 lead to another component, each a connection's via |
 | repositories of the organisation | 32 | a component: 28 active, 4 archived |
 
 | Decision records | Accepted | Proposed |
@@ -215,7 +215,6 @@ a change to the code, to a decision, or to the model.
 | the demo in the product | `katalog-ingest` | katalog-ingest's KAFKA_GROUP_ID is zaentrum-demo: a name of the reference demo, set by the chart every install uses | `katalog-ingest KAFKA_GROUP_ID` |
 | the demo in the product | `katalog-manager` | katalog-manager's KAFKA_GROUP_ID is zaentrum-demo: a name of the reference demo, set by the chart every install uses | `katalog-manager-api KAFKA_GROUP_ID` |
 | the demo in the product | `keycloak` | keycloak's DEMO_USER_PASSWORD comes from the secret zaentrum-demo-user: a name of the reference demo, set by the chart every install uses | `keycloak DEMO_USER_PASSWORD` |
-| the demo in the product | `zaentrum-operator` | the OpenShift Routes every install with routing.provisionRoutes renders are named zaentrum-demo-* | `/`, `/api` and 9 more |
 | decided, not built | `zaentrum-operator`, `keycloak`, `appliance` | ADR-0008 is accepted, and nothing serves reach-on-home-network, which it governs | — |
 | decided, not built | `chino-api`, `chino-androidtv`, `chino-mobile`, `chino-web` | ADR-0022 is accepted, and nothing serves find-tv-app, which it governs | — |
 | decided, not built | `musig-api`, `musig-stream` | ADR-0024 is accepted, and nothing serves listen-to-audiobooks, which it governs | — |

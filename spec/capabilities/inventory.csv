@@ -1477,17 +1477,17 @@ graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchIt
 graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1148
 graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1164
 graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1140
-path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-demo-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-demo-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-demo-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
-path:zaentrum-operator:/api/portal,path,zaentrum-operator,/api/portal,portal-api,"service portal-api:80, Prefix; OpenShift Route zaentrum-demo-portal-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
-path:zaentrum-operator:/auth/callback,path,zaentrum-operator,/auth/callback,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-demo-auth-callback, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:89
-path:zaentrum-operator:/auth/realms,path,zaentrum-operator,/auth/realms,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-demo-auth, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
-path:zaentrum-operator:/auth/resources,path,zaentrum-operator,/auth/resources,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-demo-auth-resources, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
-path:zaentrum-operator:/chino,path,zaentrum-operator,/chino,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-demo-chino, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:58
-path:zaentrum-operator:/katalog,path,zaentrum-operator,/katalog,katalog-manager-ui,"service katalog-manager-ui:80, Prefix; OpenShift Route zaentrum-demo-katalog, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
-path:zaentrum-operator:/katalog-manage,path,zaentrum-operator,/katalog-manage,katalog-manage-ui,"service katalog-manage-ui:80, Prefix; OpenShift Route zaentrum-demo-katalog-manage, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
-path:zaentrum-operator:/portal,path,zaentrum-operator,/portal,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-demo-portal, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:66
+path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:20
+path:zaentrum-operator:/api/portal,path,zaentrum-operator,/api/portal,portal-api,"service portal-api:80, Prefix; OpenShift Route zaentrum-portal-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
+path:zaentrum-operator:/auth/callback,path,zaentrum-operator,/auth/callback,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-auth-callback, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:89
+path:zaentrum-operator:/auth/realms,path,zaentrum-operator,/auth/realms,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-auth, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
+path:zaentrum-operator:/auth/resources,path,zaentrum-operator,/auth/resources,keycloak,"service keycloak:80, Prefix; OpenShift Route zaentrum-auth-resources, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:1
+path:zaentrum-operator:/chino,path,zaentrum-operator,/chino,chino-web,"service chino-web:80, Prefix; OpenShift Route zaentrum-chino, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:58
+path:zaentrum-operator:/katalog,path,zaentrum-operator,/katalog,katalog-manager-ui,"service katalog-manager-ui:80, Prefix; OpenShift Route zaentrum-katalog, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
+path:zaentrum-operator:/katalog-manage,path,zaentrum-operator,/katalog-manage,katalog-manage-ui,"service katalog-manage-ui:80, Prefix; OpenShift Route zaentrum-katalog-manage, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:41
+path:zaentrum-operator:/portal,path,zaentrum-operator,/portal,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-portal, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:66
 repo:.github:.github,repo,.github,.github,active,Files every repository of zaentrum shares,
 repo:analyzer:analyzer,repo,analyzer,analyzer,active,"analyzer — media analysis (intro/credit detection, trickplay, fingerprinting) for the zaentrum platform",
 repo:api-gateway:api-gateway,repo,api-gateway,api-gateway,archived,api-gateway — Envoy + oauth2-proxy edge gateway for the zaentrum platform,
@@ -1915,7 +1915,7 @@ screen:zaentrum-portal:SettingsConsole,screen,zaentrum-portal,SettingsConsole,,,
 screen:zaentrum-portal:SetupCard,screen,zaentrum-portal,SetupCard,,,src/setup/SetupCard.tsx:1
 screen:zaentrum-portal:Shell,screen,zaentrum-portal,Shell,,,src/shell/Shell.tsx:1
 service:zaentrum-operator:analyzer,service,zaentrum-operator,analyzer,analyzer,80→8080,operator/platform/chart/templates/pipeline.yaml:141
-service:zaentrum-operator:chino-api,service,zaentrum-operator,chino-api,chino-api,80→8080,operator/platform/chart/templates/chino-api.yaml:180
+service:zaentrum-operator:chino-api,service,zaentrum-operator,chino-api,chino-api,80→8080,operator/platform/chart/templates/chino-api.yaml:187
 service:zaentrum-operator:chino-stream,service,zaentrum-operator,chino-stream,chino-stream,80→http,operator/platform/chart/templates/chino-stream.yaml:158
 service:zaentrum-operator:chino-web,service,zaentrum-operator,chino-web,chino-web,80→8080,operator/platform/chart/templates/chino-web.yaml:85
 service:zaentrum-operator:kafka,service,zaentrum-operator,kafka,kafka,9092→client,operator/platform/chart/templates/kafka.yaml:18
@@ -1927,7 +1927,7 @@ service:zaentrum-operator:katalog-manager-ui,service,zaentrum-operator,katalog-m
 service:zaentrum-operator:keycloak,service,zaentrum-operator,keycloak,keycloak,80→http,operator/platform/chart/templates/keycloak.yaml:267
 service:zaentrum-operator:live-worker,service,zaentrum-operator,live-worker,live-worker,80→http,operator/platform/chart/templates/live-worker.yaml:150
 service:zaentrum-operator:packager,service,zaentrum-operator,packager,packager,80→8080,operator/platform/chart/templates/pipeline.yaml:159
-service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:211
+service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:227
 service:zaentrum-operator:postgres,service,zaentrum-operator,postgres,postgres,5432→pg,operator/platform/chart/templates/data.yaml:80
 service:zaentrum-operator:transcoder,service,zaentrum-operator,transcoder,transcoder,80→8080,operator/platform/chart/templates/pipeline.yaml:305
 service:zaentrum-operator:valkey,service,zaentrum-operator,valkey,valkey,6379→valkey,operator/platform/chart/templates/data.yaml:107
@@ -2025,6 +2025,8 @@ wire:zaentrum-operator:chino-api ADDR,wire,zaentrum-operator,chino-api ADDR,:808
 wire:zaentrum-operator:chino-api ARTWORK_BASE_URL,wire,zaentrum-operator,chino-api ARTWORK_BASE_URL,http://katalog-manager-api,,operator/platform/chart/templates/chino-api.yaml:90
 wire:zaentrum-operator:chino-api DB_PASSWORD,wire,zaentrum-operator,chino-api DB_PASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/chino-api.yaml:116
 wire:zaentrum-operator:chino-api DB_USER,wire,zaentrum-operator,chino-api DB_USER,secret zaentrum-db user,,operator/platform/chart/templates/chino-api.yaml:111
+wire:zaentrum-operator:chino-api FEEDBACK_KIND,wire,zaentrum-operator,chino-api FEEDBACK_KIND,secret zaentrum-feedback kind,,operator/platform/chart/templates/chino-api.yaml:145
+wire:zaentrum-operator:chino-api FEEDBACK_PROJECT,wire,zaentrum-operator,chino-api FEEDBACK_PROJECT,secret zaentrum-feedback project,,operator/platform/chart/templates/chino-api.yaml:147
 wire:zaentrum-operator:chino-api KAFKA_BROKERS,wire,zaentrum-operator,chino-api KAFKA_BROKERS,kafka:9092,,operator/platform/chart/templates/chino-api.yaml:4
 wire:zaentrum-operator:chino-api KAFKA_TOPIC_PREFIX,wire,zaentrum-operator,chino-api KAFKA_TOPIC_PREFIX,stube.,,operator/platform/chart/templates/chino-api.yaml:4
 wire:zaentrum-operator:chino-api KATALOG_BASE_URL,wire,zaentrum-operator,chino-api KATALOG_BASE_URL,http://katalog-api,,operator/platform/chart/templates/chino-api.yaml:86
@@ -2036,10 +2038,10 @@ wire:zaentrum-operator:chino-api OIDC_CLIENT_ID_TV,wire,zaentrum-operator,chino-
 wire:zaentrum-operator:chino-api OIDC_CLIENT_ID_WEB,wire,zaentrum-operator,chino-api OIDC_CLIENT_ID_WEB,chino-web,,operator/platform/chart/templates/chino-api.yaml:67
 wire:zaentrum-operator:chino-api OIDC_ENABLED,wire,zaentrum-operator,chino-api OIDC_ENABLED,true,,operator/platform/chart/templates/chino-api.yaml:50
 wire:zaentrum-operator:chino-api OIDC_ISSUER,wire,zaentrum-operator,chino-api OIDC_ISSUER,http://zaentrum.localhost/auth/realms/zaentrum,,operator/platform/chart/templates/chino-api.yaml:46
-wire:zaentrum-operator:chino-api OPENPROJECT_BUG_TYPE_ID,wire,zaentrum-operator,chino-api OPENPROJECT_BUG_TYPE_ID,secret zaentrum-feedback bug-type-id,,operator/platform/chart/templates/chino-api.yaml:140
-wire:zaentrum-operator:chino-api OPENPROJECT_PROJECT_ID,wire,zaentrum-operator,chino-api OPENPROJECT_PROJECT_ID,secret zaentrum-feedback project-id,,operator/platform/chart/templates/chino-api.yaml:138
-wire:zaentrum-operator:chino-api OPENPROJECT_TOKEN,wire,zaentrum-operator,chino-api OPENPROJECT_TOKEN,secret zaentrum-feedback token,,operator/platform/chart/templates/chino-api.yaml:136
-wire:zaentrum-operator:chino-api OPENPROJECT_URL,wire,zaentrum-operator,chino-api OPENPROJECT_URL,secret zaentrum-feedback url,,operator/platform/chart/templates/chino-api.yaml:134
+wire:zaentrum-operator:chino-api OPENPROJECT_BUG_TYPE_ID,wire,zaentrum-operator,chino-api OPENPROJECT_BUG_TYPE_ID,secret zaentrum-feedback bug-type-id,,operator/platform/chart/templates/chino-api.yaml:143
+wire:zaentrum-operator:chino-api OPENPROJECT_PROJECT_ID,wire,zaentrum-operator,chino-api OPENPROJECT_PROJECT_ID,secret zaentrum-feedback project-id,,operator/platform/chart/templates/chino-api.yaml:141
+wire:zaentrum-operator:chino-api OPENPROJECT_TOKEN,wire,zaentrum-operator,chino-api OPENPROJECT_TOKEN,secret zaentrum-feedback token,,operator/platform/chart/templates/chino-api.yaml:139
+wire:zaentrum-operator:chino-api OPENPROJECT_URL,wire,zaentrum-operator,chino-api OPENPROJECT_URL,secret zaentrum-feedback url,,operator/platform/chart/templates/chino-api.yaml:137
 wire:zaentrum-operator:chino-api PG_URL,wire,zaentrum-operator,chino-api PG_URL,postgres://$(DB_USER):$(DB_PASSWORD)@postgres:5432/chino?sslmode=disable,,operator/platform/chart/templates/chino-api.yaml:121
 wire:zaentrum-operator:chino-api PORTAL_BASE_URL,wire,zaentrum-operator,chino-api PORTAL_BASE_URL,http://portal-api,,operator/platform/chart/templates/chino-api.yaml:100
 wire:zaentrum-operator:chino-api STREAM_BASE_URL,wire,zaentrum-operator,chino-api STREAM_BASE_URL,http://chino-stream,,operator/platform/chart/templates/chino-api.yaml:88
@@ -2179,18 +2181,19 @@ wire:zaentrum-operator:portal-api PG_URL,wire,zaentrum-operator,portal-api PG_UR
 wire:zaentrum-operator:portal-api PORTAL_ACCOUNT_DELETION_TOKEN,wire,zaentrum-operator,portal-api PORTAL_ACCOUNT_DELETION_TOKEN,secret zaentrum-people deletion-token,,operator/platform/chart/templates/portal-api.yaml:125
 wire:zaentrum-operator:portal-api PORTAL_ADMIN_ROLE,wire,zaentrum-operator,portal-api PORTAL_ADMIN_ROLE,zaentrum-admin,,operator/platform/chart/templates/portal-api.yaml:90
 wire:zaentrum-operator:portal-api PORTAL_CHINO_API_URL,wire,zaentrum-operator,portal-api PORTAL_CHINO_API_URL,http://chino-api,,operator/platform/chart/templates/portal-api.yaml:127
-wire:zaentrum-operator:portal-api PORTAL_MAIL_ALERTS_TO,wire,zaentrum-operator,portal-api PORTAL_MAIL_ALERTS_TO,,,operator/platform/chart/templates/portal-api.yaml:168
-wire:zaentrum-operator:portal-api PORTAL_MAIL_ENCRYPTION,wire,zaentrum-operator,portal-api PORTAL_MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/portal-api.yaml:161
-wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/portal-api.yaml:163
-wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM_NAME,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/portal-api.yaml:165
-wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST,wire,zaentrum-operator,portal-api PORTAL_MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/portal-api.yaml:157
-wire:zaentrum-operator:portal-api PORTAL_MAIL_PORT,wire,zaentrum-operator,portal-api PORTAL_MAIL_PORT,587,,operator/platform/chart/templates/portal-api.yaml:159
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ALERTS_TO,wire,zaentrum-operator,portal-api PORTAL_MAIL_ALERTS_TO,,,operator/platform/chart/templates/portal-api.yaml:167
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ENCRYPTION,wire,zaentrum-operator,portal-api PORTAL_MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/portal-api.yaml:160
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/portal-api.yaml:162
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM_NAME,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/portal-api.yaml:164
+wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST,wire,zaentrum-operator,portal-api PORTAL_MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/portal-api.yaml:156
+wire:zaentrum-operator:portal-api PORTAL_MAIL_PORT,wire,zaentrum-operator,portal-api PORTAL_MAIL_PORT,587,,operator/platform/chart/templates/portal-api.yaml:158
 wire:zaentrum-operator:portal-api PORTAL_PASSWORD_POLICY,wire,zaentrum-operator,portal-api PORTAL_PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/portal-api.yaml:119
+wire:zaentrum-operator:portal-api PORTAL_PASS_KEY_FILE,wire,zaentrum-operator,portal-api PORTAL_PASS_KEY_FILE,/var/run/secrets/zaentrum/pass/key,,operator/platform/chart/templates/portal-api.yaml:187
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_ID,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_ID,zaentrum-people,,operator/platform/chart/templates/portal-api.yaml:113
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/portal-api.yaml:115
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_KEYCLOAK_URL,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_KEYCLOAK_URL,http://keycloak:80/auth,,operator/platform/chart/templates/portal-api.yaml:109
 wire:zaentrum-operator:portal-api PORTAL_PEOPLE_REALM,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_REALM,zaentrum,,operator/platform/chart/templates/portal-api.yaml:111
-wire:zaentrum-operator:portal-api PORTAL_PUBLIC_URL,wire,zaentrum-operator,portal-api PORTAL_PUBLIC_URL,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:180
+wire:zaentrum-operator:portal-api PORTAL_PUBLIC_URL,wire,zaentrum-operator,portal-api PORTAL_PUBLIC_URL,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:183
 wire:zaentrum-operator:portal-api SERVER_PORT,wire,zaentrum-operator,portal-api SERVER_PORT,8080,,operator/platform/chart/templates/portal-api.yaml:84
 wire:zaentrum-operator:postgres PGDATA,wire,zaentrum-operator,postgres PGDATA,/var/lib/postgresql/data/pgdata,,operator/platform/chart/templates/data.yaml:58
 wire:zaentrum-operator:postgres POSTGRES_DB,wire,zaentrum-operator,postgres POSTGRES_DB,zaentrum,,operator/platform/chart/templates/data.yaml:55
@@ -2204,13 +2207,14 @@ wire:zaentrum-operator:postgres-migrate POSTGRES_USER,wire,zaentrum-operator,pos
 wire:zaentrum-operator:postgres-migrate SOURCE_HOST,wire,zaentrum-operator,postgres-migrate SOURCE_HOST,postgres,,operator/platform/chart/templates/postgres-migrate.yaml:66
 wire:zaentrum-operator:postgres-migrate TARGET,wire,zaentrum-operator,postgres-migrate TARGET,postgres-data,,operator/platform/chart/templates/postgres-migrate.yaml:68
 wire:zaentrum-operator:postgres-migrate volume postgres-data,wire,zaentrum-operator,postgres-migrate volume postgres-data,/var/lib/postgresql/data,,operator/platform/chart/templates/postgres-migrate.yaml:21
-wire:zaentrum-operator:postgres-restore BACKUP_DIR,wire,zaentrum-operator,postgres-restore BACKUP_DIR,/backups,,operator/platform/chart/templates/postgres-restore.yaml:63
+wire:zaentrum-operator:postgres-restore BACKUP_DIR,wire,zaentrum-operator,postgres-restore BACKUP_DIR,/backups,,operator/platform/chart/templates/postgres-restore.yaml:66
 wire:zaentrum-operator:postgres-restore DATABASES,wire,zaentrum-operator,postgres-restore DATABASES,chino katalog keycloak portal,,operator/platform/chart/templates/postgres-restore.yaml:61
 wire:zaentrum-operator:postgres-restore DUMP,wire,zaentrum-operator,postgres-restore DUMP,2026-01-01T00-00-00Z,,operator/platform/chart/templates/postgres-restore.yaml:59
-wire:zaentrum-operator:postgres-restore HOME,wire,zaentrum-operator,postgres-restore HOME,/tmp,,operator/platform/chart/templates/postgres-restore.yaml:65
+wire:zaentrum-operator:postgres-restore HOME,wire,zaentrum-operator,postgres-restore HOME,/tmp,,operator/platform/chart/templates/postgres-restore.yaml:68
 wire:zaentrum-operator:postgres-restore PGHOST,wire,zaentrum-operator,postgres-restore PGHOST,postgres,,operator/platform/chart/templates/postgres-restore.yaml:53
 wire:zaentrum-operator:postgres-restore PGPASSWORD,wire,zaentrum-operator,postgres-restore PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/postgres-restore.yaml:57
 wire:zaentrum-operator:postgres-restore PGUSER,wire,zaentrum-operator,postgres-restore PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/postgres-restore.yaml:55
+wire:zaentrum-operator:postgres-restore PORTAL_DATABASE,wire,zaentrum-operator,postgres-restore PORTAL_DATABASE,portal,,operator/platform/chart/templates/postgres-restore.yaml:64
 wire:zaentrum-operator:postgres-restore volume backups,wire,zaentrum-operator,postgres-restore volume backups,/backups read-only,,operator/platform/chart/templates/postgres-restore.yaml:20
 wire:zaentrum-operator:scan-catalog MANAGER_SECRET,wire,zaentrum-operator,scan-catalog MANAGER_SECRET,secret zaentrum-keycloak client-secret,,operator/platform/chart/templates/jobs.yaml:81
 wire:zaentrum-operator:scan-catalog volume media,wire,zaentrum-operator,scan-catalog volume media,/var/lib/katalog read-only,,operator/platform/chart/templates/jobs.yaml:67
@@ -2258,35 +2262,32 @@ wire:zaentrum-operator:zaentrum-measure-media PGHOST,wire,zaentrum-operator,zaen
 wire:zaentrum-operator:zaentrum-measure-media PGPASSWORD,wire,zaentrum-operator,zaentrum-measure-media PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/storage.yaml:64
 wire:zaentrum-operator:zaentrum-measure-media PGUSER,wire,zaentrum-operator,zaentrum-measure-media PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/storage.yaml:62
 wire:zaentrum-operator:zaentrum-measure-media volume media,wire,zaentrum-operator,zaentrum-measure-media volume media,/measure read-only,,operator/platform/chart/templates/storage.yaml:1
-wire:zaentrum-operator:zaentrum-realm AUDIENCE_CLIENTS,wire,zaentrum-operator,zaentrum-realm AUDIENCE_CLIENTS,chino-mobile chino-tv chino-web zae zaentrum-web,,operator/platform/chart/templates/realm.yaml:132
-wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_CONFIG,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_CONFIG,access.token.claim=true id.token.claim=false included.custom.audience=chino introspection.token.claim=true userinfo.token.claim=false,,operator/platform/chart/templates/realm.yaml:136
-wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_JSON,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_JSON,"{""config"":{""access.token.claim"":""true"",""id.token.claim"":""false"",""included.custom.audience"":""chino"",""introspection.token.claim"":""true"",""userinfo.token.claim"":…",,operator/platform/chart/templates/realm.yaml:134
-wire:zaentrum-operator:zaentrum-realm DEMO_USER_PASSWORD,wire,zaentrum-operator,zaentrum-realm DEMO_USER_PASSWORD,secret zaentrum-demo-user password,,operator/platform/chart/templates/realm.yaml:148
-wire:zaentrum-operator:zaentrum-realm EMAIL_THEME,wire,zaentrum-operator,zaentrum-realm EMAIL_THEME,zaentrum,,operator/platform/chart/templates/realm.yaml:144
-wire:zaentrum-operator:zaentrum-realm HOME,wire,zaentrum-operator,zaentrum-realm HOME,/tmp,,operator/platform/chart/templates/realm.yaml:181
-wire:zaentrum-operator:zaentrum-realm KC_ADMIN_USER,wire,zaentrum-operator,zaentrum-realm KC_ADMIN_USER,secret zaentrum-keycloak-admin username,,operator/platform/chart/templates/realm.yaml:73
-wire:zaentrum-operator:zaentrum-realm KC_CLI_PASSWORD,wire,zaentrum-operator,zaentrum-realm KC_CLI_PASSWORD,secret zaentrum-keycloak-admin password,,operator/platform/chart/templates/realm.yaml:76
-wire:zaentrum-operator:zaentrum-realm KC_OPTS,wire,zaentrum-operator,zaentrum-realm KC_OPTS,-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:-UsePerfData -XX:MaxRAMPercentage=50,,operator/platform/chart/templates/realm.yaml:184
-wire:zaentrum-operator:zaentrum-realm KC_SERVER,wire,zaentrum-operator,zaentrum-realm KC_SERVER,http://keycloak:80/auth,,operator/platform/chart/templates/realm.yaml:71
-wire:zaentrum-operator:zaentrum-realm MAIL_ENCRYPTION,wire,zaentrum-operator,zaentrum-realm MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/realm.yaml:164
-wire:zaentrum-operator:zaentrum-realm MAIL_FROM,wire,zaentrum-operator,zaentrum-realm MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/realm.yaml:166
-wire:zaentrum-operator:zaentrum-realm MAIL_FROM_NAME,wire,zaentrum-operator,zaentrum-realm MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/realm.yaml:168
-wire:zaentrum-operator:zaentrum-realm MAIL_HOST,wire,zaentrum-operator,zaentrum-realm MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/realm.yaml:160
-wire:zaentrum-operator:zaentrum-realm MAIL_PORT,wire,zaentrum-operator,zaentrum-realm MAIL_PORT,587,,operator/platform/chart/templates/realm.yaml:162
-wire:zaentrum-operator:zaentrum-realm MASTER_FRONTEND_URL,wire,zaentrum-operator,zaentrum-realm MASTER_FRONTEND_URL,http://localhost:8080/auth,,operator/platform/chart/templates/realm.yaml:152
-wire:zaentrum-operator:zaentrum-realm PASSWORD_POLICY,wire,zaentrum-operator,zaentrum-realm PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/realm.yaml:139
-wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT,zaentrum-people,,operator/platform/chart/templates/realm.yaml:101
-wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT_JSON,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT_JSON,"{""attributes"":{""client_credentials.use_refresh_token"":""false"",""oauth2.device.authorization.grant.enabled"":""false"",""use.refresh.tokens"":""false""},""bearerOnly"":…",,operator/platform/chart/templates/realm.yaml:103
-wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/realm.yaml:109
-wire:zaentrum-operator:zaentrum-realm PEOPLE_ROLES,wire,zaentrum-operator,zaentrum-realm PEOPLE_ROLES,manage-users query-users view-users,,operator/platform/chart/templates/realm.yaml:107
-wire:zaentrum-operator:zaentrum-realm PEOPLE_SETTINGS,wire,zaentrum-operator,zaentrum-realm PEOPLE_SETTINGS,publicClient=false serviceAccountsEnabled=true standardFlowEnabled=false implicitFlowEnabled=false directAccessGrantsEnabled=false oauth2.device.authorizatio…,,operator/platform/chart/templates/realm.yaml:105
-wire:zaentrum-operator:zaentrum-realm PROFILE_ATTRIBUTE,wire,zaentrum-operator,zaentrum-realm PROFILE_ATTRIBUTE,"{""displayName"":""Rating Cap"",""multivalued"":false,""name"":""max_rating"",""permissions"":{""edit"":[""admin""],""view"":[""admin""]},""validations"":{""integer"":{""max"":21,""min…",,operator/platform/chart/templates/realm.yaml:123
-wire:zaentrum-operator:zaentrum-realm PROFILE_ATTRIBUTE_CHECK,wire,zaentrum-operator,zaentrum-realm PROFILE_ATTRIBUTE_CHECK,"{""name"":""max_rating"",""validations"":{""integer"":{""max"":21,""min"":0}},""permissions"":{""view"":[""admin""],""edit"":[""admin""]},""multivalued"":false}",,operator/platform/chart/templates/realm.yaml:125
-wire:zaentrum-operator:zaentrum-realm RATING_CLIENTS,wire,zaentrum-operator,zaentrum-realm RATING_CLIENTS,chino-mobile chino-tv chino-web zae zaentrum-web,,operator/platform/chart/templates/realm.yaml:117
-wire:zaentrum-operator:zaentrum-realm RATING_MAPPER_CONFIG,wire,zaentrum-operator,zaentrum-realm RATING_MAPPER_CONFIG,access.token.claim=true aggregate.attrs=false claim.name=max_rating id.token.claim=false introspection.token.claim=true jsonType.label=int multivalued=false…,,operator/platform/chart/templates/realm.yaml:121
-wire:zaentrum-operator:zaentrum-realm RATING_MAPPER_JSON,wire,zaentrum-operator,zaentrum-realm RATING_MAPPER_JSON,"{""config"":{""access.token.claim"":""true"",""aggregate.attrs"":""false"",""claim.name"":""max_rating"",""id.token.claim"":""false"",""introspection.token.claim"":""true"",""jsonT…",,operator/platform/chart/templates/realm.yaml:119
-wire:zaentrum-operator:zaentrum-realm REALM_CLIENTS,wire,zaentrum-operator,zaentrum-realm REALM_CLIENTS,chino-mobile|cloud.nalet.chino:/oauth/callback||+|publicClient=true standardFlowEnabled=true implicitFlowEnabled=false directAccessGrantsEnabled=false oauth2…,,operator/platform/chart/templates/realm.yaml:83
-wire:zaentrum-operator:zaentrum-realm REALM_CLIENT_JSON,wire,zaentrum-operator,zaentrum-realm REALM_CLIENT_JSON,"chino-mobile {""attributes"":{""oauth2.device.authorization.grant.enabled"":""false"",""pkce.code.challenge.method"":""S256"",""post.logout.redirect.uris"":""+""},""bearerO…",,operator/platform/chart/templates/realm.yaml:90
+wire:zaentrum-operator:zaentrum-realm AUDIENCE_CLIENTS,wire,zaentrum-operator,zaentrum-realm AUDIENCE_CLIENTS,chino-mobile chino-tv chino-web zae zaentrum-web,,operator/platform/chart/templates/realm.yaml:135
+wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_CONFIG,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_CONFIG,access.token.claim=true id.token.claim=false included.custom.audience=chino introspection.token.claim=true userinfo.token.claim=false,,operator/platform/chart/templates/realm.yaml:139
+wire:zaentrum-operator:zaentrum-realm AUDIENCE_MAPPER_JSON,wire,zaentrum-operator,zaentrum-realm AUDIENCE_MAPPER_JSON,"{""config"":{""access.token.claim"":""true"",""id.token.claim"":""false"",""included.custom.audience"":""chino"",""introspection.token.claim"":""true"",""userinfo.token.claim"":…",,operator/platform/chart/templates/realm.yaml:137
+wire:zaentrum-operator:zaentrum-realm DEMO_USER_PASSWORD,wire,zaentrum-operator,zaentrum-realm DEMO_USER_PASSWORD,secret zaentrum-demo-user password,,operator/platform/chart/templates/realm.yaml:151
+wire:zaentrum-operator:zaentrum-realm EMAIL_THEME,wire,zaentrum-operator,zaentrum-realm EMAIL_THEME,zaentrum,,operator/platform/chart/templates/realm.yaml:147
+wire:zaentrum-operator:zaentrum-realm HOME,wire,zaentrum-operator,zaentrum-realm HOME,/tmp,,operator/platform/chart/templates/realm.yaml:184
+wire:zaentrum-operator:zaentrum-realm KC_ADMIN_USER,wire,zaentrum-operator,zaentrum-realm KC_ADMIN_USER,secret zaentrum-keycloak-admin username,,operator/platform/chart/templates/realm.yaml:74
+wire:zaentrum-operator:zaentrum-realm KC_CLI_PASSWORD,wire,zaentrum-operator,zaentrum-realm KC_CLI_PASSWORD,secret zaentrum-keycloak-admin password,,operator/platform/chart/templates/realm.yaml:77
+wire:zaentrum-operator:zaentrum-realm KC_OPTS,wire,zaentrum-operator,zaentrum-realm KC_OPTS,-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:-UsePerfData -XX:MaxRAMPercentage=50,,operator/platform/chart/templates/realm.yaml:187
+wire:zaentrum-operator:zaentrum-realm KC_SERVER,wire,zaentrum-operator,zaentrum-realm KC_SERVER,http://keycloak:80/auth,,operator/platform/chart/templates/realm.yaml:72
+wire:zaentrum-operator:zaentrum-realm MAIL_ENCRYPTION,wire,zaentrum-operator,zaentrum-realm MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/realm.yaml:167
+wire:zaentrum-operator:zaentrum-realm MAIL_FROM,wire,zaentrum-operator,zaentrum-realm MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/realm.yaml:169
+wire:zaentrum-operator:zaentrum-realm MAIL_FROM_NAME,wire,zaentrum-operator,zaentrum-realm MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/realm.yaml:171
+wire:zaentrum-operator:zaentrum-realm MAIL_HOST,wire,zaentrum-operator,zaentrum-realm MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/realm.yaml:163
+wire:zaentrum-operator:zaentrum-realm MAIL_PORT,wire,zaentrum-operator,zaentrum-realm MAIL_PORT,587,,operator/platform/chart/templates/realm.yaml:165
+wire:zaentrum-operator:zaentrum-realm MASTER_FRONTEND_URL,wire,zaentrum-operator,zaentrum-realm MASTER_FRONTEND_URL,http://localhost:8080/auth,,operator/platform/chart/templates/realm.yaml:155
+wire:zaentrum-operator:zaentrum-realm PASSWORD_POLICY,wire,zaentrum-operator,zaentrum-realm PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/realm.yaml:142
+wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT,zaentrum-people,,operator/platform/chart/templates/realm.yaml:102
+wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT_JSON,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT_JSON,"{""attributes"":{""client_credentials.use_refresh_token"":""false"",""oauth2.device.authorization.grant.enabled"":""false"",""use.refresh.tokens"":""false""},""bearerOnly"":…",,operator/platform/chart/templates/realm.yaml:104
+wire:zaentrum-operator:zaentrum-realm PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,zaentrum-realm PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/realm.yaml:110
+wire:zaentrum-operator:zaentrum-realm PEOPLE_ROLES,wire,zaentrum-operator,zaentrum-realm PEOPLE_ROLES,manage-users query-users view-users,,operator/platform/chart/templates/realm.yaml:108
+wire:zaentrum-operator:zaentrum-realm PEOPLE_SETTINGS,wire,zaentrum-operator,zaentrum-realm PEOPLE_SETTINGS,publicClient=false serviceAccountsEnabled=true standardFlowEnabled=false implicitFlowEnabled=false directAccessGrantsEnabled=false oauth2.device.authorizatio…,,operator/platform/chart/templates/realm.yaml:106
+wire:zaentrum-operator:zaentrum-realm PROFILE_ATTRIBUTES,wire,zaentrum-operator,zaentrum-realm PROFILE_ATTRIBUTES,"{""name"":""max_rating"",""validations"":{""integer"":{""max"":21,""min"":0}},""permissions"":{""view"":[""admin""],""edit"":[""admin""]},""multivalued"":false}|{""displayName"":""Rati…",,operator/platform/chart/templates/realm.yaml:117
+wire:zaentrum-operator:zaentrum-realm REALM_CLIENTS,wire,zaentrum-operator,zaentrum-realm REALM_CLIENTS,chino-mobile|cloud.nalet.chino:/oauth/callback||+|publicClient=true standardFlowEnabled=true implicitFlowEnabled=false directAccessGrantsEnabled=false oauth2…,,operator/platform/chart/templates/realm.yaml:84
+wire:zaentrum-operator:zaentrum-realm REALM_CLIENT_JSON,wire,zaentrum-operator,zaentrum-realm REALM_CLIENT_JSON,"chino-mobile {""attributes"":{""oauth2.device.authorization.grant.enabled"":""false"",""pkce.code.challenge.method"":""S256"",""post.logout.redirect.uris"":""+""},""bearerO…",,operator/platform/chart/templates/realm.yaml:91
+wire:zaentrum-operator:zaentrum-realm TOKEN_MAPPERS,wire,zaentrum-operator,zaentrum-realm TOKEN_MAPPERS,chino-mobile chino-tv chino-web zae zaentrum-web|access.token.claim=true aggregate.attrs=false claim.name=max_rating id.token.claim=false introspection.token…,,operator/platform/chart/templates/realm.yaml:125
 wire:zaentrum-operator:zaentrum-verify HOME,wire,zaentrum-operator,zaentrum-verify HOME,/tmp,,operator/platform/chart/templates/tests/verify.yaml:102
 wire:zaentrum-operator:zaentrum-verify KC_ADMIN_USER,wire,zaentrum-operator,zaentrum-verify KC_ADMIN_USER,secret zaentrum-keycloak-admin username,,operator/platform/chart/templates/tests/verify.yaml:91
 wire:zaentrum-operator:zaentrum-verify KC_CLI_PASSWORD,wire,zaentrum-operator,zaentrum-verify KC_CLI_PASSWORD,secret zaentrum-keycloak-admin password,,operator/platform/chart/templates/tests/verify.yaml:94
@@ -2324,5 +2325,5 @@ workload:zaentrum-operator:zaentrum-measure-backups,workload,zaentrum-operator,z
 workload:zaentrum-operator:zaentrum-measure-kafka,workload,zaentrum-operator,zaentrum-measure-kafka,postgres:16-alpine,"Job, with platform.uid and storage.kafkaPvc",operator/platform/chart/templates/storage.yaml:11
 workload:zaentrum-operator:zaentrum-measure-media,workload,zaentrum-operator,zaentrum-measure-media,postgres:16-alpine,"Job, with platform.uid",operator/platform/chart/templates/storage.yaml:11
 workload:zaentrum-operator:zaentrum-portal,workload,zaentrum-operator,zaentrum-portal,ghcr.io/zaentrum/zaentrum-portal,Deployment,operator/platform/chart/templates/zaentrum-portal.yaml:4
-workload:zaentrum-operator:zaentrum-realm,workload,zaentrum-operator,zaentrum-realm,quay.io/keycloak/keycloak:26.0.7,"Job, not with identity.mode external",operator/platform/chart/templates/realm.yaml:28
+workload:zaentrum-operator:zaentrum-realm,workload,zaentrum-operator,zaentrum-realm,quay.io/keycloak/keycloak:26.0.7,"Job, not with identity.mode external",operator/platform/chart/templates/realm.yaml:29
 workload:zaentrum-operator:zaentrum-verify,workload,zaentrum-operator,zaentrum-verify,ghcr.io/zaentrum/zae quay.io/keycloak/keycloak:26.0.7,Job,operator/platform/chart/templates/tests/verify.yaml:43
