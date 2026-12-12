@@ -516,6 +516,56 @@ Only when the server refuses it does the app open sign in again, for the same
 account, and return to where the person was afterwards
 ([chapter 17](./errors.md)).
 
+### 3.4.5 The way back to the phone app
+
+When the person has signed in, the browser hands back to the app through an
+address only the app answers. The sign-in service sends nobody to an address it
+doesn't have on its list, and it compares the two letter by letter.
+
+**The address is the app's own id**, then `:/oauth/callback`. The published
+app's is `io.github.zaentrum.chino:/oauth/callback`, on Android and on iOS. A
+build under another id has that id in front, taken from the one setting that
+gives the build its id, so nothing else is set. It is in small letters, with a
+hyphen for an underscore, and without the `.debug` of a debug build, which
+shares the release's address. Until 3.C21 every build returns to one address,
+`cloud.nalet.chino:/oauth/callback`, the earlier address below; only the part
+before the colon differs.
+
+**The server says which addresses are on the list.** Its answer to the check
+(section 3.3.4) holds them in `oidcRedirectUris.mobile`, beside the client's
+name in `oidcClientId.mobile`:
+
+| The server's list | The app signs in with |
+|---|---|
+| holds the app's own address | its own address |
+| holds others only, or is empty | the earlier address |
+| is missing, as on an older server | the earlier address |
+
+The app only looks for its own address in the list. It never takes an address
+from a server. It answers both of them. An account that is signed in stays so:
+the address matters only while the browser is open.
+
+**Who fills the list:**
+
+| The people of the server sign in through | The list |
+|---|---|
+| the bundled identity provider | the published app's address and the earlier one, and those of `identity.mobileRedirectUris`; the operator registers them all, in a new realm and in one that exists, and the server names one only once the realm has it |
+| one's own, or a client of one's own in the bundled one (`identity.mobileClientId`) | what `identity.mobileRedirectUris` names: the admin registers an address there first, and then names it. With nothing named there is no list |
+
+`identity.mobileRedirectUris` takes up to 8 addresses, each an app's id and
+`:/oauth/callback`. The operator refuses any other: a web address, a wildcard, a
+name without a dot.
+
+**On Android, one link has one app screen.** The app's id is also how a link
+opens one of its pages. The address of the sign-in has one slash after the
+colon, as [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252#section-7.1) asks of
+an app's own address; a link to a page has two and a name. The app takes each in
+its own place by that difference, so Android never asks which of the two to use.
+
+**The order.** The server and the operator come first, in a release of the
+platform; the phone app uses its own address from the next build after it. The
+earlier address stays on the list until a change of its own takes it off.
+
 ## 3.5 Who's watching
 
 A phone or a TV that several people share keeps an account for each of them, so
@@ -693,6 +743,7 @@ what happens when the server refuses a sign-in later, to
 | 3.C18 | The apps in their devices' stores (needs the owner) | Phone app, Android TV, Samsung TV | no app is in a public store: each is built from its repository, the Android apps signed for release only where the key's secrets are set, the iOS app by hand on a Mac, the Samsung package with Tizen Studio's own distributor certificate; no listing's graphics, texts, privacy statement or reviewers' account exist | Recommended: section 3.1.1: each app is had from its device's own store under the name chino: Google Play, in one listing for the phone app and Android TV, Apple's App Store, and Samsung's TV store, one store at a time, each once what the section's table lists is there: the store's graphics, screenshots of the demo's titles, the texts, a privacy statement at a public address with a page on deleting an account, an account on a demo server for the store's reviewers, and release signing; the store accounts, the signing keys and the reviewers' account are the owner's, so every step needs the owner; the other choice is to go on handing out builds from the repositories, which only people who build an app can install | approved |
 | 3.C19 | Web: several accounts, after the code | Web | the web keeps one account in a browser and has no who's watching: another person signs out and in again with a password | as the phone app: several accounts signed in at once in a browser, who's watching where two or more are (section 3.5), **add account** through the browser's sign-in while another stays signed in, switching from settings and the avatar, and the code of section 3.5.5 before an account that has one opens; built after 3.C16 and 3.C17, so a second account never opens a way around a rating cap (the owner, 2026-12-05) | approved |
 | 3.C20 | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | when the account that is open signs out, is removed, or its sign-in is refused, the app makes the next account on the device the active one without a question (the phone app's account store, the Samsung TV's session, the Android TV's account store): a person whose account is capped signs out and is in another person's account | section 3.5.5: where an account on the device has a code, the app opens on who's watching instead, and makes no other account the active one by itself; the check sits in each app's one place where an account becomes the active one, so 3.C11, 2.C7, 16.C13 and 3.C19 have it too; built with 3.C16 (the owner, 2026-12-06) | approved |
+| 3.C21 | The phone app's sign-in returns to the app's own id | Phone app, Server, Operator, Docs | every build returns to `cloud.nalet.chino:/oauth/callback`, fixed in the code, whatever its app id is; a fork shares it with every other build; `/api/config` names the app's client and not the addresses registered for it, so no build can tell what a server accepts | section 3.4.5: the address is the app's own id and `:/oauth/callback`; `/api/config` names the registered ones in `oidcRedirectUris.mobile`, and the app uses its own where it is named, the earlier one everywhere else; the operator registers both in the bundled realm, and `identity.mobileRedirectUris` adds a fork's, or names what one's own provider has; the server and the operator a release before the app | proposed |
 
 ## 3.8 States
 

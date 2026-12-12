@@ -14,7 +14,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 |---|---|---|---|---|---|---|---|---|
 | Connect to a server by its address | person | — | built | built | built | — | — | [3.3](../chino/start.md#33-connect-to-a-server) |
 | Connect again to a server used before, from a list of recent ones | person | — | built | built | no | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright) |
-| Sign in on the server's own sign-in page | person | built | built | — | — | — | — | [3.4.1](../chino/start.md#341-on-a-phone-held-upright), [3.4.4](../chino/start.md#344-on-the-web) |
+| Sign in on the server's own sign-in page | person | built | built | — | — | — | — | [3.4.1](../chino/start.md#341-on-a-phone-held-upright), [3.4.4](../chino/start.md#344-on-the-web), [3.4.5](../chino/start.md#345-the-way-back-to-the-phone-app) |
 | Sign in on a TV with a code entered on a phone or a computer | person | — | — | built | partial | — | — | [3.4.3](../chino/start.md#343-on-a-tv) |
 | Stay signed in while the sign-in renews itself | system | built | built | built | partial | — | — | [3.4.4](../chino/start.md#344-on-the-web), [17.11](../chino/errors.md#1711-a-sign-in-that-expired) |
 | Come back to the page a link named, once signed in | person | partial | — | — | — | — | — | [3.4.4](../chino/start.md#344-on-the-web) |
@@ -58,7 +58,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 |---|---|---|---|---|
 | `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
-| `sign-in` | 3.C6, 3.C8 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
+| `sign-in` | 3.C6, 3.C8, 3.C21 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
 | `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
