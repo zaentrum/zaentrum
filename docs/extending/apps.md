@@ -44,8 +44,8 @@ sequenceDiagram
 |---|---|---|---|
 | `search.group` | in search, under the library's own results | the words typed | one line of cards |
 | `title.section` | on a library title's page, after its own rows | the title's kind, its catalog id and its outside identities | lines of facts, or a row of cards |
-| `page` | a page of your own, reached from the avatar's menu, on a TV from the rail's foot | nothing | rows of cards, or a list |
-| `detail` | a page for one thing you know, opened from one of your cards or rows | what the card named | a picture, a title, facts, a text, buttons, rows of cards |
+| `page` | a page of your own, reached from the avatar's menu, on a TV from the rail's foot | nothing | rows of cards, or a list, each row with a progress where something is on its way |
+| `detail` | a page for one thing you know, opened from one of your cards or rows | what the card named | a picture, a title, facts, a text, a status and a progress, buttons, rows of cards |
 
 A button on a page or in a row's menu is an **action**: a POST to your own
 API with a body you declare. It may ask first, and it takes no text a person
@@ -84,6 +84,69 @@ held to [the rule of a path](./cli.md#the-rule-of-a-path), `{placeholders}`,
 fields, so a route you already serve often needs no change.
 [The specification](../../spec/chino/addons.md#193-what-an-addon-declares)
 has every field, the rules a section is held to and its limits.
+
+## Showing how far something is
+
+A list's row and a page for one thing may carry a **progress**: how far
+something on its way is, such as a title someone asked for that your addon is
+fetching. The app draws it as the design system's progress bar, under the
+row's lines or under the page's status, with a value line it writes itself,
+in the person's language: “62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes
+left · waiting for a source”. The step itself, “on its way” or “being
+prepared”, is the row's or the page's `status`, in your words.
+
+```json
+"row": { "title": "{title}",
+  "status": { "text": "{step}", "values": { "coming": "on its way", "stalled": "waiting", "broke": "failed" },
+              "states": { "coming": "information", "stalled": "warning", "broke": "error" } },
+  "progress": { "share": "copy.share", "done": "copy.done", "total": "copy.total",
+    "episodes": { "done": "copy.there", "of": "copy.episodes" },
+    "speed": "copy.speed", "left": "copy.left", "text": "{copy.why}",
+    "state": { "text": "{step}", "states": { "coming": "active", "stalled": "waiting", "broke": "failed" } },
+    "when": { "path": "copy", "set": true } } }
+```
+
+| Field | Is |
+|---|---|
+| `share` | the path to how much is done, a number from 0 to 100 |
+| `done`, `total` | the paths to the bytes done and the bytes in all |
+| `episodes` | `{"done": …, "of": …}`: the paths to the episodes of a show that are there, and of how many. Where your answer gives both, they take the place of `done` and `total` |
+| `speed` | the path to the bytes a second |
+| `left` | the path to the seconds still to go |
+| `text` | your own words after the numbers, a text with `{placeholders}`, 40 characters at the most |
+| `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red. Where the value names none, or there is no `state`, it is `active` |
+| `when` | where it shows |
+
+A value is a path into your answer, as `items` and a `when`'s `path` are:
+names joined by dots, `copy.share`, not `{copy.share}`.
+
+- **Give the numbers you know, and leave out the rest.** A value your answer
+  doesn't give, or gives as `null`, is left out of the value line; the app
+  guesses none. A share you don't know draws no bar, never one at 0: while
+  it is active, the small loader stands before the value line. Numbers are numbers in your JSON, never texts that hold
+  one.
+- **What portal-api passes on.** Each value as a number, and only where it is
+  one: a value that is no number, is below 0 or is past its limit is left
+  out. The limits are 100 for the share, 30 days (2,592,000 seconds) for the
+  time left and 9,999 for each of the episodes. Where done is more than
+  total, both are left out. Your text is plain and cut at 40 characters with
+  “…”.
+- **Waiting and failed.** Say so with the state: a bar that waits keeps its
+  share, grey; one that failed stays red at the share it reached. Give no
+  speed and no time left for either.
+- **Once something is done, give no progress**: leave it out of your answer,
+  or let its `when` not hold, and say so in the status. The bar goes, and
+  once the page shows no progress, the app stops reading it again.
+- **Reading again.** An app reads a page again every 5 seconds while it shows
+  a progress that is active, and every 30 seconds while all of them wait,
+  never while it is hidden. portal-api keeps a read's answer for ten seconds
+  ([the bounds](#what-portal-api-serves)), so your addon is asked at most
+  every ten seconds for one person's page, and a number moves on the screen
+  at most that often.
+- **One progress** on a row and one on a page for one thing, nowhere else.
+  The [sample addon](https://github.com/zaentrum/sample-addon) shows a
+  progress in every state: keep each of its titles and open its page
+  **kept**.
 
 ## What an install checks
 
@@ -135,6 +198,14 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
   - A badge's tone other than neutral, blue, green or amber, and a status's
     state other than neutral, information, success, warning or error: the
     design system's.
+  - A `progress` anywhere but on a list's row (`show.row`) or a page for one
+    thing, however its name is written; one of its values that is not a path
+    into the answer; `episodes` that don't name both `done` and `of`; a
+    `state` whose `states` name another state than `active`, `waiting` and
+    `failed`; a progress that names neither a share nor any other value, as
+    one with only a `text`; and more than one, as a list of them. Its text is
+    held to 40 characters and to the rules of every text
+    ([showing how far something is](#showing-how-far-something-is)).
 - **A section of a schema the platform doesn't know** is set aside: the
   install goes through without it, and its check says *This platform doesn't
   know what this addon adds to the apps: nothing is added.* A refresh on a
@@ -299,5 +370,6 @@ addon the person's token as before ([identity](./identity.md)).
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | ✅ shipped in portal-api and chino-api in `v0.6.6` (19.C4) |
 | A notification that names a page | 🔶 shipped in portal-api and chino-api (19.C6) and opened by the web (19.C13) in `v0.6.6`; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
 | The web draws contributions | ✅ shipped on the web in `v0.6.6` (19.C7 to 19.C14) |
+| A progress on a list's row and a page for one thing | 🔶 checked at install and passed on as numbers by portal-api, and shown in every state by the sample addon, as built, in no release yet; no app draws it yet (19.C21) |
 | The phone app, Android TV and the Samsung TV app draw them | 🔶 built in the phone app (19.C15) and Android TV (19.C16), in no store build of either yet; the Samsung TV app next (19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |
