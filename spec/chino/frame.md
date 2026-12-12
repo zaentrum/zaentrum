@@ -40,8 +40,10 @@ apps as their code had them that day. The phone app, Android TV and the Samsung
 TV are described from their code until screenshots of them are taken. The
 Samsung TV app isn't released yet. The avatar, and where the Samsung TV puts it,
 are described as they are built since 12 December 2026, with 3.C12, 3.C13 and
-2.C16, and so are the web's rail and its addresses, with 2.C2 and 2.C6, and zap
-in the phone app, with 10.C1; the figures are older.
+2.C16. So are the web's rail and its addresses (2.C2, 2.C6), the web's frame
+on a phone held upright (2.C3), the avatar's menu on the web and in the phone
+app and the avatar's name for a screen reader there (2.C1, 2.C9), and zap in
+the phone app (10.C1). The figures are older.
 
 All four have the same frame today, the one the web has on a computer: the
 views as icons alone in a rail down the left edge, with settings at its foot,
@@ -79,7 +81,8 @@ Figure 2.1: The web's frame as deployed on 6 November 2026, on a computer, at
    has one only while something is unread. The avatar is a square with the
    account's initials, lowercase in the monospace face, dark on one of twelve
    colours ([chapter 3](./start.md)); the figure, taken before that was built,
-   shows “DU”, blue on a grey square. It opens the menu of figure 2.4.
+   shows “DU”, blue on a grey square. It opens the menu of figure 2.4, and a
+   screen reader names it “Alex Urban, user menu”.
 
 Each view, and settings, has an address of its own, and the rail's items are
 links to them, so a reload, a link or back brings the person to it. A title's
@@ -94,14 +97,18 @@ Figure 2.2 shows the frame on a phone held upright.
 Figure 2.2: The web's frame as deployed on 6 November 2026, on a phone held
 upright, at 360 × 780.
 
-1. **Top: the search field** across most of the bar, its placeholder cut off,
-   “Search movies, sho”. Narrower than 768 px, the web shows no logo and no
-   product's name.
-2. **Top right: the bell and the avatar**, as on a computer.
-3. **The tabs** along the bottom, 64 px high: six icons alone, home, movies,
-   shows, watchlist, zap and settings, each an equal share of the width. The
-   current one, home, is blue. Their names are only what a screen reader says,
-   capitalised: “Home” to “Settings”.
+1. **Top: chino**, led by the design system's chevron, which leads home, and
+   the search icon, which opens the search field across the bar with a back
+   arrow that closes it. Narrower than 768 px the bar is 56 px high. The
+   figure, taken before 2.C3 was built, shows the field open in the bar, its
+   placeholder cut off, “Search movies, sho”.
+2. **Top right: the bell and the avatar**, as on a computer, the avatar
+   28 px.
+3. **The tabs** along the bottom, 56 px high: five icons alone, home, movies,
+   shows, watchlist and zap, each an equal share of the width. The current
+   one, home, is blue, with a blue bar on its top edge. Their names, lowercase,
+   are only what a screen reader says. Settings is in the avatar's menu; the
+   figure still shows it as a sixth tab.
 
 Figure 2.3 shows the frame on a phone held sideways.
 
@@ -126,15 +133,21 @@ Figure 2.4: The web's avatar menu as deployed on 6 November 2026, on a
 computer, at 1280 × 800.
 
 1. **Top right: the avatar**, ringed in blue while the pointer is on it.
-2. **The menu** under it: **account**, with a person in a circle, and **sign
-   out**, with an arrow leaving a door, in the monospace face. It doesn't say
-   who is signed in, and it has no settings. account opens the account page
-   ([chapter 16](./settings.md)); sign out signs out at once, without asking,
-   at the server's sign-in service too, which then sends the browser back to
-   the site.
+2. **The menu** under it, the design system's user menu, as figure 2.7 has
+   it: who is signed in, the name and, quieter, the email address; then
+   **account** and **settings**, each with its icon, in the monospace face;
+   an addon's pages in a group of their own, where the server offers any
+   ([chapter 19](./addons.md)); and **sign out** last, under a rule. account
+   opens the account page ([chapter 16](./settings.md)) and settings the same
+   view as the gear; sign out signs out at once, without asking, at the
+   server's sign-in service too, which then sends the browser back to the
+   site. The figure, taken before 2.C1 was built, shows account and sign out
+   alone.
 
-The menu closes with a click outside it or on the avatar. Esc doesn't close it,
-and the arrow keys don't move through it. Figure 2.5 shows it on a phone.
+The menu closes with Esc, a click outside it or on the avatar, and Tab, and the
+focus goes back to the avatar; a click outside only closes it. The arrow keys
+move round its items, and Home and End go to the first and the last. Figure 2.5
+shows it on a phone.
 
 ![Figure 2.5: The web's avatar menu as deployed on 6 November 2026, on a phone held upright, at 360 × 780](./img/avatar-menu-asis-web-phone.webp)
 
@@ -142,7 +155,7 @@ Figure 2.5: The web's avatar menu as deployed on 6 November 2026, on a phone
 held upright, at 360 × 780.
 
 1. **The menu** drops down under the avatar, as on a computer, with the same
-   two items, over the page.
+   items, over the page and within the screen's width.
 
 ### 2.2.2 The phone app
 
@@ -167,8 +180,11 @@ view.
 
 The bell shows only while the server's notifications answer, and opens a screen
 of its own; a screen reader calls it “Notices”, or “Notices, 2 unread”. The
-avatar has no menu: it opens the account page at once, and it has no name of
-its own for a screen reader. A screen opened from a tab, such as a title's
+avatar opens the web's menu under it, 4 dp under the bar, its right edge on
+the avatar's: who is signed in, account and settings, an addon's pages, and
+sign out under a rule. It closes with a tap outside it or on the avatar, with
+Back and with Esc, and a screen reader names the avatar “Alex Urban, user
+menu”. A screen opened from a tab, such as a title's
 page, the account page or the notifications, covers the whole frame, tabs
 included, and has its own top: a back arrow and its name, or on a title's page
 back, home and cast. Settings is a tab, so it keeps the frame. Zap is a screen
@@ -219,19 +235,19 @@ doesn't have.
 | Feature | Web | Phone app | Android TV | Samsung TV |
 |---|---|---|---|---|
 | The views | a side navigation down the left edge, 80 px wide; narrower than 768 px, tabs at the bottom | tabs at the bottom; from 600 dp wide, a rail down the left edge, 80 dp wide | a rail down the left edge, 80 dp wide, always as narrow | a rail down the left edge, always as narrow |
-| Their order | home, movies, shows, watchlist, zap, then settings | the tabs home, movies, shows, watchlist, downloads, then settings; the rail with zap after watchlist | home, movies, shows, watchlist, zap, then settings | as on Android TV |
-| A view in the navigation | its icon alone; its name a tooltip and what a screen reader says, “home”; on a phone, “Home” for a screen reader alone | its icon alone; its name only for a screen reader | its icon alone; for a screen reader “Home”, and “Series” for shows | as on Android TV |
-| The current view | its icon blue on a lighter square, with a blue bar on its left edge; on a phone, its icon blue | its icon blue on a lighter square; on a phone, its icon blue | the same | the same |
-| Settings | a gear at the foot of the side navigation; on a phone, the sixth tab | the last tab, or the foot of the rail | at the foot of the rail | at the foot of the rail, and behind the avatar |
+| Their order | home, movies, shows, watchlist, zap, then settings; on a phone the five tabs, without settings | the tabs home, movies, shows, watchlist, downloads, then settings; the rail with zap after watchlist | home, movies, shows, watchlist, zap, then settings | as on Android TV |
+| A view in the navigation | its icon alone; its name a tooltip and what a screen reader says, “home”; on a phone, “home” for a screen reader alone | its icon alone; its name only for a screen reader | its icon alone; for a screen reader “Home”, and “Series” for shows | as on Android TV |
+| The current view | its icon blue on a lighter square, with a blue bar on its left edge; on a phone, its icon blue with a blue bar on its top edge | its icon blue on a lighter square; on a phone, its icon blue | the same | the same |
+| Settings | a gear at the foot of the side navigation, and in the avatar's menu; on a phone, in the avatar's menu alone | the last tab, or the foot of the rail, and in the avatar's menu | at the foot of the rail | at the foot of the rail, and behind the avatar |
 | Zap | a view; on a phone, the fifth tab | a screen of its own: from the entry under home's hero, and from 600 dp wide from the rail, never current; not offered while the server can't be reached | a view | a view |
 | Downloads | — | Android only: a tab while the server offers downloads or something is on the phone | — | — |
-| The product's name | the logo, “>c”, at the top of the side navigation; none on a phone | none; the logo at the top of the rail | the logo at the top of the rail | the logo at the top of the rail |
-| The top bar | the search field, the bell and the avatar, 64 px high | the same, 64 dp high, its field 42 dp | the search field, the bell and the avatar, right of the rail | the same |
-| The search | a square field, “Search movies, shows…”, with suggestions under it as the person types | a field, “Search movies, shows…”; the results take the page while it holds words | a field, “Search movies, shows…”, that opens the search screen | as on Android TV |
+| The product's name | the mark, “>c”, at the top of the side navigation; on a phone, chino led by the chevron, in the bar | none; the logo at the top of the rail | the logo at the top of the rail | the logo at the top of the rail |
+| The top bar | the search field, the bell and the avatar, 64 px high; on a phone, chino, the search icon, the bell and the avatar, 56 px high | the same, 64 dp high, its field 42 dp | the search field, the bell and the avatar, right of the rail | the same |
+| The search | a square field, “Search movies, shows…”, with suggestions under it as the person types; on a phone, an icon that opens it across the bar | a field, “Search movies, shows…”; the results take the page while it holds words | a field, “Search movies, shows…”, that opens the search screen | as on Android TV |
 | The bell | its count, “99+” past 99; a panel under it; for a screen reader “Notices”, “Notices, 2 unread” | there only while the server's notifications answer; a screen of its own; “Notices, 2 unread” | there once the notifications answer; a screen of its own; “Notices, 2 unread” | there only while the notifications answer; a screen of its own; “Notices, 2 unread” |
-| What the avatar opens | a menu with account and sign out | the account page | who's watching | settings |
-| The avatar for a screen reader | the button “Account”; the initials inside named by the account's name | no name of its own | no name of its own | the account's name |
-| The avatar's menu | account and sign out, without the name or the email address; a click outside or on the avatar closes it, Esc doesn't | — | — | — |
+| What the avatar opens | a menu with who is signed in, account, settings, an addon's pages and sign out | the same menu | who's watching | settings |
+| The avatar for a screen reader | “Alex Urban, user menu” | the same | no name of its own | the account's name |
+| The avatar's menu | the name and the email address, account and settings, an addon's pages, sign out under a rule; Esc, a click outside, the avatar or Tab closes it, the focus back on the avatar; the arrow keys go round it | the same; a tap outside or on the avatar, Back or Esc closes it | — | — |
 | A phone held sideways | from 768 px wide, the computer's frame; the views scroll in their column, zap out of view | from 600 dp wide, the rail; the tabs scroll in it | — | — |
 | A screen opened from a view | a title's page, a person's page and the account page without the frame, each with its own back arrow | covers the frame, tabs included, with its own top | a title's page without the frame; a person's page and the account page in it | a title's page without the frame |
 | Screens without the frame | the player, and the screens above | the player, zap, and every screen opened from a tab | the player, zap, a title's page, delete account | the player, zap, a title's page, delete account |
@@ -573,7 +589,7 @@ words to [chapter 9](./search.md), the avatar's look to
 
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
-| 2.C1 | The avatar's menu, with settings in it | Web, Phone app | Web: **account** and **sign out**, without the name or the email address and without settings; it closes only with a click outside it or on the avatar, and on a phone it drops down under the avatar. Phone app: no menu; the avatar opens the account page | figure 2.7: one sheet under the avatar, its right edge on the avatar's: the name and, quieter, the email address, then account and settings, items of the design system's menu, and sign out set apart under a rule; the header and the rule are built on the design system's tokens around its menu's items, as figure 2.7 draws them by hand (since 0.5.0 the design system has a user menu of its own, `UserMenu`, with both; the frame stays chino's own, 2.C11); Esc, a click outside it or on the avatar closes it, the focus back on the avatar; the arrow keys move between its items; on a phone the same menu opens under the avatar (section 2.4.1); on a computer settings stays at the rail's foot as well (2.C2). Built before 2.C3, which takes settings out of the phone's tabs | approved |
+| 2.C1 | The avatar's menu, with settings in it | Web, Phone app | Web: **account** and **sign out**, without the name or the email address and without settings; it closes only with a click outside it or on the avatar, and on a phone it drops down under the avatar. Phone app: no menu; the avatar opens the account page | figure 2.7: one sheet under the avatar, its right edge on the avatar's: the name and, quieter, the email address, then account and settings, items of the design system's menu, and sign out set apart under a rule; the header and the rule are built on the design system's tokens around its menu's items, as figure 2.7 draws them by hand (since 0.5.0 the design system has a user menu of its own, `UserMenu`, with both; the frame stays chino's own, 2.C11); Esc, a click outside it or on the avatar closes it, the focus back on the avatar; the arrow keys move between its items; on a phone the same menu opens under the avatar (section 2.4.1); on a computer settings stays at the rail's foot as well (2.C2). Built before 2.C3, which takes settings out of the phone's tabs | built |
 | 2.C2 | The computer's rail: the current view's bar, and the names lowercase | Web | the views as icons alone in a side navigation down the left edge, 80 px wide, with the logo at its top, “>c” in the monospace face with the “>” in blue, and settings, a gear, at its foot (figure 2.1); the current view's icon blue on a lighter square, so it shows by colour alone; the names capitalised as tooltips and for screen readers, “Home” to “Settings”; the logo's tooltip “Chino — Home” and its name for screen readers “Chino”; the views' column a navigation without a name | figure 2.6: the rail as it is built, with these changes: the current view keeps its blue icon on the lighter square and gets a blue bar on the square's left edge; the names lowercase as tooltips and for screen readers, “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, the rail a navigation named “views”; the mark “>c”, drawn with the design system's chevron, leads home as today, its tooltip and its name for screen readers “chino, home”. Stays as deployed: the rail's 80 px, its 48 px squares, the icons and their order, settings pinned at the foot and current while it is open, the current view told to screen readers as the current page, the column scrolling where the views don't fit its height, the mark in the cell over the rail, and the top bar beside it, with the search field at its start, up to 576 px wide, the bell and the avatar | built |
 | 2.C3 | The phone's frame held upright: the bar and five tabs | Web, Phone app | Web: the bar a search field, the bell and the avatar, without the product's name; six tabs, icons alone, zap fifth and settings sixth. Phone app: the same bar; seven tabs on Android and six on iOS, icons alone, zap and settings among them; on Android downloads is left out where the server offers none and nothing is on the phone | figures 2.8 and 2.9: chino led by the design system's chevron, the search icon, the bell and the avatar in the bar; each tab its icon alone, as today, and named for a screen reader: home, movies, shows, watchlist and downloads, the current one blue with a blue bar on its top edge, four without downloads, and on the web zap in place of downloads; settings in the avatar's menu (2.C1); zap from home in the phone app ([chapter 4](./home.md)) | approved |
 | 2.C4 | The phone's frame held sideways | Web, Phone app | by the width: the web from 768 px wide has the computer's frame, its views scrolling in their column on a phone held sideways (figure 2.3); the phone app from 600 dp wide, measured on the window, has an 80 dp rail with the logo, the tabs' icons and settings at its foot, under the upright bar | by the short side: a screen or a window less than 600 dp on its short side has the phone's frame held either way, sideways the tabs as a 80 dp rail at the left, icons alone, and the bar 48 dp high (figure 2.10); 600 dp and more, the computer's frame (section 2.3) | approved |
