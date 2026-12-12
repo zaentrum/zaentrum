@@ -38,7 +38,9 @@ This section says what the four apps' frames do as of 6 November 2026: the web
 as the public demo showed it that day, on the same build as production, and the
 apps as their code had them that day. The phone app, Android TV and the Samsung
 TV are described from their code until screenshots of them are taken. The
-Samsung TV app isn't released yet.
+Samsung TV app isn't released yet. The avatar, and where the Samsung TV puts it,
+are described as they are built since 12 December 2026, with 3.C12, 3.C13 and
+2.C16; the figures are older.
 
 All four have the same frame today, the one the web has on a computer: the
 views as icons alone in a rail down the left edge, with settings at its foot,
@@ -69,9 +71,10 @@ Figure 2.1: The web's frame as deployed on 6 November 2026, on a computer, at
 4. **The search field** at the left of the top bar, up to 576 px wide and
    square, with the placeholder “Search movies, shows…”.
 5. **Top right: the bell and the avatar.** The bell shows no count here; it
-   has one only while something is unread. The avatar is the account's
-   initials in capitals, “DU”, blue on a grey square; it opens the menu of
-   figure 2.4.
+   has one only while something is unread. The avatar is a square with the
+   account's initials, lowercase in the monospace face, dark on one of twelve
+   colours ([chapter 3](./start.md)); the figure, taken before that was built,
+   shows “DU”, blue on a grey square. It opens the menu of figure 2.4.
 
 The views have no address of their own: the address bar shows only the
 watchlist's and the search's, so a reload on movies, shows, zap or settings
@@ -171,7 +174,7 @@ Android TV has the web's computer frame, and nothing in it opens: a rail at the
 left, 80 dp wide and always as narrow, with the logo at its top, then home,
 movies, shows, watchlist and zap as icons alone, and settings at its foot; and a
 top bar right of the rail with a search field, “Search movies, shows…”, that
-opens the search screen, then the bell with its count and the avatar, a circle.
+opens the search screen, then the bell with its count and the avatar, a square.
 A screen reader names the rail's items “Home”, “Movies”, “Series”, “Watchlist”,
 “Zap” and “Settings”: shows is “Series” there, though its screen is headed
 “shows”. The bell is “Notices”, or “Notices, 2 unread”.
@@ -191,8 +194,9 @@ The Samsung TV app has the same frame: a narrow rail at the left with the logo,
 home, movies, shows, watchlist and zap as icons alone, and settings at its foot,
 named for a screen reader “Home”, “Movies”, “Series”, “Watchlist”, “Zap” and
 “Settings”; and a top bar with a search field, “Search movies, shows…”, that
-opens the search screen, the bell with its count, and the avatar, a square with
-one capital letter, dark on blue, with the account's name beside it. The rail
+opens the search screen, and at the bar's right end the bell with its count and
+the avatar alone, a square with the initials, without the account's name beside
+it; the name is what a screen reader says of it. The rail
 never opens. The arrow keys move the focus to the nearest item in their
 direction, into the rail and out of it, and nothing remembers where the focus
 was; a focused item has the blue ring outside it and doesn't grow. The avatar

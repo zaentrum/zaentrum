@@ -70,6 +70,8 @@ build as production, and the apps as their code had them that day. The phone
 app, Android TV and the Samsung TV are described from their code until
 screenshots of them are taken. The Samsung TV app isn't released yet. No app
 is in a public store: the phone and TV apps are built from their repositories.
+The avatar is described as it is built since 12 December 2026, with 3.C12 and
+3.C13.
 
 ### 3.2.1 The web
 
@@ -101,9 +103,11 @@ without a screen. A tab stays with the account it was loaded for: when another
 tab of the same browser signs in as another account, it forgets what it kept
 for its own, the stream pass and the hero's titles, and loads anew at home,
 and meanwhile it writes nothing, no watch position and no watched mark, under
-an account other than the one it was loaded for. The avatar is the picture the sign-in gives the account, or
-else the initials, the first letters of the first two words of the name, in
-capitals, blue on a grey square.
+an account other than the one it was loaded for. The avatar is a square with
+the initials, the first letters of the first two words of the name, lowercase
+in the monospace face, dark on one of twelve colours picked by the email
+address, or by the name where there is none. It shows no picture, not even the
+one the sign-in gives the account.
 
 ### 3.2.2 The phone app
 
@@ -151,10 +155,9 @@ switch asks nothing; when the account switched from was casting, the cast
 stops, with the toast “Stopped casting on Living Room TV.” Removing an account
 always asks first ([chapter 16](./settings.md)).
 
-**The avatar** is a square with the initials in capitals, the first letters of
-the first two words of the name, on one of twelve colours picked by the email
-address. Where the account has an email address, the app looks a picture up
-from an outside service by a hash of it and shows it over the initials.
+**The avatar** is the web's: a square with the initials lowercase in the
+monospace face, dark on one of twelve colours, picked the same way. It shows
+no picture, and the app asks no outside service for one.
 
 ### 3.2.3 Android TV
 
@@ -189,11 +192,11 @@ again**, which asks for a new code, and under all but the first two the error's
 code under **details**.
 
 **Who's watching** is headed “who's watching?”, over “Long-press an account to
-remove it.” The avatars are circles of 120 dp, the one used last first and
+remove it.” The avatars are squares of 120 dp, the one used last first and
 focused; **add account**, a plus on a square, opens sign in. Holding OK on an
 account asks “remove account”, with “You'll need to sign in again to use this
-account on this TV.” and **cancel** and **remove account**. The avatar has the
-phone app's initials, colours and picture from an outside service, in a circle.
+account on this TV.” and **cancel** and **remove account**. The avatar is the
+web's and the phone app's, a square, with no picture.
 
 ### 3.2.4 Samsung TV
 
@@ -222,8 +225,8 @@ error's own text, in red, with **Try again**, which has the focus.
 **Who's watching** is in the code, but nothing opens it. Settings' **Switch
 account** lists the accounts over the page instead, the current one marked
 “current”; OK on one switches to it, and its **Add account** goes to home
-without signing in. **The avatar** is a square with one capital letter, the
-name's first, dark on blue for every account.
+without signing in. **The avatar** is the other apps': a square with the
+initials lowercase in the monospace face, dark on one of twelve colours.
 
 ### 3.2.5 Feature by feature
 
@@ -254,10 +257,10 @@ doesn't have.
 | change server on sign in | — | **Change server**, a link | none | none |
 | A failed sign-in | “couldn't sign you in”, the reason by kind, sign in again · home, details | the service's description in red, Try again · Change server | seven sentences by cause, try again, details | “The code expired. Please try again.”, “Sign-in failed:” and the error's code, Try again |
 | Who's watching's heading | — | “Who's watching?”, over “Tap to switch. Tap ✕ to remove an account from this phone.” | “who's watching?”, over “Long-press an account to remove it.” | not shown |
-| The accounts | — | squares, 88 dp, the current one in a blue frame | circles, 120 dp, the last used focused | a list over settings |
+| The accounts | — | squares, 88 dp, the current one in a blue frame | squares, 120 dp, the last used focused | a list over settings |
 | Removing an account | — | the ✕, a 28 dp square; it always asks | holding OK; it always asks | — |
 | add account | — | **Add account**, then **Signing in…** | **add account**, to sign in | **Add account** goes to home without signing in |
-| The avatar | a square: the sign-in's picture, or the initials in capitals, blue on grey | a square: the initials in capitals on one of twelve colours, a picture from an outside service over them | a circle, as the phone app | a square: one capital letter, dark on blue |
+| The avatar | a square: the initials lowercase in the monospace face, dark on one of twelve colours; no picture | the same | the same | the same |
 | Servers found on the network | — | none: the address is typed | none | none |
 
 ## 3.3 Connect to a server
