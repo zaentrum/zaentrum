@@ -264,6 +264,10 @@ install whose section breaks a rule, with the reason, and writes nothing:
 - a `title` is one of the apps' own words for their views and menus: home,
   movies, shows, watchlist, zap, downloads, search, notifications, settings,
   account, sign out, help, more;
+- a `progress` stands anywhere but on a list's row or a page for one thing;
+  one of its values is not a path into the answer; its `states` name a state
+  other than `active`, `waiting` and `failed`; or it names neither a share nor
+  any other value (19.C21, section 19.6);
 - an object names a key twice, or the section is larger than 64 KiB.
 
 The limits of schema 1:
@@ -278,6 +282,7 @@ The limits of schema 1:
 | a fact | its label 24 characters, its text 80; six facts |
 | a page for one thing | its title 120 characters, six facts of 40, a text of 600, a status of 24, four sections |
 | an action | its label 24 characters, its question 200, its toast 120; three actions |
+| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes 9,999 at the most |
 | `empty` | 120 characters |
 | cards in a row; rows on a page; rows of a list | 20; 6; 50 |
 | values of a contribution or an action | 8 |
@@ -751,8 +756,11 @@ Which slot takes which:
 | `cards` | `items`; `when`; `card`: `title`, `line`, `picture`, `badge` (a text and its `tones`), `open` |
 | `facts` | `facts[]`: each a `label` and a `text` or a `time`, with a `when` |
 | `rows` | `rows[]`: each a `title`, a `read` of its own or `items` in the page's, a `when`, and a `card`; `empty` |
-| `list` | `items`; `when`; `row`: `title`, `line`, `picture`, `note`, `status` (a text and its `states`), `time`, `open`, `actions[]`; `empty` |
-| `detail` | `title`, `picture`, `facts[]`, `text`, `status`, `actions[]`, `sections[]`: each a `title`, `items` and a `card` |
+| `list` | `items`; `when`; `row`: `title`, `line`, `picture`, `note`, `status` (a text and its `states`), `time`, `progress`, `open`, `actions[]`; `empty` |
+| `detail` | `title`, `picture`, `facts[]`, `text`, `status`, `progress`, `actions[]`, `sections[]`: each a `title`, `items` and a `card` |
+
+`progress` is proposed with 19.C21 and nothing of it is built before that
+change is approved.
 
 - **A card** is a poster at the size the library's have on that screen, its
   title on one line and its line under it, in the faces a library card has. A
@@ -773,6 +781,46 @@ Which slot takes which:
   takes the focus as a whole.
 - **Every control** has the height of the design system's size for the
   screen, as the title page's row has it ([chapter 6](./title-actions.md)).
+- **A progress** says how far something on its way is: a requested title
+  being fetched, say. It is the design system's progress bar, as its
+  [loading and progress](https://nalet.github.io/design-system/patterns/loading-and-progress/)
+  draws it, with its value in words on the line under it. On a list's row it
+  stands under the row's lines, as wide as they are, and the row grows by its
+  height; on a page for one thing it stands under the status. The step itself,
+  such as “on its way” or “being prepared”, is the row's or the page's status,
+  in the addon's words.
+
+| Field of `progress` | Says |
+|---|---|
+| `share` | the path to how much is done, a number from 0 to 100. Where it is missing, null, no number or out of range, the share isn't known |
+| `done`, `total` | the paths to the bytes done and the bytes in all: “1.4 of 2.2 GB” |
+| `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”. It takes the place of `done` and `total` |
+| `speed` | the path to the bytes a second: “12 MB/s” |
+| `left` | the path to the seconds still to go: “about 4 minutes left” |
+| `text` | the addon's own words after the numbers, a text: “waiting for a source” |
+| `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red; without one, `active` |
+| `when` | where it shows |
+
+- **The value line** is written by the app, in the person's language: the
+  share, then the size or the episodes, the speed and the time left, then the
+  addon's text, with “ · ” between them. Each the addon doesn't give is left
+  out, and the app guesses none: a speed of 0, and a time left while nothing
+  moves, are left out too. portal-api passes the values on as numbers, and
+  leaves out one that is no number, is below 0, or is past its limit; done
+  more than total leaves out the size.
+- **A share that isn't known** draws no bar, as the design system has it,
+  since a bar that doesn't move reads as stuck: while it is `active`, the
+  design system's small loader stands before the value line; while it waits
+  or failed, the value line alone.
+- **Waiting and failed.** A bar that waits is grey and keeps its share; one
+  that failed is red at the share it reached, with no speed and no time
+  left. Once something is done the addon gives no progress, and its status
+  says so: the bar goes and the result takes its place.
+- **On a TV** a progress is drawn as on a computer and takes no focus: the
+  row is focused as a whole, as before.
+- **For a screen reader** it is the platform's own progress control, named
+  by the row's or the page's title, with its value in words: “62%, 1.4 of
+  2.2 GB”.
 
 A description holds no colour, size or address, and an app draws nothing it
 wasn't given a field for. Its texts are plain: whatever they hold is kept as
@@ -819,6 +867,21 @@ person leaves the page or the action works. Nothing on the page changes.
   list of contributions once the person is signed in, when it comes back to
   the front, and every five minutes while it is shown. It asks for a
   contribution's content when the place that shows it opens.
+- **While something is on its way** (19.C21). A page that shows a progress
+  which is `active` reads its contribution again every 5 seconds, and one
+  whose progresses all wait, every 30 seconds. Five seconds is often enough
+  for a speed and a time left to mean something, and it is one read of one
+  contribution for one open screen, which portal-api and the addon bear and a
+  phone's battery hardly feels while the screen is on; a number that stands
+  still for minutes looks broken. It never reads while the app is hidden: a
+  tab in the background, an app not in front, a TV whose screen is off or
+  shows something else. Back in front it reads at once. Once the page shows
+  no progress, it reads no more until it opens again. A read changes only
+  what changed: the focus stays on its row, or on the row that took its place
+  where it left the list; the page stays scrolled where it was, and a row's
+  menu that is open stays open. A screen reader is told when a row's or the
+  page's status changes, such as “Sintel, being prepared”, and when a
+  progress ends, done or failed, once; never each number as it moves.
 - **What it keeps.** The list, for the server's origin and the account's
   subject, with its tag, so that it draws at once and corrects itself. It
   keeps no content beyond the screen that shows it.
@@ -912,6 +975,7 @@ other apps follow. The addon's own side is the addon's, and no change here.
 | 19.C18 | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | home shows nothing of an addon | section 19.5.7: the slot `home.row`, a row of up to 20 cards after the app's own rows, one an addon and two in all, with nothing handed over; left out where empty or failed. Its section and figures are written before it is approved | proposed |
 | 19.C19 | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | no slot hands an addon what a person watched | section 19.5.7: a slot's handover of the person's recent viewing, for an addon's suggestions of titles the library doesn't hold; approved by an admin at install, with a switch for each person, off until the person turns it on. What is handed over, and for how long, is decided when it is specified | proposed |
 | 19.C20 | An addon's cards are one size | Web, Phone app, Android TV, Samsung TV | a card is as high as what it holds: one without a line or without a badge is lower than its neighbours, so a line of cards ends on different edges and doesn't look like the library's | section 19.6: every card keeps its line's place, and every card of a group, a section or a page keeps a badge's place where one of them has a badge; without badges the cards are as high as the library's | built |
+| 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; the figures of a list's row with a progress on a computer, a phone and a TV, and of a page for one thing, are drawn before it is approved (story [#733](https://github.com/zaentrum/zaentrum/issues/733)) | proposed |
 
 ## 19.12 States
 
@@ -967,6 +1031,12 @@ Figure 19.25: A search the library has nothing for, on a phone.
 | The server has no addon that adds to the app | No group, no section, no item in the menu, no **more**, no group in settings |
 | An account with a rating cap | The same as a server without such an addon |
 | The phone app can't reach the server | No contributions; the banner of [chapter 13](./downloads.md) |
+| Something on its way (19.C21) | The bar and its value line: “62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left”; the page reads again every 5 seconds |
+| Its share isn't known | No bar: the small loader and the value line, “1.4 GB · 12 MB/s” |
+| A download that stalls | The addon says it waits: the bar grey at its share, no speed and no time left, and the addon's words, “62% · 1.4 of 2.2 GB · waiting for a source”; the page reads again every 30 seconds |
+| A download that failed | The bar red at its share, the addon's status, such as “failed”, and its words why; the page reads no more for it |
+| A show partly there | The bar at the share the addon gives, and the episodes: “3 of 8 episodes” |
+| Nothing on its way any more | The bar gone, the status the addon gives, “ready”; the page reads no more |
 
 ## 19.13 Words
 
@@ -987,6 +1057,8 @@ status, an action's label, its question and its toast.
 | A list with nothing in it | nothing here yet |
 | A page that couldn't load | couldn't load this page · requests didn't answer. · try again |
 | An action that failed | That didn't work: requests didn't answer. · That didn't work: requests refused it. |
+| A progress's value line (19.C21), in the person's language | “62%” (in German “62 %”) · “1.4 of 2.2 GB” · “3 of 8 episodes” · “12 MB/s” · “about 4 minutes left”, “about 1 hour left”, “less than a minute left” · joined by “ · ” |
+| A progress, for a screen reader | the title, then the value: “Sintel, 62%, 1.4 of 2.2 GB” |
 | Settings, the group | addons · What the people who run this server added to the app. |
 | Settings, what an addon adds | search · a title's page · pages |
 
