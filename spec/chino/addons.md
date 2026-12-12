@@ -283,7 +283,7 @@ The limits of schema 1:
 | a fact | its label 24 characters, its text 80; six facts |
 | a page for one thing | its title 120 characters, six facts of 40, a text of 600, a status of 24, four sections |
 | an action | its label 24 characters, its question 200, its toast 120; three actions |
-| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes 9,999 at the most |
+| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes 9,999 at the most, and of at least 1; bytes done, bytes in all and a speed whole numbers from 0 to 9,007,199,254,740,991 |
 | `empty` | 120 characters |
 | cards in a row; rows on a page; rows of a list | 20; 6; 50 |
 | values of a contribution or an action | 8 |
@@ -801,9 +801,9 @@ Which slot takes which:
 | Field of `progress` | Says |
 |---|---|
 | `share` | the path to how much is done, a number from 0 to 100. Where it is missing, null, no number or out of range, the share isn't known |
-| `done`, `total` | the paths to the bytes done and the bytes in all: “1.4 of 2.2 GB” |
-| `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”. Where the answer gives both, they take the place of the size in the value line; else the size shows. More done than in all is passed on as it is, not cut |
-| `speed` | the path to the bytes a second: “12 MB/s” |
+| `done`, `total` | the paths to the bytes done and the bytes in all, each a whole number from 0 to 9,007,199,254,740,991, the largest whole number every app reads exactly: “1.4 of 2.2 GB” |
+| `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”, 9,999 at the most and of at least 1, so “0 of 0” is none. Where the answer gives both, they take the place of the size in the value line; else the size shows. More done than in all is passed on as it is, not cut |
+| `speed` | the path to the bytes a second, a whole number as `done` is: “12 MB/s” |
 | `left` | the path to the seconds still to go: “about 4 minutes left” |
 | `text` | the addon's own words after the numbers, a text: “waiting for a source” |
 | `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red; without one, `active` |
@@ -814,10 +814,11 @@ Which slot takes which:
   addon's text, with “ · ” between them. Each the addon doesn't give is left
   out, and the app guesses none: a speed of 0, and a time left while nothing
   moves, are left out too. portal-api passes the values on as numbers, and
-  leaves out one that is no number, is below 0, or is past its limit; bytes
-  done more than in all leave out the size. A progress whose values and text
-  the answer leaves all missing is left out, and the row or the page shows
-  without one.
+  leaves out one that is no number, is below 0, or is past its limit, a
+  fraction of a byte or of a byte a second, and episodes of none in all;
+  bytes done more than in all leave out the size. A progress whose values
+  and text the answer leaves all missing is left out, and the row or the
+  page shows without one.
 - **A share that isn't known** draws no bar, as the design system has it,
   since a bar that doesn't move reads as stuck: while it is `active`, the
   design system's small loader stands before the value line; while it waits
