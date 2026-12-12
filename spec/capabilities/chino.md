@@ -653,8 +653,8 @@ What the addons on a server add to the apps: a group in search, sections on a ti
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
+| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
 | `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17 | build | — | — |
 | `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | build | — | — |
 | `open-notification-page` | 19.C6, 19.C13, 19.C15, 19.C16, 19.C17 | build | — | — |
