@@ -472,8 +472,13 @@ Figure 19.1: An addon's group in search, on a computer.
   after the last key, from the second character on. It never holds the
   library's results back: the group shows when it is answered.
 - The group stands after the library's groups, **titles** and **cast &
-  crew**. Where the library found nothing, it stands under **no matches** and
-  before an addon's buttons (figure 19.25).
+  crew**. Where the library found nothing, it stands under **no matches**
+  (figure 19.25).
+- Where an addon adds a group to search, the app shows no buttons of the old
+  slot `search.empty`, even while the group is empty, failed or not yet
+  answered: they stay only on a server where no addon adds a group to search
+  (19.C22). The app tells by its list of contributions: one to
+  `search.group` among them is such a group.
 - It is one line of up to 20 cards, scrolling sideways. A group with nothing
   in it, one that failed and one not answered within 3 seconds are left out
   with their heading.
@@ -917,7 +922,8 @@ person leaves the page or the action works. Nothing on the page changes.
   the app writes in the person's language. The words around a contribution
   are the app's, from the message catalogue.
 - **A TV** follows no link and types no text. A link of the slot
-  `search.empty` shows its address, as today.
+  `search.empty` shows its address, as today, where the slot's buttons show at
+  all: only on a server where no addon adds a group to search (19.C22).
 - **What the templates can't draw** is the addon's own page on the server,
   opened in a browser, as a slot's link opens it today. No app shows an
   addon's web page inside itself.
@@ -975,6 +981,7 @@ other apps follow. The addon's own side is the addon's, and no change here.
 | 19.C19 | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | no slot hands an addon what a person watched | section 19.5.7: a slot's handover of the person's recent viewing, for an addon's suggestions of titles the library doesn't hold; approved by an admin at install, with a switch for each person, off until the person turns it on. What is handed over, and for how long, is decided when it is specified | proposed |
 | 19.C20 | An addon's cards are one size | Web, Phone app, Android TV, Samsung TV | a card is as high as what it holds: one without a line or without a badge is lower than its neighbours, so a line of cards ends on different edges and doesn't look like the library's | section 19.6: every card keeps its line's place, and every card of a group, a section or a page keeps a badge's place where one of them has a badge; without badges the cards are as high as the library's | built |
 | 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; the figures of a list's row with a progress on a computer, a phone and a TV, and of a page for one thing, are drawn before it is built (story [#733](https://github.com/zaentrum/zaentrum/issues/733); the owner 2026-12-12) | approved |
+| 19.C22 | The old buttons go where an addon has a search group | Web, Phone app, Android TV, Samsung TV | under a search that found nothing, every app draws the buttons of the slot `search.empty` (section 19.2.1) under **no matches**, also where an addon adds a group to search, after the group | sections 19.5.1 and 19.9, figure 19.25: where the app's list of contributions holds one to `search.group`, the app shows no buttons of `search.empty`, whether the group shows for these words or not; on a server where no addon adds a group to search they stay as today; no route changes (the owner 2026-12-12) | approved |
 
 ## 19.12 States
 
@@ -1014,8 +1021,9 @@ Figure 19.25: A search the library has nothing for, on a phone.
 
 1. **no matches**, as [chapter 9](./search.md) has it: the library's own
    answer comes first.
-2. **The addon's group** under it, and after it the buttons of the slot
-   `search.empty`, where an addon has any.
+2. **The addon's group** under it. The buttons of the slot `search.empty`
+   don't show where an addon adds a group to search; they stay only on a
+   server where none does (19.C22).
 
 | State | What shows |
 |---|---|

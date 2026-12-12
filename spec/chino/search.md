@@ -457,7 +457,7 @@ stay, under a warning banner that says whose results they are.
 | Loading | Figure 9.11 |
 | Typing on | The results stay, with a thin blue line running along their top |
 | Only people, or only titles, match | That group alone, without the other's heading |
-| No matches | Figure 9.12. Where an addon on the server adds buttons for a search that found nothing, they follow under it |
+| No matches | Figure 9.12. Where an addon on the server adds buttons for a search that found nothing, they follow under it, on a server where no addon adds a group to search ([chapter 19](./addons.md), 19.C22) |
 | Couldn't search, with nothing shown yet | The empty state with its error picture in the results' place: “couldn't search the library”, the reason and **try again**; the words stay in the field. [Chapter 17](./errors.md) lists every cause and its sentence |
 | Couldn't search for new words, with the results of earlier ones shown | The results stay, under the warning banner “Couldn't search for “sp”; it shows the results for “s”.”, with **try again**; the banner goes once a search works |
 | The phone app can't reach the server | The banner of [chapter 13](./downloads.md), and under it the empty state “couldn't search the library” with **try again**, without the sentence, which the banner already says |

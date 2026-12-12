@@ -194,7 +194,7 @@ flowchart LR
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 5 | 0 | 2 | 3 | 0 |
+| 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 <!-- end: packages -->
 
@@ -973,6 +973,7 @@ The phone app, Android TV and the Samsung TV app draw what the web draws, in tha
 | [19.C17](../chino/addons.md#1911-changes) | The Samsung TV app draws what the web draws | Samsung TV | approved |
 | [19.C20](../chino/addons.md#1911-changes) | An addon's cards are one size | Web, Phone app, Android TV, Samsung TV | built |
 | [19.C21](../chino/addons.md#1911-changes) | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | approved |
+| [19.C22](../chino/addons.md#1911-changes) | The old buttons go where an addon has a search group | Web, Phone app, Android TV, Samsung TV | approved |
 
 ## Addons in the apps: a row on home, and suggestions
 

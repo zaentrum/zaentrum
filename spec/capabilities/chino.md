@@ -326,14 +326,14 @@ Finding a title or a person by name. Specified in [chapter 9](../chino/search.md
 | See the results change while typing | person | partial | built | built | partial | [9.6.1](../chino/search.md#961-matching-and-order), [9.5](../chino/search.md#95-search-on-a-tv) |
 | Come back to the results as they were after opening one | person | built | partial | partial | no | [9.6.2](../chino/search.md#962-opening-a-result-and-leaving) |
 | Hear how many results there are with a screen reader | person | no | no | no | no | [9.6.1](../chino/search.md#961-matching-and-order) |
-| Use what an addon offers when a search finds nothing | person | built | built | built | built | [9.8](../chino/search.md#98-states) |
+| Use what an addon offers when a search finds nothing | person | built | built | built | built | [9.8](../chino/search.md#98-states), [19.5.1](../chino/addons.md#1951-a-group-in-search) |
 
 - Find a movie or a show by its name: from the top bar of every view; one list for both kinds, ranked by how well the name matches, close spellings too
 - Find a person by name: titles stand over cast & crew on the web, the phone and Android TV (9.C16), Samsung's above; the web's list under the field has no people
 - Find an episode by its name: the server finds episodes; every app asks for movies and shows only
 - See the results change while typing: web: eight titles under the field, the results page only on Enter; Samsung's keyboard covers the results
 - Come back to the results as they were after opening one: the phone runs the search again; Android TV keeps them but focuses the field; Samsung forgets the words
-- Use what an addon offers when a search finds nothing: the search.empty slot's buttons, with the words typed; nothing shows on a server without such an addon
+- Use what an addon offers when a search finds nothing: the search.empty slot's buttons, with the words typed; none without such an addon, nor (19.C22) where an addon adds a search group
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -343,7 +343,7 @@ Finding a title or a person by name. Specified in [chapter 9](../chino/search.md
 | `search-as-you-type` | 9.C1, 9.C6, 9.C11, 9.C13 | build | `chino-api GET /api/v1/search` | `search-debounce` |
 | `return-to-results` | 9.C12 | build | — | — |
 | `hear-result-count` | 9.C14 | build | — | — |
-| `act-on-empty-search` | 9.C7 | — | `chino-api GET /api/v1/extensions` | — |
+| `act-on-empty-search` | 9.C7, 19.C22 | — | `chino-api GET /api/v1/extensions` | — |
 
 ## Zap
 
