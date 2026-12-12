@@ -157,19 +157,19 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 0 | 5 | 0 |
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
-| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 12 | 0 | 11 | 1 | 0 |
+| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 12 | 0 | 9 | 3 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 0 | 24 | 0 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 0 | 23 | 1 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
-| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
+| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 6 | 0 | 6 | 0 | 0 |
@@ -224,11 +224,11 @@ The rail, the bar, the tabs and the avatar's menu at every size, and the apps ta
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [2.C1](../chino/frame.md#27-changes) | The avatar's menu, with settings in it | Web, Phone app | approved |
-| [2.C2](../chino/frame.md#27-changes) | The computer's rail: the current view's bar, and the names lowercase | Web | approved |
+| [2.C2](../chino/frame.md#27-changes) | The computer's rail: the current view's bar, and the names lowercase | Web | built |
 | [2.C3](../chino/frame.md#27-changes) | The phone's frame held upright: the bar and five tabs | Web, Phone app | approved |
 | [2.C4](../chino/frame.md#27-changes) | The phone's frame held sideways | Web, Phone app | approved |
 | [2.C5](../chino/frame.md#27-changes) | Every screen in the frame, but the player and zap | Web, Phone app, Android TV, Samsung TV | approved |
-| [2.C6](../chino/frame.md#27-changes) | Web: an address for every view | Web | approved |
+| [2.C6](../chino/frame.md#27-changes) | Web: an address for every view | Web | built |
 | [2.C7](../chino/frame.md#27-changes) | The TV's rail holds the frame, and opens | Android TV, Samsung TV | approved |
 | [2.C8](../chino/frame.md#27-changes) | The TV keeps to the safe area | Android TV, Samsung TV | approved |
 | [2.C9](../chino/frame.md#27-changes) | The avatar's name for a screen reader | Web, Phone app, Android TV, Samsung TV | approved |
@@ -323,7 +323,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C13](../chino/home.md#47-changes) | Samsung TV: see all, the card's menu and the Watchlist mark | Samsung TV | approved |
 | [4.C14](../chino/home.md#47-changes) | see all opens the row's order | Web, Phone app, Android TV | approved |
 | [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | approved |
-| [4.C16](../chino/home.md#47-changes) | Phone app: zap under the hero | Phone app | approved |
+| [4.C16](../chino/home.md#47-changes) | Phone app: zap under the hero | Phone app | built |
 | [4.C17](../chino/home.md#47-changes) | A phone held sideways: the hero keeps to the screen | Web, Phone app | approved |
 | [4.C18](../chino/home.md#47-changes) | Samsung TV: back on home keeps it | Samsung TV | approved |
 | [4.C19](../chino/home.md#47-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
@@ -472,7 +472,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [10.C1](../chino/zap.md#108-changes) | The phone app: zap a screen of its own, opened from home | Phone app | approved |
+| [10.C1](../chino/zap.md#108-changes) | The phone app: zap a screen of its own, opened from home | Phone app | built |
 | [10.C2](../chino/zap.md#108-changes) | Zap turns with the phone | Phone app (Android) | approved |
 | [10.C3](../chino/zap.md#108-changes) | iOS: the cards play | Phone app (iOS) | approved |
 | [10.C4](../chino/zap.md#108-changes) | Web: a short card leaves out the overview | Web | approved |
@@ -492,7 +492,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 | [10.C18](../chino/zap.md#108-changes) | Samsung TV: back, the mute, and a channel that can't be played | Samsung TV | approved |
 | [10.C19](../chino/zap.md#108-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
 | [10.C20](../chino/zap.md#108-changes) | Couldn't load, apart from nothing to zap | Phone app, Android TV, Samsung TV | approved |
-| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | approved |
+| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | built |
 
 ## The player
 
