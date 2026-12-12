@@ -128,9 +128,11 @@ names joined by dots, `copy.share`, not `{copy.share}`.
 - **What portal-api passes on.** Each value as a number, and only where it is
   one: a value that is no number, is below 0 or is past its limit is left
   out. The limits are 100 for the share, 30 days (2,592,000 seconds) for the
-  time left and 9,999 for each of the episodes. Where done is more than
-  total, both are left out. Your text is plain and cut at 40 characters with
-  “…”.
+  time left, 9,999 for each of the episodes and 9,007,199,254,740,991 for
+  done, total and speed. The episodes, done, total and speed are whole
+  numbers: a fraction is left out, and so are episodes of none in all.
+  Where done is more than total, both are left out. Your text is plain and
+  cut at 40 characters with “…”.
 - **Waiting and failed.** Say so with the state: a bar that waits keeps its
   share, grey; one that failed stays red at the share it reached. Give no
   speed and no time left for either.
