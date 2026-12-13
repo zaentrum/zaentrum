@@ -9,7 +9,8 @@ stays as it is deployed.
 The chapter covers the download control on a title's page, the downloads
 screen, whose downloads they are, and what the phone app shows while the server
 can't be reached. The title page around the control is specified in
-[chapter 6](./title-actions.md), the downloads tab in [chapter 2](./frame.md),
+[chapter 6](./title-actions.md), the avatar's menu, whose **downloads** item
+opens the downloads screen, in [chapter 2](./frame.md),
 and what a screen says when it couldn't load in [chapter 17](./errors.md).
 
 ## 13.1 Purpose
@@ -21,9 +22,9 @@ it plays even when the server can't be reached.
 
 Downloads exist only in the phone app, on phones and tablets. The web and the
 TV apps have none, so the screens of this chapter are drawn at the phone's size
-only, held upright and sideways. The **downloads** tab opens the downloads
-screen (section 13.4), and while the server can't be reached the app opens
-there by itself (section 13.6).
+only, held upright and sideways. **downloads**, an item of the avatar's menu
+right under account, opens the downloads screen (section 13.4), and while the
+server can't be reached the app opens there by itself (section 13.6).
 
 This chapter says “phone” throughout. On a tablet, a device 600 dp or more on
 its shorter side, the app says “tablet”: “18 GB free on this tablet”.
@@ -260,7 +261,7 @@ gives the status its colour and its sign.
   downloads off, and not when the title isn't available to the account anymore.
 - When the server has turned downloads off, a title's page offers no download.
   What is on the phone already stays, with its control; with nothing on the
-  phone, the downloads tab is left out as well.
+  phone, the avatar's menu leaves out downloads as well.
 - Downloads wait only for the network, and for Wi-Fi while that setting is on
   (section 13.7). They never wait for a charger: that would keep the download's
   work running in the background for hours. When the phone is about to run out
@@ -376,6 +377,12 @@ show and season, with the movies in a group of their own. Each title shows its
 status and size as its control does, and plays from here once it is on the
 phone.
 
+The screen opens from **downloads** in the avatar's menu
+([chapter 2](./frame.md), figure 2.9). Downloads is no view of the frame, so
+the screen is one opened from a view: a back arrow and its name, “downloads”,
+stand in place of the bar, and the tabs stay, none of them current. Back
+returns to the screen the menu was opened on.
+
 ### 13.4.1 Held upright
 
 Figure 13.5 shows the downloads screen on a phone held upright: a show's
@@ -404,7 +411,8 @@ A row's status reads as the title's control says it (figure 13.1), as a chip
 in the colour of its state. The icon buttons at the rows' ends are the design
 system's quiet ones, without a frame, as it has them in the rows of a list; the
 control on a title's page has the standard ones, framed like the rest of its
-row. The heading is the design system's. Where a row is too narrow for its
+row. The screen's name stands in the bar after the back arrow, so the list has
+no heading of its own. Where a row is too narrow for its
 status, as on a phone held upright for **waiting for a connection** beside
 its button, the status ends in an ellipsis, as the design system's status does,
 and the size stays.
@@ -422,8 +430,9 @@ Figure 13.6 shows the screen on a phone held sideways.
 
 Figure 13.6: The downloads screen on a phone held sideways, at 780 × 360 dp.
 
-1. **The tabs** are a rail down the left edge, with downloads current, and the
-   bar above the list is slimmer ([chapter 2](./frame.md)).
+1. **The tabs** are a rail down the left edge, none of them current, and the
+   bar above the list is slimmer, with the back arrow and the screen's name
+   ([chapter 2](./frame.md)).
 2. **A title's row** runs the width of the screen, so its name and its status
    stay on one line each, with its button at the right.
 
@@ -503,8 +512,8 @@ several, figure 13.8 shows the banner.
 
 Figure 13.8: Downloads the server took off the phone, on a phone.
 
-1. **The banner**, the design system's information banner, above the screen's
-   heading, says how many went and why. It shows once: the next visit to the
+1. **The banner**, the design system's information banner, at the top of the
+   list, under the bar, says how many went and why. It shows once: the next visit to the
    downloads screen, or the app started again, doesn't show it again.
 2. **details**, the banner's own, opens the titles that went.
 
@@ -517,7 +526,10 @@ play. The banner has the information mark, not a sign of the phone's
 connection, because the phone may well be online while the server isn't. It has
 no dismiss button, as the design system leaves it off a condition that is still
 true, and the bell is hidden
-([chapter 15](./notifications.md)). While the app is in front, it asks the
+([chapter 15](./notifications.md)). Zap isn't offered: its tab is left out, so
+the tabs are four ([chapter 10](./zap.md)). The downloads screen keeps its back
+arrow, and back leads home, which shows the banner as well (section 13.6.4).
+While the app is in front, it asks the
 server again every 15 seconds; once it answers, the banner goes, the bell comes
 back, and what was played meanwhile is sent.
 
@@ -531,15 +543,17 @@ phone held upright.
 Figure 13.9: The downloads screen while the server can't be reached, on a phone
 held upright, at 360 × 780 dp.
 
-1. **The banner**, the information banner, above the screen's heading. Two of
+1. **The banner**, the information banner, at the top of the list. Two of
    the titles are on the phone, so it says that they still play.
-2. **The bar** has no bell while the server can't be reached.
+2. **The back arrow** and the screen's name, in place of the bar, as when the
+   screen opens from the avatar's menu; back leads home. The tabs below are
+   four, without zap.
 3. **The titles on the phone**, as in figure 13.5. They play from here, and
    **delete download** works without the server.
 
 Figure 13.10 shows the same screen on a phone held sideways. The banner keeps
-its place above the heading and runs the width of the screen, so it takes one
-line.
+its place at the top of the list and runs the width of the screen, so it takes
+one line.
 
 ![Figure 13.10: The downloads screen while the server can't be reached, on a phone held sideways, at 780 × 360 dp](./img/downloads-offline-side-phone.png)
 
@@ -547,8 +561,8 @@ Figure 13.10: The downloads screen while the server can't be reached, on a
 phone held sideways, at 780 × 360 dp.
 
 1. **The banner**, on one line.
-2. **The rail** holds the tabs; the views that need the server open with the
-   banner too (section 13.6.4).
+2. **The rail** holds the four tabs, without zap; the views that need the
+   server open with the banner too (section 13.6.4).
 
 ### 13.6.2 A title's page from the phone
 
@@ -650,18 +664,19 @@ target, with the figure or the section that sets it out; it is built as its row
 says, and nothing else changes with it. Each change starts as proposed; once the
 owner approves it, it is built, one change at a time. A target that starts with
 “Recommended” takes away something an app has today. The title page around the
-control and its bar belong to [chapter 6](./title-actions.md), the tabs to
-[chapter 2](./frame.md), and the settings' own rows, such as the group's
+control and its bar belong to [chapter 6](./title-actions.md), the tabs and
+the avatar's menu to [chapter 2](./frame.md), and the settings' own rows, such as the group's
 heading and how the picked quality is marked, to [chapter 16](./settings.md).
 
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
 | 13.C1 | The control and its actions as the design system's buttons | Phone app | the offer, “download · 1.4 GB”, and the status in one 48 dp control on the surface without a border; a season's offer the same, “download season 1 · 6 episodes · 1.8 GB”; **try again** and **remove** as blue words; cancel and delete as squares without a border | the design system's buttons at the large size, 42 dp, each with a 48 dp touch area: **download** and a season's **download season 1**, standard buttons, with the size after them in the quiet monospace, “1.4 GB”; **cancel download** and **delete download** icon buttons, framed on a title's page and quiet in the downloads rows; **try again** a standard button and **remove** a quiet one, under the reason (section 13.3, figures 13.1, 13.3 and 13.5) | approved |
 | 13.C2 | The status as the design system's status | Phone app | the status as words after an icon tinted by it: the download arrow white, blue or grey, a green check, the information mark, a red warning triangle; on the downloads screen the words in green, blue, red or grey; the size in the status, “downloaded · 1.4 GB”; “downloaded · check needed”; a failure's reason in red; a show's “1 of 6 downloaded” with a green check once all are there, and offline the information mark while one of its episodes waits for its check | the design system's status, a chip, in the state of section 13.3's table: neutral for queued, waiting and can't be downloaded, information for downloading, success for downloaded, warning for **check needed**, which stands alone, error for couldn't download; the size after the status, not in it; a failure's reason in the muted body face; a show's how far the status shown as text, neutral and success once all are there, the episode's own control saying check needed; the bar under the status chino's own until the design system has its planned progress bar (figures 13.1, 13.5, 13.11 and 13.13) | approved |
-| 13.C3 | The downloads screen's layout | Phone app | the banners under the heading **downloads**; each title a row on the surface, an episode with its still 112 dp wide, a movie with its poster 56 dp wide; nothing downloaded: a 56 dp square outline round the download arrow | the design system's banners above its heading; the rows on the page, without a surface, every title with a picture 80 dp wide at 16:9, an episode's still or a movie's backdrop; nothing downloaded: the design system's empty state, its empty drawing above **nothing downloaded yet** and the sentence (figures 13.5, 13.8, 13.9 and 13.14) | approved |
+| 13.C3 | The downloads screen's layout | Phone app | the banners under the heading **downloads**; each title a row on the surface, an episode with its still 112 dp wide, a movie with its poster 56 dp wide; nothing downloaded: a 56 dp square outline round the download arrow | the design system's banners at the top of the list, under the bar with the back arrow and the screen's name, which take the heading's place (section 13.4); the rows on the page, without a surface, every title with a picture 80 dp wide at 16:9, an episode's still or a movie's backdrop; nothing downloaded: the design system's empty state, its empty drawing above **nothing downloaded yet** and the sentence (figures 13.5, 13.8, 13.9 and 13.14) | approved |
 | 13.C4 | The banner on every screen that needs the server | Phone app | the banner on home, movies, shows, a title's page and the downloads screen only; search, the watchlist and its lists, a person's page and settings show their couldn't-load with “Can't reach the server.” | the banner on every screen that needs the server; under it what the phone loaded earlier, or chapter 17's empty state for what couldn't load, without the sentence (section 13.6.4) | approved |
 | 13.C5 | The questions before removing an account and changing the server | Phone app | remove account without downloads: “This removes Anna from this phone. You'll need to sign in again to use the account.” Change server: asked only where the old server's downloads go or a cast stops, with “Your 3 downloads, 547 MB, are deleted from this phone.” | “This removes Anna from this phone. Signing in again brings the account back.”; change server also asks where another account would be signed out, “All 3 accounts on this phone are signed out, and their 31 downloads, 15 GB, are deleted.” (section 13.5); one change with chapter 16's for the same questions | approved |
 | 13.C6 | Downloads in the iOS app | Phone app (iOS) | no download control, no downloads tab, no settings for downloads, and nothing plays without the server | the whole of this chapter, as the Android app has it, with the rule of section 13.5: the app asks the server which of the account's downloads it may still watch, as it starts, when it comes back to the front, when the server is in reach again and before a download plays; it deletes a download the server leaves out of two answers at least an hour apart, a day apart where an answer leaves out every title and the server doesn't say the library holds any for the account; and it says so once, in the banner of figure 13.8 | approved |
+| 13.C7 | Noticing a running or failed download without a tab | Phone app | the downloads tab, an icon among the tabs with no count and no mark, shows nothing of a download's status; while downloads run, the phone's notification says how far they are (section 13.3.2); a title's control says its status on its page | Open question, not decided: with downloads an item of the avatar's menu (2.C3), nothing in the frame says that a download runs, waits or has failed, as nothing did with the tab. The notification of section 13.3.2 and the title's control stay as they are. Whether the frame, the avatar or the menu's item should show a download's status, and how, is for the owner to decide; the spec draws nothing for it until then | proposed |
 
 ## 13.9 States
 
@@ -686,7 +701,8 @@ Figure 13.15: The server can't be reached and nothing is downloaded, on a phone
 held sideways.
 
 1. **The banner** says only “Can't reach the server.”: nothing would play.
-2. **The bar** has no bell while the server can't be reached.
+2. **The back arrow** and the screen's name, in place of the bar, as in
+   figure 13.9.
 3. **The empty state**, as in figure 13.14, at its small size, so that it fits
    under the banner.
 
@@ -699,7 +715,7 @@ held sideways.
 | The server can't be reached | Figures 13.9 and 13.10; a title's page as in figures 13.11 and 13.12 |
 | The server can't be reached, nothing downloaded | Figure 13.15 |
 | A download waits for its check | Figure 13.13 |
-| The server has turned downloads off | No download control on a title's page; what is on the phone stays, with its control; with nothing on the phone, no downloads tab |
+| The server has turned downloads off | No download control on a title's page; what is on the phone stays, with its control; with nothing on the phone, no downloads in the avatar's menu |
 
 ## 13.10 Words
 
@@ -713,7 +729,8 @@ held sideways.
 | A season's control | download season 1 · download 5 episodes · download 3 more episodes · download 1 more episode, each with its size after it, “1.8 GB” |
 | How far a show is | 1 of 6 downloaded · 6 of 6 downloaded · 1 episode on this phone |
 | The notification | “Pioneer One · S01E01 · Earthfall” · Downloads · Downloading 42% · 2 queued · Queued · Waiting for Wi-Fi · Waiting for a connection |
-| The downloads screen | downloads · “547 MB used by downloads · 18 GB free on this phone”, “18 GB free on this phone” · movies · season 1 · try again · remove · delete all |
+| The avatar's menu in the phone app | account · downloads · settings · sign out ([chapter 2](./frame.md)) |
+| The downloads screen | downloads, in the bar after the back arrow · “547 MB used by downloads · 18 GB free on this phone”, “18 GB free on this phone” · movies · season 1 · try again · remove · delete all |
 | Nothing downloaded | nothing downloaded yet · Titles you download show up here, ready to watch without a connection. |
 | Delete all | delete all downloads · This removes 3 downloads, 547 MB, from this phone. · This clears the list of downloads. · cancel · delete all |
 | The questions | sign out · remove account · change server · Your 3 downloads, 547 MB, are deleted from this phone. · The 8 downloads of Anna, 2.6 GB, are deleted from this phone. · This removes Anna from this phone. Signing in again brings the account back. · All 3 accounts on this phone are signed out, and their 31 downloads, 15 GB, are deleted. · Your download, 281 MB, is deleted from this phone. · The download of Anna, 281 MB, is deleted from this phone. · Casting on Living Room TV stops. |

@@ -21,8 +21,10 @@ This section says what the four homes do as of 6 November 2026: the web as the
 public demo showed it that day, on the same build as production, and the apps
 as their code had them that day. The phone app, Android TV and the Samsung TV
 are described from their code until screenshots of them are taken. The Samsung
-TV app isn't released yet. Zap's entry in the phone app is described as it is
-built since 12 December 2026, with 4.C16.
+TV app isn't released yet. Zap in the phone app is described as the app
+released today has it: the entry under the hero that the app's code had from
+12 December 2026, with 4.C16, was never released and is taken back on
+13 December 2026.
 
 ### 4.2.1 The web
 
@@ -133,10 +135,7 @@ with **start over** beside it, for a title the person is in, and **play
 S01E01** for a show. With no title that has a trailer, there is no hero. Every
 card is a 2:3 poster, 128 dp wide, with the web's lines under it, and its menu
 opens with a long press; the menu has the web's items. The last three rows end
-with a “See all” card. Narrower than 600 dp, zap's entry stands under the
-hero: the lightning bolt, “zap” and a chevron, across the page, and it opens
-zap; from 600 dp wide zap is in the rail instead, and home has no entry. While
-the server can't be reached, the entry isn't there.
+with a “See all” card. Zap is a tab, not an entry on home.
 
 While home loads, a spinner turns alone. Couldn't load says “couldn't load the
 library” with the reason, **try again** and **details**; continue watching
@@ -198,7 +197,7 @@ doesn't have.
 | The card's menu | ⋮ beside the name: play or resume · mark as watched or watched · remove from continue watching | a long press; the same items | holding OK, with “Hold OK for options” on the focused card; the same items, in recently added shows the watched one alone | — |
 | see all | the last three rows: beside the name, and a card at the end | the last three rows: a “See all” card at the end | the last three rows: a card at the end | — |
 | What see all opens | movies or shows in the order by title, the filters at all | the same | the same | — |
-| Zap | a tab | an entry under the hero, narrower than 600 dp; in the rail from 600 dp wide | in the rail | in the rail |
+| Zap | a tab | a tab | in the rail | in the rail |
 | A phone held sideways | the computer's layout; the hero 460 px tall, its buttons below the screen's foot | the rail; the hero 500 dp tall; cards 208 dp | — | — |
 | Back on home | — | — | the focus on the card that opened the page | home loads again, the focus on Play |
 | Loading | a spinner alone | a spinner alone | “Loading your library…” | a spinner, “Loading library…” |
@@ -272,14 +271,12 @@ Figure 4.6: Home on a phone held upright, at 360 × 780 dp.
    button, its clapperboard alone, named “trailer” for screen readers.
 3. **The squares**, as on a computer. A swipe on the hero brings the next
    title as well.
-4. **zap** opens zap ([chapter 10](./zap.md)). The phone app has no zap tab
-   ([chapter 2](./frame.md)), so zap starts here, right under the hero.
-5. **The rows** show one card and a part of the next, so it's plain that a row
+4. **The rows** show one card and a part of the next, so it's plain that a row
    goes on sideways.
 
-The web on a phone held upright has the layout of figure 4.6 with one
-difference: zap is its fifth tab, in place of downloads, so the web leaves out
-part 4.
+Home has no entry for zap: zap is the fifth tab, in the app as on the web
+([chapter 2](./frame.md)). The web on a phone held upright has the layout of
+figure 4.6.
 
 ### 4.4.2 Held sideways
 
@@ -292,15 +289,12 @@ Figure 4.7: Home on a phone held sideways, at 780 × 360 dp.
    left of the artwork, on its darkened side, without the description.
 2. **trailer** has its name again, as on a computer, because the row has the
    room. The three are the large buttons of figure 4.6.
-3. **zap**, right under the hero, as upright.
-4. **The rows** follow. A short scroll brings continue watching, whose cards
+3. **The rows** follow. A short scroll brings continue watching, whose cards
    keep their upright size, so a row shows more of them.
 
 The tabs run down the left edge as a rail while the phone is sideways
 ([chapter 2](./frame.md)). The web on a phone held sideways has the layout of
-figure 4.7 without part 3. Until change 2.C4 is built, the phone app held
-sideways has the rail of a computer, which holds zap, and home's zap entry,
-part 3, shows only while the tabs at the bottom show.
+figure 4.7.
 
 ### 4.4.3 Turning the phone
 
@@ -310,9 +304,7 @@ hero is as wide as the screen with the artwork above the name; sideways, it is
 no taller than the screen allows and the words stand left of the artwork. The
 cards keep their size, so a row shows more of them sideways. A screen less
 than 600 dp wide has the layout of figure 4.6, and from 600 dp, as a phone held
-sideways is, that of figure 4.7. Until 2.C4 is built, the zap entry goes when
-the phone is turned sideways and the rail takes the tabs' place, and comes back
-when it is turned upright.
+sideways is, that of figure 4.7.
 
 ## 4.5 Home on a TV
 
@@ -454,7 +446,7 @@ menu opens, in every row and grid, to [chapter 5](./browse.md).
 | 4.C13 | Samsung TV: see all, the card's menu and the Watchlist mark | Samsung TV | no see all, no card menu, only the watched check | see all cards at the end of the last three rows; the card's menu on holding OK; the Watchlist's bookmark (section 4.6.2) | approved |
 | 4.C14 | see all opens the row's order | Web, Phone app, Android TV | movies or shows in the order by title | the row's order: newest added, and rating for top rated ([chapter 5](./browse.md)) | approved |
 | 4.C15 | Web: see all as the row's last card alone | Web | see all also at the right of the row's name | Recommended: only the see all card at the row's end (figure 4.5) | approved |
-| 4.C16 | Phone app: zap under the hero | Phone app | zap is a tab, and home has no entry for it | zap's entry under the hero (figure 4.6, part 4), built with chapter 2's change that takes zap off the tabs | built |
+| 4.C16 | Phone app: zap under the hero | Phone app | zap is a tab, and home has no entry for it | withdrawn on 13 December 2026: zap stays the fifth tab, in the app as on the web, and home has no entry for it (figure 4.6; [chapter 2](./frame.md), 2.C3). The frame's views are the same on every device (section 2.1). The entry was built in the app's code on 12 December 2026 and never released; that build is taken back | withdrawn |
 | 4.C17 | A phone held sideways: the hero keeps to the screen | Web, Phone app | Web: the computer's hero, 460 px tall, its buttons below the screen's foot (figure 4.4). Phone app: the wide hero, 500 dp tall | figure 4.7: no taller than the screen, its buttons in view, no description | approved |
 | 4.C18 | Samsung TV: back on home keeps it | Samsung TV | home loads again, with the focus on Play | home as it was, the focus on the card that opened the page (section 4.5) | approved |
 | 4.C19 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web, Phone app: a spinner alone. Android TV: “Loading your library…”. Samsung TV: a spinner, “Loading library…” | nothing for 0.4 seconds, then the grey blocks of figure 4.9 | approved |
@@ -474,7 +466,7 @@ Home is drawn in figures 4.5 to 4.8 with everything loaded. Figures 4.9 to
 Figure 4.9: Home loading, on a phone.
 
 While home loads, it shows nothing for the first 0.4 seconds, and after that
-grey blocks in the shape of the hero, the zap entry and the first row, as the
+grey blocks in the shape of the hero and the first row, as the
 design system's
 [loading and progress](https://nalet.github.io/design-system/patterns/loading-and-progress/)
 describes. Figure 4.9 shows them on a phone held upright; a computer, a TV and
@@ -529,7 +521,6 @@ shows it on a TV.
 | A card's menu | play · resume · mark as watched · mark as unwatched · remove from continue watching |
 | A card's menu button, for screen readers | actions for Sprite Fright, after the card's title |
 | The trailer's icon button on a phone, for screen readers | trailer |
-| The phone's zap entry | zap |
 | Nothing could load | couldn't load the library · The server ran into a problem. · try again · details |
 | One row couldn't load | couldn't load · the reason · try again |
 | An empty library | no movies or shows yet |

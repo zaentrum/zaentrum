@@ -162,17 +162,17 @@ flowchart LR
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 0 | 23 | 1 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 0 | 23 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
-| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
+| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
-| 18 | [Downloads and offline](#downloads-and-offline) | The title page | 6 | 0 | 6 | 0 | 0 |
+| 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 9 | 0 | 9 | 0 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 20 | 1 | 0 |
@@ -323,7 +323,6 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C13](../chino/home.md#47-changes) | Samsung TV: see all, the card's menu and the Watchlist mark | Samsung TV | approved |
 | [4.C14](../chino/home.md#47-changes) | see all opens the row's order | Web, Phone app, Android TV | approved |
 | [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | approved |
-| [4.C16](../chino/home.md#47-changes) | Phone app: zap under the hero | Phone app | built |
 | [4.C17](../chino/home.md#47-changes) | A phone held sideways: the hero keeps to the screen | Web, Phone app | approved |
 | [4.C18](../chino/home.md#47-changes) | Samsung TV: back on home keeps it | Samsung TV | approved |
 | [4.C19](../chino/home.md#47-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
@@ -472,7 +471,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [10.C1](../chino/zap.md#108-changes) | The phone app: zap a screen of its own, opened from home | Phone app | built |
+| [10.C1](../chino/zap.md#108-changes) | The phone app: zap the fifth tab, inside the frame | Phone app | approved |
 | [10.C2](../chino/zap.md#108-changes) | Zap turns with the phone | Phone app (Android) | approved |
 | [10.C3](../chino/zap.md#108-changes) | iOS: the cards play | Phone app (iOS) | approved |
 | [10.C4](../chino/zap.md#108-changes) | Web: a short card leaves out the overview | Web | approved |
@@ -492,7 +491,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 | [10.C18](../chino/zap.md#108-changes) | Samsung TV: back, the mute, and a channel that can't be played | Samsung TV | approved |
 | [10.C19](../chino/zap.md#108-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
 | [10.C20](../chino/zap.md#108-changes) | Couldn't load, apart from nothing to zap | Phone app, Android TV, Samsung TV | approved |
-| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | built |
+| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | approved |
 
 ## The player
 
@@ -586,6 +585,7 @@ Taking titles along on a phone or a tablet. After: [The title page](#the-title-p
 | [13.C4](../chino/downloads.md#138-changes) | The banner on every screen that needs the server | Phone app | approved |
 | [13.C5](../chino/downloads.md#138-changes) | The questions before removing an account and changing the server | Phone app | approved |
 | [13.C6](../chino/downloads.md#138-changes) | Downloads in the iOS app | Phone app (iOS) | approved |
+| [13.C7](../chino/downloads.md#138-changes) | Noticing a running or failed download without a tab | Phone app | proposed |
 
 ## Casting
 

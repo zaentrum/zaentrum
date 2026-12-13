@@ -107,7 +107,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C17, 4.C16, 6.C1, 7.C1 | — | — | — |
+| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C17, 6.C1, 7.C1 | — | — | — |
 | `open-view-by-address` | 2.C6, 5.C12, 8.C14 | build | — | — |
 | `go-back` | 4.C18, 5.C12, 6.C23, 8.C14 | build | — | — |
 | `see-who-is-signed-in` | 2.C1, 2.C9, 2.C16, 3.C12, 3.C13, 16.C12 | — | `chino-api GET /api/v1/me` | — |
@@ -510,13 +510,13 @@ Keeping a title on a phone to watch without a connection. Specified in [chapter 
 | Capability | Who | Phone | Spec |
 |---|---|---|---|
 | Download a title or a season's episodes to watch without a connection | person | partial | [13.3](../chino/downloads.md#133-the-download-control), [13.3.1](../chino/downloads.md#1331-on-a-show), [13.3.2](../chino/downloads.md#1332-while-downloads-run), [13.7](../chino/downloads.md#137-settings) |
-| See the downloads and the room they take, and delete them | person | partial | [13.4](../chino/downloads.md#134-the-downloads-screen), [13.4.4](../chino/downloads.md#1344-deleting) |
+| See the downloads and the room they take, and delete them | person | partial | [13.4](../chino/downloads.md#134-the-downloads-screen), [13.4.4](../chino/downloads.md#1344-deleting), [2.4.1](../chino/frame.md#241-held-upright) |
 | Play downloads while the server can't be reached, their progress sent later | person | partial | [13.6](../chino/downloads.md#136-when-the-server-cant-be-reached), [13.6.1](../chino/downloads.md#1361-the-downloads-screen), [13.6.2](../chino/downloads.md#1362-a-titles-page-from-the-phone), [13.6.3](../chino/downloads.md#1363-a-download-that-waits-for-its-check), [13.6.4](../chino/downloads.md#1364-the-rest-of-the-app), [14.4.6](../chino/casting.md#1446-downloads-without-the-server) |
 | Keep each account's downloads to itself, deleting them when it leaves the phone | system | partial | [13.5](../chino/downloads.md#135-whose-downloads-they-are), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Delete downloads the account may no longer watch, and say so once | system | partial | [13.5](../chino/downloads.md#135-whose-downloads-they-are), [13.6.3](../chino/downloads.md#1363-a-download-that-waits-for-its-check) |
 
 - Download a title or a season's episodes to watch without a connection: the Android app only; offered where the server offers downloads; a notification shows the progress
-- See the downloads and the room they take, and delete them: the Android app only; deleting one asks nothing, delete all asks first
+- See the downloads and the room they take, and delete them: the Android app only; a tab today, an item of the avatar's menu in the target; deleting one asks nothing, delete all asks first
 - Play downloads while the server can't be reached, their progress sent later: the Android app only; it opens on downloads under a banner; a download plays on the phone even while a TV is connected
 - Keep each account's downloads to itself, deleting them when it leaves the phone: the Android app only; two accounts share one copy; sign out, remove account and change server ask first
 - Delete downloads the account may no longer watch, and say so once: the Android app only; after two answers at least an hour apart, a day where an answer leaves out every title
@@ -524,7 +524,7 @@ Keeping a title on a phone to watch without a connection. Specified in [chapter 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `download-titles` | 13.C1, 13.C2, 13.C6, 16.C5 | build | `chino-api GET /api/config`, `chino-api POST /api/v1/me/stream-token`, `chino-api GET /api/v1/items/{id}/play/info` and 5 more | `downloads-switch`, `download-quality`, `download-wifi-only`, `stream-token-lifetime` |
-| `manage-downloads` | 13.C2, 13.C3, 13.C6 | build | — | — |
+| `manage-downloads` | 2.C3, 13.C2, 13.C3, 13.C6, 13.C7 | build | — | — |
 | `play-downloads-offline` | 10.C21, 13.C4, 13.C6 | build | `chino-api POST /api/v1/items/{id}/progress` | `download-check-age`, `server-recheck` |
 | `keep-downloads-per-account` | 13.C5, 16.C14 | build | — | — |
 | `remove-unavailable-downloads` | 13.C6 | build | `chino-api POST /api/v1/me/available`, `katalog-api GET /api/v1/visible` | `download-removal-gap`, `download-check-age` |

@@ -6,8 +6,8 @@
   The look is screens.css with the design system's stylesheet, the design
   system's components are the <ds-*> tags (ds.js), the frame (top bar, tabs,
   rail) is frame.js, the icons are icons.js. Pink numbers mark the parts the
-  chapter's text explains. chino's own: the hero, its squares, the rows of cards,
-  the zap entry and the loading blocks.
+  chapter's text explains. chino's own: the hero, its squares, the rows of cards
+  and the loading blocks. Zap is a tab on a phone, so home has no zap entry.
 -->
 <html lang="en">
 <head>
@@ -34,9 +34,6 @@
   .phone .hero .txt { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
   .phone .t { font-size: 26px; } .phone .meta { font-size: 12px; }
   .phone .hero .row > .nc-btn { flex: 1 1 auto; }
-  .phone .entry { margin: 16px 16px 0; height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px;
-                  border: 1px solid var(--border-2); background: var(--surface); font: 600 14px/1 var(--ff-mono); }
-  .phone .entry .chev { margin-left: auto; color: var(--fg-dim); }
   .phone .shelf { padding: 20px 0 0 16px; }
   .phone .card { width: 200px; } .phone .card .img { height: 112px; }
   /* a phone held sideways: the hero no taller than the screen, its words left of the artwork. */
@@ -45,7 +42,6 @@
   .phone.side .hero .row { margin-top: 4px; }
   .phone.side .hero .row > .nc-btn { flex: none; }
   .phone.side .hero .dots { margin-top: 6px; }
-  .phone.side .entry { margin: 12px 16px 0; }
   .phone.side .shelf { padding-top: 16px; }
   .tv .backdrop { position: absolute; left: 0; right: 0; top: 0; height: 372px; }
   .tv .backdrop .scrim { position: absolute; inset: 0;
@@ -109,9 +105,8 @@
         <div class="dots" data-co="3"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
-    <div class="entry" data-co="4"><i data-i="zap"></i>zap<i data-i="chevron-right" class="chev"></i></div>
     <section class="shelf">
-      <h2 class="h2" data-co="5">continue watching</h2>
+      <h2 class="h2" data-co="4">continue watching</h2>
       <div class="cards">
         <div class="card"><div class="img"><div class="art a1"></div><div class="bar"><i style="width:42%"></i></div></div><div class="tt">Pioneer One</div><div class="st">S01E03 · 24 min left</div><ds-menubutton size="md" label="actions for Pioneer One"></ds-menubutton></div>
         <div class="card"><div class="img"><div class="art a2"></div><div class="bar"><i style="width:36%"></i></div></div><div class="tt">Sintel</div><div class="st">9 min left</div><ds-menubutton size="md" label="actions for Sintel"></ds-menubutton></div>
@@ -132,9 +127,8 @@
         <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
-    <div class="entry" data-co="3"><i data-i="zap"></i>zap<i data-i="chevron-right" class="chev"></i></div>
     <section class="shelf">
-      <h2 class="h2" data-co="4" data-co-side="right">continue watching</h2>
+      <h2 class="h2" data-co="3" data-co-side="right">continue watching</h2>
       <div class="cards">
         <div class="card"><div class="img"><div class="art a1"></div><div class="bar"><i style="width:42%"></i></div></div><div class="tt">Pioneer One</div><div class="st">S01E03 · 24 min left</div><ds-menubutton size="md" label="actions for Pioneer One"></ds-menubutton></div>
         <div class="card"><div class="img"><div class="art a2"></div><div class="bar"><i style="width:36%"></i></div></div><div class="tt">Sintel</div><div class="st">9 min left</div><ds-menubutton size="md" label="actions for Sintel"></ds-menubutton></div>
@@ -169,12 +163,11 @@
   </div>
 </figure>
 
-<!-- Figure 4.9 · home loading, on a phone: grey blocks in the shape of the hero, its buttons, the zap entry and the first row -->
+<!-- Figure 4.9 · home loading, on a phone: grey blocks in the shape of the hero, its buttons and the first row -->
 <figure class="shot" id="home-loading-phone">
   <div class="phone" data-view="home">
     <div class="sk" style="height:392px"></div>
     <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
-      <div class="sk" style="height:48px"></div>
       <div class="sk" style="height:18px;width:170px;margin-top:10px"></div>
       <div class="row" style="gap:16px"><div class="sk" style="height:112px;width:200px;flex:none"></div><div class="sk" style="height:112px;width:200px;flex:none"></div></div>
     </div>

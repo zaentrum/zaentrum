@@ -14,8 +14,11 @@
 //       80 px narrower than the frame: what a drawing places by coordinates against
 //       the frame moves with it.
 //   <div class="phone" data-view="movies">…</div>
-//       the top bar and the five tabs. data-tabs="web" for the web on a phone
-//       (zap in place of downloads), data-tabs="none" for no tabs.
+//       the top bar and the five tabs, home, movies, shows, watchlist and zap, the same in
+//       the phone app and on the web (chapter 2, section 2.4.1; downloads are in the avatar's
+//       menu). data-tabs="nozap" for the phone app while the server can't be reached, when
+//       zap isn't offered (four tabs); data-tabs="none" for no tabs. data-tabs="web" is
+//       the same as the default.
 //       data-bar="back" data-title="settings" for a back arrow and a title;
 //       data-bar="none" for no top bar (the player, zap).
 //   <div class="phone side" …> the phone held sideways, 780 × 360: the same bar,
@@ -130,13 +133,12 @@
     // a dialog covers the whole screen, the bar and the tabs too, as the design system's dialog covers the window
     for (const m of f.querySelectorAll('.scroll .nc-modal')) f.appendChild(m);
     if (f.dataset.tabs !== 'none') {
-      const tabs = f.dataset.tabs === 'web'
-        ? [['home', 'house'], ['movies', 'film'], ['shows', 'tv'], ['watchlist', 'bookmark'], ['zap', 'zap']]
-        : [['home', 'house'], ['movies', 'film'], ['shows', 'tv'], ['watchlist', 'bookmark'], ['downloads', 'download']];
+      const tabs = [['home', 'house'], ['movies', 'film'], ['shows', 'tv'], ['watchlist', 'bookmark'], ['zap', 'zap']]
+        .filter(([v]) => !(f.dataset.tabs === 'nozap' && v === 'zap'));
       // the tabs are icons alone, as the apps have them; the name is for a screen reader
       const items = tabs.map(([v, i]) => `<span class="${v === view ? 'on' : ''}" aria-label="${v}">${icon(i)}</span>`).join('');
       if (side) f.prepend(make(`<nav class="siderail tabs">${items}</nav>`));
-      else f.appendChild(make(`<nav class="tabs">${items}</nav>`));
+      else f.appendChild(make(`<nav class="tabs"${tabs.length === 5 ? '' : ` style="grid-template-columns: repeat(${tabs.length}, 1fr)"`}>${items}</nav>`));
     }
     lift(f);
   }

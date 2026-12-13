@@ -41,6 +41,8 @@
                    border: 1px solid var(--border-2); border-bottom: 0; }
   .usermenu .nc-actionmenu { position: relative; box-shadow: none; }
   .usermenu .nc-actionmenu + .nc-actionmenu { margin-top: -1px; }
+  /* on a phone the menu opens 4 dp under the bar, inside the page, its right edge on the avatar's, 12 dp from the screen's */
+  .phone .usermenu { top: 4px; right: 12px; }
 </style>
 </head>
 <body>
@@ -71,10 +73,15 @@
   </div>
 </figure>
 
-<!-- Figure 2.9 · the web on a phone -->
-<figure class="shot" id="frame-web-phone">
-  <div class="phone" data-view="movies" data-tabs="web" data-co-parts="tabs:1">
+<!-- Figure 2.9 · the avatar's menu in the phone app, on a phone held upright: downloads right under account -->
+<figure class="shot" id="frame-menu-phone">
+  <div class="phone" data-view="movies" data-co-parts="avatar:1:top">
     <div class="ph">the page</div>
+    <div class="usermenu">
+      <div class="who"><span class="nc-text nc-text--ui">Alex Urban</span><span class="nc-text nc-text--dim">alex@example.com</span></div>
+      <ds-menu data-co-in=".nc-actionmenu__item:nth-child(2) 2 right"><ds-item icon="user">account</ds-item><ds-item icon="download">downloads</ds-item><ds-item icon="settings">settings</ds-item></ds-menu>
+      <ds-menu data-co="3" data-co-side="right"><ds-item icon="log-out">sign out</ds-item></ds-menu>
+    </div>
   </div>
 </figure>
 

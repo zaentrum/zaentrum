@@ -19,9 +19,8 @@ person into a random scene of a movie or an episode they haven't watched, with
 its sound, and the next card comes with a swipe, a scroll or a key. When a
 scene catches them, **watch** goes on from that very moment in the player.
 
-Zap opens from the **zap** view: in the rail on a computer, as the web's
-fifth tab on a phone, from the entry under the hero on the phone app's home
-([chapter 4](./home.md)), and from the rail on a TV.
+Zap opens from the **zap** view: in the rail on a computer and on a TV, and as
+the fifth tab on a phone, in the app as on the web ([chapter 2](./frame.md)).
 
 ## 10.2 As deployed
 
@@ -29,8 +28,10 @@ This section says what the four apps' zap does as of 6 November 2026: the web
 as the public demo showed it that day, on the same build as production, and
 the apps as their code had them that day. The phone app, Android TV and the
 Samsung TV are described from their code until screenshots of them are taken.
-The Samsung TV app isn't released yet. Zap in the phone app is described as it
-is built since 12 December 2026, with 10.C1 and 10.C21.
+The Samsung TV app isn't released yet. Zap in the phone app is described as the
+app released today has it: the screen of its own, opened from an entry under
+home's hero, that the app's code had from 12 December 2026, with 10.C1 and
+10.C21, was never released and is taken back on 13 December 2026.
 
 ### 10.2.1 The web
 
@@ -140,12 +141,11 @@ drawing for nothing yet.
 
 ### 10.2.2 The phone app
 
-In the phone app zap is a screen of its own, over the top bar and the tabs or
-the rail. Narrower than 600 dp it opens from the entry under home's hero, and
-the tabs hold no zap; from 600 dp wide it opens from the rail, after
-watchlist, where it is never the current item. The phone's back returns to
-where zap was opened; on iOS a back arrow at the top left does. Leaving zap,
-the player too, ends the session, and coming back starts a new one.
+In the phone app zap is the fifth tab, after watchlist, inside the top bar and
+the tabs, and home has no zap entry. Android's back on
+zap leaves the app, because nothing is behind the tab to go back to. Leaving
+the tab, typing a search or opening another screen, the player too, ends the
+session, and coming back starts a new one.
 
 On Android the card is the web's: the light, sampled once a second into 16 × 9
 colours and eased over 1.8 seconds; the clip at 16:9, whole, in the middle;
@@ -177,8 +177,8 @@ A clip that can't be played leaves its card on the backdrop, and the next
 swipe moves on. Nothing turns a card's subtitles off: its player is left to
 its defaults. While zap loads, a spinner turns over “Tuning in…”. When the
 lists couldn't be loaded, and when nothing is left, zap says “Nothing to zap
-right now”, without **try again**. While the server can't be reached, zap
-isn't offered: neither home's entry nor the rail's item shows.
+right now”, without **try again**. Without a connection the tab stays and says
+the same.
 
 ### 10.2.3 Android TV
 
@@ -236,9 +236,9 @@ ready-made qualities, so it starts at once.
 
 | Feature | Web | Phone app | Android TV | Samsung TV |
 |---|---|---|---|---|
-| Where it is | a view of the rail on a computer; the fifth of six tabs on a phone | the entry under home's hero, narrower than 600 dp; from 600 dp wide, the rail, after watchlist, never current | the fifth view of the rail | the fifth view of the rail |
-| The frame around it | the top bar, and the rail or the tabs | none: zap covers the top bar and the tabs or the rail | none: zap fills the screen | none: zap fills the screen |
-| Back | the browser's | where zap was opened; on iOS a back arrow at the top left | home | the screen zap was opened from |
+| Where it is | a view of the rail on a computer; the fifth of six tabs on a phone | the fifth tab, after watchlist; no entry on home | the fifth view of the rail | the fifth view of the rail |
+| The frame around it | the top bar, and the rail or the tabs | the top bar and the tabs, or the side rail from 600 dp wide | none: zap fills the screen | none: zap fills the screen |
+| Back | the browser's | leaves the app | home | the screen zap was opened from |
 | Held sideways | turns, with a computer's frame from 768 px wide | Android: upright only, on a phone under 600 dp; iOS turns | — | — |
 | The card | the clip at 16:9, whole, over its light; the foot; save over watch | the same; iOS: a black box, “iOS preview — coming soon” | the picture full screen, no light; the info on a band | the picture full screen, no light; the info on a gradient |
 | A short card | the same foot | under 400 dp high: the title on one line, no overview | — | — |
@@ -268,7 +268,7 @@ ready-made qualities, so it starts at once.
 | Loading | a spinner alone | a spinner, “Tuning in…” | “Loading…” | “Tuning in…” |
 | Couldn't load | “couldn't load the movies and shows”, the reason, try again | “Nothing to zap right now” | “Nothing left to zap. Come back later.” | the same as Android TV |
 | Nothing to zap | “nothing to zap yet”, “Zap plays the movies and shows you haven't watched yet.”, under zap's lightning in blue | “Nothing to zap right now” | “Nothing left to zap. Come back later.” | the same as Android TV |
-| No connection | — | zap isn't offered: no entry on home, no item in the rail | — | — |
+| No connection | — | the tab stays, “Nothing to zap right now” | — | — |
 
 The server's ready pool (`GET /api/v1/play/zap-feed`) leaves out the cards
 whose titles the account's rating cap doesn't allow, as the lists of movies and
@@ -331,15 +331,15 @@ shows it upright and figure 10.6 sideways. The parts are those of figure 10.4;
 the numbers mark where the phone differs, and section 10.4.3 says what happens
 when the phone is turned.
 
-In the phone app, zap is a screen of its own, held either way and on a tablet
-too: it covers the top bar, the tabs and the rail, and the phone's back returns
-to where it was opened, home's entry or the view the rail was on. An iPhone and
-an iPad have no back of their own, so there a back arrow, 48 dp and clear of
-the notch, is at the top left. A swipe up brings the next card and a swipe down
-the card before, its scene again from where the card began. A tap anywhere is
-**watch**. A zap that is open stays open when the server can't be reached, and
-back still returns to where it was opened: 10.C21 only stops zap from being
-offered.
+On a phone zap is the fifth tab, in the app as on the web
+([chapter 2](./frame.md)): the card fills the page between the top bar and the
+tabs, or beside the rail held sideways, and zap's tab is current while it
+shows. The phone's back on zap does what it does on the other tabs; zap keeps
+no back of its own, and none is needed on an iPhone, as a tab is always in
+reach. A swipe up brings the next card and a swipe down the card before, its
+scene again from where the card began. A tap anywhere is **watch**. A zap that
+is open stays open when the server can't be reached: 10.C21 only stops zap
+from being offered.
 
 ### 10.4.1 Held upright
 
@@ -357,13 +357,11 @@ Figure 10.5: Zap on a phone held upright, at 360 × 780 dp.
    large size, 42 dp, and each answers to a touch in the 48 dp square around
    it.
 
-Upright, the phone's status bar and navigation bar stay, and the card keeps
+Upright, the phone's status bar and navigation bar stay, and the frame keeps
 clear of them.
 
-The web on a phone held upright shows the same card inside its frame: the top
-bar above it, and the tabs below it with **zap** current
-([chapter 2](./frame.md)). Where the browser blocks the sound, it shows
-**unmute** as in section 10.3.
+The web on a phone held upright shows the same card in the same frame. Where
+the browser blocks the sound, it shows **unmute** as in section 10.3.
 
 ### 10.4.2 Held sideways
 
@@ -373,8 +371,8 @@ Figure 10.6 shows the card of figure 10.5 with the phone turned.
 
 Figure 10.6: Zap on a phone held sideways, at 780 × 360 dp.
 
-1. **The clip**, as high as the screen, in the middle, and the light in the
-   bands beside it, 70 dp each on a phone 780 dp wide.
+1. **The clip**, as high as the page under the bar, in the middle, and the
+   light in the bands beside it, some 70 dp each on a phone 780 dp wide.
 2. **The foot, on one line.** On a card less than 400 dp high the title keeps
    to one line, over the year and the rating, and the overview is left out, so
    the foot covers no more than the scene's lower edge. Its scrim is no taller
@@ -382,14 +380,13 @@ Figure 10.6: Zap on a phone held sideways, at 780 × 360 dp.
 3. **Save over watch**, at the right edge as upright, here in the light beside
    the clip.
 
-Held sideways, zap hides the phone's status and navigation bars, as the player
-does, and a swipe from the edge brings them back for a moment. The clip and
-the buttons keep clear of the camera's cutout. The cards still come from
-below: a swipe up brings the next one, whichever way the phone is held.
-
-The web on a phone held sideways keeps its frame, as
-[chapter 2](./frame.md) draws it sideways, and the card of figure 10.6 fills
-the rest.
+Held sideways, zap keeps the phone's frame, as [chapter 2](./frame.md) draws
+it sideways: the slimmer bar, and the rail at the left with zap current; the
+card fills the rest. The phone's status and navigation bars are as on the
+other views, and the frame, the clip and the buttons keep clear of the
+camera's cutout. The cards still come from below: a swipe up brings the next
+one, whichever way the phone is held. The web on a phone held sideways is the
+same.
 
 ### 10.4.3 Turning the phone
 
@@ -397,10 +394,10 @@ Zap turns with the phone, and turning it never interrupts the card: the scene
 plays on from the second it has reached, with its sound, and the light goes on
 following it. The cards before and after it stay as they were.
 
-- **Turned sideways**, the clip grows to the screen's height, the foot keeps to
-  one line, and the phone app hides the status and navigation bars.
-- **Turned back upright**, the bars come back, the clip takes the width again,
-  and the overview returns under the title.
+- **Turned sideways**, the tabs become the rail, the clip grows to the page's
+  height, and the foot keeps to one line.
+- **Turned back upright**, the rail becomes the tabs again, the clip takes the
+  width again, and the overview returns under the title.
 - **Neither way is held.** Zap never keeps the phone upright or sideways, and
   **watch** opens the player, which turns with the phone as
   [chapter 11](./playback.md) sets out.
@@ -535,13 +532,13 @@ target, with the figure or the section that sets it out; it is built as its row
 says, and nothing else changes with it. Each change starts as proposed; once the
 owner approves it, it is built, one change at a time. A target that starts with
 “Recommended” chooses between what the apps do, or takes away something an app
-has today. The frame around zap, the web's rail and tabs among it, belongs to
-[chapter 2](./frame.md), and home's zap entry to [chapter 4](./home.md).
+has today. The frame around zap, the rail and the tabs among it, belongs to
+[chapter 2](./frame.md).
 
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
-| 10.C1 | The phone app: zap a screen of its own, opened from home | Phone app | zap is the fifth tab, inside the top bar and the tabs; home has no zap entry; Android's back on zap leaves the app | zap opens from the entry under home's hero ([chapter 4](./home.md)) and covers the top bar and the tabs; the phone's back returns to home (section 10.4); the tabs themselves are [chapter 2](./frame.md)'s | built |
-| 10.C2 | Zap turns with the phone | Phone app (Android) | on a phone, a screen whose smallest width is under 600 dp, zap holds the phone upright while it shows | zap turns: sideways, figure 10.6, the clip as high as the screen, the foot on one line, the status and navigation bars hidden; turning never interrupts the card (sections 10.4.2, 10.4.3) | approved |
+| 10.C1 | The phone app: zap the fifth tab, inside the frame | Phone app | zap is the fifth tab, inside the top bar and the tabs; home has no zap entry; Android's back on zap leaves the app | zap stays the fifth tab, as on the web on a phone: inside the top bar and the tabs, or beside the rail held sideways, its tab current while it shows (section 10.4, figures 10.5 and 10.6); home has no zap entry; the phone's back on zap does what it does on the other tabs, instead of leaving the app. Of what is built today the row keeps the tab, the frame and home without an entry, and changes the phone's back alone; the tabs themselves are [chapter 2](./frame.md)'s (2.C3). Rewritten 13 December 2026: the target was zap a screen of its own, opened from an entry under home's hero and covering the frame (4.C16, withdrawn); that build, in the app's code from 12 December 2026, was never released and is taken back | approved |
+| 10.C2 | Zap turns with the phone | Phone app (Android) | on a phone, a screen whose smallest width is under 600 dp, zap holds the phone upright while it shows | zap turns: sideways, figure 10.6, inside the phone's frame held sideways, the clip as high as the page under the bar, the foot on one line; turning never interrupts the card (sections 10.4.2, 10.4.3). Rewritten 13 December 2026, with 10.C1: the clip was as high as the screen, with the status and navigation bars hidden | approved |
 | 10.C3 | iOS: the cards play | Phone app (iOS) | every card is a black box saying “iOS preview — coming soon”: no clip, no sound, no light | the cards of figures 10.5 and 10.6, as on Android | approved |
 | 10.C4 | Web: a short card leaves out the overview | Web | the foot keeps three lines of the overview at any height; on a phone held sideways they cover the lower third of the clip (figure 10.3) | on a card less than 400 px high, the title on one line over the year and the rating, no overview, and a scrim no taller than the text (figure 10.6) | approved |
 | 10.C5 | Going back brings the card before | Web, Phone app | Web: a card that was left is dropped, so scrolling back doesn't bring it again. Phone app: the card just before goes on from where it was paused | the card before comes back, and its scene plays again from where the card began (sections 10.3, 10.6.2) | approved |
@@ -560,7 +557,7 @@ has today. The frame around zap, the web's rail and tabs among it, belongs to
 | 10.C18 | Samsung TV: back, the mute, and a channel that can't be played | Samsung TV | back goes to the screen zap was opened from; ◀ mutes the TV's own sound, and leaving zap leaves it muted; a channel that can't be played is meant to be skipped, but the skip never comes, and it stays on its poster with “TUNING…” until ▼ | back goes home; zap's mute ends when zap closes; a channel that can't be played is skipped, at most six in a row (section 10.5) | approved |
 | 10.C19 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web: a spinner alone. Phone app: a spinner over “Tuning in…”. Android TV: “Loading…”. Samsung TV: “Tuning in…” | figure 10.9: nothing for 0.4 seconds, then grey blocks in the shape of a card, as the design system's loading pattern has them for a page (section 10.9) | approved |
 | 10.C20 | Couldn't load, apart from nothing to zap | Phone app, Android TV, Samsung TV | a list that fails counts as empty, and nothing offers to try again: Phone app “Nothing to zap right now”; Android TV, Samsung TV “Nothing left to zap. Come back later.”, said for both | figure 10.10, the design system's empty state for an error, “couldn't load the movies and shows” with the sentence for the cause and **try again**; figure 10.11, its nothing-yet kind, “nothing to zap yet”, only when nothing is left to play (section 10.9) | approved |
-| 10.C21 | Phone app without a connection | Phone app | the zap tab stays and says “Nothing to zap right now” | zap isn't offered: the app opens on downloads, and home with its zap entry isn't shown ([chapter 13](./downloads.md)) | built |
+| 10.C21 | Phone app without a connection | Phone app | the zap tab stays and says “Nothing to zap right now” | zap isn't offered: the app opens on the downloads screen and leaves zap's tab out, so the tabs are four ([chapter 13](./downloads.md)); a zap that is open stays open (section 10.4). Rewritten 13 December 2026: the target had home with its zap entry left out (4.C16, withdrawn) | approved |
 
 ## 10.9 States
 
@@ -610,7 +607,7 @@ shows it on a TV.
 | Every title has had its card | No next card; the last one stays (section 10.6.1) |
 | The browser blocked the sound | **unmute** in the middle of the card (section 10.3) |
 | Zap paused | The screen isn't kept on, so the TV's or the phone's own screensaver or sleep may start; while zap plays, the screen stays on |
-| The phone app can't reach the server | Zap isn't offered: the app opens on downloads, and home with its zap entry isn't shown ([chapter 13](./downloads.md)) |
+| The phone app can't reach the server | Zap isn't offered: the app opens on the downloads screen, and zap's tab is left out ([chapter 13](./downloads.md)) |
 
 ## 10.10 Words
 
