@@ -91,7 +91,7 @@ apps, and verified once the deployed apps show it.
 | No. | Chapter | What it covers |
 |---|---|---|
 | 1 | Introduction | this chapter |
-| 2 | [The frame](./frame.md) | the rail and the top bar on a computer, the phone's tabs, the TV's rail, the avatar's menu |
+| 2 | [The frame](./frame.md) | the rail and the top bar on a computer and on a TV, the phone's tabs, the avatar's menu |
 | 3 | [Getting started](./start.md) | adding a server, signing in, who's watching |
 | 4 | [Home](./home.md) | the first screen after signing in |
 | 5 | [Movies and shows](./browse.md) | the library by kind, with filters |

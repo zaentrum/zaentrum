@@ -13,11 +13,10 @@ and what it finds. The frame that holds it is specified in
 ## 9.1 Purpose
 
 Search finds a title or a person by name, from anywhere in the app. There is
-one search, always in the same place: the field in the top bar on a computer,
-an icon in the top bar on a phone, and the search view at the top of the rail
-on a TV. The results show as people type, with no key to press, and lead to a
-title's page ([chapter 6](./title-actions.md)) or a person's
-([chapter 7](./person.md)).
+one search, always in the same place: the field in the top bar on a computer
+and on a TV, and an icon in the top bar on a phone. The results show as people
+type, with no key to press, and lead to a title's page
+([chapter 6](./title-actions.md)) or a person's ([chapter 7](./person.md)).
 
 ## 9.2 As deployed
 
@@ -327,8 +326,8 @@ as it was.
 
 ## 9.5 Search on a TV
 
-Figure 9.10 shows the search view, opened from the rail, after the person typed
-“llam”.
+Figure 9.10 shows search on a TV, opened from the field in the top bar
+([chapter 2](./frame.md)), after the person typed “llam”.
 
 ![Figure 9.10: Search on a TV, at 960 × 540 dp](./img/search-tv.png)
 
@@ -343,7 +342,7 @@ Figure 9.10: Search on a TV, at 960 × 540 dp.
    view opens with an empty field and the focus on **a**; OK on a key types
    it. Right from the keyboard's last column goes into the results, left from
    their first column back to the keyboard, and left from the keyboard's first
-   column opens the rail.
+   column moves the focus into the rail.
 3. **An episode that matches** shows as its show's card, with the episode
    under the name: “S01E03 · Llamigos”. OK opens the show's page on that
    episode ([chapter 6](./title-actions.md)). Two episodes of one show make two
@@ -394,7 +393,7 @@ target, with the figure or the section that sets it out; it is built as its
 row says, and nothing else changes with it. Each change starts as proposed;
 once the owner approves it, it is built, one change at a time. A target that
 starts with “Recommended” was an open decision. The field's place in the
-frame, the phone's search icon and the search on the TV's rail belong to
+frame, on a computer and on a TV, and the phone's search icon belong to
 [chapter 2](./frame.md); the field's placeholder is this chapter's (9.C15).
 
 | No. | Change | Apps | Today | Target | Status |

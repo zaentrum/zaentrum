@@ -107,7 +107,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C7, 4.C16, 6.C1, 7.C1 | — | — | — |
+| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C17, 4.C16, 6.C1, 7.C1 | — | — | — |
 | `open-view-by-address` | 2.C6, 5.C12, 8.C14 | build | — | — |
 | `go-back` | 4.C18, 5.C12, 6.C23, 8.C14 | build | — | — |
 | `see-who-is-signed-in` | 2.C1, 2.C9, 2.C16, 3.C12, 3.C13, 16.C12 | — | `chino-api GET /api/v1/me` | — |
@@ -186,7 +186,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 - Narrow movies or shows to a rating and above: 8.0+, 7.0+, 6.0+; the target drops it for the sort by rating
 - Put movies or shows in order: title, newest added, rating or year: Samsung: by rating first, newest and A–Z, no year
 - Clear every filter at once: today it sets the sort back too; the target leaves the sort
-- Narrow movies or shows by a name typed in the view: the target's filter bar search; on a TV the rail's search finds names
+- Narrow movies or shows by a name typed in the view: the target's filter bar search; on a TV the search in the top bar finds names
 - See how many titles the view holds, and how many fit the filters: a total under the grid once all of it is in, “26 movies in all.”; nothing counts what the filters keep
 - Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV keeps them for a title's page only; Samsung keeps nothing, movies and shows share filters
 - Play or resume a title from its card, without opening its page: the card's menu; a grid's plays, never resumes; Android TV only a movie's; list cards in the apps and Samsung's have none

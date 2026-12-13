@@ -309,8 +309,8 @@ and the grid scrolls past its foot.
 Figure 5.9: Movies on a TV, at 960 × 540 dp.
 
 1. **genres**, **decade** and **sort**, the filter bar's, each take the focus.
-   The TV's bar has no search: the rail's search ([chapter 9](./search.md))
-   finds a title by its name. OK on a filter opens the TV's own list, like the
+   The TV's filter bar has no search: the search in the top bar
+   ([chapter 9](./search.md)) finds a title by its name. OK on a filter opens the TV's own list, like the
    player's menus in [chapter 11](./playback.md). For decade and sort it is a
    list of one choice, the chosen row in blue with a small square before it,
    and OK picks a row and closes the list. For genres it has a tick box for
@@ -323,7 +323,7 @@ Figure 5.9: Movies on a TV, at 960 × 540 dp.
    [TV focus](https://nalet.github.io/design-system/patterns/tv-focus/) sets
    out. Right from the rail lands on the first card. The arrows move from card
    to card, up from the first line reaches the filter bar, and left from the
-   first column opens the rail.
+   first column moves the focus into the rail.
 4. **The grid** keeps six posters to a line inside the safe area. The next
    line shows under the outline, and the grid scrolls when the focus reaches
    it, so the focus never leaves the safe area.

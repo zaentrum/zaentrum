@@ -20,9 +20,18 @@
 //       data-bar="none" for no top bar (the player, zap).
 //   <div class="phone side" …> the phone held sideways, 780 × 360: the same bar,
 //       slimmer, and the five tabs as a rail down the left edge.
+//   <div class="tv" data-frame="computer" data-view="movies">…</div>
+//       the TV's frame (chapter 2, section 2.5): the computer's frame at a TV's size, the rail
+//       of icons with settings at its foot, the mark >c over it, and the top bar with the search,
+//       the bell and the avatar; their backgrounds run to the screen's edges and what is in them
+//       keeps inside the safe area, whose outline is drawn. data-focus="movies" (a view, or
+//       settings) gives that item of the rail the TV's focus. The page is the rest, beside the
+//       rail and under the bar.
 //   <div class="tv" data-view="movies">…</div>
-//       the rail, with that view current (the bell with its count, as on the
-//       other sizes), and the safe area's outline.
+//       the older TV drawing of the withdrawn 2.C7: one rail with the avatar, the
+//       search, the views, the bell and settings, and no top bar, and the safe area's
+//       outline. The other chapters' TV drawings still use it until they are drawn
+//       again in the frame above.
 //       data-rail="none" (with class "full") for a screen without the rail.
 //   data-view="none" marks no view as current.
 //   data-frame="portal" on a computer or a phone draws the portal's frame instead: the design
@@ -132,7 +141,25 @@
     lift(f);
   }
 
-  for (const f of document.querySelectorAll('.tv')) {
+  // the TV (data-frame="computer"): the computer's frame at a TV's size, inside the safe area (section 2.5)
+  for (const f of document.querySelectorAll('.tv[data-frame="computer"]')) {
+    const view = f.dataset.view || 'home', focus = f.dataset.focus;
+    const page = document.createElement('div');
+    page.className = 'tpage';
+    while (f.firstChild) page.appendChild(f.firstChild);
+    const it = (v, i) => `<span class="it it-${v}${v === view ? ' on' : ''}${v === focus ? ' focus' : ''}" aria-label="${v}">${icon(i)}</span>`;
+    const affix = window.DS ? `<span class="nc-input__affix nc-input__affix--prefix">${DS.svg.searchAffix}</span>` : icon('search', 's16');
+    const field = `<div class="nc-input nc-input--md search-field">${affix}<input class="nc-input__control" placeholder="search movies, shows and people…" value=""></div>`;
+    f.classList.add('railed');
+    // the mark's cell runs to the screen's edges, as the rail does; the mark itself sits inside the safe area
+    f.append(make(`<header class="tb"><span class="mark"><span class="logo" aria-label="chino, home">${chevron}<b>c</b></span></span>${field}<div class="end">${bell(f.dataset.count)}<span class="av">au</span></div></header>`));
+    f.append(make(`<nav class="crail" aria-label="views">${it('home', 'house')}${it('movies', 'film')}${it('shows', 'tv')}${it('watchlist', 'bookmark')}${it('zap', 'zap')}<span class="gap"></span>${it('settings', 'settings')}</nav>`));
+    f.append(page);
+    f.append(make('<div class="safe"></div>'));
+    lift(f);
+  }
+
+  for (const f of document.querySelectorAll('.tv:not([data-frame="computer"])')) {
     const view = f.dataset.view || 'home';
     if (f.dataset.rail !== 'none') {
       const count = f.dataset.count === '0' ? '' : `<span class="count">${f.dataset.count || 2}</span>`;

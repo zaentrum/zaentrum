@@ -26,7 +26,8 @@
   .computer .ph { position: absolute; left: 48px; right: 128px; top: 88px; bottom: 32px; }
   .phone .ph { position: absolute; left: 16px; right: 16px; top: 16px; bottom: 16px; }
   .phone.side .ph { left: 24px; right: 24px; }
-  .tv .ph { position: absolute; left: 0; right: 48px; top: 0; bottom: 0; }
+  /* on a TV, inside the safe area: 48 on the right and 27 at the bottom, under the bar and beside the rail */
+  .tv .ph { position: absolute; left: 24px; right: 48px; top: 24px; bottom: 27px; }
   /* the avatar's menu, as the design system's top bar draws its user menu: one sheet under the
      avatar, its right edge on the avatar's. The design system has this menu since 0.5.0 (UserMenu:
      the header, the items, and sign out under a rule); this drawing was made before it and still
@@ -40,14 +41,6 @@
                    border: 1px solid var(--border-2); border-bottom: 0; }
   .usermenu .nc-actionmenu { position: relative; box-shadow: none; }
   .usermenu .nc-actionmenu + .nc-actionmenu { margin-top: -1px; }
-  .tv .railopen { position: absolute; left: 0; top: 0; bottom: 0; width: 248px; z-index: 12; background: var(--bg-2); border-right: 1px solid var(--border);
-                  display: flex; flex-direction: column; padding: 27px 0 27px 48px; gap: 6px; }
-  .tv .railopen .it { height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 10px; color: var(--fg-muted); font: 500 14px/1 var(--ff-mono); width: 184px; }
-  .tv .railopen .it.cur { color: var(--fg); box-shadow: inset 4px 0 0 var(--cloud-blue); }
-  /* the focused row: the design system's TV focus for a row, its ring inside the edge (in place of the current view's bar) */
-  .tv .railopen .it.focus-row { color: var(--fg); box-shadow: inset 0 0 0 3px var(--focus-ring); }
-  .tv .railopen .who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 500 14px/1 var(--ff-ui); color: var(--fg); }
-  .tv .railopen .gap { flex: 1; }
 </style>
 </head>
 <body>
@@ -92,29 +85,11 @@
   </div>
 </figure>
 
-<!-- Figure 2.11 · the frame on a TV -->
+<!-- Figure 2.11 · the frame on a TV: the computer's frame at a TV's size, inside the safe area, the focus on the
+     current view in the rail -->
 <figure class="shot" id="frame-tv">
-  <div class="tv" data-view="movies" data-co-parts="avatar:1,current:2,bell:3,settings:4">
-    <div class="page"><div class="ph" data-co="5" data-co-side="right">the page</div></div>
-  </div>
-</figure>
-
-<!-- Figure 2.12 · the rail opened, on a TV -->
-<figure class="shot" id="frame-rail-tv">
-  <div class="tv" data-view="none" data-rail="none">
-    <div class="page"><div class="ph">the page</div></div>
-    <nav class="railopen">
-      <div class="who"><span class="av">au</span>Alex Urban</div>
-      <span class="it"><i data-i="search"></i>search</span>
-      <span class="it"><i data-i="house"></i>home</span>
-      <span class="it cur focus-row" data-co="1"><i data-i="film"></i>movies</span>
-      <span class="it"><i data-i="tv"></i>shows</span>
-      <span class="it"><i data-i="bookmark"></i>watchlist</span>
-      <span class="it"><i data-i="zap"></i>zap</span>
-      <span class="gap"></span>
-      <span class="it"><i data-i="bell"></i>notifications</span>
-      <span class="it" data-co="2"><i data-i="settings"></i>settings</span>
-    </nav>
+  <div class="tv" data-frame="computer" data-view="movies" data-focus="movies" data-co-parts="logo:1:top,views:2,current:3,settings:4,search:5:top,bell:6:top,avatar:7:top">
+    <div class="ph" data-co="8" data-co-side="right">the page</div>
   </div>
 </figure>
 

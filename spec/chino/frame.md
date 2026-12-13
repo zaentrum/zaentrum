@@ -7,7 +7,7 @@ approved is built, one change at a time; anything no change names stays as it
 is deployed.
 
 The chapter covers the frame around every chino screen: the rail and the top
-bar on a computer, the top bar and the tabs on a phone, the TV's rail, and the
+bar on a computer and on a TV, the top bar and the tabs on a phone, and the
 avatar's menu. The screens in the chapters after this one are drawn inside it.
 A few screens leave it out to give the picture the whole screen: the player
 ([chapter 11](./playback.md)), and zap in the phone app and on a TV
@@ -22,9 +22,16 @@ for them, and who is signed in. It looks and works the same everywhere, so
 people learn it once. Its top bar follows the design system's
 [top bar](https://nalet.github.io/design-system/patterns/top-bar/). Its views
 are chino's own, and icons on every screen, as the apps have them today: a rail
-down the left edge on a computer, tabs at the foot of a phone held upright and
-a rail when it's held sideways, and on a TV a rail that also shows their names
-once the focus moves into it.
+down the left edge on a computer and on a TV, tabs at the foot of a phone held
+upright and a rail when it's held sideways.
+
+The product has one design of its own on every device, and one frame wherever
+the screen has room for it: a computer, a tablet and a TV have the same frame,
+and only a phone, which has no room for the rail and the full bar beside the
+page, has a frame of its own. A change to the frame is measured against this:
+it changes the frame on every device that has it, or it says why one device
+needs something the others don't. The frame the portal's apps have is another
+matter and no model for chino's.
 
 Since 0.5.0 the design system has these parts as components of its own: the
 top bar with its user menu and its avatar, the rail and the tab bar
@@ -323,8 +330,9 @@ so a reload, a link or the browser's back brings the person back to it, as the
 design system's app navigation has it.
 
 This frame is for a computer and a tablet, a screen or a window 600 dp or more
-on its short side. One smaller than that, a phone held either way, has the
-phone's frame of section 2.4. In a narrower window the search field gets
+on its short side, and for a TV, at a TV's size (section 2.5). A screen
+smaller than that, a phone held either way, has the phone's frame of section
+2.4. In a narrower window the search field gets
 narrower, and in a wide one it grows to 576 px at most; in a window too low for
 the whole rail, the views scroll in their column, with the current one
 scrolled into view, and settings stays at the foot. All three are as the web
@@ -446,41 +454,60 @@ upright again, they go back.
 
 ## 2.5 The frame on a TV
 
-A TV has no top bar. Figure 2.11 shows the rail on the left, which holds what a
-computer has in its bar and its rail, one under the other.
+A TV has the computer's frame (section 2.3): the rail of views down the left
+edge, with settings at its foot, and the top bar with the search field, the
+bell and the avatar. Figure 2.11 shows it at a TV's size, with movies as the
+current view and the focus moved into the rail. The numbers 1 to 7 are those of
+figure 2.6; what a TV adds is the focus, the safe area and what the avatar
+opens.
 
 ![Figure 2.11: The frame on a TV, at 960 × 540 dp](./img/frame-tv.png)
 
 Figure 2.11: The frame on a TV, at 960 × 540 dp.
 
-1. **The avatar**, at the top. It opens who's watching, to switch to another
-   account on this TV ([chapter 3](./start.md)).
-2. **The views**, under the search: home, movies, shows, watchlist and zap.
-   When the focus is on the page, the current view keeps a blue bar on its
-   left, so the person always knows where they came from.
-3. **The bell**, at the foot. Its count works as on a computer.
-4. **settings**, the last item, at the rail's foot as on a computer. On a TV
-   it is the only way to settings, because the avatar opens who's watching
-   there.
-5. **The page**, right of the rail. Everything that matters on it stays inside
-   the TV's safe area, the dashed outline: 48 dp from the left and right edges
-   and 27 dp from the top and bottom, as the design system's
-   [TV focus](https://nalet.github.io/design-system/patterns/tv-focus/) sets
-   out. Artwork may run to the edge.
+1. **The mark**, “>c”, in the bar's first cell, over the rail, as on a
+   computer. It takes no focus on a TV: home is the first item under it.
+2. **The rail**, 80 dp wide: home, movies, shows, watchlist and zap, as icons
+   alone, each in a 48 dp square, as on a computer. It never opens and shows
+   no names; a view's name, lowercase, is what a screen reader says.
+3. **The current view and the focus.** The current view is marked as on a
+   computer: its icon blue on a lighter square, with a blue bar on the
+   square's left edge, so the person knows where they are while the focus is
+   on the page. Left from the page's first column moves the focus into the
+   rail, onto the current view; up and down move between the items, OK opens
+   one, and right, or back, puts the focus back on the page where it was. The
+   focused item has the design system's
+   [TV focus](https://nalet.github.io/design-system/patterns/tv-focus/): the
+   ring outside it, and 5 % growth.
+4. **settings**, a gear, at the rail's foot, as on a computer. On a TV it is
+   the way to settings, because the avatar opens who's watching there.
+5. **The search field**, at the start of the bar, with the placeholder
+   “search movies, shows and people…”. Up from the page's first row moves the
+   focus into the bar. OK on the field opens search, with the TV's keyboard
+   in the page ([chapter 9](./search.md)); while it shows, no view in the rail
+   is current.
+6. **The bell**, with its count as on a computer. On a TV it opens a screen of
+   its own ([chapter 15](./notifications.md)).
+7. **The avatar**, a square with the person's initials, as on a computer
+   ([chapter 3](./start.md)). On a TV it opens who's watching, to switch to
+   another account on this TV, and a screen reader names it by the account's
+   name, “Alex Urban” (2.C9).
+8. **The page**, right of the rail and under the bar. Everything that matters
+   stays inside the TV's safe area, the dashed outline: 48 dp from the left and
+   right edges and 27 dp from the top and bottom, as the design system's TV
+   focus sets out. The items of the rail and of the bar keep inside it too: the
+   bar, 64 dp high, starts at the safe area's top edge and the rail at its left
+   edge, and only their backgrounds run to the screen's edges. Artwork may run
+   to the edge as well.
 
-Moving the focus into the rail opens it, with the names beside the icons, as
-figure 2.12 shows.
-
-![Figure 2.12: The rail opened, on a TV](./img/frame-rail-tv.png)
-
-Figure 2.12: The rail opened, on a TV.
-
-1. **The focused item** has the design system's TV focus for a row: the ring
-   inside its edge, the lighter focused surface, and 2 % growth. Up and down
-   move between the items, and OK opens one. Right, or Back, closes the rail
-   and puts the focus back on the page.
-2. **The items** keep their order: search, the five views, then notifications
-   and settings at the foot. The avatar sits at the top with the person's name.
+The TV has no pointer, so nothing in the frame has a tooltip, and left and
+right move between the bar's search field, the bell and the avatar. Every
+screen but the player and zap keeps the frame (2.C5). Both TV apps have this
+frame today (sections 2.2.3 and 2.2.4). Where they differ from this section,
+it is a change: the safe area is 2.C8, the rest 2.C17. The TV figures of the
+chapters after this one were drawn for 2.C7, before it was withdrawn, and still
+draw its one rail, with the avatar, the search and the bell in it and no top
+bar; around their pages, the frame is the one of this section.
 
 ## 2.6 Words, screen readers and text size
 
@@ -567,9 +594,9 @@ changed chapter's screens with the screen reader before the change is verified
   is cut off. A Samsung TV gives an app no text size to follow.
 - **Motion follows the device.** Where the device asks for less motion,
   nothing moves on its way: a change shows its end state at once. That holds
-  for the hero's change of title ([chapter 4](./home.md)), a menu, a panel and
-  the TV's rail opening, the growth of a focused card, and zap's change of
-  card ([chapter 10](./zap.md)). A film that plays is not motion in this
+  for the hero's change of title ([chapter 4](./home.md)), a menu, a panel,
+  the growth of a focused card, and zap's change of card
+  ([chapter 10](./zap.md)). A film that plays is not motion in this
   sense.
 - **Subtitles take the look set on the device**, as
   [chapter 12](./subtitles.md) sets out.
@@ -595,8 +622,8 @@ words to [chapter 9](./search.md), the avatar's look to
 | 2.C4 | The phone's frame held sideways | Web, Phone app | by the width: the web from 768 px wide has the computer's frame, its views scrolling in their column on a phone held sideways (figure 2.3); the phone app from 600 dp wide, measured on the window, has an 80 dp rail with the logo, the tabs' icons and settings at its foot, under the upright bar | by the short side: a screen or a window less than 600 dp on its short side has the phone's frame held either way, sideways the tabs as a 80 dp rail at the left, icons alone, and the bar 48 dp high (figure 2.10); 600 dp and more, the computer's frame (section 2.3) | approved |
 | 2.C5 | Every screen in the frame, but the player and zap | Web, Phone app, Android TV, Samsung TV | Web: a title's page, a person's page and the account page without the frame. Phone app: every screen opened from a tab covers the frame, tabs included, with its own top; zap keeps the top bar and the tabs. Android TV, Samsung TV: a title's page has no rail and no bar | every screen inside the frame except the player, and except zap in the phone app and on a TV; on a phone, a screen opened from a view has a back arrow and its name in place of the bar, and the tabs stay (section 2.4.1). This change builds the frame's part and the account page; the screens with a change of their own follow it: a title's page 6.C1, a person's page 7.C1, the phone app's notifications 15.C5 and zap in the phone app 10.C1 | approved |
 | 2.C6 | Web: an address for every view | Web | only the watchlist and the search have an address of their own; a reload on movies, shows, zap or settings opens home | each view and settings with its own address, the rail's items links to them, so a reload, a link or back brings the person to it (section 2.3) | built |
-| 2.C7 | The TV's rail holds the frame, and opens | Android TV, Samsung TV | a rail of icons alone, with the logo at its top, the five views and settings at its foot, which never opens, and a top bar with the search field, the bell and the avatar; shows named “Series” for a screen reader. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move to the nearest item, and the avatar opens settings | figures 2.11 and 2.12: one rail and no top bar, with the avatar at its top, then search, home, movies, shows, watchlist and zap, the bell and settings at its foot; moving the focus into it opens it with the names, the focused row filled in the focus colour with the ring inside, 2 % larger; up and down move, OK opens, right or back closes it; the current view keeps a blue bar; the avatar opens who's watching (3.C11) | approved |
-| 2.C8 | The TV keeps to the safe area | Android TV, Samsung TV | the rail starts at the screen's left edge and the bar at its top; Android TV keeps the safe area only in the player and zap, the Samsung TV nowhere | everything that matters inside the safe area, 48 dp from the left and right edges and 27 dp from the top and bottom (figure 2.11, part 5) | approved |
+| 2.C7 | The TV's rail holds the frame, and opens | Android TV, Samsung TV | a rail of icons alone, with the logo at its top, the five views and settings at its foot, which never opens, and a top bar with the search field, the bell and the avatar; shows named “Series” for a screen reader. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move to the nearest item, and the avatar opens settings | withdrawn on 13 December 2026: a TV has the computer's frame (section 2.5, figure 2.11), the rail of views with settings at its foot, icons alone, which never opens, and the top bar with the search field, the bell and the avatar. The product has one design of its own on every device, and one frame wherever the screen has room for it (section 2.1). Built on Android TV, this change made the product look different on a TV than on the web and the phone; that build is taken back. The Samsung TV app never had it. What the TV apps still do otherwise is 2.C8 and 2.C17 | withdrawn |
+| 2.C8 | The TV keeps to the safe area | Android TV, Samsung TV | the rail starts at the screen's left edge and the bar at its top; Android TV keeps the safe area only in the player and zap, the Samsung TV nowhere | everything that matters inside the safe area, 48 dp from the left and right edges and 27 dp from the top and bottom, the items of the rail and of the bar too: the bar starts at the safe area's top edge and the rail at its left edge, and only their backgrounds, and artwork, run to the screen's edges (figure 2.11, part 8) | approved |
 | 2.C9 | The avatar's name for a screen reader | Web, Phone app, Android TV, Samsung TV | Web: the button “Account”, the initials inside it named by the account's name. Phone app, Android TV: no name of its own. Samsung TV: the account's name | “Alex Urban, user menu” on a computer and a phone; on a TV the account's name, “Alex Urban” (section 2.8) | approved |
 | 2.C10 | help in the avatar's menu | Web, Phone app | no help | Recommended: help between settings and sign out, as the design system's top bar has it, once there is a guide for the people watching; until then none, so the menu never offers something with nothing behind it | approved |
 | 2.C11 | The apps take the design system's components | Web, Phone app, Android TV, Samsung TV | Web: its own controls, built by hand on Tailwind, with the design system's colours and faces copied into its Tailwind setup. Phone app, Android TV, Samsung TV: their own controls in the design system's colours | Web: the package `@nalet/design-system` 0.5.0, its stylesheet and its components for every part the table in [section 1.5](./README.md) lists: the version its figures are drawn on. The web is a page of its own, opened in a tab of its own and hosted in no shell, so it shares no copy with the portal and need not be on the portal's version ([the home page](../portal/home.md), H.C21); it takes a newer one with a change of its own, its figures drawn again. Phone app, Android TV, Samsung TV: those parts drawn as the package draws them, in its sizes and states. The frame of this chapter stays chino's own; the top bar, the rail and the tab bar the package has since 0.5.0 are not taken with this change (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
@@ -604,7 +631,8 @@ words to [chapter 9](./search.md), the avatar's look to
 | 2.C13 | Every text from the message catalogue | Web, Phone app, Android TV, Samsung TV | no app has a message catalogue, and each is in English whatever the device's language: Web about 350 texts typed into its screens and its library's constants; Phone app about 370 typed into its code and one string resource, its Android build keeping English resources alone; Android TV 24 string resources and about 275 texts typed; Samsung TV about 240 typed; each app makes its plurals by hand and has its own English lists of months and of language names | section 2.6.1 and [ADR-0023](../../docs/adr/0023-languages-and-accessibility.md), parts 1, 2 and 5: every text the app shows or a screen reader says comes from the message catalogue by its key, in the generated file `scripts/words.py export` writes into the repository (Web, Samsung TV: `src/words/`, compiled by the build; Android TV: `res/values/strings.xml` and one for each language; Phone app: `composeResources/values/strings.xml` and one for each language, for Android and iOS, the languages named in the iOS app's property list, and the Android build's resource filter naming the shipped languages instead of English alone); plurals by the language's rule, numbers and dates by the platform's formats in the app's language, a language and a country by the device's name for it; the web's and the Samsung TV's page says its language in `lang`; a test in the repository fails on a text typed into a screen's code. The texts move as they are: a chapter's change brings its new words. Built once the message catalogue and its check are in this repository | approved |
 | 2.C14 | Every screen works with the device's screen reader, and on the web with a keyboard | Web, Phone app, Android TV, Samsung TV | no app was tried with a screen reader. Web: a poster card opens its title by pointer alone, as it is neither a link nor a button; the search field has no name but its placeholder; the window's title is “chino” on every screen; the report dialog is no dialog to a screen reader and keeps no focus. Phone app: the avatar has no name; nothing was looked at on iOS. Android TV: the avatar has no name. Samsung TV: the app keeps its own focus as a mark on the page, gives no control the browser's focus and draws its controls as plain blocks, so the TV's voice guide has nothing to follow | section 2.6.2 and ADR-0023, parts 6 and 7: on every screen and in every state each control has a name, a kind and a state, the order of focus is the order of reading, what changes away from the focus is said, and every action can be done with TalkBack (Phone app, Android TV), VoiceOver (Phone app on iOS), the voice guide (Samsung TV) and, on the Web, a screen reader in the browser and a keyboard alone: **skip to content** as the Tab key's first stop, a link or a button for whatever opens something, Esc closing the layer on top with the focus back where it was, and a window's title that names the screen, “movies · chino”. Samsung TV: the control with the app's focus also has the browser's focus, a kind and its name. Each repository gets the program's check: Web, Samsung TV the accessibility checker and the keys on every page and state; Phone app, Android TV a test of every screen's names, kinds and states. A changed chapter's screens are walked with the screen reader before the change is verified. The single names stay with their changes (2.C2, 2.C9, 9.C14, 11.C18) | approved |
 | 2.C15 | Text follows the device's text size, and motion the device's setting | Web, Phone app, Android TV, Samsung TV | no app was tried at a larger text size. Web: its sizes follow the browser's text size and zoom; less motion is honoured by the hero, the picture's layers, the subtitle line and one menu, and by nothing else. Phone app: its sizes follow the phone's text size, in boxes of a fixed height in places; its code reads no setting for less motion. Android TV: its sizes follow the TV's text scale; its code reads no setting for less motion. Samsung TV: a fixed size, and no setting read | section 2.6.3 and ADR-0023, part 6: at a text size of 200 % (Web: the browser's zoom, down to a window 320 px wide; Phone app, Android TV: the device's setting) every text is whole and every control can be used: a line wraps, its row grows, nothing overlaps or is cut off; where the device asks for less motion nothing moves on its way, and a change shows its end state at once (Web, Samsung TV: the browser engine's setting, where it has one; Phone app, Android TV: the system's). A Samsung TV has no text size to follow | approved |
-| 2.C16 | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | the account's name written beside the avatar in the top bar, in no other app; the bell and the avatar right after the search field, in the middle of the bar | the avatar alone, the bell before it, at the bar's right end, as on the web and on Android TV; the account's name is what a screen reader says of it (section 2.8); it holds until 2.C7 moves the avatar into the rail | built |
+| 2.C16 | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | the account's name written beside the avatar in the top bar, in no other app; the bell and the avatar right after the search field, in the middle of the bar | the avatar alone, the bell before it, at the bar's right end, as on the web and on Android TV; the account's name is what a screen reader says of it (section 2.8); it stays there, as section 2.5 has it | built |
+| 2.C17 | The TV's rail and bar as the computer's | Android TV, Samsung TV | the computer's frame, with the logo at the top of the rail; the current view's icon blue on a lighter square, so it shows by colour alone; a screen reader names the rail's items “Home”, “Movies”, “Series” for shows, “Watchlist”, “Zap” and “Settings”. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move the focus to the nearest item in their direction, and nothing remembers where it was; a focused item has the blue ring outside it and doesn't grow | section 2.5 and figure 2.11: the mark “>c”, drawn with the design system's chevron, in the bar's first cell over the rail, as on a computer, taking no focus; the current view marked as on a computer, its icon blue on a lighter square with a blue bar on the square's left edge; the rail's items named “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, as on a computer; left from the page's first column onto the current view, up and down between the items, OK opens one, right or back to the page where the focus was, up from the page's first row into the bar; the focused item with the design system's TV focus, the ring outside it and 5 % growth. Stays as deployed: the rail of icons alone, which never opens, settings at its foot, and the top bar with the search field, the bell and the avatar. The safe area is 2.C8, who's watching from the avatar on the Samsung TV 3.C11, the avatar's name 2.C9 | proposed |
 
 ## 2.8 Words
 
@@ -616,12 +644,12 @@ words to [chapter 9](./search.md), the avatar's look to
 | The computer's rail, for screen readers | views |
 | The phone's tabs, as a screen reader names them (on screen, icons alone) | home · movies · shows · watchlist · downloads |
 | The web's tabs on a phone, as a screen reader names them | home · movies · shows · watchlist · zap |
-| The search's placeholder on a computer | search movies, shows and people… ([chapter 9](./search.md), as the design system's top bar words a search) |
+| The search's placeholder on a computer and a TV | search movies, shows and people… ([chapter 9](./search.md), as the design system's top bar words a search) |
 | The search on a phone | the icon, named “search” for screen readers; the field it opens says “search…” ([chapter 9](./search.md)) |
 | The bell, for screen readers | notifications, 2 unread |
 | The avatar, for screen readers | Alex Urban, user menu |
 | The avatar on a TV, for screen readers | Alex Urban |
 | The avatar's menu | account · settings · sign out |
-| The TV's rail | search · home · movies · shows · watchlist · zap · notifications · settings |
+| The TV's rail: each item's name for screen readers (on screen, icons alone) | home · movies · shows · watchlist · zap · settings |
 | The Tab key's first stop on the web | skip to content |
 | The window's title on the web | the screen's name, then the product's: “home · chino”, “movies · chino”, “Sintel · chino” |

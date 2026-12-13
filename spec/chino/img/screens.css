@@ -224,7 +224,29 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .phone.side > .siderail span { height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font: 500 10px/1 var(--ff-mono); color: var(--fg-dim); }
 .phone.side > .siderail .on { color: var(--cloud-blue); box-shadow: inset 2px 0 0 var(--cloud-blue); }
 
-/* the TV's rail */
+/* the TV's frame: the computer's, at a TV's size (chapter 2, section 2.5). The bar, 64 dp high, sits under the
+   safe area's top edge and the rail, 80 dp wide, right of its left edge; their backgrounds run to the screen's
+   edges, and what is in them keeps inside the safe area, 48 dp from the left and right and 27 dp from the top
+   and bottom */
+.tv.railed { display: grid; grid-template-columns: 128px minmax(0, 1fr); grid-template-rows: 91px minmax(0, 1fr); }
+.tv.railed > .tb { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 24px; padding: 27px 48px 0 0;
+                   background: var(--bg-2); border-bottom: 1px solid var(--border); position: relative; z-index: 10; }
+.tv.railed > .tb .mark { width: 128px; align-self: stretch; margin-top: -27px; padding: 27px 0 0 48px; flex: none; display: flex;
+                         align-items: center; justify-content: center; gap: 1px; border-right: 1px solid var(--border);
+                         font: 700 20px/1 var(--ff-mono); color: var(--fg-2); }
+.tv.railed > .tb .mark svg { width: 16px; height: 16px; }
+.tv.railed > .tb .mark .logo { font: inherit; color: inherit; gap: 1px; }
+.tv.railed > .tb .search-field { width: 480px; }
+.tv.railed > .tb .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.tv.railed > .crail { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0 35px 48px;
+                      background: var(--bg-2); border-right: 1px solid var(--border); position: relative; z-index: 9; }
+.tv.railed > .crail .it { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); }
+.tv.railed > .crail .it svg.i { width: 24px; height: 24px; }
+.tv.railed > .crail .it.on { color: var(--cloud-blue); background: var(--surface-2); box-shadow: inset 2px 0 0 var(--cloud-blue); }
+.tv.railed > .crail .gap { flex: 1; }
+.tv.railed > .tpage { grid-column: 2; grid-row: 2; min-width: 0; position: relative; overflow: hidden; }
+
+/* the TV's rail of the withdrawn 2.C7, which the other chapters' TV drawings still use */
 .tv > .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 104px; background: rgba(11,15,25,.9); z-index: 10;
               display: flex; flex-direction: column; align-items: flex-start; padding: 27px 0 27px 48px; gap: 6px; }
 .tv > .rail .it { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--fg-muted); position: relative; }

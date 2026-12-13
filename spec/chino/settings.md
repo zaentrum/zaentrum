@@ -810,7 +810,7 @@ Figure 16.16: The account, on a TV, at 960 × 540 dp.
    title page. On a TV, a title leaves the history on its title page, where its
    watched mark is ([chapter 6](./title-actions.md)).
 
-On a TV, the avatar at the top of the rail opens who's watching
+On a TV, the avatar in the top bar opens who's watching
 ([chapter 2](./frame.md)), so the page has no switch account.
 
 ### 16.5.5 Sign out, remove account and change server
