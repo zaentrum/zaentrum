@@ -1,6 +1,10 @@
 {
-  "channels": { "stable": "v0.6.6", "edge": "latest" },
+  "channels": { "stable": "v0.6.7", "edge": "latest" },
   "versions": {
+    "v0.6.7": {
+      "released": "2026-12-13",
+      "notes": "Zaentrum v0.6.7: every image, the operator, its install, the appliance and the zae CLI, tagged together. https://github.com/zaentrum/zaentrum/releases/tag/v0.6.7"
+    },
     "v0.6.6": {
       "released": "2026-12-11",
       "notes": "Zaentrum v0.6.6: every image, the operator, its install, the appliance and the zae CLI, tagged together. https://github.com/zaentrum/zaentrum/releases/tag/v0.6.6"
