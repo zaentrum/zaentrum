@@ -1,6 +1,6 @@
 # ADR-0019: Mail is the platform's one way out; portal-api sends it, and five alerts reach the admins in the bell and by mail
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it · amended by [ADR-0027](./0027-automations-between-the-steps.md) (a sixth alert, an automation's run that failed or a campaign that stopped before its end, whose fact comes from the run log) · Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it · amended by [ADR-0027](./0027-automations-between-the-steps.md) (decided, not built: a sixth alert, an automation's run that failed or a campaign that stopped before its end, whose fact comes from the run log) · Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
 
 ## Context
 
