@@ -191,7 +191,7 @@ to render the chart.
 
 | Decision records | Accepted | Proposed |
 |---|---|---|
-| 27 | 24 | 3 |
+| 27 | 25 | 2 |
 <!-- end: state -->
 
 ## What the model finds
@@ -226,6 +226,7 @@ a change to the code, to a decision, or to the model.
 | decided, not built | `zaentrum-operator`, `portal-api`, `zaentrum-portal`, `zae`, `postgres` | ADR-0020 is accepted, and nothing serves move-platform and back-up-library, which it governs | — |
 | decided, not built | `katalog-manager`, `katalog-api`, `chino-api`, `zaentrum-operator`, `zae`, `katalog-manager-ui` | ADR-0021 is accepted, and nothing serves keep-several-libraries and add-library-folder and scan-by-itself and read-local-metadata and curate-collections and see-collections and export-title and enrich-without-own-key, which it governs | — |
 | decided, not built | `portal-api`, `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `sample-addon` | ADR-0026 is accepted, and nothing serves declare-app-contributions and check-contribution-pass and see-addon-search-group and see-addon-title-sections and open-addon-page and act-on-addon-content and open-notification-page and see-what-server-adds and see-addon-home-row and see-addon-suggestions, which it governs | — |
+| decided, not built | `katalog-manager`, `portal-api`, `zaentrum-operator`, `zae`, `analyzer`, `transcoder`, `packager`, `kafka`, `katalog-ingest`, `sample-addon` | ADR-0027 is accepted, and nothing serves import-people-and-history, which it governs | — |
 <!-- end: findings -->
 
 ## What the architecture cannot do yet

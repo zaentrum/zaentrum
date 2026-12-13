@@ -1,6 +1,6 @@
 # ADR-0027: What happens between the platform's steps is an automation on the installation: steps publish what they did, automations call the actions services declare, and every decision point keeps a built-in default; taking over a library, re-encoding and retiring ship as automations
 
-**Status:** Proposed · 2026-12-13. Rests on [ADR-0005](./0005-kafka-event-bus-and-schema-contracts.md) (events), [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md) (declared commands) and [ADR-0026](./0026-addons-extend-the-viewer-apps.md) (approval by the manifest); extends the seams of [ADR-0001](./0001-neutral-core-and-addon-seams.md) by one, the import adapter. Nothing of it is built.
+**Status:** Accepted · 2026-12-13, by the owner, with three changes to the proposal: script steps from the first version (point 8), a step that asks a model through an adapter (point 9), and the platform's own runner as the product's only engine, with every part of the automations open source (point 10). Rests on [ADR-0005](./0005-kafka-event-bus-and-schema-contracts.md) (events), [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md) (declared commands) and [ADR-0026](./0026-addons-extend-the-viewer-apps.md) (approval by the manifest); extends the seams of [ADR-0001](./0001-neutral-core-and-addon-seams.md) by one, the import adapter. Nothing of it is built.
 
 ## Context
 
