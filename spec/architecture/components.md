@@ -31,7 +31,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `zaentrum-portal` | the portal: its launchpad, its settings and the consoles of addons | web | runs | [zaentrum-portal](https://github.com/zaentrum/zaentrum-portal) | `zaentrum-portal` | 43 | 9 | ADR-0001, ADR-0010, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020 |
-| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 52 | 51 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026 |
+| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 52 | 51 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026, ADR-0027 |
 | `katalog-manager-ui` | the catalog console | web | runs | [katalog-manager-ui](https://github.com/zaentrum/katalog-manager-ui) | `katalog-manager-ui`, `katalog-manage-ui` | 22 | 4 | ADR-0023, ADR-0016, ADR-0021 |
 
 - `portal-api`: Built from the portal's repository, its server/, as an image of its own
@@ -54,8 +54,8 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `katalog-api` | the catalog's read side | service | runs | [katalog-api](https://github.com/zaentrum/katalog-api) | `katalog-api` | 33 | 8 | ADR-0003, ADR-0012, ADR-0021 |
-| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 39 | 83 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025 |
-| `katalog-ingest` | the ingest scheduler | worker | runs | [katalog-ingest](https://github.com/zaentrum/katalog-ingest) | `katalog-ingest` | 2 | 3 | — |
+| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 39 | 83 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025, ADR-0027 |
+| `katalog-ingest` | the ingest scheduler | worker | runs | [katalog-ingest](https://github.com/zaentrum/katalog-ingest) | `katalog-ingest` | 2 | 3 | ADR-0027 |
 
 - `katalog-manager`: Runs as katalog-manager-api, the name of the service it replaced
 - `katalog-ingest`: With features.pipeline. A scaffold: its tick, its two clients and its producer are stubs, so it reads, writes and publishes nothing
@@ -64,9 +64,9 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `analyzer` | analysis: intro and credits, chapters, the picture area | worker | runs | [analyzer](https://github.com/zaentrum/analyzer) | `analyzer` | 1 | 27 | ADR-0005 |
-| `transcoder` | the transcode to the package's rules | worker | runs | [transcoder](https://github.com/zaentrum/transcoder) | `transcoder` | 1 | 22 | ADR-0002, ADR-0005, ADR-0015, ADR-0017 |
-| `packager` | HLS and CMAF packaging | worker | runs | [packager](https://github.com/zaentrum/packager) | `packager` | 1 | 21 | ADR-0002, ADR-0005, ADR-0015 |
+| `analyzer` | analysis: intro and credits, chapters, the picture area | worker | runs | [analyzer](https://github.com/zaentrum/analyzer) | `analyzer` | 1 | 27 | ADR-0005, ADR-0027 |
+| `transcoder` | the transcode to the package's rules | worker | runs | [transcoder](https://github.com/zaentrum/transcoder) | `transcoder` | 1 | 22 | ADR-0002, ADR-0005, ADR-0015, ADR-0017, ADR-0027 |
+| `packager` | HLS and CMAF packaging | worker | runs | [packager](https://github.com/zaentrum/packager) | `packager` | 1 | 21 | ADR-0002, ADR-0005, ADR-0015, ADR-0027 |
 | `subtitler` | subtitles where a title has none | worker | idle | [subtitler](https://github.com/zaentrum/subtitler) | — | — | 6 | ADR-0014 |
 
 - `analyzer`: With features.pipeline
@@ -80,7 +80,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 |---|---|---|---|---|---|---|---|---|
 | `postgres` | the bundled database server: chino, katalog, keycloak, portal | database | runs | — | `postgres`, `zaentrum-backup`, `postgres-data`, `backups`, `postgres-restore`, `postgres-migrate` | — | — | ADR-0003, ADR-0020 |
 | `valkey` | the bundled cache | cache | runs | — | `valkey` | — | — | — |
-| `kafka` | the bundled event broker | broker | runs | — | `kafka` | — | — | ADR-0001, ADR-0005 |
+| `kafka` | the bundled event broker | broker | runs | — | `kafka` | — | — | ADR-0001, ADR-0005, ADR-0027 |
 | `keycloak` | the bundled identity provider, and the job that sets up its realm | identity | runs | — | `keycloak`, `zaentrum-realm` | — | — | ADR-0007, ADR-0008, ADR-0023, ADR-0016, ADR-0018, ADR-0019 |
 | `media` | the media volume: originals and packages | volume | runs | — | `media` | — | — | ADR-0002, ADR-0015 |
 
@@ -93,8 +93,8 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `zaentrum-operator` | the operator: the Zaentrum resource, the platform chart, addons | operator | runs | [zaentrum-operator](https://github.com/zaentrum/zaentrum-operator) | `zaentrum-measure-media`, `zaentrum-measure-backups`, `zaentrum-measure-kafka` | 28 | 76 | ADR-0006, ADR-0007, ADR-0008, ADR-0009, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0019, ADR-0020, ADR-0021, ADR-0025 |
-| `zae` | the zae CLI; the platform's self-test runs it | cli | ships | [zae](https://github.com/zaentrum/zae) | `zaentrum-verify` | 25 | 9 | ADR-0006, ADR-0011, ADR-0016, ADR-0017, ADR-0020, ADR-0021, ADR-0025 |
+| `zaentrum-operator` | the operator: the Zaentrum resource, the platform chart, addons | operator | runs | [zaentrum-operator](https://github.com/zaentrum/zaentrum-operator) | `zaentrum-measure-media`, `zaentrum-measure-backups`, `zaentrum-measure-kafka` | 28 | 76 | ADR-0006, ADR-0007, ADR-0008, ADR-0009, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0019, ADR-0020, ADR-0021, ADR-0025, ADR-0027 |
+| `zae` | the zae CLI; the platform's self-test runs it | cli | ships | [zae](https://github.com/zaentrum/zae) | `zaentrum-verify` | 25 | 9 | ADR-0006, ADR-0011, ADR-0016, ADR-0017, ADR-0020, ADR-0021, ADR-0025, ADR-0027 |
 | `appliance` | the one-container install: a cluster of its own, the operator and a resource | appliance | ships | — | — | — | — | ADR-0006, ADR-0008, ADR-0016, ADR-0017 |
 
 - `zaentrum-operator`: Installed on its own, it runs what the chart holds
@@ -139,7 +139,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `zaentrum-site` | the site: the product page, the docs and the specification | docs | beside | [zaentrum.github.io](https://github.com/zaentrum/zaentrum.github.io) | — | — | — | — |
 | `shared-files` | the files every repository shares: the security policy and the guide to contributing | docs | beside | [.github](https://github.com/zaentrum/.github) | — | 3 | — | — |
 | `schemas` | the event contracts | contracts | beside | [schemas](https://github.com/zaentrum/schemas) | — | — | — | ADR-0005 |
-| `sample-addon` | the reference addon | addon | beside | [sample-addon](https://github.com/zaentrum/sample-addon) | — | — | — | ADR-0001, ADR-0026 |
+| `sample-addon` | the reference addon | addon | beside | [sample-addon](https://github.com/zaentrum/sample-addon) | — | — | — | ADR-0001, ADR-0026, ADR-0027 |
 
 - `schemas`: Records of an earlier design: the item events are JSON today (ADR-0005)
 
