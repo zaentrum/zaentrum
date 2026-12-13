@@ -64,7 +64,10 @@ flowchart LR
    - A script that throws, runs over its limit or returns what was not declared has not answered, and point 5's rule decides what follows.
 
    Starlark, because the language is built for this: its execution cannot reach the file system, the network or the clock, the same code with the same input gives the same result, a run can be held to a number of steps and stopped, and it reads as Python, which most admins who write a script already know. Its implementation in Go embeds in the runner.
-9. **The platform ships a small runner, and the contract names no engine.** The runner reads the facts, keeps the runs and their waits, calls declared actions and answers decision points. The change that builds it decides which service holds it: portal-api already reads the bus, the platform's status and the descriptors, and approves by hash. An outside flow engine may run automations on an installation through the same facts, actions and identity, as one more client of the contract. The product depends on none.
+9. **The platform builds and ships its own runner, and the product has no other engine.** The runner reads the facts, keeps the runs and their waits, calls declared actions and answers decision points. The change that builds it decides which service holds it: portal-api already reads the bus, the platform's status and the descriptors, and approves by hash.
+   - The runner is the platform's own code, under the platform's licence. What it embeds is under an open-source licence the platform's licence allows; the Starlark interpreter is (BSD, three clauses). Software whose source may be read but whose use is restricted, to a kind of user or a kind of purpose, is not open source in this sense, and no part of the automations is such software.
+   - No feature of the product and no automation the platform ships needs an engine from outside, and the contract names none.
+   - The facts and the declared actions are public contracts. An installation may point a tool of its own at them, with an identity an admin gives it; that tool is the installation's, and the product neither ships it nor depends on it.
 10. **Re-encoding and retiring are product features, and their automations ship.** They replace the scripts a migration was run with.
    - **The re-encode campaign:** which titles (those the compliance check finds outside today's rules, or a list); in which order (the order that frees space first: copies before encodes, the largest first, the largest pictures last); at which pace, in which hours, and not while the library is being watched; stopped by the free-space floor; with its progress in the run log.
    - **Retiring:** which due originals go first and how many an hour; holds with their reasons; each batch a dry run, then a run of what the dry run found, through the retire job's own path and the gate; a report of what was retired, kept and why, and what it freed.
@@ -101,7 +104,8 @@ flowchart LR
 - **Production work driven from outside the installation:** scripts on a workstation, a person's lifted token, state kept in files beside a script.
 - **A deletion check in an automation**, or anywhere but the gate. An automation narrows what may be lost and never widens it.
 - **An automation that reads or writes a database**, the catalog's or another server's.
-- **A flow engine named in the product's contract**, or shipped with the product under a licence that is not open source.
+- **An engine from outside as a part of the product:** one the contract names, one a feature or a shipped automation needs, or one shipped with the product.
+- **A part of the automations under a licence that restricts use**: the runner, what it embeds and every automation the platform ships are open source.
 - **Flows for what is decided on every request.** Home's rows, the search and when a title is finished are data the server gives, the same to every app.
 - **A second orchestrator beside the runner.** The scaffold of katalog-ingest is not where this goes.
 - **Calling addresses outside the platform from the core's automations** (ADR-0019). An addon may bring an automation that does, with the addon's approval.
@@ -110,6 +114,5 @@ flowchart LR
 
 ## Not decided here
 
-- **Which flow engine, if any, runs beside the runner on a reference installation.** The runner ships with the platform; an outside engine there is that installation's own choice.
 - **A second script language**, and **a visual editor** for flows.
 - **Which decision points a release opens first**, beyond those point 5 names and the take-over's.
