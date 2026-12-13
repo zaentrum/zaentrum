@@ -1,6 +1,6 @@
 # ADR-0005: Kafka event bus and schema contracts
 
-**Status:** Accepted · recorded retrospectively (decision from 2026-05) · extended by [ADR-0012](./0012-catalog-identity-for-addons.md) (identities in the item events)
+**Status:** Accepted · recorded retrospectively (decision from 2026-05) · extended by [ADR-0012](./0012-catalog-identity-for-addons.md) (identities in the item events) · amended by [ADR-0027](./0027-automations-between-the-steps.md) (a stage no longer consumes the previous stage's event: katalog-manager sends its trigger on a topic of its own, and the item events stay facts)
 
 ## Context
 
