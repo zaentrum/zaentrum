@@ -58,7 +58,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 |---|---|---|---|---|
 | `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
-| `sign-in` | 3.C6, 3.C8, 3.C21 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
+| `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
 | `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
@@ -107,7 +107,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C17, 6.C1, 7.C1 | — | — | — |
+| `switch-view` | 2.C2, 2.C3, 2.C4, 2.C5, 2.C17, 2.C18, 6.C1, 7.C1 | — | — | — |
 | `open-view-by-address` | 2.C6, 5.C12, 8.C14 | build | — | — |
 | `go-back` | 4.C18, 5.C12, 6.C23, 8.C14 | build | — | — |
 | `see-who-is-signed-in` | 2.C1, 2.C9, 2.C16, 3.C12, 3.C13, 16.C12 | — | `chino-api GET /api/v1/me` | — |

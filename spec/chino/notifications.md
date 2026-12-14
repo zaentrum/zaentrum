@@ -302,8 +302,10 @@ Figure 15.7 shows the notifications on a TV. The parts are those of figure
 
 Figure 15.7: The notifications on a TV, at 960 × 540 dp.
 
-1. **The bell**, at the foot of the rail, with its count. OK on it opens the
-   notifications, and the rail marks them as the current view.
+1. **The bell**, with its count, sits in the top bar, as on a computer
+   ([chapter 2](./frame.md), section 2.5); the figure, drawn for the withdrawn
+   2.C7, still shows it at the rail's foot. OK on it opens the notifications,
+   and while they show no view of the rail is current (15.C7).
 2. **mark all read**, the quiet button, right of the page's heading. Up from
    the first notification reaches it.
 3. **The focus** starts on the newest notification or, back from a title, on
@@ -378,7 +380,7 @@ the banner's wording to [chapter 17](./errors.md).
 | 15.C4 | One place per notification | Phone app | a notification with a title and a link offers both, “Open Title” and “Open Link” | Recommended: the title alone, as the web and the TVs open it (section 15.6.2) | approved |
 | 15.C5 | Phone app: the screen inside the frame | Phone app | the screen covers the top bar and the tabs, and back, the heading and Mark All Read are the list's first row, scrolling away with it | figure 15.5: back and the heading in the bar, mark all read at its right, the tabs staying; held sideways, figure 15.6 | approved |
 | 15.C6 | The web on a phone: a screen of its own | Web | the panel opens across the screen under the top bar, over the page (figure 15.2), and on a phone held sideways under the bell, as on a computer (figure 15.3) | on a phone, a screen whose short side is 600 px or less, held either way: the screen of figures 15.5 and 15.6, with the web's tabs; open link in the same tab (section 15.4) | approved |
-| 15.C7 | The TV: the bell in the rail | Android TV, Samsung TV | the bell sits in a top bar, beside the avatar; on the notifications screen no item of the rail is current | the bell at the rail's foot, with its count, and notifications current in the rail while they show (figure 15.7, [chapter 2](./frame.md)) | approved |
+| 15.C7 | The TV: the bell in the bar, and no view current | Android TV, Samsung TV | the bell sits in the top bar, beside the avatar, as on a computer; on the notifications screen the 6 November code marked no item of the rail as current, and Android TV 0.1.13 marks the view it came from, home, on 14 December 2026 | the bell in the top bar, with its count, as on a computer ([chapter 2](./frame.md), section 2.5); OK on it opens the notifications, a screen of its own inside the frame, and while it shows no view of the rail is current, as while search shows. Rewritten on 14 December 2026: the target was the bell at the rail's foot, current while the notifications show, drawn for 2.C7, which is withdrawn; a TV has the computer's frame | proposed |
 | 15.C8 | Android TV: changes at once, and the screen asks as it opens | Android TV | a read, a delete or mark all read shows only once the server has made it; opening the screen asks nothing, so it shows the bell's last answer, up to about 70 seconds old | each change shows at once and is sent, and the list is read again when the server doesn't make it; the screen asks the server as it opens (section 15.6.3) | approved |
 | 15.C9 | The ages from a week on | Web, Phone app, Android TV | Web, Android TV: “Sep 12”, without a year. Phone app: “12 Sep”, without a year | “28 Oct”, with the year when it came in another year, “12 Sep 2025”, as the Samsung TV has them (section 15.6.1) | approved |
 | 15.C10 | Couldn't refresh: the banner | Web, Phone app, Android TV, Samsung TV | a refresh that fails keeps the list without a word | figure 15.9: the design system's warning banner above the list, with how old the list is and try again, never a toast, gone as soon as a refresh works (section 15.8) | approved |

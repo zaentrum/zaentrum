@@ -52,9 +52,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 504 |
-| proposed | 7 |
-| approved | 436 |
+| Numbered changes | 506 |
+| proposed | 10 |
+| approved | 435 |
 | built | 58 |
 | verified | 0 |
 | withdrawn | 3 |
@@ -80,8 +80,10 @@ Approving the change takes the recommendation.
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [2.C10](../chino/frame.md#27-changes) | help in the avatar's menu | Web, Phone app | approved |
+| [2.C18](../chino/frame.md#27-changes) | One heading and one edge on every view | Web, Phone app, Android TV, Samsung TV | proposed |
 | [3.C13](../chino/start.md#37-changes) | No picture in the avatar | Web, Phone app, Android TV | built |
 | [3.C18](../chino/start.md#37-changes) | The apps in their devices' stores (needs the owner) | Phone app, Android TV, Samsung TV | approved |
+| [3.C22](../chino/start.md#37-changes) | The server's sign-in page names the app | Web, Phone app, Operator | proposed |
 | [4.C4](../chino/home.md#47-changes) | The hero's line: year, length and genre | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C8](../chino/home.md#47-changes) | Phone app: play alone on the hero | Phone app | approved |
 | [4.C11](../chino/home.md#47-changes) | continue watching and next up: stills with the time left | Web, Phone app, Android TV, Samsung TV | approved |

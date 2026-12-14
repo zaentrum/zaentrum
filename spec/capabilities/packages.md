@@ -157,11 +157,11 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | 1 | [Groundwork in every repository](#groundwork-in-every-repository) | — | 5 | 0 | 0 | 5 | 0 |
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
-| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 12 | 1 | 7 | 4 | 0 |
+| 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 13 | 2 | 7 | 4 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
-| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
+| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 1 | 14 | 2 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 0 | 23 | 0 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
@@ -174,7 +174,7 @@ flowchart LR
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
-| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
+| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 1 | 12 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 20 | 1 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
@@ -235,6 +235,7 @@ The rail, the bar, the tabs and the avatar's menu at every size, and the apps ta
 | [2.C11](../chino/frame.md#27-changes) | The apps take the design system's components | Web, Phone app, Android TV, Samsung TV | approved |
 | [2.C16](../chino/frame.md#27-changes) | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | built |
 | [2.C17](../chino/frame.md#27-changes) | The TV's rail and bar as the computer's | Android TV, Samsung TV | proposed |
+| [2.C18](../chino/frame.md#27-changes) | One heading and one edge on every view | Web, Phone app, Android TV, Samsung TV | proposed |
 
 ## Every text from the message catalogue, in the person's language
 
@@ -301,6 +302,7 @@ Adding a server, signing in, who's watching. 3.C19 and 3.C20 wait for the accoun
 | [3.C19](../chino/start.md#37-changes) | Web: several accounts, after the code | Web | approved |
 | [3.C20](../chino/start.md#37-changes) | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | approved |
 | [3.C21](../chino/start.md#37-changes) | The phone app's sign-in returns to the app's own id | Phone app, Server, Operator, Docs | approved |
+| [3.C22](../chino/start.md#37-changes) | The server's sign-in page names the app | Web, Phone app, Operator | proposed |
 
 ## Home
 
@@ -616,7 +618,7 @@ The bell and what it holds. After: [The frame, and the design system in the apps
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
 | [15.C5](../chino/notifications.md#157-changes) | Phone app: the screen inside the frame | Phone app | approved |
 | [15.C6](../chino/notifications.md#157-changes) | The web on a phone: a screen of its own | Web | approved |
-| [15.C7](../chino/notifications.md#157-changes) | The TV: the bell in the rail | Android TV, Samsung TV | approved |
+| [15.C7](../chino/notifications.md#157-changes) | The TV: the bell in the bar, and no view current | Android TV, Samsung TV | proposed |
 | [15.C8](../chino/notifications.md#157-changes) | Android TV: changes at once, and the screen asks as it opens | Android TV | approved |
 | [15.C9](../chino/notifications.md#157-changes) | The ages from a week on | Web, Phone app, Android TV | approved |
 | [15.C10](../chino/notifications.md#157-changes) | Couldn't refresh: the banner | Web, Phone app, Android TV, Samsung TV | approved |

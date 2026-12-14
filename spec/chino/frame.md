@@ -34,6 +34,54 @@ device; what only one app has goes into a menu, not among the views, as the
 phone app's downloads go into the avatar's menu (section 2.4.1). The frame the
 portal's apps have is another matter and no model for chino's.
 
+What a device needs is the only reason a screen differs between the apps, and
+this list holds every such difference; anything else that differs between two
+apps is a fault of one of them, or a question for a change. Everything not on
+the list is the same in every app: the views, their names and headings, the
+words, the capitals, the parts of a page and their order.
+
+- **The frame follows the screen's room.** A phone has the phone's frame
+  (section 2.4): the bar with the search as an icon, the views as tabs at the
+  foot or a slim rail, and settings in the avatar's menu; a computer, a tablet
+  and a TV have the rail with settings at its foot and the bar with the search
+  field (sections 2.3, 2.5). A phone has no room for the field and the rail
+  beside its page.
+- **On a phone, a screen opened from a view has a back arrow and its name in
+  place of the bar**, and the tabs stay: settings, the account page, the
+  notifications, the downloads, a title's page (2.C5). The phone's bar has no
+  room for a heading beside the way back.
+- **Sizes follow the device.** Every size is in the device's own unit, and a
+  TV's type is set for reading from across the room: the same parts at the
+  same places, larger on a TV, and as many posters to a line as the width
+  holds, three on a phone held upright, seven at 1280 wide, six on a TV
+  ([chapter 5](./browse.md)). A layout for a wide screen, such as home's hero
+  with its artwork at the right, is the computer's on a TV as well.
+- **A TV is used with a remote.** It has the focus, drawn as the design
+  system's TV focus, and no pointer, so nothing has a tooltip; holding OK opens
+  a card's menu where a pointer or a finger presses its menu button; the
+  search and a list's name are typed on the TV's keyboard in the page
+  ([chapter 9](./search.md)); everything that matters keeps to the safe area
+  (2.C8).
+- **A phone is used by touch.** Everything that can be touched answers on 48 dp
+  at least, and a long press on a card opens its menu as its menu button does
+  ([chapter 5](./browse.md)).
+- **A TV is shared.** Its avatar opens who's watching, to change the account
+  on that TV, rather than the avatar's menu, and settings is reached from the
+  rail's foot ([chapter 3](./start.md)). A person signs in on a TV with a code
+  shown there and a phone or a computer, as a TV has no browser to sign in
+  with (section 3.4.3).
+- **A TV is a screen for the picture.** Zap fills a TV's screen without the
+  frame, as the player does on every device: on a 16:9 TV the scene is the
+  whole card, and the remote's keys, said at the foot, are its controls
+  ([chapter 10](./zap.md)).
+- **Only the phone app keeps titles on the device.** Downloads are an item of
+  its avatar's menu (figure 2.9); a browser and a TV keep none
+  ([chapter 13](./downloads.md)).
+- **An app asks for its server first.** The phone app and the TV apps work with
+  any server, so before sign-in they ask for its address
+  ([chapter 3](./start.md)); the web comes from its own server and goes
+  straight to that server's sign-in.
+
 Since 0.5.0 the design system has these parts as components of its own: the
 top bar with its user menu and its avatar, the rail and the tab bar
 ([consumer navigation](https://nalet.github.io/design-system/patterns/consumer-navigation/)).
@@ -646,6 +694,7 @@ words to [chapter 9](./search.md), the avatar's look to
 | 2.C15 | Text follows the device's text size, and motion the device's setting | Web, Phone app, Android TV, Samsung TV | no app was tried at a larger text size. Web: its sizes follow the browser's text size and zoom; less motion is honoured by the hero, the picture's layers, the subtitle line and one menu, and by nothing else. Phone app: its sizes follow the phone's text size, in boxes of a fixed height in places; its code reads no setting for less motion. Android TV: its sizes follow the TV's text scale; its code reads no setting for less motion. Samsung TV: a fixed size, and no setting read | section 2.6.3 and ADR-0023, part 6: at a text size of 200 % (Web: the browser's zoom, down to a window 320 px wide; Phone app, Android TV: the device's setting) every text is whole and every control can be used: a line wraps, its row grows, nothing overlaps or is cut off; where the device asks for less motion nothing moves on its way, and a change shows its end state at once (Web, Samsung TV: the browser engine's setting, where it has one; Phone app, Android TV: the system's). A Samsung TV has no text size to follow | approved |
 | 2.C16 | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | the account's name written beside the avatar in the top bar, in no other app; the bell and the avatar right after the search field, in the middle of the bar | the avatar alone, the bell before it, at the bar's right end, as on the web and on Android TV; the account's name is what a screen reader says of it (section 2.8); it stays there, as section 2.5 has it | built |
 | 2.C17 | The TV's rail and bar as the computer's | Android TV, Samsung TV | the computer's frame, with the logo at the top of the rail; the current view's icon blue on a lighter square, so it shows by colour alone; a screen reader names the rail's items “Home”, “Movies”, “Series” for shows, “Watchlist”, “Zap” and “Settings”. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move the focus to the nearest item in their direction, and nothing remembers where it was; a focused item has the blue ring outside it and doesn't grow | section 2.5 and figure 2.11: the mark “>c”, drawn with the design system's chevron, in the bar's first cell over the rail, as on a computer, taking no focus; the current view marked as on a computer, its icon blue on a lighter square with a blue bar on the square's left edge; the rail's items named “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, as on a computer; left from the page's first column onto the current view, up and down between the items, OK opens one, right or back to the page where the focus was, up from the page's first row into the bar; the focused item with the design system's TV focus, the ring outside it and 5 % growth. Stays as deployed: the rail of icons alone, which never opens, settings at its foot, and the top bar with the search field, the bell and the avatar. The safe area is 2.C8, who's watching from the avatar on the Samsung TV 3.C11, the avatar's name 2.C9 | proposed |
+| 2.C18 | One heading and one edge on every view | Web, Phone app, Android TV, Samsung TV | compared on 14 December 2026, the same account on the same server. Web: movies and shows headed in the monospace face, 36 px and bold; watchlist and settings lighter, semibold, and 30 px at a phone's width; search “Search the library”, 24 px. Phone app: movies, shows and the watchlist in the monospace face, 36 dp and bold, at the page's edge; the product's name in the bar about 20 dp further in than the web's. Android TV: every view's heading bold in the monospace face at the TV's size, a list's name on the watchlist 8 dp in from the page's edge. Samsung TV: not compared yet | Recommended: every view's name in the design system's page heading, the monospace voice in bold, as movies and shows have it in all three apps today, at the device's size (section 2.1): movies, shows, watchlist, settings, notifications and search alike; the heading, the names of the page's rows and the product's name in the bar start at the page's edge. The other choice: each view's heading as its chapter draws it, which keeps the watchlist and settings lighter than movies on the web | proposed |
 
 ## 2.8 Words
 
