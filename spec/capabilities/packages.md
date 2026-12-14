@@ -687,7 +687,7 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | approved |
 | [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | approved |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
-| [H.C21](../portal/home.md#changes) | The design system 0.6.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
+| [H.C21](../portal/home.md#changes) | The design system 0.7.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
 | [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | approved |
 
 ## Reaching it at home
@@ -809,7 +809,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C1](../catalog/console.md#changes) | The design system 0.6.0 | Catalog console | approved |
+| [K.C1](../catalog/console.md#changes) | The design system 0.7.0 | Catalog console | approved |
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C3](../catalog/console.md#changes) | A page of titles, counted and sorted | Server | approved |
 | [K.C4](../catalog/console.md#changes) | titles: every title, 50 at a time | Catalog console | approved |
