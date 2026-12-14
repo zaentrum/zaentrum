@@ -26,7 +26,9 @@ test.describe('home and browse', () => {
 
   test('the movies page shows the data set’s titles, each with its poster', async ({ page, open, snap }) => {
     await open(chino, '/');
-    await page.getByRole('navigation').getByRole('button', { name: /^movies$/i }).click();
+    // The rail's view: a link named "movies" in the navigation "views"
+    // (spec/chino/frame.md, 2.8); at the suite's width there are no tabs.
+    await page.getByRole('navigation', { name: 'views' }).getByRole('link', { name: 'movies', exact: true }).click();
     const main = page.getByRole('main');
     // The view's heading, lowercase (spec/chino/browse.md, 5.11).
     await expect(main.getByRole('heading', { level: 1, name: /^movies$/i })).toBeVisible();
@@ -43,7 +45,9 @@ test.describe('home and browse', () => {
   test('a card on the movies page opens the title’s detail page', async ({ page, open, api, snap }) => {
     const sintel = await findTitle(api, SINTEL);
     await open(chino, '/');
-    await page.getByRole('navigation').getByRole('button', { name: /^movies$/i }).click();
+    // The rail's view: a link named "movies" in the navigation "views"
+    // (spec/chino/frame.md, 2.8); at the suite's width there are no tabs.
+    await page.getByRole('navigation', { name: 'views' }).getByRole('link', { name: 'movies', exact: true }).click();
     // The card's title is part of the card; clicking it opens the detail page
     // (the card's buttons — play, add to list — are not touched).
     await page.getByRole('main').getByRole('heading', { level: 3, name: SINTEL.title, exact: true }).click();
