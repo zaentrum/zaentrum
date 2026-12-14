@@ -173,7 +173,7 @@ flowchart LR
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
-| 19 | [Casting](#casting) | The player, Subtitles | 9 | 0 | 9 | 0 | 0 |
+| 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 0 | 13 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 20 | 1 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
@@ -598,10 +598,11 @@ Watching on a TV from the phone: the receiver page, the TV app started by a cast
 | [14.C3](../chino/casting.md#147-changes) | When the TV can't play: the design system's error banner | Phone app (Android) | approved |
 | [14.C4](../chino/casting.md#147-changes) | Subtitles on the TV as the apps draw them | Phone app (Android) | approved |
 | [14.C5](../chino/casting.md#147-changes) | A cast pass, used once | Server | approved |
-| [14.C6](../chino/casting.md#147-changes) | The Android TV app is started by a cast, and plays as the sender | Android TV | approved |
+| [14.C6](../chino/casting.md#147-changes) | The Android TV app is started by a cast, and plays as the sender | Android TV | proposed |
 | [14.C7](../chino/casting.md#147-changes) | The phone asks for chino on the TV | Phone app (Android) | approved |
 | [14.C8](../chino/casting.md#147-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
 | [14.C9](../chino/casting.md#147-changes) | The cast button on the web | Web, Server | approved |
+| [14.C10](../chino/casting.md#147-changes) | Where the receiver page is served | Receiver page, Server | proposed |
 
 ## Notifications
 

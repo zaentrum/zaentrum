@@ -341,23 +341,26 @@ built on the TV's own system and not on a list the server keeps.
 
 **Which TVs.** A TV or a box with Android TV or Google TV on which chino is
 installed. The TV app is a receiver of Google Cast for the product's own Cast
-application: the phone asks the TV for that application, and the TV's system
-starts the app. A TV without the app, and any other Google Cast device, loads
-the product's receiver page instead (change 14.C4) and plays there. A Samsung
-TV is not started from the phone in this step; it plays what an AirPlay sender
-or a cast device plugged into it gives it.
+application: the phone asks the TV for that application, with Google's launch
+option that says the sender can talk to an Android TV app (“Android receiver
+compatible”), and the TV's system starts the app. A TV without the app, and
+any other Google Cast device, loads the product's receiver page instead
+(changes 14.C4 and 14.C10) and plays there. A Samsung TV is not started from
+the phone in this step; it plays what an AirPlay sender or a cast device
+plugged into it gives it.
 
 **As the person who sent it.** The TV plays as the person who is signed in on
 the phone, whoever is signed in on the TV, and also when nobody is:
 
 1. Before it asks the TV, the phone asks the server for a **cast pass** for the
    title: a value that can be used once, within 60 seconds.
-2. The phone hands the pass to the TV with the request to start.
-3. The TV app gives the pass to the server and gets back a session of the
-   sender's: the title's details and tracks, its streams, the sender's resume
-   point, and the right to write the sender's position back. It can open
-   nothing else of the sender's, and it lasts until casting stops, 6 hours at
-   most.
+2. The phone loads the title on the TV with the request of section 14.6.1: the
+   title, the pass, the server's address and the phone's own name.
+3. The TV app gives the pass to the server the request names (section 14.6.2)
+   and gets back a session of the sender's: the title's details and tracks, its
+   streams, the sender's resume point, and the right to write the sender's
+   position back. It can open nothing else of the sender's, and it lasts until
+   casting stops, 6 hours at most.
 4. The sender's rights hold on the TV as on the phone: a title above the
    sender's age-rating cap is refused by the server.
 5. When casting stops, the TV app forgets the session and shows what it showed
@@ -365,22 +368,123 @@ the phone, whoever is signed in on the TV, and also when nobody is:
    The sender was never signed in on the TV: no account is added to the TV's
    accounts, and nothing of the sender's is kept on it.
 
+A cast pass is for one title, so every title the phone loads on the TV gets a
+pass of its own and a request of its own.
+
 **What the TV shows.** The player of chapter 11, with one line added over the
-controls while it is cast to: “from Alex's phone”, the name of the sending
-device as the network gives it. Back on the TV's remote stops casting, after
-the question “Stop playing from Alex's phone?” with **stop** and **keep
-playing**. Someone using the TV app when a cast arrives sees the title start;
-what they were doing is where the app returns to.
+controls while it is cast to: “from Alex's phone”, the name the sending device
+gives itself in the request. Google Cast tells a receiver only an id for each
+sender, not a name, so the name is the sender's own: on Android the name set in
+the phone's settings, on an iPhone the name the system gives the app, often
+only “iPhone”, and on the web none, as a browser has no name to give. The TV
+shows the name as plain text and nothing more, and a name longer than 32
+characters is cut there and ends in “…”. Without a name the line reads “from
+another device”. Back on the TV's remote stops casting, after the question
+“Stop playing from Alex's phone?”, or “Stop playing from another device?”, with
+**stop** and **keep playing**. Someone using the TV app when a cast arrives
+sees the title start; what they were doing is where the app returns to.
 
 **Where the pass is refused.** If the server refuses the pass (it was used, it
 is older than 60 seconds, or the sender may not play the title), the TV app
-plays nothing and returns to what it showed, and the phone shows the banner of
+plays nothing and returns to what it showed. It answers the phone's load with
+an error that carries the server's reason, and the phone shows the banner of
 section 14.5 with the reason under **details**.
+
+**The next episode.** A session is for one title, so the TV never goes on to
+the next episode by itself. Where the phone's own player would go on
+([chapter 11](./playback.md), section 11.8.4), the phone asks the server for a
+new pass and loads the next episode with a new request, and the TV plays it as
+the cast's next title. When the phone has left the cast, closed or off the
+network, nothing asks: the TV plays the episode to its end, the cast ends there
+as with **stop casting**, and the TV shows what it showed before.
 
 **The other senders.** The iOS app and the web get the same cast button, where
 the system offers Google Cast: in the iOS app beside AirPlay, on the web in the
-browsers that have Google Cast built in. They hand over a cast pass the same
-way.
+browsers that have Google Cast built in. They send the same request.
+
+### 14.6.1 The request
+
+Every sender, the Android app, the iOS app and the web, sends one request, and
+both receivers, the TV app and the receiver page, read the same one. It travels
+in Google Cast's load request, the one that loads a title, not in the launch
+that starts the receiver, so each title loaded brings its own pass. It holds
+four values and its version:
+
+- **the title**, by the id the server gives it. No stream's address travels:
+  the receiver gets the streams from the server, with the session.
+- **the cast pass** for that title.
+- **the server's address**, the one the sending app itself talks to.
+- **the sending device's name**, as the device names itself, or empty where it
+  has none.
+- **the version** of the request, so that a receiver can tell a request it
+  understands.
+
+The title's name and its artwork, which the phone's bar, its full controls and
+its notifications show, stay in the load request's metadata as today. Nothing
+in the request carries the person's stream pass any more: today the stream's
+and the artwork's addresses carry it, the fault change 14.C5 names.
+
+A receiver refuses a request of a version it doesn't know, and a request that
+lacks one of the four values, and answers the load with an error and a reason;
+the phone shows the banner of section 14.5, the reason under **details**: “the
+cast request was incomplete” for a missing value. The
+apps are updated at different times, so a phone may send a version the TV app
+doesn't know yet: the TV plays nothing, and the phone reads “Living Room TV
+can't play this title.”, with “the chino app on Living Room TV needs an update
+(cast request version 2)” under **details**. The phone doesn't send the title
+again in an older version. A receiver keeps reading every version it has known.
+
+The table names each value's place in the load request; every app tests
+against it.
+
+| Value | In Google Cast's load request | Form |
+|---|---|---|
+| The title | the media's content id, `media.contentId` | the title's id as the server gives it |
+| The cast pass | `credentials`, with `credentialsType` `chino-cast-pass` | the pass as the server gave it |
+| The server's address | `customData.server` | the address the sender talks to, with its https:// |
+| The sending device's name | `customData.device` | text; empty where the device has none |
+| The request's version | `customData.v` | the number `1` |
+| A refusal | the load's error, `customData.reason` | the server's reason code and its HTTP status, as the server answered; or the receiver's own: `version`, a version it doesn't know; `incomplete`, a value missing; `server`, an address it doesn't accept |
+
+### 14.6.2 Which server the TV asks
+
+The request names the server. The TV app uses it for this cast alone: its own
+setup, the server it is set up for and whoever is signed in on it stay as they
+were, and a TV set up for another server, or for none, plays the cast all the
+same. It accepts an address its own setup would accept
+([chapter 3](./start.md)): https, with a certificate the TV trusts; any other
+it refuses with the reason `server`, and the phone reads “Living Room TV can't
+use this server's address” under **details**. It sends that server the cast pass, then
+the cast session, and nothing else: never the sign-in or the stream pass of
+whoever is signed in on the TV, also where it is the same server. The session
+stays in memory and is forgotten when casting stops.
+
+A device on the home network can ask the TV to play from any server, as with
+every cast: the TV then plays what that server sends, and reaches nothing of
+whoever is signed in on it.
+
+### 14.6.3 Where the receiver page is served
+
+One Cast application has one receiver address, registered with Google by
+whoever publishes the apps, and the product runs on many servers, each at an
+address of its own. So the receiver page can't be served by each server under
+the one application. Recommended (change 14.C10): one static page, published
+with the project, which takes the server's address from the request as the TV
+app does. What follows from it:
+
+- Every server answers the cast routes across origins for that page; the rule
+  for which origin may ask, and on which routes, is change 14.C9's.
+- A cast to a device without the TV app runs code served from the project's
+  page, not from the person's own server.
+- A server that the cast device can't reach, or that the page can't reach from
+  a page served over TLS, such as a server reached over plain http, can't be
+  played on such a device.
+- Whoever publishes the apps under a name of their own registers their own Cast
+  application and serves their own page.
+
+The other choice: no receiver page. A cast then starts only the TV app, and
+every other Google Cast device keeps Google's default receiver as today, with
+its subtitles as section 14.2 describes.
 
 ## 14.7 Changes
 
@@ -398,12 +502,13 @@ chapter 11 as well.
 | 14.C1 | The cast button with a 48 dp touch area on a title's page | Phone app (Android) | a 40 dp square on the surface, the size of back and home beside it | Google's button at the right of the title page's bar, without a surface of its own, with a 48 dp touch area (figure 14.1); in the player, chapter 11's change of its buttons | approved |
 | 14.C2 | The audio tracks named as the player names them on the TV | Phone app (Android) | Google's chooser of the TV's tracks names the subtitles as the phone's player does, and the audio tracks by the names the stream gives them | the audio tracks too as the player names them, “English (5.1)” (figure 14.5, part 4) | approved |
 | 14.C3 | When the TV can't play: the design system's error banner | Phone app (Android) | a warning banner drawn like the design system's: the warning's glyph and its edge, **details** with its caret, and a 28 dp square with a cross to put it away, whose touch area is no larger | the design system's error banner, as every action that failed has it ([chapter 17](./errors.md)): the line, **details** and dismiss, the dismiss drawn 28 dp as the banner draws it, with a 48 dp touch area around it (figures 14.7 and 14.8) | approved |
-| 14.C4 | Subtitles on the TV as the apps draw them | Phone app (Android) | the phone casts to Google's default receiver, which draws only WebVTT, and sends it the text subtitles alone: a title whose subtitles are only pictures, PGS or VobSub, shows none of them on the TV, and a styled subtitle, ASS, shows as its plain copy, without its styles | the receiver draws every subtitle the phone's player lists as the apps draw them ([chapter 12](./subtitles.md)): PGS and VobSub on the picture, ASS as it was made, as [ADR-0015](../../docs/adr/0015-the-package-is-the-master.md) decides (figure 14.5, part 4) | approved |
+| 14.C4 | Subtitles on the TV as the apps draw them | Phone app (Android) | the phone casts to Google's default receiver, which draws only WebVTT, and sends it the text subtitles alone: a title whose subtitles are only pictures, PGS or VobSub, shows none of them on the TV, and a styled subtitle, ASS, shows as its plain copy, without its styles | the receiver draws every subtitle the phone's player lists as the apps draw them ([chapter 12](./subtitles.md)): PGS and VobSub on the picture, ASS as it was made, as [ADR-0015](../../docs/adr/0015-the-package-is-the-master.md) decides (figure 14.5, part 4): on a TV with the app, the TV app (14.C6); on every other Google Cast device, the receiver page, where it is served being change 14.C10 | approved |
 | 14.C5 | A cast pass, used once | Server | chino-api gives a signed-in app a stream pass for the person's media, good for 6 hours, which the phone hands to Google's receiver inside the stream's address; nothing lets another device play as the person | chino-api gives the sender a cast pass for one title, good once and for 60 seconds, and gives the TV app that brings it a session of the sender's for that title alone: its details and tracks, its streams, the resume point, writing the position back, the playback events; the sender's age-rating cap holds; the session ends when the TV says casting stopped, and after 6 hours at most (section 14.6) | approved |
-| 14.C6 | The Android TV app is started by a cast, and plays as the sender | Android TV | the app takes nothing from another device: no cast library, no media session; it plays for whoever signed in to it with a code | the app is a Google Cast receiver for the product's Cast application: the TV's system starts it when a sender asks; it brings the cast pass to the server, plays the title in its own player with the line “from Alex's phone”, obeys the sender's play, pause, seek, audio and subtitle choices and reports its state back; back asks “Stop playing from Alex's phone?”; when casting stops it forgets the session and shows what it showed before; nobody is signed in by a cast (section 14.6). Needs the owner: the product's Cast application, registered once with Google | approved |
-| 14.C7 | The phone asks for chino on the TV | Phone app (Android) | the phone casts to Google's default receiver | the phone asks the TV for the product's Cast application and hands it a cast pass: a TV with the app starts it (14.C6); every other device loads the product's receiver page (14.C4); the chooser, the bar and the full controls stay as they are (section 14.6) | approved |
+| 14.C6 | The Android TV app is started by a cast, and plays as the sender | Android TV | the app takes nothing from another device: no cast library, no media session; it plays for whoever signed in to it with a code | the app is a Google Cast receiver for the product's Cast application: the TV's system starts it when a sender asks; it reads the request of section 14.6.1 and refuses one of a version it doesn't know, or that lacks a value, with its reason; it brings the cast pass to the server the request names, an address its own setup would accept, for that cast alone, its own setup and whoever is signed in on it untouched, and sends that server the pass and the session and nothing else (section 14.6.2); it plays the title in its own player with the line “from Alex's phone”, the name the sender gives, cut after 32 characters, or “from another device” without one; obeys the sender's play, pause, seek, audio and subtitle choices and reports its state back; answers a refused pass with the server's reason; goes on to no next episode by itself; back asks “Stop playing from Alex's phone?”; when casting stops it forgets the session and shows what it showed before; nobody is signed in by a cast (section 14.6). Built first, with 14.C7: the request, behind a build value that is empty by default, which keeps today's casting ([ADR-0022](../../docs/adr/0022-casting-starts-the-tv-app.md), To prove first). Needs the owner: the product's Cast application, registered once with Google. Back to proposed on 14 December 2026: the TV app now asks the server the request names, whatever server it is set up for, and the line takes the name from the request, not from the network | proposed |
+| 14.C7 | The phone asks for chino on the TV | Phone app (Android) | the phone casts to Google's default receiver | the phone asks the TV for the product's Cast application, saying it can talk to an Android TV app, and loads each title with the request of section 14.6.1: the title's id, a cast pass of its own, the address of the server the phone talks to and the phone's own name, and no stream pass in any address it hands over; a TV with the app starts it (14.C6); every other device loads the product's receiver page (14.C4, 14.C10); a refusal shows the banner of section 14.5 with the receiver's reason under **details**; while it is connected and its own player would go on to the next episode, it asks for a new pass and loads that episode; the chooser, the bar and the full controls stay as they are (section 14.6). Built first, with 14.C6: the request, behind a build value that is empty by default, which keeps today's casting ([ADR-0022](../../docs/adr/0022-casting-starts-the-tv-app.md), To prove first) | approved |
 | 14.C8 | The cast button in the iOS app | Phone app (iOS) | the iOS app has no cast button; its player sends a title to a screen with AirPlay | Recommended: the cast button of section 14.3 in the iOS app too, beside AirPlay in the player, with the bar and the full controls of section 14.4, handing over a cast pass as the Android app does; the other choice is AirPlay alone, as today, and then a person with an iPhone can't start chino on a TV | approved |
 | 14.C9 | The cast button on the web | Web, Server | the web doesn't cast | Recommended: in a browser that has Google Cast built in, on a server reached over https, the cast button in the player's bar and on a title's page, starting chino on the TV with a cast pass as the phone does, the player showing “playing on Living Room TV” with play, pause, seek and **stop casting**; in any other browser no button; the server lets the receiver page and the TV app fetch from the web's origin as it does for the phone; the other choice is no casting from the web | approved |
+| 14.C10 | Where the receiver page is served | Receiver page, Server | there is no receiver page: the phone casts to Google's default receiver | Recommended: one static page, published with the project under the product's one Cast application, which takes the server's address from the request as the TV app does (section 14.6.3); every server answers the cast routes across origins for it, by 14.C9's rule; a cast to a device without the TV app runs code served from the project's page; a server the cast device can't reach, or the page can't reach from a page served over TLS, can't be played on such a device; whoever publishes the apps under a name of their own registers their own Cast application and page. The other choice: no receiver page; a cast starts only the TV app, and every other Google Cast device keeps Google's default receiver, with 14.C4 left to the TV app | proposed |
 
 ## 14.8 States
 
@@ -417,6 +522,7 @@ chapter 11 as well.
 | An account change while casting | The question says “Casting on Living Room TV stops.”; after a switch, the toast |
 | The server can't be reached while a TV is connected | A downloaded title plays on the phone, with the toast |
 | The TV app refuses the cast pass | The banner of section 14.5; the TV shows what it showed before |
+| The TV app or the receiver page refuses the request | The banner of section 14.5, the receiver's reason under **details**; the TV shows what it showed before |
 
 ## 14.9 Words
 
@@ -428,6 +534,9 @@ chapter 11 as well.
   words are Google's.
 - In the casting messages, the phone is “this phone” or “this tablet”, never
   “this device”: “the device” is the TV.
+- On the TV, the sender is named by the name it sends itself, as plain text,
+  cut after 32 characters with “…”; a sender without a name is “another
+  device”.
 
 | Where | Text |
 |---|---|
@@ -437,5 +546,5 @@ chapter 11 as well.
 | The questions before signing out, removing an account or changing the server | Casting on Living Room TV stops. |
 | After switching accounts | Stopped casting on Living Room TV. |
 | A download without the server | Playing on this phone: the server can't be reached. |
-| On the TV, while it is cast to | from Alex's phone · Stop playing from Alex's phone? · stop · keep playing |
-| When the TV can't play a title | Living Room TV can't play this title. · The device can't play this title. · details · the server no longer accepts this phone's sign-in (HTTP 401) · the server doesn't let this account play it (HTTP 403) · the TV's pass was used or is too old (HTTP 401) |
+| On the TV, while it is cast to | from Alex's phone · from another device · Stop playing from Alex's phone? · Stop playing from another device? · stop · keep playing |
+| When the TV can't play a title | Living Room TV can't play this title. · The device can't play this title. · details · the server no longer accepts this phone's sign-in (HTTP 401) · the server doesn't let this account play it (HTTP 403) · the TV's pass was used or is too old (HTTP 401) · the chino app on Living Room TV needs an update (cast request version 2) · the cast request was incomplete · Living Room TV can't use this server's address |

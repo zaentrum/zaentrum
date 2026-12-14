@@ -540,7 +540,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | Show the title's subtitles on the TV while casting, every kind | system | — | partial | — | — | [14.4.2](../chino/casting.md#1442-the-full-controls) |
 | Say when the TV can't play a title, after one more try where that can help | system | — | partial | — | — | [14.5](../chino/casting.md#145-when-the-tv-cant-play-a-title) |
 | Stop casting when the account signs out or changes, keeping its place | system | — | partial | — | — | [14.4.5](../chino/casting.md#1445-changing-accounts) |
-| Start chino on a TV on the same network from a phone, playing as the person who sent it | person | no | no | no | no | [14.6](../chino/casting.md#146-starting-chino-on-a-tv) |
+| Start chino on a TV on the same network from a phone, playing as the person who sent it | person | no | no | no | no | [14.6](../chino/casting.md#146-starting-chino-on-a-tv), [14.6.1](../chino/casting.md#1461-the-request), [14.6.2](../chino/casting.md#1462-which-server-the-tv-asks), [14.6.3](../chino/casting.md#1463-where-the-receiver-page-is-served) |
 
 - Cast a title to a TV on the network, going on where the phone was: the Android app with Google Cast, not yet tried on a real Cast device; iOS sends to a screen with AirPlay from the player
 - Control the TV from the phone while casting, also from the lock screen: the Android app only: the bar, the full controls, the notification; the TV's audio tracks by the stream's names
@@ -556,7 +556,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | `show-cast-subtitles` | 14.C4 | build | `chino-api GET /api/v1/play/subs/{id}.vtt` | — |
 | `report-cast-failure` | 14.C3 | build | — | — |
 | `stop-cast-on-account-change` | 13.C5, 16.C14 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
-| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9 | build, the rest later | — | — |
+| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | — | — |
 
 ## Notifications
 

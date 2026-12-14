@@ -52,9 +52,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 503 |
-| proposed | 5 |
-| approved | 437 |
+| Numbered changes | 504 |
+| proposed | 7 |
+| approved | 436 |
 | built | 58 |
 | verified | 0 |
 | withdrawn | 3 |
@@ -111,6 +111,7 @@ Approving the change takes the recommendation.
 | [12.C5](../chino/subtitles.md#1212-changes) | iOS: a subtitle it can't draw is left out | Phone app (iOS) | approved |
 | [14.C8](../chino/casting.md#147-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
 | [14.C9](../chino/casting.md#147-changes) | The cast button on the web | Web, Server | approved |
+| [14.C10](../chino/casting.md#147-changes) | Where the receiver page is served | Receiver page, Server | proposed |
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
@@ -154,7 +155,7 @@ None.
 | Choose which cut of a title plays: theatrical, director's, extended | `choose-cut` | [The title page](./chino.md#the-title-page) | a library seldom holds two cuts of one film, and it needs the library to keep several versions playable side by side | approved |
 | Watch a title together from different places, in step | `watch-together` | [The player](./chino.md#the-player) | a feature with a design of its own; nothing else waits for it | approved |
 | Show broadcast subtitles made as pictures (DVB) on the picture | `show-dvb-subtitles` | [Subtitles](./chino.md#subtitles) | they come with recordings of broadcasts, so they wait for live channels | approved |
-| Start chino on a TV on the same network from a phone, playing as the person who sent it (what 14.C5, 14.C6, 14.C7, 14.C8, 14.C9 leave open) | `find-tv-app` | [Casting](./chino.md#casting) | Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised | approved |
+| Start chino on a TV on the same network from a phone, playing as the person who sent it (what 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 leave open) | `find-tv-app` | [Casting](./chino.md#casting) | Samsung TVs: their own way to start an app from a phone has to be tried on a real TV before anything is promised | approved |
 | Be told on the phone while the app is closed | `get-push-notification` | [Notifications](./chino.md#notifications) | a push to a phone needs keys of the app's publisher, which an open server can't carry: it needs a relay somebody runs, and a decision record of its own | approved |
 | Count each addon's notifications, read and unread, never what they say (what H.C20 leave open) | `count-addon-notifications` | [Addons](./portal.md#addons) | the count is served and zae prints it (H.C20); no screen needs it until addons send more than a few notifications | approved |
 | Look through the addons there are, and install one from the list | `browse-addons` | [Addons](./portal.md#addons) | there are too few addons for a list; one is added by its address or its chart's | approved |
