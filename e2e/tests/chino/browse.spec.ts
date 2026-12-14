@@ -9,9 +9,11 @@ test.describe('home and browse', () => {
   test('home shows rails of titles with their posters', async ({ page, open, snap }) => {
     await open(chino, '/');
     const main = page.getByRole('main');
-    await expect(main.getByRole('heading', { level: 2, name: /^Recently added/ }).first()).toBeVisible();
+    // The rows' names, lowercase (spec/chino/home.md, 4.9): "recently added movies".
+    // Either case, so the suite passes on a web from before that change too.
+    await expect(main.getByRole('heading', { level: 2, name: /^recently added/i }).first()).toBeVisible();
     // The first rail of titles: a heading per card, a poster per card.
-    const rail = main.getByRole('heading', { level: 2, name: /^Recently added/ }).first().locator('xpath=../..');
+    const rail = main.getByRole('heading', { level: 2, name: /^recently added/i }).first().locator('xpath=../..');
     const cards = rail.getByRole('heading', { level: 3 });
     await expect(cards.first()).toBeVisible();
     const titles = [...new Set((await cards.allInnerTexts()).map((t) => t.trim()))].slice(0, 3);
@@ -24,9 +26,10 @@ test.describe('home and browse', () => {
 
   test('the movies page shows the data set’s titles, each with its poster', async ({ page, open, snap }) => {
     await open(chino, '/');
-    await page.getByRole('navigation').getByRole('button', { name: 'Movies', exact: true }).click();
+    await page.getByRole('navigation').getByRole('button', { name: /^movies$/i }).click();
     const main = page.getByRole('main');
-    await expect(main.getByRole('heading', { level: 1, name: 'Movies' })).toBeVisible();
+    // The view's heading, lowercase (spec/chino/browse.md, 5.11).
+    await expect(main.getByRole('heading', { level: 1, name: /^movies$/i })).toBeVisible();
     // The grid ends with its count in the screen's own word: "12 movies in all." ("1 movie in all.").
     await expect(main.getByText(/^\d+ movies? in all\.$/)).toBeVisible();
     for (const movie of BROWSE_MOVIES) {
@@ -40,7 +43,7 @@ test.describe('home and browse', () => {
   test('a card on the movies page opens the title’s detail page', async ({ page, open, api, snap }) => {
     const sintel = await findTitle(api, SINTEL);
     await open(chino, '/');
-    await page.getByRole('navigation').getByRole('button', { name: 'Movies', exact: true }).click();
+    await page.getByRole('navigation').getByRole('button', { name: /^movies$/i }).click();
     // The card's title is part of the card; clicking it opens the detail page
     // (the card's buttons — play, add to list — are not touched).
     await page.getByRole('main').getByRole('heading', { level: 3, name: SINTEL.title, exact: true }).click();
