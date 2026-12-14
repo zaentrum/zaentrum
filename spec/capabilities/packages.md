@@ -162,7 +162,7 @@ flowchart LR
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 1 | 14 | 2 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 0 | 23 | 0 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 1 | 22 | 1 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
@@ -174,8 +174,8 @@ flowchart LR
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
-| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 1 | 12 | 0 | 0 |
-| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 20 | 1 | 0 |
+| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 2 | 11 | 0 | 0 |
+| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 22 | 1 | 20 | 1 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
@@ -324,7 +324,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C12](../chino/home.md#47-changes) | Samsung TV: no genre rows | Samsung TV | approved |
 | [4.C13](../chino/home.md#47-changes) | Samsung TV: see all, the card's menu and the Watchlist mark | Samsung TV | approved |
 | [4.C14](../chino/home.md#47-changes) | see all opens the row's order | Web, Phone app, Android TV | approved |
-| [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | approved |
+| [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | built |
 | [4.C17](../chino/home.md#47-changes) | A phone held sideways: the hero keeps to the screen | Web, Phone app | approved |
 | [4.C18](../chino/home.md#47-changes) | Samsung TV: back on home keeps it | Samsung TV | approved |
 | [4.C19](../chino/home.md#47-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
@@ -333,6 +333,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C22](../chino/home.md#47-changes) | An empty library says so | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C23](../chino/home.md#47-changes) | Phone app: what the library holds now, without a reload | Phone app | approved |
 | [4.C24](../chino/home.md#47-changes) | The TVs: what the library holds now, without a reload | Android TV, Samsung TV | approved |
+| [4.C25](../chino/home.md#47-changes) | continue watching and next up: a title with no still | Web, Phone app, Android TV, Samsung TV | proposed |
 
 ## Movies and shows
 
@@ -617,7 +618,7 @@ The bell and what it holds. After: [The frame, and the design system in the apps
 | [15.C3](../chino/notifications.md#157-changes) | A notification's row | Web, Phone app, Android TV, Samsung TV | approved |
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
 | [15.C5](../chino/notifications.md#157-changes) | Phone app: the screen inside the frame | Phone app | approved |
-| [15.C6](../chino/notifications.md#157-changes) | The web on a phone: a screen of its own | Web | approved |
+| [15.C6](../chino/notifications.md#157-changes) | The web: the notifications follow the frame | Web | proposed |
 | [15.C7](../chino/notifications.md#157-changes) | The TV: the bell in the bar, and no view current | Android TV, Samsung TV | proposed |
 | [15.C8](../chino/notifications.md#157-changes) | Android TV: changes at once, and the screen asks as it opens | Android TV | approved |
 | [15.C9](../chino/notifications.md#157-changes) | The ages from a week on | Web, Phone app, Android TV | approved |
@@ -653,6 +654,7 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C19](../chino/settings.md#167-changes) | Loading and couldn't load | Web, Phone app, Android TV | approved |
 | [16.C20](../chino/settings.md#167-changes) | iOS: a crash files a report | Phone app (iOS) | approved |
 | [16.C26](../chino/settings.md#167-changes) | Reports into a GitLab project | Server, Operator | built |
+| [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
 
 ## The apps in their devices' stores
 

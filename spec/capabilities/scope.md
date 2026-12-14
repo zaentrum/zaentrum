@@ -52,10 +52,10 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 506 |
-| proposed | 10 |
-| approved | 435 |
-| built | 58 |
+| Numbered changes | 508 |
+| proposed | 13 |
+| approved | 433 |
+| built | 59 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -88,7 +88,8 @@ Approving the change takes the recommendation.
 | [4.C8](../chino/home.md#47-changes) | Phone app: play alone on the hero | Phone app | approved |
 | [4.C11](../chino/home.md#47-changes) | continue watching and next up: stills with the time left | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C12](../chino/home.md#47-changes) | Samsung TV: no genre rows | Samsung TV | approved |
-| [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | approved |
+| [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | built |
+| [4.C25](../chino/home.md#47-changes) | continue watching and next up: a title with no still | Web, Phone app, Android TV, Samsung TV | proposed |
 | [5.C1](../chino/browse.md#59-changes) | The filter bar | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C7](../chino/browse.md#59-changes) | The card: the name and the year | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C15](../chino/browse.md#59-changes) | Samsung TV: no load more button | Samsung TV | approved |
@@ -118,6 +119,7 @@ Approving the change takes the recommendation.
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
+| [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
 | [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | built |
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |

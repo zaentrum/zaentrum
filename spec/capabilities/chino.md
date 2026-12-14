@@ -152,9 +152,9 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 |---|---|---|---|---|
 | `start-featured-title` | 4.C1, 4.C2, 4.C3, 4.C4, 4.C5, 4.C6, 4.C7, 4.C8, 4.C9, 4.C17 | build | `chino-api GET /api/v1/items`, `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/backdrop` and 2 more | `hero-pool-size`, `hero-candidates`, `hero-rotation`, `hero-refresh` |
 | `play-hero-trailer` | 4.C6, 4.C7 | build | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/extras/*` | `hero-trailer-autoplay` |
-| `continue-watching` | 4.C10, 4.C11 | — | `chino-api GET /api/v1/me/continue-watching` | `resume-floor`, `watched-rule` |
+| `continue-watching` | 4.C10, 4.C11, 4.C25 | — | `chino-api GET /api/v1/me/continue-watching` | `resume-floor`, `watched-rule` |
 | `remove-from-continue-watching` | 4.C13 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
-| `see-next-up` | 4.C10, 4.C11 | — | `chino-api GET /api/v1/me/continue-watching` | — |
+| `see-next-up` | 4.C10, 4.C11, 4.C25 | — | `chino-api GET /api/v1/me/continue-watching` | — |
 | `see-new-titles` | 4.C10, 4.C19, 4.C20, 4.C21, 4.C22 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies`, `katalog-api GET /series` | `home-row-size` |
 | `see-top-rated` | 4.C10 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies` | `home-row-size`, `top-rated-floor` |
 | `see-genre-rows` | 4.C12 | build, the rest ruled out | `chino-api GET /api/v1/items` | `genre-rows` |
@@ -616,7 +616,7 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
-| `set-binge-watching` | 16.C1, 16.C4 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
+| `set-binge-watching` | 16.C1, 16.C4, 16.C27 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
 | `reset-settings` | 16.C9 | — | — | — |
 | `see-app-version` | 16.C8 | build | — | — |
 | `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | build | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
