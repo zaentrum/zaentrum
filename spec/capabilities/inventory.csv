@@ -470,6 +470,7 @@ constant:chino-mobile:ZapPreviewPlayer.AMBIENT_HEIGHT,constant,chino-mobile,ZapP
 constant:chino-mobile:ZapPreviewPlayer.AMBIENT_WIDTH,constant,chino-mobile,ZapPreviewPlayer.AMBIENT_WIDTH,160,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreviewPlayer.android.kt:241
 constant:chino-mobile:ZapScreenModel.PREFETCH_AHEAD,constant,chino-mobile,ZapScreenModel.PREFETCH_AHEAD,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapScreenModel.kt:413
 constant:chino-stream:aac.windowAudioBitrateBps,constant,chino-stream,aac.windowAudioBitrateBps,160_000,,internal/play/aac.go:45
+constant:chino-stream:auth.passKey,constant,chino-stream,auth.passKey,0,,internal/auth/auth.go:167
 constant:chino-stream:cluster.blockHead,constant,chino-stream,cluster.blockHead,11,,internal/mkv/cluster.go:225
 constant:chino-stream:copyindex.copyIndexEntries,constant,chino-stream,copyindex.copyIndexEntries,4096,,internal/play/copyindex.go:50
 constant:chino-stream:copyindex.copyIndexKeep,constant,chino-stream,copyindex.copyIndexKeep,30 * 24 * time.Hour,,internal/play/copyindex.go:53
@@ -486,11 +487,10 @@ constant:chino-stream:file.TrackSubtitle,constant,chino-stream,file.TrackSubtitl
 constant:chino-stream:file.TrackVideo,constant,chino-stream,file.TrackVideo,1,,internal/mkv/file.go:11
 constant:chino-stream:file.compHeaderStripping,constant,chino-stream,file.compHeaderStripping,3,,internal/mkv/file.go:115
 constant:chino-stream:file.compZlib,constant,chino-stream,file.compZlib,0,,internal/mkv/file.go:114
-constant:chino-stream:handler.passthroughBuf,constant,chino-stream,handler.passthroughBuf,64 * 1024,,internal/play/handler.go:30
-constant:chino-stream:hls.ctxKeyWarm,constant,chino-stream,hls.ctxKeyWarm,1,,internal/play/hls.go:1508
+constant:chino-stream:hls.ctxKeyWarm,constant,chino-stream,hls.ctxKeyWarm,1,,internal/play/hls.go:1507
 constant:chino-stream:hls.probeCacheTTL,constant,chino-stream,hls.probeCacheTTL,5 * time.Minute,,internal/play/hls.go:237
 constant:chino-stream:hls.segmentSec,constant,chino-stream,hls.segmentSec,6,,internal/play/hls.go:117
-constant:chino-stream:hls.stderrTailBytes,constant,chino-stream,hls.stderrTailBytes,1024,,internal/play/hls.go:1596
+constant:chino-stream:hls.stderrTailBytes,constant,chino-stream,hls.stderrTailBytes,1024,,internal/play/hls.go:1595
 constant:chino-stream:hls.windowSize,constant,chino-stream,hls.windowSize,10,,internal/play/hls.go:137
 constant:chino-stream:index.IndexVersion,constant,chino-stream,index.IndexVersion,1,,internal/streamcopy/index.go:24
 constant:chino-stream:index.TargetSegment,constant,chino-stream,index.TargetSegment,6.0,,internal/streamcopy/index.go:28
@@ -500,14 +500,14 @@ constant:chino-stream:live.liveWarmSegments,constant,chino-stream,live.liveWarmS
 constant:chino-stream:liveshadow.shadowSeenMax,constant,chino-stream,liveshadow.shadowSeenMax,4096,,internal/play/liveshadow.go:35
 constant:chino-stream:liveshadow.shadowSlots,constant,chino-stream,liveshadow.shadowSlots,2,,internal/play/liveshadow.go:32
 constant:chino-stream:liveshadow.shadowTTL,constant,chino-stream,liveshadow.shadowTTL,time.Hour,,internal/play/liveshadow.go:33
-constant:chino-stream:liveworker.liveGrace,constant,chino-stream,liveworker.liveGrace,2 * time.Second,,internal/play/liveworker.go:81
-constant:chino-stream:liveworker.liveInitDeadline,constant,chino-stream,liveworker.liveInitDeadline,10 * time.Second,,internal/play/liveworker.go:78
-constant:chino-stream:liveworker.livePlayheadDeadline,constant,chino-stream,liveworker.livePlayheadDeadline,12 * time.Second,,internal/play/liveworker.go:77
-constant:chino-stream:liveworker.livePrefetchDeadline,constant,chino-stream,liveworker.livePrefetchDeadline,30 * time.Second,,internal/play/liveworker.go:79
-constant:chino-stream:liveworker.liveReadyTTL,constant,chino-stream,liveworker.liveReadyTTL,5 * time.Second,,internal/play/liveworker.go:88
-constant:chino-stream:liveworker.liveRetryRoom,constant,chino-stream,liveworker.liveRetryRoom,time.Second,,internal/play/liveworker.go:86
-constant:chino-stream:liveworker.liveSubtitleDeadline,constant,chino-stream,liveworker.liveSubtitleDeadline,120 * time.Second,,internal/play/liveworker.go:80
-constant:chino-stream:liveworker.liveUnreachableRetry,constant,chino-stream,liveworker.liveUnreachableRetry,200 * time.Millisecond,,internal/play/liveworker.go:84
+constant:chino-stream:liveworker.liveGrace,constant,chino-stream,liveworker.liveGrace,2 * time.Second,,internal/play/liveworker.go:80
+constant:chino-stream:liveworker.liveInitDeadline,constant,chino-stream,liveworker.liveInitDeadline,10 * time.Second,,internal/play/liveworker.go:77
+constant:chino-stream:liveworker.livePlayheadDeadline,constant,chino-stream,liveworker.livePlayheadDeadline,12 * time.Second,,internal/play/liveworker.go:76
+constant:chino-stream:liveworker.livePrefetchDeadline,constant,chino-stream,liveworker.livePrefetchDeadline,30 * time.Second,,internal/play/liveworker.go:78
+constant:chino-stream:liveworker.liveReadyTTL,constant,chino-stream,liveworker.liveReadyTTL,5 * time.Second,,internal/play/liveworker.go:87
+constant:chino-stream:liveworker.liveRetryRoom,constant,chino-stream,liveworker.liveRetryRoom,time.Second,,internal/play/liveworker.go:85
+constant:chino-stream:liveworker.liveSubtitleDeadline,constant,chino-stream,liveworker.liveSubtitleDeadline,120 * time.Second,,internal/play/liveworker.go:79
+constant:chino-stream:liveworker.liveUnreachableRetry,constant,chino-stream,liveworker.liveUnreachableRetry,200 * time.Millisecond,,internal/play/liveworker.go:83
 constant:chino-stream:manifest.CurrentVersion,constant,chino-stream,manifest.CurrentVersion,2,,internal/pkgmanifest/manifest.go:34
 constant:chino-stream:matroska.headFrames,constant,chino-stream,matroska.headFrames,48,,internal/streamcopy/matroska.go:42
 constant:chino-stream:matroska.leadingLimit,constant,chino-stream,matroska.leadingLimit,64,,internal/streamcopy/matroska.go:543
@@ -524,8 +524,8 @@ constant:chino-stream:resolve.resolveRefetchMin,constant,chino-stream,resolve.re
 constant:chino-stream:resolve.resolveStaleMax,constant,chino-stream,resolve.resolveStaleMax,10 * time.Minute,,internal/play/resolve.go:52
 constant:chino-stream:resolve.resolveTimeout,constant,chino-stream,resolve.resolveTimeout,5 * time.Second,,internal/play/resolve.go:61
 constant:chino-stream:rung.levelBoxHeight,constant,chino-stream,rung.levelBoxHeight,1080,,internal/play/rung.go:112
-constant:chino-stream:source.surroundBitrate,constant,chino-stream,source.surroundBitrate,448_000,,internal/play/source.go:326
-constant:chino-stream:source.windowPreroll,constant,chino-stream,source.windowPreroll,1.0,,internal/play/source.go:183
+constant:chino-stream:source.surroundBitrate,constant,chino-stream,source.surroundBitrate,448_000,,internal/play/source.go:323
+constant:chino-stream:source.windowPreroll,constant,chino-stream,source.windowPreroll,1.0,,internal/play/source.go:180
 constant:chino-stream:webvtt.webvttDefaultCue,constant,chino-stream,webvtt.webvttDefaultCue,5.0,,internal/play/webvtt.go:25
 constant:chino-stream:window.installPoll,constant,chino-stream,window.installPoll,25 * time.Millisecond,,internal/play/window.go:53
 constant:chino-stream:window.windowIdle,constant,chino-stream,window.windowIdle,20 * time.Second,,internal/play/window.go:47
@@ -1072,8 +1072,8 @@ env:chino-api:STREAM_BASE_URL,env,chino-api,STREAM_BASE_URL,http://chino-stream.
 env:chino-api:STREAM_SIGNING_KEY,env,chino-api,STREAM_SIGNING_KEY,,,internal/config/config.go:165
 env:chino-stream:AUTH_ENABLED,env,chino-stream,AUTH_ENABLED,true,,cmd/chino-stream/main.go:113
 env:chino-stream:FFMPEG_BIN,env,chino-stream,FFMPEG_BIN,ffmpeg,,cmd/chino-stream/main.go:114
-env:chino-stream:FFMPEG_MAX_CONCURRENT,env,chino-stream,FFMPEG_MAX_CONCURRENT,,,internal/play/hls.go:1527
-env:chino-stream:FFMPEG_WARM_MAX_CONCURRENT,env,chino-stream,FFMPEG_WARM_MAX_CONCURRENT,,,internal/play/hls.go:1535
+env:chino-stream:FFMPEG_MAX_CONCURRENT,env,chino-stream,FFMPEG_MAX_CONCURRENT,,,internal/play/hls.go:1526
+env:chino-stream:FFMPEG_WARM_MAX_CONCURRENT,env,chino-stream,FFMPEG_WARM_MAX_CONCURRENT,,,internal/play/hls.go:1534
 env:chino-stream:FFPROBE_BIN,env,chino-stream,FFPROBE_BIN,ffprobe,,cmd/chino-stream/main.go:115
 env:chino-stream:HLS_CACHE_DIR,env,chino-stream,HLS_CACHE_DIR,/var/cache/katalog-hls,,cmd/chino-stream/main.go:118
 env:chino-stream:KATALOG_API_BASE_URL,env,chino-stream,KATALOG_API_BASE_URL,http://katalog-api.zaentrum.svc.cluster.local,,cmd/chino-stream/main.go:109
@@ -1614,29 +1614,28 @@ route:chino-api:POST /api/v1/play/events,route,chino-api,POST /api/v1/play/event
 route:chino-api:PUT /api/v1/me/likes/{id},route,chino-api,PUT /api/v1/me/likes/{id},,,internal/http/router.go:199
 route:chino-api:PUT /api/v1/me/watchlist/{id},route,chino-api,PUT /api/v1/me/watchlist/{id},,,internal/http/router.go:193
 route:chino-api:PUT /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,PUT /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:185
-route:chino-stream:GET /api/play/fonts/{fontID}.,route,chino-stream,GET /api/play/fonts/{fontID}.,,,internal/http/router.go:200
-route:chino-stream:GET /api/play/packaged-ids,route,chino-stream,GET /api/play/packaged-ids,,,internal/http/router.go:164
-route:chino-stream:GET /api/play/subs/{subID}.ass,route,chino-stream,GET /api/play/subs/{subID}.ass,,,internal/http/router.go:198
-route:chino-stream:GET /api/play/subs/{subID}.dvb,route,chino-stream,GET /api/play/subs/{subID}.dvb,,,internal/http/router.go:192
-route:chino-stream:GET /api/play/subs/{subID}.idx,route,chino-stream,GET /api/play/subs/{subID}.idx,,,internal/http/router.go:190
-route:chino-stream:GET /api/play/subs/{subID}.sub,route,chino-stream,GET /api/play/subs/{subID}.sub,,,internal/http/router.go:191
-route:chino-stream:GET /api/play/subs/{subID}.sup,route,chino-stream,GET /api/play/subs/{subID}.sup,,,internal/http/router.go:189
-route:chino-stream:GET /api/play/subs/{subID}.vtt,route,chino-stream,GET /api/play/subs/{subID}.vtt,,,internal/http/router.go:188
-route:chino-stream:GET /api/play/zap-feed,route,chino-stream,GET /api/play/zap-feed,,,internal/http/router.go:170
-route:chino-stream:GET /api/play/{itemId},route,chino-stream,GET /api/play/{itemId},,,internal/http/router.go:171
-route:chino-stream:GET /api/play/{itemId}/info,route,chino-stream,GET /api/play/{itemId}/info,,,internal/http/router.go:172
-route:chino-stream:GET /api/play/{itemId}/subtitles/{streamIndex}.vtt,route,chino-stream,GET /api/play/{itemId}/subtitles/{streamIndex}.vtt,,,internal/http/router.go:177
+route:chino-stream:GET /api/play/fonts/{fontID}.,route,chino-stream,GET /api/play/fonts/{fontID}.,,,internal/http/router.go:198
+route:chino-stream:GET /api/play/packaged-ids,route,chino-stream,GET /api/play/packaged-ids,,,internal/http/router.go:163
+route:chino-stream:GET /api/play/subs/{subID}.ass,route,chino-stream,GET /api/play/subs/{subID}.ass,,,internal/http/router.go:196
+route:chino-stream:GET /api/play/subs/{subID}.dvb,route,chino-stream,GET /api/play/subs/{subID}.dvb,,,internal/http/router.go:190
+route:chino-stream:GET /api/play/subs/{subID}.idx,route,chino-stream,GET /api/play/subs/{subID}.idx,,,internal/http/router.go:188
+route:chino-stream:GET /api/play/subs/{subID}.sub,route,chino-stream,GET /api/play/subs/{subID}.sub,,,internal/http/router.go:189
+route:chino-stream:GET /api/play/subs/{subID}.sup,route,chino-stream,GET /api/play/subs/{subID}.sup,,,internal/http/router.go:187
+route:chino-stream:GET /api/play/subs/{subID}.vtt,route,chino-stream,GET /api/play/subs/{subID}.vtt,,,internal/http/router.go:186
+route:chino-stream:GET /api/play/zap-feed,route,chino-stream,GET /api/play/zap-feed,,,internal/http/router.go:169
+route:chino-stream:GET /api/play/{itemId}/info,route,chino-stream,GET /api/play/{itemId}/info,,,internal/http/router.go:170
+route:chino-stream:GET /api/play/{itemId}/subtitles/{streamIndex}.vtt,route,chino-stream,GET /api/play/{itemId}/subtitles/{streamIndex}.vtt,,,internal/http/router.go:175
 route:chino-stream:GET /audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-stream,GET /audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/play/extras.go:72
 route:chino-stream:GET /audio/{audioIdx:[0-9]+}/init.mp4,route,chino-stream,GET /audio/{audioIdx:[0-9]+}/init.mp4,,,internal/play/extras.go:73
 route:chino-stream:GET /audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-stream,GET /audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/play/extras.go:74
 route:chino-stream:GET /copy/index.m3u8,route,chino-stream,GET /copy/index.m3u8,,,internal/play/hls.go:176
 route:chino-stream:GET /copy/init.mp4,route,chino-stream,GET /copy/init.mp4,,,internal/play/hls.go:177
 route:chino-stream:GET /copy/{seg:[0-9]+}.m4s,route,chino-stream,GET /copy/{seg:[0-9]+}.m4s,,,internal/play/hls.go:178
-route:chino-stream:GET /healthz,route,chino-stream,GET /healthz,,,internal/http/router.go:138
+route:chino-stream:GET /healthz,route,chino-stream,GET /healthz,,,internal/http/router.go:137
 route:chino-stream:GET /info,route,chino-stream,GET /info,,,internal/play/extras.go:67
 route:chino-stream:GET /master.m3u8,route,chino-stream,GET /master.m3u8,,,internal/play/extras.go:66
-route:chino-stream:GET /metrics,route,chino-stream,GET /metrics,,,internal/http/router.go:150
-route:chino-stream:GET /readyz,route,chino-stream,GET /readyz,,,internal/http/router.go:139
+route:chino-stream:GET /metrics,route,chino-stream,GET /metrics,,,internal/http/router.go:149
+route:chino-stream:GET /readyz,route,chino-stream,GET /readyz,,,internal/http/router.go:138
 route:chino-stream:GET /trickplay/sprite-{n:[0-9]+}.jpg,route,chino-stream,GET /trickplay/sprite-{n:[0-9]+}.jpg,,,internal/play/hls.go:213
 route:chino-stream:GET /trickplay/thumbnails.vtt,route,chino-stream,GET /trickplay/thumbnails.vtt,,,internal/play/hls.go:212
 route:chino-stream:GET /video/index.m3u8,route,chino-stream,GET /video/index.m3u8,,,internal/play/hls.go:184

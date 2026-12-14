@@ -184,8 +184,7 @@ keeps in chino are that person's own.
 - **The original can be read whole only while it exists.** katalog-manager
   serves a title's original by byte range at `/api/play/{itemId}`, a route no
   app calls and the platform does not publish. Once the original is retired,
-  nothing gives the title as one file: chino-stream answers its own
-  whole-file route with “progressive playback needs the original”.
+  nothing gives the title as one file (L.C17).
 - **katalog-manager's image** holds its one program, on a base without a media
   tool.
 
