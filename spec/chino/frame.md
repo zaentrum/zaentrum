@@ -126,11 +126,12 @@ Figure 2.1: The web's frame as deployed on 6 November 2026, on a computer, at
 2. **The side navigation** down the left edge, 80 px wide: home, movies, shows,
    watchlist and zap as icons alone, a house, a film strip, a television, a
    bookmark and a lightning bolt, each in a 48 px square. The current view,
-   home, has its icon in blue on a lighter square, with a blue bar on the
-   square's left edge. The views' names are their tooltips and what a screen
-   reader says, lowercase: “home”, “movies”, “shows”, “watchlist”, “zap”, and
-   the column is a navigation named “views”. The figure, taken before 2.C2 was
-   built, shows no bar.
+   home, has its icon in blue and a blue bar on the line between the rail and
+   the page; the lighter square shows only under the pointer. The views' names
+   are their tooltips and what a screen reader says, lowercase: “home”,
+   “movies”, “shows”, “watchlist”, “zap”, and the column is a navigation named
+   “views”. The figure, taken before 2.C2 was built, shows the current view's
+   icon on the lighter square, and no bar.
 3. **Bottom left: settings**, a gear, pinned at the foot of the side
    navigation, named “settings”. Settings is a view like the others: while it
    is open, its gear is the current one.
@@ -294,7 +295,7 @@ doesn't have.
 | The views | a side navigation down the left edge, 80 px wide; narrower than 768 px, tabs at the bottom | tabs at the bottom; from 600 dp wide, a rail down the left edge, 80 dp wide | a rail down the left edge, 80 dp wide, always as narrow | a rail down the left edge, always as narrow |
 | Their order | home, movies, shows, watchlist, zap, then settings; on a phone the five tabs, without settings | home, movies, shows, watchlist, zap, downloads, then settings | home, movies, shows, watchlist, zap, then settings | as on Android TV |
 | A view in the navigation | its icon alone; its name a tooltip and what a screen reader says, “home”; on a phone, “home” for a screen reader alone | its icon alone; its name only for a screen reader | its icon alone; for a screen reader “Home”, and “Series” for shows | as on Android TV |
-| The current view | its icon blue on a lighter square, with a blue bar on its left edge; on a phone, its icon blue with a blue bar on its top edge | its icon blue on a lighter square; on a phone, its icon blue | the same | the same |
+| The current view | its icon blue, with a blue bar on the line between the rail and the page, and the lighter square only under the pointer; on a phone, its icon blue with a blue bar on its top edge | its icon blue on a lighter square; on a phone, its icon blue | the same | the same |
 | Settings | a gear at the foot of the side navigation, and in the avatar's menu; on a phone, in the avatar's menu alone | the last tab, or the foot of the rail, and in the avatar's menu | at the foot of the rail | at the foot of the rail, and behind the avatar |
 | Zap | a view; on a phone, the fifth tab | a tab, between watchlist and downloads; without a connection it stays and says “Nothing to zap right now” | a view | a view |
 | Downloads | — | Android only: a tab while the server offers downloads or something is on the phone | — | — |
@@ -326,8 +327,8 @@ Figure 2.6 shows the frame on a computer, with movies as the current view. It
 is the web's frame as it is built today (figure 2.1): the views as icons alone
 in a rail down the left edge, and a top bar with the search, the bell and the
 avatar. The target keeps it and changes two things, how the current view is
-marked and how the rail and its items are named (2.C2); each view also gets an
-address of its own (2.C6).
+marked and how the rail and its items are named (2.C2), both built; each view
+also gets an address of its own (2.C6).
 
 ![Figure 2.6: The frame on a computer, at 1280 × 800](./img/frame-computer.png)
 
@@ -341,9 +342,11 @@ Figure 2.6: The frame on a computer, at 1280 × 800.
    film strip, a television, a bookmark and a lightning bolt. A view's name,
    lowercase, is its tooltip and what a screen reader says: “home”, “movies”,
    “shows”, “watchlist”, “zap”.
-3. **The current view**: its icon blue on a lighter square, and a blue bar on
-   the square's left edge, so it never shows by colour alone. A screen reader
-   says it is the current page.
+3. **The current view**: its icon blue, and a blue bar, 2 px wide and as high
+   as the item, on the line between the rail and the page, over the last 2 px
+   of the rail's rule, so it never shows by colour alone. No square lies under
+   it at rest: the lighter square is the pointer's, over any item, the current
+   one too, which stays blue. A screen reader says it is the current page.
 4. **settings**, a gear, pinned at the rail's foot, apart from the views, and
    named “settings” in the same way. While settings is open, the gear is the
    current one. The avatar's menu has settings as well (figure 2.7).
@@ -368,9 +371,20 @@ chino's own, drawn on the design system's colours and sizes. It looks like the
 side navigation of the design system's
 [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/)
 shrunk to its icons, and marks the current view the way that one does, with a
-blue bar on its edge. The mark's chevron and the search field are the design
-system's. For screen readers the rail is a navigation named “views”, and each
-of its items is a link named after its view, its icon left unread.
+blue bar on its edge toward the page. The mark's chevron and the search field
+are the design system's. For screen readers the rail is a navigation named
+“views”, and each of its items is a link named after its view, its icon left
+unread.
+
+On every screen, the current view's bar lies on the edge of the navigation
+that faces the content it opens: on the rail's edge toward the page, on a
+computer, on a phone held sideways (section 2.4.2) and on a TV (section 2.5),
+and on the top edge of the phone's tabs, which faces the page above them
+(section 2.4.1). With the keyboard, the focused item of the rail has the focus
+ring, 2 px of cyan with a 2 px gap around the item's square, and the bar stays
+where it is. A rail too low for its views scrolls, and keeps 4 px of room at
+its ends, so a ring is never cut off. In forced colours the rail's rule is a
+border, and the bar takes the colour the system gives what is selected.
 
 Every screen but the player keeps the frame: a title's page, a person's page,
 settings and the account page open beside the rail and under the bar. A screen
@@ -437,8 +451,8 @@ Figure 2.8: The frame on a phone held upright, at 360 × 780 dp.
 5. **The tabs**: home, movies, shows, watchlist and zap, the computer's five
    views in the same order, in the app as on the web. Each is its icon alone,
    as the apps have them today; a tab's name is what a screen reader says. The
-   current tab is blue, with a blue bar on its top edge, so it doesn't show by
-   colour alone. Zap is a tab like the others and opens inside the bar and the
+   current tab is blue, with a blue bar on its top edge, the edge toward the
+   page (section 2.3), so it doesn't show by colour alone. Zap is a tab like the others and opens inside the bar and the
    tabs ([chapter 10](./zap.md)).
 
 The bar and the tabs are 56 dp high each and the avatar is 28 dp, as the figure
@@ -481,7 +495,8 @@ Figure 2.10: The frame on a phone held sideways, at 780 × 360 dp.
 1. **The tabs**, as a rail down the left edge, 80 dp wide, each tab 48 dp, as the
    computer's rail: the same five tabs in the
    same order, each its icon alone.
-2. **The current tab** is blue, with a blue bar on its edge.
+2. **The current tab** is blue, with a blue bar on the rail's edge toward
+   the page, as on a computer (section 2.3).
 3. **The bar**, 48 dp high instead of 56, with the product's name, the search
    icon, the bell and the avatar, as upright.
 4. **The page** takes the rest: the whole height under the bar.
@@ -532,14 +547,15 @@ Figure 2.11: The frame on a TV, at 960 × 540 dp.
    alone, each in a 48 dp square, as on a computer. It never opens and shows
    no names; a view's name, lowercase, is what a screen reader says.
 3. **The current view and the focus.** The current view is marked as on a
-   computer: its icon blue on a lighter square, with a blue bar on the
-   square's left edge, so the person knows where they are while the focus is
-   on the page. Left from the page's first column moves the focus into the
+   computer: its icon blue, and a blue bar, 4 dp wide at a TV's size, on the
+   rail's edge toward the page, with no lighter square, so the person knows
+   where they are while the focus is on the page. Left from the page's first column moves the focus into the
    rail, onto the current view; up and down move between the items, OK opens
    one, and right, or back, puts the focus back on the page where it was. The
    focused item has the design system's
    [TV focus](https://nalet.github.io/design-system/patterns/tv-focus/): the
-   ring outside it, and 5 % growth.
+   ring outside it, and 5 % growth. The current view, focused, looks like any
+   focused item and stays blue, and its bar stays where it is.
 4. **settings**, a gear, at the rail's foot, as on a computer. On a TV it is
    the way to settings, because the avatar opens who's watching there.
 5. **The search field**, at the start of the bar, with the placeholder
@@ -678,7 +694,7 @@ words to [chapter 9](./search.md), the avatar's look to
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
 | 2.C1 | The avatar's menu, with settings in it | Web, Phone app | Web: **account** and **sign out**, without the name or the email address and without settings; it closes only with a click outside it or on the avatar, and on a phone it drops down under the avatar. Phone app: no menu; the avatar opens the account page | figure 2.7: one sheet under the avatar, its right edge on the avatar's: the name and, quieter, the email address, then account and settings, items of the design system's menu, and sign out set apart under a rule; the header and the rule are built on the design system's tokens around its menu's items, as figure 2.7 draws them by hand (since 0.5.0 the design system has a user menu of its own, `UserMenu`, with both; the frame stays chino's own, 2.C11); Esc, a click outside it or on the avatar closes it, the focus back on the avatar; the arrow keys move between its items; on a phone the same menu opens under the avatar (section 2.4.1); on a computer settings stays at the rail's foot as well (2.C2). Built before 2.C3, which takes settings out of the phone's tabs | built |
-| 2.C2 | The computer's rail: the current view's bar, and the names lowercase | Web | the views as icons alone in a side navigation down the left edge, 80 px wide, with the logo at its top, “>c” in the monospace face with the “>” in blue, and settings, a gear, at its foot (figure 2.1); the current view's icon blue on a lighter square, so it shows by colour alone; the names capitalised as tooltips and for screen readers, “Home” to “Settings”; the logo's tooltip “Chino — Home” and its name for screen readers “Chino”; the views' column a navigation without a name | figure 2.6: the rail as it is built, with these changes: the current view keeps its blue icon on the lighter square and gets a blue bar on the square's left edge; the names lowercase as tooltips and for screen readers, “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, the rail a navigation named “views”; the mark “>c”, drawn with the design system's chevron, leads home as today, its tooltip and its name for screen readers “chino, home”. Stays as deployed: the rail's 80 px, its 48 px squares, the icons and their order, settings pinned at the foot and current while it is open, the current view told to screen readers as the current page, the column scrolling where the views don't fit its height, the mark in the cell over the rail, and the top bar beside it, with the search field at its start, up to 576 px wide, the bell and the avatar | built |
+| 2.C2 | The computer's rail: the current view's bar, and the names lowercase | Web | the views as icons alone in a side navigation down the left edge, 80 px wide, with the logo at its top, “>c” in the monospace face with the “>” in blue, and settings, a gear, at its foot (figure 2.1); the current view's icon blue on a lighter square, so it shows by colour alone; the names capitalised as tooltips and for screen readers, “Home” to “Settings”; the logo's tooltip “Chino — Home” and its name for screen readers “Chino”; the views' column a navigation without a name | figure 2.6: the rail as it is built, with these changes: the current view keeps its blue icon and gets a blue bar, 2 px wide and as high as the item, on the line between the rail and the page, over the rail's rule, and no lighter square at rest, the lighter square the pointer's alone, over the current view too; the focused item the focus ring, 2 px of cyan with a 2 px gap around its square, the bar staying where it is; a rail too low for its views keeps 4 px of room at its ends, so a ring is never cut off; in forced colours the rail's rule a border and the bar in the colour of what is selected (section 2.3); the names lowercase as tooltips and for screen readers, “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, the rail a navigation named “views”; the mark “>c”, drawn with the design system's chevron, leads home as today, its tooltip and its name for screen readers “chino, home”. Stays as deployed: the rail's 80 px, its 48 px squares, the icons and their order, settings pinned at the foot and current while it is open, the current view told to screen readers as the current page, the column scrolling where the views don't fit its height, the mark in the cell over the rail, and the top bar beside it, with the search field at its start, up to 576 px wide, the bell and the avatar. Rewritten on 14 December 2026 and approved by the owner the same day: the target was the blue icon on the lighter square with the bar on the square's left edge, as first built; the bar now lies on the rail's edge toward the page, as on every screen (section 2.3) | built |
 | 2.C3 | The phone's frame held upright: the bar and five tabs | Web, Phone app | Web: the bar a search field, the bell and the avatar, without the product's name; six tabs, icons alone, zap fifth and settings sixth. Phone app: the same bar; seven tabs on Android and six on iOS, icons alone, zap and settings among them; on Android downloads is left out where the server offers none and nothing is on the phone | figures 2.8 and 2.9: chino led by the design system's chevron, the search icon, the bell and the avatar in the bar; five tabs, in the app as on the web: home, movies, shows, watchlist and zap, each its icon alone, as today, and named for a screen reader, the current one blue with a blue bar on its top edge; zap a tab, opening inside the bar and the tabs ([chapter 10](./zap.md), 10.C1); no downloads tab: in the phone app downloads is an item of the avatar's menu, right under account, with its icon, there while the server offers downloads or something is on the phone, none on iOS until 13.C6, opening the downloads screen with a back arrow and its name in place of the bar ([chapter 13](./downloads.md)); settings in the avatar's menu (2.C1); without a connection the phone app leaves zap's tab out (10.C21). Rewritten 13 December 2026: the tabs were home, movies, shows, watchlist and downloads, with zap from home in the phone app (4.C16, withdrawn) | approved |
 | 2.C4 | The phone's frame held sideways | Web, Phone app | by the width: the web from 768 px wide has the computer's frame, its views scrolling in their column on a phone held sideways (figure 2.3); the phone app from 600 dp wide, measured on the window, has an 80 dp rail with the logo, the tabs' icons and settings at its foot, under the upright bar | by the short side: a screen or a window less than 600 dp on its short side has the phone's frame held either way, sideways the tabs as a 80 dp rail at the left, icons alone, the same five views as upright, and the bar 48 dp high (figure 2.10); 600 dp and more, the computer's frame (section 2.3) | approved |
 | 2.C5 | Every screen in the frame, but the player and zap | Web, Phone app, Android TV, Samsung TV | Web: a title's page, a person's page and the account page without the frame; since 14 December 2026 settings, an addon's page and the notifications show on a phone the back arrow and their name in place of the bar, the tabs staying, as the target has it. Phone app: every screen opened from a tab covers the frame, tabs included, with its own top; zap keeps the top bar and the tabs. Android TV, Samsung TV: a title's page has no rail and no bar | every screen inside the frame except the player, and except zap on a TV; on a phone, a screen opened from a view has a back arrow and its name in place of the bar, and the tabs stay (section 2.4.1). This change builds the frame's part and the account page; the screens with a change of their own follow it: a title's page 6.C1, a person's page 7.C1 and the phone app's notifications 15.C5 | approved |
@@ -693,7 +709,7 @@ words to [chapter 9](./search.md), the avatar's look to
 | 2.C14 | Every screen works with the device's screen reader, and on the web with a keyboard | Web, Phone app, Android TV, Samsung TV | no app was tried with a screen reader. Web: a poster card opens its title by pointer alone, as it is neither a link nor a button; the search field has no name but its placeholder; the window's title is “chino” on every screen; the report dialog is no dialog to a screen reader and keeps no focus. Phone app: the avatar has no name; nothing was looked at on iOS. Android TV: the avatar has no name. Samsung TV: the app keeps its own focus as a mark on the page, gives no control the browser's focus and draws its controls as plain blocks, so the TV's voice guide has nothing to follow | section 2.6.2 and ADR-0023, parts 6 and 7: on every screen and in every state each control has a name, a kind and a state, the order of focus is the order of reading, what changes away from the focus is said, and every action can be done with TalkBack (Phone app, Android TV), VoiceOver (Phone app on iOS), the voice guide (Samsung TV) and, on the Web, a screen reader in the browser and a keyboard alone: **skip to content** as the Tab key's first stop, a link or a button for whatever opens something, Esc closing the layer on top with the focus back where it was, and a window's title that names the screen, “movies · chino”. Samsung TV: the control with the app's focus also has the browser's focus, a kind and its name. Each repository gets the program's check: Web, Samsung TV the accessibility checker and the keys on every page and state; Phone app, Android TV a test of every screen's names, kinds and states. A changed chapter's screens are walked with the screen reader before the change is verified. The single names stay with their changes (2.C2, 2.C9, 9.C14, 11.C18) | approved |
 | 2.C15 | Text follows the device's text size, and motion the device's setting | Web, Phone app, Android TV, Samsung TV | no app was tried at a larger text size. Web: its sizes follow the browser's text size and zoom; less motion is honoured by the hero, the picture's layers, the subtitle line and one menu, and by nothing else. Phone app: its sizes follow the phone's text size, in boxes of a fixed height in places; its code reads no setting for less motion. Android TV: its sizes follow the TV's text scale; its code reads no setting for less motion. Samsung TV: a fixed size, and no setting read | section 2.6.3 and ADR-0023, part 6: at a text size of 200 % (Web: the browser's zoom, down to a window 320 px wide; Phone app, Android TV: the device's setting) every text is whole and every control can be used: a line wraps, its row grows, nothing overlaps or is cut off; where the device asks for less motion nothing moves on its way, and a change shows its end state at once (Web, Samsung TV: the browser engine's setting, where it has one; Phone app, Android TV: the system's). A Samsung TV has no text size to follow | approved |
 | 2.C16 | Samsung TV: the avatar alone, at the bar's right end | Samsung TV | the account's name written beside the avatar in the top bar, in no other app; the bell and the avatar right after the search field, in the middle of the bar | the avatar alone, the bell before it, at the bar's right end, as on the web and on Android TV; the account's name is what a screen reader says of it (section 2.8); it stays there, as section 2.5 has it | built |
-| 2.C17 | The TV's rail and bar as the computer's | Android TV, Samsung TV | the computer's frame, with the logo at the top of the rail; the current view's icon blue on a lighter square, so it shows by colour alone; a screen reader names the rail's items “Home”, “Movies”, “Series” for shows, “Watchlist”, “Zap” and “Settings”. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move the focus to the nearest item in their direction, and nothing remembers where it was; a focused item has the blue ring outside it and doesn't grow | section 2.5 and figure 2.11: the mark “>c”, drawn with the design system's chevron, in the bar's first cell over the rail, as on a computer, taking no focus; the current view marked as on a computer, its icon blue on a lighter square with a blue bar on the square's left edge; the rail's items named “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, as on a computer; left from the page's first column onto the current view, up and down between the items, OK opens one, right or back to the page where the focus was, up from the page's first row into the bar; the focused item with the design system's TV focus, the ring outside it and 5 % growth. Stays as deployed: the rail of icons alone, which never opens, settings at its foot, and the top bar with the search field, the bell and the avatar. The safe area is 2.C8, who's watching from the avatar on the Samsung TV 3.C11, the avatar's name 2.C9 | proposed |
+| 2.C17 | The TV's rail and bar as the computer's | Android TV, Samsung TV | the computer's frame, with the logo at the top of the rail; the current view's icon blue on a lighter square, so it shows by colour alone; a screen reader names the rail's items “Home”, “Movies”, “Series” for shows, “Watchlist”, “Zap” and “Settings”. Android TV: a focused item has the ring outside it, 5 % larger. Samsung TV: the arrow keys move the focus to the nearest item in their direction, and nothing remembers where it was; a focused item has the blue ring outside it and doesn't grow | section 2.5 and figure 2.11: the mark “>c”, drawn with the design system's chevron, in the bar's first cell over the rail, as on a computer, taking no focus; the current view marked as on a computer, its icon blue and a blue bar, 4 dp wide, on the rail's edge toward the page, with no lighter square, and focused it looks like any focused item and stays blue, its bar where it is; the rail's items named “home”, “movies”, “shows”, “watchlist”, “zap” and “settings”, as on a computer; left from the page's first column onto the current view, up and down between the items, OK opens one, right or back to the page where the focus was, up from the page's first row into the bar; the focused item with the design system's TV focus, the ring outside it and 5 % growth. Stays as deployed: the rail of icons alone, which never opens, settings at its foot, and the top bar with the search field, the bell and the avatar. The safe area is 2.C8, who's watching from the avatar on the Samsung TV 3.C11, the avatar's name 2.C9 | proposed |
 | 2.C18 | One heading and one edge on every view | Web, Phone app, Android TV, Samsung TV | compared on 14 December 2026, the same account on the same server. Web: movies and shows headed in the monospace face, 36 px and bold; watchlist and settings lighter, semibold, and 30 px at a phone's width; search's heading, the count of results and the words searched for, 24 px. Phone app: movies, shows and the watchlist in the monospace face, 36 dp and bold, at the page's edge; the product's name in the bar about 20 dp further in than the web's. Android TV: every view's heading bold in the monospace face at the TV's size, a list's name on the watchlist 8 dp in from the page's edge. Samsung TV: not compared yet | Recommended: every view's name in the design system's page heading, the monospace voice in bold, as movies and shows have it in all three apps today, at the device's size (section 2.1): movies, shows, watchlist, settings, notifications and search alike; the heading, the names of the page's rows and the product's name in the bar start at the page's edge. The other choice: each view's heading as its chapter draws it, which keeps the watchlist and settings lighter than movies on the web | proposed |
 
 ## 2.8 Words

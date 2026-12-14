@@ -190,11 +190,13 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .computer.railed > .tb .mark svg { width: 16px; height: 16px; }
 .computer.railed > .tb .search-field { width: 576px; } /* as built: the search leads the bar, after the mark */
 .computer.railed > .crail { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0;
-                            background: var(--bg-2); border-right: 1px solid var(--border); position: relative; z-index: 9; }
-.computer.railed > .crail .it { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); }
+                            background: var(--bg-2); box-shadow: inset -1px 0 0 var(--border); position: relative; z-index: 9; } /* the rule: the rail's last px */
+.computer.railed > .crail .it { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); position: relative; }
 .computer.railed > .crail .it svg.i { width: 24px; height: 24px; }
-/* the current view: blue on a lighter square, as built, and a bar on its edge, so not by colour alone */
-.computer.railed > .crail .it.on { color: var(--cloud-blue); background: var(--surface-2); box-shadow: inset 2px 0 0 var(--cloud-blue); }
+/* the current view: its icon blue, and a 2 px bar on the rail's edge toward the page, over the rule, so not by colour
+   alone; no lighter square at rest, which is the pointer's (chapter 2, section 2.3) */
+.computer.railed > .crail .it.on { color: var(--cloud-blue); }
+.computer.railed > .crail .it.on::after { content: ""; position: absolute; top: 0; bottom: 0; right: -16px; width: 2px; background: var(--cloud-blue); }
 .computer.railed > .crail .gap { flex: 1; }
 .computer.railed > .cpage { grid-column: 2; grid-row: 2; min-width: 0; overflow: hidden; }          /* a page's content below the bar */
 
@@ -220,9 +222,9 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .phone.side > .side-col > .tb.back { gap: 10px; padding: 0 12px 0 6px; }
 .phone.side > .side-col > .tb.back .title { font: 600 16px/1 var(--ff-mono); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phone.side > .siderail { width: 80px; height: auto; flex: none; display: flex; flex-direction: column; justify-content: center; gap: 8px;
-                          grid-template-columns: none; border-top: 0; background: var(--bg-2); border-right: 1px solid var(--border); position: relative; z-index: 10; }
+                          grid-template-columns: none; border-top: 0; background: var(--bg-2); box-shadow: inset -1px 0 0 var(--border); position: relative; z-index: 10; }
 .phone.side > .siderail span { height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font: 500 10px/1 var(--ff-mono); color: var(--fg-dim); }
-.phone.side > .siderail .on { color: var(--cloud-blue); box-shadow: inset 2px 0 0 var(--cloud-blue); }
+.phone.side > .siderail .on { color: var(--cloud-blue); box-shadow: inset -2px 0 0 var(--cloud-blue); } /* the bar on the edge toward the page */
 
 /* the TV's frame: the computer's, at a TV's size (chapter 2, section 2.5). The bar, 64 dp high, sits under the
    safe area's top edge and the rail, 80 dp wide, right of its left edge; their backgrounds run to the screen's
@@ -239,10 +241,14 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .tv.railed > .tb .search-field { width: 480px; }
 .tv.railed > .tb .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .tv.railed > .crail { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0 35px 48px;
-                      background: var(--bg-2); border-right: 1px solid var(--border); position: relative; z-index: 9; }
-.tv.railed > .crail .it { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); }
+                      background: var(--bg-2); box-shadow: inset -1px 0 0 var(--border); position: relative; z-index: 9; }
+.tv.railed > .crail .it { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); position: relative; }
 .tv.railed > .crail .it svg.i { width: 24px; height: 24px; }
-.tv.railed > .crail .it.on { color: var(--cloud-blue); background: var(--surface-2); box-shadow: inset 2px 0 0 var(--cloud-blue); }
+/* the current view on a TV: its icon blue and a 4 dp bar on the rail's edge toward the page, no lighter square;
+   focused, it grows as any focused item and its bar stays where it is, so the bar is drawn smaller by the growth */
+.tv.railed > .crail .it.on { color: var(--cloud-blue); }
+.tv.railed > .crail .it.on::after { content: ""; position: absolute; top: 0; bottom: 0; right: -16px; width: 4px; background: var(--cloud-blue); }
+.tv.railed > .crail .it.on.focus::after { top: 1.143px; bottom: 1.143px; right: -14.095px; width: 3.81px; }
 .tv.railed > .crail .gap { flex: 1; }
 .tv.railed > .tpage { grid-column: 2; grid-row: 2; min-width: 0; position: relative; overflow: hidden; }
 
@@ -250,7 +256,8 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s32 { width: 32px; height: 32px; 
 .tv > .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 104px; background: rgba(11,15,25,.9); z-index: 10;
               display: flex; flex-direction: column; align-items: flex-start; padding: 27px 0 27px 48px; gap: 6px; }
 .tv > .rail .it { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--fg-muted); position: relative; }
-.tv > .rail .it.cur { color: var(--fg); box-shadow: inset 4px 0 0 var(--cloud-blue); }
+.tv > .rail .it.cur { color: var(--cloud-blue); }
+.tv > .rail .it.cur::after { content: ""; position: absolute; top: 0; bottom: 0; right: -16px; width: 4px; background: var(--cloud-blue); } /* on the rail's edge toward the page */
 .tv > .rail .av { margin: 0 4px 14px 0; }
 .tv > .rail .gap { flex: 1; }
 .tv .b { height: 40px; padding: 0 16px; font-size: 13px; }

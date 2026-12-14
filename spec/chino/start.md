@@ -449,7 +449,10 @@ signs in the way that server is set up for.
 Figure 3.5: Sign in, on a phone held upright, at 360 × 780 dp.
 
 1. **The server's name** is in the heading, so the person sees where they sign
-   in before a page opens. The sentence under it says what happens next.
+   in before a page opens. The sentence under it says what happens next. The
+   name is the host of the server's address, with its port where that isn't
+   the default one, “media.example.com” or “media.example.com:8443”; a server
+   has no name of its own to show in its place (3.C24).
 2. **sign in**, the primary button, opens the server's sign-in page in the
    browser, and is busy while the page is open. When the person has signed in,
    the browser hands back to the app, which opens home ([chapter 4](./home.md))
@@ -457,7 +460,10 @@ Figure 3.5: Sign in, on a phone held upright, at 360 × 780 dp.
    is as it was.
 3. **change server**, a quiet button, opens figure 3.2 again, for an address
    that turned out to be the wrong one. It asks nothing, as nobody is signed in
-   yet.
+   yet. Where sign in opens for an account that must sign in again (section
+   3.4.4), there are accounts on the device: change server then asks first,
+   and removes the accounts of the server being left, as settings' change
+   server does ([chapter 16](./settings.md), section 16.5.5; 3.C23).
 
 Before it offers **sign in**, the app asks the server for its sign-in once
 more, so that a server whose sign-in changed since it was added is followed.
@@ -500,10 +506,15 @@ Figure 3.7: Sign in with a code, on a TV, at 960 × 540 dp.
 5. **change server**, a button, is the only thing to focus, so it has the
    focus: the ring outside it, the lighter surface, 5 % larger. When the
    screen opens from who's watching to add an account (section 3.5), it has no
-   change server, and Back goes back to who's watching.
+   change server, and Back goes back to who's watching. When it opens for an
+   account that must sign in again, change server asks first, as on a phone
+   (3.C23).
 
 A code holds as long as the server's sign-in allows. When it runs out, the
 screen says “The code expired.”, with **try again**, which asks for a new one.
+After a code that failed, for any reason of section 3.8, **try again** has the
+focus, and change server, where the screen has it, stays under it (3.C8,
+3.C25).
 
 ### 3.4.4 On the web
 
@@ -762,6 +773,9 @@ what happens when the server refuses a sign-in later, to
 | 3.C20 | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | when the account that is open signs out, is removed, or its sign-in is refused, the app makes the next account on the device the active one without a question (the phone app's account store, the Samsung TV's session, the Android TV's account store): a person whose account is capped signs out and is in another person's account | section 3.5.5: the app opens on who's watching instead, whether an account on the device has a code or not, and on sign in where none is left, and makes no other account the active one by itself (amended on 12 December 2026, the owner); the check sits in each app's one place where an account becomes the active one, so 3.C11, 2.C7, 16.C13 and 3.C19 have it too; built with 3.C16 (the owner, 2026-12-06) | approved |
 | 3.C21 | The phone app's sign-in returns to the app's own id | Phone app, Server, Operator, Docs | every build returns to `cloud.nalet.chino:/oauth/callback`, fixed in the code, whatever its app id is; a fork shares it with every other build; `/api/config` names the app's client and not the addresses registered for it, so no build can tell what a server accepts | section 3.4.5: the address is the app's own id and `:/oauth/callback`; `/api/config` names the registered ones in `oidcRedirectUris.mobile`, and the app uses its own where it is named, the earlier one everywhere else; the operator registers both in the bundled realm, and `identity.mobileRedirectUris` adds a fork's, or names what one's own provider has; the server and the operator a release before the app | approved |
 | 3.C22 | The server's sign-in page names the app | Web, Phone app, Operator | the bundled sign-in page has the platform's look and mark, “>z”, “sign in” and “to continue to zaentrum”, whichever app sent the person there; the web goes there at once, showing chino's icon over “Signing you in…” on the way, and the phone app after its own screens of sections 3.3 and 3.4; a TV shows a code, and the page that takes it is the same; compared on 14 December 2026 | Recommended: the bundled sign-in page keeps the platform's mark and the design system's look, the same for every app and for the portal, and names the app that sent the person there, “to continue to chino”, so a person who opened chino sees chino named before the first field; chino draws no sign-in page of its own; an installation with an identity provider of its own keeps that provider's page. The other choice: the page as today, naming the platform for every app | proposed |
+| 3.C23 | Sign in again: change server asks first | Phone app, Android TV, Samsung TV | Phone app: **Change server** on sign in, a link that asks nothing. Android TV, Samsung TV: sign in has no change server (section 3.2.5). The spec said nothing of sign in for an account that must sign in again: section 3.4.1 has change server ask nothing, as nobody is signed in yet | sections 3.4.1 and 3.4.3: where sign in opens for an account that must sign in again, change server shows, asks first and then removes the accounts of the server being left, as settings' change server does (section 16.5.5). Proposed on 14 December 2026 | proposed |
+| 3.C24 | The server's name is its host | Phone app, Android TV, Samsung TV | the spec's examples name the host, “sign in to media.example.com”, but nothing says what the name is, whether the port belongs to it, or whether a name the server gives itself takes its place | section 3.4.1: the server's name is the host of its address, with its port where that isn't the default one, “media.example.com:8443”; a server has no name of its own to show in its place. Proposed on 14 December 2026 | proposed |
+| 3.C25 | A TV: change server after a failed code | Android TV, Samsung TV | Android TV: sign in has no change server, and a failure shows **try again**. Samsung TV: the same, “The code expired. Please try again.” with **Try again** | section 3.4.3: after a code that failed, **try again** has the focus, as 3.C8 has it, and change server, where the screen has it, stays under it. Proposed on 14 December 2026 | proposed |
 
 ## 3.8 States
 

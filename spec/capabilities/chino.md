@@ -58,8 +58,8 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 |---|---|---|---|---|
 | `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
-| `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
-| `sign-in-with-code` | 3.C7, 3.C8 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
+| `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22, 3.C24 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
+| `sign-in-with-code` | 3.C7, 3.C8, 3.C24, 3.C25 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
 | `choose-account-at-start` | 3.C4, 3.C10, 3.C11, 3.C19 | build | — | — |
@@ -67,7 +67,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `add-account` | 3.C10, 3.C11, 3.C19 | build | — | — |
 | `remove-account` | 3.C10, 16.C14 | build | — | — |
 | `sign-out` | 2.C1, 16.C12, 16.C13, 16.C14 | build | — | — |
-| `change-server` | 16.C6, 16.C14 | build | `chino-api GET /api/config` | `server-address` |
+| `change-server` | 16.C6, 16.C14, 3.C23 | build | `chino-api GET /api/config` | `server-address` |
 | `install-web-app` | — | — | — | — |
 | `find-server-on-network` | N.C12, 3.C14, 3.C15 | build, the rest ruled out | — | — |
 | `get-app-from-store` | 3.C18 | build | — | — |
@@ -579,7 +579,7 @@ What the server tells a person, in the bell. Specified in [chapter 15](../chino/
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `see-notifications` | 15.C1, 15.C2, 15.C3, 15.C5, 15.C6, 15.C7, 15.C8, 15.C9, 15.C10, 15.C13 | — | `chino-api GET /api/v1/notices`, `zaentrum-portal GET /api/portal/me/notices` | `notice-poll` |
-| `open-notification` | 15.C4, 15.C11, 15.C12 | build | `chino-api POST /api/v1/notices/{noticeId}/read`, `zaentrum-portal POST /api/portal/me/notices/{id}/read` | — |
+| `open-notification` | 15.C4, 15.C11, 15.C12, 15.C14 | build | `chino-api POST /api/v1/notices/{noticeId}/read`, `zaentrum-portal POST /api/portal/me/notices/{id}/read` | — |
 | `follow-notification-link` | 15.C4 | — | — | — |
 | `clear-notifications` | 15.C3, 15.C8, 15.C11 | — | `chino-api POST /api/v1/notices/read-all`, `chino-api DELETE /api/v1/notices/{noticeId}`, `zaentrum-portal POST /api/portal/me/notices/read-all` and 1 more | — |
 | `get-push-notification` | — | later | — | — |

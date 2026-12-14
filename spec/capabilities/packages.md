@@ -161,7 +161,7 @@ flowchart LR
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
-| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 1 | 14 | 2 | 0 |
+| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 14 | 2 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 24 | 1 | 22 | 1 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
@@ -174,7 +174,7 @@ flowchart LR
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
-| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 13 | 2 | 11 | 0 | 0 |
+| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 11 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 22 | 1 | 20 | 1 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
@@ -303,6 +303,9 @@ Adding a server, signing in, who's watching. 3.C19 and 3.C20 wait for the accoun
 | [3.C20](../chino/start.md#37-changes) | No account opens by itself when the open one goes | Phone app, Android TV, Samsung TV, Web | approved |
 | [3.C21](../chino/start.md#37-changes) | The phone app's sign-in returns to the app's own id | Phone app, Server, Operator, Docs | approved |
 | [3.C22](../chino/start.md#37-changes) | The server's sign-in page names the app | Web, Phone app, Operator | proposed |
+| [3.C23](../chino/start.md#37-changes) | Sign in again: change server asks first | Phone app, Android TV, Samsung TV | proposed |
+| [3.C24](../chino/start.md#37-changes) | The server's name is its host | Phone app, Android TV, Samsung TV | proposed |
+| [3.C25](../chino/start.md#37-changes) | A TV: change server after a failed code | Android TV, Samsung TV | proposed |
 
 ## Home
 
@@ -626,6 +629,7 @@ The bell and what it holds. After: [The frame, and the design system in the apps
 | [15.C11](../chino/notifications.md#157-changes) | Samsung TV: the focus | Samsung TV | approved |
 | [15.C12](../chino/notifications.md#157-changes) | Samsung TV: an episode opens its show | Samsung TV | approved |
 | [15.C13](../chino/notifications.md#157-changes) | Samsung TV: no loading state | Samsung TV | approved |
+| [15.C14](../chino/notifications.md#157-changes) | A TV: the web's word where it can open the target, none where it can't | Android TV, Samsung TV | proposed |
 
 ## Settings and account
 

@@ -316,7 +316,11 @@ Figure 15.7: The notifications on a TV, at 960 × 540 dp.
    right moves the focus to it. After a delete the focus moves to the
    notification now in its place, and after **mark all read** to the newest.
 5. **A notification that leads to a page** shows no label: a TV shows no web
-   pages, so OK only marks it read.
+   pages, so OK only marks it read. Where the TV can open what a notification
+   leads to, it uses the web's and the phone's word for it: **open title**, and
+   **open page** for an addon's page, which opens in the app
+   ([chapter 19](./addons.md), section 19.5.6); a link to an address outside
+   the app has no label (15.C14).
 
 ## 15.6 What notifications do
 
@@ -346,7 +350,8 @@ A notification leads to one place, so opening it is never a choice:
 - **Else its link**, while the link stays on this server: the web opens it in
   the same tab, the phone app in the phone's browser. A link anywhere else is
   never followed, and the notification shows no label then.
-- **On a TV**, only the title: a TV follows no link.
+- **On a TV**, the title, or an addon's page, which opens in the app
+  ([chapter 19](./addons.md)); a TV follows no link.
 - **Neither**: opening the notification only marks it read.
 
 ### 15.6.3 Asking the server
@@ -387,6 +392,7 @@ the banner's wording to [chapter 17](./errors.md).
 | 15.C11 | Samsung TV: the focus | Samsung TV | back from a title it starts on the newest, not on the notification that opened it; after a delete it moves to the next notification's Delete, or the one before's, or the bell | back from a title, on the one that opened it; after a delete, on the notification now in its place (section 15.5) | approved |
 | 15.C12 | Samsung TV: an episode opens its show | Samsung TV | an episode opens a page of its own | its show's page, at that episode ([chapter 6](./title-actions.md)) | approved |
 | 15.C13 | Samsung TV: no loading state | Samsung TV | while the screen has no list yet, a spinner turns over “Loading notices…” | none: the screen shows the list the bell already has, and the answer updates it in place (section 15.8) | approved |
+| 15.C14 | A TV: the web's word where it can open the target, none where it can't | Android TV, Samsung TV | Android TV: “Open” for a title, and **open page** for an addon's page since 19.C16. Samsung TV: “Open”. Section 15.9 had no word for an addon's page | sections 15.5 and 15.9: the same word as the web and the phone for the same action where the TV can open the target, **open title**, and **open page** for an addon's page in the app (section 19.5.6); no label for a link to an address outside the app. Proposed on 14 December 2026 | proposed |
 
 ## 15.8 States
 
@@ -445,7 +451,7 @@ Figure 15.10: A server without notifications, on a TV.
 | The bell | its count, “2”, “99+” |
 | The bell, for screen readers | notifications, 2 unread · notifications |
 | The panel and the screen | notifications · mark all read |
-| A notification | “subtitles · 5m” (whom from · how long ago) · open title · open link |
+| A notification | “subtitles · 5m” (whom from · how long ago) · open title · open link · open page, for an addon's page ([chapter 19](./addons.md)); on a TV, open title and open page alone |
 | How long ago | now · 5m · 3h · 2d · 28 Oct · 12 Sep 2025 |
 | An unread notification, for screen readers | unread, before its title |
 | Delete, for screen readers | delete notification: German subtitles for Sintel |
