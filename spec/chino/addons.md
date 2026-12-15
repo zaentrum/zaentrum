@@ -265,10 +265,11 @@ install whose section breaks a rule, with the reason, and writes nothing:
   movies, shows, watchlist, zap, downloads, search, notifications, settings,
   account, sign out, help, more;
 - a `progress` stands anywhere but on a list's row or a page for one thing;
-  one of its values is not a path into the answer; its `states` name a state
-  other than `active`, `waiting` and `failed`; or it names neither a share nor
-  any other value: `done`, `total`, `episodes`, `speed` or `left`, so that one
-  with a text alone is refused (19.C21, section 19.6);
+  one of its values, or a row's `more`, is not a path into the answer; its
+  `states` name a state other than `active`, `waiting` and `failed`; or it
+  names neither a share nor any other value: `done`, `total`, `episodes`,
+  `speed`, `left`, `failed` or `lastReport`, so that one with a text alone is
+  refused (19.C21, section 19.6);
 - an object names a key twice, or the section is larger than 64 KiB.
 
 The limits of schema 1:
@@ -279,11 +280,11 @@ The limits of schema 1:
 | contributions an app shows of all addons | two groups in search, three sections on a title's page, four pages; those of the addons installed first |
 | a `title`, a row's title on a page | 40 characters |
 | a card | its title 80 characters, its line 40, its badge 12 |
-| a list's row | its title 80 characters, its line 40, its note 80, its status 24 |
+| a list's row | its title 80 characters, its line 40, its note 80, its status 24; its `more` a whole number from 0 to 9,999 |
 | a fact | its label 24 characters, its text 80; six facts |
 | a page for one thing | its title 120 characters, six facts of 40, a text of 600, a status of 24, four sections |
 | an action | its label 24 characters, its question 200, its toast 120; three actions |
-| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes each a whole number, 9,999 at the most, and of at least 1; bytes done, bytes in all and a speed each a whole number from 0 to 9,007,199,254,740,991 |
+| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes each a whole number, 9,999 at the most, and of at least 1; bytes done, bytes in all and a speed each a whole number from 0 to 9,007,199,254,740,991; its failed count a whole number from 0 to 9,999; its last report a time in RFC 3339 |
 | `empty` | 120 characters |
 | cards in a row; rows on a page; rows of a list | 20; 6; 50 |
 | values of a contribution or an action | 8 |
@@ -765,10 +766,16 @@ Which slot takes which:
 | `cards` | `items`; `when`; `card`: `title`, `line`, `picture`, `badge` (a text and its `tones`), `open` |
 | `facts` | `facts[]`: each a `label` and a `text` or a `time`, with a `when` |
 | `rows` | `rows[]`: each a `title`, a `read` of its own or `items` in the page's, a `when`, and a `card`; `empty` |
-| `list` | `items`; `when`; `row`: `title`, `line`, `picture`, `note`, `status` (a text and its `states`), `time`, `progress`, `open`, `actions[]`; `empty` |
+| `list` | `items`; `when`; `row`: `title`, `line`, `picture`, `note`, `status` (a text and its `states`), `time`, `progress`, `more`, `open`, `actions[]`; `empty` |
 | `detail` | `title`, `picture`, `facts[]`, `text`, `status`, `progress`, `actions[]`, `sections[]`: each a `title`, `items` and a `card` |
 
 `progress` comes with 19.C21; figures 19.19 to 19.22, 19.30 and 19.31 draw it.
+
+`more` on a row is the path to how many more there are of what the row stands
+for, such as how many more people asked for a title: a whole number from 0 to
+9,999, and 0 is passed on as 0. portal-api passes it on as a number where the
+answer holds one, and leaves it out where it is missing, null, no number, a
+fraction, below 0 or past its limit.
 
 - **A card** is a poster at the size the library's have on that screen, its
   title on one line and its line under it, in the faces a library card has. A
@@ -805,6 +812,8 @@ Which slot takes which:
 | `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”, each a whole number, 9,999 at the most and of at least 1, so “0 of 0” and “2.5 of 8” are none. Where the answer gives both, they take the place of the size in the value line; else the size shows. More done than in all is passed on as it is, not cut |
 | `speed` | the path to the bytes a second, a whole number as `done` is: “12 MB/s” |
 | `left` | the path to the seconds still to go: “about 4 minutes left” |
+| `failed` | the path to how many of a show's episodes failed, a whole number from 0 to 9,999, and 0 is passed on as 0. Where it is missing, null, no number, a fraction, below 0 or past its limit, it is left out |
+| `lastReport` | the path to the time of the last report, a text in RFC 3339, such as `2026-12-01T10:00:00Z`; portal-api passes it on in UTC. Where it is missing, null, no text or in another form, it is left out |
 | `text` | the addon's own words after the numbers, a text: “waiting for a source” |
 | `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red; without one, `active` |
 | `when` | where it shows |
