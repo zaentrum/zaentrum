@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 512 |
-| proposed | 17 |
+| Numbered changes | 514 |
+| proposed | 19 |
 | approved | 433 |
 | built | 59 |
 | verified | 0 |
@@ -90,6 +90,7 @@ Approving the change takes the recommendation.
 | [4.C12](../chino/home.md#47-changes) | Samsung TV: no genre rows | Samsung TV | approved |
 | [4.C15](../chino/home.md#47-changes) | Web: see all as the row's last card alone | Web | built |
 | [4.C25](../chino/home.md#47-changes) | continue watching and next up: a title with no still | Web, Phone app, Android TV, Samsung TV | proposed |
+| [4.C26](../chino/home.md#47-changes) | A row the person switched off is left out | Web, Phone app, Android TV, Samsung TV | proposed |
 | [5.C1](../chino/browse.md#59-changes) | The filter bar | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C7](../chino/browse.md#59-changes) | The card: the name and the year | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C15](../chino/browse.md#59-changes) | Samsung TV: no load more button | Samsung TV | approved |

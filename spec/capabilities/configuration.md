@@ -30,7 +30,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | env | 68 | 66 | 0 | 0 | 2 | 14 |
 | catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
-| app | 10 | 0 | 0 | 10 | 0 | 0 |
+| app | 11 | 0 | 0 | 11 | 0 | 0 |
 | code | 131 | 0 | 0 | 0 | 131 | 9 |
 <!-- end: summary -->
 
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 225 |
+| keep | 226 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -64,6 +64,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Whether the server offers downloads to the phone app `downloads-switch`, for `download-titles`, `manage-downloads`, `play-downloads-offline` | operator | env | on (on, off) | setting |
 | How many warm-ups chino-stream runs at once for zap and the next episode `zap-warm-slots`, for `zap-through-titles`, `play-next-episode` | operator | env | 2 (a number) | keep |
 | Whether a person with an age cap sees titles that have no age rating `unrated-for-capped`, for `limit-to-age-cap`, `cap-person-rating` | admin | catalog | hide (show, hide (any other value hides)) | keep |
+| Which rows of home are switched off `home-rows-hidden`, for `continue-watching`, `see-next-up`, `see-new-titles`, `see-top-rated` | person | app | none, every row shows (each of continue watching, next up, recently added movies, recently added shows, top rated: on, off) | keep |
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
 - `server-address`: Kept by each app; change server keeps the recent addresses
@@ -78,6 +79,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it
 - `zap-warm-slots`: a pool apart from the titles playing, so a warm-up never takes their slot; the operator's resource doesn't set it
 - `unrated-for-capped`: katalog-api and katalog-manager read it at most every 30 s; unset or unreadable, unrated titles stay hidden from a capped person
+- `home-rows-hidden`: Kept by the account on the server (change 16.C28), the same on every device; the other choice is kept on each device
 <!-- end: choices-chino -->
 
 ## Choices: the portal
