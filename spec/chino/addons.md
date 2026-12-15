@@ -268,8 +268,8 @@ install whose section breaks a rule, with the reason, and writes nothing:
   one of its values, or a row's `more`, is not a path into the answer; its
   `states` name a state other than `active`, `waiting` and `failed`; or it
   names neither a share nor any other value: `done`, `total`, `episodes`,
-  `speed`, `left`, `failed` or `lastReport`, so that one with a text alone is
-  refused (19.C21, section 19.6);
+  `speed` or `left`, so that one with a text alone, or with only `failed` or
+  `lastReport`, is refused (19.C21, section 19.6);
 - an object names a key twice, or the section is larger than 64 KiB.
 
 The limits of schema 1:
@@ -284,7 +284,7 @@ The limits of schema 1:
 | a fact | its label 24 characters, its text 80; six facts |
 | a page for one thing | its title 120 characters, six facts of 40, a text of 600, a status of 24, four sections |
 | an action | its label 24 characters, its question 200, its toast 120; three actions |
-| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes each a whole number, 9,999 at the most, and of at least 1; bytes done, bytes in all and a speed each a whole number from 0 to 9,007,199,254,740,991; its failed count a whole number from 0 to 9,999; its last report a time in RFC 3339 |
+| a progress (19.C21) | one on a list's row, one on a page for one thing; its text 40 characters; a share from 0 to 100; a time left of 30 days at the most; episodes each a whole number, 9,999 at the most, and of at least 1; bytes done, bytes in all and a speed each a whole number from 0 to 9,007,199,254,740,991; its failed count a whole number from 0 to 9,999; its last report a time in RFC 3339, passed on in UTC with a year from 1 to 9,999 |
 | `empty` | 120 characters |
 | cards in a row; rows on a page; rows of a list | 20; 6; 50 |
 | values of a contribution or an action | 8 |
@@ -775,7 +775,8 @@ Which slot takes which:
 for, such as how many more people asked for a title: a whole number from 0 to
 9,999, and 0 is passed on as 0. portal-api passes it on as a number where the
 answer holds one, and leaves it out where it is missing, null, no number, a
-fraction, below 0 or past its limit.
+fraction, below 0 or past its limit, so a row with more than 9,999 more says
+nothing of them.
 
 - **A card** is a poster at the size the library's have on that screen, its
   title on one line and its line under it, in the faces a library card has. A
@@ -812,8 +813,8 @@ fraction, below 0 or past its limit.
 | `episodes` | `{"done": …, "of": …}`, the paths to the episodes of a show that are there, and of how many: “3 of 8 episodes”, each a whole number, 9,999 at the most and of at least 1, so “0 of 0” and “2.5 of 8” are none. Where the answer gives both, they take the place of the size in the value line; else the size shows. More done than in all is passed on as it is, not cut |
 | `speed` | the path to the bytes a second, a whole number as `done` is: “12 MB/s” |
 | `left` | the path to the seconds still to go: “about 4 minutes left” |
-| `failed` | the path to how many of a show's episodes failed, a whole number from 0 to 9,999, and 0 is passed on as 0. Where it is missing, null, no number, a fraction, below 0 or past its limit, it is left out |
-| `lastReport` | the path to the time of the last report, a text in RFC 3339, such as `2026-12-01T10:00:00Z`; portal-api passes it on in UTC. Where it is missing, null, no text or in another form, it is left out |
+| `failed` | the path to how many of a show's episodes failed, a whole number from 0 to 9,999, and 0 is passed on as 0. Where it is missing, null, no number, a fraction, below 0 or past its limit, it is left out. It rides along: it makes no progress of its own, and a progress that names it and no other value is refused at install |
+| `lastReport` | the path to the time of the last report, a text in RFC 3339, such as `2026-12-01T10:00:00Z`; portal-api passes it on in UTC, to the second, and a time whose year in UTC is not from 1 to 9,999 is left out. Where it is missing, null, no text or in another form, it is left out. It rides along as `failed` does |
 | `text` | the addon's own words after the numbers, a text: “waiting for a source” |
 | `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red; without one, `active` |
 | `when` | where it shows |
@@ -826,8 +827,10 @@ fraction, below 0 or past its limit.
   leaves out one that is no number, is below 0, or is past its limit, a
   fraction of a byte, of a byte a second or of an episode, and episodes of
   none in all; bytes done more than in all leave out the size. A progress
-  whose values and text the answer leaves all missing is left out, and the
-  row or the page shows without one.
+  whose share, size, episodes, speed, time left and text the answer leaves
+  all missing is left out, and the row or the page shows without one; the
+  failed count and the time of the last report ride along with a progress
+  that says something else and make none of their own.
 - **A share that isn't known** draws no bar, as the design system has it,
   since a bar that doesn't move reads as stuck: while it is `active`, the
   design system's small loader stands before the value line; while it waits
@@ -1041,7 +1044,7 @@ other apps follow. The addon's own side is the addon's, and no change here.
 | 19.C18 | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | home shows nothing of an addon | section 19.5.7: the slot `home.row`, a row of up to 20 cards after the app's own rows, one an addon and two in all, with nothing handed over; left out where empty or failed. Its section and figures are written before it is approved | proposed |
 | 19.C19 | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | no slot hands an addon what a person watched | section 19.5.7: a slot's handover of the person's recent viewing, for an addon's suggestions of titles the library doesn't hold; approved by an admin at install, with a switch for each person, off until the person turns it on. What is handed over, and for how long, is decided when it is specified | proposed |
 | 19.C20 | An addon's cards are one size | Web, Phone app, Android TV, Samsung TV | a card is as high as what it holds: one without a line or without a badge is lower than its neighbours, so a line of cards ends on different edges and doesn't look like the library's | section 19.6: every card keeps its line's place, and every card of a group, a section or a page keeps a badge's place where one of them has a badge; without badges the cards are as high as the library's | built |
-| 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; figures 19.19 to 19.22, 19.30 and 19.31 (story [#733](https://github.com/zaentrum/zaentrum/issues/733); the owner 2026-12-12) | approved |
+| 19.C21 | Progress in what an addon adds | Server, Web, Phone app, Android TV, Samsung TV, Docs | a list's row has a title, a line, a note, a status and a time, and a page for one thing facts and a status: nothing draws how far something on its way is, and an addon can write it only into a note or a fact, as of the read; a page is read when it opens, when the app comes back to the front and after an action, not while it shows, so a number on it stands still | sections 19.6 and 19.8: `progress` on a list's row and on a page for one thing, the design system's progress bar with its value line written by the app in the person's language (the share, the size or the episodes, the speed, the time left, the addon's text), none guessed, the small loader where the share isn't known, grey while it waits and red where it failed; portal-api refuses at install what section 19.3.5 lists, and passes the values on as numbers, with a failed count, the time of the last report and, on a row, how many more beside them, leaving out one past its limit; a page that shows a progress reads again every 5 seconds, every 30 while all of them wait, never while the app is hidden, and no more once none shows, keeping the focus and the place; a screen reader told the step and the end, not the numbers; the states and words of sections 19.12 and 19.13; [extending the apps](../../docs/extending/apps.md) says the part for an addon's author; figures 19.19 to 19.22, 19.30 and 19.31 (story [#733](https://github.com/zaentrum/zaentrum/issues/733); the owner 2026-12-12) | approved |
 | 19.C22 | The old buttons go where an addon has a search group | Web, Phone app, Android TV, Samsung TV | under a search that found nothing, every app draws the buttons of the slot `search.empty` (section 19.2.1) under **no matches**, also where an addon adds a group to search, after the group | sections 19.5.1 and 19.9, figure 19.29: where the app's list of contributions holds one to `search.group`, the app shows no buttons of `search.empty`, whether the group shows for these words or not; on a server where no addon adds a group to search they stay as today; no route changes (the owner 2026-12-12) | approved |
 
 ## 19.12 States

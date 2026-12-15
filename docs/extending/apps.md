@@ -113,12 +113,28 @@ prepared”, is the row's or the page's `status`, in your words.
 | `episodes` | `{"done": …, "of": …}`: the paths to the episodes of a show that are there, and of how many. Where your answer gives both, they take the place of `done` and `total` |
 | `speed` | the path to the bytes a second |
 | `left` | the path to the seconds still to go |
+| `failed` | the path to how many of a show's episodes failed, a whole number from 0 to 9,999; 0 is passed on as 0 |
+| `lastReport` | the path to the time of the last report, a text in RFC 3339, such as `2026-12-01T10:00:00Z` |
 | `text` | your own words after the numbers, a text with `{placeholders}`, 40 characters at the most |
 | `state` | a text and its `states`: `active`, `waiting` or `failed`, which draw the bar blue, grey or red. Where the value names none, or there is no `state`, it is `active` |
 | `when` | where it shows |
 
 A value is a path into your answer, as `items` and a `when`'s `path` are:
 names joined by dots, `copy.share`, not `{copy.share}`.
+
+A list's row may also carry `more`, beside `progress`: the path to how many
+more there are of what the row stands for, such as how many more people asked
+for a title, a whole number from 0 to 9,999. It is passed on as a number, 0 as
+0, and left out where your answer gives none or one past the limit.
+
+- **`failed` and `lastReport` ride along.** They are passed on only beside a
+  progress that says something else, a share, a size, episodes, a speed, a
+  time left or a text. An answer that holds only these two gives no progress,
+  and a progress that names only these two is refused at install.
+- **A time is passed on in UTC, to the second.** A time whose year in UTC is
+  not from 1 to 9,999, or that is in another form than RFC 3339, is left out.
+- **A portal that knows them first, then your addon declares them.** A portal
+  that doesn't know `failed`, `lastReport` and `more` ignores the three paths.
 
 - **Give the numbers you know, and leave out the rest.** A value your answer
   doesn't give, or gives as `null`, is left out of the value line; the app
@@ -202,10 +218,10 @@ the addon's manifest is invalid: extends.chino: the contribution "find" takes th
     design system's.
   - A `progress` anywhere but on a list's row (`show.row`) or a page for one
     thing, however its name is written; one of its values that is not a path
-    into the answer; `episodes` that don't name both `done` and `of`; a
+    into the answer, as a row's `more` that is no path either; `episodes` that don't name both `done` and `of`; a
     `state` whose `states` name another state than `active`, `waiting` and
     `failed`; a progress that names neither a share nor any other value, as
-    one with only a `text`; and more than one, as a list of them. Its text is
+    one with only a `text`, or with only `failed` or `lastReport`; and more than one, as a list of them. Its text is
     held to 40 characters and to the rules of every text
     ([showing how far something is](#showing-how-far-something-is)).
 - **A section of a schema the platform doesn't know** is set aside: the
@@ -373,6 +389,6 @@ addon the person's token as before ([identity](./identity.md)).
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | ✅ shipped in portal-api and chino-api in `v0.6.6` (19.C4) |
 | A notification that names a page | 🔶 shipped in portal-api and chino-api (19.C6) and opened by the web (19.C13) in `v0.6.6`; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
 | The web draws contributions | ✅ shipped on the web in `v0.6.6` (19.C7 to 19.C14) |
-| A progress on a list's row and a page for one thing | 🔶 checked at install and passed on as numbers by portal-api, and shown in every state by the sample addon, as built, in no release yet; no app draws it yet (19.C21) |
+| A progress on a list's row and a page for one thing | 🔶 checked at install and passed on as numbers and a time by portal-api, and shown in every state by the sample addon, as built, in no release yet; no app draws it yet (19.C21) |
 | The phone app, Android TV and the Samsung TV app draw them | 🔶 built in the phone app (19.C15) and Android TV (19.C16), in no store build of either yet; the Samsung TV app next (19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |
