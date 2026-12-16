@@ -659,7 +659,7 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C20](../chino/settings.md#167-changes) | iOS: a crash files a report | Phone app (iOS) | approved |
 | [16.C26](../chino/settings.md#167-changes) | Reports into a GitLab project | Server, Operator | built |
 | [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
-| [16.C29](../chino/settings.md#167-changes) | Watch history by month, with a count and a choice of movies or shows | Web, Phone app, Android TV | proposed |
+| [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV | proposed |
 
 ## The apps in their devices' stores
 
