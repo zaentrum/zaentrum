@@ -162,7 +162,7 @@ flowchart LR
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 14 | 2 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 2 | 22 | 1 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 23 | 1 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
@@ -175,7 +175,7 @@ flowchart LR
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 11 | 0 | 0 |
-| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 2 | 20 | 1 | 0 |
+| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 23 | 1 | 21 | 1 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
@@ -337,7 +337,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C23](../chino/home.md#47-changes) | Phone app: what the library holds now, without a reload | Phone app | approved |
 | [4.C24](../chino/home.md#47-changes) | The TVs: what the library holds now, without a reload | Android TV, Samsung TV | approved |
 | [4.C25](../chino/home.md#47-changes) | continue watching and next up: a title with no still | Web, Phone app, Android TV, Samsung TV | proposed |
-| [4.C26](../chino/home.md#47-changes) | A row the person switched off is left out | Web, Phone app, Android TV, Samsung TV | proposed |
+| [4.C26](../chino/home.md#47-changes) | A row the person switched off is left out | Web, Phone app, Android TV, Samsung TV | approved |
 
 ## Movies and shows
 
@@ -660,7 +660,7 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C20](../chino/settings.md#167-changes) | iOS: a crash files a report | Phone app (iOS) | approved |
 | [16.C26](../chino/settings.md#167-changes) | Reports into a GitLab project | Server, Operator | built |
 | [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
-| [16.C28](../chino/settings.md#167-changes) | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | proposed |
+| [16.C28](../chino/settings.md#167-changes) | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | approved |
 
 ## The apps in their devices' stores
 
