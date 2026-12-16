@@ -152,11 +152,11 @@ The first screen: the hero and the rows. Specified in [chapter 4](../chino/home.
 |---|---|---|---|---|
 | `start-featured-title` | 4.C1, 4.C2, 4.C3, 4.C4, 4.C5, 4.C6, 4.C7, 4.C8, 4.C9, 4.C17 | build | `chino-api GET /api/v1/items`, `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/backdrop` and 2 more | `hero-pool-size`, `hero-candidates`, `hero-rotation`, `hero-refresh` |
 | `play-hero-trailer` | 4.C6, 4.C7 | build | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/extras/*` | `hero-trailer-autoplay` |
-| `continue-watching` | 4.C10, 4.C11, 4.C25 | — | `chino-api GET /api/v1/me/continue-watching` | `resume-floor`, `watched-rule` |
+| `continue-watching` | 4.C10, 4.C11, 4.C25, 4.C26, 16.C28 | — | `chino-api GET /api/v1/me/continue-watching` | `resume-floor`, `watched-rule` |
 | `remove-from-continue-watching` | 4.C13 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
-| `see-next-up` | 4.C10, 4.C11, 4.C25 | — | `chino-api GET /api/v1/me/continue-watching` | — |
-| `see-new-titles` | 4.C10, 4.C19, 4.C20, 4.C21, 4.C22 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies`, `katalog-api GET /series` | `home-row-size` |
-| `see-top-rated` | 4.C10 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies` | `home-row-size`, `top-rated-floor` |
+| `see-next-up` | 4.C10, 4.C11, 4.C25, 4.C26, 16.C28 | — | `chino-api GET /api/v1/me/continue-watching` | — |
+| `see-new-titles` | 4.C10, 4.C19, 4.C20, 4.C21, 4.C22, 4.C26, 16.C28 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies`, `katalog-api GET /series` | `home-row-size` |
+| `see-top-rated` | 4.C10, 4.C26, 16.C28 | — | `chino-api GET /api/v1/items`, `katalog-api GET /movies` | `home-row-size`, `top-rated-floor` |
 | `see-genre-rows` | 4.C12 | build, the rest ruled out | `chino-api GET /api/v1/items` | `genre-rows` |
 | `open-row-in-full` | 4.C13, 4.C14, 4.C15 | build | — | — |
 | `see-time-left` | 4.C11, 6.C18 | build | `chino-api GET /api/v1/items/{id}/progress`, `chino-api GET /api/v1/me/continue-watching` | `resume-floor` |
