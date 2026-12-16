@@ -738,6 +738,32 @@ deleted, and at a change of server. The group's heading is written in the case
 the page's other groups have. The figures of section 16.3 don't draw the
 group.
 
+### 16.4.8 Home
+
+| Setting | At first |
+|---|---|
+| continue watching · next up · recently added movies · recently added shows · top rated | on |
+
+The group **home** comes after watchlist. Under its heading one line says what
+it is for: “Choose which rows home shows. Your choice goes with your account,
+to every device you sign in on.” Each row has one switch, the design system's,
+named as the row is written in section 4.6.2, and no line of its own. The
+group shows only where `/api/config` says `features.home_rows`; elsewhere it is
+left out, and home shows every row.
+
+A switch changes on the device at once, and home follows without a reload. The
+app sends only the rows that changed, in `add` and `remove` (change 16.C28), one
+request at a time and in the order of the changes, so a quick second change
+waits for the first and neither undoes the other. The server's answer is the
+saved choice; the switches and home show it. Another device's change reaches a
+device when settings or home opens and when the app comes back to the front,
+not sooner. A phone that hid next up and a TV that hid top rated, each from a
+copy that lacked the other's change, leave both rows hidden, as each sent only
+its own row. While the choice is read the switches are busy and show the choice
+last known on the device, on for every row where there is none. A device
+forgets that choice when the account leaves it, as for watchlist (section
+16.4.7). The states are those of section 16.8.
+
 ## 16.5 The account
 
 The account page says who is signed in, holds what ends a sign-in, and lists
@@ -1012,7 +1038,7 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C25 | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | no app has the setting, and chino-api keeps nothing of a person's settings | Section 16.4.7: the group watchlist after binge watching, with Separate movies and shows, off at first, kept by the account; section 8.8.1 and change 8.C18 say what it does. chino-api keeps it as `watchlist_by_kind` in the store of change 16.C24: `GET /api/v1/me/settings` answers `{"watchlist_by_kind": false}` and `PATCH /api/v1/me/settings` sets it and answers the settings, kept by the account's subject and deleted with its data, a field the store doesn't know refused as `setting_unknown` with its `name`, a value that is no boolean as `watchlist_by_kind_invalid`, both in the form of ADR-0023, part 4, and listed in chino-api's `openapi.yaml`. This change brings the store's server half with this one field; 16.C24 adds `language` to it in its own turn. The apps offer the group where `/api/config` says `features.watchlist_kinds`, which a server with this store says too. Brought forward and approved by the owner on 17 November 2026 | approved |
 | 16.C26 | Reports into a GitLab project | Server, Operator | chino-api files reports into an OpenProject project alone, named by the Secret `zaentrum-feedback` with `url`, `token`, `project-id` and `bug-type-id` | section 16.4.5, Where a report goes: the Secret's `kind`, `openproject` as before or `gitlab`, with `url`, `project` and `token`; an issue with the work package's title and text, the screenshot uploaded to the project, the labels `report`, the face and the way it came; the same limits; an unknown kind or a missing key takes no reports and is logged; the operator passes the Secret's keys on as it does today; [self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional) says both; tests in chino-api that fail before (the owner 2026-12-07) | built |
 | 16.C27 | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | the lines of section 16.4.2 name the recap, which not every player skips yet (11.C20). Web: its player skips the intro alone, and its lines leave the recap out: “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.” Phone app: its player skips nothing, and its switches have no lines. Android TV, Samsung TV: their players skip the intro and the recap, and their lines are their own (16.C4) | Recommended: the lines name only what the app on that device skips; an app whose player skips recaps names them, with the lines of section 16.4.2, and one whose player doesn't yet says “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.”, until 11.C20 is built there. The other choice: the lines stay whole on every app, and 11.C20 comes first, so no app names the recap before its player skips it | proposed |
-| 16.C28 | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | no setting of home; every row of home shows | The group **home** after watchlist, with one switch for each row of section 4.6.2, named as the row is, in the design system's switch with its line as the hint: continue watching · next up · recently added movies · recently added shows · top rated, each “Shows this row on home.”, all on at first. Recommended: kept by the account, as 16.C25 keeps Separate movies and shows: chino-api keeps `home_rows_hidden`, the list of the ids of the rows switched off, in the store of 16.C24, the same `GET` and `PATCH /api/v1/me/settings`, so the choice follows the person to every device. The ids are `continue-watching`, `next-up`, `recently-added-movies`, `recently-added-shows` and `top-rated`; an id that is no row is refused as `home_rows_hidden_invalid`, in the form of ADR-0023, part 4. The apps offer the group where `/api/config` says `features.home_rows`, which a server with this store says. The other choice: kept on each device. Change 4.C26 says what home does with it | proposed |
+| 16.C28 | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | no setting of home; every row of home shows | Recommended: section 16.4.8. The group **home** after watchlist, with one switch for each row of section 4.6.2, named as the row is, in the design system's switch, all on at first, under one line for the whole group. Kept by the account, as 16.C25 keeps Separate movies and shows: chino-api keeps `home_rows_hidden`, the list of the ids of the rows switched off, in the store of 16.C24, `GET /api/v1/me/settings` answering the list, so the choice follows the person to every device. The ids are `continue-watching`, `next-up`, `recently-added-movies`, `recently-added-shows` and `top-rated`. A device changes the list with `PATCH /api/v1/me/settings` and `{"home_rows_hidden": {"add": ["next-up"], "remove": ["top-rated"]}}`, the rows it changed and no others, so a change made on another device from an older copy is kept; the server applies it to the list it holds and answers the settings. An id that is no row, or a value of another shape, is refused as `home_rows_hidden_invalid`, in the form of ADR-0023, part 4. The apps offer the group where `/api/config` says `features.home_rows`, which a server with this store says. Change 4.C26 says what home does with it. The other choice: kept on each device | proposed |
 
 ## 16.8 States
 
@@ -1072,6 +1098,10 @@ Figure 16.23: The report was sent, on a computer.
 | It couldn't be read | The switch shows that choice and works; the lists follow it until the choice is read again |
 | Separate movies and shows is being saved | The switch is busy, and shows the choice |
 | It couldn't be saved | The design system's error banner under the switch: “Couldn't save the setting.” and the cause's sentence ([chapter 17](./errors.md)); the switch goes back, and the banner stays until the switch is used again |
+| The home rows are being read | The switches are busy, and show the choice last known on the device, on where there is none |
+| They couldn't be read | The switches show that choice and work; home follows it until the choice is read again |
+| A home row is being saved | The switches are busy, and show the choice; the next change waits |
+| It couldn't be saved | The design system's error banner under the group: “Couldn't save the setting.” and the cause's sentence ([chapter 17](./errors.md)); the switch and home go back to the last saved choice, and the banner stays until a switch is used again |
 
 ## 16.9 Words
 
@@ -1081,6 +1111,7 @@ Figure 16.23: The report was sent, on a computer.
 | Language | Audio · Original · Subtitles · off · their two texts in section 16.4.1 |
 | Binge watching | Auto-skip intros · Skips the intro and the recap on every episode after the first one you watch in a row. · Auto-play next episode · Starts the next episode when the credits roll. Off, the up next card waits until you play it. · Countdown · Seconds the player counts down before it skips the intro or the recap, or starts the next episode. · 1 s to 15 s · 3 s |
 | Watchlist | watchlist · Separate movies and shows · Every list shows its movies in one row and its shows in another. Your choice goes with your account, to every device you sign in on. · Couldn't save the setting. |
+| Home | home · Choose which rows home shows. Your choice goes with your account, to every device you sign in on. · continue watching · next up · recently added movies · recently added shows · top rated · Couldn't save the setting. |
 | Downloads | Download quality · Medium (720p) · About 932 MB an hour. · in the phone's list: Medium (720p) · about 932 MB an hour · Download over Wi-Fi only ([chapter 13](./downloads.md)) |
 | Server | Connected to media.example.com. · change server |
 | Feedback | Reports go to the people who run this server, with details of the app and the device. Crashes and playback failures are reported on their own. · report a bug |

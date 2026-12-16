@@ -79,7 +79,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it
 - `zap-warm-slots`: a pool apart from the titles playing, so a warm-up never takes their slot; the operator's resource doesn't set it
 - `unrated-for-capped`: katalog-api and katalog-manager read it at most every 30 s; unset or unreadable, unrated titles stay hidden from a capped person
-- `home-rows-hidden`: Kept by the account on the server (change 16.C28), the same on every device; the other choice is kept on each device
+- `home-rows-hidden`: Kept by the account (change 16.C28), the same on every device; a device sends only the rows it changed
 <!-- end: choices-chino -->
 
 ## Choices: the portal
