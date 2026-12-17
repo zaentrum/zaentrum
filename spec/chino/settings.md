@@ -117,10 +117,11 @@ computer, at 1280 × 800.
    Account red, with a red outline. Sign out signs out at once, without asking,
    at the server's sign-in service too.
 4. **Watch history**, capitalised: what the person has finished, newest first,
-   up to 60 titles, here four movies, each with its year and its rating; an
-   episode stands under its show's name, with its code and its own name. Each
-   row has the day it was finished, “Oct 25”, and the watched mark, a dark check
-   on green, which takes the title off the list.
+   here four movies, each with its year and its rating; an episode stands under
+   its show's name, with its code and its own name. Each row has the day it was
+   finished, “Oct 25”, and the watched mark, a dark check on green, which takes
+   the title off the list. Since 16.C29 the history is not on the account page:
+   it has a page of its own (section 16.5.1).
 
 Figure 16.5 shows the account page on a phone.
 
@@ -196,11 +197,8 @@ order, headed in mixed case:
 
 There is no version and no reset. **The account page** opens from the avatar
 and from Your account: the avatar, the name and the email address with **Sign
-out** beside them, and the watch history, up to 60 titles, dated “Jun 12”, each
-with the watched mark that takes it off; it has no switch account and no delete
-account. While the history loads a spinner turns, and one that couldn't load
-reads “Nothing watched yet. A movie or an episode shows here once you finish
-it, or mark it as watched.”, as an empty one does.
+out** beside them; it has no switch account and no delete account. The watch
+history is not on it: it has a page of its own (section 16.5.1).
 
 **Sign out** asks first only where downloads would go or a cast would stop:
 “sign out”, “Your 23 downloads, 12.4 GB, are deleted from this phone.”, “Casting
@@ -257,12 +255,10 @@ line sits under its controls:
   and **report a problem**.
 
 There is no version. **The account page**, headed “account” and inside the
-frame, shows the avatar, the name and the email address, and the watch history,
-up to 60 titles, dated “Jun 12”, without the watched mark: OK on a row opens the
-title. It says “Loading your account…” while it loads, “Nothing watched yet.
-Watched items appear here once you finish a movie or episode (or mark one
-watched on a detail page).” when it is empty, and “couldn't load your watch
-history” when it couldn't load. Nothing signs out: an account leaves the TV by
+frame, shows the avatar, the name and the email address. The watch history is
+not on it: it has a page of its own, which a row of the account group opens
+(section 16.5.4). It says “Loading your account…” while it loads. Nothing
+signs out: an account leaves the TV by
 its long press on who's watching ([chapter 3](./start.md)), by delete account,
 or with a change of server, which asks nothing and signs every account out.
 
@@ -345,7 +341,7 @@ doesn't have.
 | Its question | “Delete Account”, the account “on this server”, “Type DELETE to confirm”, a filled red button | “delete account”, the account on media.example.com, the downloads' sentence | “delete account”, the same, “Press BACK to keep your account.”, the focus on cancel | “Delete Account”, the same, the focus on Cancel |
 | Its answers | under “Not Deleted”, “Not Available” and “Try Again Later” | the same | the same | the same |
 | After a deletion | “account deleted”, with **sign in** | who's watching or sign in, with the toast “Account deleted” | the same | the next account's home, or sign in |
-| The watch history | on the account page: up to 60, “Oct 25”, the watched mark takes a title off | the same, “Jun 12” | up to 60, “Jun 12”; OK opens the title; no mark | — |
+| The watch history | on a page of its own, by year and month, opened from the avatar's menu | the same | on a page of its own, by year and month, opened from a row of settings' account group | — |
 | Nothing watched yet | “Nothing watched yet. A movie or an episode shows here once you finish it, or mark it as watched.”, without a heading | the same | “Nothing watched yet. Watched items appear here once you finish a movie or episode (or mark one watched on a detail page).” | — |
 | The history couldn't load | it reads as nothing watched | it reads as nothing watched | “couldn't load your watch history” | — |
 | Report a bug: the screenshot | off until ticked, then taken of the page under the dialog | taken before the dialog opens, attached unless switched off | none | none |
@@ -766,8 +762,8 @@ forgets that choice when the account leaves it, as for watchlist (section
 
 ## 16.5 The account
 
-The account page says who is signed in, holds what ends a sign-in, and lists
-what the person has watched. On a computer and a phone, **account** in the
+The account page says who is signed in and holds what ends a sign-in. On a
+computer and a phone, **account** in the
 avatar's menu opens it; on a TV, the first row of settings.
 
 ### 16.5.1 On a computer
@@ -785,13 +781,18 @@ Figure 16.13: The account, on a computer, at 1280 × 800.
    goes.
 3. **delete account** is the design system's amber-outline danger button, as
    it deletes what can't be brought back (section 16.5.6).
-4. **watch history**, the design system's card with that title: what the
-   person has finished, newest first, up to 60 titles. A movie shows its year,
-   an episode its show, its code and its name, and each row the day it was
-   finished. A row opens the title page ([chapter 6](./title-actions.md)).
-5. **The watched mark**, the title actions' dark check on green
-   ([chapter 6](./title-actions.md)), takes a title off the history: it marks
-   it as not watched, and the row goes.
+4. **The watch history**, drawn here, is not on the account page any more: it
+   has a page of its own, opened from an entry of the avatar's menu, in the
+   same way as an addon's page (section 19.5.5), on a phone from the same menu. It lists what the
+   person has finished, newest first, with a heading for each year and its
+   total and inside it a heading for each month and its count, both can be
+   collapsed, and a choice above them, all, movies or shows, which the counts
+   follow. Each entry has the day it was watched in a boxed square, then the
+   poster, then the title with its year; an episode shows its show, its code and
+   its name. An entry opens the title page ([chapter 6](./title-actions.md)).
+   The list isn't cut: a month's entries load when it is expanded, in pages.
+5. **The watched mark**, drawn here, goes with the history: the page of its own
+   has none.
 
 ### 16.5.2 On a phone held upright
 
@@ -833,9 +834,9 @@ Figure 16.16: The account, on a TV, at 960 × 540 dp.
 
 1. **sign out**, a button, has the focus when the page opens.
 2. **delete account**, the danger button, right of it.
-3. **The rows of the history** take the focus one by one, and OK opens the
-   title page. On a TV, a title leaves the history on its title page, where its
-   watched mark is ([chapter 6](./title-actions.md)).
+3. **The watch history** is not on this page. A row of settings' account group,
+   beside **see your account**, opens it on a page of its own, as section
+   16.5.1 says; OK on an entry opens the title page.
 
 On a TV, the avatar in the top bar opens who's watching
 ([chapter 2](./frame.md)), so the page has no switch account.
@@ -1039,7 +1040,7 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C26 | Reports into a GitLab project | Server, Operator | chino-api files reports into an OpenProject project alone, named by the Secret `zaentrum-feedback` with `url`, `token`, `project-id` and `bug-type-id` | section 16.4.5, Where a report goes: the Secret's `kind`, `openproject` as before or `gitlab`, with `url`, `project` and `token`; an issue with the work package's title and text, the screenshot uploaded to the project, the labels `report`, the face and the way it came; the same limits; an unknown kind or a missing key takes no reports and is logged; the operator passes the Secret's keys on as it does today; [self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional) says both; tests in chino-api that fail before (the owner 2026-12-07) | built |
 | 16.C27 | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | the lines of section 16.4.2 name the recap, which not every player skips yet (11.C20). Web: its player skips the intro alone, and its lines leave the recap out: “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.” Phone app: its player skips nothing, and its switches have no lines. Android TV, Samsung TV: their players skip the intro and the recap, and their lines are their own (16.C4) | Recommended: the lines name only what the app on that device skips; an app whose player skips recaps names them, with the lines of section 16.4.2, and one whose player doesn't yet says “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.”, until 11.C20 is built there. The other choice: the lines stay whole on every app, and 11.C20 comes first, so no app names the recap before its player skips it | proposed |
 | 16.C28 | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | no setting of home; every row of home shows | Recommended: section 16.4.8. The group **home** after watchlist, with one switch for each row of section 4.6.2, named as the row is, in the design system's switch, all on at first, under one line for the whole group. Kept by the account, as 16.C25 keeps Separate movies and shows: chino-api keeps `home_rows_hidden`, the list of the ids of the rows switched off, in the store of 16.C24, `GET /api/v1/me/settings` answering the list, so the choice follows the person to every device. The ids are `continue-watching`, `next-up`, `recently-added-movies`, `recently-added-shows` and `top-rated`. A device changes the list with `PATCH /api/v1/me/settings` and `{"home_rows_hidden": {"add": ["next-up"], "remove": ["top-rated"]}}`, the rows it changed and no others, so a change made on another device from an older copy is kept; the server applies it to the list it holds and answers the settings. An id that is no row, or a value of another shape, is refused as `home_rows_hidden_invalid`, in the form of ADR-0023, part 4. The apps offer the group where `/api/config` says `features.home_rows`, which a server with this store says. Change 4.C26 says what home does with it. The other choice: kept on each device | approved |
-| 16.C29 | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | the watch history of section 16.5.1 is one list on the account page of what the person has finished, newest first, up to 60 titles: a movie or a single episode is a row, and each row shows the day. Web, Phone app, Android TV: all three cut it at 60. Samsung TV has no account page and no history (16.C13). chino-api's answer has no total and no count for a month. The store keeps one timestamp for each account and item (`watched_history`; marking sets it to now), so a title that is watched again has only its latest mark, and a viewing before it is lost | Recommended: the history leaves the account page and gets a page of its own, **Watch history**, opened from an entry of the avatar's menu in the same way as an addon's page (section 19.5.5); on a phone it is the same menu. A TV has no avatar's menu, so on Android TV the entry is a row of settings' account group, beside **see your account** (16.C13). The page has a heading for each year with the year's total beside it (“2026 (142)”), and inside it a heading for each month (“November 2026”) with its count. Both can be collapsed. Above them is a choice: all, movies, shows. The counts follow the choice. Each entry has the day it was watched as a number in a boxed square at the left, then the poster, then the title with its year; an episode shows its show, its code and its name. An entry opens the title page. The page opens with the current year and its current month expanded, and everything else collapsed. If the history has nothing in the current month, it opens with the newest year and its newest month. One finished viewing of a movie or an episode counts as one, so a month's count is its number of rows, and a year's total is the sum of its months. A day and a month are those of the viewer's time zone, for the month's boundary and for the day shown on an entry alike: the app sends its zone with the request. A count counts the rows that are visible to that account under the selected choice, across all pages; items that are unavailable to the account are neither listed nor counted. Example: 75 entries in March: the count says 75, the month loads in pages, and all 75 show. Every viewing counts: a movie watched in November and again in December counts twice, once in each month; watched on 11 Nov, 12 Nov and 3 Dec, it is two entries in November and one in December. The list has one row for each viewing, so a title can appear several times, once for each viewing, each with its own day, and a month's count is its number of viewings under the choice. A mark set by hand is one viewing at the time it is set; what taking a mark off does to the viewings is left to issue zaentrum/zaentrum#800. This change depends on that issue, which covers only the store keeping several viewings for one item apart from the watched mark; until it is built the store has one mark for each item. The list is no longer cut at 60: a month's entries load when it is expanded, in pages. Each count comes from chino-api, which gets two new answers that it doesn't give today, so a count is never wrong because of a cut: one request answers the months with their counts, under the choice (all, movies, shows) and the zone; another answers one month's entries in pages, under the same choice and zone. Their exact routes and parameters are left to chino-api's contract. Once this change is built, section 16.5.1 no longer lists the history on the account page (the page of its own does), and the limit of 60 titles is gone; that section is edited when the change is built. Samsung TV is not one of this row's built apps: it follows with the history once its account page lands (16.C13, approved), and then gets the same page. The other choice: a title counts once in a month, or only its latest mark counts (what the store keeps today, without issue #800). The other choice: a show counts once in a month, however many of its episodes were finished. The other choice for the cap: the list stays cut at 60 and a count is only what is listed. The other choice for the place: the history stays on the account page, under its months. Relates to 16.C12, 16.C13 and 16.C19 | approved |
+| 16.C29 | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | the watch history of section 16.5.1 is one list on the account page of what the person has finished, newest first, up to 60 titles: a movie or a single episode is a row, and each row shows the day. Web, Phone app, Android TV: all three cut it at 60. Samsung TV has no account page and no history (16.C13). chino-api's answer has no total and no count for a month. The store keeps one timestamp for each account and item (`watched_history`; marking sets it to now), so a title that is watched again has only its latest mark, and a viewing before it is lost | Recommended: the history leaves the account page and gets a page of its own, **Watch history**, opened from an entry of the avatar's menu in the same way as an addon's page (section 19.5.5); on a phone it is the same menu. A TV has no avatar's menu, so on Android TV the entry is a row of settings' account group, beside **see your account** (16.C13). The page has a heading for each year with the year's total beside it (“2026 (142)”), and inside it a heading for each month (“November 2026”) with its count. Both can be collapsed. Above them is a choice: all, movies, shows. The counts follow the choice. Each entry has the day it was watched as a number in a boxed square at the left, then the poster, then the title with its year; an episode shows its show, its code and its name. An entry opens the title page. The page opens with the current year and its current month expanded, and everything else collapsed. If the history has nothing in the current month, it opens with the newest year and its newest month. One finished viewing of a movie or an episode counts as one, so a month's count is its number of rows, and a year's total is the sum of its months. A day and a month are those of the viewer's time zone, for the month's boundary and for the day shown on an entry alike: the app sends its zone with the request. A count counts the rows that are visible to that account under the selected choice, across all pages; items that are unavailable to the account are neither listed nor counted. Example: 75 entries in March: the count says 75, the month loads in pages, and all 75 show. Every viewing counts: a movie watched in November and again in December counts twice, once in each month; watched on 11 Nov, 12 Nov and 3 Dec, it is two entries in November and one in December. The list has one row for each viewing, so a title can appear several times, once for each viewing, each with its own day, and a month's count is its number of viewings under the choice. A mark set by hand is one viewing at the time it is set; what taking a mark off does to the viewings is left to issue zaentrum/zaentrum#800. This change depends on that issue, which covers only the store keeping several viewings for one item apart from the watched mark; until it is built the store has one mark for each item. The list is no longer cut at 60: a month's entries load when it is expanded, in pages. Each count comes from chino-api, which gets two new answers that it doesn't give today, so a count is never wrong because of a cut: one request answers the months with their counts, under the choice (all, movies, shows) and the zone; another answers one month's entries in pages, under the same choice and zone. Their exact routes and parameters are left to chino-api's contract. Once this change is built, section 16.5.1 no longer lists the history on the account page (the page of its own does), and the limit of 60 titles is gone; that section is edited when the change is built. Samsung TV is not one of this row's built apps: it follows with the history once its account page lands (16.C13, approved), and then gets the same page. The other choice: a title counts once in a month, or only its latest mark counts (what the store keeps today, without issue #800). The other choice: a show counts once in a month, however many of its episodes were finished. The other choice for the cap: the list stays cut at 60 and a count is only what is listed. The other choice for the place: the history stays on the account page, under its months. Relates to 16.C12, 16.C13 and 16.C19 | built |
 
 ## 16.8 States
 
@@ -1082,8 +1083,8 @@ Figure 16.23: The report was sent, on a computer.
 | The watch history loads | Grey rows in the shape of the history |
 | Nothing watched yet | The design system's empty state in the history's place: “nothing watched yet”, and “A movie or an episode shows here once you finish it, or mark it as watched.” |
 | The watch history couldn't load | The design system's empty state for an error: “couldn't load your watch history”, the reason and **try again** |
-| A choice matches nothing (once 16.C29 is built) | The choice stays shown, and the page says “nothing matches this choice”, not “nothing watched yet” |
-| An older month couldn't load (once 16.C29 is built) | The months already shown stay; the month that failed shows “couldn't load this month” and **try again** for that month only |
+| A choice matches nothing | The choice stays shown, and the page says “nothing matches this choice”, not “nothing watched yet” |
+| An older month couldn't load | The months already shown stay; the month that failed shows “couldn't load this month” and **try again** for that month only |
 | A question's action runs | Its danger button is busy, and the dialog stays until it is done |
 | A report is being sent | **send report** is busy |
 | The report was sent | Figure 16.23 |
