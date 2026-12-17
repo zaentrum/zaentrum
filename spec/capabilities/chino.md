@@ -58,7 +58,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 |---|---|---|---|---|
 | `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
-| `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22, 3.C24 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
+| `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22, 3.C24 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout`, `mobile-redirect-uris` |
 | `sign-in-with-code` | 3.C7, 3.C8, 3.C24, 3.C25 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
@@ -73,7 +73,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `get-app-from-store` | 3.C18 | build | — | — |
 | `reset-own-password` | R.C1, R.C5, P.C14, P.C15 | build | — | — |
 | `use-second-factor` | P.C14, P.C15, 16.C22 | build | — | — |
-| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20, P.C19 | build | — | — |
+| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20, P.C19 | build | `chino-api PUT /api/v1/me/lock`, `chino-api POST /api/v1/me/lock/check` | — |
 | `refuse-plain-http-elsewhere` | N.C3, N.C4, N.C5, N.C7, N.C8, N.C9, N.C10 | build | — | — |
 | `sign-in-in-own-language` | N.C15, 16.C23 | build | — | — |
 
@@ -493,7 +493,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `choose-subtitles` | 11.C2, 11.C4, 11.C41, 12.C1, 12.C2, 12.C3, 12.C5 | — | `chino-api GET /api/v1/items/{id}/subtitles`, `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /api/v1/items/{id}/play/subtitles/{streamIndex}.vtt` and 6 more | `subtitle-language` |
+| `choose-subtitles` | 11.C2, 11.C4, 11.C41, 12.C1, 12.C2, 12.C3, 12.C5 | — | `chino-api GET /api/v1/items/{id}/subtitles`, `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt` and 6 more | `subtitle-language` |
 | `switch-on-subtitles` | 12.C4 | — | `chino-api GET /api/v1/items/{id}/subtitles` | `subtitle-language` |
 | `show-pgs-subtitles` | 12.C7 | build | `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-stream GET /api/play/subs/{subID}.sup`, `katalog-api GET /api/v1/subtitles/{id}/asset` | — |
 | `show-vobsub-subtitles` | 12.C9 | build | `chino-stream GET /api/play/subs/{subID}.idx`, `chino-stream GET /api/play/subs/{subID}.sub`, `katalog-api GET /api/v1/subtitles/{id}/asset` | — |
@@ -556,7 +556,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | `show-cast-subtitles` | 14.C4 | build | `chino-api GET /api/v1/play/subs/{id}.vtt` | — |
 | `report-cast-failure` | 14.C3 | build | — | — |
 | `stop-cast-on-account-change` | 13.C5, 16.C14 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
-| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | — | — |
+| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | `chino-api POST /api/v1/me/items/{id}/cast-pass`, `chino-api DELETE /api/v1/me/cast-sessions`, `chino-api DELETE /cast/session` and 29 more | — |
 
 ## Notifications
 
@@ -653,10 +653,10 @@ What the addons on a server add to the apps: a group in search, sections on a ti
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
-| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
-| `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17, 19.C21 | build | — | — |
-| `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17, 19.C20 | build | `zaentrum-portal GET /api/portal/contributions/chino`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}` | — |
+| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17, 19.C20 | build | `zaentrum-portal GET /api/portal/contributions/chino`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/pictures/{seal}` | — |
+| `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17, 19.C21 | build | `zaentrum-portal GET /api/portal/contributions/chino`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/pictures/{seal}` | — |
+| `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | build | `zaentrum-portal POST /api/portal/contributions/chino/{addon}/{key}/actions/{action}` | — |
 | `open-notification-page` | 19.C6, 19.C13, 19.C15, 19.C16, 19.C17 | build | — | — |
 | `see-what-server-adds` | 19.C14, 19.C15, 19.C16, 19.C17 | build | — | — |
 | `see-addon-home-row` | 19.C18 | build | — | — |

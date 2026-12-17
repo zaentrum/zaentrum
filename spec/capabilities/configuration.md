@@ -26,7 +26,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: summary -->
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
-| resource | 72 | 59 | 12 | 0 | 1 | 21 |
+| resource | 73 | 60 | 12 | 0 | 1 | 22 |
 | env | 68 | 66 | 0 | 0 | 2 | 14 |
 | catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 226 |
+| keep | 227 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -595,6 +595,7 @@ apps fix the same thing, the default names each app's value.
 | The issuer every service takes sign-in tokens from `oidc-issuer` | resource | `Zaentrum.spec.identity.issuer`, `OIDC_ISSUER`, `OIDC_ISSUER`, `KATALOG_API_OIDC_ISSUER` and 5 more |
 | The token audience the services accept `token-audience` | resource | `Zaentrum.spec.identity.audience`, `OIDC_AUDIENCE`, `OIDC_AUDIENCE`, `KATALOG_API_OIDC_AUDIENCE` and 2 more |
 | The client ids the web, TV, phone, portal and CLI sign in through `sign-in-clients` | resource | `Zaentrum.spec.identity.clientId`, `Zaentrum.spec.identity.tvClientId`, `Zaentrum.spec.identity.mobileClientId`, `OIDC_CLIENT_ID_WEB` and 5 more |
+| The addresses the phone apps return to after sign-in `mobile-redirect-uris` | resource | `Zaentrum.spec.identity.mobileRedirectUris`, `OIDC_REDIRECT_URIS_MOBILE` |
 | The client credentials the workers sign in with `service-clients` | env | `KEYCLOAK_KATALOG_CLIENT_ID`, `KATALOG_SERVICE_CLIENTS`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and 8 more |
 | How the portal's People page reaches the realm's accounts `people-admin-client` | code | `PORTAL_PEOPLE_KEYCLOAK_URL`, `PORTAL_PEOPLE_REALM`, `PORTAL_PEOPLE_CLIENT_ID`, `PORTAL_PEOPLE_CLIENT_SECRET` and 1 more |
 | The realm roles, and the token claim, services take admins, addons and people from `role-names` | env | `ADMIN_ROLE`, `KATALOG_ADMIN_ROLE`, `KATALOG_ADDON_ROLE`, `KATALOG_ROLES_CLAIM` and 1 more |

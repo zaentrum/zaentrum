@@ -121,9 +121,9 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `browse-addons` | — | later | — | — |
 | `rely-on-addon-interfaces` | T.C6 | build | — | — |
 | `declare-app-contributions` | 19.C1, 19.C4, 19.C8, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `approve-app-contributions` | 19.C2 | — | — | — |
-| `switch-app-contribution` | 19.C3 | — | — | — |
-| `check-contribution-pass` | 19.C5 | build | — | — |
+| `approve-app-contributions` | 19.C2 | — | `zaentrum-portal GET /api/portal/contributions`, `zaentrum-portal GET /api/portal/addons/{addon}/contributions`, `zaentrum-portal POST /api/portal/addons/{addon}/contributions/approve` | — |
+| `switch-app-contribution` | 19.C3 | — | `zaentrum-portal GET /api/portal/addons/{addon}/contributions/{key}`, `zaentrum-portal PATCH /api/portal/addons/{addon}/contributions/{key}` | — |
+| `check-contribution-pass` | 19.C5 | — | `zaentrum-portal GET /api/portal/pass/keys` | — |
 | `run-addon-code-in-apps` | — | ruled out | — | — |
 | `show-addon-page-in-app` | — | ruled out | — | — |
 
@@ -165,7 +165,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-people` | P.C3, P.C17 | build | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
+| `see-people` | P.C3, P.C17 | build | `zaentrum-portal GET /api/portal/people`, `zaentrum-portal GET /api/portal/people/{id}` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
 | `add-person` | P.C3, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
 | `invite-person` | P.C3, P.C14, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
 | `accept-invite` | — | — | `zaentrum-portal GET /api/portal/invites/{token}`, `zaentrum-portal POST /api/portal/invites/{token}` | `invite-lifetime` |
@@ -179,8 +179,8 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `mail-person` | R.C1, R.C2, R.C3, R.C4, R.C5, R.C22 | build | — | — |
 | `import-people-and-history` | — | an addon's | — | — |
 | `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
-| `clear-account-code` | P.C14, P.C18 | build | — | — |
-| `remove-second-factor` | P.C14, P.C18 | build | — | — |
+| `clear-account-code` | P.C14, P.C18 | build | `chino-api GET /api/v1/admin/accounts/{sub}/lock`, `chino-api DELETE /api/v1/admin/accounts/{sub}/lock`, `zaentrum-portal DELETE /api/portal/people/{id}/lock` | — |
+| `remove-second-factor` | P.C14, P.C18 | build | `zaentrum-portal DELETE /api/portal/people/{id}/second-factor` | — |
 | `set-person-address` | R.C4, P.C17 | build | — | — |
 
 ## Running the platform
@@ -261,7 +261,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `use-personal-token` | — | later | — | — |
 | `send-webhooks` | — | an addon's | — | — |
 | `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
-| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
+| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 6 more | — |
 | `measure-volumes` | R.C7 | — | — | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |

@@ -147,12 +147,12 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 23 |
-| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 20 |
+| [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 17 |
+| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 17 |
 | [the catalog and the pipeline](./catalog.md) | 55 | 33 | 13 | 9 | 31 | 14 |
 | [the platform](./platform.md) | 37 | 20 | 15 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 326 | 253 | 40 | 33 | 263 | 68 |
+| all | 326 | 253 | 40 | 33 | 263 | 59 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -192,7 +192,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 3 | 1 | 0 | 0 | 0 |
 | all | 62 | 8 | 31 | 21 | 1 | 1 |
 
-Nothing serves 68 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 59 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -200,17 +200,17 @@ Nothing serves 68 of the 326 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 308 | a capability |  |
+| HTTP routes | 361 | a capability |  |
 | GraphQL operations | 72 | a capability |  |
-| screens | 90 | a capability |  |
-| tabs | 24 | a capability |  |
+| screens | 96 | a capability |  |
+| tabs | 19 | a capability |  |
 | CLI commands | 30 | a capability |  |
-| fields of the operator's resources | 100 | a setting |  |
-| environment variables | 293 | a setting |  |
+| fields of the operator's resources | 101 | a setting |  |
+| environment variables | 299 | a setting |  |
 | the catalog's settings | 46 | a setting |  |
-| constants in the code | 983 | listed | 286 in a setting |
+| constants in the code | 1225 | listed | 284 in a setting |
 
-From the main branch of 18 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 32, each listed as well.
+From the main branch of 18 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->
 
 Constants are listed, not claimed: the ones a person notices, or that an admin
