@@ -1579,6 +1579,8 @@ route:chino-api:GET /api/v1/me,route,chino-api,GET /api/v1/me,,,internal/http/ro
 route:chino-api:GET /api/v1/me/continue-watching,route,chino-api,GET /api/v1/me/continue-watching,,,internal/http/router.go:113
 route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:198
 route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:111
+route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:156
+route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:155
 route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:132
 route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:192
 route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:179
@@ -1832,6 +1834,7 @@ screen:chino-androidtv:ChinoTvNavHost,screen,chino-androidtv,ChinoTvNavHost,,,ap
 screen:chino-androidtv:DeleteAccountScreen,screen,chino-androidtv,DeleteAccountScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/DeleteAccountScreen.kt:1
 screen:chino-androidtv:DetailScreen,screen,chino-androidtv,DetailScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1
 screen:chino-androidtv:DeviceCodeScreen,screen,chino-androidtv,DeviceCodeScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/auth/DeviceCodeScreen.kt:1
+screen:chino-androidtv:HistoryScreen,screen,chino-androidtv,HistoryScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryScreen.kt:1
 screen:chino-androidtv:LibraryScreen,screen,chino-androidtv,LibraryScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryScreen.kt:1
 screen:chino-androidtv:NoticesBell,screen,chino-androidtv,NoticesBell,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/notices/NoticesBell.kt:1
 screen:chino-androidtv:NoticesScreen,screen,chino-androidtv,NoticesScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/notices/NoticesScreen.kt:1
@@ -1859,6 +1862,7 @@ screen:chino-mobile:ProfileScreen,screen,chino-mobile,ProfileScreen,,,shared/src
 screen:chino-mobile:SearchResultsSection,screen,chino-mobile,SearchResultsSection,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/SearchResultsSection.kt:1
 screen:chino-mobile:SettingsScreen,screen,chino-mobile,SettingsScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/settings/SettingsScreen.kt:1
 screen:chino-mobile:ShellView,screen,chino-mobile,ShellView,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/ShellView.kt:1
+screen:chino-mobile:WatchHistoryScreen,screen,chino-mobile,WatchHistoryScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/profile/WatchHistoryScreen.kt:1
 screen:chino-mobile:WatchlistScreen,screen,chino-mobile,WatchlistScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/watchlist/WatchlistScreen.kt:1
 screen:chino-mobile:ZapFirstCard,screen,chino-mobile,ZapFirstCard,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFirstCard.kt:1
 screen:chino-mobile:ZapScreen,screen,chino-mobile,ZapScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapScreen.kt:1
@@ -1890,6 +1894,7 @@ screen:chino-web:SearchPage,screen,chino-web,SearchPage,,,src/components/SearchP
 screen:chino-web:SeriesSection,screen,chino-web,SeriesSection,,,src/components/sections/SeriesSection.tsx:1
 screen:chino-web:SettingsPage,screen,chino-web,SettingsPage,,,src/components/sections/SettingsPage.tsx:1
 screen:chino-web:StatusPage,screen,chino-web,StatusPage,,,src/components/StatusPage.tsx:1
+screen:chino-web:WatchHistoryPage,screen,chino-web,WatchHistoryPage,,,src/components/WatchHistoryPage.tsx:1
 screen:chino-web:WatchlistSection,screen,chino-web,WatchlistSection,,,src/components/sections/WatchlistSection.tsx:1
 screen:chino-web:ZapCard,screen,chino-web,ZapCard,,,src/components/zap/ZapCard.tsx:1
 screen:chino-web:ZapSection,screen,chino-web,ZapSection,,,src/components/sections/ZapSection.tsx:1

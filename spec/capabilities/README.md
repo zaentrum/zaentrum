@@ -200,9 +200,9 @@ Nothing serves 68 of the 326 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 306 | a capability |  |
+| HTTP routes | 308 | a capability |  |
 | GraphQL operations | 72 | a capability |  |
-| screens | 87 | a capability |  |
+| screens | 90 | a capability |  |
 | tabs | 24 | a capability |  |
 | CLI commands | 30 | a capability |  |
 | fields of the operator's resources | 100 | a setting |  |
