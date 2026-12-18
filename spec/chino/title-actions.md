@@ -596,6 +596,16 @@ its meaning's colour. It was set out while the design system's icon button
 had no on state; since 0.5.0 it has one, a blue bar along the button's bottom
 edge over a faint tint, which this chapter doesn't use.
 
+Marking a title or an episode as watched asks first, “When did you
+watch it?” (16.C30): **Today**, first, or **choose a day**, today or earlier,
+and a later day is refused (the words are in section 16.9). The viewing is kept
+at that day in the viewer's time zone, so it lands on that day in Watch history
+(section 16.5.1). Taking the mark off asks nothing. The title page and the
+episode rows ask the same question, on the web, the phone, Android TV and the
+Samsung TV. A title or an episode that is already marked also offers **mark
+again** beside the watched control, in all four apps: the same question,
+another viewing, and the mark stays on.
+
 The names screen readers announce say the state: “add to Watchlist” and “in
 your Watchlist”, “mark as watched” and “watched”, “like” and “liked”.
 **lists** is named by its words, “lists 2 chosen”, as the multi select is.

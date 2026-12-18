@@ -294,7 +294,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 - Start a new list from a title's page, with the title in it: “new list…” in the list picker; Samsung has no picker
 - Rename a list: web and both TVs rename the Watchlist too, which the target keeps fixed; the phone only the person's own lists
 - Delete a list of one's own: its titles stay in the library and the other lists; Samsung deletes at once, without asking
-- Mark a title or an episode as watched, or take the mark off: on the title page and its episode rows, and in a card's menu where it has one; Samsung's is an eye
+- Mark a title or an episode as watched, or take the mark off: title page and episode rows, a card's menu; asks the day (watched_on), a marked one offers mark again; Samsung's is an eye
 - Count a title as watched once it is played into its credits or its end: each player marks it in the credits or past 95 %; the server also counts a place saved in the last 5 % or 2 min
 - See what was watched, newest first: on a page of its own
 - See on a poster whether a title is on the Watchlist, watched or begun: the bar shows only in continue watching; the phone's more like this has no marks; Samsung shows the watched check alone
