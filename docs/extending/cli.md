@@ -1002,9 +1002,11 @@ zae addon add oci://ghcr.io/example/charts/example --version 1.2.0 \
 | Command | Does |
 |---|---|
 | `zae addon add <chart> --url …` | Creates the addon suspended, waits for the plan of that write and prints it — chart, workloads with images and ports, objects, violations, values errors, and the inputs: secret ones only as *set* or *missing*, generated ones as *generated* — asks, installs |
+| `zae addon add http://<service> --url …` | Adds an addon deployed some other way, by its address: checks first, prints the plan with what it adds to the apps, asks, installs ([below](#two-ways-to-add-a-chart-or-an-address)) |
 | `zae addon list --url …` | Every installed addon, from a chart or from an address: source, the version asked for next to the one running, phase, ready components |
 | `zae addon status <name> --url …` | Phase, the chart asked for and the one running, registration, components and the current plan |
 | `zae addon upgrade <name> --url …` | Changes the chart (`--version`, `--chart`, `--digest`), values (`--set` over the current values, `--values` in their place) or secret inputs (the secret flags below, `--clear-secret`). It always plans first, prints the changes, asks, installs |
+| `zae addon refresh <name> --url …` | Reads an address addon's manifest again after it was redeployed; approves nothing ([below](#reading-it-again-zae-addon-refresh)) |
 | `zae addon remove <name> --url …` | Deletes the addon and everything its chart applied; `--keep-values` keeps its values Secrets and its generated values for a later install |
 
 | Flag | Meaning |
@@ -1028,20 +1030,84 @@ Secret inputs are stored in a values Secret and never shown again. They are
 added to the ones already set; a path longer than 250 characters, or an empty
 value, is refused.
 
-An addon added by its address, `zae addon add http://<service>`, is checked
-first, and the check lists under *adds to the apps* each contribution of its
-[section for the apps](./apps.md): where it goes, its title, what the addon is
-handed for it, and *admins only* beside one only the admins are answered. Answering yes approves them, as confirming the install
-in the portal does, naming the manifest the check read: an addon that changed
-since the check is refused, nothing is approved, and zae exits `1`; `--yes`
-approves them only with `--approve-contributions`,
-and without it the addon is installed, its contributions wait, and zae says
-which. `zae addon refresh` approves nothing: what is new, moved or handed more
-waits until an admin approves it, in settings or with
-`zae portal contributions approve <addon>`
-([what an admin approves](./installing.md#what-an-admin-approves)). A
-chart's plan holds no manifest, so `--approve-contributions` with a chart is a
-usage error, and a chart addon's contributions wait once it is registered.
+### Two ways to add: a chart, or an address
+
+`zae addon add` takes either of two things as its argument, and tells them
+apart by its shape: `http://<service>` — or an `https://` address with no path —
+is an address; an `oci://` reference or an `https://` link to a chart archive
+(`.tgz`, `.tar.gz`) is a chart. The two do not mix flags: a flag that describes
+a chart (`--version`, `--set` and the other value and secret flags, `--wait`
+…) with an address, or `--dry-run`, `--space`, `--replace-address`, `--json`
+and `--approve-contributions` with a chart, is a usage error.
+
+```sh
+# a chart: the platform deploys it
+zae addon add oci://ghcr.io/example/charts/example --version 1.2.0 \
+  --url https://media.example.org
+
+# an address: deployed some other way, the platform reads what it serves
+zae addon add http://example --url https://media.example.org
+```
+
+An addon added by its address, `zae addon add http://<service>`, is one the
+platform neither deploys nor deletes: the portal reads the manifest the
+service serves and creates what it declares. The check comes first, and
+nothing is written until it is answered:
+
+| Flag | Meaning |
+|---|---|
+| `--dry-run` | Stop after the check: prints the plan and *checked — nothing was written*, with the command that would make it, and exits `0`. With `--json` it prints the portal's answer to the check as it is |
+| `--space S` | The launchpad space its tiles go to, unless the addon brings its own; one the launchpad does not have exits `3` before anything is checked |
+| `--replace-address` | Lets an addon installed from another address move to this one — see below |
+| `--yes` | Install without asking. Alone it approves nothing the addon adds to the apps |
+| `--approve-contributions` | With `--yes`: also approve what the addon adds to the apps |
+
+The plan lists, one line each: the *check* (the addon and its version),
+*status* (new, already installed so that adding again refreshes it, or
+registered at that address before addons were recorded), *address*, *moves*
+(only when it is installed from another address), *creates* (space, tiles, slot
+rows, CLI commands, containers), what the addon *adds to the apps*, its
+components, and what still needs setting up.
+
+*Adds to the apps* is the list of the contributions of its
+[section for the apps](./apps.md), since 19.C2: where each goes, its title,
+what the addon is handed for it, and *admins only* beside one only the admins
+are answered. A contribution **waits for approval** until an admin approves it,
+and the plan marks the ones that would. Answering yes approves them, as
+confirming the install in the portal does, naming the manifest the check
+read: an addon that changed since the check is refused, nothing is approved,
+and zae exits `1`. `--yes` answers without anyone reading the list, so it
+approves only with `--approve-contributions`; without it the addon is
+installed, its contributions wait, and zae lists the ones that wait
+afterwards ([what an admin approves](./installing.md#what-an-admin-approves);
+in settings or with `zae portal contributions approve <addon>`). A chart's plan
+holds no manifest, so `--approve-contributions` with a chart is a usage error,
+and a chart addon's contributions wait once it is registered.
+
+An addon installed from another address moves only with `--replace-address`:
+the portal's proxy then sends every request for it, with its callers' tokens,
+to the new address. Without the flag zae says so and exits `1`.
+
+### Reading it again: `zae addon refresh`
+
+```sh
+zae addon refresh example --url https://media.example.org --space media --yes
+```
+
+`zae addon refresh <name> --url … [--space S] [--yes]` reads the manifest of an
+address addon again, after it was redeployed, shows the same plan with
+`manifest: changed` (the addon serves another manifest than the installed one,
+which `zae addon status` also shows as *refresh available*) or
+`manifest: unchanged` (a refresh creates again what it declares), asks, and
+writes. It reads from the address the portal recorded: one that moved is not
+followed — move it with `zae addon add … --replace-address`. Without `--space`
+the tiles go to the launchpad's first space, and zae says so beforehand.
+
+A refresh **approves nothing**. What the manifest now adds to the apps that is
+new, moved to another place or handed more waits for an admin's approval; what
+was approved stays. The plan marks what would wait and the result lists what
+does. A chart addon is not refreshed this way: the portal registers it again
+by itself, and `zae addon upgrade` changes its chart.
 
 What makes it safe to script:
 
@@ -1069,6 +1135,22 @@ What makes it safe to script:
   addons from charts — a portal-api without the API, a cluster without the
   `ZaentrumAddon` resource; `4` the instance could not be reached; `5` the
   bearer is missing or lacks the admin role; `130` or `143` interrupted.
+
+Each form adds its own causes to that bullet:
+
+| Command | Exit | Cause |
+|---|---|---|
+| `add <address>` | `0` | Installed, or checked with `--dry-run` |
+| | `1` | Declined; an address move without `--replace-address`; the manifest changed since the check; refused or failed |
+| | `2` | A chart flag with an address, `--json` without `--dry-run`, no terminal and no `--yes` |
+| | `3` | `--space` names a space the launchpad does not have |
+| | `4` / `5` | Instance not reached or the answer undetermined / not an admin |
+| `add <chart>` | `2` | `--approve-contributions` or another address flag, a bad chart reference or name |
+| `refresh` | `0` | Refreshed (contributions that wait do not change that) |
+| | `1` | The portal records no address for the addon; the address moved; declined or refused |
+| | `2` | No terminal and no `--yes`; the addon was installed from a chart |
+| | `3` | No such addon, or no such `--space` |
+| | `4` / `5` | As for `add` |
 
 ## Driving the platform: `zae platform`
 
