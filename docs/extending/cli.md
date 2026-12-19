@@ -1057,7 +1057,7 @@ nothing is written until it is answered:
 | Flag | Meaning |
 |---|---|
 | `--dry-run` | Stop after the check: prints the plan and *checked — nothing was written*, with the command that would make it, and exits `0`. With `--json` it prints the portal's answer to the check as it is |
-| `--space S` | The launchpad space its tiles go to, unless the addon brings its own; one the launchpad does not have exits `3` before anything is checked |
+| `--space S` | The launchpad space its tiles go to; one the launchpad does not have exits `3` before anything is checked |
 | `--replace-address` | Lets an addon installed from another address move to this one — see below |
 | `--yes` | Install without asking. Alone it approves nothing the addon adds to the apps |
 | `--approve-contributions` | With `--yes`: also approve what the addon adds to the apps |
@@ -1065,7 +1065,7 @@ nothing is written until it is answered:
 The plan lists, one line each: the *check* (the addon and its version),
 *status* (new, already installed so that adding again refreshes it, or
 registered at that address before addons were recorded), *address*, *moves*
-(only when it is installed from another address), *creates* (space, tiles, slot
+(only when it is installed from another address), *creates* (tiles, slot
 rows, CLI commands, containers), what the addon *adds to the apps*, its
 components, and what still needs setting up.
 
