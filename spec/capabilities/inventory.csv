@@ -1525,6 +1525,7 @@ route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELE
 route:chino-api:DELETE /api/v1/me,route,chino-api,DELETE /api/v1/me,,,internal/http/router.go:108
 route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:131
 route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:200
+route:chino-api:DELETE /api/v1/me/viewings/{viewingId},route,chino-api,DELETE /api/v1/me/viewings/{viewingId},,,internal/http/router.go:159
 route:chino-api:DELETE /api/v1/me/watchlist/{id},route,chino-api,DELETE /api/v1/me/watchlist/{id},,,internal/http/router.go:194
 route:chino-api:DELETE /api/v1/me/watchlists/{listId},route,chino-api,DELETE /api/v1/me/watchlists/{listId},,,internal/http/router.go:184
 route:chino-api:DELETE /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,DELETE /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:186
@@ -1601,6 +1602,7 @@ route:chino-api:GET /api/v1/series/{id}/next-episode,route,chino-api,GET /api/v1
 route:chino-api:GET /api/v1/subtitles/languages,route,chino-api,GET /api/v1/subtitles/languages,,,internal/http/router.go:147
 route:chino-api:GET /metrics,route,chino-api,GET /metrics,,,internal/http/router.go:63
 route:chino-api:PATCH /api/v1/me/settings,route,chino-api,PATCH /api/v1/me/settings,,,internal/http/router.go:112
+route:chino-api:PATCH /api/v1/me/viewings/{viewingId},route,chino-api,PATCH /api/v1/me/viewings/{viewingId},,,internal/http/router.go:158
 route:chino-api:PATCH /api/v1/me/watchlists/{listId},route,chino-api,PATCH /api/v1/me/watchlists/{listId},,,internal/http/router.go:183
 route:chino-api:POST /api/v1/admin/items/{id}/package,route,chino-api,POST /api/v1/admin/items/{id}/package,,,internal/http/router.go:216
 route:chino-api:POST /api/v1/feedback,route,chino-api,POST /api/v1/feedback,,,internal/http/router.go:207

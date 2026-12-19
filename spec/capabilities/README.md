@@ -167,7 +167,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 517 | 493 | 24 | 17 | 434 | 63 | 0 |
+| 517 | 493 | 24 | 17 | 433 | 64 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -200,7 +200,7 @@ Nothing serves 68 of the 326 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 308 | a capability |  |
+| HTTP routes | 310 | a capability |  |
 | GraphQL operations | 72 | a capability |  |
 | screens | 90 | a capability |  |
 | tabs | 24 | a capability |  |
