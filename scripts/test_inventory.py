@@ -71,5 +71,33 @@ class ConstantNames(unittest.TestCase):
         self.assertEqual(capabilities.clashing([{'id': 'a'}, {'id': 'b'}]), [])
 
 
+class ApprovedReport(unittest.TestCase):
+    """issue 629: approved changes that a main's commits or tests already name"""
+
+    def test_issue629_numbers_both_spellings_and_boundaries(self):
+        self.assertEqual(inventory.change_numbers('feat 9.C16 and 9_C16, A_C3; Test9_C1, 19.C5, xA_C4, 9.C12x'),
+                         {'9.C16', 'A.C3', '9.C1', '19.C5', '9.C12'})
+        self.assertEqual(inventory.change_numbers('11.C10'), {'11.C10'})
+        self.assertEqual(inventory.change_numbers('9.C123'), {'9.C123'})
+
+    def test_issue629_parse_log(self):
+        raw = '\x1eabc1234\x1ffix: one (9.C16)\n\nbody\n\x1edef5678\x1ftwo\n'
+        self.assertEqual(inventory.parse_log(raw), [('abc1234', 'fix: one (9.C16)\n\nbody'), ('def5678', 'two')])
+
+    def test_issue629_lists_only_approved_rows_with_commits_and_tests(self):
+        repos = [{'name': 'api', 'commits': [('a1', 'x\n\nbody names 9.C16'), ('a2', 'for 9.C17'), ('a3', 'for 9.C99')],
+                  'tests': [('x_test.go', 'func Test9_C16(t *T) {}\n'), ('y_test.go', 'nothing')]}]
+        found = inventory.approved_mentions({'9.C16': 'approved', '9.C17': 'built'}, repos)
+        self.assertEqual(found, {'9.C16': {'api': {'commits': [('a1', 'x')], 'tests': [('x_test.go', 'func Test9_C16(t *T) {}')]}}})
+        out = inventory.format_approved_report(found)
+        self.assertIn('9.C16', out)
+        self.assertIn('api commit a1 x', out)
+        self.assertIn('api test x_test.go', out)
+        self.assertIn('mark each built', out)
+
+    def test_issue629_nothing_found(self):
+        self.assertIn('no approved change', inventory.format_approved_report({}))
+
+
 if __name__ == '__main__':
     unittest.main()

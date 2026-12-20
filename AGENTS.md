@@ -87,6 +87,10 @@ npx -p playwright@1.63.0 node scripts/render-mockups.mjs chino    # a section's 
 
 `inventory.py` reads every repository's main and renders the operator's chart
 with `helm template`, so it needs `helm` on the PATH and the network.
+`python3 scripts/inventory.py --src <a folder of clones> --fetch --approved-report`
+prints, and writes nothing, the changes whose row still says approved while a
+commit on a main names them or a file of its tests mentions them (`9.C16`, `9_C16`): mark each built in the
+pull request that updates the inventory, or say why it is not built yet.
 `render-mockups.mjs` needs Playwright's Chromium and the network.
 
 ### Test

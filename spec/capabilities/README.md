@@ -109,7 +109,9 @@ does. Chapters and changes refer to capabilities by their keys.
 
 To change the model, edit the CSV files and run `python3 scripts/capabilities.py`,
 which checks them and writes the tables. To list the code again, run
-`python3 scripts/inventory.py --src <a folder of clones> --fetch`. The site's map and
+`python3 scripts/inventory.py --src <a folder of clones> --fetch`; with `--approved-report` it
+prints instead the changes whose row says approved while a commit on a main names them or a file of its tests mentions them.
+The site's map and
 fact sheets are built from `python3 scripts/capabilities.py --json <file>`: the same
 model, each reference, change and id resolved, written by the same program.
 
