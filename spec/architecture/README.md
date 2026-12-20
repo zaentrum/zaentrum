@@ -124,7 +124,8 @@ To change the model, edit the CSV files and run `python3 scripts/capabilities.py
 the same program checks the capabilities and the architecture, and writes the
 tables of both. To list the code and the chart again, run
 `python3 scripts/inventory.py --src <a folder of clones> --fetch`; it needs helm
-to render the chart.
+to render the chart. `--approved-report` lists the approved changes that a main's
+commits already name or whose tests already mention, so they are marked built or answered.
 
 ## What is checked
 

@@ -2,13 +2,21 @@
 """inventory.py : what the code of zaentrum offers, listed from the main branch of
 every repository, one row a thing (spec/capabilities/inventory.csv).
 
-  python3 scripts/inventory.py --src DIR [--fetch] [--check]
+  python3 scripts/inventory.py --src DIR [--fetch] [--check] [--approved-report]
 
 DIR holds a clone of each repository under its own name (git@github.com or
 https://github.com/zaentrum/<name>); --fetch clones what is missing and fetches
 main, --check compares with the committed list and exits 1 when they differ.
 Each repository is read at origin/main (HEAD where there is no origin), never
 the working tree, so local changes don't count.
+
+--approved-report writes nothing and lists, on stdout, every numbered change of
+the specification (9.C16) whose row still says approved while a commit on a
+repository's main (full message) or a file of its tests mentions it (9.C16 or
+9_C16), with those commits and files. Run it where the clones are, beside
+--fetch; it exits 0 whatever it lists and needs no helm. A listed change is
+marked built in the pull request that updates the inventory, or the issue or
+the pull request says why it is not built yet.
 
 Kinds:
   route     an HTTP route a service answers: METHOD /path (chi routers, a
@@ -63,6 +71,9 @@ import sys
 import tarfile
 import tempfile
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import capabilities  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'spec', 'capabilities', 'inventory.csv')
@@ -945,6 +956,82 @@ def write_csv(path, fields, items):
     return path, buf.getvalue()
 
 
+CHANGE_NUMBER = re.compile(r'(?:(?<!\d)(\d+)|(?<![A-Za-z0-9])([A-Z]))[._]C(\d+)(?!\d)')
+
+
+def change_numbers(text):
+    """the numbered changes a text names, as the spec writes them: 9.C16 for 9.C16 or 9_C16"""
+    return {f'{a or b}.C{c}' for a, b, c in CHANGE_NUMBER.findall(text)}
+
+
+def parse_log(raw):
+    """the output of git log --format=%x1e%h%x1f%B -> [(short hash, message)]"""
+    out = []
+    for rec in raw.split('\x1e'):
+        if rec.strip():
+            h, _, msg = rec.partition('\x1f')
+            out.append((h.strip(), msg.strip()))
+    return out
+
+
+def approved_mentions(statuses, repos):
+    """statuses: {number: status} of the spec; repos: [{name, commits: [(hash, message)],
+    tests: [(path, text)]}] -> {number: {repo: {commits: [(hash, subject)], tests: [(path, line)]}}}
+    for the changes whose row says approved and that a commit names or a file of tests mentions"""
+    out = {}
+    for r in repos:
+        for h, msg in r['commits']:
+            for n in change_numbers(msg):
+                if statuses.get(n) == 'approved':
+                    out.setdefault(n, {}).setdefault(r['name'], {'commits': [], 'tests': []})['commits'].append((h, msg.split('\n')[0]))
+        for path, text in r['tests']:
+            first = {}
+            for line in text.split('\n'):
+                for n in change_numbers(line):
+                    first.setdefault(n, line.strip()[:100])
+            for n, line in first.items():
+                if statuses.get(n) == 'approved':
+                    out.setdefault(n, {}).setdefault(r['name'], {'commits': [], 'tests': []})['tests'].append((path, line))
+    return out
+
+
+def change_key(n):
+    a, b = n.split('.C')
+    return (not a.isdigit(), int(a) if a.isdigit() else a, int(b))
+
+
+def format_approved_report(found):
+    if not found:
+        return 'no approved change is named by a commit or a test on a main'
+    lines = [f'{len(found)} approved change(s) a main already names: mark each built in the pull request that '
+             'updates the inventory, or say in the issue or the pull request why it is not built yet']
+    for n in sorted(found, key=change_key):
+        lines.append(f'{n}')
+        for name, d in sorted(found[n].items()):
+            for h, subject in d['commits']:
+                lines.append(f'  {name} commit {h} {subject}')
+            for path, line in d['tests']:
+                lines.append(f'  {name} test {path}: {line}')
+    return '\n'.join(lines)
+
+
+def approved_report(src):
+    statuses = {n: s for n, s in capabilities.spec_changes().items()}
+    repos = []
+    for name in REPOS:
+        repo = Repo(src, name)
+        raw = git(repo.dir, 'log', '--format=%x1e%h%x1f%B', repo.ref)
+        tests = []
+        for f in repo.files:
+            if TEST_PATH.search(f):
+                try:
+                    tests.append((f, repo.text(f)))
+                except (RuntimeError, UnicodeDecodeError):
+                    pass
+        repos.append({'name': name, 'commits': parse_log(raw), 'tests': tests})
+    return format_approved_report(approved_mentions(statuses, repos))
+
+
 def fetch(src):
     os.makedirs(src, exist_ok=True)
     for name in REPOS:
@@ -960,9 +1047,13 @@ def main():
     ap.add_argument('--src', default=os.environ.get('INVENTORY_SRC', os.path.expanduser('~/.cache/zaentrum-inventory')))
     ap.add_argument('--fetch', action='store_true')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--approved-report', action='store_true')
     a = ap.parse_args()
     if a.fetch:
         fetch(a.src)
+    if a.approved_report:
+        print(approved_report(a.src))
+        return
     sources = build(a.src)
     items = sorted(list(rows.values()) + clashes, key=lambda r: (r['kind'], r['repo'], r['name'], r['where']))
     outputs = [write_csv(OUT, ['id', 'kind', 'repo', 'name', 'value', 'note', 'where'], items),
