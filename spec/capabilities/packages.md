@@ -174,7 +174,7 @@ flowchart LR
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
-| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 11 | 0 | 0 |
+| 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 1 | 20 | 5 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 7 | 12 | 0 |
@@ -617,8 +617,8 @@ The bell and what it holds. After: [The frame, and the design system in the apps
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [15.C1](../chino/notifications.md#157-changes) | The words | Web, Phone app, Android TV, Samsung TV | approved |
-| [15.C2](../chino/notifications.md#157-changes) | No notifications yet | Web, Phone app, Android TV, Samsung TV | approved |
+| [15.C1](../chino/notifications.md#157-changes) | The words | Web, Phone app, Android TV, Samsung TV | built |
+| [15.C2](../chino/notifications.md#157-changes) | No notifications yet | Web, Phone app, Android TV, Samsung TV | built |
 | [15.C3](../chino/notifications.md#157-changes) | A notification's row | Web, Phone app, Android TV, Samsung TV | approved |
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
 | [15.C5](../chino/notifications.md#157-changes) | Phone app: the screen inside the frame | Phone app | approved |
