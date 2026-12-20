@@ -161,7 +161,7 @@ flowchart LR
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
-| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 14 | 2 | 0 |
+| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 13 | 3 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 22 | 2 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
@@ -169,15 +169,15 @@ flowchart LR
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
-| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
+| 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
-| 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 8 | 0 | 0 |
+| 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 11 | 0 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 1 | 20 | 5 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
-| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 13 | 6 | 0 |
+| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 7 | 12 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 13 | 11 | 0 |
@@ -291,7 +291,7 @@ Adding a server, signing in, who's watching. 3.C19 and 3.C20 wait for the accoun
 | [3.C3](../chino/start.md#37-changes) | The check's reasons | Phone app, Android TV, Samsung TV | approved |
 | [3.C4](../chino/start.md#37-changes) | The phone held sideways | Phone app | approved |
 | [3.C5](../chino/start.md#37-changes) | Samsung TV: recent servers | Samsung TV | approved |
-| [3.C6](../chino/start.md#37-changes) | Sign in on a phone | Phone app | approved |
+| [3.C6](../chino/start.md#37-changes) | Sign in on a phone | Phone app | built |
 | [3.C7](../chino/start.md#37-changes) | Sign in on a TV | Android TV, Samsung TV | approved |
 | [3.C8](../chino/start.md#37-changes) | A failed sign-in says why, by cause | Web, Phone app, Android TV, Samsung TV | approved |
 | [3.C9](../chino/start.md#37-changes) | Web: back to the page the address named | Web | approved |
@@ -478,7 +478,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [10.C1](../chino/zap.md#108-changes) | The phone app: zap the fifth tab, inside the frame | Phone app | approved |
+| [10.C1](../chino/zap.md#108-changes) | The phone app: zap the fifth tab, inside the frame | Phone app | built |
 | [10.C2](../chino/zap.md#108-changes) | Zap turns with the phone | Phone app (Android) | approved |
 | [10.C3](../chino/zap.md#108-changes) | iOS: the cards play | Phone app (iOS) | approved |
 | [10.C4](../chino/zap.md#108-changes) | Web: a short card leaves out the overview | Web | approved |
@@ -498,7 +498,7 @@ Zapping through scenes of the library. After: [The frame, and the design system 
 | [10.C18](../chino/zap.md#108-changes) | Samsung TV: back, the mute, and a channel that can't be played | Samsung TV | approved |
 | [10.C19](../chino/zap.md#108-changes) | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | approved |
 | [10.C20](../chino/zap.md#108-changes) | Couldn't load, apart from nothing to zap | Phone app, Android TV, Samsung TV | approved |
-| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | approved |
+| [10.C21](../chino/zap.md#108-changes) | Phone app without a connection | Phone app | built |
 
 ## The player
 
@@ -604,7 +604,7 @@ Watching on a TV from the phone: the receiver page, the TV app started by a cast
 | [14.C2](../chino/casting.md#147-changes) | The audio tracks named as the player names them on the TV | Phone app (Android) | approved |
 | [14.C3](../chino/casting.md#147-changes) | When the TV can't play: the design system's error banner | Phone app (Android) | approved |
 | [14.C4](../chino/casting.md#147-changes) | Subtitles on the TV as the apps draw them | Phone app (Android) | approved |
-| [14.C5](../chino/casting.md#147-changes) | A cast pass, used once | Server | approved |
+| [14.C5](../chino/casting.md#147-changes) | A cast pass, used once | Server | built |
 | [14.C6](../chino/casting.md#147-changes) | The Android TV app is started by a cast, and plays as the sender | Android TV | proposed |
 | [14.C7](../chino/casting.md#147-changes) | The phone asks for chino on the TV | Phone app (Android) | approved |
 | [14.C8](../chino/casting.md#147-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
@@ -682,19 +682,19 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | [H.C1](../portal/home.md#changes) | The design system 0.5.0 | Web | built |
 | [H.C2](../portal/home.md#changes) | The design system's top bar | Web | approved |
 | [H.C3](../portal/home.md#changes) | Spaces, under the top bar | Web | built |
-| [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | approved |
+| [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | built |
 | [H.C5](../portal/home.md#changes) | No greeting and no foot | Web | built |
 | [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
 | [H.C7](../portal/home.md#changes) | The tiles' words | Server, Web | built |
 | [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | built |
 | [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
-| [H.C10](../portal/home.md#changes) | A tile that can't be opened isn't shown | Server | approved |
-| [H.C11](../portal/home.md#changes) | The search across spaces | Web | approved |
+| [H.C10](../portal/home.md#changes) | A tile that can't be opened isn't shown | Server | built |
+| [H.C11](../portal/home.md#changes) | The search across spaces | Web | built |
 | [H.C12](../portal/home.md#changes) | Five spaces at most | Server | approved |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
-| [H.C14](../portal/home.md#changes) | Loading: grey blocks | Web | approved |
-| [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | approved |
-| [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | approved |
+| [H.C14](../portal/home.md#changes) | Loading: grey blocks | Web | built |
+| [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | built |
+| [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | built |
 | [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
 | [H.C21](../portal/home.md#changes) | The design system 0.7.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
 | [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | approved |
