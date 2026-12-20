@@ -367,7 +367,8 @@ What a store's data-safety form asks, as the apps are built today:
   server without one, and an account with a rating cap sends none.
 - Offline titles on Android stay in the app's own storage; nothing of the
   Android apps goes into a device backup.
-- The web and Samsung TV apps load their typefaces from a public font service.
+- The web app loads its typefaces from a public font service; the Samsung TV
+  app carries its own.
   The Android phone app casts with Google Cast. A trailer that is only online
   opens outside the app. The phone app up to version 0.2.6 and the Android TV
   app up to 0.1.11 also fetched an avatar from an outside avatar service, by a
