@@ -16,14 +16,14 @@ Where everyone signs in: the spaces, their tiles, the search across them, an app
 | Sign in to the portal once, stay signed in, and sign out | person | built | [As deployed](../portal/home.md#as-deployed), [States](../portal/home.md#states) |
 | Open an app one may use from its tile on the home page | person | partial | [As deployed](../portal/home.md#as-deployed), [What an admin sees](../portal/home.md#what-an-admin-sees), [Spaces](../portal/home.md#spaces), [States](../portal/home.md#states) |
 | Move between spaces in a bar, each space at an address of its own | person | built | [Spaces](../portal/home.md#spaces), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [The home page on a phone](../portal/home.md#the-home-page-on-a-phone), [For the keyboard and screen readers](../portal/home.md#for-the-keyboard-and-screen-readers) |
-| Find a tile by its name or description across every space | person | no | [Search across spaces](../portal/home.md#search-across-spaces) |
+| Find a tile by its name or description across every space | person | partial | [Search across spaces](../portal/home.md#search-across-spaces) |
 | Use an app's console inside the portal, on the portal's sign-in | person | built | [As deployed](../portal/home.md#as-deployed), [console](../../docs/extending/console.md) |
 | Read the notifications addons sent in the portal's bell, mark them read, delete them | person | built | [As deployed](../portal/home.md#as-deployed), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [notices](../../docs/extending/notices.md) |
 
 - Sign in to the portal once, stay signed in, and sign out: OIDC code flow with PKCE, back where one was going; apps on this origin share the session; admin role via another client opens no console
 - Open an app one may use from its tile on the home page: in place or in a new tab, as the tile says; admins get 7 console tiles too; an account with no tile gets the top bar alone (H.C16)
 - Move between spaces in a bar, each space at an address of its own: a bar under the top bar, one space at a time, each at /portal/spaces/ and its key; someone with one space sees no bar
-- Find a tile by its name or description across every space: the home page has no search today
+- Find a tile by its name or description across every space: a field in the top bar of the home page; while it holds words, every space's tiles that match, in groups named after their spaces
 - Use an app's console inside the portal, on the portal's sign-in: an app with a proxy address; its bundle under /embed/ is open, the rest needs a signed-in person, whose bearer goes on to the app
 - Read the notifications addons sent in the portal's bell, mark them read, delete them: on every page of the portal; a link is followed only on this instance; chino's apps read the same ones through chino-api
 

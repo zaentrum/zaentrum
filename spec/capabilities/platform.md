@@ -145,7 +145,7 @@ A product for live channels: registered, not built. Not specified yet. Depth: st
 |---|---|---|---|
 | Watch live channels | person | no | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces) |
 
-- Watch live channels: registered only: a seeded app and tile, switched off, shown faded without a badge or a square; nothing behind them
+- Watch live channels: registered only: a seeded app and tile, switched off, so left out of the home page (H.C10); nothing behind them
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ One product for listening, musig: music is registered and not built; audiobooks 
 | Listen to music | person | no | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces) |
 | Listen to audiobooks and podcasts | person | no | — |
 
-- Listen to music: registered only: a seeded app and tile, switched off, shown faded without a badge or a square; nothing behind them
+- Listen to music: registered only: a seeded app and tile, switched off, so left out of the home page (H.C10); nothing behind them
 - Listen to audiobooks and podcasts: in the same app as music; nothing is registered or built for it
 
 | Key | Changes | Next | Served by | Settings |
