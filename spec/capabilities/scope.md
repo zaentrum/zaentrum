@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 532 |
-| proposed | 32 |
+| Numbered changes | 548 |
+| proposed | 48 |
 | approved | 414 |
 | built | 83 |
 | verified | 0 |
@@ -149,6 +149,11 @@ Approving the change takes the recommendation.
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
 | [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | proposed |
 | [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
+| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server | proposed |
+| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
+| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
+| [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 <!-- end: choices -->
 

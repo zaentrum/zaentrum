@@ -70,6 +70,9 @@ flowchart LR
   p_descriptor_v2["The capability descriptor's version 2"]
   p_admin_commands["Everything an admin does, also from a terminal"]
   p_running_commands["Backups, storage and alerts, also from a terminal"]
+  p_step_facts["The pipeline's facts and triggers"]
+  p_pipeline_profile["The pipeline's profile"]
+  p_decision_points["The pipeline's decision points"]
   p_parity["What a face lacks"]
   p_app_addons["Addons in the apps: the server and the web"]
   p_app_addons_ports["Addons in the apps: the phone and the TVs"]
@@ -151,6 +154,11 @@ flowchart LR
   p_descriptor_v2 --> p_admin_commands
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
+  p_groundwork --> p_step_facts
+  p_groundwork --> p_pipeline_profile
+  p_descriptor_v2 --> p_pipeline_profile
+  p_step_facts --> p_decision_points
+  p_descriptor_v2 --> p_decision_points
   p_groundwork --> p_parity
   p_descriptor_v2 --> p_app_addons
   p_app_addons --> p_app_addons_ports
@@ -208,16 +216,19 @@ flowchart LR
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 10 | 0 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
-| 38 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 42 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 7 | 0 | 0 | 0 |
-| 43 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
-| 44 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
-| 45 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
-| 46 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal | 1 | 1 | 0 | 0 | 0 |
-| 47 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
+| 38 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
+| 39 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 40 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 7 | 7 | 0 | 0 | 0 |
+| 41 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 42 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 43 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 44 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 45 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 7 | 0 | 0 | 0 |
+| 46 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
+| 47 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
+| 48 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
+| 49 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal | 1 | 1 | 0 | 0 | 0 |
+| 50 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -969,6 +980,43 @@ portal-api declares the backups, storage and alerts as commands of zae on the de
 |---|---|---|---|
 | [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
 | [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | approved |
+
+## The pipeline's facts and triggers
+
+Each step of the pipeline says on the bus how it ended, as do retiring, verifying and scanning, and katalog-manager starts the workers on topics of their own (ADR-0027). After: [Groundwork in every repository](#groundwork-in-every-repository).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
+| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server | proposed |
+| [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server | proposed |
+| [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server | proposed |
+| [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Operator, Docs | proposed |
+
+## The pipeline's profile
+
+What an admin sets of the pipeline's steps in one place, with versions: no restart, no new image, and each package says which profile made it (ADR-0027). After: [Groundwork in every repository](#groundwork-in-every-repository), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server | proposed |
+| [S.C7](../catalog/pipeline.md#changes) | The analysis, the order of languages and the retries in the profile | Server | proposed |
+| [S.C8](../catalog/pipeline.md#changes) | A package says which profile made it | Server | proposed |
+| [S.C9](../catalog/pipeline.md#changes) | The profile in the console and from the CLI | Catalog console, CLI, Server | proposed |
+
+## The pipeline's decision points
+
+After enrichment, before the first encode and after a step failed for good, an installed automation can decide; with none, each point does what the code does today. The free-space floor on the first encode is one use of it (ADR-0027). After: [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [S.C10](../catalog/pipeline.md#changes) | Decision points | Server | proposed |
+| [S.C11](../catalog/pipeline.md#changes) | The point after enrichment | Server | proposed |
+| [S.C12](../catalog/pipeline.md#changes) | The point before the first encode | Server | proposed |
+| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
+| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
+| [S.C15](../catalog/pipeline.md#changes) | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | proposed |
+| [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
 
 ## What a face lacks
 
