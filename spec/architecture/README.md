@@ -164,10 +164,10 @@ commits already name or whose tests already mention, so they are marked built or
 | running the platform | 3 | 1 | 2 |  |  |  |  |  |  |  |
 | outside the platform | 9 |  |  |  |  | 9 |  |  |  |  |
 | the reference demo | 1 |  |  |  |  |  | 1 |  |  |  |
-| beside the platform | 5 |  |  |  |  |  |  | 5 |  |  |
+| beside the platform | 6 |  |  |  |  |  |  | 6 |  |  |
 | later products | 4 |  |  |  |  |  |  |  | 4 |  |
 | retired | 4 |  |  |  |  |  |  |  |  | 4 |
-| all | 52 | 19 | 4 | 3 | 3 | 9 | 1 | 5 | 4 | 4 |
+| all | 53 | 19 | 4 | 3 | 3 | 9 | 1 | 6 | 4 | 4 |
 
 | Connections | Rows | Made by the chart's wiring | Only in the code |
 |---|---|---|---|
@@ -188,7 +188,7 @@ commits already name or whose tests already mention, so they are marked built or
 | services | 18 | listed: each leads to a workload |
 | paths of the Ingress | 11 | listed: each leads to a workload |
 | wires | 293 | 47 lead to another component, each a connection's via |
-| repositories of the organisation | 32 | a component: 28 active, 4 archived |
+| repositories of the organisation | 33 | a component: 29 active, 4 archived |
 
 | Decision records | Accepted | Proposed |
 |---|---|---|

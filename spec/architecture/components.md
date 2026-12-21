@@ -140,6 +140,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | `shared-files` | the files every repository shares: the security policy and the guide to contributing | docs | beside | [.github](https://github.com/zaentrum/.github) | — | 3 | — | — |
 | `schemas` | the event contracts | contracts | beside | [schemas](https://github.com/zaentrum/schemas) | — | — | — | ADR-0005 |
 | `sample-addon` | the reference addon | addon | beside | [sample-addon](https://github.com/zaentrum/sample-addon) | — | — | — | ADR-0001, ADR-0026, ADR-0027 |
+| `adapters` | the adapters library: import adapters and model adapters | addon | beside | [adapters](https://github.com/zaentrum/adapters) | — | — | — | — |
 
 - `schemas`: Records of an earlier design: the item events are JSON today (ADR-0005)
 
