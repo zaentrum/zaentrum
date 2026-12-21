@@ -135,13 +135,13 @@ section [Decision points](#decision-points).
 | 11 | in the encode | copy or encode; at which size and rate; refuse | fixed: the master spec. Its figures are options |
 | 12 | in the encode | a run whose decoding fails on the graphics card is made once more with decoding on the processor | fixed |
 | 13 | after the encode | the title is packaged at once | fixed: an encode without its package is of no use |
-| 14 | after the encode | a refused source is taken in (`v2`) | fixed: the title plays |
+| 14 | after the encode | a refused source is taken in (`v2`) | fixed: the original gets its place in the library |
 | 15 | after a package | with `v2` the version is recorded only when it is whole and of the newest run; a hand-over older than the title's last encode is ignored | fixed |
 | 16 | after a package | the new version takes the old one's place at once; the old one goes after `library.superseded.grace`, 24 h | fixed; the time is a setting |
 | 17 | after a failure | three runs in a row, after 1 min, doubling to 1 h | an option of the profile |
 | 18 | after a failure | a step without a word for its timeout, or sent again and not begun within it, counts as failed | an option of the profile |
 | 19 | after a failure | no attempt left: the step waits for an admin, and nothing says so | the point `after-failure` |
-| 20 | after a failure | an encode or a package that failed for good: the title is taken in (`v2`) | fixed: the title plays |
+| 20 | after a failure | an encode or a package that failed for good: the title is taken in (`v2`) | fixed, as 14 |
 | 21 | after a failure | a step that reads an original is not run again once the original is retired | fixed |
 | 22 | beside the chain | which titles are encoded again, in which order, at which pace: first in, first out, 4 a pass, 4 at once, in a window | the re-encode campaign ([The library](./library.md)) |
 | 23 | beside the chain | the order, the rate and the window of the three backfills | campaigns ([The library](./library.md)) |
@@ -347,7 +347,7 @@ A setting changes a point's deadline, from 10 seconds to 1 hour.
 | Outcome | What follows |
 |---|---|
 | `go-on` | the title is analysed, encoded and packaged under its file's name |
-| `hold-until-matched` | the title waits. It goes on when a lookup or an admin matches it, or an admin lets it go on unmatched. It does not play meanwhile |
+| `hold-until-matched` | the title waits. It goes on when a lookup or an admin matches it, or an admin lets it go on unmatched. It has no package meanwhile |
 
 The input: the title's id, type, name, year, season and episode, and the
 reason it has no match.
@@ -412,8 +412,9 @@ Handed the point `before-encode`, it answers:
   of encodes writes.
 - **What already runs ends.** The floor stops the next encode, never one that
   runs.
-- **A title held at the floor does not play yet.** It is in the catalog, and
-  its page in the console says why it waits.
+- **A title held at the floor has no package yet.** It plays from its original,
+  converted while it plays, as every title without a package does. Its page in
+  the console says why it waits.
 - **Where originals are retired, an encode frees space in the end.** The
   package and the original lie side by side until the original is retired and
   the trash is emptied, a day later by default. The floor counts what is free
@@ -513,7 +514,7 @@ other choice last.
 | S.C10 | Decision points | Server | what happens between two steps is code, and nothing can be asked | section Decision points, How a point is decided: katalog-manager has named points, the two settings of each, `decisionPoints`, `openQuestions`, `answerQuestion`, `waitingTitles` and `letGoOn`, and publishes `catalog.point.asked`. With nothing handed over each point does what the code does today. No answer, one too late, an outcome not declared and an automation that is off each take the default, or hold where a default would destroy; each has its test | proposed |
 | S.C11 | The point after enrichment | Server | a title the reference database does not know goes on under its file's name | section The points, After enrichment: the point `after-enrichment` with `go-on` and `hold-until-matched`, `go-on` by default. A lookup or an admin's match lets a held title go on | proposed |
 | S.C12 | The point before the first encode | Server | a new title's encode is on the topic at once, behind every title before it | section The points, Before an encode: the point `before-encode` with `now`, `later` and `with-priority`, `now` by default; katalog-manager keeps the line and sends one title more than the transcoders work on | proposed |
-| S.C13 | The free-space floor on the first encode of a new title | Server | nothing looks at free space before an encode | Recommended: section The free-space floor on the first encode: the shipped floor automation answers `before-encode` with `later` under the admin's floor and with `now` above the second mark, and the title keeps the reason `below-floor`. ADR-0027 names the campaign, the take-over and an addon's taking for the floor; this adds the first encode. The other choice is that the first encode never waits for the floor, so that what arrived always plays | proposed |
+| S.C13 | The free-space floor on the first encode of a new title | Server | nothing looks at free space before an encode | Recommended: section The free-space floor on the first encode: the shipped floor automation answers `before-encode` with `later` under the admin's floor and with `now` above the second mark, and the title keeps the reason `below-floor`. ADR-0027 names the campaign, the take-over and an addon's taking for the floor; this adds the first encode. The other choice is that the first encode never waits for the floor, so that every title that arrived gets its package at once | proposed |
 | S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the transcode trigger can ask for the processor for one run; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | proposed |
 | S.C15 | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | a title that waits between two steps looks like one that is pending | sections What the server offers and Words: the view processing lists the titles that wait at a point and lets one go on; the tab steps says where and why a title waits; katalog-manager declares `zae catalog points`, `waiting` and `waiting let-go` | proposed |
 | S.C16 | A title goes on without a key for the reference database | Server, Docs | without a key in its environment katalog-manager does not read `item.discovered`: a new title stops after the scan and never plays from a package. A key saved in the settings starts it only after a restart with a key in the environment, while `docs/self-hosting.md` says that no restart is needed | Recommended: enrichment always runs. Without a key it ends skipped, with the reason `no-key`, and the title goes on as one without a match does, by the point `after-enrichment` once it is there; a key saved in the settings is used from the next title on. `docs/self-hosting.md` says so. The other choice is that a title waits until there is a key, and the console and the first-run checklist say that it does | proposed |
