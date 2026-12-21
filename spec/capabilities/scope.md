@@ -64,8 +64,8 @@ the targets, and the decision records the changes rest on.
 | Rows of scope.csv | 50 |
 | proposed | 0 |
 | approved | 50 |
-| Qualities | 23 |
-| with a target | 23 |
+| Qualities | 27 |
+| with a target | 27 |
 | with an approved target | 23 |
 | Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md) |
 <!-- end: ready -->

@@ -96,10 +96,10 @@ flowchart TD
 | [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 10 partly, 3 not there, 1 not checked | 153 in 15 areas, 15 served by nothing | 6, 6 with a target, 6 approved |
 | [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 2: 2 not there | 2 in 1 area, 1 served by nothing | — |
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
-| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 6 partly, 4 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 4, 4 with a target, 4 approved |
+| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 6 partly, 4 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 5, 5 with a target, 4 approved |
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 1 there, 6 partly, 4 not there | 17 in 1 area, 8 served by nothing | 2, 2 with a target, 2 approved |
-| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 1 there, 7 partly, 4 not there | 67 in 5 areas, 16 served by nothing | 6, 6 with a target, 6 approved |
-| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 1 partly, 3 not there | 26 in 3 areas, 14 served by nothing | 1, 1 with a target, 1 approved |
+| [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 1 there, 7 partly, 4 not there | 67 in 5 areas, 16 served by nothing | 8, 8 with a target, 6 approved |
+| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 1 partly, 3 not there | 26 in 3 areas, 14 served by nothing | 2, 2 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 3 there, 1 partly | 5 in 1 area | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
 
@@ -143,7 +143,7 @@ No quality is stated for it yet.
 
 ## Keep the library
 
-To watch or listen, the platform has to know what the household owns: take it in, describe it, and make it ready to play on every device. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
+To watch or listen, the platform has to know what the household owns: take it in, describe it, make it ready to play on every device; and keep it within its storage: encode it again, retire originals the check lets go. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
 
 - **Expected of it:** [12 expectations](../capabilities/expectations.md#keep-the-library): 1 there, 6 partly, 4 not there, 1 decided otherwise.
 - **Capabilities:** [The catalog](../capabilities/catalog.md#the-catalog) (24), [The library and its originals](../capabilities/catalog.md#the-library-and-its-originals) (16), [Preparing titles to play](../capabilities/catalog.md#preparing-titles-to-play) (15).
@@ -151,10 +151,11 @@ To watch or listen, the platform has to know what the household owns: take it in
 
 | It has to | Quality | Measured by | Today | Target | Says so |
 |---|---|---|---|---|---|
-| A new file is ready to watch without work | functional suitability | steps by hand from a file's arrival to a title that plays | one: a scan, started by hand | none: a file that arrives is found, described and made ready to play by itself | [Getting content in](../../docs/self-hosting.md#getting-content-in) |
+| A new file is ready to watch without work | functional suitability | steps by hand from a file's arrival to a title that plays | one: a scan, started by hand | none: a file that arrives is found, described and made ready to play by itself; an admin may have the decision point after enrichment hold an unmatched one | [Getting content in](../../docs/self-hosting.md#getting-content-in), [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
 | A title is recognised for what it is | functional suitability | the share of titles matched without a hand | not measured | 95 of 100 titles named the usual way matched without a hand; the rest listed for an admin | — |
 | Nothing of the library is lost | reliability | what a dead disk costs | the bundled databases: up to a day, by their daily dumps; the files: what their storage keeps | the databases: a day at most, kept apart from them; the files: the admin's to back up, and the catalog is rebuilt from them | [zaentrum-operator, README.md](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#backups-of-the-bundled-postgres-specbackup) |
-| A title keeps the picture and the sound that matter | functional suitability | what a package keeps of its original | every track in stereo, 5.1 where turned on, HDR10 or HLG; originals stay unless set to go | as today: what ADR-0015 keeps; lossless sound and Dolby Vision stay with an original that is kept | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
+| A title keeps the picture and the sound that matter | functional suitability | what a package keeps of its original | every track in stereo, 5.1 where turned on, HDR10 or HLG; originals stay unless set to go | what ADR-0015 keeps; lossless sound and Dolby Vision stay with a kept original; one set to go leaves in its automation's order and pace, if the check lets it | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
+| The library stays within its storage | reliability | the free space under which nothing is added to the library | none: a volume 90 % full raises an alert, and nothing stops what fills it | under a floor the admin sets nothing is encoded, staged or taken in, and the admins are told (proposed) | [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
 
 ## Share it with a household
 
@@ -171,7 +172,7 @@ A household is several people: each signs in, sees what they may, and keeps a pl
 
 ## Run it oneself
 
-Somebody runs it: installs it, makes it reachable, keeps it up to date, backs it up, and learns when it fails. It needs: [Trust it](#trust-it). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels), [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Make it one's own](#make-it-ones-own).
+Somebody runs it: installs it, moves in with the library they have, makes it reachable, keeps it up to date, backs it up, and learns when it fails; and runs nothing from outside that acts on the library. It needs: [Trust it](#trust-it). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels), [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Make it one's own](#make-it-ones-own).
 
 - **Expected of it:** [12 expectations](../capabilities/expectations.md#run-it-oneself): 1 there, 7 partly, 4 not there.
 - **Capabilities:** [The portal's home](../capabilities/portal.md#the-portals-home) (6), [Apps, spaces, tiles and extensions](../capabilities/portal.md#apps-spaces-tiles-and-extensions) (5), [Running the platform](../capabilities/portal.md#running-the-platform) (24), [Moving in](../capabilities/catalog.md#moving-in) (0), [Installing and configuring](../capabilities/platform.md#installing-and-configuring) (32).
@@ -183,12 +184,14 @@ Somebody runs it: installs it, makes it reachable, keeps it up to date, backs it
 | It runs on the machine a household has | flexibility | the processors it runs on, and the memory it takes | amd64 alone; no smallest machine is named | amd64 and arm64; 4 cores and 8 GB of memory named as the smallest machine, and tested on it | [Appliance](../../docs/prerequisites.md#appliance) |
 | An update never leaves it broken | reliability | what follows an update that fails | the platform checks itself after each update and, where backups are on, backs up before one, but not on the one-machine install; nothing says how one is undone | an update that fails its own check goes back to the version before by itself, and says so | [updating](../../docs/updating.md) |
 | After a dead disk it is back, with little lost | reliability | time and loss to a working platform on another machine | the bundled databases restore into the install that made them; there is no way to another machine | working on another machine within an hour, a day lost at most, from a backup kept apart | [zaentrum-operator, README.md](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#backups-of-the-bundled-postgres-specbackup) |
-| Whoever runs it learns of a failure before the household does | reliability | how a failure reaches them | it is shown in the portal to whoever looks; nothing is sent | a mail and a notice to the admins within 15 minutes of a part failing, a volume filling or a backup missing | — |
+| Whoever runs it learns of a failure before the household does | reliability | how a failure reaches them | five alerts are mailed to the admins where mail is set up; no page and no bell of the portal shows them | a mail and a notice to the admins within 15 minutes of a part failing, a volume filling or a backup missing; and when an automation stops before its end | [0019 mail and alerts](../../docs/adr/0019-mail-and-alerts.md), [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
+| A library that exists already moves in without work | flexibility | steps by hand to take over an existing library on a new installation | every step: the product offers no take-over | one: choosing the folders and the adapter, then confirming each phase's plan (proposed) | [Moving a platform to the library](../../docs/library/migrating.md#moving-a-platform-to-the-library), [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
+| Nothing that acts on the library runs outside the installation | reliability | what acts on an installation's library from a machine outside it | ordering the re-encodes, retiring chosen originals and moving in: no page offers them, so each is driven from outside | nothing (proposed) | [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
 | Everything an admin does in the portal or a console can be done with the CLI | functional suitability | an admin's capabilities in the portal or a console that no zae command reaches | 30; no platform service declares a command | none; an installed addon's commands appear in zae with it | [0025 every face offers what it is meant to](../../docs/adr/0025-every-face-offers-what-it-is-meant-to.md) |
 
 ## Make it one's own
 
-The platform leaves things out on purpose; anyone adds them as an addon, without changing the platform. It needs: [Run it oneself](#run-it-oneself).
+The platform leaves things out on purpose; anyone adds them as an addon, and changes how it acts between its steps with an automation on the installation, without changing the platform. It needs: [Run it oneself](#run-it-oneself).
 
 - **Expected of it:** [6 expectations](../capabilities/expectations.md#make-it-ones-own): 2 there, 1 partly, 3 not there.
 - **Capabilities:** [Addons in the apps](../capabilities/chino.md#addons-in-the-apps) (8), [Addons](../capabilities/portal.md#addons) (18), [Automations](../capabilities/portal.md#automations) (0).
@@ -197,6 +200,7 @@ The platform leaves things out on purpose; anyone adds them as an addon, without
 | It has to | Quality | Measured by | Today | Target | Says so |
 |---|---|---|---|---|---|
 | What an addon builds on stays as it is | compatibility | the promise on the platform's interfaces | none: the platform is at version 0, its resource at v1alpha1 | the interfaces addons use are listed with a version each; one changes only with a new version, announced a release ahead | [releases](../../docs/releases.md) |
+| What happens between the steps can be changed on the installation | flexibility | the decisions between the steps an admin can change without a release | none: rates and windows are settings, order and conditions are code | every decision point and the automations the platform ships (proposed) | [0027 automations between the steps](../../docs/adr/0027-automations-between-the-steps.md) |
 
 ## Trust it
 
