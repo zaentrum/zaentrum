@@ -74,6 +74,11 @@ flowchart LR
   p_app_addons["Addons in the apps: the server and the web"]
   p_app_addons_ports["Addons in the apps: the phone and the TVs"]
   p_app_addons_later["Addons in the apps: a row on home, and suggestions"]
+  p_automation_runner["Automations: the runner, its scripts and its switch"]
+  p_automation_pages["Automations in the portal, and the alert when one stops"]
+  p_automation_models["Automations: steps that ask a model, and the adapters"]
+  p_automation_commands["Automations, also from a terminal"]
+  p_free_space_floor["The free-space floor"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -149,6 +154,14 @@ flowchart LR
   p_descriptor_v2 --> p_app_addons
   p_app_addons --> p_app_addons_ports
   p_app_addons_ports --> p_app_addons_later
+  p_descriptor_v2 --> p_automation_runner
+  p_app_addons --> p_automation_runner
+  p_automation_runner --> p_automation_pages
+  p_running --> p_automation_pages
+  p_automation_pages --> p_automation_models
+  p_automation_pages --> p_automation_commands
+  p_admin_commands --> p_automation_commands
+  p_automation_pages --> p_free_space_floor
 ```
 <!-- end: order -->
 
@@ -196,6 +209,11 @@ flowchart LR
 | 39 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
 | 40 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 41 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 42 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web | 7 | 7 | 0 | 0 | 0 |
+| 43 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
+| 44 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
+| 45 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops, Everything an admin does, also from a terminal | 1 | 1 | 0 | 0 | 0 |
+| 46 | [The free-space floor](#the-free-space-floor) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -998,4 +1016,53 @@ A row an addon adds on home, and an addon's suggestions from what a person watch
 |---|---|---|---|
 | [19.C18](../chino/addons.md#1911-changes) | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | proposed |
 | [19.C19](../chino/addons.md#1911-changes) | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | proposed |
+
+## Automations: the runner, its scripts and its switch
+
+The manifest and its approval, an identity for each automation, the key of a command, the runner with its log, decisions given to an automation, script steps, and the switch in the platform's resource (ADR-0027). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2), [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C30](../portal/operations.md#changes) | An automation is a manifest and its files | Server, Docs | proposed |
+| [R.C31](../portal/operations.md#changes) | A command says its key, and what an automation may not call | Server, CLI, Docs | proposed |
+| [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server | proposed |
+| [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
+| [R.C34](../portal/operations.md#changes) | A decision point is handed to an automation | Server | proposed |
+| [R.C35](../portal/operations.md#changes) | Script steps | Server | proposed |
+| [R.C41](../portal/operations.md#changes) | The switch and the floor in the platform's resource | Operator | proposed |
+
+## Automations in the portal, and the alert when one stops
+
+The list, an automation's page, a run, approving, pausing and copying, the decision points, the sixth alert, and the documentation (ADR-0027). After: [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C38](../portal/operations.md#changes) | The automations' pages | Portal | proposed |
+| [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | proposed |
+| [R.C43](../portal/operations.md#changes) | The documentation of automations | Docs | proposed |
+
+## Automations: steps that ask a model, and the adapters
+
+A question to a model within its limits, the answer checked and kept in the run log, and a model adapter connected as an addon; the platform names and ships none (ADR-0027). After: [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C36](../portal/operations.md#changes) | Steps that ask a model | Server | proposed |
+| [R.C37](../portal/operations.md#changes) | A model adapter is an addon | Server, Portal, Docs | proposed |
+
+## Automations, also from a terminal
+
+portal-api declares what the automations' pages do as commands of zae (ADR-0025, ADR-0027). After: [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops), [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C40](../portal/operations.md#changes) | Automations from the CLI | CLI, Server | proposed |
+
+## The free-space floor
+
+The first automation the platform ships: it pauses what fills the library below a mark an admin sets and resumes it above a second one (ADR-0027). After: [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C42](../portal/operations.md#changes) | The free-space floor | Server, Portal | proposed |
 <!-- end: by-package -->
