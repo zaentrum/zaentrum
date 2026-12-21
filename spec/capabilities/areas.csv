@@ -20,7 +20,7 @@ registry,portal,run,"Apps, spaces, tiles and extensions",deep,portal/settings,Wh
 addons,portal,extend,Addons,deep,portal/settings,"Adding, installing, setting up and removing addons, and what an addon may add to the platform."
 accounts,portal,people,People and roles,deep,portal/people,"Who may use the platform: people, their roles, invites."
 operations,portal,run,Running the platform,deep,portal/operations,"Keeping it running: its parts, updates, checks, logs, events, its database, a support bundle, the first-run checklist."
-automations,portal,extend,Automations,stub,portal/operations,"What happens between the platform's steps, where an admin can change it: installing and approving an automation, its runs, the decisions handed to it. Nothing of it is built, and its chapter doesn't describe it yet."
+automations,portal,extend,Automations,deep,portal/operations,"What happens between the platform's steps, where an admin can change it: installing and approving an automation, its runs, the decisions given to it. Nothing of it is built."
 catalog,catalog,library,The catalog,working,catalog/console,"What the library holds, as the catalog knows it: scanning, details, metadata, the rules a title must meet."
 library,catalog,library,The library and its originals,working,catalog/library,"The packages the apps play, and the originals they were made from: verified, then retired."
 pipeline,catalog,library,Preparing titles to play,working,catalog/pipeline,"What happens to a new title: analysed, encoded, packaged, given subtitles; and encoding while it plays. Its chapter is not written yet."

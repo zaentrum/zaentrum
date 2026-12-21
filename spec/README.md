@@ -15,7 +15,8 @@ release.
 > form; its settings page shows the target only, and nothing in it is built
 > until a change to it is approved. The pages of the portal's consoles, of the
 > catalog and of the platform have the form too, with what is built read from
-> the code and no figures yet.
+> the code and no figures yet, but for the portal's automations, which have
+> theirs.
 
 Above both layers stands [what zaentrum is for](./goals/README.md): what people
 want of it, what that takes, how well each has to be met, and how every
