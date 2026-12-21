@@ -1,9 +1,11 @@
 # The catalog and the pipeline
 
 The capabilities of the catalog, the library and its originals, and the pipeline
-that prepares titles to play. No chapter describes them yet; the
-[architecture](../../docs/architecture.md) and the decision records do in part,
-and the [library format](../../docs/library/README.md) is its own document. The columns are
+that prepares titles to play. Two chapters describe them in part,
+[the library](../catalog/library.md) and
+[the catalog console](../catalog/console.md), as do the
+[architecture](../../docs/architecture.md) and the decision records, and the
+[library format](../../docs/library/README.md) is its own document. The columns are
 explained in [how to read it](./README.md#how-to-read-it); every row comes from
 [capabilities.csv](./capabilities.csv).
 
