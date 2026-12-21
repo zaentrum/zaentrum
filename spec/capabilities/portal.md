@@ -268,7 +268,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 
 ## Automations
 
-What happens between the platform's steps, where an admin can change it: installing and approving an automation, its runs, the decisions handed to it. Nothing of it is built, and its chapter doesn't describe it yet. Specified in [portal operations](../portal/operations.md). Depth: stub. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
+What happens between the platform's steps, where an admin can change it: installing and approving an automation, its runs, the decisions given to it. Nothing of it is built. Specified in [portal operations](../portal/operations.md). Depth: deep. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
 
 No capability yet.
 <!-- end: areas -->

@@ -22,9 +22,12 @@ what is deployed, in screenshots of the public demo, then the target, then
 every difference between the two as a numbered change, and only a change the
 owner approved is built. Its target figures are drawn on chino's drawing kit,
 the design system's stylesheet and components with the portal's frame; their
-source is [img/home.html](./img/home.html). The settings page shows the target
-only, in a mockup whose source is [img/mockups.html](./img/mockups.html), and
-nothing on it is built until a change to it is approved.
+source is [img/home.html](./img/home.html). The figures of the automations, in
+Running the platform and in Settings and setup, are drawn the same way in
+[img/operations.html](./img/operations.html). The settings page shows the target
+only, its checklist in a mockup whose source is
+[img/mockups.html](./img/mockups.html), and nothing on it is built until a
+change to it is approved.
 `node scripts/render-mockups.mjs portal` draws the pictures again after a change.
 
 ## Pages
@@ -32,6 +35,6 @@ nothing on it is built until a change to it is approved.
 | Page | What it covers |
 |---|---|
 | [Home page](./home.md) | As deployed, then the target: the spaces bar under the top bar, the spaces and their tiles, the search across spaces, who sees what, and the changes between the two |
-| [Settings and setup](./settings.md) | Where each kind of setting lives, and an addon's setup checklist |
+| [Settings and setup](./settings.md) | Where each kind of setting lives, an automation's parameters, adapters as addons, and an addon's setup checklist |
 | [People and what they may do](./people.md) | The people worklist and a person's page, the rights of each person, the account's code, sign-in and security, who is watching now, and streams at once; as built, then the target, and the changes between the two |
-| [Running the platform](./operations.md) | Mail, alerts, backups, restoring, moving to another machine, and storage; as built, then the target, and the changes between the two |
+| [Running the platform](./operations.md) | Mail, alerts, backups, restoring, moving to another machine, storage, and automations with their runs, scripts and model steps; as built, then the target, and the changes between the two |
