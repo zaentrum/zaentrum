@@ -15,7 +15,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Connect to a server by its address | person | — | built | built | built | — | — | [3.3](../chino/start.md#33-connect-to-a-server) |
 | Connect again to a server used before, from a list of recent ones | person | — | built | built | no | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright) |
 | Sign in on the server's own sign-in page | person | built | built | — | — | — | — | [3.4.1](../chino/start.md#341-on-a-phone-held-upright), [3.4.4](../chino/start.md#344-on-the-web), [3.4.5](../chino/start.md#345-the-way-back-to-the-phone-app) |
-| Sign in on a TV with a code entered on a phone or a computer | person | — | — | built | partial | — | — | [3.4.3](../chino/start.md#343-on-a-tv) |
+| Sign in on a TV with a code entered on a phone or a computer | person | — | — | built | built | — | — | [3.4.3](../chino/start.md#343-on-a-tv) |
 | Stay signed in while the sign-in renews itself | system | built | built | built | partial | — | — | [3.4.4](../chino/start.md#344-on-the-web), [17.11](../chino/errors.md#1711-a-sign-in-that-expired) |
 | Come back to the page a link named, once signed in | person | partial | — | — | — | — | — | [3.4.4](../chino/start.md#344-on-the-web) |
 | Choose who's watching as the app starts on a shared device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
@@ -36,7 +36,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Connect to a server by its address: checks it is chino and its sign-in answers, on a TV also sign-in by code; the web comes from its own server
 - Connect again to a server used before, from a list of recent ones: up to five, newest first; Samsung keeps no list, so it never shows
 - Sign in on the server's own sign-in page: the web in its tab, the phone in the browser; a failure says why by kind on the web, in the sign-in service's words on the phone
-- Sign in on a TV with a code entered on a phone or a computer: Samsung shows no picture code to scan; neither TV offers change server there
+- Sign in on a TV with a code entered on a phone or a computer: neither TV offers change server after a failed code (3.C25)
 - Stay signed in while the sign-in renews itself: Samsung renews ahead but not when a request is refused, and shows “chino-api 401”
 - Come back to the page a link named, once signed in: the first sign-in opens home, a title's link too; only a sign-in refused later returns to its page
 - Choose who's watching as the app starts on a shared device: with two accounts or more; Samsung opens the active one's home, its who's watching in the code but never opened
@@ -59,7 +59,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `connect-server` | 3.C1, 3.C2, 3.C3, 3.C4 | — | `chino-api GET /api/config` | `server-check-timeout`, `server-address` |
 | `reconnect-recent-server` | 3.C5 | build | — | — |
 | `sign-in` | 3.C6, 3.C8, 3.C21, 3.C22, 3.C24 | — | `chino-api GET /api/config` | `server-check-timeout`, `password-policy`, `sign-in-lifetimes`, `sign-in-lockout` |
-| `sign-in-with-code` | 3.C7, 3.C8, 3.C24, 3.C25 | build | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
+| `sign-in-with-code` | 3.C7, 3.C8, 3.C24, 3.C25 | — | `chino-api GET /api/config` | `server-check-timeout`, `sign-in-lifetimes`, `sign-in-code-lifetime` |
 | `stay-signed-in` | 17.C11 | build | — | — |
 | `return-after-sign-in` | 3.C9 | build | — | — |
 | `choose-account-at-start` | 3.C4, 3.C10, 3.C11, 3.C19 | build | — | — |
@@ -275,7 +275,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 |---|---|---|---|---|---|---|
 | Put a title on the Watchlist, or take it off | person | built | built | built | partial | [6.5.2](../chino/title-actions.md#652-add-to-list), [8.1](../chino/watchlist.md#81-purpose) |
 | See the Watchlist and one's own lists, and open one with all its titles | person | built | built | built | built | [8.3](../chino/watchlist.md#83-the-watchlist-on-a-computer), [8.6](../chino/watchlist.md#86-a-list), [8.8](../chino/watchlist.md#88-what-a-list-holds) |
-| See every list's movies and shows apart | person | built | built | built | no | [8.8.1](../chino/watchlist.md#881-movies-and-shows-apart), [16.4.7](../chino/settings.md#1647-watchlist) |
+| See every list's movies and shows apart | person | built | built | built | built | [8.8.1](../chino/watchlist.md#881-movies-and-shows-apart), [16.4.7](../chino/settings.md#1647-watchlist) |
 | Put a title in one's own lists, or take it out of them | person | built | built | built | no | [6.5.2](../chino/title-actions.md#652-add-to-list) |
 | Create a list of one's own | person | built | built | built | built | [8.7.1](../chino/watchlist.md#871-creating-a-list), [8.7.4](../chino/watchlist.md#874-names-and-limits) |
 | Start a new list from a title's page, with the title in it | person | built | built | built | no | [6.5.2](../chino/title-actions.md#652-add-to-list), [8.7.1](../chino/watchlist.md#871-creating-a-list) |
@@ -288,7 +288,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 
 - Put a title on the Watchlist, or take it off: the bookmark on a title's page and its episode rows; Samsung: its + reads any list, so one in another list can't be added
 - See the Watchlist and one's own lists, and open one with all its titles: a row each, the Watchlist first, then by creation; the same lists in every app
-- See every list's movies and shows apart: the web, the phone and Android TV apps split every list where the server answers by kind; the Samsung TV app has no setting
+- See every list's movies and shows apart: the web, the phone, Android TV and Samsung TV apps split every list where the server answers by kind
 - Put a title in one's own lists, or take it out of them: the list picker beside the bookmark; Samsung has none
 - Create a list of one's own: a name unique in the account; the web shows a refusal as “request failed (409)”, Android TV drops it silently
 - Start a new list from a title's page, with the title in it: “new list…” in the list picker; Samsung has no picker
@@ -303,7 +303,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 |---|---|---|---|---|
 | `keep-on-watchlist` | 6.C8, 6.C9, 6.C20 | build | `chino-api PUT /api/v1/me/watchlist/{id}`, `chino-api DELETE /api/v1/me/watchlist/{id}`, `chino-api GET /api/v1/me/watchlist` and 2 more | — |
 | `see-lists` | 8.C1, 8.C2, 8.C3, 8.C9, 8.C10, 8.C11, 8.C12, 8.C15, 8.C16 | — | `chino-api GET /api/v1/me/watchlists`, `chino-api GET /api/v1/me/watchlists/{listId}` | `watchlist-shelf-size` |
-| `see-lists-by-kind` | 8.C18, 16.C25 | build | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
+| `see-lists-by-kind` | 8.C18, 16.C25 | — | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
 | `put-title-in-lists` | 6.C8, 6.C9, 6.C10 | build | `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api DELETE /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api GET /api/v1/me/watchlists/memberships` | — |
 | `create-list` | 8.C4, 8.C5, 8.C17 | — | `chino-api POST /api/v1/me/watchlists` | `list-name-length`, `lists-per-account` |
 | `create-list-from-title` | 6.C10, 6.C9 | build | `chino-api POST /api/v1/me/watchlists`, `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}` | `list-name-length`, `lists-per-account` |
