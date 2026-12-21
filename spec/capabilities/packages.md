@@ -161,14 +161,14 @@ flowchart LR
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 5 | 0 | 5 | 0 | 0 |
 | 5 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 12 | 3 | 0 |
-| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 13 | 3 | 0 |
-| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 22 | 2 | 0 |
+| 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 11 | 5 | 0 |
+| 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 21 | 3 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 0 | 20 | 0 | 0 |
 | 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 0 | 25 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
-| 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 17 | 0 | 0 |
-| 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
-| 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 15 | 1 | 0 |
+| 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 15 | 2 | 0 |
+| 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
+| 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
 | 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
 | 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
@@ -286,13 +286,13 @@ Adding a server, signing in, who's watching. 3.C19 and 3.C20 wait for the accoun
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [3.C1](../chino/start.md#37-changes) | Connect to a server: its words and the field | Phone app, Android TV, Samsung TV | approved |
+| [3.C1](../chino/start.md#37-changes) | Connect to a server: its words and the field | Phone app, Android TV, Samsung TV | built |
 | [3.C2](../chino/start.md#37-changes) | connect busy while the check runs | Phone app, Android TV, Samsung TV | approved |
 | [3.C3](../chino/start.md#37-changes) | The check's reasons | Phone app, Android TV, Samsung TV | approved |
 | [3.C4](../chino/start.md#37-changes) | The phone held sideways | Phone app | approved |
 | [3.C5](../chino/start.md#37-changes) | Samsung TV: recent servers | Samsung TV | approved |
 | [3.C6](../chino/start.md#37-changes) | Sign in on a phone | Phone app | built |
-| [3.C7](../chino/start.md#37-changes) | Sign in on a TV | Android TV, Samsung TV | approved |
+| [3.C7](../chino/start.md#37-changes) | Sign in on a TV | Android TV, Samsung TV | built |
 | [3.C8](../chino/start.md#37-changes) | A failed sign-in says why, by cause | Web, Phone app, Android TV, Samsung TV | approved |
 | [3.C9](../chino/start.md#37-changes) | Web: back to the page the address named | Web | approved |
 | [3.C10](../chino/start.md#37-changes) | Who's watching: its words and the ✕ | Phone app, Android TV | approved |
@@ -322,7 +322,7 @@ The first screen after signing in. After: [The frame, and the design system in t
 | [4.C7](../chino/home.md#47-changes) | The TVs' hero buttons | Android TV, Samsung TV | approved |
 | [4.C8](../chino/home.md#47-changes) | Phone app: play alone on the hero | Phone app | approved |
 | [4.C9](../chino/home.md#47-changes) | Phone app: a hero without a trailer | Phone app | approved |
-| [4.C10](../chino/home.md#47-changes) | The rows' names | Web, Phone app, Samsung TV | approved |
+| [4.C10](../chino/home.md#47-changes) | The rows' names | Web, Phone app, Samsung TV | built |
 | [4.C11](../chino/home.md#47-changes) | continue watching and next up: stills with the time left | Web, Phone app, Android TV, Samsung TV | approved |
 | [4.C12](../chino/home.md#47-changes) | Samsung TV: no genre rows | Samsung TV | approved |
 | [4.C13](../chino/home.md#47-changes) | Samsung TV: see all, the card's menu and the Watchlist mark | Samsung TV | approved |
@@ -422,9 +422,9 @@ The watchlist and named lists. After: [The frame, and the design system in the a
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [8.C1](../chino/watchlist.md#89-changes) | The view's heading | Phone app, Android TV, Samsung TV | approved |
+| [8.C1](../chino/watchlist.md#89-changes) | The view's heading | Phone app, Android TV, Samsung TV | built |
 | [8.C2](../chino/watchlist.md#89-changes) | The row's name | Web, Samsung TV | approved |
-| [8.C3](../chino/watchlist.md#89-changes) | see all, the row's last card | Web, Phone app, Samsung TV | approved |
+| [8.C3](../chino/watchlist.md#89-changes) | see all, the row's last card | Web, Phone app, Samsung TV | built |
 | [8.C4](../chino/watchlist.md#89-changes) | create list, and its dialog | Web, Phone app, Android TV, Samsung TV | approved |
 | [8.C5](../chino/watchlist.md#89-changes) | A name the dialog can't take | Web, Phone app, Android TV, Samsung TV | approved |
 | [8.C6](../chino/watchlist.md#89-changes) | Renaming in the same dialog | Web, Phone app, Android TV, Samsung TV | approved |
@@ -447,7 +447,7 @@ A setting of the account splits every list into its movies and its shows. Brough
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [8.C18](../chino/watchlist.md#89-changes) | Movies and shows apart in every list | Web, Phone app, Android TV, Samsung TV, the server | approved |
-| [16.C25](../chino/settings.md#167-changes) | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | approved |
+| [16.C25](../chino/settings.md#167-changes) | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | built |
 
 ## Search
 
@@ -470,7 +470,7 @@ The one search and its results. After: [The frame, and the design system in the 
 | [9.C13](../chino/search.md#97-changes) | The TV's own keyboard beside the results | Android TV, Samsung TV | approved |
 | [9.C14](../chino/search.md#97-changes) | A screen reader hears the count | Web, Phone app, Android TV, Samsung TV | approved |
 | [9.C15](../chino/search.md#97-changes) | The field's placeholder | Web, Phone app, Android TV, Samsung TV | approved |
-| [9.C16](../chino/search.md#97-changes) | The titles before cast & crew | Web, Phone app, Android TV, Samsung TV | approved |
+| [9.C16](../chino/search.md#97-changes) | The titles before cast & crew | Web, Phone app, Android TV, Samsung TV | built |
 
 ## Zap
 
