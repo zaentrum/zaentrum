@@ -151,10 +151,10 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 23 |
 | [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 20 |
-| [the catalog and the pipeline](./catalog.md) | 55 | 33 | 13 | 9 | 31 | 14 |
-| [the platform](./platform.md) | 37 | 20 | 15 | 2 | 26 | 10 |
+| [the catalog and the pipeline](./catalog.md) | 55 | 37 | 10 | 8 | 34 | 14 |
+| [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 326 | 253 | 40 | 33 | 263 | 68 |
+| all | 326 | 259 | 35 | 32 | 266 | 68 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 532 | 493 | 39 | 32 | 414 | 83 | 0 |
+| 548 | 509 | 39 | 48 | 414 | 83 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

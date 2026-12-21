@@ -20,7 +20,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Hand a file on disk to the catalog as a title, by its outside identity | addon | — | — | — | [ingest](../../docs/extending/ingest.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md) |
 | Add a trailer or other extra to a title, remove one, or package them again | admin | — | no | no | [extras](../../docs/extending/extras.md), [catalog console](../catalog/console.md) |
 | Set the metadata key the catalog looks titles up with | admin | built | built | built | [self hosting](../../docs/self-hosting.md), [First run](../portal/settings.md#first-run) |
-| Fill titles' texts, artwork, cast and crew and age ratings from a reference database | system | — | partial | no | [metadata](../../docs/library/metadata.md), [self hosting](../../docs/self-hosting.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Fill titles' texts, artwork, cast and crew and age ratings from a reference database | system | — | partial | no | [metadata](../../docs/library/metadata.md), [self hosting](../../docs/self-hosting.md), [From a terminal](../catalog/console.md#from-a-terminal), [The points](../catalog/pipeline.md#the-points) |
 | Match a title by hand: search again by a corrected title, or pin its TMDB id | admin | — | built | no | [From a terminal](../catalog/console.md#from-a-terminal) |
 | Edit a title's texts, genres, tags and age rating by hand, kept from enrichment | admin | — | partial | no | [metadata](../../docs/library/metadata.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Remove a title from the catalog, and its files and package when asked | admin | — | built | no | [record](../../docs/library/record.md), [From a terminal](../catalog/console.md#from-a-terminal) |
@@ -68,7 +68,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `hand-over-file` | — | — | `katalog-manager POST /api/ingest` | `episodes-per-file` |
 | `manage-extras` | K.C17, K.C18, K.C31 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 2 more | `removed-extra-grace`, `extras-scan` |
 | `set-metadata-key` | — | — | `katalog-manager mutation setSecretSetting`, `katalog-manager mutation clearSecretSetting`, `zaentrum-portal POST /api/portal/setup/metadata` and 1 more | `metadata-key`, `key-check-timeout` |
-| `enrich-titles` | 12.C10, K.C28 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
+| `enrich-titles` | 12.C10, K.C28, S.C10, S.C11, S.C16 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
 | `match-title` | K.C8, K.C9, K.C28 | build | `katalog-manager mutation identify` | — |
 | `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 2 more | `ratings-countries` |
 | `remove-title` | K.C28 | build | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
@@ -95,8 +95,8 @@ The packages the apps play, and the originals they were made from: verified, the
 
 | Capability | Who | Portal | Catalog console | CLI | Resource | Spec |
 |---|---|---|---|---|---|---|
-| Retire an original once its package is verified and lacks nothing the spec keeps | system | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md) |
-| Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md) |
+| Retire an original once its package is verified and lacks nothing the spec keeps | system | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md), [What is never handed over](../catalog/pipeline.md#what-is-never-handed-over) |
+| Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md), [The other facts](../catalog/pipeline.md#the-other-facts) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Hold a title's originals so that none is retired | admin | — | no | no | — | — |
 | Decide whether an original another file replaced may go when it gives up more | admin | — | no | — | — | — |
@@ -130,8 +130,8 @@ The packages the apps play, and the originals they were made from: verified, the
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `retire-originals` | K.C13 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
-| `verify-versions` | K.C12, K.C13 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
+| `retire-originals` | K.C13, S.C3 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
+| `verify-versions` | K.C12, K.C13, S.C3 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |
 | `hold-originals` | K.C13, K.C31 | build | `katalog-manager mutation holdOriginal` | — |
 | `decide-superseded` | — | later | `katalog-manager query supersededOriginals`, `katalog-manager mutation decideSupersededOriginal` | `superseded-accept`, `superseded-delay`, `retire-rate` |
@@ -149,25 +149,25 @@ The packages the apps play, and the originals they were made from: verified, the
 
 ## Preparing titles to play
 
-What happens to a new title: analysed, encoded, packaged, given subtitles; and encoding while it plays. Its chapter is not written yet. Specified in [catalog pipeline](../catalog/pipeline.md). Depth: working. For the goal [Keep the library](../goals/README.md#keep-the-library).
+What happens to a new title: analysed, encoded, packaged, given subtitles; and encoding while it plays. What an admin can set of each step, and what is decided between two. Specified in [catalog pipeline](../catalog/pipeline.md). Depth: working. For the goal [Keep the library](../goals/README.md#keep-the-library).
 
 | Capability | Who | Catalog console | CLI | Resource | Spec |
 |---|---|---|---|---|---|
-| Find a title's intro, recap and credits | system | built | — | — | [11.8](../chino/playback.md#118-skip-and-up-next) |
+| Find a title's intro, recap and credits | system | built | — | — | [11.8](../chino/playback.md#118-skip-and-up-next), [The steps](../catalog/pipeline.md#the-steps) |
 | Read a title's chapters from its original, and of titles that miss them at a set pace | system | partial | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [11.3](../chino/playback.md#113-the-player-on-a-computer) |
 | Settle titles whose chapters can't be read, or put back chapters a read replaced | admin | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Measure the picture inside a title's frame, and of titles that lack it at a set pace | system | no | — | — | [11.11](../chino/playback.md#1111-the-picture), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Read whether a title's original carries closed captions, at a set pace | system | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
-| Encode a title's video to the master spec, copying a source that already meets it | system | built | — | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [11.9](../chino/playback.md#119-quality-names) |
-| Package a title to play: segments, audio, subtitles, scrub thumbnails and checksums | system | built | — | built | [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [README](../../docs/library/README.md) |
+| Encode a title's video to the master spec, copying a source that already meets it | system | built | — | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [11.9](../chino/playback.md#119-quality-names), [The steps](../catalog/pipeline.md#the-steps) |
+| Package a title to play: segments, audio, subtitles, scrub thumbnails and checksums | system | built | — | built | [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [README](../../docs/library/README.md), [The steps](../catalog/pipeline.md#the-steps) |
 | Encode and package a title's extras on a chain of their own | system | no | — | built | [extras](../../docs/extending/extras.md) |
 | Package a title now, or encode it again under the pipeline's current settings | admin | built | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Make subtitles in the instance's languages where a title has none | system | no | — | no | [0014 subtitles in every language](../../docs/adr/0014-subtitles-in-every-language.md), [12.7](../chino/subtitles.md#127-the-subtitles-column), [18.1](../chino/words.md#181-the-word-list) |
 | Attach a subtitle file to a title, and remove one it attached | addon | — | — | — | [0014 subtitles in every language](../../docs/adr/0014-subtitles-in-every-language.md) |
 | Convert a title as it plays where its package doesn't fit the device or the connection | system | — | — | built | [0013 live rungs safety net](../../docs/adr/0013-live-rungs-safety-net.md), [11.13](../chino/playback.md#1113-when-the-quality-changes-by-itself) |
-| Retry failed steps by themselves after a backoff, and take silent ones for failed | system | built | — | — | — |
-| See which steps failed and why, and retry one or every one | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal) |
-| Follow what the pipeline does to each title, as it happens | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal) |
+| Retry failed steps by themselves after a backoff, and take silent ones for failed | system | built | — | — | [Decision points](../catalog/pipeline.md#decision-points) |
+| See which steps failed and why, and retry one or every one | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal), [In the console](../catalog/pipeline.md#in-the-console) |
+| Follow what the pipeline does to each title, as it happens | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal), [Facts](../catalog/pipeline.md#facts) |
 
 - Find a title's intro, recap and credits: An outside database of intro times first, then black frames, silence, subtitle gaps, chapter names, and an episode's siblings
 - Read a title's chapters from its original, and of titles that miss them at a set pace: Kept in the catalog, not the package; an original stays until they are read. The chapters tab lists them; progress API only
@@ -187,21 +187,21 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `find-intro-credits` | 11.C39 | — | `katalog-manager PUT /api/segments/items/{itemId}`, `katalog-manager DELETE /api/segments/items/{itemId}`, `katalog-manager GET /api/analyze/items/{id}` and 6 more | `intro-times-lookup`, `analyzer-error-wait`, `step-heartbeat`, `intro-search-window`, `credits-search-window`, `intro-sibling-agreement`, `segment-max-share`, `worker-poll-interval` |
+| `find-intro-credits` | 11.C39, S.C4, S.C7 | — | `katalog-manager PUT /api/segments/items/{itemId}`, `katalog-manager DELETE /api/segments/items/{itemId}`, `katalog-manager GET /api/analyze/items/{id}` and 6 more | `intro-times-lookup`, `analyzer-error-wait`, `step-heartbeat`, `intro-search-window`, `credits-search-window`, `intro-sibling-agreement`, `segment-max-share`, `worker-poll-interval` |
 | `read-chapters` | — | later | `katalog-manager PUT /api/chapters/items/{itemId}`, `katalog-manager GET /api/chapters/items/{itemId}`, `katalog-manager DELETE /api/chapters/items/{itemId}` and 2 more | `chapters-backfill`, `chapters-backfill-window`, `chapters-backfill-inflight`, `chapters-backfill-rate`, `chapters-backfill-records`, `chapters-backfill-lease`, `chapter-backfill-claims`, `chapter-read-timeout`, `chapter-read-failures` |
 | `settle-chapter-reads` | — | later | `katalog-manager mutation acceptChapterReads`, `katalog-manager mutation revertChapterReplacement` | `chapter-read-failures` |
 | `measure-picture-area` | — | later | `katalog-manager GET /api/picture/items/{id}`, `katalog-manager PUT /api/picture/items/{id}`, `katalog-manager GET /api/picture/extras/{id}` and 3 more | `picture-backfill`, `picture-backfill-window`, `picture-backfill-inflight`, `picture-backfill-rate`, `picture-backfill-lease`, `picture-on-arrival`, `picture-backfill-claims`, `picture-nice`, `picture-threads`, `picture-pass-deadline`, `picture-measure-again` |
 | `read-closed-captions` | — | later | `katalog-manager POST /api/captions/claim`, `katalog-manager PUT /api/captions/sources/{sourceId}`, `katalog-manager query captionReads` | `captions-backfill`, `captions-backfill-window`, `captions-backfill-inflight`, `captions-backfill-rate`, `captions-backfill-lease` |
-| `transcode-title` | — | — | `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` | `video-caps`, `decoder`, `x264-preset`, `x264-crf`, `x265-preset`, `x265-crf`, `encode-stall-timeout`, `worker-poll-interval`, `rules-report-interval` |
-| `package-title` | — | — | `katalog-manager POST /api/items/{id}/packaging-complete`, `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` and 1 more | `shown-languages`, `keep-single-language`, `surround-bitrate`, `old-package-grace`, `packager-error-wait`, `stereo-loudness`, `trickplay-interval`, `trickplay-size`, `superseded-grace`, `worker-poll-interval`, `rules-report-interval` |
+| `transcode-title` | S.C4, S.C6, S.C10, S.C12, S.C13 | — | `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` | `video-caps`, `decoder`, `x264-preset`, `x264-crf`, `x265-preset`, `x265-crf`, `encode-stall-timeout`, `worker-poll-interval`, `rules-report-interval` |
+| `package-title` | S.C4, S.C7, S.C8 | — | `katalog-manager POST /api/items/{id}/packaging-complete`, `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` and 1 more | `shown-languages`, `keep-single-language`, `surround-bitrate`, `old-package-grace`, `packager-error-wait`, `stereo-loudness`, `trickplay-interval`, `trickplay-size`, `superseded-grace`, `worker-poll-interval`, `rules-report-interval` |
 | `package-extras` | — | later | `katalog-manager GET /api/analyze/extras/{id}`, `katalog-manager PUT /api/analyze/extras/{id}/steps/{step}`, `katalog-manager POST /api/extras/{id}/packaging-complete` | `extra-step-timeouts` |
 | `process-again` | K.C28 | build | `katalog-manager mutation packageItem`, `katalog-manager mutation reencodeItem`, `katalog-manager POST /api/items/{id}/package` and 2 more | `superseded-grace`, `old-package-grace` |
 | `make-subtitles` | 12.C3 | build | `katalog-manager POST /api/library/items/{itemId}/subtitles`, `katalog-manager GET /api/library/subtitles/languages` | `subtitle-languages`, `subtitler-languages`, `asr-threads`, `shown-languages`, `subtitle-fullness` |
 | `attach-subtitle` | — | — | `katalog-manager GET /api/library/items/{itemId}/subtitles`, `katalog-manager POST /api/library/items/{itemId}/subtitles`, `katalog-manager DELETE /api/library/items/{itemId}/subtitles/{subtitleId}` and 1 more | `subtitle-languages` |
 | `encode-while-playing` | — | — | `live-worker POST /v1/segment`, `live-worker POST /v1/init`, `live-worker POST /v1/subtitle` and 3 more | `live-queue`, `live-deadlines`, `live-attempts`, `live-watchdog`, `live-circuit-breaker`, `live-threads`, `live-tonemap`, `live-hw-frames`, `live-process-timeouts`, `live-audio-bitrate`, `live-diagnostics` |
-| `heal-failed-steps` | — | — | `katalog-manager query retryPolicy` | `retry-attempts`, `retry-backoff`, `retry-backoff-max`, `retry-interval`, `step-timeouts`, `step-heartbeat` |
-| `retry-steps` | K.C29 | build | `katalog-manager query processingOverview`, `katalog-manager mutation retryStep`, `katalog-manager mutation retryFailed` and 1 more | `failed-steps-shown` |
-| `follow-activity` | K.C29 | build | `katalog-manager query activity`, `katalog-manager GET /api/manage/stream` | — |
+| `heal-failed-steps` | S.C7, S.C14 | — | `katalog-manager query retryPolicy` | `retry-attempts`, `retry-backoff`, `retry-backoff-max`, `retry-interval`, `step-timeouts`, `step-heartbeat` |
+| `retry-steps` | K.C29, S.C14, S.C15 | build | `katalog-manager query processingOverview`, `katalog-manager mutation retryStep`, `katalog-manager mutation retryFailed` and 1 more | `failed-steps-shown` |
+| `follow-activity` | K.C29, S.C1, S.C2, S.C3, S.C5 | build | `katalog-manager query activity`, `katalog-manager GET /api/manage/stream` | — |
 
 ## Moving in
 

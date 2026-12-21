@@ -25,4 +25,4 @@ the [library format](../../docs/library/README.md).
 |---|---|
 | [The library](./library.md) | libraries and their folders, scans that run by themselves, details and artwork kept beside the files, collections, and getting a title back as one file |
 | [The catalog console](./console.md) | the console's screens: titles and a title's page, collections, libraries, scans, settings |
-| [Preparing titles to play](./pipeline.md) | the pipeline: its steps, what can be set of them, what is decided between them; not written yet |
+| [Preparing titles to play](./pipeline.md) | the pipeline: its steps, what can be set of them, the facts they publish, what is decided between them and what is never handed to an automation |
