@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 517 |
-| proposed | 17 |
+| Numbered changes | 531 |
+| proposed | 31 |
 | approved | 414 |
 | built | 83 |
 | verified | 0 |
@@ -147,6 +147,8 @@ Approving the change takes the recommendation.
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
+| [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server | proposed |
+| [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 <!-- end: choices -->
 
