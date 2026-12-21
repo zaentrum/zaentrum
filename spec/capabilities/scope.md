@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 517 |
 | proposed | 17 |
-| approved | 413 |
-| built | 84 |
+| approved | 414 |
+| built | 83 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -125,7 +125,7 @@ Approving the change takes the recommendation.
 | [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | built |
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C31](../chino/settings.md#167-changes) | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | built |
-| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | built |
+| [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | built |
 | [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
