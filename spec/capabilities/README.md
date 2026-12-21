@@ -212,7 +212,7 @@ Nothing serves 68 of the 326 capabilities yet: no app or face has them, and no s
 | the catalog's settings | 46 | a setting |  |
 | constants in the code | 983 | listed | 286 in a setting |
 
-From the main branch of 18 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 32, each listed as well.
+From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->
 
 Constants are listed, not claimed: the ones a person notices, or that an admin

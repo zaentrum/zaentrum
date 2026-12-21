@@ -43,6 +43,7 @@ zaentrum-site,"the site: the product page, the docs and the specification",besid
 shared-files,the files every repository shares: the security policy and the guide to contributing,beside,docs,beside,.github,,
 schemas,the event contracts,beside,contracts,beside,schemas,,"Records of an earlier design: the item events are JSON today (ADR-0005)"
 sample-addon,the reference addon,beside,addon,beside,sample-addon,,
+adapters,the adapters library: import adapters and model adapters,beside,addon,beside,adapters,,
 tv-api,the tv product's API,later,service,later,tv-api,,
 tv-stream,the tv product's stream origin,later,service,later,tv-stream,,
 musig-api,"the musig product's API: music, audiobooks and podcasts",later,service,later,musig-api,,
