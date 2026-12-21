@@ -265,4 +265,10 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `measure-volumes` | R.C7 | — | — | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |
+
+## Automations
+
+What happens between the platform's steps, where an admin can change it: installing and approving an automation, its runs, the decisions handed to it. Nothing of it is built, and its chapter doesn't describe it yet. Specified in [portal operations](../portal/operations.md). Depth: stub. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
+
+No capability yet.
 <!-- end: areas -->

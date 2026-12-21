@@ -147,7 +147,7 @@ The packages the apps play, and the originals they were made from: verified, the
 
 ## Preparing titles to play
 
-What happens to a new title: analysed, encoded, packaged, given subtitles; and encoding while it plays. Not specified yet. Depth: working. For the goal [Keep the library](../goals/README.md#keep-the-library).
+What happens to a new title: analysed, encoded, packaged, given subtitles; and encoding while it plays. Its chapter is not written yet. Specified in [catalog pipeline](../catalog/pipeline.md). Depth: working. For the goal [Keep the library](../goals/README.md#keep-the-library).
 
 | Capability | Who | Catalog console | CLI | Resource | Spec |
 |---|---|---|---|---|---|
@@ -200,4 +200,10 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | `heal-failed-steps` | — | — | `katalog-manager query retryPolicy` | `retry-attempts`, `retry-backoff`, `retry-backoff-max`, `retry-interval`, `step-timeouts`, `step-heartbeat` |
 | `retry-steps` | K.C29 | build | `katalog-manager query processingOverview`, `katalog-manager mutation retryStep`, `katalog-manager mutation retryFailed` and 1 more | `failed-steps-shown` |
 | `follow-activity` | K.C29 | build | `katalog-manager query activity`, `katalog-manager GET /api/manage/stream` | — |
+
+## Moving in
+
+Taking over a library that exists already on a new installation, in place, phase by phase, with a way back. No screen or command offers it, and its chapter doesn't describe it yet. Specified in [catalog library](../catalog/library.md). Depth: stub. For the goal [Run it oneself](../goals/README.md#run-it-oneself).
+
+No capability yet.
 <!-- end: areas -->
