@@ -774,7 +774,10 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
   too — whatever `output` says.
 - **Pages.** A list prints as many rows as its `page` declares; `--limit`
   sets how many, and `--all` follows every page. After the rows `zae` prints
-  the count of all, *2 of 7*, or that there are more. `--all` makes the
+  the count of all, *2 of 7*, or that there are more. Where a page names a
+  `total` and a `cursor` with its `next`, the cursor decides whether there
+  are more and the total only counts; a page that starts by `offset` goes by
+  the total. `--all` makes the
   command's call once for each page, so it is taken only for a list whose
   call is a read — a GET or a GraphQL query, with no `confirm`. For a
   command that is no read, `--all` is a usage error, exit `2`, and nothing
@@ -891,11 +894,13 @@ Which bearer a command sends, in order:
    when it has expired and written back — so one expiry costs one extra round
    trip, not one per command.
 
-A renewal that fails is a session that ended: `zae` says *session expired —
-run: zae login --url …* and exits `5` rather than sending a token it knows is
-dead. A token that is real and still refused gets different words, because it
-needs a different fix — signing in again with the same account does nothing
-about a missing role.
+A renewal that is refused is a session that ended: `zae` says *session expired
+— run: zae login --url …* and exits `5` rather than sending a token it knows
+is dead. A renewal the identity provider gives no answer to refuses nothing:
+the session is kept and the command exits `4`, **undetermined**, while a wait
+or a follow goes on and renews it at a later read. A token that is real and
+still refused gets different words, because it needs a different fix —
+signing in again with the same account does nothing about a missing role.
 
 **Tokens are never printed** — not by `login`, not by `whoami`, not in an
 error message. It is the one rule that keeps them out of scrollback, CI logs
@@ -981,8 +986,8 @@ stable and part of this contract:
 | `1` | ran; the service refused, with its sentence — or the question was answered no. Also a command `zae` does not run: of an addon that names a `base`, with a `default` for a `file` or `secret` input, with a path that breaks the rule of a path, of one of two services under one proxy key, with a `secret` input an address would carry, with a read or a `follow` that could change something, or with a value to type that is not there ([whose descriptor it is](#whose-descriptor-it-is)). And an answer, an event or a list past the bound `zae` reads, or a stream that keeps ending at once ([running a declared command](#running-a-declared-command)) |
 | `2` | usage — malformed invocation, missing `--url`, a placeholder not supplied, a command that asks with no terminal and no `--yes` |
 | `3` | **not offered** — discovery answered and the instance declares no such service or command, or declares the service twice |
-| `4` | **undetermined** — discovery unreachable, or the instance predates it; a platform service the instance names as not answered (`"answered": false`), for its commands and for `zae require`; a call that got no answer in time; a `--wait` whose time is up. Do **not** conclude the command is gone |
-| `5` | declared, but the instance refused the caller (401/403) |
+| `4` | **undetermined** — discovery unreachable, or the instance predates it; a platform service the instance names as not answered (`"answered": false`), for its commands and for `zae require`; a call that got no answer in time; a `--wait` whose time is up; a renewal of the sign-in the identity provider gave no answer to. Do **not** conclude the command is gone |
+| `5` | declared, but the instance refused the caller (401/403), or `zae` has no sign-in it can use: the renewal was refused, or none is stored where the command needs one |
 | `6` | the instance speaks a newer capability schema than the binary, or declares this command in one |
 
 `zae require <service>[.<command>] --url …` answers with `0`/`3`/`4`/`6` and
