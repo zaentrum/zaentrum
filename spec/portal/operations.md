@@ -361,9 +361,10 @@ Mail is **set up** when `host` and `from` are set. The operator then:
    is.
 
 The user's name is in the resource, where an admin can read it; the password
-alone is in the Secret, which portal-api writes and never reads. So a change
-of the user keeps the password that is there, and a change of the password is
-a new Secret with a new name.
+alone is in the Secret, which portal-api writes and never reads. A change of
+the password is a new Secret with a new name. The password kept is the one of
+the server, the port and the user it was typed for: a save through portal-api
+that changes one of them brings it again (section The mail page).
 
 Mail is **ready** once the condition is `Configured` and the portal-api that
 answers runs with the settings, with the password where a user is set, and
@@ -490,6 +491,9 @@ which opens `/portal/mail`. The page is a form in four parts:
    system's select: “STARTTLS”, “TLS from the start”, “none”), **user** and
    **password**. The password is never shown: once one is kept the field is
    empty with “A password is kept. Type a new one to replace it.” under it.
+   As soon as the form names another server, port or user than the saved ones,
+   or a weaker encryption, and has a user, the line reads “needed for a new
+   server” instead, and **save** asks for the password before it sends.
    While “STARTTLS” is chosen and the platform runs the identity provider,
    the hint under **encryption** reads “A password reset mail goes out
    unencrypted if the mail server offers no encryption. Choose TLS from the
@@ -521,12 +525,22 @@ about a minute.
 | Route | Does |
 |---|---|
 | `GET /api/portal/mail` | the settings without the password, `passwordSet`, `setUp`, `ready`, `secretMissing` (the condition `Mail` says so), `runByOperator` (false where the operator does not run the platform), `identity` (`bundled` or `external`), `alertMail`, and `recipients`: each admin's name and address, and the further addresses |
-| `PUT /api/portal/mail` | takes `host`, `port`, `encryption`, `from`, `fromName`, `user`, `password` (left out: the one kept stays) and `alertsTo`; answers the resource's new generation |
+| `PUT /api/portal/mail` | takes `host`, `port`, `encryption`, `from`, `fromName`, `user`, `password` (left out: the one kept stays, for the same server, as said below) and `alertsTo`; answers the resource's new generation |
 | `PATCH /api/portal/mail` | R.C24: takes the fields `PUT` takes, each optional, and changes only those it is given (section Mail from a terminal); answers as `PUT` does |
 | `DELETE /api/portal/mail` | removes `spec.mail` |
 | `POST /api/portal/mail/test` | takes `to`; sends the test mail; 200, or 502 with the reason as a sentence |
 
 All five are for admins.
+
+The password kept goes to no other server than the one it was typed for.
+While one is kept, `PUT` and `PATCH` without a password are refused with
+`mail_password_needed`, “password: needed for a new server”, and write
+nothing, where the server's name, the port or the user would change or the
+encryption would become weaker. A request whose result has no user needs no
+password: nothing signs in. The server's name is compared without case and
+without a last dot; the port is the one in use, the encryption's own where
+none is set; “TLS from the start” is stronger than “STARTTLS”, and “STARTTLS”
+than “none”.
 
 A value of the wrong kind in a body, a port that is no whole number for
 instance, is refused with its field's sentence and code like any other value,
@@ -2112,7 +2126,7 @@ portal-api declares, as `portal`:
 | Command | Does | Calls |
 |---|---|---|
 | `zae portal mail` | the server, the port, the encryption, the sender's address and name and the user, as the mail page shows them; whether a password is kept; whether mail is set up and ready; whether alerts are mailed, and to whom | `GET /api/portal/mail` |
-| `zae portal mail set` | changes what it is given of the server and the sender, and keeps the rest as it is set: `--host`, `--port`, `none` for the encryption's own, `--encryption`, `--from`, `--from-name`, `--user`, empty for none, `--password`, a secret input asked for only when the flag is given, so that left out the password kept stays, and `--alerts-to`, once for each further address alerts go to, given once and empty for none; asks first | `PATCH /api/portal/mail` |
+| `zae portal mail set` | changes what it is given of the server and the sender, and keeps the rest as it is set: `--host`, `--port`, `none` for the encryption's own, `--encryption`, `--from`, `--from-name`, `--user`, empty for none, `--password`, a secret input asked for only when the flag is given, so that left out the password kept stays, needed for another server, port or user and for a weaker encryption (section The mail page), and `--alerts-to`, once for each further address alerts go to, given once and empty for none; asks first | `PATCH /api/portal/mail` |
 | `zae portal mail test <address>` | sends the test mail to the address, and prints what the mail server answered | `POST /api/portal/mail/test` |
 | `zae portal mail remove` | removes the mail settings; asks first | `DELETE /api/portal/mail` |
 
@@ -2125,12 +2139,15 @@ field it leaves out is emptied, the password alone kept. So portal-api serves
   follows the encryption. `port` given `null` goes back to the encryption's
   own; `user` and `fromName` given empty, and `alertsTo` given `[]`, are
   emptied. The password is as with `PUT`: left out, `null` or empty, the one
-  kept stays.
+  kept stays, and it is needed where `PUT` needs it.
 - portal-api lays the body over the settings as they are, checks the result
   as it checks a body of `PUT`, with the same refusals and sentences, and
-  writes it as `PUT` does. So `zae portal mail set --host smtp.example.org`
-  changes the server and nothing else, and where mail is not set up yet the
-  body has to give `host` and `from`, as `PUT`'s does.
+  writes it as `PUT` does. So `zae portal mail set --from media@example.org`
+  changes the sender's address and nothing else. With a password kept for a
+  user, `zae portal mail set --host smtp.example.org` is refused with
+  “password: needed for a new server”; with `--password` it is asked for and
+  the server changes. Where mail is not set up yet the body has to give `host`
+  and `from`, as `PUT`'s does.
 - It answers as `PUT` does, the resource's new generation, and refuses as
   `PUT` does, where the platform is not run by the operator or the cluster
   refuses; `mail set` then prints “Saved.”, the mail page's word.
@@ -3117,7 +3134,7 @@ is filled in. Dates are written as “15 November 2026, 00:00”.
 | Fields | server · port · encryption · user · password · address · name · further addresses |
 | Encryption | “STARTTLS” · “TLS from the start” · “none” |
 | Under encryption, with STARTTLS and the bundled identity provider | “A password reset mail goes out unencrypted if the mail server offers no encryption. Choose TLS from the start where the server has it.” |
-| Under the fields | server: “The name of your mail provider's SMTP server.” · user: “Leave it empty if the server asks for none.” · password: “It is kept as a secret of the platform and never shown again.” · a password is kept: “A password is kept. Type a new one to replace it.” · further addresses: “Up to 10. They get every alert mail.” |
+| Under the fields | server: “The name of your mail provider's SMTP server.” · user: “Leave it empty if the server asks for none.” · password: “It is kept as a secret of the platform and never shown again.” · a password is kept: “A password is kept. Type a new one to replace it.” · a password is kept and the server, the port or the user differs from the saved one, or the encryption is weaker: “needed for a new server” · further addresses: “Up to 10. They get every alert mail.” |
 | Buttons | save · send test mail · remove mail settings · send · cancel · remove |
 | Not set up | “Mail is not set up. Invite links are handed over by hand, a forgotten password needs an admin, and alerts show in the bell only.” · with an external identity provider: “Mail is not set up. Alerts show in the bell only.” |
 | No encryption | “Without encryption the password and every mail cross the network readable.” |
@@ -3129,7 +3146,7 @@ is filled in. Dates are written as “15 November 2026, 00:00”.
 | **send test mail** refused | not an address: “This is not an e-mail address.” · accented or non-Latin letters: “Addresses with accented or non-Latin letters are not supported.” · the placeholder address: “This address is a placeholder: nothing is sent to it. Type another.” · mail not set up: “Mail is not set up.” · mail set up and not ready yet: the last two reasons of Why a mail failed |
 | Removing | remove mail settings? · “The platform stops sending mail: no invite, no password reset link and no alert leaves it. The settings and the password are deleted.” |
 | Why a mail failed | “Can't reach the mail server. Check its name and its port.” · “The mail server doesn't offer this encryption. Choose another.” · “The mail server's certificate could not be checked.” · “The mail server refused the user or the password.” · “The mail server refused the sender's address.” · “The mail server refused the address {address}.”, and once the address is no longer kept “The mail server refused an address.” · “The mail server didn't answer in time.” · “The mail server answered: {its words}” · “The mail settings are still being applied.” · “The mail server's password is missing.” |
-| **save** refused | no server: “Type the name of the mail server.” · not a server's name: “The server is not a host name or an IP address.” · the port: “The port is a number from 1 to 65535.” · the encryption, from a client of the API: “Encryption is starttls, tls or none.” · no sender: “Type the sender's address.” · not an address: “The sender's address is not an e-mail address.” · the name: “The sender's name has at most 60 characters.” · the further addresses: “One of the further addresses is not an e-mail address.” · “There are more than 10 further addresses. Keep up to 10.” · a user, and no password typed or kept, under the password: “Type the password of this user.” · an address with accented or non-Latin letters, the sender's or a further one: “Addresses with accented or non-Latin letters are not supported.” · a placeholder address, the sender's or a further one: “This address is a placeholder: nothing is sent to it. Type another.” · a control character, from a client of the API: “The mail settings hold a character that cannot be used.” · a value of the wrong kind in a field that has no sentence of its own, from a client of the API: “{field} has a value of the wrong kind.” |
+| **save** refused | no server: “Type the name of the mail server.” · not a server's name: “The server is not a host name or an IP address.” · the port: “The port is a number from 1 to 65535.” · the encryption, from a client of the API: “Encryption is starttls, tls or none.” · no sender: “Type the sender's address.” · not an address: “The sender's address is not an e-mail address.” · the name: “The sender's name has at most 60 characters.” · the further addresses: “One of the further addresses is not an e-mail address.” · “There are more than 10 further addresses. Keep up to 10.” · a user, and no password typed or kept, under the password: “Type the password of this user.” · a password kept for another server, and none typed, under the password: “needed for a new server”; from a client of the API: “password: needed for a new server” · an address with accented or non-Latin letters, the sender's or a further one: “Addresses with accented or non-Latin letters are not supported.” · a placeholder address, the sender's or a further one: “This address is a placeholder: nothing is sent to it. Type another.” · a control character, from a client of the API: “The mail settings hold a character that cannot be used.” · a value of the wrong kind in a field that has no sentence of its own, from a client of the API: “{field} has a value of the wrong kind.” |
 | The cluster refused | reading the settings: “The portal is not allowed to read the platform's settings. Update the operator, which gives the portal that right.” · changing them: “The portal is not allowed to change the mail settings. Update the operator, which gives the portal that right.” · the settings refused as invalid: “The cluster refused the mail settings.” · the cluster does not know mail settings: “The cluster does not know mail settings. Update the operator, which brings them.” · any other failure: “The cluster did not answer as expected.” · each with the cluster's own words under **details** |
 | Not run by the operator | “This platform is not run by the operator. Mail is set in its chart's values.” |
 | Couldn't load | couldn't load mail · try again |
