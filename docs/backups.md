@@ -13,6 +13,7 @@ update, and what you have to keep yourself.
 | The **backups** page, `/portal/backups` | no | yes |
 | `zae portal backups` and `zae backup restore` | no | yes |
 | Restore into another install without the old install's Secrets | no | yes |
+| A [time zone](#the-schedules-time-zone) for the schedule | no | yes |
 
 `zae backup restore` is not in a released `zae` yet: build `zae` from `main`.
 The `zae` commands on this page need `zae login --url https://zaentrum.example.org`
@@ -50,7 +51,8 @@ Backups are on by default on every new install. Change them under
 | Field | Default | Meaning |
 |---|---|---|
 | `enabled` | on, where the database is on a claim | switches the backups |
-| `schedule` | `@daily` | a cron schedule, in the time zone of the cluster's controller manager |
+| `schedule` | `@daily` | a cron schedule, read in `timeZone` |
+| `timeZone` | the zone of the cluster's controller manager | [the zone the schedule is read in](#the-schedules-time-zone). Builds of `main` |
 | `retention` | `7` | how many sets are kept, newest first |
 | `size` | `5Gi` | size of the claim `backups` |
 | `className` | the database's StorageClass | StorageClass of that claim. Set it at install: the class of an existing claim cannot change |
@@ -58,7 +60,42 @@ Backups are on by default on every new install. Change them under
 
 The same settings are on the backups page under **settings**, and in
 `zae portal backups set --url https://zaentrum.example.org` with `--enabled`,
-`--schedule`, `--keep` and `--claim`.
+`--schedule`, `--keep` and `--claim`. `timeZone` is set in the resource alone.
+
+### The schedule's time zone
+
+In builds of `main`. `timeZone` is a name of the time zone database, such as
+`Europe/Zurich` or `UTC`:
+
+```sh
+kubectl -n zaentrum patch zaentrum zaentrum --type merge \
+  -p '{"spec":{"backup":{"timeZone":"Europe/Zurich"}}}'
+```
+
+The schedule then runs at that zone's time, summer time included. Around the
+two changes of the clocks, a schedule that runs once a day at a time inside the
+changed hour (in `Europe/Zurich`, from 02:00 to 02:59) behaves like this:
+
+| Change | Such a time | Backups |
+|---|---|---|
+| autumn, the clocks go back | comes twice | two that night |
+| spring, the clocks go forward | does not exist | none that night |
+
+`@daily`, at midnight, is not affected there.
+
+The status then says what holds:
+
+| Field of `status.backup` | Says |
+|---|---|
+| `timeZone` | the zone the schedule is read in |
+| `nextRun` | when the schedule is next due, in UTC. An `@every` schedule has none |
+| `timeZoneRefused` | why `spec.backup.timeZone` is not the zone above |
+
+A name the database does not hold, `Local`, a zone beside a schedule that names
+one itself (`TZ=`, `CRON_TZ=`) and a name the cluster refuses leave the schedule
+and zone as they were, and `timeZoneRefused` says why. Where there is no CronJob
+yet, the schedule runs without a zone. The backups page and `zae portal backups` do not
+read the zone: they call the schedule's time the cluster's.
 
 ## Keep the backups on other storage
 

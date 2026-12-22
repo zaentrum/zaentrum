@@ -115,6 +115,10 @@ them unset.
 | `spec.partOf` | string | the namespace | `app.kubernetes.io/part-of` label value on all workloads. |
 | `spec.imagePullSecrets` | []string | `[]` | Pull secret names added to every workload (private registries; empty for public ghcr). |
 | `spec.replicas` | map[string]int32 | `{}` | Per-Deployment replica overrides by name, e.g. `{"chino-api": 2, "katalog-api": 3}`. Unlisted app services stay at 1. Stateful backers (postgres/valkey/kafka/keycloak) are **not** scalable this way. Set from the portal operator console; the operator reconciles it so the change persists. |
+| `spec.eventStreaming` | object | `mode: bundled` | The Kafka the platform uses. `mode: external` renders no broker and needs `bootstrap`, with `certSecret` (a Secret with `user.crt`, `user.key`, `ca.crt` for mTLS; empty: plaintext), `topicPrefix` (default `stube.`) and `groupPrefix` (default empty, before every consumer group's name; changing it on a running install re-reads what the topics retain). |
+| `spec.pipeline` | object | `encoder: gpu` | How the media pipeline (`features.pipeline`) encodes and packages: `encoder` `gpu` \| `cpu`, `ladder`, `extraLadder`, `segmentSeconds` (1–30), `surroundAudio` `off` \| `eac3` \| `ac3`, `hlsSubtitles` (default `false`), `preferredLanguages`. An empty field leaves the worker's own default. |
+| `spec.liveWorker` | object | `enabled: false` | The service that makes chino-stream's live encodes: `enabled`, `mode` `off` (default) \| `shadow` \| `on`, `slots.gpu` (default 4) and `slots.cpu` (default 2), `resources`, and `gpu.enabled` (default `true`), `gpu.nodeSelector`, `gpu.tolerations`. |
+| `spec.vpn` | object | — | The platform's VPN, which addons assign pods to; no platform pod uses it. `proxy`, a `socks5://` or `socks5h://` URL with host and port and no credentials, and `clusterCIDRs`, the cluster's pod and service networks, required with a proxy. Without a proxy an addon that asks for the VPN is refused. |
 
 ### `spec.identity` — OIDC
 
@@ -243,7 +247,8 @@ Backups of the bundled Postgres ([backups and restoring](./backups.md)).
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `backup.enabled` | \*bool | on, where the database is on a claim | Runs the backups. |
-| `backup.schedule` | string | `@daily` | A cron schedule, in the time zone of the cluster's controller manager. |
+| `backup.schedule` | string | `@daily` | A cron schedule, read in `backup.timeZone`. |
+| `backup.timeZone` | string | the zone of the cluster's controller manager | A name of the time zone database, such as `Europe/Zurich`. A once-a-day time in the hour the clocks change runs twice in autumn and not at all in spring ([time zone](./backups.md#the-schedules-time-zone)). Not in v0.6.9. |
 | `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. |
 | `backup.size` | quantity | `5Gi` | Size of the claim `backups`, `ReadWriteOnce`. |
 | `backup.className` | string | the database's StorageClass | StorageClass of that claim. The class of an existing claim cannot change. |
@@ -364,6 +369,9 @@ the [sign-in redirects](#sign-in-redirects) in step), and `status.components[]`
 | `status.controller` | the operator in charge ([updating the operator](./updating-the-operator.md)) |
 | `status.verification` | the platform's last check of itself |
 | `status.backup` | `lastSuccess`, `lastDump`, `lastFailure`, `job`, `running`, `request` |
+| `status.backup.timeZone` | the zone the schedule is read in, where one is set (not in v0.6.9) |
+| `status.backup.nextRun` | when the schedule is next due there, in UTC (not in v0.6.9) |
+| `status.backup.timeZoneRefused` | why `spec.backup.timeZone` is not that zone (not in v0.6.9) |
 | `status.backup.sets[]` | the newest 30 sets: `name`, `bytes`, `version`, `whole`, `own`, `versionRule` (`ok`, `newer`, `not-comparable`) |
 | `status.backup.restore` | `request`, `result`, `job`, `startedAt`, `finishedAt`, `message` |
 | `status.storage.volumes[]` | measured every hour: `name`, `claim`, `requestBytes`, `sizeBytes`, `freeBytes`, `filesystem`, `measuredAt` |
