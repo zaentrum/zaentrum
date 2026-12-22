@@ -701,7 +701,7 @@ installation's own.
 |---|---|
 | An app, an address entered: nothing answers over https, and it is no home address | “No server answers at this address over https. Without https, the app connects only to an address on a home network.” |
 | An app, the server's sign-in is plain http at no home address | “This server signs in without https at an address outside a home network, so the app won't sign in there.” |
-| The web apps, plain http at a host that is no home address | “can't sign in here” · “Signing in without https works only at an address on a home network, and this is not one. Open the server at its https address.” |
+| The web apps, plain http at a host that is no home address | “can't sign in here” · “no https at this address” |
 | The sign-in page, plain http from an address that is not private | “Signing in without https works only from a home network. From anywhere else, open the server at its https address.” |
 | iOS, asking whether the app may use the local network | “chino uses the local network to find your server and to play from it.” |
 | The log, the home profile | “zaentrum answers at http://192.168.1.50, for every device on this home network.” · “It uses no https: anyone on this network can read what crosses it, passwords included.” · “Keep this machine at 192.168.1.50: reserve the address in your router.” · “To change the address, run zaentrum-address in this container.” |
