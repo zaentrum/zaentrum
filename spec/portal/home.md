@@ -607,6 +607,16 @@ without the spaces bar. The reason is the one the design system's
 [empty states](https://nalet.github.io/design-system/patterns/empty-states/#when-it-couldnt-load-say-why)
 give for the answer's status.
 
+In a window too short for both, the state keeps its large size and leaves out
+its picture. Too short means that the state, with its picture, is higher than
+the space the shell gives it under its bar; no fixed height of the window
+decides it. The title, the reason, **try again** and **details** stay.
+
+For an admin, the state also has the link “logs” beside **try again**, which
+opens the platform's logs, the portal's [logs page](./operations.md#the-pages-and-commands-for-running-the-platform)
+at `/portal/logs`. Nobody else sees it, and where the portal can't say who is
+signed in, it shows no link.
+
 ![Figure 15: Nothing to open, on a phone held sideways, at 780 × 360](./img/home-nothing-side-phone.png)
 
 Figure 15: Nothing to open, on a phone held sideways, at 780 × 360.
@@ -624,6 +634,8 @@ page can change it.
 | Couldn't load: the server ran into a problem | Figure 14 |
 | Couldn't load: the server is busy | Figure 14, with “The server is busy.” |
 | Couldn't load: the server didn't accept the request | Figure 14, with “The server didn't accept the request. Check for an app update.” |
+| Couldn't load, in a window too short for the picture | Figure 14 without its picture |
+| Couldn't load, for an admin | Figure 14, with “logs” beside **try again** |
 | Signed out | no empty state: the portal signs the person in again and comes back to the same address, as today |
 | Nothing to open | Figure 15 |
 | No matches for the search | under the spaces bar, the design system's home page's message: “No apps match “backup”. Try another word.” |
@@ -647,7 +659,7 @@ page can change it.
 | An addon's tile | its own name and description, from its manifest, in sentence case as the design system writes a description |
 | The search | the groups named after their spaces · for a screen reader “3 apps match”, “1 app matches” · No apps match “backup”. Try another word. |
 | Loading, for a screen reader | Loading your apps |
-| Couldn't load | couldn't load your apps · Can't reach the server. · The server ran into a problem. · The server is busy. · The server didn't accept the request. Check for an app update. · try again · details · “HTTP 500 Internal Server Error” |
+| Couldn't load | couldn't load your apps · Can't reach the server. · The server ran into a problem. · The server is busy. · The server didn't accept the request. Check for an app update. · try again · details · “HTTP 500 Internal Server Error” · logs, for admins |
 | Nothing to open | no apps to open · An admin decides which apps each account can open. |
 | The registry, refusing a space | A home page has five spaces at most, settings included. · A space's name is one word of eight letters at most. |
 | The registry, refusing the key settings | settings is the portal's own space. Choose another key. |
