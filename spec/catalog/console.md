@@ -714,7 +714,7 @@ and their rules, is in [the library](./library.md).
 | **titles** | how many titles it holds |
 | **files gone** | how many of its titles have a file that is gone, a link to the view titles with this library and file gone chosen; “—” for none |
 | **audience** | who sees the library: “everyone”, or how many of the household's people, “3 of 5 people” |
-| **scans** | “when files change”, “every hour” with the interval it has, or “only by hand”; for a library that can't be watched, “every hour”, with the server's reason in a line under it |
+| **scans** | “when files change”, “every hour” with the interval it has, or “only by hand”; for a library that can't be watched, “at intervals”, with the server's reason in a line under it |
 | **last scan** | when its last scan began; while one runs, “running”, a link to it |
 
 **add library**, the emphasized button, opens a dialog: **Name**, of 1 to 60
@@ -733,8 +733,8 @@ A library's page shows:
    scan is running.”, with **open it**, a link to that scan's page, and scan
    now is not offered.
 3. **A library that can't be watched** has a warning banner with the server's
-   reason: “This folder's storage doesn't report changes. The library is
-   scanned every hour instead.”
+   reason: “The storage of media:/films doesn't report changes. The library is
+   scanned at intervals instead.”
 4. **Who sees it**, a line: “Everyone who signs in sees this library's
    titles.”, or “3 of 5 people see this library's titles: Alex, Mia and Sam.”,
    with five names at most and then “and 4 more”; and **change in people**, a

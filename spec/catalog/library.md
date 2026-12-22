@@ -462,14 +462,16 @@ The full scans the catalog starts by itself run one after the other.
 
 | `scanMode` | The library is scanned |
 |---|---|
-| `watch`, the default | when the file system reports that a file arrived, changed or went; in full every night at the hour `scan.nightly` says, because a network share reports nothing; and in full once whenever the service starts, because nothing was watching while it was down |
+| `watch`, the default | when the file system reports that a file arrived, changed or went; in full every night at the hour `scan.nightly` says; in full once whenever the service starts, because nothing was watching while it was down; and in full at intervals where its storage reports nothing, as a network share (section Watching) |
 | `schedule` | in full, `scanInterval` after its last full scan ended |
 | `manual` | only when someone starts a scan |
 
 A scan can always be started by hand, whatever the mode. One scan of a library
 runs at a time: a scan asked for while the library is being scanned answers
-the running one. A library given a folder while it is scanned is scanned again
-afterwards.
+the running one. When that one looks at reported files alone (`changes`), a full
+scan by whoever asked first follows as it ends, one however many asked; if
+katalog-manager stops in between, it is to be asked for again. A library given
+a folder while it is scanned is scanned again afterwards.
 
 An install where no library has the default folder has one more scan, of no
 library. It makes the first library of each kind it meets a file of, and each
@@ -521,7 +523,10 @@ scanning, so the console's form shows them:
 - Such a scan looks at the reported paths alone. A title whose file went is
   marked by the rules of a full scan. An extra that went, and a trailer that
   came before its film, are left to the next full scan.
-- If the file system loses reports, the library is scanned in full. So it is
+- A file such a scan could not read or take in is tried again with the next one,
+  and starts none itself; when nothing else arrives, it waits for the night.
+- If the file system loses reports, the folders are watched anew and the library
+  is scanned in full, as a new folder may be among what was lost. So it is
   after a scan of reported paths failed, and after its folders or their disks
   became others: nothing says what happened before the new watch began.
 - The full scan after a watch began, that at the start of the service too,
@@ -530,9 +535,15 @@ scanning, so the console's form shows them:
   does not read the disks each time.
 - Where a folder cannot be watched or reached, or the system's limit of watches
   is reached, the library says so (`watching: unavailable`, with the reason) and
-  is scanned in full every hour instead, until it can be watched again or its
+  is scanned in full at intervals instead, until it can be watched again or its
   mode is changed. One such folder is enough. A folder that is away is looked
   for all the time, any other is tried again every hour.
+- **That interval** counts from the end of the library's last full scan, and is
+  1 hour, or ten times as long as that scan took when that is more, so that a
+  slow share is not read all day: 1 hour after a scan of 5 minutes, 5 hours
+  after one of 30 minutes, 20 hours after one of 2 hours. The nightly scan
+  always stays. It is the only one after a longer scan, after one that failed,
+  and until a first one is finished.
 - **Which storage reports** is told by its file system, not by a trial: a
   network share reports what is written through it on the same machine, and
   nothing its server or another machine writes. A file system counts as
@@ -1152,7 +1163,7 @@ other choice last.
 | L.C5 | Folders of a library | Server | the catalog scans the one folder its environment names; a file handed over, a title's new file, an extra's file and a removal's files are held to that media root | Recommended: katalog-manager offers `folderChoices`, `addLibraryFolder` and `removeLibraryFolder` (section What the server offers) under the rules of the section Folders. Wherever a path has to lie under the media root today, it has to lie in a library's folder. With the layout `v2` a folder lies inside the arrivals folder; a change of `library.layout` to `v2` is refused with `LAYOUT_FOLDERS` while a library has a folder outside the default folder, and at the change the folders inside the old default folder become the folders of the same paths inside the arrivals folder. The other choice is a folder on any volume with `v2` too, the packager copying an original across volumes, which needs room for it twice | built |
 | L.C6 | A scan of a library, and the files it lists | Server | `triggerScan` walks the one root; a scan job keeps its status, when it ran and three counts, and names up to 1000 disc images and unlinked episodes once it has ended; nothing says what started it; two scans can run side by side; with the layout `legacy` every known file's title is marked changed at every scan; a file that is gone is not noticed | the sections Scans and What the server offers: `scanLibrary` and `scanLibraries` scan libraries, one scan of a library at a time, and `triggerScan` scans every library. A file is taken in once it has not changed for `scan.settle`. A scan job says its library, its scope, what started it and who, and counts and lists, while it runs, each file it added, found changed, found gone or passed over, with the kind and the sentence of the section Words, up to 100,000. A title whose file is gone is marked `missingSince` and never removed; nothing is marked in a folder that cannot be reached; a file met as it was recorded writes nothing. `scans`, `scanFiles` and the CSV answer them; scans are kept 90 days | approved |
 | L.C7 | Scans on a schedule | Server | a scan starts only when someone asks | Recommended: katalog-manager starts scans by itself, in one instance at a time: of a library with the scan mode `schedule`, `scanInterval` after its last full scan ended, and of one with `watch` every night at `scan.nightly`. A library made from an existing catalog starts with `manual`, any other with `watch`; on a new install, without a library, the catalog scans the default folder itself and makes the first libraries (sections Libraries and Scans). The other choice is `watch` for the libraries of an existing catalog too, which starts scanning an install that nobody asked to | approved |
-| L.C8 | Scans as files arrive | Server | nothing watches a folder | with the scan mode `watch`, katalog-manager has the file system report what arrives, changes and goes under the library's folders, waits until a reported file has been quiet for `scan.settle`, and scans the reported paths together, with the scope `changes`. It scans the library in full once when the service starts, and when reports were lost. Where a folder cannot be watched, or the limit of watches is reached, the library says `watching: unavailable` with the reason and is scanned in full every hour instead (section Scans, Watching; ADR-0021, To prove first) | approved |
+| L.C8 | Scans as files arrive | Server | nothing watches a folder | with the scan mode `watch`, katalog-manager has the file system report what arrives, changes and goes under the library's folders, waits until a reported file has been quiet for `scan.settle`, and scans the reported paths together, with the scope `changes`. It scans the library in full once when the service starts, and when reports were lost. Where a folder cannot be watched, or the limit of watches is reached, the library says `watching: unavailable` with the reason and is scanned in full at intervals instead, 1 hour or ten times as long as its last full scan took (section Scans, Watching; ADR-0021, To prove first) | approved |
 | L.C9 | Details read from the files beside a title | Server | the scanner takes in subtitle files beside a video and reads no other file; enrichment overwrites every field of a title that is not locked | Recommended: at a scan katalog-manager reads the details file of a movie, a show and an episode, as the section Details beside the files names them: title, original title, year, description, genres, rating and ids. A field a file gave has the source `FILES`; a file never changes a field kept by hand, and enrichment never changes a field a file gave. The catalog keeps what each file gave and lists the files in `Item.sidecarFiles`. `scan.sidecars` turns the reading off, and is on. No file beside a title is ever written, moved or deleted. It is built on the sources of a title's fields ([the catalog console](./console.md), change K.C6). The other choice is to start with `scan.sidecars` off on an install that exists, so that no title changes at the first scan until an admin turns it on | approved |
 | L.C10 | Pictures read from beside a title | Server | a title's poster and backdrop come from enrichment, or from a frame of the video; the catalog keeps no logo | katalog-manager takes a movie's and a show's poster and backdrop from the picture files the section Details beside the files names, a JPEG or a PNG of at most 25 MiB. The file's picture is the title's unless one is kept by hand, and enrichment and the pipeline's frame leave it; it has the source `FILES` among the title's choices. A file named `logo` is kept as a third kind, `logo`, read at the artwork route like the others; no app and no console view shows it | approved |
 | L.C11 | An id in a details file settles the match | Server | enrichment searches the reference database by the title's cleaned name and year, unless the title already has its id | a `tmdb`, `imdb` or `tvdb` id a details file gives becomes the title's id. Enrichment takes the `tmdb` id as the match, or asks the reference database which title has the `imdb` or `tvdb` id, and never searches by name for such a title. Where the reference database knows none, the title keeps the file's details and counts as not found. An id that differs from the title's match replaces it and the title is matched again, unless an admin matched it by hand (section Details beside the files, Ids) | approved |
@@ -1178,7 +1189,7 @@ chapter adds, as the server answers them, and of the commands.
 | a library | not scanned yet | no scan of it has ended | no last scan |
 | a library | being scanned | a scan of it runs | the scan that runs; a scan asked for answers it |
 | a library | watched | its mode is `watch` and every folder can be watched | `watching` |
-| a library | not watched | its mode is `watch` and a folder cannot be watched | `watching: unavailable` and the reason; it is scanned every hour |
+| a library | not watched | its mode is `watch` and a folder cannot be watched | `watching: unavailable` and the reason; it is scanned at intervals |
 | a library | not watched, by its mode | its mode is `schedule` or `manual` | `watching: off` |
 | a folder | reachable | the last scan walked it | |
 | a folder | unavailable | the last scan could not reach it, or its volume is not mounted | since when, and why; nothing in it is marked gone |
@@ -1285,9 +1296,9 @@ inside one is filled in.
 
 | When | `watchingNote` |
 |---|---|
-| the file system does not report changes | “This folder's storage doesn't report changes. The library is scanned every hour instead.” |
-| the limit of watches is reached | “The system can't watch this many folders. The library is scanned every hour instead.” |
-| a folder is not there, or its volume is not mounted | “A folder can't be reached. The library is scanned every hour instead.” |
+| the file system does not report changes | “The storage of media:/films doesn't report changes. The library is scanned at intervals instead.”, with the folder as the library's page writes it, or “the default folder” |
+| the limit of watches is reached | “The system can't watch this many folders. The library is scanned at intervals instead.” |
+| a folder is not there, or its volume is not mounted | “A folder can't be reached. The library is scanned at intervals instead.” |
 
 ### Why a folder is unavailable
 
