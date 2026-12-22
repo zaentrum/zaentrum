@@ -105,8 +105,8 @@ For the goal [Share it with a household](../goals/README.md#share-it-with-a-hous
 
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
-| Invite people | partly | build | [`invite-person`](./portal.md#people-and-roles) partial, [`accept-invite`](./portal.md#people-and-roles) built | — |
-| Rights for each person: which libraries, downloads, quality | partly | build | [`set-person-rights`](./portal.md#people-and-roles) no, [`cap-person-rating`](./portal.md#people-and-roles) partial, [`limit-to-age-cap`](./chino.md#the-title-page) built | — |
+| Invite people | there | — | [`invite-person`](./portal.md#people-and-roles) built, [`accept-invite`](./portal.md#people-and-roles) built | — |
+| Rights for each person: which libraries, downloads, quality | partly | build | [`set-person-rights`](./portal.md#people-and-roles) partial, [`cap-person-rating`](./portal.md#people-and-roles) built, [`limit-to-age-cap`](./chino.md#the-title-page) built | — |
 | Lock a profile on a shared TV | not there | build | [`lock-account`](./chino.md#connecting-and-signing-in) no | — |
 | Reset a forgotten password by oneself | partly | build | [`reset-own-password`](./chino.md#connecting-and-signing-in) partial | — |
 | A second factor at sign-in | not there | build | [`use-second-factor`](./chino.md#connecting-and-signing-in) no | — |

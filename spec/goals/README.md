@@ -97,7 +97,7 @@ flowchart TD
 | [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 2: 2 not there | 2 in 1 area, 1 served by nothing | — |
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
 | [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 6 partly, 4 not there, 1 decided otherwise | 55 in 3 areas, 14 served by nothing | 5, 5 with a target, 4 approved |
-| [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 1 there, 6 partly, 4 not there | 17 in 1 area, 8 served by nothing | 2, 2 with a target, 2 approved |
+| [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 2 there, 5 partly, 4 not there | 17 in 1 area, 7 served by nothing | 2, 2 with a target, 2 approved |
 | [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 1 there, 7 partly, 4 not there | 67 in 5 areas, 16 served by nothing | 8, 8 with a target, 6 approved |
 | [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 1 partly, 3 not there | 26 in 3 areas, 14 served by nothing | 2, 2 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 3 there, 1 partly | 5 in 1 area | 4, 4 with a target, 4 approved |
@@ -161,7 +161,7 @@ To watch or listen, the platform has to know what the household owns: take it in
 
 A household is several people: each signs in, sees what they may, and keeps a place, lists and a history of their own. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
 
-- **Expected of it:** [11 expectations](../capabilities/expectations.md#share-it-with-a-household): 1 there, 6 partly, 4 not there.
+- **Expected of it:** [11 expectations](../capabilities/expectations.md#share-it-with-a-household): 2 there, 5 partly, 4 not there.
 - **Capabilities:** [People and roles](../capabilities/portal.md#people-and-roles) (17).
 - **Served by:** `zaentrum-portal`, `portal-api`, `chino-api`.
 

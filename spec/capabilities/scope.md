@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 235 |
-| a numbered change builds them | 203 |
+| Capabilities that are not built | 225 |
+| a numbered change builds them | 193 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 548 |
 | proposed | 48 |
-| approved | 402 |
-| built | 95 |
+| approved | 400 |
+| built | 97 |
 | verified | 0 |
 | withdrawn | 3 |
 
