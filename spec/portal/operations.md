@@ -1794,12 +1794,13 @@ descriptor's, and `zae` knows none of them.
   its own `output` or one borrowed with `as`, may name `"{answer.<path>}"`, a
   value of the call's own answer, in `is` and `not`, as `until` does. A wait
   prints its read where its time is up too, so a sentence of how a run ended
-  stands in a section whose `when` holds where `is` names the request asked
-  for, as `request` is the answer's `request`, and what says where it stood in
-  one where `not` does. So no sentence about an end is printed for a run
-  before the one asked for. A `zae` built before this compares the text as it
-  is written: an `is` that names it matches nothing and a `not` leaves nothing
-  out for it, so it prints where it stood and no sentence about an end.
+  stands in a section that holds only of the request asked for,
+  `{"path": "request", "is": "{answer.request}"}`, and what says where it
+  stood in one with `not` in place of `is`. So no sentence about an end is
+  printed for a run before the one asked for. A `zae` built before this
+  compares the text as it is written: an `is` that names it matches nothing
+  and a `not` leaves nothing out for it, so it prints where it stood and no
+  sentence about an end.
 - **`--json`** prints the service's answer as it came, whatever `output`
   says; a plan's and a wait's too.
 - **Text, and nothing else.** What `zae` prints of a descriptor, a summary,
