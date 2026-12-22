@@ -284,9 +284,10 @@ in one transaction:
 4. Nothing else of a title changes: not its id, its file, its package, nor
    anyone's progress, lists or ratings of it.
 
-A catalog that holds no title gets no library at that start. The default
-folder is then looked after by the catalog itself: it is watched, and scanned
-every night and whenever `triggerScan` is called. Such a scan belongs to no
+A catalog that holds no movie and no episode gets no library at that start. The
+default folder is then looked after by the catalog itself: it is scanned at the
+first start, every night and whenever `triggerScan` is called, and watched once
+L.C8 is built. Such a scan belongs to no
 library and takes nothing in; for each kind it finds a file of, it makes the
 first library of that kind, with the scan mode `watch`, and starts that
 library's scan. So the first run stays what the documentation says: copy files
@@ -443,7 +444,8 @@ does the same the other way round.
 ## Scans
 
 A scan reads a library's folders and takes in what changed. Each library is
-scanned on its own; a scan of one library never waits for another's.
+scanned on its own; a scan someone asks for never waits for another library's.
+The full scans the catalog starts by itself run one after the other.
 
 ### When a library is scanned
 
@@ -461,6 +463,26 @@ afterwards.
 An install where no library has the default folder has one more scan, of no
 library. It makes the first library of each kind it meets a file of, and each
 library made on the way gets a scan of its own.
+
+For the full scans the catalog starts by itself:
+
+- **They run one after the other**, over all libraries and all instances of
+  katalog-manager, the one due longest first, so that a night's scans do not
+  read the disks at once.
+- **One instance starts them.** When it stops, or loses its connection to the
+  database, another goes on and repeats nothing. A scan whose host crashed is
+  waited for until it is ended (section What a scan keeps).
+- **The interval** counts from the end of the library's last full scan,
+  whoever started that one. A library with the mode `schedule` that was never
+  scanned is due at once.
+- **A missed night is caught up once**, when katalog-manager runs again,
+  however many went by. None is caught up from before the library or
+  `scan.nightly` was changed, nor when a full scan ended after the hour.
+- **A scan that failed counts as one that ended**: the next is at its time.
+- **The server's local time** is that of the zone `TZ` names, UTC without one.
+  Scans are counted by the database's clock; a time ahead of it, from before a
+  clock was set back, counts for nothing.
+- **A library without a folder** is not scanned.
 
 Three settings of the catalog apply to every library. They are settings of the
 catalog's table, as `extras.scan` is. `knownSettings`
@@ -906,7 +928,7 @@ its own, that role is granted them.
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
-| `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles, its scan mode and interval, whether it is a first library; once L.C6 is built, the number of its titles whose file is gone, the scan that runs and its last scan; once L.C7 is built, when its next scan is due; once L.C8 is built, whether it is watched and, if not, why | |
+| `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles, its scan mode and interval, whether it is a first library; once L.C6 is built, the number of its titles whose file is gone, the scan that runs and its last scan; once L.C7 is built, when its next scan is due (`nextScan`): now for one that waits for another library's, none with `manual`, without a folder, and with `schedule` while it is being scanned; once L.C8 is built, whether it is watched and, if not, why | |
 | `library` | `id` | that library, or none | |
 | `libraryCount`, `defaultFolder` | nothing | how many libraries there are; the default folder's name, also while no library has it | |
 | `titlesFingerprint` | `itemIds` | one value over the library each of these titles is in: another once one of them is in another library, or gone | |
