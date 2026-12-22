@@ -21,12 +21,12 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Hand a file on disk to the catalog as a title, by its outside identity | addon | — | — | — | [ingest](../../docs/extending/ingest.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md) |
 | Add a trailer or other extra to a title, remove one, or package them again | admin | — | no | no | [extras](../../docs/extending/extras.md), [catalog console](../catalog/console.md) |
 | Set the metadata key the catalog looks titles up with | admin | built | built | built | [self hosting](../../docs/self-hosting.md), [First run](../portal/settings.md#first-run) |
-| Fill titles' texts, artwork, cast and crew and age ratings from a reference database | system | — | partial | no | [metadata](../../docs/library/metadata.md), [self hosting](../../docs/self-hosting.md), [From a terminal](../catalog/console.md#from-a-terminal), [The points](../catalog/pipeline.md#the-points) |
-| Match a title by hand: search again by a corrected title, or pin its TMDB id | admin | — | built | no | [From a terminal](../catalog/console.md#from-a-terminal) |
-| Edit a title's texts, genres, tags and age rating by hand, kept from enrichment | admin | — | partial | no | [metadata](../../docs/library/metadata.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
-| Remove a title from the catalog, and its files and package when asked | admin | — | built | no | [record](../../docs/library/record.md), [From a terminal](../catalog/console.md#from-a-terminal) |
-| Correct the language of a title's audio or subtitle track | admin | — | built | no | [From a terminal](../catalog/console.md#from-a-terminal) |
-| Browse every title with its state and files, its episodes, and each person's credits | admin | — | partial | no | [architecture](../../docs/architecture.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Fill titles' texts, artwork, cast and crew and age ratings from a reference database | system | — | partial | partial | [metadata](../../docs/library/metadata.md), [self hosting](../../docs/self-hosting.md), [From a terminal](../catalog/console.md#from-a-terminal), [The points](../catalog/pipeline.md#the-points) |
+| Match a title by hand: search again by a corrected title, or pin its TMDB id | admin | — | built | partial | [From a terminal](../catalog/console.md#from-a-terminal) |
+| Edit a title's texts, genres, tags and age rating by hand, kept from enrichment | admin | — | partial | partial | [metadata](../../docs/library/metadata.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Remove a title from the catalog, and its files and package when asked | admin | — | built | built | [record](../../docs/library/record.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Correct the language of a title's audio or subtitle track | admin | — | built | built | [From a terminal](../catalog/console.md#from-a-terminal) |
+| Browse every title with its state and files, its episodes, and each person's credits | admin | — | partial | partial | [architecture](../../docs/architecture.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Change the catalog's settings | admin | — | partial | no | [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | See which titles break the master spec's rules, and why | admin | — | built | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Read what the library holds, by catalog id or by a title's outside identity | addon | — | — | — | [holdings](../../docs/extending/holdings.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md), [0003 catalog cqrs sole writer](../../docs/adr/0003-catalog-cqrs-sole-writer.md) |
@@ -39,7 +39,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Choose a title's poster and backdrop, or give it one's own | admin | — | no | no | [catalog console](../catalog/console.md) |
 | Put titles into a collection everyone sees | admin | — | no | no | [catalog library](../catalog/library.md) |
 | Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
-| List the titles enrichment could not match, and describe one by hand | admin | — | no | no | [catalog console](../catalog/console.md) |
+| List the titles enrichment could not match, and describe one by hand | admin | — | no | partial | [catalog console](../catalog/console.md) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: Never on a schedule: a scan runs when started. The console lists the last 25 scans, not the files a scan passed over
@@ -72,8 +72,8 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `enrich-titles` | 12.C10, K.C28, S.C10, S.C11, S.C16 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
 | `match-title` | K.C8, K.C9, K.C28 | build | `katalog-manager mutation identify` | — |
 | `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 2 more | `ratings-countries` |
-| `remove-title` | K.C28 | build | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
-| `set-track-language` | K.C28 | build | `katalog-manager mutation setTrackLanguage` | — |
+| `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
+| `set-track-language` | K.C28 | — | `katalog-manager mutation setTrackLanguage` | — |
 | `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
 | `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 2 more | — |
 | `check-compliance` | K.C29 | — | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
@@ -106,7 +106,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Queue titles that break a rule to be processed again under the current rules | admin | — | built | built | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Keep a title that gets no package playable from its original in the library | system | — | no | — | — | — |
 | Move a platform's store into the library layout, verify it, and undo it | operator | — | — | — | — | [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md) |
-| Check a title's files on disk: its original, its package, and whether they match | admin | — | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal) |
+| Check a title's files on disk: its original, its package, and whether they match | admin | — | built | built | — | [From a terminal](../catalog/console.md#from-a-terminal) |
 | Fill in what the catalog records of titles' originals: probe, size and tracks | admin | — | no | — | — | — |
 | Take a title out of the library again as one ordinary file | admin | — | no | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [catalog library](../catalog/library.md) |
 | Back up the library's files along with the databases | operator | no | — | no | no | — |
@@ -141,7 +141,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `queue-rework` | K.C29 | — | `katalog-manager mutation queueRework`, `katalog-manager mutation queueReworkMatching` | — |
 | `take-in-title` | — | later | `katalog-manager POST /api/items/{id}/takein` | `library-layout` |
 | `move-to-library` | — | — | `katalog-manager POST /api/library/migrations/{run}/adopt`, `katalog-manager POST /api/library/migrations/{run}/revert`, `katalog-manager POST /api/library/migrations/{run}/names` and 4 more | `library-layout` |
-| `check-title-files` | K.C28 | build | `katalog-manager mutation validateItem` | `small-file-threshold` |
+| `check-title-files` | K.C28 | — | `katalog-manager mutation validateItem` | `small-file-threshold` |
 | `backfill-source-facts` | — | later | `katalog-manager mutation backfillSourceProbes`, `katalog-manager mutation backfillSourceSizes`, `katalog-manager mutation backfillSourceTracks` | — |
 | `export-title` | L.C16, L.C17, L.C18, K.C14 | build | — | — |
 | `back-up-library` | — | ruled out | — | — |
@@ -162,7 +162,7 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | Encode a title's video to the master spec, copying a source that already meets it | system | built | — | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [11.9](../chino/playback.md#119-quality-names), [The steps](../catalog/pipeline.md#the-steps) |
 | Package a title to play: segments, audio, subtitles, scrub thumbnails and checksums | system | built | — | built | [0002 prepackaged playback](../../docs/adr/0002-prepackaged-playback.md), [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [README](../../docs/library/README.md), [The steps](../catalog/pipeline.md#the-steps) |
 | Encode and package a title's extras on a chain of their own | system | no | — | built | [extras](../../docs/extending/extras.md) |
-| Package a title now, or encode it again under the pipeline's current settings | admin | built | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Package a title now, or encode it again under the pipeline's current settings | admin | built | built | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Make subtitles in the instance's languages where a title has none | system | no | — | no | [0014 subtitles in every language](../../docs/adr/0014-subtitles-in-every-language.md), [12.7](../chino/subtitles.md#127-the-subtitles-column), [18.1](../chino/words.md#181-the-word-list) |
 | Attach a subtitle file to a title, and remove one it attached | addon | — | — | — | [0014 subtitles in every language](../../docs/adr/0014-subtitles-in-every-language.md) |
 | Convert a title as it plays where its package doesn't fit the device or the connection | system | — | — | built | [0013 live rungs safety net](../../docs/adr/0013-live-rungs-safety-net.md), [11.13](../chino/playback.md#1113-when-the-quality-changes-by-itself) |
@@ -196,7 +196,7 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | `transcode-title` | S.C4, S.C6, S.C10, S.C12, S.C13 | — | `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` | `video-caps`, `decoder`, `x264-preset`, `x264-crf`, `x265-preset`, `x265-crf`, `encode-stall-timeout`, `worker-poll-interval`, `rules-report-interval` |
 | `package-title` | S.C4, S.C7, S.C8 | — | `katalog-manager POST /api/items/{id}/packaging-complete`, `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` and 1 more | `shown-languages`, `keep-single-language`, `surround-bitrate`, `old-package-grace`, `packager-error-wait`, `stereo-loudness`, `trickplay-interval`, `trickplay-size`, `superseded-grace`, `worker-poll-interval`, `rules-report-interval` |
 | `package-extras` | — | later | `katalog-manager GET /api/analyze/extras/{id}`, `katalog-manager PUT /api/analyze/extras/{id}/steps/{step}`, `katalog-manager POST /api/extras/{id}/packaging-complete` | `extra-step-timeouts` |
-| `process-again` | K.C28 | build | `katalog-manager mutation packageItem`, `katalog-manager mutation reencodeItem`, `katalog-manager POST /api/items/{id}/package` and 2 more | `superseded-grace`, `old-package-grace` |
+| `process-again` | K.C28 | — | `katalog-manager mutation packageItem`, `katalog-manager mutation reencodeItem`, `katalog-manager POST /api/items/{id}/package` and 2 more | `superseded-grace`, `old-package-grace` |
 | `make-subtitles` | 12.C3 | build | `katalog-manager POST /api/library/items/{itemId}/subtitles`, `katalog-manager GET /api/library/subtitles/languages` | `subtitle-languages`, `subtitler-languages`, `asr-threads`, `shown-languages`, `subtitle-fullness` |
 | `attach-subtitle` | — | — | `katalog-manager GET /api/library/items/{itemId}/subtitles`, `katalog-manager POST /api/library/items/{itemId}/subtitles`, `katalog-manager DELETE /api/library/items/{itemId}/subtitles/{subtitleId}` and 1 more | `subtitle-languages` |
 | `encode-while-playing` | — | — | `live-worker POST /v1/segment`, `live-worker POST /v1/init`, `live-worker POST /v1/subtitle` and 3 more | `live-queue`, `live-deadlines`, `live-attempts`, `live-watchdog`, `live-circuit-breaker`, `live-threads`, `live-tonemap`, `live-hw-frames`, `live-process-timeouts`, `live-audio-bitrate`, `live-diagnostics` |

@@ -151,10 +151,10 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 161 | 147 | 3 | 11 | 155 | 23 |
 | [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 19 |
-| [the catalog and the pipeline](./catalog.md) | 55 | 37 | 10 | 8 | 34 | 14 |
+| [the catalog and the pipeline](./catalog.md) | 55 | 37 | 10 | 8 | 34 | 13 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 10 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 326 | 259 | 35 | 32 | 266 | 67 |
+| all | 326 | 259 | 35 | 32 | 266 | 66 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -164,12 +164,12 @@ capability, the face that has it and the face that lacks it.
 | Samsung TV | 46 | 29 | 65 | 185 | 1 |
 | Portal | 42 | 17 | 37 | 230 | 0 |
 | Catalog console | 15 | 12 | 27 | 272 | 0 |
-| CLI | 38 | 5 | 63 | 220 | 0 |
+| CLI | 42 | 10 | 54 | 220 | 0 |
 | Resource | 33 | 4 | 9 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 548 | 509 | 39 | 48 | 400 | 97 | 0 |
+| 548 | 509 | 39 | 48 | 399 | 98 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 3 | 1 | 0 | 0 | 0 |
 | all | 62 | 9 | 30 | 21 | 1 | 1 |
 
-Nothing serves 67 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 66 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
