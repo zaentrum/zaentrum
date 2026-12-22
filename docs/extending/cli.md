@@ -295,7 +295,7 @@ what changes for an addon a release ahead.
 | `commands[].body` | The request's body as JSON — [below](#the-body) |
 | `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `"confirm": {}` asks with nothing more |
 | `commands[].output` | [How the answer is shown](#how-an-answer-is-shown) |
-| `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own |
+| `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own. A service answers as many rows as `size` asks, where it has them, up to `max`; a page with neither `next` nor `total` takes one more than `max`, which `--limit <max>` asks for, as a shorter page is taken for the last |
 | `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends or its time is up, with a `when` that [may name the call's answer](#how-an-answer-is-shown); `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | How long one call may take: a number of seconds, or a text such as `"90s"`; 10 minutes at most, 60 seconds where it says none. For an answer that is a file, how long it may go without a byte |
 | `checks[]` | `name` and `path`, as in version 1; and `role`, who may run one — [below](#declared-checks) |
@@ -781,7 +781,13 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
   command's call once for each page, so it is taken only for a list whose
   call is a read — a GET or a GraphQL query, with no `confirm`. For a
   command that is no read, `--all` is a usage error, exit `2`, and nothing
-  is sent; `--limit` still sets how many rows its one call lists.
+  is sent; `--limit` still sets how many rows its one call lists. Without
+  `--limit`, `--all` asks for pages of the page's `max`, where it names one and
+  a `size` input, and on a page with neither `next` nor `total` for `max` rows,
+  of which it prints one less and takes the last as the sign that the list goes
+  on. A list that goes on past 1,000 pages or 100,000 rows is printed as far
+  as it was read; stderr says that it is not the whole list, the exit code is
+  `1`, and it is not followed with `--follow`.
 - **A file out.** An answer that is a file goes to `--output FILE`, written
   beside it to a name of `zae`'s own that ends `.part` and renamed once the
   answer ended whole; a file that is there already is written over only with
@@ -795,9 +801,10 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
 - **No answer is cut.** A file is written whole, whatever its length. What
   `zae` holds in memory it reads to a bound, and past it the command fails
   with the line that names the bound, exit `1`, and prints no part that
-  would look whole: 64 MiB of an answer that is no file, 1 MiB of one event
-  of a stream, and with `--all` 1,000 pages or 100,000 rows. The discovery
-  document is read to 8 MiB.
+  would look whole: 64 MiB of an answer that is no file and 1 MiB of one event
+  of a stream. A list that `--all` follows past 1,000 pages or 100,000 rows is
+  the exception: what was read of it is printed, and the line, on stderr, says
+  that it is not the whole list. The discovery document is read to 8 MiB.
 - **A file in** is read from the path typed for it, or from stdin where that
   path is `-`. Before anything is sent, `zae` prints the file's path and its
   size: *sends ./poster.png, 2 MB*.

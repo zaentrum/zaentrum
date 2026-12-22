@@ -1308,7 +1308,14 @@ sequenceDiagram
   `zae backup restore`, which lists the sets the claim holds and restores
   one (section Restoring, From the CLI), where the instance's discovery
   declares `zae portal backups` (R.C18): on an older platform, whose routes
-  that command needs are not there, the line is left out.
+  that command needs are not there, the line is left out. Before the line
+  stand `backups`, the number of whole backups portal-api lists, and `last
+  backup`, when the newest of them was made. portal-api lists the newest 30
+  sets, so where it lists that many the number ends in “+”. It is `unknown`
+  where the backups could not be read, or where portal-api names a last backup
+  and lists none. Where the platform's backups are not the operator's, neither
+  stands there. `zae setup` restores nothing, asks nothing and does not have
+  the claim read.
 - **The first-run page**, where an install has one
   ([Installing and updating](../platform/install.md), I.C14), has the same
   line and the quiet button **restore from a backup** under its form. The
@@ -2070,9 +2077,13 @@ descriptor's, and `zae` knows none of them.
   last that is a table. `--all` makes the command's call again for each
   page, and only a read is made again: on a command whose call is no GET and
   no GraphQL query, or that asks before it runs, `--all` is usage, exit 2,
-  and `--limit` sets how many rows its one call lists. `--all` reads 1,000
-  pages or 100,000 rows at most; a list that goes on past them is not cut:
-  the command prints its line and ends with exit 1.
+  and `--limit` sets how many rows its one call lists. Without `--limit`,
+  `--all` asks for pages of the page's `max`, where it names one and a `size`
+  input; on a page with neither `next` nor `total` it asks for `max` rows and
+  prints one less, so that it never asks past the `max`. `--all` reads 1,000
+  pages or 100,000 rows at most; a list that goes on past them is printed as
+  far as it was read, and the command prints its line on stderr, ends with
+  exit 1 and follows nothing.
 - **A file.** An answer that is a file goes to `--output FILE`, written to a
   name ending `.part` and renamed once the answer ended whole; nothing of it
   is cut, and a file that is there already is written over only with
@@ -2921,7 +2932,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C13 | A restore brings the identity provider in step | Operator | after a restore the realm job writes the sign-in addresses and the people client's secret; the identity provider's own admin and the `zaentrum-manager` client keep the password and the secret of the dump, so a dump of another install locks the operator's jobs out | Recommended: section Restoring, What a restore does, step 6: after every restore, with the bundled identity provider, the provider's own admin signs in with this install's Secret `zaentrum-keycloak-admin` and the `zaentrum-manager` client has the secret of Secret `zaentrum-keycloak`; an account whose password the platform keeps in a Secret of its own has this install's, and every person keeps the password the set holds; then the realm job runs as today; proven first as [ADR-0020](../../docs/adr/0020-backup-restore-and-moving.md#to-prove-first) says; the other choice is the platform's Secrets in every set, sealed with a passphrase the admin keeps | approved |
 | R.C14 | Backups through portal-api | Server | portal-api reads nothing of `status.backup`; a backup is set, and a restore asked for, in the resource with `kubectl` | portal-api: section Backups, The backups' interface: `GET /api/portal/backups`, `PATCH /api/portal/backups`, `POST /api/portal/backups`, `POST /api/portal/backups/look` and `POST /api/portal/backups/{name}/restore`, which takes the platform's name as typed and sets the operator's annotations | built |
 | R.C15 | The backups page | Portal | no page shows a backup | sections Backups, The backups page, and Restoring, From the portal: the tile backups in the settings group and the page at `/portal/backups`, with the summary, the warnings, **back up now**, **settings**, **look again**, the table of the backups with **restore**, the restore's dialog with the platform's name typed, the page while the platform restores, and the last restore | built |
-| R.C16 | The setup checklist offers a restore | Portal, CLI | the first-run checklist has five steps and no way to bring a platform over, in the portal and in `zae setup` | section Moving to another machine, The first run: the checklist ends with the line “Moving from another machine?” and **restore from a backup**, which opens the backups page; `zae setup`, compiled into the CLI, ends with the same question and the line that names `zae backup restore`, with the words of section Words, where the instance's discovery declares `portal.backups` (R.C18), so that a `zae` newer than its platform names no command the platform can't run (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
+| R.C16 | The setup checklist offers a restore | Portal, CLI | the first-run checklist has five steps and no way to bring a platform over, in the portal and in `zae setup` | section Moving to another machine, The first run: the checklist ends with the line “Moving from another machine?” and **restore from a backup**, which opens the backups page; `zae setup`, compiled into the CLI, ends with the same question and the line that names `zae backup restore`, with the words of section Words, where the instance's discovery declares `portal.backups` (R.C18), so that a `zae` newer than its platform names no command the platform can't run (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | built |
 | R.C17 | The first-run page offers a restore | Server, Portal | the first page a browser opens is the sign-in page; nothing can be restored before somebody has signed in | once I.C13 and I.C14 of [Installing and updating](../platform/install.md) are built: section Moving to another machine, The first run: portal-api serves `POST /api/portal/first-run/backups` and `POST /api/portal/first-run/restore`, without a sign-in, the setup code counted and locked with the first-run page's own tries; the first-run page gets the line, **restore from a backup**, the second form with **setup code**, **claim** and **look for backups**, the list of the sets and the restore's dialog | approved |
 | R.C18 | Backups and storage from the CLI | CLI, Server | `zae` has no command for backups or for storage | sections Backups, The backups' interface, Restoring, From the CLI, and Storage, The storage interface: portal-api declares `zae portal backups`, `backups look`, `backups now`, `backups set`, `storage` and `storage measure` in its descriptor of version 2 (R.C23), `--wait` following a request until its answer, for which the routes answer the requests they set and answered (`request`), and `PATCH /api/portal/backups` answers the settings it wrote; each command's words as its `output` declares them (section How an answer is shown); `zae backup restore` stays compiled into the CLI, as a restore stops portal-api and the identity provider and the command goes on while nothing answers: signed in, and, once R.C17 is built, on the first run with the setup code, where it lists the sets and restores one; their words and exit codes as the sections States and Words have them (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
 | R.C19 | Sets onto and off one machine | CLI | on a one-machine install the sets are copied off the machine, and onto a new one, with the container runtime's own commands, as the image's README shows | once I.C9 of [Installing and updating](../platform/install.md) is built: section Moving to another machine, On one machine: `zae machine backup <folder>` and `zae machine restore <folder>`, on the machine itself, through the container, with no sign-in | approved |
@@ -3133,7 +3144,7 @@ for, with the same **details**.
 | A declared check whose role the person lacks | the check is skipped, and says so |
 | A declared check answered 401 or 403 for a person who has its role | it fails: a platform service's fails the run, an addon's is a warning |
 | `--all` on a declared command whose call is no read | the usage line for it; nothing is sent; exit code 2 |
-| `--all`, and the list goes on past 1,000 pages or 100,000 rows | the line for it; exit code 1 |
+| `--all`, and the list goes on past 1,000 pages or 100,000 rows | what was read of it, then the line for it on stderr; exit code 1 |
 | A declared command's answer, or an event of its stream, past what `zae` reads | the line for it; nothing of it is printed; exit code 1 |
 | `--follow`, and the stream ends at once five times in a row | the line for it; it is not opened again; exit code 1 |
 | A command of a platform service the document names as not answered | the line for it; nothing is sent; exit code 4 |
@@ -3357,7 +3368,7 @@ words it. No line holds an address, a title or a text.
 | The restore's message while it stops the platform | “restoring {name}: stopping the database's clients”, as today, with “; {which clients still run}” where some do · “restoring {name}: waiting for the backup {job} to end” · “restoring {name}: waiting for {job}, which measures the backups' claim, to end” · “restoring {name}: waiting for the backups' claim: the measuring runs could not be listed” |
 | Not run by the operator | “This platform is not run by the operator, so its backups cannot be read from here.” |
 | Couldn't load | couldn't load the backups · try again |
-| The setup checklist, and the first-run page | “Moving from another machine?” · restore from a backup · in `zae setup`, under its last step, where the instance declares `portal.backups`: “moving from another machine? zae backup restore --url {address} lists the backups on its claim, and zae backup restore <name> --url {address} restores one” |
+| The setup checklist, and the first-run page | “Moving from another machine?” · restore from a backup · in `zae setup`, under its last step, where the instance declares `portal.backups`: backups and the number of them, “{n}”, “30+” where 30 sets are listed, or “unknown” · last backup and “{date}”, written as `zae setup` writes a date, left out with none · then “moving from another machine? zae backup restore --url {address} lists the backups on its claim, and zae backup restore <name> --url {address} restores one” |
 | The first-run page's second form | setup code · claim · “The claim that holds the backups. Empty: the platform's own.” · look for backups · back |
 | No claim of that name | “There is no claim {name} beside this platform.” |
 | No set on the claim | no backups here · “Copy the old platform's backups into this claim, then look again.” |
@@ -3457,12 +3468,12 @@ are written as they come there.
 | Two services behind one proxy | “zae: {service} and {other} are reached under one proxy key, {key}, so zae runs neither's commands; nothing was sent” |
 | A name claimed twice | “zae: not offered: this instance declares {service} twice, so zae runs neither” |
 | `--all` on a call that is no read | “zae: usage: {service} {command} is a list whose call is no read, and zae makes a call again only where it reads: it takes no --all. --limit sets how many rows its one call lists” |
-| A list past what `--all` reads | “zae: failed: {service} {command}: the list goes on past what --all reads, 1000 pages or 100000 rows; none of it was printed. Narrow the list with its inputs” · where rows were printed already: “what was printed is not the whole list” in place of “none of it was printed” |
+| A list past what `--all` reads | “zae: failed: {service} {command}: the list goes on past what --all reads, 1000 pages or 100000 rows; what is printed is not the whole list. Narrow the list with its inputs”, on stderr, after what was read |
 | An answer past what `zae` reads | “zae: failed: {service} {command}: the answer is larger than {size}, the most zae reads of an answer that is no file; none of it was printed” |
 | An event past what `zae` reads | “zae: failed: {service} {command}: an event of its stream is larger than {size}, the most zae reads of one; the stream was closed” |
 | A stream that ends at once | “zae: failed: {service} {command}: its stream ended {n} times in a row before it sent an event; zae stops opening it” |
 | A placeholder's value refused | “zae: usage: {input} cannot be empty, . or ..” |
-| A declared list, after its rows | where the page names a total: “{n} of {total}” · where there are more and no total: “more: --all lists them all” |
+| A declared list, after its rows | where the page names a total: “{n} of {total}” · where there are more and no total: “more: --all lists them all”, which is not said under a list that `--all` could not read to its end |
 | A secret asked for | “{name} (not shown):” |
 | `zae doctor` without a sign-in | “{n} declared checks: run them with --sign-in” |
 | A declared check | as `zae doctor`'s own, with “skipped: {role} only” where the person lacks the role, and an addon's failure as a warning |
