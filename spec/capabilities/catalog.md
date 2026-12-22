@@ -56,12 +56,14 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - See which titles break the master spec's rules, and why: Against the rules the transcoder and packager report, checked in the background; sorted on the server, saved as CSV
 - Read what the library holds, by catalog id or by a title's outside identity: With the addon's service account; holdings are refused to a capped token (403). The apps' reads of this API are chino rows
 - Read a title's original or its subtitles straight from the catalog: Kept from an earlier service; nothing calls it: chino-stream serves playback and subtitles
-- Add a folder that already holds films or shows to the library, from the console: the catalog scans one folder of the media volume, which the resource names
+- Add a folder that already holds films or shows to the library, from the console: API only: the catalog takes in further folders, on the media volume or a further one; no page or command adds one
+- Keep several libraries, each with its own folders, kind and audience: API only: no page or command makes, changes or deletes a library
 - Take in new files by themselves, on a schedule or as they arrive: a scan is started by an admin or the CLI; an addon hands its files over itself
 - Read a title's details and artwork from the files kept beside it: subtitle files beside a video are taken in; files of details and artwork are not read
 - Fill titles' details without a key of the admin's own: the published images carry no key; a file scanned without one is listed by its file name
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
+- Move a title into another library: API only
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

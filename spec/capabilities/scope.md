@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 548 |
 | proposed | 48 |
-| approved | 388 |
-| built | 109 |
+| approved | 386 |
+| built | 111 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -138,7 +138,7 @@ Approving the change takes the recommendation.
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C18](../catalog/console.md#changes) | extras | Catalog console | approved |
 | [K.C24](../catalog/console.md#changes) | settings: one form | Catalog console, Docs | approved |
-| [L.C5](../catalog/library.md#changes) | Folders of a library | Server | approved |
+| [L.C5](../catalog/library.md#changes) | Folders of a library | Server | built |
 | [L.C7](../catalog/library.md#changes) | Scans on a schedule | Server | approved |
 | [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | approved |
 | [L.C17](../catalog/library.md#changes) | A title as one file | Server | approved |
