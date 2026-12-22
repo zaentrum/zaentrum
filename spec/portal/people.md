@@ -88,8 +88,9 @@ failure, and portal-api asks the identity provider whether the account is
 still there: if it is, portal-api asks chino-api to forget that deletion
 (`DELETE /api/v1/admin/accounts/{sub}/deleted`), so the person, who keeps the
 account, can write again at once rather than after an hour. Their data stays
-deleted. Where the look fails, or chino-api named no deletion, nothing is
-undone, and its log says so.
+deleted. Where the look fails, the undo is asked all the same, as the account
+may still be there. Where chino-api named no deletion, nothing is undone.
+portal-api's log says which.
 
 A person deletes their own account from the apps, through chino-api. It has
 portal-api delete the account, and deletes the person's data once the account
