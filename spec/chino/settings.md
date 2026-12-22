@@ -939,6 +939,9 @@ server deletes the data later by itself, and the person has nothing left to
 do. Until then it keeps the id of the account whose deletion was asked for,
 and nothing else about the deletion. It deletes data later only where the
 sign-in service says that the account is gone, never because it got no answer.
+Where the account is still there ten minutes after its deletion was asked for,
+the deletion is forgotten: the account and its data stay, and the person can
+ask again.
 
 Once the data is deleted, the server keeps nothing more for the account.
 What a device that is still signed in sends after it,
