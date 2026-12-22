@@ -180,7 +180,9 @@ off the list first, and off the client once chino-api runs without it.
 |---|---|---|---|
 | `storage.mediaSize` | quantity | `50Gi` | Size of the media library PVC. |
 | `storage.className` | string | cluster default | Optional StorageClass for platform PVCs. |
+| `storage.mediaAccessMode` | `ReadWriteOnce` \| `ReadWriteMany` | `ReadWriteOnce` | Access mode of the `media` PVC the chart makes. `ReadWriteOnce` fits one node and node-local storage; `ReadWriteMany` is for storage that several nodes share (NFS, CephFS). |
 | `storage.provisionMedia` | \*bool | `true` | Whether the chart creates the `media` PVC. Set `false` when an external PV backs it (e.g. an NFS export). |
+| `storage.libraryVolumes[]` | list | `[]` | [Further volumes for libraries](#further-volumes-for-libraries). Not in v0.6.9. |
 | `storage.kafkaPvc` | string | `""` | Name of a **pre-created** PVC to back the bundled Kafka log dir so **topics survive a pod restart/reschedule**. Empty → ephemeral `emptyDir`. |
 | `storage.kafkaNode` | string | `""` | Pin the bundled Kafka broker to a node (`kubernetes.io/hostname`). Required when `kafkaPvc` is a node-local volume. Empty → unpinned. |
 | `storage.postgres.size` | quantity | `10Gi` | Size of the claim made for the bundled Postgres (`databases.mode` `perApp` or `single`), `postgres-data`, `ReadWriteOnce`. |
@@ -208,6 +210,69 @@ off the list first, and off the client once chino-api runs without it.
 > [the bundled Postgres](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#the-bundled-postgres-keeps-its-data-specstoragepostgres)
 > in the operator's README. With `databases.mode: external` there is no claim,
 > no copy and no condition.
+
+#### Further volumes for libraries
+
+Not in v0.6.9; builds of `main` have it. Up to 8 volumes beside `media`, on
+which the catalog may keep a library's folders.
+
+| Field | Meaning |
+|---|---|
+| `storage.libraryVolumes[].name` | 1 to 30 lowercase letters, digits and hyphens, the first a letter; not `media`. A library's folder is written with it: `archive:/films`. |
+| `storage.libraryVolumes[].claimName` | An existing claim in the platform's namespace; the chart makes none. Each claim once; not `media`. |
+
+```yaml
+spec:
+  storage:
+    libraryVolumes:
+      - name: archive
+        claimName: media-archive
+```
+
+Each volume is mounted at `/var/lib/katalog-volumes/<name>` in every service
+that mounts the library. Where those run on several nodes, the claim has to be
+`ReadWriteMany`. A claim that no pod could mount (not there, not bound yet, one
+of the platform's own) is left out, and the `LibraryVolumes` condition names
+it. More:
+[the operator's README](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#further-volumes-for-libraries-specstoragelibraryvolumes).
+
+### `spec.backup`
+
+Backups of the bundled Postgres ([backups and restoring](./backups.md)).
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `backup.enabled` | \*bool | on, where the database is on a claim | Runs the backups. |
+| `backup.schedule` | string | `@daily` | A cron schedule, in the time zone of the cluster's controller manager. |
+| `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. |
+| `backup.size` | quantity | `5Gi` | Size of the claim `backups`, `ReadWriteOnce`. |
+| `backup.className` | string | the database's StorageClass | StorageClass of that claim. The class of an existing claim cannot change. |
+| `backup.claimName` | string | `""` | An existing claim to keep the sets on instead. |
+
+### `spec.mail`
+
+The mail server ([mail and alerts](./mail-and-alerts.md)).
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `mail.host` | string | — | The SMTP server. Empty: no mail is sent. |
+| `mail.port` | int, 1–65535 | `587` `starttls`, `465` `tls`, `25` `none` | The server's port. |
+| `mail.encryption` | `starttls` \| `tls` \| `none` | `starttls` | How the connection is encrypted. |
+| `mail.from` | string | — | The sender's address. Required with a host. |
+| `mail.fromName` | string, at most 60 | `zaentrum` | The sender's name. |
+| `mail.user` | string | — | Name to sign in to the server with. Empty: no sign-in. |
+| `mail.secretName` | string | — | A Secret in the platform's namespace with the key `password`. Required with a user. |
+| `mail.alertsTo` | []string, at most 10 | `[]` | Further addresses that get every alert mail. |
+
+### `spec.alerts`
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `alerts.partNotReadyMinutes` | int, 1–1440 | `10` | How long a part is not ready before the alert starts. |
+| `alerts.volumeFullPercent` | int, 50–99 | `90` | How full a volume is when the alert starts. |
+| `alerts.certificateDays` | int, 1–90 | `14` | Days before the certificate of `spec.tls` ends. |
+| `alerts.backupAgeDays` | int, 1–30 | `2` | How old the newest good backup may be. A failed backup starts the alert at once. |
+| `alerts.mail` | \*bool | `true` | Whether alerts are mailed, where mail is set up. |
 
 ### `spec.network`
 
@@ -290,7 +355,38 @@ administrator's one-time password is, or which Secrets still hold an earlier
 chart's values; `DatabasePersistent`, which says where the bundled Postgres
 keeps its data; and `RealmConfigured`, the last run of the realm Job that keeps
 the [sign-in redirects](#sign-in-redirects) in step), and `status.components[]`
-(`name`, `ready`, `image` per managed Deployment).
+(one per managed Deployment).
+
+| Field | Says |
+|---|---|
+| `status.components[]` | `name`, `ready`, `image`, `notReadySince`, `stalled` |
+| `status.certificate` | `notAfter` and `names` of the certificate of `spec.tls` |
+| `status.controller` | the operator in charge ([updating the operator](./updating-the-operator.md)) |
+| `status.verification` | the platform's last check of itself |
+| `status.backup` | `lastSuccess`, `lastDump`, `lastFailure`, `job`, `running`, `request` |
+| `status.backup.sets[]` | the newest 30 sets: `name`, `bytes`, `version`, `whole`, `own`, `versionRule` (`ok`, `newer`, `not-comparable`) |
+| `status.backup.restore` | `request`, `result`, `job`, `startedAt`, `finishedAt`, `message` |
+| `status.storage.volumes[]` | measured every hour: `name`, `claim`, `requestBytes`, `sizeBytes`, `freeBytes`, `filesystem`, `measuredAt` |
+| `status.storage.databases[]` | `name`, `bytes` |
+
+| Condition | Says |
+|---|---|
+| `Backup` | the last backup |
+| `Restore` | the last restore |
+| `StorageMeasured` | whether the volumes could be measured |
+| `Mail` | whether mail is set up, and what is missing |
+| `TLS` | how the hosts are served |
+| `LibraryVolumes` | which further volumes are mounted (not in v0.6.9) |
+
+Some actions are asked for with an annotation on the resource, each with a new
+value:
+
+| Annotation | Asks for |
+|---|---|
+| `zaentrum.io/backup-request` | a backup now |
+| `zaentrum.io/restore-request` | a restore of the set it names |
+| `zaentrum.io/restore-any-version` | allows the set it names although its version cannot be compared |
+| `zaentrum.io/storage-request` | a new measurement of the volumes |
 
 ## Example CRs
 
