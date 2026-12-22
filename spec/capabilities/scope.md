@@ -150,7 +150,7 @@ Approving the change takes the recommendation.
 | [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | proposed |
 | [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
 | [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
-| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server | proposed |
+| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server, Operator | proposed |
 | [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
 | [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |

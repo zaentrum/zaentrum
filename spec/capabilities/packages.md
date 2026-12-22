@@ -988,10 +988,10 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
-| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server | proposed |
-| [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server | proposed |
-| [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server | proposed |
-| [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Operator, Docs | proposed |
+| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | proposed |
+| [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | proposed |
+| [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | proposed |
+| [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Docs | proposed |
 
 ## The pipeline's profile
 
@@ -999,9 +999,9 @@ What an admin sets of the pipeline's steps in one place, with versions: no resta
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server | proposed |
+| [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server, Operator | proposed |
 | [S.C7](../catalog/pipeline.md#changes) | The analysis, the order of languages and the retries in the profile | Server | proposed |
-| [S.C8](../catalog/pipeline.md#changes) | A package says which profile made it | Server | proposed |
+| [S.C8](../catalog/pipeline.md#changes) | A package says which profile made it | Server, Catalog console | proposed |
 | [S.C9](../catalog/pipeline.md#changes) | The profile in the console and from the CLI | Catalog console, CLI, Server | proposed |
 
 ## The pipeline's decision points
@@ -1010,7 +1010,7 @@ After enrichment, before the first encode and after a step failed for good, an i
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C10](../catalog/pipeline.md#changes) | Decision points | Server | proposed |
+| [S.C10](../catalog/pipeline.md#changes) | Decision points | Server, Docs | proposed |
 | [S.C11](../catalog/pipeline.md#changes) | The point after enrichment | Server | proposed |
 | [S.C12](../catalog/pipeline.md#changes) | The point before the first encode | Server | proposed |
 | [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |

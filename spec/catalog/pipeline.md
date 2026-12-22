@@ -66,22 +66,31 @@ flowchart TD
 ```
 
 - **An event is a fact and a command at once.** Each worker reads the topic of
-  the step before it. `item.discovered`, `item.enriched` and `item.packaged`
-  are sent by katalog-manager, `item.analyzed` by the analyzer,
-  `item.transcoded` by the transcoder. A retry sends the same topic again, so
-  whoever reads the item topics sees a title discovered twice.
+  the step before it. katalog-manager sends `item.discovered`, `item.enriched`
+  and `item.packaged`, the analyzer `item.analyzed`, the transcoder
+  `item.transcoded`. To start a step again katalog-manager sends the topic
+  before it: `item.analyzed` for an encode, `item.transcoded` for a package and
+  for a take-in. So whoever reads the item topics sees a title discovered
+  twice.
 - **The state is in the catalog.** Each step of a title has a row with its
   status (`pending`, `in_progress`, `done`, `failed`, `skipped`,
   `not_applicable`), its attempts, its failures in a row, its last error and
   its next retry. The workers report to katalog-manager, which alone writes
   the rows.
-- **A hand-over can be lost.** An event is tried six times, then only the log
-  says so. No row of the next step waits for a retry then, so nothing sends
-  the title on.
+- **A hand-over can be lost.** katalog-manager tries an event six times, then
+  only its log says so. The analyzer and the transcoder send once and do not
+  look at whether it arrived, so not even a log says so. No row of the next
+  step waits for a retry then, so nothing sends the title on.
+- **A finished step passes the title on again.** An analyzer or a transcoder
+  that is sent a title whose step is finished sends the next event once more,
+  but for a retry.
 - **The bus says nothing of an end that is not a success.** A step that failed
   for good or was skipped, an original retired or kept, a version verified and
   a scan that ended are in the catalog or in a title's folder, and on no
   topic.
+- **A title given another file is encoded again and not analysed again.** Its
+  passes and their marks stay the old file's. Once it is packaged, its chapters
+  are taken from the new original's record.
 - **katalog-ingest is an idle scaffold.** Its scheduler ticks and sends
   nothing.
 
@@ -89,18 +98,22 @@ flowchart TD
 
 | Step, and its name in the catalog | Service | What it does | How it can end |
 |---|---|---|---|
-| Scan, `scan` | katalog-manager | makes a title of a new file | done |
+| Scan, `scan` | katalog-manager | makes a title of a new file | done; failed, when a later run of the analysis breaks as a whole (decision 8) |
 | Enrich, `tmdb` | katalog-manager | matches the title with the reference database; texts, pictures, cast | done; skipped when nothing matches; failed |
 | Intro times, `tidb` | analyzer | asks an outside database for the times of intro and credits | done; skipped; failed |
 | Chapters, `chapter` | analyzer | reads the file's chapters into the catalog | done; skipped; failed |
-| Fingerprints, `chromaprint` | analyzer | compares an episode's sound with up to five of its siblings, for the intro; not run where there is none | done; skipped; failed |
+| Fingerprints, `chromaprint` | analyzer | compares an episode's sound with up to five of its siblings, for the intro and the credits; not run where there is none | done; skipped; failed |
 | Black frames, `blackframe` | analyzer | finds dark passages, for the credits | done; skipped; failed |
 | Silence, `silence` | analyzer | finds silent passages | done; skipped; failed |
-| Subtitle gaps, `subtitle` | analyzer | finds passages without a line | done; skipped; failed |
-| Transcode, `transcode` | transcoder | copies a video that meets the master spec, encodes any other once | done; not applicable: copied; failed, also when it refuses a source |
+| Subtitle gaps, `subtitle` | analyzer | finds phrases that open a recap or the credits, and takes a long gap before the first line for the intro | done; skipped; failed |
+| Transcode, `transcode` | transcoder | copies a video that meets the master spec, encodes any other once | done; not applicable: copied; failed, also when it refuses a source; no end at all for what is no video |
 | Package, `package` | packager | segments, audio, subtitles, scrub thumbnails, checksums | done; failed |
 | Take in, `takein` | packager | with the layout `v2`: puts an original whose title gets no package into the title's folder; it plays from the original | done; failed |
-| Retire, `retire` | katalog-manager | with the layout `v2` and the policy on: deletes an original the deletion gate lets go | done; failed |
+| Retire, `retire` | katalog-manager | with the layout `v2`: deletes an original the deletion gate lets go, by the policy (`library.originals`) or by an admin's list, which needs `library.retire.list` and not the policy | done; failed |
+
+A step is also `not applicable` for an episode another episode's file covers,
+and for a pass whose answer the lookup of intro times gave. A run of the
+analysis that breaks as a whole leaves its unfinished passes `skipped`.
 
 Four things run beside the chain. None of them holds a title up:
 
@@ -109,7 +122,7 @@ Four things run beside the chain. None of them holds a title up:
 | Picture area | analyzer | after a title's analysis, on a thread of its own; no step of the catalog |
 | The backfills of chapters, picture areas and closed captions | the analyzer asks katalog-manager for the next title | in each one's window, at its rate |
 | Verification of a new version | katalog-manager | once for each version, the newest first, one at a time |
-| Extras (trailers, featurettes) | transcoder, then packager | on topics of their own, with the retries of the titles; no analysis |
+| Extras (trailers, featurettes) | transcoder, then packager | on topics of their own, with the attempts and the waits of the titles; a run may wait 24 h for its worker and be silent for 2 h, both fixed; no analysis |
 
 Making subtitles is no step: the `subtitler` is run by hand over a list of
 titles, and attaches what it made through the catalog.
@@ -128,10 +141,10 @@ section [Decision points](#decision-points).
 | 4 | after enrichment | an enrichment that failed holds the title until a retry succeeds | fixed; retries are an option |
 | 5 | after enrichment | a series, and an episode another episode's file covers, go no further | fixed: they have no file of their own |
 | 6 | after enrichment | a disc image goes no further: its steps fail for good | fixed: no step can read one |
-| 7 | in analysis | a pass that fails does not stop the title; it is retried beside the chain | fixed: a pass adds, nothing after it needs it |
+| 7 | in analysis | a pass that fails does not stop the title; it is retried beside the chain | fixed: no encode and no package needs a pass. Retiring does: it waits until every step that reads the original is over |
 | 8 | in analysis | a file that is gone, or a run that breaks as a whole, fails the step scan and stops the title; its retry begins the chain again | fixed |
 | 9 | before the encode | a new title is encoded as soon as the transcoder is free, first come, first served; no hours, no free space, no order | the point `before-encode` |
-| 10 | before the encode | what is no video is passed over without a word | fixed; a fact says so (S.C2) |
+| 10 | before the encode | what is no video is passed over, and the transcoder reports nothing | fixed; it reports it, and a fact says so (S.C2) |
 | 11 | in the encode | copy or encode; at which size and rate; refuse | fixed: the master spec. Its figures are options |
 | 12 | in the encode | a run whose decoding fails on the graphics card is made once more with decoding on the processor | fixed |
 | 13 | after the encode | the title is packaged at once | fixed: an encode without its package is of no use |
@@ -148,7 +161,7 @@ section [Decision points](#decision-points).
 | 24 | beside the chain | a title that breaks a rule is reported and never queued | fixed; a campaign may queue it |
 | 25 | beside the chain | an extra is encoded and packaged when it is taken in, whatever its title waits for | fixed: an extra is small, and no title waits for it |
 | 26 | beside the chain | each new version is verified in full once, the newest first; a failed check waits 6 h, doubling to 7 days | fixed; on or off is a setting |
-| 27 | before a delete | which originals are due, and whether one may go | [never handed over](#what-is-never-handed-over) |
+| 27 | before a delete | which originals are due, by the policy or by an admin's list, and whether one may go | [never handed over](#what-is-never-handed-over) |
 | 28 | before a delete | which due original goes first, and how many a minute | the retire automation ([The library](./library.md)), within what the gate lets go |
 | 29 | before a delete | when a replaced original goes, and what it may give up | never handed over |
 
@@ -164,7 +177,9 @@ section [Decision points](#decision-points).
   quiet track is lifted to.
 - **The transcoder and the packager report their rules** to katalog-manager at
   their start and every 10 minutes. The rules check holds each title against
-  them. The analyzer reports none. No package says which rules made it.
+  them. The transcoder's report names the encoder in use alone, and neither the
+  decoder nor the settings for H.264. The analyzer reports none. No package
+  says which rules made it.
 
 ## The steps
 
@@ -193,15 +208,20 @@ keeps it; there is one for the installation.
 - **A step reads it at the start of each run.** A change needs no restart and
   no new image. A run that has begun ends with the version it began with.
 - **An update changes nothing.** The first version is made of what the workers
-  run with at that moment.
+  run with at that moment. For that each reports every option of the table it
+  runs with, those not in use too. Until they have, there is no profile, and
+  setting an option is refused.
 - **The resource goes first.** An option the resource sets is shown with “set
-  by the resource” and cannot be changed in the profile. With
-  `spec.pipeline.encoder: cpu` the encoder is `cpu` and nothing else.
+  by the resource” and cannot be changed in the profile. The chart tells
+  katalog-manager which these are. With `spec.pipeline.encoder: cpu` the
+  encoder is `cpu` and nothing else.
 - **The workers still report their rules**, now with the profile's version,
   and the rules check reads them as today. A changed option makes the check
   look at every title again. It queues none.
 - **Each version of a title names the profile** its video and its package were
-  made with. A package made before has none, and says so.
+  made with: in the catalog, and in the package's record (`package.json`),
+  which is written with each package. The version's own record is written once
+  and stays as it is. A package made before has none, and says so.
 - **Only an admin sets it.** It holds the figures of the master spec, so an
   automation reads it and is refused a change.
 
@@ -219,7 +239,7 @@ keeps it; there is one for the installation.
 | `retries.timeouts` | how long a step may be silent | scan, enrich 15 min · transcode 6 h · every other 2 h | `KATALOG_STEP_TIMEOUTS` |
 
 Chapters and the picture area have no switch: the deletion gate waits for
-both. The segments' length, surround sound and every other option stay where
+both. The extras keep their own two timeouts, which are fixed. The segments' length, surround sound and every other option stay where
 they are set today.
 
 ## Facts
@@ -235,9 +255,19 @@ that is retried is no end and no fact.
 - **One fact for each end.** The fact is written with the step's row, in one
   transaction, and sent until the bus has it. A fact sent twice carries the
   same `eventId`. A step run again later ends again, with a fact of its own.
-- **The workers publish no fact.** They report to katalog-manager as today.
+- **The workers publish no fact.** They report to katalog-manager as today, and
+  add the reason as a code. Where a worker gives none, katalog-manager takes it
+  from the status and the error, or takes `other`.
+- **What is no video ends too.** The transcoder reports it `skipped`, with the
+  reason `not-video`, and its package step ends the same way. It is not taken
+  in.
+- **A step that does not apply has no end and no fact**: the steps of an
+  episode another episode's file covers, and a pass whose answer the lookup
+  gave. A copied video is `done`. A run of the analysis that breaks as a whole
+  is one fact, of the step `scan`, and none of the passes it left.
 - **It holds no path, no error text and no person.** Who needs the error reads
-  the step from the catalog.
+  the step from the catalog. The same holds for every fact and question on the
+  bus.
 
 The envelope is the item events' envelope. New fields are marked:
 
@@ -265,9 +295,11 @@ The envelope is the item events' envelope. New fields are marked:
 | `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `outcomes`, `answerBy`, `input` |
 
 The six item topics stay, with the fields they have. They are the title's
-milestones, `item.packaged` for “it plays” among them. After S.C4 they are
-facts alone, sent once each time a title passes the milestone, and never for a
-retry.
+milestones, `item.packaged` for “it plays from its package” among them. A title
+that was taken in plays from its original and sends none; its fact is the end
+of `takein`. After S.C4 they are facts alone, sent once each time a title
+passes the milestone, and never for a retry. Each then says `milestone`,
+`true`.
 
 A fact's schema is published before the fact is sent. It changes only by
 additions.
@@ -290,9 +322,12 @@ them, on topics of their own:
   sweep, every 30 seconds, sends it.
 - **The analyzer says when its run over a title is over.** Today it says so
   only on the bus. The other two do so with their step's row.
+- **A worker answers the way it was asked.** Started by a trigger, it reports to
+  katalog-manager and sends nothing; where it finds its step finished, it does
+  nothing. Started by an item event, it does what it does today. It passes over
+  an item event that says `milestone`.
 - **At the change** katalog-manager sends a trigger for every title that is
-  between two steps. A worker that finds its step finished does nothing, as
-  today.
+  between two steps.
 - **The extras keep their topics.** `catalog.extra.queued` and
   `catalog.extra.transcoded` are triggers by their contract already, and no
   decision lies between them.
@@ -317,6 +352,10 @@ flowchart TD
 - **A setting hands a point to one installed automation.** Nothing is handed
   over at first. With no automation the platform asks nobody and waits for
   nobody.
+- **What an automation is, what it acts as and what runs it** is set out in
+  [Running the platform](../portal/operations.md), changes R.C30 to R.C33, and
+  how a point is handed over in R.C34 (zaentrum/zaentrum#760). Until these are
+  built nobody can answer, and each point takes its default.
 - **The automation answers with an action** of katalog-manager,
   `answerQuestion`, under its own identity. Only the automation the point is
   handed to is heard, and only the first answer counts.
@@ -361,11 +400,14 @@ file, a retry and an extra.
 |---|---|
 | `now` | the title joins the end of the line |
 | `with-priority` | the title goes to the front of the line, behind others with priority. A running encode is not broken off |
-| `later` | the title waits, and the point asks again after the time the answer names, 5 minutes to 24 hours, 1 hour when it names none |
+| `later` | the title waits, and the point asks again after 1 hour |
 
-For an order to be possible katalog-manager keeps the line of titles and sends
-one title more than the transcoders work on. Today every title is on the topic
-at once, first come, first served.
+For an order to be possible katalog-manager keeps the line, and every encode
+joins it: a new title's, a retry and one asked for again. An extra's does not.
+It sends the next title once the one sent last has begun, or has not within a
+minute: with more than one transcoder the topic can give a title to one that
+is busy while another is free. Today every title is on the topic at once,
+first come, first served.
 
 The input: the title's id, type and name, the file's size, its video's height
 and codec, when it was added, how many titles wait, how often the point has
@@ -385,10 +427,16 @@ neither does an extra's step.
 `try-on-processor` is offered only where a transcode failed on the graphics
 card. Neither it nor `try-again` is offered where no run can succeed: a disc
 image, a refused source, an original that is gone. An outcome beyond its limit
-counts as `wait`. Taking the title in (`v2`) waits for no answer.
+counts as `wait`.
 
-The input: the title's id, type and name, the step, the reason, the attempts,
-the last error as the catalog keeps it, and the outcomes offered.
+**The take-in goes first.** With `v2` a title whose transcode or package failed
+for good is taken in at once, as today, and waits for no answer. The point asks
+when the take-in has ended. While one waits or runs, katalog-manager refuses
+`try-again` and `try-on-processor` with `TAKE_IN_RUNNING`, and the step waits
+for an admin.
+
+The input: the title's id, type and name, the step, the reason as its code, the
+attempts, and the outcomes offered. The last error is not in it.
 
 ### The free-space floor on the first encode
 
@@ -398,15 +446,20 @@ title that arrives.
 
 The floor is an automation the platform ships
 ([ADR-0027](../../docs/adr/0027-automations-between-the-steps.md), point 11).
-Handed the point `before-encode`, it answers:
+Its two marks, what else it pauses and how it tells the admins are set out in
+[Running the platform](../portal/operations.md), change R.C42
+(zaentrum/zaentrum#760). Handed the point `before-encode` by an admin, it
+answers:
 
-| Free space of the library's volume | Answer | Until |
-|---|---|---|
-| under the admin's floor | `later`, with the reason `below-floor` | asked again each hour |
-| above the floor and not yet back above the second mark | what it answered last | |
-| above the second mark | `now` | |
-| not measured for more than 3 hours | none: the default, `now` | |
+| Free space of the library's disk | Answer |
+|---|---|
+| under the first mark | `later`, with the reason `below-floor`; asked again each hour |
+| between the marks | what it answered last |
+| above the second mark | `now` |
+| not measured for more than 3 hours | none: the default, `now` |
 
+- **The admins are told** when it goes under the first mark, by the alert that a
+  volume is almost full.
 - **The figure is the operator's**, measured once an hour
   (`status.storage.volumes[]`). The floor has to leave room for what an hour
   of encodes writes.
@@ -435,15 +488,36 @@ automation's identity that asks for them.
 | Never handed over | Why |
 |---|---|
 | **The deletion gate**, and the verification before a delete | it alone says what may be lost, and a delete is final. An automation may hold an original, add a condition, slow a run down or stop it. It never widens what may go |
-| `library.originals`, the switch that lets originals go | only an admin says that originals may go |
+| Every setting that widens or speeds a delete, listed below | only an admin says what may go, and how soon |
+| An admin's list of originals to retire (`retireOriginals`), but for its dry run | it deletes with the policy off |
 | A hold an admin set | only an admin releases it |
-| What a replaced original may give up, and the decision on one | it is a delete |
-| Removing a title, a version or a file | it is a delete. A version that was replaced goes by its setting, as today |
+| What a replaced original may give up, and the decision on one (`decideSupersededOriginal`) | it is a delete |
+| An admin's word on chapters that could not be read (`acceptChapterReads`) | it lets the gate go on without them |
+| Giving a title another file, but for an addon an admin named for it | the old file goes |
+| Removing a title, an extra, a version or a file | it is a delete. A version that was replaced goes by its setting, as today |
 | The master spec and the package's format, with the profile that holds their figures | every player relies on them, and an original deleted under them does not come back |
 | Which source is refused | the spec decides it |
 | When a package counts as whole | a title would play broken, and its original could go |
 | The catalog's tables | katalog-manager is their only writer |
 | People's rights and rating caps | not the pipeline's |
+
+The settings that widen or speed a delete. A new one joins this list with the
+change that adds it:
+
+| Setting | What it lets go, or how soon |
+|---|---|
+| `library.layout` | whether anything retires at all |
+| `library.originals` | whether originals go by themselves |
+| `library.retire.list`, `library.retire.list.maxAge` | whether an admin's list deletes, and how old its dry run may be |
+| `library.retire.delay`, `library.retire.rate` | how soon after the package, and how many a minute |
+| `library.verify`, `library.verify.maxAge`, `library.verify.new` | how thoroughly a version is checked before, how old that check may be, and whether new versions are checked |
+| `library.trash.grace` | how long the trash keeps a file |
+| `library.superseded.accept`, `library.superseded.delay` | what a replaced original may give up, and how soon it goes |
+| `library.superseded.grace` | how soon a replaced version goes |
+| `library.replace.clients` | which addons may give a title another file and have the old one go |
+
+An automation may slow a run down below what these allow, or stop it, by the
+run's own actions and never by a setting.
 
 A check an automation would make before a delete belongs in the gate.
 
@@ -459,13 +533,16 @@ may call is marked.
 | `setPipelineProfile(expected, options)` | sets the options it is given and answers the new version. `expected` is the version the admin saw | refused |
 | `decisionPoints` | each point: its outcomes, its default, the automation it is handed to, its deadline, how many titles wait there | reads |
 | `openQuestions(point)` | the questions not answered yet | the point's own |
-| `answerQuestion(id, outcome, reason, askAgainAfter)` | answers one | the point's own |
+| `handPoint(point, automation)` | hands a point to an automation, or to none | refused |
+| `answerQuestion(id, outcome, reason)` | answers one | the point's own |
 | `waitingTitles(point)` | the titles that wait at a point: since when, the outcome, the reason, when it asks again | reads |
 | `letGoOn(itemIds)` | lets waiting titles go on | refused |
 
 The settings are `points.<point>.automation`, empty at first, and
-`points.<point>.deadline`. The page that hands a point over is in
-[Running the platform](../portal/operations.md).
+`points.<point>.deadline`. katalog-manager's descriptor names `decisionPoints`,
+`handPoint`, the topic `catalog.point.asked` and `answerQuestion` as the way to
+its points, in the shape R.C34 sets; the page that hands a point over is
+R.C38's, both in [Running the platform](../portal/operations.md).
 
 The workers read the profile at `GET /api/analyze/profile`, and the analyzer
 ends its run at `POST /api/analyze/items/{id}/ended`, both with the platform's
@@ -481,6 +558,8 @@ each rests on is built:
 | `zae catalog profile` | the profile's options, each with its value, its default and what sets it; `--version` an older one |
 | `zae catalog profile set <option> <value>` | sets one option; asks first, and names what changes |
 | `zae catalog points` | the decision points, as `decisionPoints` has them |
+| `zae catalog points hand <point>` | hands a point to the automation `--to` names, or to none without it; asks first |
+| `zae catalog points answer <id>` | the runner's: answers a question; a person is refused |
 | `zae catalog waiting` | the titles that wait at a point; `--point` names one |
 | `zae catalog waiting let-go <id>` | lets a title go on; asks first |
 
@@ -491,6 +570,21 @@ each rests on is built:
 - **The tab steps** of a title says at which point it waits, since when, why,
   and when the point asks again.
 
+## Old and new side by side
+
+An update replaces the server and the workers one after another, and either may
+be the older one for a while. “First” is a release ahead of the other. A
+change this table does not name touches no worker.
+
+| Change | First | A new worker with an old server | An old worker with a new server |
+|---|---|---|---|
+| S.C2 | katalog-manager | the reason is ignored. What is no video would be taken for a copied one, whose package never comes: hence the order | the server takes the reason from the status and the error. What is no video has no end, as today |
+| S.C4 | the workers, which read both topics | it gets item events alone and does what it does today | hence the order: it would miss each retry, encode asked for again and take-in. A trigger waits on its topic until a new worker reads it |
+| S.C6 | the transcoder | the profile is not found: it runs with its environment, as today | without its options there is no profile yet, and setting one is refused. Later, a worker that reports no version is shown as not taken up yet |
+| S.C7 | the analyzer and the packager | as S.C6. The analyzer's report is refused, and it goes on | as S.C6 |
+| S.C8 | the schemas, then katalog-manager with the gate's reader, then the packager | the gate does not know the field and keeps the original: hence the order | the package names no profile: “not recorded” |
+| S.C14 | the transcoder | it is never asked for the processor | it would encode on the graphics card again: hence the order |
+
 ## Changes
 
 Every difference between the section As built and the target is one change in
@@ -498,25 +592,26 @@ the table. A change names where it is built, what is there today and the
 target, with the section that sets it out; it is built as its row says, and
 nothing else changes with it. Each change starts as proposed. A target that
 starts with “Recommended” holds a choice that is the owner's, and names the
-other choice last.
+other choice last. A change that brings a topic names it in
+`docs/extending/events.md`, for a broker that makes none by itself.
 
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | S.C1 | The facts' schemas | Server | the item events have no published schema; the Avro records of the library in zaentrum/schemas describe events no service sends | Recommended: section Facts: zaentrum/schemas holds a JSON Schema for the envelope, the six item events as they are sent today, and each fact of the tables The end of a step and The other facts, with an example each and a check that a change only adds. Nothing in them asks for anything to be started. The other choice is Avro, as ADR-0005 has it: the facts are then binary, and an addon that reads the item events today needs a second reader. With JSON, ADR-0005 gets a note | proposed |
-| S.C2 | A fact at the end of each step | Server | a step that succeeds is on the bus by its item topic; one that is skipped or failed for good is on none; a fact that could not be sent is only in the log | section Facts, The end of a step: katalog-manager publishes `catalog.step.ended` for each end of a step of a title or an extra, also for the results the workers report, written with the step's row and sent until the bus has it, with the outcomes and the reasons of the section Words | proposed |
-| S.C3 | Facts of originals, versions, scans and campaigns | Server | an original retired is an event file in the title's folder; one that is held or kept, a version verified and a scan that ended are in the catalog alone | section Facts, The other facts: katalog-manager publishes `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`, as S.C2 does, and `catalog.campaign.changed` once it has campaigns that have a state. The event files stay as they are | proposed |
-| S.C4 | Triggers on topics of their own | Server | the analyzer reads `item.enriched`, the transcoder `item.analyzed`, the packager `item.transcoded`; the workers send the next step's event themselves; a retry sends the item topic again; a hand-over that could not be sent is lost | section Triggers: katalog-manager sends the four triggers, the workers read them and send nothing for a title, katalog-manager publishes `item.analyzed` and `item.transcoded`, and the item topics carry facts alone. A step that is due and was not sent is sent by the sweep. The extras' topics stay | proposed |
-| S.C5 | The new topics on the broker and in the docs | Operator, Docs | the chart names the item topics to the workers; `docs/extending/events.md` lists the item topics as the contract and says a stage hands over by them | the chart gives each worker its trigger topic. `docs/extending/events.md` lists the facts, says that the triggers are internal, and names the topics a broker needs that makes none by itself. Each says only what is built by then | proposed |
-| S.C6 | One pipeline profile, for the transcode first | Server | the transcoder's options are environment variables; a change needs a restart; nothing keeps what was set before | Recommended: section The pipeline profile: katalog-manager keeps the profile with its versions, offers `pipelineProfile`, `pipelineProfiles` and `setPipelineProfile`, and refuses an automation the last; the transcoder reads the options `transcode.*` at the start of each run and reports its rules with the profile's version. The first version is what the workers run with, and an option the resource sets cannot be changed in the profile. The other choice is that the profile replaces the resource's fields, which then go | proposed |
-| S.C7 | The analysis, the order of languages and the retries in the profile | Server | the passes of the analysis have no switch but the lookup of intro times; the order of languages is the packager's environment; the retries and the timeouts are katalog-manager's environment | section The pipeline profile: the options `analyse.*`, `package.languageOrder` and `retries.*`; the analyzer and the packager read theirs at the start of each run, katalog-manager's sweep at each round. A pass that is switched off ends skipped, with the reason `switched-off` | proposed |
-| S.C8 | A package says which profile made it | Server | a version's record does not say under which rules it was made; the catalog knows only the rules reported now | section The pipeline profile: the catalog and the version's record in the title's folder keep the profile's version of its transcode and of its package, as an added field; a title's page and `Item.version` answer it. A version made before says “not recorded” | proposed |
+| S.C2 | A fact at the end of each step | Server, Docs | a step that succeeds is on the bus by its item topic; one that is skipped or failed for good is on none; the workers report an error's text and no code, and the transcoder reports nothing for what is no video | section Facts, The end of a step: katalog-manager publishes `catalog.step.ended` for each end of a step of a title or an extra, also for the results the workers report, written with the step's row and sent until the bus has it, with the outcomes and the reasons of the section Words. The analyzer, the transcoder and the packager report the reason's code in a new field, and the transcoder reports what is no video. katalog-manager first | proposed |
+| S.C3 | Facts of originals, versions, scans and campaigns | Server, Docs | an original retired is an event file in the title's folder; one that is held or kept, a version verified and a scan that ended are in the catalog alone | section Facts, The other facts: katalog-manager publishes `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`, as S.C2 does, and `catalog.campaign.changed` once it has campaigns that have a state. The event files stay as they are | proposed |
+| S.C4 | Triggers on topics of their own | Server, Operator, Docs | the chart names the item topics to the workers: the analyzer reads `item.enriched`, the transcoder `item.analyzed`, the packager `item.transcoded`; the workers send the next step's event themselves; a retry sends the item topic again; a hand-over that could not be sent is lost | section Triggers, after S.C2, in two steps. First the chart gives each worker its trigger topic beside the item topic, and the workers read both and answer the way they were asked. A release later katalog-manager sends the four triggers, publishes `item.analyzed` and `item.transcoded`, and marks the item events as `milestone`; the item topics carry facts alone. A step that is due and was not sent is sent by the sweep. The extras' topics stay | proposed |
+| S.C5 | The new topics on the broker and in the docs | Docs | `docs/extending/events.md` lists the item topics as the contract and says a stage hands over by them | after S.C2 to S.C4: `docs/extending/events.md` describes the facts as the contract, says that the triggers are internal and that no stage hands over by an item topic, and has every topic a broker needs in one list. It says only what is built by then | proposed |
+| S.C6 | One pipeline profile, for the transcode first | Server, Operator | the transcoder's options are environment variables; a change needs a restart; nothing keeps what was set before; its report names the encoder in use alone, without the decoder and the settings for H.264 | Recommended: section The pipeline profile: the transcoder reports every option `transcode.*` it runs with, reads them from the profile at the start of each run, and reports its rules with the profile's version; the chart tells katalog-manager which options the resource sets; katalog-manager keeps the profile with its versions, offers `pipelineProfile`, `pipelineProfiles` and `setPipelineProfile`, and refuses an automation the last. The transcoder first. The first version is what the workers run with, and an option the resource sets cannot be changed in the profile. The other choice is that the profile replaces the resource's fields, which then go | proposed |
+| S.C7 | The analysis, the order of languages and the retries in the profile | Server | the passes of the analysis have no switch but the lookup of intro times; the order of languages is the packager's environment; the retries and the timeouts are katalog-manager's environment; the analyzer reports no rules | section The pipeline profile, after S.C6: the options `analyse.*`, `package.languageOrder` and `retries.*`; the analyzer and the packager report theirs and read them at the start of each run, katalog-manager's sweep at each round. A pass that is switched off ends skipped, with the reason `switched-off`. The extras' two timeouts stay fixed. The workers first | proposed |
+| S.C8 | A package says which profile made it | Server, Catalog console | no record says under which rules a package was made, and the schema of a package's record takes no further field; the catalog knows only the rules reported now | section The pipeline profile, after S.C6 and S.C7, in this order. zaentrum/schemas: `package.json` may name the profile's version of the transcode and of the package. katalog-manager: the deletion gate reads the field, the catalog keeps it, `Item.version` answers it, and the packager is given the transcode's. The packager writes it. The console: a title's page shows it, and “not recorded” for a version made before | proposed |
 | S.C9 | The profile in the console and from the CLI | Catalog console, CLI, Server | no face shows or sets a step's options | sections What the server offers and Words: the view processing shows the profile, sets its options and lists its versions; katalog-manager declares `zae catalog profile` and `profile set` | proposed |
-| S.C10 | Decision points | Server | what happens between two steps is code, and nothing can be asked | section Decision points, How a point is decided: katalog-manager has named points, the two settings of each, `decisionPoints`, `openQuestions`, `answerQuestion`, `waitingTitles` and `letGoOn`, and publishes `catalog.point.asked`. With nothing handed over each point does what the code does today. No answer, one too late, an outcome not declared and an automation that is off each take the default, or hold where a default would destroy; each has its test | proposed |
+| S.C10 | Decision points | Server, Docs | what happens between two steps is code, and nothing can be asked | section Decision points, How a point is decided, after S.C4: katalog-manager has named points, the two settings of each, `decisionPoints`, `handPoint`, `openQuestions`, `answerQuestion`, `waitingTitles` and `letGoOn`, publishes `catalog.point.asked`, and declares `zae catalog points`, `points hand` and `points answer`. To hand a point over it needs the automations of zaentrum/zaentrum#760: R.C30 to R.C34. Without them it can be built, and every point takes its default. With nothing handed over each point does what the code does today. No answer, one too late, an outcome not declared and an automation that is off each take the default, or hold where a default would destroy; each has its test | proposed |
 | S.C11 | The point after enrichment | Server | a title the reference database does not know goes on under its file's name | section The points, After enrichment: the point `after-enrichment` with `go-on` and `hold-until-matched`, `go-on` by default. A lookup or an admin's match lets a held title go on | proposed |
-| S.C12 | The point before the first encode | Server | a new title's encode is on the topic at once, behind every title before it | section The points, Before an encode: the point `before-encode` with `now`, `later` and `with-priority`, `now` by default; katalog-manager keeps the line and sends one title more than the transcoders work on | proposed |
-| S.C13 | The free-space floor on the first encode of a new title | Server | nothing looks at free space before an encode | Recommended: section The free-space floor on the first encode: the shipped floor automation answers `before-encode` with `later` under the admin's floor and with `now` above the second mark, and the title keeps the reason `below-floor`. ADR-0027 names the campaign, the take-over and an addon's taking for the floor; this adds the first encode. The other choice is that the first encode never waits for the floor, so that every title that arrived gets its package at once | proposed |
-| S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the transcode trigger can ask for the processor for one run; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | proposed |
-| S.C15 | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | a title that waits between two steps looks like one that is pending | sections What the server offers and Words: the view processing lists the titles that wait at a point and lets one go on; the tab steps says where and why a title waits; katalog-manager declares `zae catalog points`, `waiting` and `waiting let-go` | proposed |
+| S.C12 | The point before the first encode | Server | a new title's encode is on the topic at once, behind every title before it | section The points, Before an encode: the point `before-encode` with `now`, `later` and `with-priority`, `now` by default; katalog-manager keeps the line of every encode and sends the next title once the last one sent has begun, or has not within a minute | proposed |
+| S.C13 | The free-space floor on the first encode of a new title | Server | nothing looks at free space before an encode | Recommended: section The free-space floor on the first encode, after S.C12 and, of zaentrum/zaentrum#760, R.C34, R.C41 and R.C42, which build the floor automation, its marks and the word to the admins: handed `before-encode`, it answers `later` under the first mark and `now` above the second, and katalog-manager keeps the title waiting with the reason `below-floor`. A test holds each row of the section's table. ADR-0027 names the campaign, the take-over and an addon's taking for the floor; this adds the first encode. The other choice is that the first encode never waits for the floor, so that every title that arrived gets its package at once | proposed |
+| S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the point asks after a take-in, and katalog-manager refuses another try while one waits or runs; the transcode trigger can ask for the processor for one run, which the transcoder has to know first; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | proposed |
+| S.C15 | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | a title that waits between two steps looks like one that is pending | sections What the server offers and Words: the view processing lists the titles that wait at a point and lets one go on; the tab steps says where and why a title waits; katalog-manager declares `zae catalog waiting` and `waiting let-go` | proposed |
 | S.C16 | A title goes on without a key for the reference database | Server, Docs | without a key in its environment katalog-manager does not read `item.discovered`: a new title stops after the scan and never plays from a package. A key saved in the settings starts it only after a restart with a key in the environment, while `docs/self-hosting.md` says that no restart is needed | Recommended: enrichment always runs. Without a key it ends skipped, with the reason `no-key`, and the title goes on as one without a match does, by the point `after-enrichment` once it is there; a key saved in the settings is used from the next title on. `docs/self-hosting.md` says so. The other choice is that a title waits until there is a key, and the console and the first-run checklist say that it does | proposed |
 
 ## States
@@ -540,6 +635,7 @@ The catalog's own statuses stay. What is new is where a step waits:
 
 | State | When | What the server answers |
 |---|---|---|
+| not there yet | a worker has not reported all its options | no profile; setting one is refused with `PROFILE_NOT_READY` |
 | first version | nothing was ever set | what the workers run with, set by “the platform” |
 | set | an admin set an option | the new version |
 | changed meanwhile | `expected` is not the version now | the refusal `PROFILE_CHANGED`; nothing is set |
@@ -552,7 +648,7 @@ The catalog's own statuses stay. What is new is where a step waits:
 | open | asked, before its deadline | the first answer counts |
 | answered | a declared outcome came in time | the outcome |
 | run out | the deadline passed | the default |
-| refused | the answer names an outcome the point does not offer | the default |
+| refused | the answer names an outcome the point does not offer, or another try while a take-in waits or runs | the default |
 | dropped | the title was removed, or an admin let it go on | nothing |
 
 ## Words
@@ -614,12 +710,14 @@ A reader treats a code it does not know as `other`.
 | Code | The sentence |
 |---|---|
 | `PROFILE_CHANGED` | “The profile was changed meanwhile. Read it again.” |
+| `PROFILE_NOT_READY` | “The workers have not reported their options yet.” |
 | `PROFILE_VALUE` | “This value is not allowed for “caps”.” |
 | `PROFILE_RESOURCE` | “The platform's resource sets this option.” |
 | `ADMIN_ONLY` | “Only an admin can do this.” |
 | `POINT_NOT_YOURS` | “This point is not handed to this automation.” |
 | `QUESTION_CLOSED` | “This question is already decided.” |
 | `OUTCOME_UNKNOWN` | “This point has no outcome “maybe”.” |
+| `TAKE_IN_RUNNING` | “This title is being taken in.” |
 | `NOT_WAITING` | “This title is not waiting.” |
 
 ### The commands
@@ -629,5 +727,7 @@ A reader treats a code it does not know as `other`.
 | `zae catalog profile` | “version” · “set” · “set by” · the columns “OPTION”, “VALUE”, “DEFAULT”, “SET BY” |
 | `zae catalog profile set` | the question's line “sets caps in the pipeline profile; titles encoded from now on follow it” · the plan's fields “option”, “now”, “then” · “profile version 13” |
 | `zae catalog points` | the columns “POINT”, “HANDED TO”, “DEFAULT”, “DEADLINE”, “WAITING” · a point not handed over: “—” |
+| `zae catalog points hand` | the plan's fields “point”, “now”, “then” · “handed to” |
+| `zae catalog points answer` | “answered” |
 | `zae catalog waiting` | the columns “ID”, “TITLE”, “POINT”, “STATUS”, “REASON”, “SINCE”, “NEXT CHECK” · “0 titles waiting” |
 | `zae catalog waiting let-go` | “lets Big Buck Bunny go on” · “Big Buck Bunny goes on” |
