@@ -292,7 +292,7 @@ The envelope is the item events' envelope. New fields are marked:
 | `catalog.version.verified` | the full check of a version ended | `whole`, `broken` | `versionId` |
 | `catalog.scan.finished` | a scan ended | `done`, `failed` | `scanId`; `added`, `known`; no `itemId` |
 | `catalog.campaign.changed` | a campaign changed its state | `started`, `paused`, `resumed`, `done`, `stopped` | `campaign`, `reason`; `left`, the titles still to do; no `itemId` |
-| `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `outcomes`, `answerBy`, `input` |
+| `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `automation`, the one it is asked of, `outcomes`, `answerBy`, `input` |
 
 The six item topics stay, with the fields they have. They are the title's
 milestones, `item.packaged` for “it plays from its package” among them. A title
@@ -360,10 +360,13 @@ flowchart TD
 - **The automation answers with an action** of katalog-manager,
   `answerQuestion`, under its own identity. Only the automation the point is
   handed to is heard, and only the first answer counts.
+- **A point has 10 open questions at most.** The next title waits until one of
+  them is closed, and is asked about then. The deadline counts from when a
+  question is asked, so no title takes the default because of the queue.
 - **No answer takes the default.** So does an outcome the point does not
-  declare, an answer after the deadline, and an automation that is switched
-  off, removed or fails. None of the three defaults destroys anything, so none
-  of these points holds a title for want of an answer.
+  declare, an answer after the deadline, and an automation that is paused, not
+  approved, switched off, removed or fails. None of the three defaults destroys
+  anything, so none of these points holds a title for want of an answer.
 - **A point whose default destroys something holds instead.** The chapter has
   none, and a later one is held to this rule.
 - **A question outlives a restart.** Its deadline goes on counting.
@@ -434,7 +437,8 @@ counts as `wait`.
 for good is taken in at once, as today, and waits for no answer. The point asks
 when the take-in has ended. While one waits or runs, katalog-manager refuses
 `try-again` and `try-on-processor` with `TAKE_IN_RUNNING`, and the step waits
-for an admin.
+for an admin. An admin's own retry of the transcode or the package is refused
+the same way; a retry of all that failed passes over such a title.
 
 The input: the title's id, type and name, the step, the reason as its code, the
 attempts, and the outcomes offered. The last error is not in it.
@@ -483,15 +487,18 @@ becomes of an existing server's names for a file belongs to
 
 ## What is never handed over
 
-No setting hands these to an automation, and katalog-manager refuses an
-automation's identity that asks for them.
+A command is open to an automation only where its declaration says so (change
+R.C31 of [Running the platform](../portal/operations.md)). None that does one of
+these is, and none that takes the name or the id of a setting;
+katalog-manager refuses an automation's pass for every command that is not open
+(R.C32).
 
 | Never handed over | Why |
 |---|---|
 | **The deletion gate**, and the verification before a delete | it alone says what may be lost, and a delete is final. An automation may hold an original, add a condition, slow a run down or stop it. It never widens what may go |
 | Every setting that widens or speeds a delete, listed below | only an admin says what may go, and how soon |
-| An admin's list of originals to retire (`retireOriginals`), but for its dry run | it deletes with the policy off |
-| A hold an admin set | only an admin releases it |
+| An admin's list of originals to retire (`retireOriginals`) | it deletes with the policy off. An automation retires by `zae catalog retire due` alone, which takes only what the policy lets go, no faster than `library.retire.rate` |
+| A hold the automation did not set itself | until a hold says who set it, an automation releases none |
 | What a replaced original may give up, and the decision on one (`decideSupersededOriginal`) | it is a delete |
 | An admin's word on chapters that could not be read (`acceptChapterReads`) | it lets the gate go on without them |
 | Giving a title another file, but for an addon an admin named for it | the old file goes |
@@ -607,11 +614,11 @@ other choice last. A change that brings a topic names it in
 | S.C7 | The analysis, the order of languages and the retries in the profile | Server | the passes of the analysis have no switch but the lookup of intro times; the order of languages is the packager's environment; the retries and the timeouts are katalog-manager's environment; the analyzer reports no rules | section The pipeline profile, after S.C6: the options `analyse.*`, `package.languageOrder` and `retries.*`; the analyzer and the packager report theirs and read them at the start of each run, katalog-manager's sweep at each round. A pass that is switched off ends skipped, with the reason `switched-off`. The extras' two timeouts stay fixed. The workers first | proposed |
 | S.C8 | A package says which profile made it | Server, Catalog console | no record says under which rules a package was made, and the schema of a package's record takes no further field; the catalog knows only the rules reported now | section The pipeline profile, after S.C6 and S.C7, in this order. zaentrum/schemas: `package.json` may name the profile's version of the transcode and of the package. katalog-manager: the deletion gate reads the field, the catalog keeps it, `Item.version` answers it, and the packager is given the transcode's. The packager writes it. The console: a title's page shows it, and “not recorded” for a version made before | proposed |
 | S.C9 | The profile in the console and from the CLI | Catalog console, CLI, Server | no face shows or sets a step's options | sections What the server offers and Words: the view processing shows the profile, sets its options and lists its versions; katalog-manager declares `zae catalog profile` and `profile set` | proposed |
-| S.C10 | Decision points | Server, Docs | what happens between two steps is code, and nothing can be asked | section Decision points, How a point is decided, after S.C4: katalog-manager has named points, the two settings of each, `decisionPoints`, `handPoint`, `openQuestions`, `answerQuestion`, `waitingTitles` and `letGoOn`, publishes `catalog.point.asked`, and declares `zae catalog points`, `points hand` and `points answer`. To hand a point over it needs the automations of zaentrum/zaentrum#760: R.C30 to R.C34. Without them it can be built, and every point takes its default. With nothing handed over each point does what the code does today. No answer, one too late, an outcome not declared and an automation that is off each take the default, or hold where a default would destroy; each has its test | proposed |
+| S.C10 | Decision points | Server, Docs | what happens between two steps is code, and nothing can be asked | section Decision points, How a point is decided, after S.C4: katalog-manager has named points, the two settings of each, `decisionPoints`, `handPoint`, `openQuestions`, `answerQuestion`, `waitingTitles` and `letGoOn`, publishes `catalog.point.asked`, and declares `zae catalog points`, `points hand` and `points answer`. To hand a point over it needs the automations of zaentrum/zaentrum#760: R.C30 to R.C34. Without them it can be built, and every point takes its default. With nothing handed over each point does what the code does today. A point has 10 open questions at most, and a deadline counts from when its question is asked. No answer, one too late, an outcome not declared and an automation that is off, paused or not approved each take the default, or hold where a default would destroy; each has its test, and so has the eleventh question | proposed |
 | S.C11 | The point after enrichment | Server | a title the reference database does not know goes on under its file's name | section The points, After enrichment: the point `after-enrichment` with `go-on` and `hold-until-matched`, `go-on` by default. A lookup or an admin's match lets a held title go on | proposed |
 | S.C12 | The point before the first encode | Server | a new title's encode is on the topic at once, behind every title before it | section The points, Before an encode: the point `before-encode` with `now`, `later` and `with-priority`, `now` by default; katalog-manager keeps the line of every encode and sends the next title once the last one sent has begun, or has not within a minute | proposed |
 | S.C13 | The free-space floor on the first encode of a new title | Server | nothing looks at free space before an encode | Recommended: section The free-space floor on the first encode, after S.C12 and, of zaentrum/zaentrum#760, R.C34, R.C41 and R.C42, which build the floor automation, its marks and the word to the admins: handed `before-encode`, it answers `later` under the first mark and `now` above the second, and katalog-manager keeps the title waiting with the reason `below-floor`. A test holds each row of the section's table. ADR-0027 names the campaign, the take-over and an addon's taking for the floor; this adds the first encode. The other choice is that the first encode never waits for the floor, so that every title that arrived gets its package at once | proposed |
-| S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the point asks after a take-in, and katalog-manager refuses another try while one waits or runs; the transcode trigger can ask for the processor for one run, which the transcoder has to know first; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | proposed |
+| S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told; an admin's retry does not look for a take-in | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the point asks after a take-in, and katalog-manager refuses another try, an admin's own retry too, while one waits or runs; the transcode trigger can ask for the processor for one run, which the transcoder has to know first; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | proposed |
 | S.C15 | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | a title that waits between two steps looks like one that is pending | sections What the server offers and Words: the view processing lists the titles that wait at a point and lets one go on; the tab steps says where and why a title waits; katalog-manager declares `zae catalog waiting` and `waiting let-go` | proposed |
 | S.C16 | A title goes on without a key for the reference database | Server, Docs | without a key in its environment katalog-manager does not read `item.discovered`: a new title stops after the scan and never plays from a package. A key saved in the settings starts it only after a restart with a key in the environment, while `docs/self-hosting.md` says that no restart is needed | Recommended: enrichment always runs. Without a key it ends skipped, with the reason `no-key`, and the title goes on as one without a match does, by the point `after-enrichment` once it is there; a key saved in the settings is used from the next title on. `docs/self-hosting.md` says so. The other choice is that a title waits until there is a key, and the console and the first-run checklist say that it does | proposed |
 
@@ -624,7 +631,7 @@ The catalog's own statuses stay. What is new is where a step waits:
 | State | When | What follows |
 |---|---|---|
 | pending | it is due and sent, or in the line | its worker starts it |
-| asking | its point waits for an answer | the outcome, or the default at the deadline |
+| asking | its point waits for an answer, or the title for its turn to be asked about | the outcome, or the default at the deadline |
 | held | the point said `hold-until-matched` | a match, or an admin |
 | later | the point said `later` | the point asks again at its time |
 | running | its worker reports | its end, or its timeout |
