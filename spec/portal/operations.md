@@ -51,18 +51,22 @@ and moving, and
 
 ## As built
 
-This section says what the platform does as of 22 November 2026, and between
-its steps as of 22 December 2026, as the code of each repository's main branch
-has it.
+This section says what the platform does as of 22 November 2026; its pages and
+commands, its mail, what the portal and the CLI show of the backups and the
+volumes, and what it does between its steps, as of 22 December 2026, as the code
+of each repository's main branch has it.
 
 ### The pages and commands for running the platform
 
-The portal's settings group has seven tiles, for admins alone
-([home page](./home.md)). Five of them are for running the platform:
+The portal's settings group has ten tiles, for admins alone
+([home page](./home.md)). Eight of them are for running the platform:
 
 | Page | Address | What it does | Its routes in portal-api |
 |---|---|---|---|
 | operator | `/portal/operator` | the platform's version, phase, channel and update mode; every part with its image, replicas, state and restarts; scale and restart; apply an update; the self-check's result and **verify now**; the operator's own controller | `GET` and `PATCH /api/portal/operator`, `POST /api/portal/operator/apply-update`, `POST /api/portal/operator/verify`, `POST /api/portal/operator/instances/{name}/scale`, `POST /api/portal/operator/instances/{name}/restart` |
+| mail | `/portal/mail` | the mail server, the sender, the further addresses for alerts and whether alerts are mailed; a test mail; remove the settings | `GET`, `PUT`, `PATCH` and `DELETE /api/portal/mail`, `POST /api/portal/mail/test` |
+| backups | `/portal/backups` | the last backup, where the backups are, the schedule and how many are kept; **back up now**, **settings**, **look again**; each backup with **restore**; the last restore | `GET` and `PATCH /api/portal/backups`, `POST /api/portal/backups`, `POST /api/portal/backups/look`, `POST /api/portal/backups/{name}/restore` |
+| storage | `/portal/storage` | the volumes, what the library takes, the databases and the largest titles; **measure now** | `GET /api/portal/storage`, `POST /api/portal/storage/measure` |
 | logs | `/portal/logs` | a part's container logs, credentials scrubbed, as they come or as a file | `GET /api/portal/debug/pods`, `GET /api/portal/debug/logs` |
 | events | `/portal/events` | the event bus's topics and consumers, and the latest events | `GET /api/portal/debug/kafka/topology`, `GET /api/portal/debug/kafka/events` |
 | database | `/portal/database` | seven chosen tables of the catalog's and the portal's databases, read-only; portal-api reads the catalog's four from the catalog's database itself | `GET /api/portal/debug/db/tables`, `GET /api/portal/debug/db/rows` |
@@ -70,8 +74,9 @@ The portal's settings group has seven tiles, for admins alone
 
 The first-run checklist, “Set Up Your Server”, stands on the home page for
 admins until one marks it done. It has five steps: Metadata, Library,
-Processing, Devices and People. The bell in the top bar holds notices: what an
-addon tells one person.
+Processing, Devices and People, and under them the line “Moving from another
+machine?” with **restore from a backup**, which opens the backups page. The
+bell in the top bar holds notices: what an addon tells one person.
 
 The CLI, `zae`, does the same from a terminal: `zae platform status`,
 `controller`, `update`, `restart`, `scale` and `verify`, `zae setup`,
@@ -79,31 +84,37 @@ The CLI, `zae`, does the same from a terminal: `zae platform status`,
 instance from outside. It reaches the platform through portal-api's routes
 with a sign-in of its own; it never talks to the cluster.
 
+`zae backup restore` is compiled in too: it lists the backups and restores
+one.
+
 Beside these compiled-in commands `zae` runs the commands a service declares
-in its capability descriptor, version 1 ([the CLI](../../docs/extending/cli.md)).
-Only addons declare any. Each is one call through the portal's app proxy, so
-a platform service's command could not run: the proxy holds no platform
-service. Version 1 declares no inputs, no question before a write, no table,
-page, file, secret or stream; the checks it lists are run by nothing, and an
-answer longer than 4 MiB is cut without a word. Most of what an admin does in
-the portal and the consoles has no command: the registry, people, mail, the
-database, and the catalog's titles, rules, processing and settings.
+in its capability descriptor ([the CLI](../../docs/extending/cli.md)).
+portal-api declares, in version 2 of it, the registry's apps, spaces, tiles and
+slot rows, the addons' contributions to the apps, people, notices, mail, the
+backups and the storage (`zae portal …`); katalog-manager declares the
+catalog's titles, rules, processing and activity (`zae catalog …`). No command
+shows the database page's tables or the alerts, and none covers the catalog's
+settings, its libraries, scans and collections, or a title's pages from its
+matches to its extras.
 
-None of these pages or commands shows a backup, a volume or a certificate, and
-none sets up mail or sends anything.
+The backups page and `zae portal backups` show the backups, the storage page
+and `zae portal storage` the volumes, and the mail page and `zae portal mail`
+set mail up and send the test mail. No page and no command shows the
+platform's certificate.
 
-### Mail is set up in the resource, and no page sends it
+### Mail is set up in the resource, by hand or from its page
 
 - **The platform's resource names the mail server.** `spec.mail` holds the
   server, the sender, the Secret with the password and who alerts go to
   ([the settings](#the-settings)). The operator gives them to portal-api, has
   the realm job write them into the bundled realm, and says `NotSetUp`,
-  `SecretMissing` or `Configured` in the condition `Mail`. No page sets mail
-  up: it is set in the resource.
-- **portal-api can send mail.** It holds a mail client and serves `GET`,
-  `PUT` and `DELETE /api/portal/mail` and `POST /api/portal/mail/test`. The
-  portal has no mail page and the CLI no command that calls them. While mail
-  is not set up nothing is sent, and every answer says so.
+  `SecretMissing` or `Configured` in the condition `Mail`. The mail page and
+  `zae portal mail set` write `spec.mail` and the password's Secret through
+  portal-api; an admin may write both by hand.
+- **portal-api sends the platform's mail:** the test mail, invite links and
+  alerts. While mail is not set up nothing is sent. The mail page's words for
+  that state say that alerts show in the bell only; no bell shows them yet
+  (R.C9).
 - **An invite is handed over by hand.** An admin adds a person on the People
   page with a name, a username, a role and a rating cap; no address is asked
   for. The page then shows the person's invite link once, in a dialog, with
@@ -144,8 +155,9 @@ every 30 seconds:
 | `backup` and the conditions `Backup` and `Restore` | the newest dump, the last failure, the dumps kept, the backup that runs, the request answered last, and where a restore stands |
 | `currentVersion`, `availableUpdate` | the version applied, and a newer one on the channel |
 
-The portal's operator page shows the phase, the parts and the self-check.
-portal-api reads neither the backups nor the certificate from the status.
+The portal's operator page shows the phase, the parts and the self-check, the
+backups page `status.backup` and the storage page `status.storage`. No page
+shows `status.certificate`; the certificate's alert reads it.
 The resource holds the thresholds of the five alerts (`spec.alerts`), each
 refused outside its range. Since R.C8, portal-api reads the status every 60
 seconds, starts and ends the five alerts by them, keeps them 90 days and mails
@@ -164,7 +176,9 @@ mounts it read-only, every hour and when the annotation
 `zaentrum.io/storage-request` asks: `status.storage` holds each claim's size,
 what is free and its filesystem's id, and the size of each database;
 `status.backup.sets` lists the sets on the backups' claim; the condition
-`StorageMeasured` says what was found. No page shows any of it.
+`StorageMeasured` says what was found. The storage page and
+`zae portal storage` show the volumes and the databases, the backups page the
+sets.
 
 ### Backups and restoring today
 
@@ -226,8 +240,9 @@ what is free and its filesystem's id, and the size of each database;
   listed in `status.backup.sets` is read from the claim first. The restore
   refuses a dump that holds any file besides the roles, the four databases,
   the checksums and `backup.json`.
-- **Who can do it.** Whoever may change the resource with `kubectl`. The
-  portal and the CLI show no backup, ask for none and start no restore.
+- **Who can do it.** An admin, on the backups page or with
+  `zae portal backups` and `zae backup restore`, and whoever may change the
+  resource with `kubectl`. Where nobody can sign in, only the resource.
 - **What a dump leaves out.** The platform's Secrets, the library's files,
   the event broker's log and the cache.
 
@@ -248,18 +263,21 @@ machine by hand. A container that is replaced starts an empty platform,
 unless it was started on a named volume under a fixed host name
 ([persistence](../../docs/self-hosting.md#persistence)).
 
-Neither the portal nor the CLI has a part in any of it.
+Once an admin of the new install has signed in, a set is restored there from
+the backups page or with `zae backup restore`. Neither lists nor restores
+anything on the first run, before that (R.C17).
 
 ### Room
 
 - The catalog keeps, for each title, the size of its originals on disk and
   the size of its package, and for each extra the size of its file and of its
   package. The catalog console's list shows a title's two sizes, and its
-  rules report adds them up for the titles that break a rule. No query adds
-  up the library, and no screen shows a total.
-- No part asks a filesystem how much room is left, but the packager for its
-  temporary folder, and the backup's run for the backups' claim: the `Backup`
-  condition repeats that figure in its sentence.
+  rules report adds them up for the titles that break a rule. The catalog adds
+  up the library (R.C20), and the storage page shows the totals and the largest
+  titles.
+- Besides the operator's measuring job, the packager asks a filesystem how
+  much room is left, for its temporary folder, and the backup's run, for the
+  backups' claim: the `Backup` condition repeats that figure in its sentence.
 - The first-run checklist names the claim and the folder of the library, not
   their size.
 
@@ -291,9 +309,9 @@ Neither the portal nor the CLI has a part in any of it.
   descriptor declares one, and the resource has no field for them. What
   follows a step is code of the service that takes the step before or after.
 - **What there is to build on.** Descriptors of version 2 and their commands
-  (R.C23): portal-api and `zae` read them, and katalog-manager declares none
-  yet. The approval of what an addon adds to the apps, by its manifest's hash,
-  and the pass portal-api signs for an addon
+  (R.C23): portal-api and `zae` read them, and portal-api and katalog-manager
+  declare them. The approval of what an addon adds to the apps, by its
+  manifest's hash, and the pass portal-api signs for an addon
   ([chino, chapter 19](../chino/addons.md#194-what-the-server-does)); no
   service of the platform takes a pass.
 - **portal-api reads the bus for the events page alone**: the latest 500
