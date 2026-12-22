@@ -43,8 +43,9 @@ person gets once mail is set up, and what happens without it.
 
 ## As built
 
-This section says what the platform does as of 22 November 2026, as the code
-of `zaentrum-portal`, `zaentrum-operator`, `chino-api`, `chino-stream`,
+This section says what the platform does as of 22 November 2026, and what its
+People page and invites do as of 22 December 2026, as the code of
+`zaentrum-portal`, `zaentrum-operator`, `chino-api`, `chino-stream`,
 `katalog-api`, `katalog-manager` and the four chino apps has it at their main
 branches.
 
@@ -59,23 +60,27 @@ An account has a username (3 to 64 characters: letters a to z, digits, and
 `.`, `_` and `-` between them; it never changes), a name of up to 100
 characters, a role and a switch. The role is admin or user: everyone holds the
 realm role `zaentrum-user`, and an admin `zaentrum-admin` as well. An account
-can hold an email address; the page shows it and cannot set it, while
-portal-api's routes can.
+can hold an email address, one address for one account; an admin sets or
+removes it on the People page.
 
-The People page, `/portal/people`, is for admins. It is headed “People”, over
-“One account per person: their role, a child's rating cap, their invite
-link.” It has **Add Person** and one table: Name, Username, Role, Rating Cap,
-Status and Invite, with four icon buttons in each row: Edit, New Invite Link,
-Disable or Enable, and Delete. On a phone each person is a card with the same
-facts and buttons. Add and Edit open a dialog with Name, Username, Role and
-Rating Cap. Every change asks first, in a dialog that lists what will happen.
-There is no page for one person, no search and no filter.
+The People page, `/portal/people`, is for admins. It has one list of
+everyone, with a search, the selects role and status, **add person**, and the
+columns name, username, role, limits, status and invite; under a name stands
+the address, where the account has one. On a phone each person is a card with
+the same facts. A row opens the person's page: **new invite link**, **switch
+off** or **switch on**, **delete**, and the tabs account (name, username,
+email, role), rights (rating cap and highest quality; no field yet for
+libraries, downloads or streams) and security (password, with **new invite
+link**). **add person** is a dialog with Name, Username, email, Role and Rating
+cap. Switching off, deleting and a new invite link ask first; a save and
+switching on do not. This page is in no release yet: v0.6.9 has one table with
+buttons in each row, and no field for an address.
 
 | Route of portal-api | What it does |
 |---|---|
 | `GET /api/portal/people` | everyone, at most 2,000 accounts, by name, each with the state of their newest invite; and the mode: `bundled`, `external` or `unavailable` |
 | `POST /api/portal/people` | adds a person, enabled and without a password, from `username`, `displayName`, `email`, `role` and `maxRating`; answers their first invite link, mailed to their address with `sendInvite` |
-| `PATCH /api/portal/people/{id}` | changes `displayName`, `email` (empty removes the address), `role`, `maxRating` (null removes the cap) and `enabled` |
+| `PATCH /api/portal/people/{id}` | changes `displayName`, `email` (empty removes the address), `role`, `maxRating` (null removes the cap), `libraries`, `downloads`, `maxHeight`, `maxStreams` and `enabled` |
 | `DELETE /api/portal/people/{id}` | deletes what chino-api keeps of the person, then the account, then their invites and notices |
 | `POST /api/portal/people/{id}/invite` | a new invite link, mailed to their address with `send`; the older ones stop working |
 | `GET` and `POST /api/portal/invites/{token}` | without a sign-in: whose invite it is, and setting the password, once |
@@ -106,19 +111,25 @@ themselves here. An account that administers Keycloak itself, such as the
 first admin, is changed in Keycloak's admin console alone. The platform's own
 test account is not listed.
 
-With an outside identity provider (`identity.mode: external`) the page says
-“People sign in with your identity provider: add them, change them and give
-them their roles there.”, with the link **Open Identity Provider**, and
-portal-api refuses every change.
+With an outside identity provider (`identity.mode: external`) the page has no
+list. It says “People sign in with your identity provider. Add them, change
+them and give them their roles there.”, with **open identity provider** and
+the claims to map for a rating cap and a highest quality, and portal-api
+refuses every change.
 
 ### Invites, and a forgotten password
 
 An invite link is `/portal/invite/` followed by a token of 32 random bytes.
 portal-api keeps the token's SHA-256, never the token. A link holds for 7 days
-(`PORTAL_INVITE_TTL`), works once, and is shown once, in a dialog with **Copy
-Invite Link**. The admin hands it over by hand: the page asks for no address
-and cannot send the link, though portal-api's routes mail it when asked
-([mail](./operations.md#people-and-addresses)).
+(`PORTAL_INVITE_TTL`), works once, and is shown once, in a dialog with **copy
+invite link**. Where mail is ready and the person has an address, **add
+person** and the question before a new link have the switch **send the link by
+mail**, on at first ([mail](./operations.md#people-and-addresses)). The dialog
+shows the link in every case, and what became of the mail: the address it went
+to; an error banner with why it was not sent; or, where no switch was offered,
+that mail is not set up, with **set up mail**, or that the person has no
+address. Where mail is saved and not ready yet there is no switch and no
+sentence. The switch and these sentences are in no release yet.
 The person opens it without signing in and chooses a password under the
 realm's policy: at least 8 characters, not the username, not the email
 address. A new link stops the older ones, and switching an account off revokes
