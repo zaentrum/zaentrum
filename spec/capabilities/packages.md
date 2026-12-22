@@ -198,7 +198,7 @@ flowchart LR
 | 14 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
 | 15 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
 | 16 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
-| 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 11 | 0 | 0 |
+| 17 | [Subtitles](#subtitles) | The player | 11 | 0 | 10 | 1 | 0 |
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
@@ -613,7 +613,7 @@ The audio and subtitles panel, how subtitles look, and what switches on by itsel
 | [12.C7](../chino/subtitles.md#1212-changes) | PGS drawn on iOS and Samsung TV | Phone app (iOS), Samsung TV | approved |
 | [12.C8](../chino/subtitles.md#1212-changes) | Styled subtitles drawn as they were made | Web, Phone app, Android TV, Samsung TV | approved |
 | [12.C9](../chino/subtitles.md#1212-changes) | VobSub drawn on every app | Web, Phone app, Android TV, Samsung TV | approved |
-| [12.C10](../chino/subtitles.md#1212-changes) | An original language for every title | the server | approved |
+| [12.C10](../chino/subtitles.md#1212-changes) | An original language for every title | the server | built |
 | [12.C11](../chino/subtitles.md#1212-changes) | The phone app on iOS follows the phone's caption style | Phone app | approved |
 
 ## Downloads and offline
