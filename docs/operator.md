@@ -249,7 +249,7 @@ Backups of the bundled Postgres ([backups and restoring](./backups.md)).
 | `backup.enabled` | \*bool | on, where the database is on a claim | Runs the backups. |
 | `backup.schedule` | string | `@daily` | A cron schedule, read in `backup.timeZone`. |
 | `backup.timeZone` | string | the zone of the cluster's controller manager | A name of the time zone database, such as `Europe/Zurich`. A once-a-day time in the hour the clocks change runs twice in autumn and not at all in spring ([time zone](./backups.md#the-schedules-time-zone)). Not in v0.6.9. |
-| `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. |
+| `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. Builds of `main` count the platform's own and hold some back besides ([which sets are kept](./backups.md#which-sets-are-kept)). |
 | `backup.size` | quantity | `5Gi` | Size of the claim `backups`, `ReadWriteOnce`. |
 | `backup.className` | string | the database's StorageClass | StorageClass of that claim. The class of an existing claim cannot change. |
 | `backup.claimName` | string | `""` | An existing claim to keep the sets on instead. |
@@ -369,6 +369,7 @@ the [sign-in redirects](#sign-in-redirects) in step), and `status.components[]`
 | `status.controller` | the operator in charge ([updating the operator](./updating-the-operator.md)) |
 | `status.verification` | the platform's last check of itself |
 | `status.backup` | `lastSuccess`, `lastDump`, `lastFailure`, `job`, `running`, `request` |
+| `status.backup.schedule` | the schedule that runs; empty while backups are off (not in v0.6.9) |
 | `status.backup.timeZone` | the zone the schedule is read in, where one is set (not in v0.6.9) |
 | `status.backup.nextRun` | when the schedule is next due there, in UTC (not in v0.6.9) |
 | `status.backup.timeZoneRefused` | why `spec.backup.timeZone` is not that zone (not in v0.6.9) |

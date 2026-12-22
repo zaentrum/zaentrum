@@ -227,7 +227,8 @@ sets.
   that runs (`running`) and the request answered last (`request`). The condition
   `Backup` is `Succeeded` with the dump's size and the claim's free space,
   `Failed` with the run's reason, `Disabled`, or `Scheduled` before the first
-  run. Where the schedule has a zone, it also has `timeZone`, the zone the
+  run. It has `schedule`, the schedule the CronJob runs, in no release yet.
+  Where the schedule has a zone, it also has `timeZone`, the zone the
   schedule is read in, and `nextRun`, when it is next due, in UTC (an `@every`
   schedule has none); `timeZoneRefused` says why `spec.backup.timeZone` is not
   that zone. The backups page and `zae portal backups` show them: the zone
@@ -235,9 +236,9 @@ sets.
   reason. Without a zone the time is the cluster's; a schedule that names its
   own zone is read in that one. While a zone is refused, the schedule shown can
   differ from the one that runs: the CronJob, where it exists already, keeps
-  the schedule and zone it has, and the status does not name that schedule. A
-  cluster whose CronJobs take no time zone is the exception: there the new
-  schedule runs.
+  the schedule and zone it has, and `status.backup.schedule` names that
+  schedule. A cluster whose CronJobs take no time zone is the exception: there
+  the new schedule runs.
 - **Where nothing is backed up.** An install whose Postgres still runs on a
   volume that goes with its pod, and an install with external databases
   (`databases.mode: external`).
@@ -1010,7 +1011,9 @@ A set does not hold:
 ### When a backup is made
 
 - **On its schedule**, as today: `spec.backup.schedule`, every day at
-  midnight by default, the newest `spec.backup.retention` kept, 7 by default.
+  midnight by default. Of the platform's own dumps the newest
+  `spec.backup.retention` are kept, 7 by default; some are held back besides
+  ([which sets are kept](../../docs/backups.md#which-sets-are-kept)).
   `spec.backup.timeZone` names the zone the schedule is read in; the operator
   refuses a name the time zone database does not hold, `Local`, and a zone
   beside a schedule that names one itself, says why in
