@@ -1469,9 +1469,12 @@ query, `libraryStorage`, for admins:
 |---|---|
 | `packagesBytes`, `originalsBytes`, `extrasBytes` | the three sums |
 | `titles` | how many movies and shows have a file or a package |
-| `largest(limit, offset)` | the movies and shows ordered by what they take, the largest first: `id`, `title`, `type` (`movie`, `series`), `year`, `packageBytes`, `originalBytes`, `totalBytes`. A show is one row with the sum of its episodes; a title's extras count with it. `limit` is 50 by default and 200 at most |
+| `unsized` | how many files and packages the catalog holds without their size |
+| `largest(limit, offset)` | the movies and shows ordered by what they take, the largest first: `id`, `title`, `type` (`movie`, `series`), `year`, `packageBytes`, `originalBytes`, `totalBytes`, `unsized`. A show is one row with the sum of its episodes; a title's extras count with it. `limit` is 50 by default and 200 at most |
 
-The sums are of what the catalog has recorded. Nothing walks the disk.
+The sums are of what the catalog has recorded. Nothing walks the disk. Where
+`unsized` is above 0 they are partial, and under the four rows the page says
+**sums** “partial” and **without a size** with the number.
 
 - A title is a movie, an episode or a music track, and all three count in the
   sums. `titles` and `largest` are of movies and shows.
@@ -1480,6 +1483,9 @@ The sums are of what the catalog has recorded. Nothing walks the disk.
   kept beside a newer one, one that still lies in the arrivals included. One
   on its way to the trash does not count.
 - An extra counts while it is not removed.
+- A file or a package the catalog holds without its size, or with a size of 0,
+  adds nothing to a sum and counts in `unsized`: of the library once, as a sum
+  counts it, and of the row of each movie or show that has it.
 - In a row of `largest`, `packageBytes` is the title's packages and its
   extras' packages, `originalBytes` its originals and its extras' files,
   waiting or kept, and `totalBytes` the two. A show's row adds up its
@@ -1509,7 +1515,7 @@ its page in the catalog console. **show more** adds 50.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/storage` | `volumes[]` as `status.storage.volumes[]` has them, joined by disk; `databases[]`; `library` (`packagesBytes`, `originalsBytes`, `extrasBytes`, `titles`) and `largest[]`, asked of the catalog's writer with the admin's own sign-in, and `otherBytes`, which portal-api works out and never lets fall below 0; `libraryError`, a sentence, when the catalog did not answer. It takes `limit` and `offset` for the titles |
+| `GET /api/portal/storage` | `volumes[]` as `status.storage.volumes[]` has them, joined by disk; `databases[]`; `library` (`packagesBytes`, `originalsBytes`, `extrasBytes`, `titles`, `unsized`) and `largest[]`, asked of the catalog's writer with the admin's own sign-in, and `otherBytes`, which portal-api works out and never lets fall below 0; `libraryError`, a sentence, when the catalog did not answer. It takes `limit` and `offset` for the titles |
 | `POST /api/portal/storage/measure` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
 
 `GET /api/portal/storage` also answers `request`, the measuring answered
@@ -3358,7 +3364,7 @@ words it. No line holds an address, a title or a text.
 |---|---|
 | The page | storage · volumes · library · databases · largest titles |
 | The volumes | volume · size · used · free · measured · “library” · “databases” · “backups” · “event broker” · “one disk: {volumes}” · “not measured” · measure now |
-| The library | packages · originals kept · extras · everything else · “Arrivals, the trash, packages being replaced, the records and their images, and whatever else is on this disk.” |
+| The library | packages · originals kept · extras · everything else · “Arrivals, the trash, packages being replaced, the records and their images, and whatever else is on this disk.” · sums · “partial” · without a size |
 | The databases | “catalog” · “apps” · “identity” · “portal” |
 | The largest titles | title · kind · package · original · total · “movie” · “show” · show more |
 | The measuring failed | “The volumes could not be measured.”, with the operator's reason under **details** |
