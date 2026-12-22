@@ -83,7 +83,7 @@ a second place in the portal.
 | The address, the account or the key, the model | the addon's own setup |
 | Whether its parts run | Settings → registry → **addons** |
 | Whether automations may ask a model adapter, and how often | Settings → **automations** → **model adapters** |
-| Whether a model adapter sends questions outside the installation | the same row, **questions go**; the addon declares it and an admin can't change it. Where the addon changes it, the adapter is disconnected until an admin connects it again |
+| Whether a model adapter sends questions outside the installation | the same row, **questions go**; the addon declares it and an admin can't change it. One whose address can be set counts as `outside`, unless it refuses every address off the installation ([connecting a model adapter](./operations.md#connecting-a-model-adapter)). Where the addon changes what it declares, the adapter is disconnected until an admin connects it again |
 | When an import adapter is asked, and for what | the move that uses it. It is connected for a move alone and removed after it |
 
 ## What an automation may send to a model

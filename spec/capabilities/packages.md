@@ -79,6 +79,7 @@ flowchart LR
   p_automation_models["Automations: steps that ask a model, and the adapters"]
   p_automation_commands["Automations, also from a terminal"]
   p_free_space_floor["The free-space floor"]
+  p_bug_report_fact["A viewer's bug report is a fact"]
   p_groundwork --> p_frame
   p_design_system --> p_frame
   p_frame --> p_words
@@ -163,6 +164,7 @@ flowchart LR
   p_automation_pages --> p_automation_commands
   p_automation_commands --> p_free_space_floor
   p_running_commands --> p_free_space_floor
+  p_automation_runner --> p_bug_report_fact
 ```
 <!-- end: order -->
 
@@ -215,6 +217,7 @@ flowchart LR
 | 44 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
 | 45 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
 | 46 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal | 1 | 1 | 0 | 0 | 0 |
+| 47 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1066,4 +1069,12 @@ The first automation the platform ships: it pauses what fills the library below 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C42](../portal/operations.md#changes) | The free-space floor | Server, Portal | proposed |
+
+## A viewer's bug report is a fact
+
+chino-api keeps a viewer's report and publishes it; where it is filed is an automation's or an addon's choice (ADR-0027). It waits for zaentrum/chino-api#34. After: [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C44](../portal/operations.md#changes) | A viewer's bug report is a fact | Server | proposed |
 <!-- end: by-package -->

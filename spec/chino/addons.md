@@ -360,7 +360,11 @@ token never reaches the addon on these routes.
   holds now; that `aud` is its own key; and that `exp` has not passed. An
   addon that is told its platform's address checks `iss` against it too.
 - **What it is good for.** The addon's own API, for a minute. No service of
-  the platform takes a pass, as each checks tokens of the identity provider.
+  the platform takes this pass, as each checks tokens of the identity provider.
+  What an automation calls with is a pass of another type, which the platform's
+  services are to take for the commands open to automations
+  ([running the platform](../portal/operations.md#what-an-automation-acts-as),
+  change R.C32, proposed).
 - **What it is not.** The portal's app proxy is as built: an addon's console
   and its commands are still handed the person's token whole
   ([releases one can trust](../platform/trust.md#what-an-addon-builds-on)).
