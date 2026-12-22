@@ -608,9 +608,10 @@ without the spaces bar. The reason is the one the design system's
 give for the answer's status.
 
 In a window too short for both, the state keeps its large size and leaves out
-its picture. Too short means that the state, with its picture, is higher than
-the space the shell gives it under its bar; no fixed height of the window
-decides it. The title, the reason, **try again** and **details** stay.
+its picture. Too short means that the state, with its picture and **details**
+closed, is higher than the space the shell gives it under its bar; no fixed
+height of the window decides it. The title, the reason, **try again** and
+**details** stay, and opening **details** doesn't take the picture away.
 
 For an admin, the state also has the link “logs” beside **try again**, which
 opens the platform's logs, the portal's [logs page](./operations.md#the-pages-and-commands-for-running-the-platform)
