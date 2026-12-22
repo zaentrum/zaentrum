@@ -2,6 +2,8 @@
 
 **Status:** Accepted · 2026-12-07, by the owner, with two changes to the proposal: the pass portal-api signs (point 7) in place of a token exchange at the identity provider, and the order of building (point 10). Extends the slots seam of [ADR-0001](./0001-neutral-core-and-addon-seams.md) and the manifest of [ADR-0009](./0009-pull-based-addon-installation.md); rests on [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md). Nothing of it is built.
 
+**Note, 22 December 2026, on point 7:** the pass now also says the person's limits where their token does, so it names more than "the person, their role and that one addon". What it names is in [section 19.4.2](../../spec/chino/addons.md#1942-the-pass) of the chapter (as built in portal-api, in no release yet). The decision's text below stands as accepted.
+
 ## Context
 
 An addon can extend the server, the portal (a hosted console, tiles, slot rows) and the CLI (commands its descriptor declares). In the viewer apps it can do two things: put a button where a search found nothing (the slot `search.empty`, which all four apps draw) and leave a person a notification in the bell. An addon cannot add a search of its own, a page, or a section on a title's page, and the apps cannot gain any of it without a release in each store.
