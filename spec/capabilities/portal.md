@@ -73,7 +73,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | Upgrade an addon's chart or change its values, planned before anything applies | admin | — | — | — | — | built | built | built | [portal settings](../portal/settings.md), [charts](../../docs/extending/charts.md) |
 | Remove an addon and what the platform made for it, keeping its secrets if wanted | admin | — | — | — | — | built | built | built | [installing](../../docs/extending/installing.md), [charts](../../docs/extending/charts.md) |
 | See each addon's parts and their state, its version and whether a refresh waits | admin | — | — | — | — | built | built | built | [An addon's setup checklist](../portal/settings.md#an-addons-setup-checklist), [0010 addon component groups and setup](../../docs/adr/0010-addon-component-groups-and-setup.md), [installing](../../docs/extending/installing.md) |
-| See an addon's setup checklist and open where each section is configured | admin | — | — | — | — | built | partial | — | [An addon's setup checklist](../portal/settings.md#an-addons-setup-checklist), [Spaces](../portal/home.md#spaces), [0010 addon component groups and setup](../../docs/adr/0010-addon-component-groups-and-setup.md), [configuration](../../docs/extending/configuration.md) |
+| See an addon's setup checklist and open where each section is configured | admin | — | — | — | — | built | built | — | [An addon's setup checklist](../portal/settings.md#an-addons-setup-checklist), [Spaces](../portal/home.md#spaces), [0010 addon component groups and setup](../../docs/adr/0010-addon-component-groups-and-setup.md), [configuration](../../docs/extending/configuration.md) |
 | Add an addon's buttons to the apps' screens, as where a search found nothing | addon | built | built | built | built | built | — | — | [9.2.5](../chino/search.md#925-feature-by-feature), [9.8](../chino/search.md#98-states), [slots](../../docs/extending/slots.md) |
 | Use the commands services and addons declare, from the CLI | operator | — | — | — | — | — | built | — | [cli](../../docs/extending/cli.md), [Commands from a terminal](../portal/operations.md#commands-from-a-terminal) |
 | Tell one person something, shown in the bell of every app they use | addon | built | built | built | built | built | — | — | [chapter 15](../chino/notifications.md), [notices](../../docs/extending/notices.md) |
@@ -92,7 +92,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - Upgrade an addon's chart or change its values, planned before anything applies: secret inputs are write-only, never shown again; putting a plan back restores chart and values, not secret inputs
 - Remove an addon and what the platform made for it, keeping its secrets if wanted: a chart addon's parts and data go with it; an address addon's containers keep running; its notifications go too
 - See each addon's parts and their state, its version and whether a refresh waits: a chart addon's phase, plan and running chart too; the operator console groups addon parts apart from the platform's
-- See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for an address addon only
+- See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for address and chart addons
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
 - Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run an addon's; no check is run; platform services declare none
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link
@@ -113,7 +113,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `upgrade-addon` | — | — | `zaentrum-portal GET /api/portal/addon-charts/{name}`, `zaentrum-portal PATCH /api/portal/addon-charts/{name}`, `zaentrum-portal POST /api/portal/addon-charts/{name}/install` and 7 more | `values-path-length`, `addon-wait-timeout` |
 | `remove-addon` | — | — | `zaentrum-portal DELETE /api/portal/addons/{key}`, `zaentrum-portal DELETE /api/portal/addon-charts/{name}`, `addon remove` | — |
 | `see-addon-state` | — | — | `zaentrum-portal GET /api/portal/addons`, `zaentrum-portal GET /api/portal/addons/{key}`, `zaentrum-portal GET /api/portal/addon-charts/{name}` and 3 more | `parts-selector`, `operator-console-refresh` |
-| `check-addon-setup` | H.C17, H.C22 | build | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
+| `check-addon-setup` | H.C17, H.C22 | — | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
 | `add-slot-buttons` | 9.C7 | — | `zaentrum-portal GET /api/portal/slots/{slot}`, `chino-api GET /api/v1/extensions`, `zaentrum-portal POST /api/portal/addons` and 5 more | `slot-row`, `addon-role` |
 | `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
 | `notify-person` | — | — | `zaentrum-portal POST /api/portal/notices`, `zaentrum-portal POST /api/portal/me/notices` | `notification-title-length`, `notification-body-length`, `notification-post-rate`, `notification-retention`, `notifications-kept`, `addon-role` |
@@ -196,7 +196,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Have the platform verify itself, after each update or on request, and see its checks | admin | built | built | built | — |
 | Check an instance from outside: its certificate, routes, sign-in, image pulls, commands | operator | — | built | — | — |
 | Read a part's logs, credentials scrubbed, as they come or as a download | admin | built | built | — | — |
-| Watch the event bus: its topics, their consumers and the latest events | admin | built | partial | — | [The event bus from a terminal](../portal/operations.md#the-event-bus-from-a-terminal) |
+| Watch the event bus: its topics, their consumers and the latest events | admin | built | built | — | [The event bus from a terminal](../portal/operations.md#the-event-bus-from-a-terminal) |
 | Browse chosen tables of the platform's databases, read-only, secrets masked | admin | built | no | — | [The database page](../portal/operations.md#the-database-page) |
 | Download a support bundle for a bug report, credentials scrubbed | admin | built | built | — | — |
 | Set up a fresh platform through a first-run checklist, and mark it done | admin | built | built | — | [First run](../portal/settings.md#first-run), [What an admin sees](../portal/home.md#what-an-admin-sees), [self hosting](../../docs/self-hosting.md) |
@@ -208,7 +208,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | partial | no | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
+| Name the mail server the platform sends through, and test it | admin | partial | built | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | no | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
@@ -221,7 +221,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Have the platform verify itself, after each update or on request, and see its checks: the operator runs zae doctor --sign-in as a test account and records each check; a waiting request is joined, not doubled
 - Check an instance from outside: its certificate, routes, sign-in, image pulls, commands: each check ends in a fix line; --sign-in goes on as a person, read-only; --report writes one line of JSON
 - Read a part's logs, credentials scrubbed, as they come or as a download: a pod and a container, a filter, live or downloaded; zae merges a workload's pods and follows them
-- Watch the event bus: its topics, their consumers and the latest events: what passed since portal-api started, never a topic's history, scrubbed; zae lists events, no consumers, no live tail
+- Watch the event bus: its topics, their consumers and the latest events: what passed since portal-api started, never a topic's history, scrubbed; zae: events, --topics consumers, --follow new ones
 - Browse chosen tables of the platform's databases, read-only, secrets masked: 7 tables: the registry's apps, spaces and tiles, and the catalog's items, status, steps and playback assets, read from its database itself
 - Download a support bundle for a bug report, credentials scrubbed: logs, parts and operator state, the bus, the registry, settings; any section left out; the portal adds the browser's
 - Set up a fresh platform through a first-run checklist, and mark it done: metadata key, library and a scan, media pipeline, https for devices, people; shown to admins until marked done; settings reopens it
@@ -233,7 +233,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
-- Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends; no page sets it up or sends a test mail
+- Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
 - Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets and StorageMeasured; no page shows them
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
@@ -248,7 +248,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `verify-platform` | I.C10 | — | `zaentrum-portal POST /api/portal/operator/verify`, `zaentrum-portal GET /api/portal/operator`, `platform verify` and 2 more | `platform-wait-timeout`, `verification-switch`, `verification-account` |
 | `check-instance-outside` | — | — | `doctor` | — |
 | `read-logs` | — | — | `zaentrum-portal GET /api/portal/debug/pods`, `zaentrum-portal GET /api/portal/debug/logs`, `debug` and 1 more | `log-tail-lines`, `log-live-refresh` |
-| `watch-events` | R.C26 | build | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
+| `watch-events` | R.C26 | — | `zaentrum-portal GET /api/portal/debug/kafka/topology`, `zaentrum-portal GET /api/portal/debug/kafka/events`, `debug events` | `event-tail-size`, `event-live-refresh`, `event-payload-cap` |
 | `browse-database` | R.C27 | build, the rest later | `zaentrum-portal GET /api/portal/debug/db/tables`, `zaentrum-portal GET /api/portal/debug/db/rows` | `db-page-size`, `db-cell-length`, `db-query-timeout` |
 | `download-support-bundle` | — | — | `zaentrum-portal GET /api/portal/debug/support-bundle`, `debug bundle` | `bundle-timeout` |
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
