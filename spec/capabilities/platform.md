@@ -74,7 +74,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Mount further volumes for the library's folders: spec.storage.libraryVolumes mounts up to 8 further claims; one that cannot be mounted is named by the condition LibraryVolumes
 - See where the backups are, how old and how large the newest is, and each one's version: the backups page and zae portal backups list the sets on the claim with their version
 - Make a backup of the bundled databases now, without waiting for the schedule: asked on the backups page, with zae portal backups now or with the annotation zaentrum.io/backup-request, answered in status.backup.request
-- Back up the bundled databases before an update is applied: another version waits for a backup of the one that runs: stopped at 30 minutes and applied by 35 at the latest; not on the all-in-one image
+- Back up the bundled databases before an update is applied: another version waits for a backup of the one that runs: stopped at 30 minutes and applied by 35 at the latest; on the all-in-one image too
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
