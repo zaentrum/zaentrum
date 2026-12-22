@@ -1523,6 +1523,7 @@ repo:zaentrum-portal:zaentrum-portal,repo,zaentrum-portal,zaentrum-portal,active
 repo:zaentrum.github.io:zaentrum.github.io,repo,zaentrum.github.io,zaentrum.github.io,active,"The zaentrum site: the product page, and the docs built from zaentrum/zaentrum's docs/ folder",
 route:chino-api:DELETE /api/v1/admin/accounts/{sub}/data,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/data,,,internal/http/router.go:221
 route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/deleted,,,internal/http/router.go:224
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/gone,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/gone,,,internal/http/router.go:283
 route:chino-api:DELETE /api/v1/me,route,chino-api,DELETE /api/v1/me,,,internal/http/router.go:108
 route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:131
 route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:200

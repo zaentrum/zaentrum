@@ -121,9 +121,14 @@ backup, set up anew or replaced, accounts it no longer has under the same id
 are listed although their people live. Last activity is the latest time a row
 carries, and a watched mark carries the day it was set for. Where accounts are
 not deleted here, as with an outside identity provider, there is no count.
-Nothing is deleted in bulk. chino-api's route for an account's data takes the
-account deletion token, which chino-api and portal-api hold: no page or command
-deletes a listed account yet. The count is in no release yet.
+Deleting is a second step, for one account at a time; nothing is deleted in
+bulk. `DELETE /api/v1/admin/accounts/{sub}/gone`, with the same bearer, asks
+portal-api for the account again and deletes what chino-api keeps of it, its
+code among it, only where the answer is gone. An account that is there keeps
+its data, and so does one that can't be told of. No page offers either step.
+chino-api declares both as commands, `accounts gone` and `accounts gone
+delete`; `zae` has them once portal-api reads chino-api's descriptor, which it
+doesn't yet. Both steps are in no release yet.
 
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes
