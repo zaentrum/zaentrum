@@ -546,7 +546,8 @@ flowchart TD
    file lies in another library's folder is marked by neither library's scan. An
    original the library retired is never missing. An extra is marked missing only
    while the folder walked is there, and its file is asked by point 1 as a
-   title's is; one that is left as it is is not listed.
+   title's is; one that is left as it is is not listed. An emptied folder of
+   extras is no sign of a disk: the folder around it is asked.
 6. **With `v2`** a file found with the size and quick hash of a known original
    is handled as today: followed when it moved (listed as changed), passed
    over when it is a copy, or an original the library retired or replaced.
