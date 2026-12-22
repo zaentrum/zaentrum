@@ -2165,8 +2165,7 @@ descriptor's, and `zae` knows none of them.
   prints, and there are more where that row comes; the next page starts
   after the last row printed, and `--all` stops at a page that brings no row
   more. So a list without either takes, for its `size` input, one more than
-  its `max`: `zae catalog titles` names `max` 199, as `items` takes 200 at
-  most. The list paged is the `output`'s table, or among its `sections` the
+  its `max`. The list paged is the `output`'s table, or among its `sections` the
   last that is a table. `--all` makes the command's call again for each
   page, and only a read is made again: on a command whose call is no GET and
   no GraphQL query, or that asks before it runs, `--all` is usage, exit 2,

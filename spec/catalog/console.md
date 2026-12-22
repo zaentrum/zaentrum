@@ -996,12 +996,33 @@ first listed;
 `total`, the number of items the filters match; and `nextCursor`, none on the
 last page. `items` stays as it is.
 
+- **The search** is one text, not a list of words: an item matches where its
+  title, its sort title or its original title holds it whole. No character in
+  it is a wildcard, and the two lowercase sigmas of Greek are one.
+- **By title**, the order is ICU's root collation, whatever the database's
+  locale.
+- **A cursor** names the last row, not a place in the list: what is added or
+  removed between two pages neither repeats a row nor skips one. An item whose
+  sorted value changes between them, its title, its year or a size, can be
+  missing or come twice. A cursor of another form, of other filters or of
+  another order is refused with the code `BAD_CURSOR`.
+- **No match** is had by a season, an album, a track or an episode of no
+  series, and `match` picks none of them.
+- **`first`** below 1 or above 200 is 50.
+
 `GET /api/manage/titles.csv` takes the same filters and the same order as
 query parameters and answers every item they match, in that order, as CSV in
 UTF-8 with a header row: `title`, `type`, `year`, `library`, `match`,
 `has_original`, `original_bytes`, `package_bytes`, `packaged`, `status`,
 `added`, `id`. It names the file after when it was made, in UTC,
 `titles-2026-11-15T1343Z.csv`, as `compliance.csv` names its own.
+
+A fact an item doesn't have is empty; `match` and `status` are the stored
+codes, `has_original` and `packaged` are `true` or `false`, and `added` is RFC
+3339 in UTC. A text a spreadsheet would take for a formula, one that begins
+with `=`, its full-width form, `+`, `-`, `@`, a tab, a carriage return or a
+line feed, has a `'` before it. A parameter the route does not know is
+refused, so that a filter named wrongly never answers every item.
 
 ### A title's fields
 
