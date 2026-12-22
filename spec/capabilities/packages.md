@@ -205,15 +205,15 @@ flowchart LR
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 1 | 20 | 5 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 5 | 14 | 0 |
-| 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 16 | 0 | 0 |
+| 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 12 | 12 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 9 | 15 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
-| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 13 | 0 | 0 |
+| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 11 | 2 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
-| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 17 | 4 | 0 |
+| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 16 | 5 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -745,9 +745,9 @@ A phone and a TV on the home network reach the platform and sign in with no name
 | [3.C15](../chino/start.md#37-changes) | Android TV: servers found on the network | Android TV | approved |
 | [N.C1](../platform/home.md#changes) | An address as the platform's host | Operator | approved |
 | [N.C2](../platform/home.md#changes) | A sign-in over plain http is refused from outside, in the platform's words | Operator | approved |
-| [N.C3](../platform/home.md#changes) | chino on the web on plain http | Web | approved |
-| [N.C4](../platform/home.md#changes) | The portal on plain http | Portal | approved |
-| [N.C5](../platform/home.md#changes) | The catalog consoles on plain http | Catalog console | approved |
+| [N.C3](../platform/home.md#changes) | chino on the web on plain http | Web | built |
+| [N.C4](../platform/home.md#changes) | The portal on plain http | Portal | built |
+| [N.C5](../platform/home.md#changes) | The catalog consoles on plain http | Catalog console | built |
 | [N.C6](../platform/home.md#changes) | The platform's origin with its scheme, and the devices step | Server, Portal, CLI | approved |
 | [N.C7](../platform/home.md#changes) | The phone app on Android reaches a home address | Phone app | approved |
 | [N.C8](../platform/home.md#changes) | The phone app on iOS reaches a home address | Phone app | approved |
@@ -797,7 +797,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [H.C19](../portal/home.md#changes) | Tiles for mail, alerts, backups and storage | Server | approved |
 | [R.C1](../portal/operations.md#changes) | Mail settings in the platform's resource | Operator | built |
 | [R.C2](../portal/operations.md#changes) | portal-api sends mail | Server | built |
-| [R.C3](../portal/operations.md#changes) | The mail page | Portal | approved |
+| [R.C3](../portal/operations.md#changes) | The mail page | Portal | built |
 | [R.C4](../portal/operations.md#changes) | An address, and the invite by mail | Server, Portal | approved |
 | [R.C5](../portal/operations.md#changes) | “Forgot password?” only where mail is ready | Operator | built |
 | [R.C6](../portal/operations.md#changes) | The status says since when, and until when | Operator | built |
@@ -808,10 +808,10 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C11](../portal/operations.md#changes) | A backup on request | Operator | built |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
-| [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | approved |
+| [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | built |
 | [R.C15](../portal/operations.md#changes) | The backups page | Portal | approved |
 | [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | approved |
-| [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | approved |
+| [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | built |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
 | [R.C22](../portal/operations.md#changes) | The documentation of running the platform | Docs | approved |
 | [R.C26](../portal/operations.md#changes) | The event bus's consumers and its live tail from the CLI | CLI | built |
@@ -834,8 +834,8 @@ Several libraries with their folders, scans that run by themselves, collections 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C1](../catalog/library.md#changes) | Libraries in the catalog | Server | approved |
-| [L.C2](../catalog/library.md#changes) | A library's kind says what a file is | Server | approved |
+| [L.C1](../catalog/library.md#changes) | Libraries in the catalog | Server | built |
+| [L.C2](../catalog/library.md#changes) | A library's kind says what a file is | Server | built |
 | [L.C3](../catalog/library.md#changes) | Operations on libraries | Server | approved |
 | [L.C4](../catalog/library.md#changes) | Further volumes | Operator, Server | approved |
 | [L.C5](../catalog/library.md#changes) | Folders of a library | Server | approved |
@@ -917,7 +917,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [P.C2](../portal/people.md#changes) | A person's rights through portal-api | Server | approved |
 | [P.C3](../portal/people.md#changes) | The people worklist and the person's page | Portal | approved |
 | [P.C4](../portal/people.md#changes) | chino-api reads the rights and says them | Server | built |
-| [P.C5](../portal/people.md#changes) | A person sees their libraries only | Server | approved |
+| [P.C5](../portal/people.md#changes) | A person sees their libraries only | Server | built |
 | [P.C6](../portal/people.md#changes) | The highest quality | Server | approved |
 | [P.C7](../portal/people.md#changes) | Play sessions | Server | approved |
 | [P.C8](../portal/people.md#changes) | Streams at once | Server | approved |

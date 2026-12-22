@@ -127,9 +127,9 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `addon-chart`: A fetched archive that does not match the digest is refused
 - `addon-values`: Applied in order: chart defaults, generated, values, valuesFrom, then the operator's zaentrum block
 - `addon-plan-only`: The portal and zae add an addon suspended, show status.plan, then apply it
-- `mail-server`: portal-api and bundled identity send through it. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
-- `mail-sender`: A server without a sender is refused. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
-- `alert-mail-to`: Beside every admin's address; read from R.C8 on. An admin's PUT /api/portal/mail writes it (DELETE removes it); no page calls it before R.C3
+- `mail-server`: portal-api and bundled identity send through it. An admin's PUT /api/portal/mail writes it (DELETE removes it)
+- `mail-sender`: A server without a sender is refused. An admin's PUT /api/portal/mail writes it (DELETE removes it)
+- `alert-mail-to`: Beside every admin's address; read from R.C8 on. An admin's PUT /api/portal/mail writes it (DELETE removes it)
 - `alert-thresholds`: The resource holds no defaults; one left out means its default
 - `alert-mail-switch`: Read from change R.C8 on: nothing is mailed before it
 <!-- end: choices-portal -->

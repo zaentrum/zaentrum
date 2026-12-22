@@ -30,7 +30,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Reset a forgotten password by oneself | person | partial | partial | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Sign in with a second factor | person | no | no | — | — | no | — | [First run](../../docs/self-hosting.md#first-run), [portal people](../portal/people.md) |
 | Lock an account on a shared device behind a code | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
-| Refuse a server over plain http unless its address is a home address | system | no | partial | partial | no | no | no | [platform home](../platform/home.md) |
+| Refuse a server over plain http unless its address is a home address | system | built | partial | partial | no | built | built | [platform home](../platform/home.md) |
 | Sign in on a page in one's own language | person | no | no | no | no | — | — | [platform home](../platform/home.md) |
 
 - Connect to a server by its address: checks it is chino and its sign-in answers, on a TV also sign-in by code; the web comes from its own server
@@ -51,7 +51,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the security tab and the one sign-in entry are not built
 - Sign in with a second factor: no app or console offers or links to it; bundled identity's account page under /auth/realms lets one add an authenticator app, by default
 - Lock an account on a shared device behind a code: the server keeps codes (P.C13); in the apps switching accounts asks for nothing, so a rating cap ends at the chooser
-- Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; none knows a home address
+- Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; the phone and TV apps know no home address
 - Sign in on a page in one's own language: the sign-in pages are in English whatever the device or the app says
 
 | Key | Changes | Next | Served by | Settings |

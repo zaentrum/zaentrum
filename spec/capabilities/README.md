@@ -158,18 +158,18 @@ capability, the face that has it and the face that lacks it.
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 86 | 20 | 38 | 181 | 1 |
+| Web | 87 | 20 | 37 | 181 | 1 |
 | Phone | 76 | 42 | 38 | 169 | 1 |
 | Android TV | 81 | 24 | 36 | 184 | 1 |
 | Samsung TV | 46 | 29 | 65 | 185 | 1 |
-| Portal | 40 | 18 | 38 | 230 | 0 |
-| Catalog console | 14 | 12 | 28 | 272 | 0 |
+| Portal | 42 | 17 | 37 | 230 | 0 |
+| Catalog console | 15 | 12 | 27 | 272 | 0 |
 | CLI | 27 | 3 | 76 | 220 | 0 |
 | Resource | 33 | 4 | 9 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 548 | 509 | 39 | 48 | 411 | 86 | 0 |
+| 548 | 509 | 39 | 48 | 402 | 95 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

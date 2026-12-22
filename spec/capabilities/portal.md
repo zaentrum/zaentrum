@@ -158,7 +158,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Change a person's name or role, or switch their account off and on: the last enabled admin stays one; nobody changes their own role or switches themselves off; an identity provider admin is changed there
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
 - Delete a person's account, with their data in the apps: their app data first, then the account, its invites and notifications; without the deletion token the app data stays
-- Say what each person may do: which libraries, downloads and the highest quality: a person has a role and a rating cap, nothing finer
+- Say what each person may do: which libraries, downloads and the highest quality: a person has a role, a rating cap and the libraries their token names; no page or command sets the libraries
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
 - Send a person a mail: an invite, a reset link, a notice: the identity provider sends the reset link, portal-api an invite to an address; no page sets an address or sends the invite
 - Give a person an e-mail address, for their invite and a forgotten password: portal-api takes an address on add and change; the people page has no field for it
@@ -208,7 +208,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
-| Name the mail server the platform sends through, and test it | admin | partial | built | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
+| Name the mail server the platform sends through, and test it | admin | built | built | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
 | See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | no | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
@@ -228,12 +228,12 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
 - Report each service's liveness, readiness and metrics, and the API's description: for probes and for what collects the metrics; portal-api's own /healthz and /actuator/health/* are not in the inventory
 - Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the five alerts and mails them to the admins (R.C8); the bell and the page come with R.C9
-- See how much room the library, its packages and the databases take, and what is free: status.storage holds each claim's size and free space and the bundled databases' sizes; what the library takes and the page come with R.C21
+- See how much room the library, its packages and the databases take, and what is free: status.storage holds claim and database sizes; the catalog adds up what the library takes; the page comes with R.C21
 - Choose the first administrator's name and password in the browser: the first sign-in is admin, with a one-time password read from a secret of the cluster
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
-- Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends
+- Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends, and declares zae portal mail, set, test and remove
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
 - Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets and StorageMeasured; no page shows them
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
