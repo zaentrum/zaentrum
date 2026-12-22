@@ -166,12 +166,15 @@ flowchart LR
   p_descriptor_v2 --> p_automation_runner
   p_app_addons --> p_automation_runner
   p_admin_commands --> p_automation_runner
+  p_step_facts --> p_automation_runner
+  p_decision_points --> p_automation_runner
   p_automation_runner --> p_automation_pages
   p_running --> p_automation_pages
   p_automation_pages --> p_automation_models
   p_automation_pages --> p_automation_commands
   p_automation_commands --> p_free_space_floor
   p_running_commands --> p_free_space_floor
+  p_decision_points --> p_free_space_floor
   p_automation_runner --> p_bug_report_fact
 ```
 <!-- end: order -->
@@ -218,16 +221,16 @@ flowchart LR
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
 | 39 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 40 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 7 | 7 | 0 | 0 | 0 |
+| 40 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
 | 41 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 42 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
 | 43 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 44 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 45 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 7 | 0 | 0 | 0 |
+| 45 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal, The pipeline's facts and triggers, The pipeline's decision points | 7 | 7 | 0 | 0 | 0 |
 | 46 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
 | 47 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
 | 48 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
-| 49 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal | 1 | 1 | 0 | 0 | 0 |
+| 49 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, The pipeline's decision points | 2 | 2 | 0 | 0 | 0 |
 | 50 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
@@ -1006,14 +1009,13 @@ What an admin sets of the pipeline's steps in one place, with versions: no resta
 
 ## The pipeline's decision points
 
-After enrichment, before the first encode and after a step failed for good, an installed automation can decide; with none, each point does what the code does today. The free-space floor on the first encode is one use of it (ADR-0027). After: [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+After enrichment, before the first encode and after a step failed for good, an installed automation can decide; with none, each point does what the code does today (ADR-0027). After: [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [S.C10](../catalog/pipeline.md#changes) | Decision points | Server, Docs | proposed |
 | [S.C11](../catalog/pipeline.md#changes) | The point after enrichment | Server | proposed |
 | [S.C12](../catalog/pipeline.md#changes) | The point before the first encode | Server | proposed |
-| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
 | [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
 | [S.C15](../catalog/pipeline.md#changes) | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | proposed |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
@@ -1071,7 +1073,7 @@ A row an addon adds on home, and an addon's suggestions from what a person watch
 
 ## Automations: the runner, its scripts and its switch
 
-The manifest and its approval, an identity for each automation, the key of a command and whether it is open to automations, the runner with its log, decisions given to an automation, script steps, and the switch in the platform's resource (ADR-0027). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2), [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web), [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal).
+The manifest and its approval, an identity for each automation, the key of a command and whether it is open to automations, the runner with its log, decisions given to an automation, script steps, and the switch in the platform's resource (ADR-0027). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2), [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web), [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers), [The pipeline's decision points](#the-pipelines-decision-points).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1112,11 +1114,12 @@ portal-api declares what the automations' pages do as commands of zae (ADR-0025,
 
 ## The free-space floor
 
-The first automation the platform ships: it pauses what fills the library below a mark an admin sets and resumes it above a second one (ADR-0027). After: [Automations, also from a terminal](#automations-also-from-a-terminal), [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal).
+The first automation the platform ships: it pauses what fills the library below a mark an admin sets, the first encode of a new title too, and resumes it above a second one (ADR-0027). After: [Automations, also from a terminal](#automations-also-from-a-terminal), [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal), [The pipeline's decision points](#the-pipelines-decision-points).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C42](../portal/operations.md#changes) | The free-space floor | Server, Portal | proposed |
+| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
 
 ## A viewer's bug report is a fact
 
