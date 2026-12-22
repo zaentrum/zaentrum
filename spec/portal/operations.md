@@ -2543,15 +2543,15 @@ Figure 6: a campaign that waits for a batch.
 Figure 7 is a run that failed, with a step that asked a model and a script
 opened.
 
-![Figure 7: a failed run on a computer, at 1280 × 960](./img/automation-run-failed-computer.png)
+![Figure 7: a failed run on a computer, at 1280 × 1100](./img/automation-run-failed-computer.png)
 
 Figure 7: a run that failed at a script.
 
 1. **reason**, one of the list in section The run log.
-2. A step that asked a model: the adapter, the model and its version, the
+2. The step that failed, with the script's own message under **details**.
+3. **try** opens the script with this run's input.
+4. A step that asked a model: the adapter, the model and its version, the
    question and the answer, each as the log keeps it.
-3. The step that failed, with the script's own message under **details**.
-4. **try** opens the script with this run's input.
 
 ![Figure 8: a run's page on a phone, loading, before its first step and failed to load](./img/automation-run-phones.png)
 
