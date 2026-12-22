@@ -69,8 +69,8 @@ columns name, username, role, limits, status and invite; under a name stands
 the address, where the account has one. On a phone each person is a card with
 the same facts. A row opens the person's page: **new invite link**, **switch
 off** or **switch on**, **delete**, and the tabs account (name, username,
-email, role), rights (rating cap and highest quality; no field yet for
-libraries, downloads or streams) and security (password, with **new invite
+email, role), rights (libraries, rating cap and highest quality; no field yet
+for downloads or streams) and security (password, with **new invite
 link**). **add person** is a dialog with Name, Username, email, Role and Rating
 cap. Switching off, deleting and a new invite link ask first; a save and
 switching on do not. This page is in no release yet: v0.6.9 has one table with
@@ -114,8 +114,8 @@ test account is not listed.
 With an outside identity provider (`identity.mode: external`) the page has no
 list. It says “People sign in with your identity provider. Add them, change
 them and give them their roles there.”, with **open identity provider** and
-the claims to map for a rating cap and a highest quality, and portal-api
-refuses every change.
+the claims to map for libraries, a rating cap and a highest quality, and
+portal-api refuses every change.
 
 ### Invites, and a forgotten password
 
@@ -319,15 +319,28 @@ portal-api offers the page what it offers today, and more:
 |---|---|
 | `GET /api/portal/people` | each person also carries `libraries`, `downloads`, `maxHeight` and `maxStreams`, beside `maxRating`; and the answer carries `libraries`, the catalog's libraries with id, name and kind, which portal-api asks of the catalog with the admin's own sign-in: an empty list while the catalog has none |
 | `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, `secondFactor` (`set`, `kinds`) and `password` (`set`) |
-| `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null); and `ifRole` (`admin` or `user`), the role the change was decided for: where the person has another by then, nothing is written and the answer is 409 `role_changed`, “The role of {name} has changed. Nothing was saved.” |
+| `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null); and `ifRole` (`admin` or `user`), the role the change was decided for: where the person has another by then, nothing is written and the answer is 409 `role_changed`, “The role of {name} has changed. Nothing was saved.”; and `ifLibraries` (a list of library ids, or null for every library), the list a change of libraries was made over: where the person has another by then, nothing is written and the answer is 409 `libraries_changed`, “The libraries of {name} have changed. Nothing was saved.” |
 | `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); 200 with `id` and `cleared`, false where no code was set and nothing was changed; with an outside identity provider too, `{id}` then the account's subject |
 | `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 200 with `id`, `removed`, false where there was none, and `kinds`, those that went; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
 A right on an admin is refused with 400, as a cap is today: a right is for a
 user. Choosing the role admin in the form empties the rights. A library id
-the catalog does not name is refused with 400. After each write portal-api
-reads the values back, as it does for the cap, and refuses with 502 when the
-identity provider did not keep one.
+the catalog does not name is refused with 400, unless the account holds it:
+what an account holds stays through a change, and whether it holds it is
+judged at the write. After each write portal-api reads the values back, as it
+does for the cap, and refuses with 502 when the identity provider did not keep
+one.
+
+**Libraries** on the rights tab lists the catalog's libraries by name, any
+number of them chosen. It is shown where the catalog has more than one
+library, and where the account holds a list. None chosen is every library, so
+taking the last one off gives every library, and each one added later. An id
+the account holds and the catalog does not name is shown as the id, under “not
+in the catalog”: a save keeps it, and it can be taken off. While the catalog
+does not answer, the field shows what the account holds and can't be changed,
+over “the catalog did not answer” and **try again**. portal-api can write no
+list then, so the page saves the rest of the form; every library needs no
+catalog and, chosen before, is saved.
 
 The page sends `ifRole` with a change of the role, and wherever it removes a
 limit the admin did not type. On `role_changed` it reads the person anew,
@@ -336,6 +349,15 @@ from before the other change. While another save of the person is under way it
 removes no limit that was not typed. `zae portal people set` sends the role it
 showed as `ifRole`, so a change of only the name is refused too when the role
 has changed meanwhile.
+
+The page sends `ifLibraries`, the list it showed, with every change of
+`libraries`, so that a page older than a narrowing gives nothing back.
+portal-api compares it with the account's list as a set, at the write. On
+`libraries_changed` the page reads the person anew, shows the sentence and
+lets the libraries typed go. It lets them go too after any other save, taken
+or refused, that finds the account's list changed. A change without
+`ifLibraries` has no such condition: `zae portal people set` sends the whole
+list that is typed.
 
 ## Rights
 
@@ -368,6 +390,9 @@ flowchart LR
 - **An admin has none.** portal-api writes no right on an account with the
   admin role. A service enforces whatever a token carries, so with an outside
   identity provider an admin's token may carry one.
+- **Nothing of an addon for a limited person.** A person limited to libraries,
+  or with a rating cap, gets nothing of an addon
+  ([Addons](../chino/addons.md#1945-who-is-answered-what)).
 - **A claim gone wrong shows less, never more**, as the cap does today. A
   `libraries` that is no list of strings lets no library through; a
   `max_rating` that is no whole number caps at 0; a `downloads` that is
@@ -498,6 +523,9 @@ gives an access token; with an outside one, the lifetime it gives.
 - A pass made before the change still shows pictures and subtitles under the
   old rights until it runs out, 6 hours at most; once play sessions are
   required (P.C12) it plays nothing.
+- A stream pass, a play session, a download session and a cast session made
+  before the change keep the old libraries until they run out, 6 hours at
+  most.
 - The rights tab says how long, from the lifetime of the admin's own access
   token, rounded up to whole minutes.
 
@@ -940,7 +968,7 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | P.C1 | The rights as values on the account and claims in the token | Operator, Docs | the realm's user profile declares one attribute of the platform's, `max_rating`, and the realm's job keeps one mapper for it, `max-rating`, on five clients; the prerequisites name one claim for an outside identity provider | the section On the account and in the token: the attributes `libraries`, `downloads`, `max_height` and `max_streams` declared for admins alone, and their mappers on the same five clients, kept by the realm's job before the audience, in new realms and at the next upgrade of an old one; the prerequisites name the five claims and their types; the realm's job also puts the time of the sign-in, `auth_time`, into the tokens of the five clients (the client scope `basic`, which the imported realm lacks, or a mapper of the session's own), as a fresh sign-in in place of an account's code needs it (P.C13) | built |
-| P.C2 | A person's rights through portal-api | Server | portal-api reads and writes a name, a role, a switch and `maxRating`; there is no route for one person | portal-api, the section The person's page: `libraries`, `downloads`, `maxHeight` and `maxStreams` in the list and in `PATCH`; `GET /api/portal/people/{id}`; a right on an admin refused with 400; a library id the catalog does not name refused with 400; every value read back after it is written | approved |
+| P.C2 | A person's rights through portal-api | Server | portal-api reads and writes a name, a role, a switch and `maxRating`; there is no route for one person | portal-api, the section The person's page: `libraries`, `downloads`, `maxHeight` and `maxStreams` in the list and in `PATCH`; `GET /api/portal/people/{id}`; a right on an admin refused with 400; a library id the catalog does not name refused with 400 unless the account holds it (amended on 22 December 2026); every value read back after it is written | approved |
 | P.C3 | The people worklist and the person's page | Portal | one page: a table with four icon buttons in each row, and a dialog with Name, Username, Role and Rating Cap; no page for one person, no search, no filter; labels in capitals, “Add Person”, “Rating Cap” | the section The person's page: the views people and watching now in the console's own navigation; people a worklist with a filter bar and the columns name, username, role, limits, status and invite; a row opens the person's page, a detail page with the tabs account, rights and security, the actions new invite link, switch off or on and delete; the forms of account and rights with the design system's footer, save changes always to press, unsaved changes and cancel, a save asking nothing and a toast after it; a question only before new invite link, switch off and delete; the words of the section Words, labels in lowercase; with an outside identity provider the claims to map (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
 | P.C4 | chino-api reads the rights and says them | Server | chino-api reads `max_rating` from a bearer and nothing else of a person's; `GET /api/v1/me` answers the account's id alone; the stream pass carries the id and the cap | chino-api, the section What chino-api does with them: the five claims read from every bearer, a claim gone wrong counted as the strictest value; `GET /api/v1/me` with `name`, `rights` and `lock`; the stream pass with a mark for the libraries, the height and the cap, the cap's last; the mark of a play session comes with P.C8 | built |
 | P.C5 | A person sees their libraries only | Server | the catalog keeps one set of titles, and nothing holds a person to a part of it | once the catalog keeps libraries ([the library](../catalog/library.md), L.C1): katalog-api, katalog-manager and chino-api hold a person to the list in their token, as the section What chino-api does with them sets out: the claim `libraries`, the parameter `libraries` on every catalog request and on `GET /api/v1/visible`, the stream pass's list, a title of another library answered as one that is not there, in every list, count and route that is held to the rating cap today | built |
@@ -978,8 +1006,10 @@ and [loading and progress](https://nalet.github.io/design-system/patterns/loadin
 | The person's page: the admin's own account | Role, **switch off** and **delete** are off, each with the reason it gives today |
 | The person's page: an account that administers the identity provider | the forms are shown and off, under the information banner “This account administers the identity provider itself. Change it in the identity provider's admin console.” |
 | The rights tab: an admin | the five fields are off, under the information banner “An admin has no limits. Make this account a user to set some.” |
-| The rights tab: one library, or none yet | Libraries is not shown |
-| A change the server refused | the form stays as it was typed, under the error banner with portal-api's sentence |
+| The rights tab: one library, or none yet | Libraries is not shown, unless the account holds a list |
+| The rights tab: an id the catalog does not name | the id as a choice of Libraries, and under the field “not in the catalog” with the id |
+| The rights tab: the catalog did not answer | Libraries shows what the account holds and can't be changed, over “the catalog did not answer” and **try again**; the rest of the form saves, and so does every library chosen before the catalog stopped answering; a list chosen before then stays typed, over “not saved: the catalog did not answer” |
+| A change the server refused | the form stays as it was typed, under the error banner with portal-api's sentence; libraries typed over a list that has changed meanwhile are let go, and the field shows what the account holds |
 | The security tab: chino-api did not answer | the status of account lock is “unknown”, with **try again**; the rest of the tab shows |
 | The security tab: the person can't be read | “couldn't load security” with why and **try again**; the status of password is “unknown”, and **new invite link** is there |
 | The security tab: an outside identity provider | the tab does not exist: there is no person's page |
@@ -1010,7 +1040,8 @@ What the servers answer, and what each answer means to a client:
 | 403 `session_needed` | chino-api, a play request | the person's streams are limited or their downloads switched off, and the request carries no session's pass |
 | 400 | portal-api, a person | a value it does not take, in a sentence for the admin |
 | 409 | portal-api, a person | a change the rules do not allow, in a sentence for the admin |
-| 502 | portal-api, a person | the identity provider did not keep a value, or did not answer |
+| 409 `libraries_changed` | portal-api, a person | the account's list is not the one the change was made over: nothing is written |
+| 502 | portal-api, a person | the identity provider did not keep a value, or did not answer; for a change that names libraries, the catalog did not answer |
 
 ## Words
 
@@ -1029,7 +1060,7 @@ stand for any.
 | people: an outside identity provider | “People sign in with your identity provider. Add them, change them and give them their roles there.” · “open identity provider” · “What a person may do travels in their token. To limit a person, map these claims in your identity provider:” · “libraries, a list of library ids” · “max_rating, an age” · “downloads, false to switch them off” · “max_height, 480, 720, 1080 or 2160” · “max_streams, a whole number” |
 | add person | “add person” · “Name” · “Username” · “What they sign in with, in every app: letters a to z, digits, and . _ - between them. It cannot change later.” · “Role” · “user: watches” · “admin: runs the server and its people” · “Rating cap” · “An age from 0 to 21. Titles rated above it are hidden, in every app. Empty: no cap.” · the buttons “add person” · “cancel” |
 | The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “cancel” · “save changes” · “unsaved changes” |
-| The rights tab | “Libraries” · “every library” · “None chosen: every library, and each one added later.” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
+| The rights tab | “Libraries” · “every library” · a library's name, or “2 chosen” · “None chosen: every library, and each one added later.” · “not in the catalog” · “the catalog did not answer” · “not saved: the catalog did not answer” · “try again” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
 | The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
 | `zae portal people set`'s question | each value given, as `zae` lists a declared command's inputs, under its name; then “now” and the person's fields: “name”, “role”, “rating cap” (“none”, “up to 12”), “status” (“enabled”, “disabled”), and once P.C2 is built “libraries” (“every library”, “1 library”, “2 libraries”), “downloads” (“on”, “no downloads”), “highest quality” (“no limit”, “High (1080p)”) and “streams at once” (“no limit”, “1 stream”, “2 streams”) · “go on? [y/N]” (amended on 22 December 2026, the owner) |
 | `zae portal people add` and `people invite`, after the question | “invite link for {username}:” and the link · “Send {username} this link. With it they choose their own password, then sign in on any app with their username.” · “Works once, until {date}. It is shown only now; a new one replaces it.” · with `--send`, by `mail`, the sentences of the link's dialog in [Running the platform](./operations.md#words-of-the-people-page-and-the-sign-in-page), {address} the address given, or for `people invite` the `email` its route answers, {name} the username (amended on 22 December 2026, the owner) |
@@ -1045,4 +1076,5 @@ stand for any.
 | The states | for a screen reader “Loading the people” · “no people match” · “Change the search or the filters.” · “couldn't load the people” · “this person isn't here anymore” · “This account administers the identity provider itself. Change it in the identity provider's admin console.” · “An admin has no limits. Make this account a user to set some.” · “The person is added, but no invite link could be made: use new invite link.” · “try again” · “details” · “back” · the reasons a page couldn't load, as [the home page](./home.md#states) has them |
 | The portal's user menu | “sign-in and security” |
 | portal-api, refusing a value | “An admin has no limits: a limit is for a user.” · “The catalog has no library with that id.” · “The highest quality is 480, 720, 1080 or 2160, or none.” · “Streams at once is a whole number from 1 to 10, or none.” |
+| portal-api, when the libraries moved or are not known | “The libraries of {name} have changed. Nothing was saved.” · “The catalog did not say which libraries it has, so nothing was changed. Try again in a moment.” |
 | portal-api, when a value was not kept | “The identity provider did not keep the change: the realm does not declare that right yet. The realm's job declares it; then try again.” |
