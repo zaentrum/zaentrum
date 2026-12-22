@@ -328,8 +328,8 @@ that one call, and names this and nothing else:
 | `role` | `user` or `admin` |
 | `iat`, `exp` | when it was made, and 60 seconds later |
 
-No name, no email address, no rating cap. Check four things, and refuse the
-call, `401`, where one fails:
+No name, no email address, no rating cap, no libraries. Check four things, and
+refuse the call, `401`, where one fails:
 
 1. **The signature**, ES256 alone, against the JWK Set your platform's
    portal-api answers at `GET /api/portal/pass/keys`, without a sign-in: in

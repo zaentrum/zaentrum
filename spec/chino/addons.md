@@ -346,7 +346,7 @@ token never reaches the addon on these routes.
   it, followed by `/api/portal`; `aud`, the addon's key; `sub`, the person's
   subject, as their sign-in has it; `role`, `user` or `admin`; `iat` and
   `exp`, 60 seconds apart. Nothing else: no name, no email address, no rating
-  cap.
+  cap, no libraries.
 - **The key.** The operator makes the key at install and keeps it in a Secret
   of the platform, which every replica of portal-api reads.
   `GET /api/portal/pass/keys` answers the public half as a JWK Set, without a
