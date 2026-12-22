@@ -320,8 +320,11 @@ identity provider did not keep one.
 
 The page sends `ifRole` with a change of the role, and wherever it removes a
 limit the admin did not type. On `role_changed` it reads the person anew,
-keeps what was typed and shows the sentence. While another save of the person
-is under way it removes no limit that was not typed.
+keeps what was typed and shows the sentence, but drops a role choice left over
+from before the other change. While another save of the person is under way it
+removes no limit that was not typed. `zae portal people set` sends the role it
+showed as `ifRole`, so a change of only the name is refused too when the role
+has changed meanwhile.
 
 ## Rights
 
