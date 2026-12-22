@@ -42,11 +42,11 @@ What the home page shows and where: the registry admins edit. Specified in [port
 
 | Capability | Who | Portal | CLI | Spec |
 |---|---|---|---|---|
-| Register an app, change it, switch it off, or delete it with its tiles | admin | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
-| Add, rename, reorder or delete a space of the home page | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
-| Place a tile for an app in a space, with its words, icon, order and how it opens | admin | built | no | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
-| Show a space or a tile only to the people who hold given roles | admin | built | no | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces), [From a terminal](../portal/home.md#from-a-terminal) |
-| Edit the buttons addons add to the apps' screens, or add one by hand | admin | built | no | [slots](../../docs/extending/slots.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Register an app, change it, switch it off, or delete it with its tiles | admin | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Add, rename, reorder or delete a space of the home page | admin | built | built | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Place a tile for an app in a space, with its words, icon, order and how it opens | admin | built | built | [Spaces](../portal/home.md#spaces), [portal settings](../portal/settings.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Show a space or a tile only to the people who hold given roles | admin | built | built | [As deployed](../portal/home.md#as-deployed), [Spaces](../portal/home.md#spaces), [From a terminal](../portal/home.md#from-a-terminal) |
+| Edit the buttons addons add to the apps' screens, or add one by hand | admin | built | built | [slots](../../docs/extending/slots.md), [From a terminal](../portal/home.md#from-a-terminal) |
 
 - Register an app, change it, switch it off, or delete it with its tiles: a core app (chino) can be switched off, never deleted; a proxy address makes an app open inside the portal
 - Add, rename, reorder or delete a space of the home page: a deleted space takes its tiles; apps and manage are core, never deleted; any number of spaces, any name (H.C12: five)
@@ -56,11 +56,11 @@ What the home page shows and where: the registry admins edit. Specified in [port
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `register-app` | H.C20 | build | `zaentrum-portal GET /api/portal/apps`, `zaentrum-portal POST /api/portal/apps`, `zaentrum-portal PATCH /api/portal/apps/{key}` and 1 more | `app-entry`, `registry-seed` |
-| `arrange-spaces` | H.C4, H.C12, H.C20 | build | `zaentrum-portal GET /api/portal/spaces`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 1 more | `space-entry`, `registry-seed` |
-| `place-tiles` | H.C7, H.C9, H.C10, H.C20 | build | `zaentrum-portal GET /api/portal/tiles`, `zaentrum-portal POST /api/portal/tiles`, `zaentrum-portal PATCH /api/portal/tiles/{key}` and 1 more | `tile-entry`, `registry-seed` |
-| `limit-tile-audience` | H.C20 | build | `zaentrum-portal GET /api/portal/launchpad`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 2 more | `space-entry`, `tile-entry` |
-| `edit-slot-rows` | H.C20 | build | `zaentrum-portal GET /api/portal/extensions`, `zaentrum-portal POST /api/portal/extensions`, `zaentrum-portal PATCH /api/portal/extensions/{key}` and 1 more | `slot-row` |
+| `register-app` | H.C20 | — | `zaentrum-portal GET /api/portal/apps`, `zaentrum-portal POST /api/portal/apps`, `zaentrum-portal PATCH /api/portal/apps/{key}` and 1 more | `app-entry`, `registry-seed` |
+| `arrange-spaces` | H.C4, H.C12, H.C20 | — | `zaentrum-portal GET /api/portal/spaces`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 1 more | `space-entry`, `registry-seed` |
+| `place-tiles` | H.C7, H.C9, H.C10, H.C20 | — | `zaentrum-portal GET /api/portal/tiles`, `zaentrum-portal POST /api/portal/tiles`, `zaentrum-portal PATCH /api/portal/tiles/{key}` and 1 more | `tile-entry`, `registry-seed` |
+| `limit-tile-audience` | H.C20 | — | `zaentrum-portal GET /api/portal/launchpad`, `zaentrum-portal POST /api/portal/spaces`, `zaentrum-portal PATCH /api/portal/spaces/{key}` and 2 more | `space-entry`, `tile-entry` |
+| `edit-slot-rows` | H.C20 | — | `zaentrum-portal GET /api/portal/extensions`, `zaentrum-portal POST /api/portal/extensions`, `zaentrum-portal PATCH /api/portal/extensions/{key}` and 1 more | `slot-row` |
 
 ## Addons
 
@@ -77,7 +77,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | Add an addon's buttons to the apps' screens, as where a search found nothing | addon | built | built | built | built | built | — | — | [9.2.5](../chino/search.md#925-feature-by-feature), [9.8](../chino/search.md#98-states), [slots](../../docs/extending/slots.md) |
 | Use the commands services and addons declare, from the CLI | operator | — | — | — | — | — | built | — | [cli](../../docs/extending/cli.md), [Commands from a terminal](../portal/operations.md#commands-from-a-terminal) |
 | Tell one person something, shown in the bell of every app they use | addon | built | built | built | built | built | — | — | [chapter 15](../chino/notifications.md), [notices](../../docs/extending/notices.md) |
-| Count each addon's notifications, read and unread, never what they say | admin | — | — | — | — | partial | no | — | [notices](../../docs/extending/notices.md), [From a terminal](../portal/home.md#from-a-terminal) |
+| Count each addon's notifications, read and unread, never what they say | admin | — | — | — | — | partial | built | — | [notices](../../docs/extending/notices.md), [From a terminal](../portal/home.md#from-a-terminal) |
 | Look through the addons there are, and install one from the list | admin | — | — | — | — | no | no | — | — |
 | Build an addon on interfaces that say their version and how they change | addon | — | — | — | — | — | — | — | [platform trust](../platform/trust.md) |
 | Add a search group, sections, pages and actions to the apps, from the manifest | addon | no | no | no | no | — | — | — | [19.3](../chino/addons.md#193-what-an-addon-declares), [apps](../../docs/extending/apps.md) |
@@ -96,7 +96,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
 - Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run them; no check is run
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link
-- Count each addon's notifications, read and unread, never what they say: GET /api/portal/notices answers it; no screen or command shows it
+- Count each addon's notifications, read and unread, never what they say: zae portal notices shows it; no screen does
 - Look through the addons there are, and install one from the list: an addon is added by its address or its chart's; there is no list
 - Build an addon on interfaces that say their version and how they change: the interfaces are described; none has a version
 - Add a search group, sections, pages and actions to the apps, from the manifest: the descriptor's extends section: data the server prepares and each app draws, never code

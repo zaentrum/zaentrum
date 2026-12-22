@@ -47,9 +47,9 @@ addon adds to the apps names its icon in the menu the same way
     field given empty is emptied, one given as `null` is kept. The row as it
     will be stored is checked by the rules below. A key that isn't there is
     answered 404, “There is no slot row {key}.”, and no row is made.
-  - From a terminal an admin lists and removes rows, and changes what a row
-    holds other than its `url`, with
-    [`zae portal slots`](../../spec/portal/home.md#from-a-terminal).
+  - From a terminal an admin lists, adds, changes and removes rows with
+    [`zae portal slots`](../../spec/portal/home.md#from-a-terminal), where a
+    row's `url` is `--link`: `--url` is the instance's address to `zae`.
 - **Read** — `GET /api/portal/slots/{slot}` returns the enabled rows for one
   slot, ordered. Any signed-in user; product apps forward the user's bearer.
   An account with a rating cap (the `max_rating` claim), or limited to some

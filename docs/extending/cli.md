@@ -1531,7 +1531,7 @@ What makes it safe to script:
 | Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | ✅ shipped in portal-api in `v0.6.6` |
 | Running commands of version 2 (inputs, the plan and its question, tables and pages, files, secrets, `--follow`, `--wait`) | 🔶 built in zae; needs a portal-api that answers version 2 |
 | A question that goes by its plan (`with`, `typeIf`, `stop`, `bind`) and a refusal in full | 🔶 built in zae; no platform service declares it yet |
-| A platform service's own commands (`zae portal …`, `zae catalog …`) | 🔶 portal-api declares `zae portal`'s people, mail and registry commands (`slots add` is still open), katalog-manager `zae catalog`'s title, rules, processing and activity commands; the others come with the changes that declare them |
+| A platform service's own commands (`zae portal …`, `zae catalog …`) | 🔶 portal-api declares `zae portal`'s people, mail and registry commands, katalog-manager `zae catalog`'s title, rules, processing and activity commands; the others come with the changes that declare them |
 | `zae addon add`, `list`, `status`, `upgrade`, `remove` | 🔶 built in zae against the [addon chart](./charts.md) API; needs a portal-api and operator that ship it |
 | `zae platform status`, `update`, `restart`, `scale` | 🔶 built in zae against the portal's operator console; needs an operator-managed instance. The controller's own image stays out of scope — that is its [install bundle](../operator.md#install) |
 | `auth` in the discovery document (`PORTAL_CLI_CLIENT_ID`) | ✅ shipped in portal-api |
