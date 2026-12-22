@@ -1091,7 +1091,7 @@ resource alone.
 | `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup`; answers the four as they are now written |
 | `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202 with `request`, the value it set, or 409 with the reason |
 | `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
-| `POST /api/portal/backups/{name}/restore` | takes `confirm`, the platform's name as typed, and `anyVersion` (true or false); sets the restore's annotations; 202 with the request's value; 400 when the name is not the platform's; 404 for a set the claim does not hold; 409 while a restore runs or when the version rule refuses it |
+| `POST /api/portal/backups/{name}/restore` | takes `confirm`, the platform's name as typed, `anyVersion` (true or false) and, where the caller gives it, `lastRestore`, the `restore.request` it knows of, `""` for none; sets the restore's annotations; 202 with the request's value; 400 when the name is not the platform's; 404 for a set the claim does not hold; 409 while a restore runs, when the version rule refuses it, or when the status has another `restore.request` than `lastRestore` |
 
 All are for admins. portal-api declares them as commands of `zae`, named
 `portal`, in its descriptor of version 2
@@ -1206,11 +1206,16 @@ operator's under **details**.
 
 A restore stops portal-api with the other parts, so the page cannot follow
 it. From the moment the restore is accepted the page shows “restoring” and
-asks portal-api every 10 seconds. While nothing answers, it stays. When
+asks portal-api every 10 seconds. While nothing answers, it stays. It says
+that the platform is down only once portal-api has not answered or the status
+says the restore runs: while the restore only waits, nothing is down. When
 portal-api answers again, the page says that the restore has ended and
 offers **sign in**: a sign-in made after the set was made is gone with what
-was written since. After signing in, the backups page shows how the restore
-ended under **the last restore**, and with R.C38, while the restore's pause
+was written since. A sign-in that has run out is renewed first; where it
+cannot be and portal-api was never away, the page offers **sign in** and says
+no more. Where the request neither waits nor runs and portal-api has answered
+all along, the backups page is back. After signing in, the backups page shows
+how the restore ended under **the last restore**, and with R.C38, while the restore's pause
 stands on an automation, how many it paused and **resume automations**, which
 lifts that pause on them all. So those go on that ran when the backup was made;
 one that was paused then stays paused.
@@ -3012,7 +3017,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | **look again** was pressed | the button turns to a loader until the claim has been read, 2 minutes at most |
 | The restore's dialog | as the section Restoring has it, by the set: this platform's, another's, of an unknown version, of a newer one |
 | The name typed is not the platform's | **restore** stays off |
-| Restoring | the whole page: the title, the two sentences, a loader |
+| Restoring | the whole page: the title, the two sentences, a loader; while the restore only waits, the second sentence alone |
 | The restore has ended and the sign-in is gone | the sentence and **sign in** |
 | The restore was refused, or failed | **the last restore** says so with the operator's reason |
 | The restore's pause stands on an automation | under **the last restore**, **automations paused** with their number, and **resume automations** |
@@ -3335,7 +3340,7 @@ words it. No line holds an address, a title or a text.
 | Backups are off | “Backups are off. No new backup is made.” |
 | No volume of their own | “The databases are not on a volume of their own yet. Backups start once they are.” |
 | External databases | not the platform's to back up · “The databases run outside the platform. Back them up where they run.” |
-| No backup yet | no backups yet · “The first backup runs at {time}.” (where the schedule names a time of day, {time} is that with the cluster's, “00:00, the cluster's time”; else the sentence is left out) · “Moving from another machine? Copy its backups into this claim, then look again.” |
+| No backup yet | no backups yet · “The first backup runs at {time}.” (where the schedule runs every day at one time, {time} is that with the cluster's, “00:00, the cluster's time”; else the sentence is left out) · “Moving from another machine? Copy its backups into this claim, then look again.” |
 | The settings' dialog | backup settings · back up on a schedule · how often · “every day” · “every 12 hours” · “every 6 hours” · “every week” · “another schedule” · schedule · “A cron schedule, in the cluster's time zone.” · keep · “The newest backups are kept. Older ones are deleted.” · claim · “The claim that holds the backups. Empty: the platform's own.” |
 | **back up now** | “A backup was made: {size}.” · “The backup failed: {reason}” · “A backup already runs.” |
 | The `Backup` condition | as today: “the bundled Postgres is not backed up: spec.backup.enabled is false” · “the bundled Postgres keeps its data on an emptyDir and is not backed up: backups start once it is on its claim (spec.storage.postgres.migrate), or with spec.backup.enabled true” · “no backup has run yet: the first runs on the schedule {schedule}” · “{job} runs the first backup” · “{job} failed: {reason}; the latest that succeeded wrote {dump}, {time}” · “{job} failed: {reason}; no backup has succeeded yet” · “{dump}: {n} databases, {size}; {n} dumps kept, {free} free” |
