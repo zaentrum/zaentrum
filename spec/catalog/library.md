@@ -455,7 +455,12 @@ scanned on its own; a scan of one library never waits for another's.
 
 A scan can always be started by hand, whatever the mode. One scan of a library
 runs at a time: a scan asked for while the library is being scanned answers
-the running one.
+the running one. A library given a folder while it is scanned is scanned again
+afterwards.
+
+An install where no library has the default folder has one more scan, of no
+library. It makes the first library of each kind it meets a file of, and each
+library made on the way gets a scan of its own.
 
 Three settings of the catalog apply to every library. They are settings of the
 catalog's table, as `extras.scan` is. `knownSettings`
@@ -503,26 +508,41 @@ flowchart TD
 1. **A folder that cannot be reached is left alone.** A folder that is not
    there, cannot be read, or holds no file at all while the catalog knows files
    in it, is listed as passed over (`folder-unavailable`), and nothing in it is
-   marked gone. The other folders are scanned.
+   marked gone. The other folders are scanned. A hidden file counts as none, and
+   a folder of a library that lies inside the default folder is asked for itself.
+   A title's own folder that is there but holds no file is listed the same way,
+   and its title is not marked. While the volume of one of the library's folders
+   is not mounted, a file that may have been on it is not marked either. A disk
+   mounted below a library's folder that takes its folder with it cannot be told
+   from a folder someone deleted: its titles are marked until it is back.
 2. **A file the catalog knows by its path** is compared with what it recorded:
    its size and when it was last modified. The same, and the scan writes
    nothing for it. Different, and it is listed as changed; the catalog records
-   the new size and time, and does not process the title again by itself.
+   the new size and time, and does not process the title again by itself. A
+   title's file stays its title's, even when it is named like an extra. A link
+   that leads nowhere is unreadable, not gone.
 3. **A new file is taken in once it is settled**: its last modification is at
    least `scan.settle` old. A younger file is looked at once more at the end
    of the walk, after a wait of 2 minutes at most; still young, it is passed
-   over (`still-changing`), and the next scan takes it.
+   over (`still-changing`), and the next scan takes it. A file dated in the
+   future is taken in once that second look finds it unchanged.
 4. **A new title** is made as today, in the library the section Folders
    names. In the default folder a scan takes in the files of its own
-   library's kind and leaves the others to the other first library. The scan
-   reads the files beside a new title (section Details beside the files)
-   before enrichment is asked.
+   library's kind and leaves the others to the other first library. The audio
+   files there, which belong to no library, are taken in by the scan of the first
+   movies library, else by that of the first shows library, else by the scan of no
+   library. The scan reads the files beside a new title (section Details beside
+   the files) before enrichment is asked.
 5. **After a full walk, a file that was not met is gone**: a file of one of
    the library's titles that the catalog holds at a path in a folder the scan
    walked. It is marked with the time (`missingSince`) and listed as gone. The
    title stays, with its package and everything people did with it. When the
-   file is met again the mark goes, and it is listed as changed. A scan of
-   reported changes does the same for a path reported as gone.
+   file is met again the mark goes, and it is listed as changed. It goes at once
+   when the file is handed over again at its place. A scan of
+   reported changes does the same for a path reported as gone. A title whose
+   file lies in another library's folder is marked by neither library's scan. An
+   original the library retired is never missing. An extra is marked missing only
+   while the folder walked is there.
 6. **With `v2`** a file found with the size and quick hash of a known original
    is handled as today: followed when it moved (listed as changed), passed
    over when it is a copy, or an original the library retired or replaced.
@@ -539,16 +559,21 @@ A scan job keeps what it keeps today, and this:
 | its library | the library scanned; none for the scan that makes the first libraries |
 | `scope` | `full`: the library's folders were walked; `changes`: the paths the file system reported |
 | `trigger` | what started it: `admin`, `schedule`, `watch`, `nightly`, `service` (the platform's service account), `startup` (the scan after the service started) or `folder` (the scan after a folder was added) |
-| `startedBy` | for `admin`, the person's name as their sign-in gives it; else the words of the section Words |
+| `startedBy` | for `admin`, the person's name as their sign-in gives it, for admins alone: any other caller is answered none; else the words of the section Words |
 | the counts | `added`, `changed`, `gone` and `passedOver`, beside today's `filesSeen` |
-| its files | one entry for each file it added, found changed, found gone or passed over: the path, what happened, for a file passed over the kind and the reason, and the title it belongs to, if any |
+| its files | one entry for each file it added, found changed, found gone or passed over: the folder of the library, none for the default folder, and the path inside it, what happened, for a file passed over the kind and the reason, and the title it belongs to, if any |
 
 - **The files are written while the scan runs**, at least every 10 seconds, so
   a page that shows a running scan can list what it has found so far.
 - **A scan lists up to 100,000 files.** Beyond that it counts them and says
   how many it did not list.
+- **A name that is not UTF-8** is listed with the replacement character in the
+  place of what cannot be read.
 - **Scans are kept for 90 days**, and the last 20 of each library for as long
-  as the library is there.
+  as the library is there. The last 20 of no library are kept too; those of a
+  deleted library go after 90 days.
+- **A scan whose host crashed** is ended by another instance of
+  katalog-manager after 15 minutes without a word from it.
 - `itemsInserted`, `itemsUpdated` and `report` stay as they are today, for
   what reads them.
 
@@ -863,7 +888,7 @@ proposal.
 | `com_nalet_katalog_playbackassets` | for a title's file: `filemodifiedat`, when the file was last modified as the scan read it, and `missingsince` |
 | `com_nalet_katalog_itemsources` | for an original: `folder_id`, the folder it was taken in from: an added folder's id, kept when that folder is taken out, or `default`; empty when it is not known |
 | `com_nalet_katalog_scanjobs` | for a scan: `library_id`, `scope`, `trigger`, `startedby`, `added`, `changed`, `gone`, `passedover`, `unlisted` |
-| `com_nalet_katalog_scanfiles` | a file of a scan: `scanjob_id`, `path`, `outcome`, `kind`, `reason`, `item_id` |
+| `com_nalet_katalog_scanfiles` | a file of a scan: `scanjob_id`, `folder`, `path`, `outcome`, `kind`, `reason`, `item_id` |
 | `com_nalet_katalog_sidecarfiles` | a file beside a title: `item_id`, its role (`details`, `poster`, `backdrop`, `logo`), `path`, its size and last modification, whether it could be read, and what it gave |
 | `com_nalet_katalog_collections` | a collection: `id`, `name`, `description`, `madeby`, the id of its series of films, who made and changed it and when |
 | `com_nalet_katalog_collectionitems` | a title of a collection: `collection_id`, `item_id`, `position` |
@@ -928,10 +953,10 @@ then.
 | `scanLibrary` | `id` | the scan of that library that has started, with the scope `full`; or the one that was running | `NOT_FOUND` |
 | `scanLibraries` | optional `ids`; without them every library | the scans, one for each library, as `scanLibrary` answers them | `NOT_FOUND` |
 | `triggerScan` | as today | as today, one scan job: it starts a scan of every library and answers the first by the libraries' names; on an install without a library, the scan that makes the first libraries | as today |
-| `scans` | optional `library`; `by`: `admin`, `schedule`, `watch`; `state`: `running`, `done`, `failed`; `changes`, true for the scans that added, changed, lost or passed over a file; `sort`: `when`, `added`, `changed`, `gone`, `passed`, `took`; `descending`; `first`, `after` | a page of scans, the newest first when no sort is given | |
+| `scans` | optional `library`; `by`: `admin`, `schedule`, `watch`; `state`: `running`, `done`, `failed`; `changes`, true for the scans that added, changed, lost or passed over a file; `sort`: `when`, `added`, `changed`, `gone`, `passed`, `took`; `descending`; `first`, `after` | a page of scans, the newest first when no sort is given; `by: admin` has the scans after a folder was added too, `schedule` the nightly ones, `watch` those after the service started; one the platform started is in none of the three | `BAD_CURSOR`, `UNAVAILABLE` |
 | `scanJob` | `id` | as today, with the scan's library, scope, trigger, `startedBy`, the four counts and how many files it did not list | |
-| `scanFiles` | `scan`; optional `show`: `added`, `changed`, `gone`, `passed`; `search`, words in a file's path; `first`, `after` | a page of the scan's files by path: the path inside its library's folder, what happened, the kind and the reason of a file passed over, and the title it belongs to | `NOT_FOUND` |
-| `GET /api/manage/scans/{id}/files.csv` | `show` and `search`, as `scanFiles` | every file they match, as CSV in UTF-8 with a header row: `file`, `what_happened`, `kind`, `reason`, `title`, `id`; named after when it was made, `scan-2026-11-15T1343Z.csv` | 404 |
+| `scanFiles` | `scan`; optional `show`: `added`, `changed`, `gone`, `passed`; `search`, words in a file's path; `first`, `after` | a page of the scan's files by path: the folder of the library, none for the default folder, the path inside it, what happened, the kind and the reason, and the title it belongs to. A folder passed over is an entry whose path is the folder's name | `NOT_FOUND`, `BAD_CURSOR` |
+| `GET /api/manage/scans/{id}/files.csv` | `show` and `search`, as `scanFiles` | every file they match, as CSV in UTF-8 with a header row: `file`, `what_happened`, `kind`, `reason`, `title`, `id`; `file` is the path, after the folder's name for a file of an added folder (`archive:/films/Big Buck Bunny (2008).mkv`); named after when it was made, `scan-2026-11-15T1343Z.csv` | 404 |
 | `scanJobs` | as today | as today | |
 
 A title's file answers `missingSince`. `items`, and the console's paged list
