@@ -13,6 +13,7 @@ The platform can send mail through your mail server. It uses it to:
 | Mail set up through the resource, alert mail, password reset | yes | yes |
 | The **mail** page, `/portal/mail`, and `zae portal mail` | no | yes |
 | Invite links by mail with `zae` | no | yes |
+| Alerts in the portal's bell, the **alerts** page, `/portal/alerts`, and `zae portal alerts` | no | yes |
 
 ## Set up mail
 
@@ -135,10 +136,22 @@ spec:
 | While the portal (`portal-api`) or its database is down | no alert is raised or mailed |
 | Kept | 90 days |
 
-The portal has no page and no bell for alerts yet. Mail is where you see them,
-so set it up and send a test mail. v0.6.9 has no test mail: check the
-[`Mail` condition](#through-the-resource) there. The resource also shows the
-state the alerts come from:
+On builds of `main`, admins see the alerts in the portal's bell and under
+Settings → **alerts**, where the thresholds are set too. With `zae`:
+
+```sh
+zae portal alerts --url https://zaentrum.example.org
+zae portal alerts set --volume-full-percent 85 --url https://zaentrum.example.org
+```
+
+If your own repository applies the resource, put the same thresholds there, or
+its next apply undoes them.
+
+v0.6.9 has no page and no bell for alerts: mail is where you see them, so set
+it up. It has no test mail either: check the
+[`Mail` condition](#through-the-resource).
+
+The resource also shows the state the alerts come from:
 
 ```sh
 kubectl -n zaentrum get zaentrum zaentrum -o yaml

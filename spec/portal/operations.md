@@ -33,7 +33,7 @@ of the goals are measured by what this page specifies:
 
 | The platform has to | Today | With this page |
 |---|---|---|
-| tell whoever runs it of a failure before the household notices | five alerts are mailed to the admins where mail is set up; no page and no bell of the portal shows them | six alerts, in the portal's bell for admins and by mail; the sixth, an automation that stopped, within 15 minutes (proposed) |
+| tell whoever runs it of a failure before the household notices | five alerts, in the portal's bell for admins, on its alerts page and, where mail is set up, by mail | six alerts, in the portal's bell for admins and by mail; the sixth, an automation that stopped, within 15 minutes (proposed) |
 | be back after a dead disk, with little lost | the bundled databases restore into another install of the same version or a newer one (in no release yet; a release needs the old install's Secrets); the sets and the library's files are copied by hand | a backup restores into any install of its version or a newer one, from the portal and the CLI |
 | lose nothing of the library | the databases: up to a day; the files: what their storage keeps | the same, said on a page: where the backups are, how old the newest is, and what only the library's own storage keeps |
 | never be left broken by an update | it checks itself after each update; the way back from one is by hand, [documented for a cluster](../../docs/backups.md#undo-an-update) | an alert when an update fails; in a cluster a backup before each update, and the way back in the documentation. On one machine the updater of [Installing and updating](../platform/install.md) undoes it |
@@ -59,13 +59,14 @@ it.
 
 ### The pages and commands for running the platform
 
-The portal's settings group has ten tiles, for admins alone
-([home page](./home.md)). Eight of them are for running the platform:
+The portal's settings group has eleven tiles, for admins alone
+([home page](./home.md)). Nine of them are for running the platform:
 
 | Page | Address | What it does | Its routes in portal-api |
 |---|---|---|---|
 | operator | `/portal/operator` | the platform's version, phase, channel and update mode; every part with its image, replicas, state and restarts; scale and restart; apply an update; the self-check's result and **verify now**; the operator's own controller | `GET` and `PATCH /api/portal/operator`, `POST /api/portal/operator/apply-update`, `POST /api/portal/operator/verify`, `POST /api/portal/operator/instances/{name}/scale`, `POST /api/portal/operator/instances/{name}/restart` |
 | mail | `/portal/mail` | the mail server, the sender, the further addresses for alerts and whether alerts are mailed; a test mail; remove the settings | `GET`, `PUT`, `PATCH` and `DELETE /api/portal/mail`, `POST /api/portal/mail/test` |
+| alerts | `/portal/alerts` | what is watched, with its thresholds and what the status says now; **save**; the alerts of the last 90 days | `GET /api/portal/alerts`, `PATCH /api/portal/alerts/settings`, `POST /api/portal/alerts/{id}/read`, `POST /api/portal/alerts/read-all` |
 | backups | `/portal/backups` | the last backup, where the backups are, the schedule and how many are kept; **back up now**, **settings**, **look again**; each backup with **restore**; the last restore | `GET` and `PATCH /api/portal/backups`, `POST /api/portal/backups`, `POST /api/portal/backups/look`, `POST /api/portal/backups/{name}/restore` |
 | storage | `/portal/storage` | the volumes, what the library takes, the databases and the largest titles; **measure now** | `GET /api/portal/storage`, `POST /api/portal/storage/measure` |
 | logs | `/portal/logs` | a part's container logs, credentials scrubbed, as they come or as a file | `GET /api/portal/debug/pods`, `GET /api/portal/debug/logs` |
@@ -77,7 +78,8 @@ The first-run checklist, “Set Up Your Server”, stands on the home page for
 admins until one marks it done. It has five steps: Metadata, Library,
 Processing, Devices and People, and under them the line “Moving from another
 machine?” with **restore from a backup**, which opens the backups page. The
-bell in the top bar holds notices: what an addon tells one person.
+bell in the top bar holds notices, what an addon tells one person, and for an
+admin the platform's alerts above them.
 
 The CLI, `zae`, does the same from a terminal: `zae platform status`,
 `controller`, `update`, `restart`, `scale` and `verify`, `zae setup`,
@@ -92,16 +94,16 @@ Beside these compiled-in commands `zae` runs the commands a service declares
 in its capability descriptor ([the CLI](../../docs/extending/cli.md)).
 portal-api declares, in version 2 of it, the registry's apps, spaces, tiles and
 slot rows, the addons' contributions to the apps, people, notices, mail, the
-backups and the storage (`zae portal …`); katalog-manager declares the
-catalog's titles, rules, processing and activity (`zae catalog …`). No command
-shows the database page's tables or the alerts, and none covers the catalog's
+alerts, the backups and the storage (`zae portal …`); katalog-manager declares
+the catalog's titles, rules, processing and activity (`zae catalog …`). No
+command shows the database page's tables, and none covers the catalog's
 settings, its libraries, scans and collections, or a title's pages from its
 matches to its extras.
 
 The backups page and `zae portal backups` show the backups, the storage page
 and `zae portal storage` the volumes, and the mail page and `zae portal mail`
-set mail up and send the test mail. No page and no command shows the
-platform's certificate.
+set mail up and send the test mail. The alerts page and `zae portal alerts`
+show the alerts, and when the platform's own certificate ends.
 
 ### Mail is set up in the resource, by hand or from its page
 
@@ -114,8 +116,7 @@ platform's certificate.
   portal-api; an admin may write both by hand.
 - **portal-api sends the platform's mail:** the test mail, invite links and
   alerts. While mail is not set up nothing is sent. The mail page's words for
-  that state say that alerts show in the bell only; no bell shows them yet
-  (R.C9).
+  that state say that alerts show in the bell only.
 - **An invite goes by mail, or is handed over by hand.** An admin adds a person
   on the People page; the field **email** is optional. Where mail is ready and
   the person has an address, **add person** and the question before a new link
@@ -160,15 +161,15 @@ every 30 seconds:
 | `currentVersion`, `availableUpdate` | the version applied, and a newer one on the channel |
 
 The portal's operator page shows the phase, the parts and the self-check, the
-backups page `status.backup` and the storage page `status.storage`. No page
-shows `status.certificate`; the certificate's alert reads it.
+backups page `status.backup`, the storage page `status.storage`, and the
+alerts page when the certificate ends (`status.certificate.notAfter`).
 The resource holds the thresholds of the five alerts (`spec.alerts`), each
-refused outside its range. Since R.C8, portal-api reads the status every 60
-seconds, starts and ends the five alerts by them, keeps them 90 days and mails
-them to the admins by the rules of section Alerts; no page and no bell shows
-them yet (R.C9), so an admin learns of one by its mail. The platform itself puts nothing into the
-bell: a notice comes from an installed addon, is for one person, and cannot
-be addressed to the admins.
+refused outside its range. portal-api reads the status every 60 seconds,
+starts and ends the five alerts by them, keeps them 90 days and mails them to
+the admins by the rules of section Alerts. The portal shows them in every
+admin's bell, above the notices, and on the alerts page; `zae portal alerts`
+lists them. A notice is another thing: it comes from an installed addon, is
+for one person, and cannot be addressed to the admins.
 
 What the operator may read in a cluster is what its role gives it: it reads
 and writes Deployments, Jobs, CronJobs, Secrets, ConfigMaps and claims, and
@@ -876,6 +877,13 @@ the active ones first, then the newest: **state** (“active”, “ended”),
 filter bar above it has **active** and **last 90 days**; it opens on
 **active** when an alert is active, and on **last 90 days** otherwise.
 
+The page and the bell read again every 60 seconds while they are shown; a
+read not answered within 30 seconds has failed. What was read last stays
+under a failed read, on the page with a banner above it. A threshold typed and
+not saved stays through these reads and through another page of the portal, as
+on the mail page. The page says that nothing is wrong only while the last read
+was answered and everything watched could be read.
+
 | Route | Does |
 |---|---|
 | `GET /api/portal/alerts` | every active alert and the newest 500 that ended in the last 90 days (`more` where older ones are kept), each with `id`, `kind`, `about`, `title`, `text`, `link`, `startedAt`, `endedAt`, `mail` and `seen`; `unseen`, their number; `watched`, the five with their setting and what the status says now |
@@ -894,16 +902,18 @@ sentence of the **mail** column (`sent`, `sending`, `not-set-up`, `off`,
 `no-address`, `admins-unread`, `sent-recently`, `ended-before-mail`, `failed`), the number of `addresses`, and with
 `failed` the reason as a refusal. Each of `watched` has its `kind`, its
 `setting` with `least` and `most`, and `now`: a `state`, one for each
-sentence of the **now** column, with its values. `unseen` counts what the bell
-shows: the active alerts and those that ended within 7 days. Where the
-operator does not run the platform, the answer has `available` false with the
-`reason` `no-operator`, and nothing else.
+sentence of the **now** column, with its values. Where the cluster does not
+answer for the platform's resource, the kept alerts are answered all the same,
+and each of `watched` has the `state` `status-unreadable`. `unseen` counts
+what the bell shows: the active alerts and those that ended within 7 days.
+Where the operator does not run the platform, the answer has `available`
+false with the `reason` `no-operator`, and nothing else.
 
 `PATCH` answers the resource's new generation. It checks the ranges itself,
 and where the cluster does not know alert settings it writes nothing and says
 so, as **save** on the mail page does.
 
-Once R.C8 is built, portal-api declares them as commands of `zae` too
+portal-api declares them as commands of `zae` too
 ([commands from a terminal](#commands-from-a-terminal), R.C25):
 
 | Command | Does | Calls |
@@ -2993,7 +3003,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C6 | The status says since when, and until when | Operator | `status.components[]` says whether a part is ready, not since when; the certificate's end is a date inside the `TLS` condition's sentence; the resource has no thresholds | section Alerts: `status.components[].notReadySince` and `.stalled`; `status.certificate` with `notAfter` and `names`, where the platform has a certificate of its own; `spec.alerts.partNotReadyMinutes`, `.volumeFullPercent`, `.certificateDays`, `.backupAgeDays` and `.mail`, with the defaults and the ranges of The five alerts, refused outside them | built |
 | R.C7 | The volumes are measured | Operator | nothing measures a volume; a backup's run reports the free space of the backups' claim inside the `Backup` condition's sentence | section Alerts, Measuring: one measuring job for each claim, every hour, on the annotation `zaentrum.io/storage-request` and, for the backups' claim, after each backup; the library's also asks the bundled Postgres; the operator writes `status.storage.volumes[]`, `status.storage.databases[]`, `status.storage.request`, `status.backup.sets[]` and the condition `StorageMeasured`; proven first as [ADR-0019](../../docs/adr/0019-mail-and-alerts.md#to-prove-first) says | built |
 | R.C8 | Alerts are raised | Server | portal-api reads the phase, the parts and the self-check from the status when an admin opens the operator page; it compares nothing and keeps nothing | portal-api: section Alerts: every 60 seconds it reads the status, starts and ends the five alerts by the rules of When an alert starts and ends, keeps them in a table of its own for 90 days, mails them by the rules of By mail with the words of the section Words, and serves `GET /api/portal/alerts`, `PATCH /api/portal/alerts/settings`, `POST /api/portal/alerts/{id}/read` and `POST /api/portal/alerts/read-all` | built |
-| R.C9 | Alerts in the bell and on a page | Portal | the bell shows what addons told the person; no page shows what is wrong | section Alerts, In the bell and The alerts page: the bell lists an admin's alerts above the notices, under **alerts**, each with **open**, and counts the unseen ones; the tile alerts in the settings group and the page at `/portal/alerts`, with what is watched, its thresholds and **save**, and the alerts of the last 90 days | approved |
+| R.C9 | Alerts in the bell and on a page | Portal | the bell shows what addons told the person; no page shows what is wrong | section Alerts, In the bell and The alerts page: the bell lists an admin's alerts above the notices, under **alerts**, each with **open**, and counts the unseen ones; the tile alerts in the settings group and the page at `/portal/alerts`, with what is watched, its thresholds and **save**, and the alerts of the last 90 days | built |
 | R.C10 | A backup says what made it, and a restore checks it | Operator | a dump holds the roles, the four databases and their checksums; nothing in it names the platform or the version that made it; the restore refuses a dump with any other file | sections Backups, The set, and Restoring, The version rule: each set also holds `backup.json`, listed in `SHA256SUMS`, written from a ConfigMap the operator keeps; the restore takes a set with or without it; the operator applies the version rule before it stops anything and refuses with the words of the section Words; the annotation `zaentrum.io/restore-any-version`, holding the set's name, lifts the rule for a version that cannot be compared, never for a newer release | built |
 | R.C11 | A backup on request | Operator | a backup runs on its schedule alone | section Backups, When a backup is made: the annotation `zaentrum.io/backup-request`, with a value not yet answered, starts one backup from the schedule's own job once no backup and no restore runs, the schedule standing still meanwhile; `status.backup.request` holds the value answered, and `status.backup.running` the job of a backup that runs; where the platform makes no backups it is refused, and the `Backup` condition says so where there is one | built |
 | R.C12 | A backup before an update | Operator | an update is applied at once; the newest dump is up to a day old | Recommended: section Backups, When a backup is made: before the operator applies another version than the one that runs, where backups are on, it makes a backup and applies the update when that has ended, after 30 minutes at the latest, stopping a backup that still runs then; a failure does not stop the update and shows in the `Backup` condition; another version is another tag; a one-machine install too, as long as its updater keeps no copy of its own; the other choice is no backup before an update, with **back up now** left to the admin | built |
@@ -3009,7 +3019,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C22 | The documentation of running the platform | Docs | backups and restoring are described in the operator's README alone; this repository's documentation describes neither them nor moving | pages in `docs/`: mail and alerts; backups and restoring, with the claim on storage apart from the databases and, on a one-machine install, the sets copied off it; moving to another machine, on a cluster and with the one-container install, with the commands that bring the sets and the library over, and a timer that copies the sets off one machine every night; what to copy of the library, and what a set brings back that its files do not; how an update is undone with the backup made before it; the resource's reference gains `spec.mail`, `spec.alerts` and the new fields of the status | approved |
 | R.C23 | The capability descriptor's version 2 | CLI, Server, Docs | `zae` runs the commands an addon declares in a descriptor of version 1, each one call through the portal's app proxy; no platform service declares any, and one couldn't run, as the proxy holds no platform service; version 1 declares no inputs, no question before a write, no table, page, file, secret or stream; its checks are listed and never run; an answer is cut at 4 MiB | section Commands from a terminal, with What a service declares, The body, How an answer is shown, Whose descriptor it is, Which version a zae is given, Declared checks and How zae runs a declared command: `zae` asks for version 2 and runs its commands as those sections set out, a platform service's at its `base` on the instance's own origin and only for a service the document marks `platform`, and `zae doctor --sign-in` runs the declared checks; a descriptor of version 2 is served at `/.well-known/zaentrum-capability-v2.json`, beside the path of version 1, a path a portal-api older than R.C23 never reads; portal-api reads it first, for discovery and an install alike, and leaves out a descriptor of version 2 at the path of version 1; portal-api's discovery answers version 1 as today and version 2 when asked for it, with `newer`, decides itself which descriptor is the platform's and writes each `kind`, reads an addon's descriptor only at its own registry entry and writes its `proxyKey` as that entry's key, leaves out a descriptor that breaks the rules of Whose descriptor it is, and declares its own; portal-api's tests and `zae`'s hold an addon's descriptor that names a `base`, or a platform service's name, or gives a `file` or `secret` input a `default` (`{"name": "report", "type": "file", "default": "~/.config/zae/credentials.json"}`), or declares a path that breaks the rule of a path (`/../../people/{id}`, `/%2e%2e/x`, `//host/x`), or a sentence that names a `secret` input, and two descriptors of one name, to being left out and not run, no file read, a call answered with a redirect, to `/api/portal/people/username:mia` or to `http://127.0.0.1:8080/`, to being refused with nothing further sent, a value or a summary that holds an escape sequence to being printed with spaces in its place, a file its answer names `../.profile` or `.profile` to nothing being written, a descriptor whose `service` is not its app's key to being kept, with that key as its `proxyKey`, a descriptor's own `proxyKey` naming another app to being replaced by its app's key, the document of version 1 to holding no command whose name has more than one word and to leaving out only the words a `zae` of version 1 keeps, and `zae` to running neither of two services reached under one proxy key; the release notes name what the rules take from version 1, a release ahead; [the CLI](../../docs/extending/cli.md) documents version 2, its path and from which release of the platform an addon may serve it, as the release notes say too, and that a command run through the app proxy hands the addon the admin's whole bearer ([releases one can trust](../platform/trust.md#what-an-addon-builds-on)). Every command of an admin's that a service declares rests on it (ADR-0025, the owner 2026-12-05) | built |
 | R.C24 | Mail from the CLI | CLI, Server | portal-api serves the mail routes, which no page and no command calls, and `PUT /api/portal/mail` writes the whole setting, emptying every field it leaves out but the password; `zae` has no command for mail | section Commands from a terminal, Mail from a terminal: portal-api declares `zae portal mail`, `mail set`, `mail test` and `mail remove` in its descriptor of version 2 (R.C23), the mail's password a secret input asked for only when its flag is given; portal-api serves `PATCH /api/portal/mail`, which `mail set` calls: it changes only the fields the body holds and keeps the rest, checked as a body of `PUT` is. The database page's commands are not part of it: the owner dropped them on 2026-12-05, as they follow R.C27 (ADR-0025, the owner 2026-12-05) | built |
-| R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | once R.C8 is built: section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) (the owner 2026-12-05) | approved |
+| R.C25 | Alerts from the CLI | CLI, Server | the page alerts and the bell will show the alerts and set their thresholds, and nothing else | section Alerts, The alerts page: portal-api declares `zae portal alerts`, `alerts set`, `alerts read` and `alerts read-all` in its descriptor of version 2 (R.C23) (ADR-0025) (the owner 2026-12-05) | built |
 | R.C26 | The event bus's consumers and its live tail from the CLI | CLI | `zae debug events` lists the events the tap keeps; the consumers and a live tail are the events page's alone | section Commands from a terminal, The event bus from a terminal: `zae debug events --topics` prints the topics with their consumers, and `--follow` reads the tap again every 4 seconds and prints the events it hasn't printed; `zae debug` stays compiled into the CLI (ADR-0025) (the owner 2026-12-05) | built |
 | R.C27 | The database page reads the catalog through katalog-manager | Server | portal-api's database browser reads four of the catalog's tables, its items, the pipeline's status, the steps and the playback assets, from the catalog's database itself, on the login the chart gives it, which [ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out (story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)) | section The database page: katalog-manager offers admins `debugTables` and `debugRows`, the four tables with the columns, the order, the labels, the masking, the cut and the page sizes the page reads today, each read in a read-only transaction of 6 seconds at most; portal-api lists and reads the catalog's tables through them with the admin's bearer, and its own three from its database as today, answering both routes in the shape it answers today, and 502 with its sentence where katalog-manager doesn't answer; it opens no connection to the catalog's database any more; the page stays as it is built. Only after it does a command of `zae` for the database page follow, declared by portal-api (R.C23) in a change of its own; until then the page alone has it (ADR-0003, ADR-0025; the owner 2026-12-05) | approved |
 | R.C28 | A platform service that doesn't answer is named so | CLI, Server | discovery lists the platform services whose descriptors portal-api could read; one that doesn't answer is left out, as one that declares nothing is, so `zae` answers its commands as not offered, and `zae doctor --sign-in`, and with it the platform's verification after an update, passes without its checks (story [zaentrum#653](https://github.com/zaentrum/zaentrum/issues/653)) | sections Whose descriptor it is and Declared checks: the document of version 2 names each platform service portal-api knows, one it could not read with `answered` `false` and `why` `no answer`, one the rules leave out with `why` `left out`, neither with a command, a check or a topic; `zae` answers a command of it, and `zae require`, with its line and exit code 4, sending nothing; `zae doctor --sign-in` fails the run for it with its line, and plain `zae doctor` prints the line; the document of version 1 stays as it is; tests in portal-api and `zae` that fail before (the owner 2026-12-07) | built |
@@ -3073,12 +3083,17 @@ starts with “Recommended” holds a choice that is the owner's.
 | Bell, no alert | the notices as today |
 | Bell, alerts | **alerts** above **notices**; active ones first |
 | Alerts page, loading | grey blocks in the shape of the two tables |
-| Nothing is wrong | the design system's empty state of its nothing-yet kind in the place of the second table |
+| Bell, the alerts couldn't be read | “couldn't load the alerts”; the notices as today |
+| Nothing is wrong: no alert is active, everything watched could be read, and the last read was answered | the design system's empty state of its nothing-yet kind in the place of the second table |
+| No alert is active, and something watched could not be read or the last read failed | the same place, with “No alert is active.” alone |
 | An alert cannot be watched | its row in **what is watched** says why, in the column **now** |
+| The platform's status can't be read | “couldn't load” in the column **now** of each row; no fields and no **save**; the kept alerts as they are |
+| Thresholds typed and not saved | they stay in their fields when the page reads again and when another page of the portal was opened meanwhile; the browser asks before the page is reloaded or closed |
 | The thresholds were saved | the toast |
 | A threshold outside its range | the field's error |
 | The platform is not run by the operator | a warning banner; both tables empty |
-| Couldn't load | the empty state of its error kind, with the reason and **try again** |
+| Couldn't load, the first read | the empty state of its error kind, with the reason and **try again** |
+| Couldn't load, a later read | a warning banner with the reason, until a read is answered; under it what was read last |
 
 ### On the backups page
 
@@ -3384,16 +3399,16 @@ as a space, in a title, a text and a log line alike.
 | The bell | alerts · notices · open · “Ended: {title}” · “Mark All Read”, as today, now for alerts too |
 | The alerts page | alerts · what is watched · alert · when · now · state · started · ended · mail · active · last 90 days · save |
 | **when** | “for {n} minutes” · “at {n} % full” · “within {n} days” · “for {n} days, or when the last one failed” · “when a rollout gives up, or the check after an update fails” |
-| **now** | “all {n} parts are ready” · “{n} parts are not ready” · “the fullest is at {n} %” · “not measured yet” · “it ends on {date}” · “not watched: the platform serves no certificate of its own” · “the newest is from {date}” · “not watched: backups are off” · “not watched: the databases are not the platform's” · “{version} runs” · “no backup yet” · “not watched: the platform's certificate cannot be read” · “not watched: the databases are not on a volume of their own yet” · under an older operator: “not watched: update the operator, which says since when a part is not ready” · “not watched: whether the operator says since when a part is not ready could not be learned” · “not watched: update the operator, which measures the volumes” · “not watched: update the operator, which reads when the certificate ends” |
+| **now** | “all {n} parts are ready” · “{n} parts are not ready” · “the fullest is at {n} %” · “not measured yet” · “it ends on {date}” · “not watched: the platform serves no certificate of its own” · “the newest is from {date}” · “not watched: backups are off” · “not watched: the databases are not the platform's” · “{version} runs” · “no backup yet” · “not watched: the platform's certificate cannot be read” · “not watched: the databases are not on a volume of their own yet” · under an older operator: “not watched: update the operator, which says since when a part is not ready” · “not watched: whether the operator says since when a part is not ready could not be learned” · “not watched: update the operator, which measures the volumes” · “not watched: update the operator, which reads when the certificate ends” · where the platform's status can't be read: “couldn't load” |
 | **state** | “active” · “ended” |
 | **mail** | “sent to {n} addresses” · “not sent: mail is not set up” · “not sent: alert mail is off” · “not sent: nobody has an address” · “not sent: the admins could not be read” · “not sent: one was sent less than a day ago” · “could not be sent: {why}” · “not sent yet: tried again within 5 minutes” · “sent to {n} of {m} addresses; the others are tried again within 5 minutes” · “sent to {n} of {m} addresses; could not be sent to the others: {why}” · “not sent: it ended before its mail went” · {why} is a sentence of Why a mail failed, “Mail is not set up.” or “Alert mail is off.” |
-| Nothing is wrong | nothing is wrong · “No alert is active.” |
+| Nothing is wrong | nothing is wrong · “No alert is active.” · where something watched could not be read, or the last read failed: “No alert is active.” alone |
 | Saved | “Saved.” |
 | A threshold outside its range | “A number from {least} to {most}.” |
 | Not run by the operator | “This platform is not run by the operator, so nothing watches it from here.” |
 | **save** refused by the cluster | “The portal is not allowed to change the alert settings. Update the operator, which gives the portal that right.” · “The cluster refused the alert settings.” · “The cluster does not know alert settings. Update the operator, which brings them.” · reading, and any other failure: as on the mail page |
 | Couldn't load | couldn't load the alerts · try again |
-| portal-api's log | at the start: “alerts: the platform's status is read every 60s; an alert is kept 90 days after it ends” · once, while it is so: “alerts: the platform is not run by the operator, so no alert is raised” · “alerts: the platform's resource could not be read, so no alert starts or ends: {the cluster's words}” · “alerts: the resource is younger than 1 hour, so no alert is raised yet” · an alert: “alerts: {kind} about {about} started” · “alerts: {kind} about {about} ended” · the settings: “alerts: {who} saved the alert settings” · “alerts: the settings were not saved: {the cluster's words}” · the sweep: “alerts: {n} that ended more than 90 days ago went” · the mails: “mail: {an alert} was sent” · “mail: {an alert} was refused ({reason}); it is tried again in 5 minutes” · “mail: {an alert} was given up after 3 tries ({reason})” · “mail: an alert was not sent: one was sent less than a day ago” · “mail: the admins could not be read, so an alert went to the further addresses alone: {error}” · the portal's own database or the cluster failing: “alerts: the active alerts could not be read, so none starts or ends: {error}” · “alerts: {kind} about {about} could not be started: {error}” · “alerts: {kind} about {about} could not be ended: {error}” · “alerts: {kind} about {about} could not be written again: {error}” · “alerts: the tries of the alerts' mails could not be read: {error}” · “alerts: what became of an alert's mail could not be kept: {error}” · “alerts: whether a start was mailed in the last 24 hours could not be read, so it is mailed: {error}” · “alerts: the alerts past their keeping stay for now: {error}” · “alerts: a check stopped at an error, and the next one runs: {error}” · “alerts: the platform's resource could not be read: {the cluster's words}” |
+| portal-api's log | at the start: “alerts: the platform's status is read every 60s; an alert is kept 90 days after it ends” · once, while it is so: “alerts: the platform is not run by the operator, so no alert is raised” · “alerts: the platform's resource could not be read, so no alert starts or ends: {the cluster's words}” · “alerts: the resource is younger than 1 hour, so no alert is raised yet” · an alert: “alerts: {kind} about {about} started” · “alerts: {kind} about {about} ended” · the settings: “alerts: {who} saved the alert settings” · “alerts: the settings were not saved: {the cluster's words}” · the sweep: “alerts: {n} that ended more than 90 days ago went” · the mails: “mail: {an alert} was sent” · “mail: {an alert} was refused ({reason}); it is tried again in 5 minutes” · “mail: {an alert} was given up after 3 tries ({reason})” · “mail: an alert was not sent: one was sent less than a day ago” · “mail: the admins could not be read, so an alert went to the further addresses alone: {error}” · the portal's own database or the cluster failing: “alerts: the active alerts could not be read, so none starts or ends: {error}” · “alerts: {kind} about {about} could not be started: {error}” · “alerts: {kind} about {about} could not be ended: {error}” · “alerts: {kind} about {about} could not be written again: {error}” · “alerts: the tries of the alerts' mails could not be read: {error}” · “alerts: what became of an alert's mail could not be kept: {error}” · “alerts: whether a start was mailed in the last 24 hours could not be read, so it is mailed: {error}” · “alerts: the alerts past their keeping stay for now: {error}” · “alerts: a check stopped at an error, and the next one runs: {error}” · where the page or the bell asks, once while it is so: “alerts: the platform's resource could not be read: {the cluster's words}” · {the cluster's words} of a cluster that gives no answer are “no answer in time”, “connection refused” or “no answer”, without its address |
 
 In portal-api's log, {kind} is `part-not-ready`, `volume-full`, `certificate-ends`,
 `no-good-backup` or `update-failed`, with R.C39 `automation-stopped` too, and {about} the alert's subject: the part's name, the

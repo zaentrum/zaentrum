@@ -203,14 +203,14 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Set up a fresh platform through a first-run checklist, and mark it done | admin | built | built | — | [First run](../portal/settings.md#first-run), [What an admin sees](../portal/home.md#what-an-admin-sees), [self hosting](../../docs/self-hosting.md) |
 | Sign in with the CLI by a code in any browser, see who one is, sign out | operator | — | built | — | [cli](../../docs/extending/cli.md) |
 | Report each service's liveness, readiness and metrics, and the API's description | system | — | — | — | — |
-| Tell the admins when a part fails, a volume fills or a certificate nears its end | system | partial | — | — | [portal operations](../portal/operations.md) |
+| Tell the admins when a part fails, a volume fills or a certificate nears its end | system | built | — | — | [portal operations](../portal/operations.md) |
 | See how much room the library, its packages and the databases take, and what is free | admin | built | built | partial | [portal operations](../portal/operations.md) |
 | Choose the first administrator's name and password in the browser | admin | no | — | — | [First run](../../docs/self-hosting.md#first-run), [platform install](../platform/install.md) |
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
 | Tell another service when something happens: a title added, a title played | admin | no | — | — | [events](../../docs/extending/events.md) |
 | Name the mail server the platform sends through, and test it | admin | built | built | partial | [portal operations](../portal/operations.md), [Mail from a terminal](../portal/operations.md#mail-from-a-terminal) |
-| See what is wrong now and was in the last 90 days, and set the thresholds | admin | no | no | partial | [portal operations](../portal/operations.md) |
+| See what is wrong now and was in the last 90 days, and set the thresholds | admin | built | built | partial | [portal operations](../portal/operations.md) |
 | Measure each volume's size and free space, every hour and on request | system | — | — | built | [portal operations](../portal/operations.md) |
 | Go back to the version before when an update fails the platform's own check | system | no | no | — | [platform install](../platform/install.md) |
 | Refuse an update whose image the project did not sign | system | — | no | — | [platform install](../platform/install.md) |
@@ -228,14 +228,14 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Set up a fresh platform through a first-run checklist, and mark it done: metadata key, library and a scan, media pipeline, https for devices, people; shown to admins until marked done; settings reopens it
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
 - Report each service's liveness, readiness and metrics, and the API's description: for probes and for what collects the metrics; portal-api's own /healthz and /actuator/health/* are not in the inventory
-- Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the five alerts and mails them to the admins (R.C8); the bell and the page come with R.C9
+- Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the five alerts and mails them to the admins; the portal's bell shows them
 - See how much room the library, its packages and the databases take, and what is free: status.storage holds claim and database sizes, the catalog adds up what the library takes; the storage page and zae portal storage show both
 - Choose the first administrator's name and password in the browser: the first sign-in is admin, with a one-time password read from a secret of the cluster
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
 - Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends, and declares zae portal mail, set, test and remove
-- See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
+- See what is wrong now and was in the last 90 days, and set the thresholds: the alerts page and zae portal alerts show both and set the thresholds; the resource holds the thresholds and what is wrong now
 - Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets, StorageMeasured; the storage page shows it
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
 - Refuse an update whose image the project did not sign: releases are signed from v0.6.4 on; nothing that updates the platform checks a signature yet: the updater is I.C16
@@ -255,7 +255,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
 | `sign-in-cli` | — | — | `login`, `logout`, `whoami` and 2 more | `cli-config-folder` |
 | `report-health` | — | — | `* GET /healthz`, `* GET /readyz`, `* GET /metrics` and 4 more | — |
-| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | build | — | — |
+| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | — | — | — |
 | `see-storage-use` | R.C7, R.C18, R.C20, R.C21 | build | — | — |
 | `create-first-admin` | I.C9, I.C12, I.C13, I.C14 | build, the rest ruled out | — | — |
 | `update-operator` | I.C15, I.C16, I.C17, I.C18, I.C19 | build, the rest ruled out | — | — |

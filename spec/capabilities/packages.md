@@ -207,7 +207,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 5 | 14 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 4 | 20 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 10 | 3 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -218,7 +218,7 @@ flowchart LR
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 6 | 4 | 0 |
-| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
+| 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
 | 39 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 40 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
@@ -794,7 +794,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [H.C19](../portal/home.md#changes) | Tiles for mail, alerts, backups and storage | Server | approved |
+| [H.C19](../portal/home.md#changes) | Tiles for mail, alerts, backups and storage | Server | built |
 | [R.C1](../portal/operations.md#changes) | Mail settings in the platform's resource | Operator | built |
 | [R.C2](../portal/operations.md#changes) | portal-api sends mail | Server | built |
 | [R.C3](../portal/operations.md#changes) | The mail page | Portal | built |
@@ -803,7 +803,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C6](../portal/operations.md#changes) | The status says since when, and until when | Operator | built |
 | [R.C7](../portal/operations.md#changes) | The volumes are measured | Operator | built |
 | [R.C8](../portal/operations.md#changes) | Alerts are raised | Server | built |
-| [R.C9](../portal/operations.md#changes) | Alerts in the bell and on a page | Portal | approved |
+| [R.C9](../portal/operations.md#changes) | Alerts in the bell and on a page | Portal | built |
 | [R.C10](../portal/operations.md#changes) | A backup says what made it, and a restore checks it | Operator | built |
 | [R.C11](../portal/operations.md#changes) | A backup on request | Operator | built |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
@@ -982,7 +982,7 @@ portal-api declares the backups, storage and alerts as commands of zae on the de
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C18](../portal/operations.md#changes) | Backups and storage from the CLI | CLI, Server | approved |
-| [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | approved |
+| [R.C25](../portal/operations.md#changes) | Alerts from the CLI | CLI, Server | built |
 
 ## The pipeline's facts and triggers
 

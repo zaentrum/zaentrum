@@ -241,9 +241,8 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
     seconds, as the portal's bell does. Pressing it opens the same panel the
     portal's shell draws, drawn by the console from the same answer, where a
     notice is marked read with `POST /api/portal/me/notices/{id}/read` and
-    all of them with `POST /api/portal/me/notices/read-all`; once R.C9 is
-    built, the admin's alerts stand above the notices, as in the portal's
-    bell.
+    all of them with `POST /api/portal/me/notices/read-all`; the admin's
+    alerts stand above the notices, as in the portal's bell.
   - **The user menu** holds what the portal's holds (H.C2, P.C15), its
     **settings** opening the portal's settings space,
     `/portal/spaces/settings`.
