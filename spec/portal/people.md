@@ -738,7 +738,11 @@ and closes the session when it leaves.
   latest.
 - **One a device.** Opening a session ends the one the same person had on the
   same device, without counting it: a player started again after it was
-  closed without a word.
+  closed without a word. Of two openings of `play` or `zap` on a device, the
+  one that reached chino-api last is the one that stays, though the other may
+  be written after it, as the title is looked up in between. That late one is
+  answered 410 `session_ended` with `by` `self`: nothing of it is kept, and it
+  counts toward no limit.
 - **What is kept.** For each session: its id, the account's id and name as
   the bearer gave them, the kind, the device, the app, the highest quality it
   started with, when it began, its last beat with title, state, position and
@@ -949,7 +953,7 @@ What the servers answer, and what each answer means to a client:
 | 404 | chino-api, opening a session | the title is not one the person may see |
 | 403 `downloads_off` | chino-api, opening a session | downloads are switched off for the account |
 | 409 `too_many_streams`, with `sessions` | chino-api, opening a session | the person's limit of streams is reached |
-| 410 `session_ended`, with `by` and `name` | chino-api, a beat or a play request | the stream was stopped, or ran out |
+| 410 `session_ended`, with `by` and `name` | chino-api, a beat, a play request or a late opening | the stream was stopped, or ran out; a late opening was overtaken by a later one of the device |
 | 403 `session_needed` | chino-api, a play request | the person's streams are limited or their downloads switched off, and the request carries no session's pass |
 | 400 | portal-api, a person | a value it does not take, in a sentence for the admin |
 | 409 | portal-api, a person | a change the rules do not allow, in a sentence for the admin |
