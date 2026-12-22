@@ -228,8 +228,11 @@ current space.
 4. **The avatar**, a square with the person's initials. It opens the design
    system's user menu: the person's name and, quieter, their email address;
    **settings**, for the people who may change the platform, which opens the
-   settings space; and **sign out**, last and set apart. The portal has no
-   account page and no help, so the menu offers neither.
+   settings space; **sign-in and security**, for everyone, where the server
+   names an account page, which opens that page in a new tab
+   ([sign-in and security](./people.md#sign-in-and-security)); and **sign
+   out**, last and set apart. The portal has no help, so the menu offers
+   none.
 5. **The spaces bar**, under the top bar, across the window: the spaces as
    words in the monospace face, lowercase, apps, manage and settings. The
    current space is brighter than the others, with a blue line under it.
@@ -650,7 +653,7 @@ page can change it.
 | Where | Text |
 |---|---|
 | The top bar | the product's name zaentrum, for a screen reader “zaentrum, home” · the search's placeholder “search apps…”, its name “search apps” · the bell “Notices”, “Notices, 2 unread”, as today · the avatar, for a screen reader “Alex Urban, user menu” |
-| The user menu | the person's name and email address · settings, for admins · sign out |
+| The user menu | the person's name and email address · settings, for admins · sign-in and security, where the server names an account page · sign out |
 | The window's title | the space's name, then the product's: “apps · zaentrum”, “manage · zaentrum” |
 | The spaces bar | the landmark “spaces” · apps · manage · settings |
 | A space's title | its name: apps · manage · settings |

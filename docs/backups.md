@@ -94,8 +94,23 @@ The status then says what holds:
 A name the database does not hold, `Local`, a zone beside a schedule that names
 one itself (`TZ=`, `CRON_TZ=`) and a name the cluster refuses leave the schedule
 and zone as they were, and `timeZoneRefused` says why. Where there is no CronJob
-yet, the schedule runs without a zone. The backups page and `zae portal backups` do not
-read the zone: they call the schedule's time the cluster's.
+yet, the schedule runs without a zone.
+
+The backups page shows the zone beside the schedule's time (`every day at
+00:00, Europe/Zurich`; “every 12 hours”, “every 6 hours” and “every week” name
+no time and no zone), **next backup** in the browser's time zone and, for a
+refused zone, **time zone** `refused` with the operator's words under
+**details**. `zae portal backups` prints the schedule as the resource has it
+with its zone, the next backup in the terminal's time zone and the reason of a
+refusal. A schedule that names its own zone is shown with that one, an `@every`
+schedule with none. Where the status names no zone, as with backups switched
+off, the time is the cluster's.
+
+While a zone is refused and the CronJob already exists, the schedule shown is
+not the one that runs if it was changed in the meantime: the CronJob keeps the
+earlier schedule and zone, and the status does not name them. The exception is
+a cluster whose CronJobs take no time zone at all: there the new schedule runs,
+in the cluster's zone.
 
 ## Keep the backups on other storage
 
