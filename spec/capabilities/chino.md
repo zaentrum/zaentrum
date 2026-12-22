@@ -198,7 +198,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 | `filter-by-genre` | 5.C1, 5.C3 | — | `chino-api GET /api/v1/genres`, `katalog-api GET /genres`, `chino-api GET /api/v1/items` | — |
 | `filter-by-decade` | 5.C1, 5.C2, 5.C5 | build | `chino-api GET /api/v1/items` | — |
 | `filter-by-rating` | 5.C1 | build | `chino-api GET /api/v1/items` | — |
-| `sort-titles` | 5.C1, 5.C5 | build | `chino-api GET /api/v1/items` | — |
+| `sort-titles` | 5.C1, 5.C5, 5.C23 | build | `chino-api GET /api/v1/items` | — |
 | `clear-filters` | 5.C4, 5.C5, 5.C16 | build | — | — |
 | `search-in-view` | 5.C1 | build | — | — |
 | `see-filter-count` | 5.C20 | build | — | — |
@@ -311,7 +311,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | `delete-list` | 8.C8, 8.C9 | build | `chino-api DELETE /api/v1/me/watchlists/{listId}` | — |
 | `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 8.C13, 16.C30 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |
 | `count-as-watched` | 11.C39 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api POST /api/v1/items/{id}/progress` | `watched-rule` |
-| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 2 more | `watch-history-size` |
+| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 2 more | `watch-history-size` |
 | `see-title-marks` | 4.C13, 5.C8, 6.C17 | build | `chino-api GET /api/v1/me/watchlists/memberships`, `chino-api GET /api/v1/me/watchlist` | — |
 
 ## Search
