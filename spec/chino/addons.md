@@ -431,6 +431,10 @@ notifications.
   19.4.6). A notification about a library title still reaches the account,
   held to its limit as [chapter 15](./notifications.md) has it. (Amended on
   22 December 2026.)
+- **Nor an addon's buttons, for either limit.** A row of a slot that an addon
+  owns, such as a button of `search.empty` (section 19.2.1), is left out for
+  an account with a rating cap or limited to some libraries. A row that no
+  addon owns is answered to everyone. (Amended on 22 December 2026.)
 - **Only what is approved and on**, of an addon that is installed and whose
   app is switched on.
 

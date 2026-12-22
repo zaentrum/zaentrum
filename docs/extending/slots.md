@@ -52,6 +52,10 @@ addon adds to the apps names its icon in the menu the same way
     [`zae portal slots`](../../spec/portal/home.md#from-a-terminal).
 - **Read** — `GET /api/portal/slots/{slot}` returns the enabled rows for one
   slot, ordered. Any signed-in user; product apps forward the user's bearer.
+  An account with a rating cap (the `max_rating` claim), or limited to some
+  libraries (the `libraries` claim), is not answered a row an addon owns, one
+  whose `addon` is set: an addon can't hold what it offers to that limit. It
+  is answered the rows that no addon owns.
 
 Product apps don't call portal-api directly from the browser in every case:
 `chino-api` proxies the read (`GET /api/v1/extensions?slot=…`) best-effort, so
