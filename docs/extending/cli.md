@@ -406,7 +406,8 @@ that takes an account by its username, and its files only with `--files`:
   way round: name a member that is there when the command may go on, with
   `"set": false`, or with `not` and the value that lets it, such as
   `{"path": "removable", "not": [true]}`. Both stop on a missing value, and
-  the latter on every other value too.
+  the latter on every other value too. A member that is `null` when the command
+  may go on can't be used so: a missing value reads as `null`.
 - **`bind` is for a command that names its target by a word that can move**,
   such as a username: the word is looked up once for the question and once for
   the change. The service compares the id with the one it is about to change,
