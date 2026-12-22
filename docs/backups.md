@@ -88,6 +88,7 @@ The status then says what holds:
 
 | Field of `status.backup` | Says |
 |---|---|
+| `schedule` | the schedule that runs |
 | `timeZone` | the zone the schedule is read in |
 | `nextRun` | when the schedule is next due, in UTC. An `@every` schedule has none |
 | `timeZoneRefused` | why `spec.backup.timeZone` is not the zone above |
@@ -109,9 +110,9 @@ off, the time is the cluster's.
 
 While a zone is refused and the CronJob already exists, the schedule shown is
 not the one that runs if it was changed in the meantime: the CronJob keeps the
-earlier schedule and zone, and the status does not name them. The exception is
-a cluster whose CronJobs take no time zone at all: there the new schedule runs,
-in the cluster's zone.
+earlier schedule and zone, and `status.backup.schedule` and `timeZone` name
+them. The exception is a cluster whose CronJobs take no time zone at all: there
+the new schedule runs, in the cluster's zone.
 
 ### Which sets are kept
 
