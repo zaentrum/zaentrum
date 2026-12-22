@@ -348,6 +348,15 @@ portal-api offers the page what it offers today, and more:
 | `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); 200 with `id` and `cleared`, false where no code was set and nothing was changed, and true where chino-api does not say whether a code is set but takes the clearing; with an outside identity provider too, `{id}` then the account's subject |
 | `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 200 with `id`, `removed`, false where there was none, and `kinds`, those that went; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
+The changes of one person, `PATCH` and `DELETE /api/portal/people/{id}`, its
+`/invite`, `/lock` and `/second-factor`, also take `?ifAccount=`, the id of
+the account the change is meant for. Where `{id}` is another account's by
+then, as a username can be, nothing is changed and the answer is 409
+`account_changed`, “This is another account than the one the change was meant
+for. Nothing was changed.” The ids are compared letter by letter, and the
+change goes to the id that was compared. Without `ifAccount` there is no such
+condition.
+
 A right on an admin is refused with 400, as a cap is today: a right is for a
 user. Choosing the role admin in the form empties the rights. A library id
 the catalog does not name is refused with 400, unless the account holds it:
@@ -946,13 +955,22 @@ the invite included, which `people set` reads as its plan. P.C2 names the
 same route and adds the rights to it; whichever of the two is built first
 serves it, so P.C17 doesn't wait for P.C2.
 
+A username can move to another account between a question and the change. So
+`people invite`, `people set`, `people remove`, `people clear-code` and
+`people remove-second-factor` each read
+`GET /api/portal/people/username:{username}` as their plan, and the id it
+answers goes with the change as `ifAccount` (section The person's page).
+A `zae` from before `bind`
+([a question that goes by its plan](../../docs/extending/cli.md#a-question-that-goes-by-its-plan))
+sends the change without it.
+
 | Command | Does | Calls |
 |---|---|---|
 | `zae portal people` | everyone, as the page lists them: name, username, email address, role, rating cap, status and invite; `--role`, `user` or `admin`, and `--status`, `enabled` or `disabled`, narrow the list, which portal-api narrows by its parameters `role` and `status` | `GET /api/portal/people` |
 | `zae portal people add <username>` | adds a person with `--name`, `--role`, `user` or `admin`, `--rating-cap`, an age from 0 to 21, and `--email`; `--send` mails the link where mail is set up. Asks first; then prints the first invite link once, with the dialog's sentences and what became of the mail | `POST /api/portal/people`, `--send` as `sendInvite` |
-| `zae portal people invite <username>` | makes a new invite link, which stops the older ones, and prints it once, with the dialog's sentences and what became of the mail; `--send` mails it. Asks first | `POST /api/portal/people/username:{username}/invite` |
+| `zae portal people invite <username>` | makes a new invite link, which stops the older ones, and prints it once, with the dialog's sentences and what became of the mail; `--send` mails it. Asks first, with the person's name | `POST /api/portal/people/username:{username}/invite` |
 | `zae portal people set <username>` | changes what it is given: `--name`, `--role`, `--rating-cap`, `none` taking the cap off, `--email`, empty taking the address off, and `--enabled`, `--enabled=false` switching the account off. Asks first, with the person as they are now, which its plan reads, and each value given | `PATCH /api/portal/people/username:{username}`; the plan `GET /api/portal/people/username:{username}` |
-| `zae portal people remove <username>` | deletes the person with what the apps keep of them; asks for the username to be typed | `DELETE /api/portal/people/username:{username}` |
+| `zae portal people remove <username>` | deletes the person with what the apps keep of them; shows the person's name and asks for the username to be typed | `DELETE /api/portal/people/username:{username}` |
 
 Once P.C2 is built, `people set` takes the rights too: `--libraries`, once
 for each library's id and given empty for every library, `--downloads`,
@@ -1067,6 +1085,7 @@ What the servers answer, and what each answer means to a client:
 | 400 | portal-api, a person | a value it does not take, in a sentence for the admin |
 | 409 | portal-api, a person | a change the rules do not allow, in a sentence for the admin |
 | 409 `libraries_changed` | portal-api, a person | the account's list is not the one the change was made over: nothing is written |
+| 409 `account_changed` | portal-api, a person | the account is not the one the change was meant for (`ifAccount`): nothing is changed |
 | 502 | portal-api, a person | the identity provider did not keep a value, or did not answer; for a change that names libraries, the catalog did not answer |
 
 ## Words
@@ -1089,6 +1108,7 @@ stand for any.
 | The rights tab | “Libraries” · “every library” · a library's name, or “2 chosen” · “clear libraries” · “None chosen: every library, and each one added later.” · “not in the catalog” · “the catalog did not answer” · “not saved: the catalog did not answer” · “try again” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
 | The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
 | `zae portal people set`'s question | each value given, as `zae` lists a declared command's inputs, under its name; then “now” and the person's fields: “name”, “role”, “rating cap” (“none”, “up to 12”), “status” (“enabled”, “disabled”), and once P.C2 is built “libraries” (“every library”, “1 library”, “2 libraries”), “downloads” (“on”, “no downloads”), “highest quality” (“no limit”, “High (1080p)”) and “streams at once” (“no limit”, “1 stream”, “2 streams”) · “go on? [y/N]” (amended on 22 December 2026, the owner) |
+| The questions of `zae portal people invite` and `people remove` | each value given, as `zae` lists a declared command's inputs, under its name; then “name” and the person's name · for `people invite` “go on? [y/N]”, for `people remove` “type {username} to go on:” (amended on 22 December 2026) |
 | `zae portal people add` and `people invite`, after the question | “invite link for {username}:” and the link · “Send {username} this link. With it they choose their own password, then sign in on any app with their username.” · “Works once, until {date}. It is shown only now; a new one replaces it.” · with `--send`, by `mail`, the sentences of the link's dialog in [Running the platform](./operations.md#words-of-the-people-page-and-the-sign-in-page), {address} the address given, or for `people invite` the `email` its route answers, {name} the username (amended on 22 December 2026, the owner) |
 | The security tab | “account lock” · “status” · “set” · “not set” · “unknown” · “since” · “3 Nov 2026” · “clear code” · “second factor” · “authenticator app” · “passkey” · “recovery codes” · “on”, for a kind without a word of its own · “off” · “remove second factor” · why it is off: “own account” · “administers the identity provider” · “password” · “new invite link” · “couldn't load security” (amended on 22 December 2026) |
 | clear code | “clear code” · “Mia's account opens without a code on a shared device until Mia sets a new one.” · “cancel” · “clear code” · the toast “Mia's code cleared” |
