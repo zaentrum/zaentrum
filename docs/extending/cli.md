@@ -21,9 +21,12 @@ it leaves no trace.
 2. portal-api aggregates: `GET /api/portal/cli/discovery` reads the
    descriptors of everything that may declare and returns one document. Who
    may declare is the platform's own state: the platform's own services,
-   which portal-api knows in its code — itself and katalog-manager — and the
-   apps of the registry that are switched on and carry a proxy address
-   (addons). **Installing an addon is what registers its CLI surface** — the
+   which portal-api knows in its code — itself, katalog-manager and chino-api —
+   and the apps of the registry that are switched on and carry a proxy address
+   (addons). chino-api's descriptor is read where the platform gives portal-api
+   chino-api's address (`PORTAL_CHINO_API_URL`), which the operator gives with
+   the bundled identity provider; without it the document names no `chino`.
+   **Installing an addon is what registers its CLI surface** — the
    install creates the app with its proxy URL. No other workload is read, and
    candidates never come from the request, which is what keeps a fanning-out
    endpoint SSRF-proof. A descriptor that breaks the rules of
@@ -165,8 +168,9 @@ says what an admin's command needs: its inputs, a question before it changes
 something, how its answer is shown and paged, files in and out, secrets, a
 stream to follow, a state to wait for. With it the platform's own services
 declare their commands too — `zae portal …` is portal-api's descriptor,
-`zae catalog …` katalog-manager's — and an addon's commands can do what
-theirs do ([ADR-0025](../adr/0025-every-face-offers-what-it-is-meant-to.md)).
+`zae catalog …` katalog-manager's, `zae chino …` chino-api's — and an addon's
+commands can do what theirs do
+([ADR-0025](../adr/0025-every-face-offers-what-it-is-meant-to.md)).
 
 ```json
 {
@@ -287,7 +291,7 @@ what changes for an addon a release ahead.
 | Field | Says |
 |---|---|
 | `capabilityVersion` | `2` |
-| `base` | A **platform service's** path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager. An addon names none — see [whose descriptor it is](#whose-descriptor-it-is) |
+| `base` | A **platform service's** path on the instance's own origin, under which its commands' paths lie: `/api/portal` for portal-api, `/api/manage` for katalog-manager, `/api` for chino-api. An addon names none — see [whose descriptor it is](#whose-descriptor-it-is) |
 | `commands[].name` | One to three words of lowercase letters, digits and hyphens, separated by spaces: `things add` is run as `zae example things add`. No two commands of a service have one name |
 | `commands[].method`, `.path` | The call, as in version 1. Every path a descriptor declares holds to [the rule of a path](#the-rule-of-a-path) |
 | `commands[].role` | `user` or `admin`, as in version 1; or `none`, for a route that takes no sign-in: `zae` then sends no bearer |
@@ -574,7 +578,7 @@ descriptor:
   - calls itself by a word `zae` keeps for its own commands — `login`,
     `logout`, `whoami`, `doctor`, `discover`, `require`, `addon`, `platform`,
     `setup`, `debug`, `version`, `help` — or, for a `zae` of version 2, by a
-    platform service's name, `portal` or `catalog`, or by `backup` or
+    platform service's name, `portal`, `catalog` or `chino`, or by `backup` or
     `machine`;
   - gives an input that takes a flag the name of one of `zae`'s own flags;
   - gives a `file` or a `secret` input a `default`;
@@ -600,6 +604,10 @@ descriptor:
   - an `as` names no command of the service;
   - a read declares a `body` and the service is not the platform's own, or
     a read names neither a path nor a body.
+
+  And, for chino-api's, where a path of it starts with `portal` or `manage`,
+  or has a first segment an input could fill: its base, `/api`, holds the bases
+  of portal-api and katalog-manager under it.
 
   And, for a descriptor of either version, where a JSON object in it names a
   key twice, or two keys that differ only by case, or it holds bytes that are
@@ -807,7 +815,9 @@ registers its app with a `proxyUrl` — and nothing else: no route, no origin.
 A platform service's commands are reached at its `base` on the instance's
 own origin: `zae` calls the instance's address, then the `base`, then the
 command's path, never another host — and only for a service the document
-marks `platform`.
+marks `platform`. The instance's address is the platform's host, which answers
+`/api` with chino-api also where chino has a host of its own
+(`routing.mode: subdomains`).
 
 **What an addon is given.** A command run through the app proxy reaches the
 addon with the admin's bearer, whole, as every request through the proxy
@@ -1531,7 +1541,7 @@ What makes it safe to script:
 | Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | ✅ shipped in portal-api in `v0.6.6` |
 | Running commands of version 2 (inputs, the plan and its question, tables and pages, files, secrets, `--follow`, `--wait`) | 🔶 built in zae; needs a portal-api that answers version 2 |
 | A question that goes by its plan (`with`, `typeIf`, `stop`, `bind`) and a refusal in full | 🔶 built in zae. portal-api declares `bind` for `zae portal people set`, `invite`, `remove`, `clear-code` and `remove-second-factor`. katalog-manager declares `stop` for `zae catalog libraries set`, `remove`, `add-folder` and `remove-folder` and for `zae catalog move`, and a refusal in full for `libraries add-folder`. No platform service declares `with` or `typeIf` yet |
-| A platform service's own commands (`zae portal …`, `zae catalog …`) | 🔶 portal-api declares `zae portal`'s people, mail and registry commands, katalog-manager `zae catalog`'s title, rules, processing and activity commands; the others come with the changes that declare them |
+| A platform service's own commands (`zae portal …`, `zae catalog …`, `zae chino …`) | 🔶 portal-api declares `zae portal`'s people, mail and registry commands, katalog-manager `zae catalog`'s title, rules, processing and activity commands, chino-api `zae chino accounts gone` and `accounts gone delete` (in no release yet); the others come with the changes that declare them |
 | `zae addon add`, `list`, `status`, `upgrade`, `remove` | 🔶 built in zae against the [addon chart](./charts.md) API; needs a portal-api and operator that ship it |
 | `zae platform status`, `update`, `restart`, `scale` | 🔶 built in zae against the portal's operator console; needs an operator-managed instance. The controller's own image stays out of scope — that is its [install bundle](../operator.md#install) |
 | `auth` in the discovery document (`PORTAL_CLI_CLIENT_ID`) | ✅ shipped in portal-api |
