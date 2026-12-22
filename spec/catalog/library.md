@@ -220,7 +220,8 @@ These are the rules:
    `moveTitles`: a movie into a movies library, a series with its seasons and
    episodes into a shows library. An episode cannot be moved alone.
 4. **A series is found by its name within its library.** Two shows libraries
-   may each hold a show of the same name; they are two series.
+   may each hold a show of the same name; they are two series. A new episode
+   in the default folder also finds a series an admin moved (below).
 5. **A library is deleted only when it is empty**, or with the library its
    titles move to. Deleting it frees its folders and deletes no file.
 
@@ -248,7 +249,18 @@ rules that hold for it alone:
 
 The first library of a kind is whichever library of that kind has the default
 folder. An admin may give the default folder to a library of a kind that has
-none; that library is then the first of its kind.
+none; that library is then the first of its kind. When a first library is
+deleted with the library its titles move to, that library gets the default
+folder and keeps its own scan mode and interval.
+
+A series of the default folder stays one series when an admin moves it. A new
+episode in the default folder goes to the series of its name in the first shows
+library. If there is none, it goes to the series of its name in another shows
+library that already has an episode from the default folder; of several, to the
+one the catalog made first. An episode whose file is in no library's folder any
+more counts as one from the default folder, unless its library has a folder an
+admin added. Only if no such series is found does the catalog make one, in the
+first shows library.
 
 This is how today's one folder becomes the first libraries. At its first start
 with this change, on a catalog that has no library, katalog-manager does this
@@ -830,14 +842,17 @@ its own, that role is granted them.
 |---|---|---|---|
 | `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles and of its titles whose file is gone, its scan mode and interval, whether it is watched and, if not, why, the scan that runs, its last scan, when its next scan is due, whether it is a first library | |
 | `library` | `id` | that library, or none | |
-| `createLibrary` | `name`, `kind`; optional `id`, `scanMode`, `scanInterval`, and a first folder as `volume` and `path` | the library; with a folder, its first scan has started | `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `LIBRARY_ID`, `LIBRARY_ID_TAKEN`, `LIBRARY_LIMIT`, `SCAN_INTERVAL`, and a folder's refusals |
-| `updateLibrary` | `id`, and any of `name`, `scanMode`, `scanInterval` | the library | `NOT_FOUND`, `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `SCAN_INTERVAL` |
-| `deleteLibrary` | `id`; optional `moveTitlesTo`, a library's id | true | `NOT_FOUND`, `LIBRARY_NOT_EMPTY`, `LIBRARY_KIND` |
-| `moveTitles` | `itemIds`, up to 500, and `library` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE` |
+| `createLibrary` | `name`, `kind`; optional `id`, `scanMode`, `scanInterval`, and a first folder as `volume` and `path` | the library; with a folder, its first scan has started | `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `LIBRARY_ID`, `LIBRARY_ID_TAKEN`, `LIBRARY_LIMIT`, `SCAN_INTERVAL`, `UNAVAILABLE`, and a folder's refusals |
+| `updateLibrary` | `id`, and any of `name`, `scanMode`, `scanInterval` | the library | `NOT_FOUND`, `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `SCAN_INTERVAL`, `UNAVAILABLE` |
+| `deleteLibrary` | `id`; optional `moveTitlesTo`, a library's id | true | `NOT_FOUND`, `LIBRARY_NOT_EMPTY`, `LIBRARY_KIND`, `UNAVAILABLE` |
+| `moveTitles` | `itemIds`, up to 500, and `library` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE`, `TOO_MANY`, `UNAVAILABLE` |
 | `folderChoices` | optional `volume` and `path`, and `forLibrary` | without a volume, the volumes by name. With one, that folder's folders by name, at most 500, how many more there are, and the way back as the folders above it. Each folder says whether `addLibraryFolder` would take it for that library, and if not, the code and the sentence. A hidden folder and a link that leads out of the volume are never answered | `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND` |
 | `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT` |
 | `removeLibraryFolder` | `library`, `folder` | the library | `NOT_FOUND`, `FOLDER_DEFAULT` |
 | `Item.inLibrary` | | the library a title belongs to: its id and its name; none for an item of another type | |
+
+`UNAVAILABLE` says that the catalog's database does not have the changes
+libraries need yet; nothing is changed.
 
 A folder answers its id, its name as the catalog writes it (`archive:/films`),
 its volume and path, whether it is the default folder, how many of the
@@ -1134,6 +1149,8 @@ inside one is filled in.
 | `LIBRARY_NOT_EMPTY` | “This library still holds titles. Move them to another library of its kind first.” |
 | `LIBRARY_KIND` | “Movies go into a movies library, and shows into a shows library.” |
 | `TITLE_NOT_MOVABLE` | “An episode moves with its series. Move the series.” |
+| `TOO_MANY` | “Move 500 titles at most at a time.” |
+| `UNAVAILABLE` | “The catalog's libraries can't be changed until its database is updated.” |
 | `SCAN_INTERVAL` | “Use an interval from 1 minute to 7 days.” |
 | `VOLUME_UNKNOWN` | “No volume with this name is mounted.” |
 | `FOLDER_NOT_FOUND` | “This folder isn't there. Choose another one.” |
