@@ -1534,6 +1534,7 @@ route:chino-api:DELETE /api/v1/notices/{noticeId},route,chino-api,DELETE /api/v1
 route:chino-api:GET /api/config,route,chino-api,GET /api/config,,,internal/http/router.go:58
 route:chino-api:GET /api/healthz,route,chino-api,GET /api/healthz,,,internal/http/router.go:44
 route:chino-api:GET /api/openapi.yaml,route,chino-api,GET /api/openapi.yaml,,,internal/http/router.go:51
+route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:274
 route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:217
 route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:236
 route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:152

@@ -90,7 +90,7 @@ address.
 | `POST /api/portal/people/{id}/invite` | a new invite link, mailed to their address with `send`; the older ones stop working |
 | `GET` and `POST /api/portal/invites/{token}` | without a sign-in: whose invite it is, and setting the password, once |
 | `DELETE /api/portal/me` | for chino-api, with the person's bearer and the services' shared deletion token: deletes the person's own account, their invites and notices |
-| `GET /api/portal/accounts/{sub}` | for chino-api, with the deletion token alone: whether the identity provider has the account, `{"account": "…", "state": "gone"}` or `"there"`; an error where it can't be told |
+| `GET /api/portal/accounts/{sub}` | for chino-api, with the deletion token alone: whether the identity provider has the account, `{"account": "…", "state": "gone"}` or `"there"`; an error where it can't be told. chino-api asks it after a person's own deletion, and for an admin's count of the accounts that are gone |
 
 A deletion that chino-api refuses deletes nothing. Where the account's own
 deletion fails after chino-api has deleted the data, the admin is answered the
@@ -109,6 +109,21 @@ portal-api delete the account, and deletes the person's data once the account
 is gone. Where it couldn't, it asks portal-api later whether the account is
 gone, and deletes the data only when the answer is that it is
 ([Settings](../chino/settings.md), section 16.5.6).
+
+After a restore of chino-api's database, an admin can count the accounts it
+keeps data of that are gone (`GET /api/v1/admin/accounts/gone`, the admin's
+bearer in the header). The count changes nothing and runs only when asked. An
+account is gone only where portal-api answers 200, names it and says gone. One
+it can't tell of is unknown, and a count that can't go on says it is
+incomplete. It asks first for the accounts longest without activity. Gone is
+what the identity provider in use says. Where the provider was restored from a
+backup, set up anew or replaced, accounts it no longer has under the same id
+are listed although their people live. Last activity is the latest time a row
+carries, and a watched mark carries the day it was set for. Where accounts are
+not deleted here, as with an outside identity provider, there is no count.
+Nothing is deleted in bulk. chino-api's route for an account's data takes the
+account deletion token, which chino-api and portal-api hold: no page or command
+deletes a listed account yet. The count is in no release yet.
 
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes
