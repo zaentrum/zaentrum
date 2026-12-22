@@ -505,7 +505,7 @@ typed.
 | `zae portal tiles add <key>`, `tiles set <key>` | a tile with `--app`, `--space`, `--title`, `--description`, `--icon`, `--target`, `--order`, `--open`, `--enabled` and `--audience` | `POST /api/portal/tiles`, `PATCH /api/portal/tiles/{key}` |
 | `zae portal tiles remove <key>` | removes the tile | `DELETE /api/portal/tiles/{key}` |
 | `zae portal slots` | every slot row: key, addon, slot, kind, label, order, on or off | `GET /api/portal/extensions` |
-| `zae portal slots add <key>`, `slots set <key>` | a slot row with `--addon`, `--slot`, `--kind`, `--label`, `--icon`, `--url`, `--method`, `--status-url`, `--order` and `--enabled` | `POST /api/portal/extensions`, `PATCH /api/portal/extensions/{key}` |
+| `zae portal slots add <key>`, `slots set <key>` | a slot row with `--addon`, `--slot`, `--kind`, `--label`, `--icon`, `--link` (the row's `url`; `--url` is the instance's address to `zae`), `--method`, `--status-url`, `--order` and `--enabled` | `POST /api/portal/extensions`, `PATCH /api/portal/extensions/{key}` |
 | `zae portal slots remove <key>` | removes the slot row | `DELETE /api/portal/extensions/{key}` |
 | `zae portal notices` | each addon's notices, counted: how many, how many unread, for how many people, and when the newest came; never what one says or whom it is for. `--addon` names one | `GET /api/portal/notices` |
 
