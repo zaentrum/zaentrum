@@ -764,6 +764,8 @@ def verify_artifacts(version, comps):
                 have = set()
                 problems.append(f"{c.name} has no GitHub release {version}")
                 continue
+            if rel.get("isDraft"):
+                problems.append(f"{c.name}'s release {version} is a draft")
             for asset in c.assets:
                 name = asset.format(v=version[1:])
                 if name not in have:

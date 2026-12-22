@@ -396,5 +396,42 @@ class TestStartingTheBuildsOfASkippedCommit(unittest.TestCase):
         self.assertNotIn("image.yml -R zaentrum/zae --ref v0.7.0 -f", out.getvalue())
 
 
+class TestAReleaseLeftAsADraft(unittest.TestCase):
+    """A draft holds its files and nobody can fetch them."""
+
+    def finish(self, draft, *more):
+        def gh_json(*args):
+            repo = args[args.index("-R") + 1].split("/")[1]
+            comp = next(c for c in release.COMPONENTS if c.name == repo)
+            return {"isDraft": draft, "assets": [{"name": a.format(v="0.7.0-rc.1")} for a in comp.assets]}
+        out, err = io.StringIO(), io.StringIO()
+        with tempfile.TemporaryDirectory() as notes, \
+                mock.patch.object(release, "run"), \
+                mock.patch.object(release, "gh_json", gh_json), \
+                mock.patch.object(release, "release_commit", return_value=("0" * 40, True)), \
+                mock.patch.object(release, "remote_tags", return_value={"v0.7.0-rc.1": "0" * 40}), \
+                mock.patch.object(release, "wait_for_builds", side_effect=AssertionError("--no-wait")), \
+                mock.patch.object(release, "tool_problems", return_value=[]), \
+                mock.patch.object(release, "image_published", return_value=True), \
+                mock.patch.object(release, "image_origin", return_value=[]), \
+                mock.patch.object(release, "asset_origin", return_value=[]), \
+                mock.patch.object(release, "notes_for", return_value=("", 0, "")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = release.main(["finish", "v0.7.0-rc.1", "--no-wait", "--notes-dir", notes, *more])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_finish_reports_a_draft_release(self):
+        code, out, err = self.finish(True)
+        self.assertEqual(1, code)
+        self.assertIn("zae's release v0.7.0-rc.1 is a draft", out)
+        self.assertIn("zaentrum-operator's release v0.7.0-rc.1 is a draft", out)
+        self.assertIn("incomplete", err)
+
+    def test_finish_passes_published_releases(self):
+        code, out, err = self.finish(False)
+        self.assertEqual((0, ""), (code, err))
+        self.assertNotIn("is a draft", out)
+
+
 if __name__ == "__main__":
     unittest.main()
