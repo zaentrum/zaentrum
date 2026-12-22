@@ -379,12 +379,14 @@ that takes an account by its username, and its files only with `--files`:
                 { "lines": [ { "text": "removes {title}" } ] },
                 { "title": "goes with it", "items": "files",
                   "when": { "with": "files" } },
+                { "title": "only copies, gone for good", "items": "onlyCopies",
+                  "when": { "path": "onlyCopies", "set": true, "with": "files" } },
                 { "title": "refused", "lines": [ { "text": "{refused}" } ],
                   "when": { "path": "refused", "set": true } } ] } },
     "type": { "plan": "title" },
     "typeWhen": "files",
     "typeIf": { "path": "onlyCopies", "set": true },
-    "stop": { "path": "refused", "set": true },
+    "stop": { "path": "removable", "set": false },
     "bind": { "plan": "id", "query": "ifAccount" }
   },
   "output": { "refusal": "full", "lines": [ { "text": "removed" } ] } }
@@ -392,12 +394,19 @@ that takes an account by its username, and its files only with `--files`:
 
 | Member | Says | A `zae` built before it |
 |---|---|---|
-| `with`, in any `when` | A `bool` input that has to be given, as true, beside what the `when` asks of the answer. With nothing else in the `when`, the input alone decides | shows the part without the input too: more than it needs to, never less |
+| `with`, in any `when` | A `bool` input that has to be given, as true, beside what the `when` asks of the answer. With nothing else in the `when`, the input alone decides, except in `wait.failed`, which then never holds, and in `typeIf` and `stop`, which need a `path` | shows the part without the input too: more than it needs to, never less |
 | `confirm.typeIf` | A `when` on the plan's answer: the value of `type` is typed only where it holds, and otherwise the question is *go on? [y/N]*. With `typeWhen`, both have to hold. Where the answer holds nothing at the path, or `null`, the value is typed: an answer that doesn't say is not one that says no | asks for the value wherever `typeWhen` does: the stronger question |
-| `confirm.stop` | A `when` on the plan's answer: where it holds, the plan is shown and the command ends with exit `1`. Nothing is asked and nothing sent, with `--yes` too. Where the answer holds nothing at the path, `set` doesn't hold, and the question is asked | shows the plan, asks, and sends the call. **The service refuses it itself**, whatever its plan said |
+| `confirm.stop` | A `when` on the plan's answer: where it holds, the plan is shown and the command ends with exit `1`. Nothing is asked and nothing sent, with `--yes` too. What it does on a missing value is its declarer's to choose, below | shows the plan, asks, and sends the call. **The service refuses it itself**, whatever its plan said |
 | `confirm.bind` | An id in the plan's answer that goes with the command's own call: `plan`, the path to it, and `query`, the parameter that carries it. Where the call's own words stand for something else by then, the service changes nothing and answers `409` with its sentence | sends the call without the parameter |
 | `output.refusal`: `"full"` | The service's sentence is printed in full, on one line, where it refuses the command, and not cut at 200 characters: for a refusal that lists what is gone or left | cuts it |
 
+- **A `stop` with `"set": true` or `is` lets the call through where the value is
+  missing**, or of another type than expected: the `when` doesn't hold, so the
+  question is asked, and with `--yes` the call is sent. Declare it the other
+  way round: name a member that is there when the command may go on, with
+  `"set": false`, or with `not` and the value that lets it, such as
+  `{"path": "removable", "not": [true]}`. Both stop on a missing value, and
+  the latter on every other value too.
 - **`bind` is for a command that names its target by a word that can move**,
   such as a username: the word is looked up once for the question and once for
   the change. The service compares the id with the one it is about to change,
@@ -405,9 +414,10 @@ that takes an account by its username, and its files only with `--files`:
   comes from an older `zae`: the service goes by the word alone, as before, or
   refuses it with `409` where that is not good enough — then the command needs
   a newer `zae`, and its sentence says so.
-- **The id is text a service answered**, so it has one form: a whole number, or
-  a text of 1 to 200 of the characters `A`–`Z`, `a`–`z`, `0`–`9` and
-  `. _ : @ = + -`, the first a letter or a digit. It is escaped as the
+- **The id is text a service answered**, so it has one form: a number written
+  in digits alone, at most 200 — not `1.5` or `1e5` — or a text of 1 to 200
+  of the characters `A`–`Z`, `a`–`z`, `0`–`9` and `. _ : @ = + -`,
+  the first a letter or a digit. It is escaped as the
   parameter's value. Anything else there, or nothing, ends the command with
   exit `1`: nothing is asked or sent, with `--yes` too.
 - **`query` is a name of letters and digits** that starts with a letter, at most
@@ -418,8 +428,10 @@ that takes an account by its username, and its files only with `--files`:
 - **`--yes`** answers the question, the stronger one too. It passes neither
   `stop` nor `bind`.
 - **A refusal in full** is the sentence a JSON answer holds, or a GraphQL
-  error's message. Anything else that came back, such as a proxy's page, is cut
-  as before, and one longer than 65,536 characters is cut there and says so.
+  error's message in a 2xx answer. Anything else that came back, such as a
+  proxy's page, is cut as before; so is an answer over 1 MiB, as any other. A
+  sentence longer than 65,536 characters is cut there and says so. A secret
+  input's value and the sign-in's bearer are printed as *set*.
 
 The members stand in `confirm` and `output`, which portal-api passes on as they
 are, so they reach `zae` through any platform that reads version 2.
@@ -646,7 +658,8 @@ exit `1`, where the command:
 - asks for a value to be typed, in `confirm.type`, and there is none to
   type: the plan's answer does not hold it, or the input is not given or is
   a secret. The question does not become one that *y* answers;
-- declares something of its question that can't be held to: `typeIf`, `stop` or
+- declares something of its question that can't be held to: a `typeWhen` that
+  names no `bool` input of the command, `typeIf`, `stop` or
   `bind` without a `plan`, `typeIf` without a `type`, `typeIf` or `stop` without
   a `path` and one of `is`, `not` and `set`, a `bind` whose `plan` is empty or
   whose `query` breaks its rule, or a `with` that names no `bool` input of the
