@@ -38,7 +38,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | Reach it from outside the home with no router or DNS setup | operator | no | no | no | — |
 | Run the platform on an ARM machine | operator | — | — | no | [A. One-command appliance](../../docs/self-hosting.md#a-one-command-appliance), [platform install](../platform/install.md) |
 | Encode on an Intel or AMD graphics chip | operator | no | no | no | [GPU (NVENC)](../../docs/prerequisites.md#gpu-nvenc), [platform install](../platform/install.md) |
-| Move the platform to another machine with its people, settings, history and library | operator | — | no | no | [portal operations](../portal/operations.md) |
+| Move the platform to another machine with its people, settings, history and library | operator | partial | partial | partial | [moving](../../docs/moving.md), [portal operations](../portal/operations.md) |
 | Mount further volumes for the library's folders | operator | — | — | built | [catalog library](../catalog/library.md) |
 | Check a machine before installing: processor, cores, memory, disk, container runtime | operator | — | no | — | [platform install](../platform/install.md) |
 | See which encoder the workers run with, and why not the one asked for | admin | no | no | no | [platform install](../platform/install.md) |
@@ -70,7 +70,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Reach it from the home's phones and TVs with no name or certificate of one's own: sign-in needs https on every name but localhost, and the Android apps refuse plain http
 - Run the platform on an ARM machine: every image is built for amd64 alone
 - Encode on an Intel or AMD graphics chip: the encoders are NVIDIA's and the CPU's
-- Move the platform to another machine with its people, settings, history and library: a dump restores into the install that made it; nothing carries an install over
+- Move the platform to another machine with its people, settings, history and library: restores into another install, without the old Secrets in no release yet; sets and files copied by hand; nothing on the first run
 - Mount further volumes for the library's folders: spec.storage.libraryVolumes mounts up to 8 further claims; one that cannot be mounted is named by the condition LibraryVolumes
 - See where the backups are, how old and how large the newest is, and each one's version: the backups page and zae portal backups list the sets on the claim with their version
 - Make a backup of the bundled databases now, without waiting for the schedule: asked on the backups page, with zae portal backups now or with the annotation zaentrum.io/backup-request, answered in status.backup.request

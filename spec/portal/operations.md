@@ -34,7 +34,7 @@ of the goals are measured by what this page specifies:
 | The platform has to | Today | With this page |
 |---|---|---|
 | tell whoever runs it of a failure before the household notices | five alerts are mailed to the admins where mail is set up; no page and no bell of the portal shows them | six alerts, in the portal's bell for admins and by mail; the sixth, an automation that stopped, within 15 minutes (proposed) |
-| be back after a dead disk, with little lost | the bundled databases restore into the install that made them | a backup restores into any install of its version or a newer one, from the portal and the CLI |
+| be back after a dead disk, with little lost | the bundled databases restore into another install of the same version or a newer one (in no release yet; a release needs the old install's Secrets); the sets and the library's files are copied by hand | a backup restores into any install of its version or a newer one, from the portal and the CLI |
 | lose nothing of the library | the databases: up to a day; the files: what their storage keeps | the same, said on a page: where the backups are, how old the newest is, and what only the library's own storage keeps |
 | never be left broken by an update | it checks itself after each update; nothing says how an update is undone | an alert when an update fails; in a cluster a backup before each update, and the way back in the documentation. On one machine the updater of [Installing and updating](../platform/install.md) undoes it |
 | keep its library within its storage | a volume 90 % full raises an alert; nothing stops what fills it | under a floor the admin sets, the automations that add to the library are paused, and the admins are told (proposed) |
@@ -52,9 +52,10 @@ and moving, and
 ## As built
 
 This section says what the platform does as of 22 November 2026; its pages and
-commands, its mail, what the portal and the CLI show of the backups and the
-volumes, and what it does between its steps, as of 22 December 2026, as the code
-of each repository's main branch has it.
+commands, its mail, its backups and restores, what the portal and the CLI show
+of them and of the volumes, another machine, and what it does between its
+steps, as of 22 December 2026, as the code of each repository's main branch has
+it.
 
 ### The pages and commands for running the platform
 
@@ -115,20 +116,23 @@ platform's certificate.
   alerts. While mail is not set up nothing is sent. The mail page's words for
   that state say that alerts show in the bell only; no bell shows them yet
   (R.C9).
-- **An invite is handed over by hand.** An admin adds a person on the People
-  page with a name, a username, a role and a rating cap; no address is asked
-  for. The page then shows the person's invite link once, in a dialog, with
-  “Send Mia this link: with it they choose their own password, then sign in on
-  any app with their username.” and **Copy Invite Link**. The link works once,
-  for 7 days (`PORTAL_INVITE_TTL`). portal-api's routes take an address and
-  mail the link when asked ([people and addresses](#people-and-addresses));
-  the page has neither the field nor the switch.
+- **An invite goes by mail, or is handed over by hand.** An admin adds a person
+  on the People page; the field **email** is optional. Where mail is ready and
+  the person has an address, **add person** and the question before a new link
+  have the switch **send the link by mail**, on at first. The page then shows
+  the invite link once, in a dialog, with “Send Mia this link. With it they
+  choose their own password, then sign in on any app with their username.”,
+  **copy invite link** and what became of the mail
+  ([people and addresses](#people-and-addresses)). The link works once, for 7
+  days (`PORTAL_INVITE_TTL`). The field and the switch are in no release
+  yet.
 - **A forgotten password needs mail, or an admin.** The chart's realm is made
   with the password reset off; the realm job switches it on where mail is set
   up and off where it is not. With it the sign-in page shows “Forgot
   password?”, and the bundled identity provider mails the link to the
-  account's address; an account without an address gets none, and no page
-  sets one. Without it the page says “Forgot your password? Ask an admin for a
+  account's address; an account without an address gets none until one is set,
+  on the People page or on the identity provider's account page. Without it the
+  page says “Forgot your password? Ask an admin for a
   new invite link.”, and the admin makes one on the People page.
 - **The first admin has a placeholder address**, at the domain
   `zaentrum.local`, from the realm's import.
@@ -189,8 +193,10 @@ sets.
   identity provider: accounts, password hashes, roles, clients) and `portal`
   (the registry, addons, invites, notices, the setup mark).
 - **When.** Every day at midnight (`spec.backup.schedule`, `@daily`), in the
-  time zone of the cluster. A run that was missed while the cluster was down
-  still runs within six hours.
+  zone `spec.backup.timeZone` names, a name of the time zone database; without
+  it in the time zone of the cluster's controller manager. A run that was
+  missed while the cluster was down still runs within six hours. The field is
+  in no release yet.
 - **On request.** The annotation `zaentrum.io/backup-request` on the
   platform's resource, with a value not yet answered, starts one backup from
   the schedule's own job once no backup and no restore runs. Where the
@@ -220,7 +226,11 @@ sets.
   that runs (`running`) and the request answered last (`request`). The condition
   `Backup` is `Succeeded` with the dump's size and the claim's free space,
   `Failed` with the run's reason, `Disabled`, or `Scheduled` before the first
-  run.
+  run. Where the schedule has a zone, it also has `timeZone`, the zone the
+  schedule is read in, and `nextRun`, when it is next due, in UTC (an `@every`
+  schedule has none); `timeZoneRefused` says why `spec.backup.timeZone` is not
+  that zone. The backups page and `zae portal backups` read none of the three
+  and call the schedule's time the cluster's.
 - **Where nothing is backed up.** An install whose Postgres still runs on a
   volume that goes with its pod, and an install with external databases
   (`databases.mode: external`).
@@ -229,9 +239,13 @@ sets.
   stops every part that uses the database, portal-api and the identity
   provider among them, and suspends the backups; a job makes sure the dump is
   whole and refuses it otherwise, changing nothing; it recreates each
-  database; the parts start again and the realm job runs over the restored
-  realm. The phase is `Restoring` meanwhile and the platform is down.
-  `status.backup.restore` and the condition `Restore` say where it stands:
+  database; with the bundled identity provider it then brings the provider in
+  step with this install, the provider still stopped: its own admin, the
+  `zaentrum-manager` client, and the accounts whose password the platform
+  keeps in a Secret and nobody has changed get this install's (in no release
+  yet; [what a restore does](#what-a-restore-does), step 6); the parts start
+  again and the realm job runs over the restored realm. The phase is
+  `Restoring` meanwhile and the platform is down. `status.backup.restore` and the condition `Restore` say where it stands:
   `Stopping`, `Running`, `Succeeded`, `Failed` or `Refused`. Before
   anything stops, the operator holds the set to the version that runs
   ([the version rule](#the-version-rule)): a set made by a newer release is
@@ -248,14 +262,16 @@ sets.
 
 ### Another machine
 
-The operator's README describes one way, by hand: keep the platform's six
-generated Secrets as a file, apply them in the new namespace before the
-resource, bring the claim with the dumps along, name it in
-`spec.backup.claimName`, and restore with the annotation. Without the old
-Secrets the restored identity database does not fit the new install: it
-holds the old password of the identity provider's own admin, which the
-operator's jobs sign in with, and the old secret of the `zaentrum-manager`
-client.
+A set restores into a new install of the same version or a newer one
+([moving](../../docs/moving.md)): the sets are brought along on their claim or
+copied into the new install's own, the library's files by the tools of their
+storage, and the restore is asked for as any other. The new install keeps its
+own Secrets: with the bundled identity provider the restore brings the provider
+in step with them, people keep the passwords the set holds, and the whole
+self-check then passes, as a test in the operator runs it, over containers that
+stand in for a cluster. This is in no release yet: in v0.6.9 the platform's six
+generated Secrets of the old install have to be applied in the new namespace
+before the resource.
 
 The one-container install keeps all three claims in one Docker volume. Its
 documentation tells the admin to copy the dumps and the Secrets off the
@@ -979,6 +995,11 @@ A set does not hold:
 
 - **On its schedule**, as today: `spec.backup.schedule`, every day at
   midnight by default, the newest `spec.backup.retention` kept, 7 by default.
+  `spec.backup.timeZone` names the zone the schedule is read in; the operator
+  refuses a name the time zone database does not hold, `Local`, and a zone
+  beside a schedule that names one itself, says why in
+  `status.backup.timeZoneRefused`, and leaves the schedule and zone as they
+  were. Without the field the zone is the cluster's controller manager's.
 - **On request.** The annotation `zaentrum.io/backup-request` on the
   resource, with a value the operator has not answered, starts one backup
   from the schedule's own job: the same script, the same mounts and the same
@@ -1166,7 +1187,11 @@ the sixth:
    install's Secret again, and the `zaentrum-manager` client has this
    install's secret. The operator regains the admin with the provider's own
    recovery, run against the restored database while the provider is
-   stopped, and removes what the recovery made.
+   stopped, and removes what the recovery made. The self-check's account,
+   and the demo user and the first administrator while nobody has changed
+   their password, get this install's too; every other account keeps the
+   password the set holds, and the restore's message names each of the
+   platform's own that does.
 7. It starts the parts. The realm job runs as after every restore: it writes
    the sign-in addresses of this install's name, the people client's secret
    and, where mail is set up, the mail settings.
@@ -2938,7 +2963,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C1 | Mail settings in the platform's resource | Operator | the resource has no field for a mail server; the bundled realm has no mail settings; portal-api is given none | section Mail, The settings: `spec.mail.host`, `.port`, `.encryption`, `.from`, `.fromName`, `.user`, `.secretName` and `.alertsTo`, with the same names in the chart's values and in every copy of the resource's schema ([adding a field](../../docs/updating.md#adding-a-new-cr-spec-field)); the operator gives them to portal-api as environment variables, has the realm job write them into the bundled realm, and says `NotSetUp`, `SecretMissing` or `Configured` in the condition `Mail`; it removes a mail Secret portal-api made once the resource names another | built |
 | R.C2 | portal-api sends mail | Server | no component sends mail | portal-api: sections Mail, What is sent, Sending and The mail page: an SMTP client with the three encryptions; plain-text mails with the words of the section Words; `GET`, `PUT` and `DELETE /api/portal/mail` and `POST /api/portal/mail/test`; a new password goes into a new Secret, which the resource then names; while mail is not set up nothing is sent and every answer says so | built |
 | R.C3 | The mail page | Portal | no page; mail cannot be set up | section Mail, The mail page: the tile mail in the settings group and the page at `/portal/mail`, with the form of the server and the sender, **save**, **send test mail**, **remove mail settings**, what is sent with the switch **mail alerts**, and who alerts go to with **change your address** and **further addresses**; its states and its words as the sections States and Words have them | built |
-| R.C4 | An address, and the invite by mail | Server, Portal | a person is added with a name, a username, a role and a rating cap; the invite link is shown once, to copy and hand over | portal-api: section Mail, People and addresses: `POST /api/portal/people` and `PATCH /api/portal/people/{id}` take `email`, one address for one account; `POST /api/portal/people` takes `sendInvite`, `POST /api/portal/people/{id}/invite` takes `send`, and both answer `mail`. The people page: the field **email**, the switch **send the link by mail**, and the link's dialog saying whether the mail was sent | approved |
+| R.C4 | An address, and the invite by mail | Server, Portal | a person is added with a name, a username, a role and a rating cap; the invite link is shown once, to copy and hand over | portal-api: section Mail, People and addresses: `POST /api/portal/people` and `PATCH /api/portal/people/{id}` take `email`, one address for one account; `POST /api/portal/people` takes `sendInvite`, `POST /api/portal/people/{id}/invite` takes `send`, and both answer `mail`. The people page: the field **email**, the switch **send the link by mail**, and the link's dialog saying whether the mail was sent | built |
 | R.C5 | “Forgot password?” only where mail is ready | Operator | the bundled realm allows a password reset and the sign-in page shows “Forgot password?”, with no mail server to send the link | section Mail, The sign-in page: the chart's realm is made with the password reset off; the realm job switches it on with mail and off without; the chart's sign-in page shows “Forgot password?” with it, and “Forgot your password? Ask an admin for a new invite link.” without; the chart's theme gives the reset mail the words of the section Words | built |
 | R.C6 | The status says since when, and until when | Operator | `status.components[]` says whether a part is ready, not since when; the certificate's end is a date inside the `TLS` condition's sentence; the resource has no thresholds | section Alerts: `status.components[].notReadySince` and `.stalled`; `status.certificate` with `notAfter` and `names`, where the platform has a certificate of its own; `spec.alerts.partNotReadyMinutes`, `.volumeFullPercent`, `.certificateDays`, `.backupAgeDays` and `.mail`, with the defaults and the ranges of The five alerts, refused outside them | built |
 | R.C7 | The volumes are measured | Operator | nothing measures a volume; a backup's run reports the free space of the backups' claim inside the `Backup` condition's sentence | section Alerts, Measuring: one measuring job for each claim, every hour, on the annotation `zaentrum.io/storage-request` and, for the backups' claim, after each backup; the library's also asks the bundled Postgres; the operator writes `status.storage.volumes[]`, `status.storage.databases[]`, `status.storage.request`, `status.backup.sets[]` and the condition `StorageMeasured`; proven first as [ADR-0019](../../docs/adr/0019-mail-and-alerts.md#to-prove-first) says | built |
@@ -2947,7 +2972,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C10 | A backup says what made it, and a restore checks it | Operator | a dump holds the roles, the four databases and their checksums; nothing in it names the platform or the version that made it; the restore refuses a dump with any other file | sections Backups, The set, and Restoring, The version rule: each set also holds `backup.json`, listed in `SHA256SUMS`, written from a ConfigMap the operator keeps; the restore takes a set with or without it; the operator applies the version rule before it stops anything and refuses with the words of the section Words; the annotation `zaentrum.io/restore-any-version`, holding the set's name, lifts the rule for a version that cannot be compared, never for a newer release | built |
 | R.C11 | A backup on request | Operator | a backup runs on its schedule alone | section Backups, When a backup is made: the annotation `zaentrum.io/backup-request`, with a value not yet answered, starts one backup from the schedule's own job once no backup and no restore runs, the schedule standing still meanwhile; `status.backup.request` holds the value answered, and `status.backup.running` the job of a backup that runs; where the platform makes no backups it is refused, and the `Backup` condition says so where there is one | built |
 | R.C12 | A backup before an update | Operator | an update is applied at once; the newest dump is up to a day old | Recommended: section Backups, When a backup is made: before the operator applies another version than the one that runs, where backups are on, it makes a backup and applies the update when that has ended, after 30 minutes at the latest, stopping a backup that still runs then; a failure does not stop the update and shows in the `Backup` condition; another version is another tag; a one-machine install too, as long as its updater keeps no copy of its own; the other choice is no backup before an update, with **back up now** left to the admin | built |
-| R.C13 | A restore brings the identity provider in step | Operator | after a restore the realm job writes the sign-in addresses and the people client's secret; the identity provider's own admin and the `zaentrum-manager` client keep the password and the secret of the dump, so a dump of another install locks the operator's jobs out | Recommended: section Restoring, What a restore does, step 6: after every restore, with the bundled identity provider, the provider's own admin signs in with this install's Secret `zaentrum-keycloak-admin` and the `zaentrum-manager` client has the secret of Secret `zaentrum-keycloak`; an account whose password the platform keeps in a Secret of its own has this install's, and every person keeps the password the set holds; then the realm job runs as today; proven first as [ADR-0020](../../docs/adr/0020-backup-restore-and-moving.md#to-prove-first) says; the other choice is the platform's Secrets in every set, sealed with a passphrase the admin keeps | approved |
+| R.C13 | A restore brings the identity provider in step | Operator | after a restore the realm job writes the sign-in addresses and the people client's secret; the identity provider's own admin and the `zaentrum-manager` client keep the password and the secret of the dump, so a dump of another install locks the operator's jobs out | Recommended: section Restoring, What a restore does, step 6: after every restore, with the bundled identity provider, the provider's own admin signs in with this install's Secret `zaentrum-keycloak-admin` and the `zaentrum-manager` client has the secret of Secret `zaentrum-keycloak`; an account whose password the platform keeps in a Secret of its own has this install's, and every person keeps the password the set holds; then the realm job runs as today; proven first as [ADR-0020](../../docs/adr/0020-backup-restore-and-moving.md#to-prove-first) says; the other choice is the platform's Secrets in every set, sealed with a passphrase the admin keeps | built |
 | R.C14 | Backups through portal-api | Server | portal-api reads nothing of `status.backup`; a backup is set, and a restore asked for, in the resource with `kubectl` | portal-api: section Backups, The backups' interface: `GET /api/portal/backups`, `PATCH /api/portal/backups`, `POST /api/portal/backups`, `POST /api/portal/backups/look` and `POST /api/portal/backups/{name}/restore`, which takes the platform's name as typed and sets the operator's annotations | built |
 | R.C15 | The backups page | Portal | no page shows a backup | sections Backups, The backups page, and Restoring, From the portal: the tile backups in the settings group and the page at `/portal/backups`, with the summary, the warnings, **back up now**, **settings**, **look again**, the table of the backups with **restore**, the restore's dialog with the platform's name typed, the page while the platform restores, and the last restore | built |
 | R.C16 | The setup checklist offers a restore | Portal, CLI | the first-run checklist has five steps and no way to bring a platform over, in the portal and in `zae setup` | section Moving to another machine, The first run: the checklist ends with the line “Moving from another machine?” and **restore from a backup**, which opens the backups page; `zae setup`, compiled into the CLI, ends with the same question and the line that names `zae backup restore`, with the words of section Words, where the instance's discovery declares `portal.backups` (R.C18), so that a `zae` newer than its platform names no command the platform can't run (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | built |
@@ -3391,6 +3416,10 @@ words it. No line holds an address, a title or a text.
 | No claim of that name | “There is no claim {name} beside this platform.” |
 | No set on the claim | no backups here · “Copy the old platform's backups into this claim, then look again.” |
 | After a restore from the first-run page | “The restore has ended. Sign in with an account of the platform the backup is from.” |
+
+“the cluster's time” is said also where `spec.backup.timeZone` names a zone
+(the operator, in no release yet): the backups page and the commands don't
+read the zone, and no words here name it.
 
 ### Words of the storage page
 

@@ -207,7 +207,7 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 5 | 14 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 6 | 18 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 4 | 20 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 10 | 3 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
@@ -798,7 +798,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C1](../portal/operations.md#changes) | Mail settings in the platform's resource | Operator | built |
 | [R.C2](../portal/operations.md#changes) | portal-api sends mail | Server | built |
 | [R.C3](../portal/operations.md#changes) | The mail page | Portal | built |
-| [R.C4](../portal/operations.md#changes) | An address, and the invite by mail | Server, Portal | approved |
+| [R.C4](../portal/operations.md#changes) | An address, and the invite by mail | Server, Portal | built |
 | [R.C5](../portal/operations.md#changes) | “Forgot password?” only where mail is ready | Operator | built |
 | [R.C6](../portal/operations.md#changes) | The status says since when, and until when | Operator | built |
 | [R.C7](../portal/operations.md#changes) | The volumes are measured | Operator | built |
@@ -807,7 +807,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C10](../portal/operations.md#changes) | A backup says what made it, and a restore checks it | Operator | built |
 | [R.C11](../portal/operations.md#changes) | A backup on request | Operator | built |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
-| [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
+| [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | built |
 | [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | built |
 | [R.C15](../portal/operations.md#changes) | The backups page | Portal | built |
 | [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | built |

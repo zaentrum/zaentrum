@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 216 |
-| a numbered change builds them | 184 |
+| Capabilities that are not built | 215 |
+| a numbered change builds them | 183 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 548 |
 | proposed | 48 |
-| approved | 395 |
-| built | 102 |
+| approved | 393 |
+| built | 104 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -146,7 +146,7 @@ Approving the change takes the recommendation.
 | [N.C12](../platform/home.md#changes) | The one-machine install announces itself | Images | approved |
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
-| [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
+| [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | built |
 | [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | proposed |
 | [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
 | [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |

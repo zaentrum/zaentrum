@@ -98,3 +98,5 @@ The chapter [Running the platform](../../spec/portal/operations.md) sets out the
 With the identity provider alone, Keycloak 26.0.7: the database of one install, started under another install's Secrets, refuses that install's admin password and client secret and takes the first install's. The provider's own recovery command makes a temporary admin from the database alone. With it the admin's password and the client's secret were set to the second install's and the temporary admin deleted; the second install's Secrets then worked, the first one's were refused, and people's passwords held.
 
 Not shown yet: the platform's own jobs and its check after such a restore, a set of the release before, the copy on a one-machine install, an update undone with the backup made before it, and an older set over a library that has changed since.
+
+**Note, 22 December 2026:** the first of these is shown since, by a test in `zaentrum-operator` over the chart's own containers, with stand-ins for the cluster: after a restore into an install with other Secrets the realm job and the whole self-check pass, and people's passwords hold (change R.C13, in no release yet).

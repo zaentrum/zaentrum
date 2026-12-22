@@ -149,11 +149,11 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
-| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | built | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | built | built | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
-- Give a person an invite link to choose their own password: a new link stops the older ones; shown once, to copy; switching the account off revokes it
+- Give a person an invite link to choose their own password: a new link stops the older ones; shown once, mailed where asked (the switch in no release yet); switching the account off revokes it
 - Choose one's password from an invite link, then sign in on every app: no sign-in needed; works once; every dead link gets the same answer; limited per address and per link
 - Change a person's name or role, or switch their account off and on: the last enabled admin stays one; nobody changes their own role or switches themselves off; an identity provider admin is changed there
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
@@ -161,8 +161,8 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Say what each person may do: which libraries, downloads and the highest quality: zae portal people set saves them; libraries are held to, the highest quality not yet
 - Limit how many streams a person plays at once: zae portal people set saves the number; nothing holds a person to it yet
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
-- Send a person a mail: an invite, a reset link, a notice: the identity provider sends the reset link, portal-api an invite to an address; no page sets an address or sends the invite
-- Give a person an e-mail address, for their invite and a forgotten password: portal-api takes an address on add and change; the people page has no field for it
+- Send a person a mail: an invite, a reset link, a notice: the identity provider mails the reset link, portal-api the invite (from the page in no release yet); no notice goes by mail
+- Give a person an e-mail address, for their invite and a forgotten password: one address for one account, on add person and the account tab (in no release yet) or zae portal people
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -182,7 +182,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
 | `clear-account-code` | P.C14, P.C18 | build | — | — |
 | `remove-second-factor` | P.C14, P.C18 | build | — | — |
-| `set-person-address` | R.C4, P.C17 | build | — | — |
+| `set-person-address` | R.C4, P.C17 | — | `zaentrum-portal PATCH /api/portal/people/{id}`, `zaentrum-portal POST /api/portal/people` | — |
 
 ## Running the platform
 
