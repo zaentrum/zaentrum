@@ -79,6 +79,8 @@ There is no page for one person, no search and no filter.
 | `DELETE /api/portal/people/{id}` | deletes what chino-api keeps of the person, then the account, then their invites and notices |
 | `POST /api/portal/people/{id}/invite` | a new invite link, mailed to their address with `send`; the older ones stop working |
 | `GET` and `POST /api/portal/invites/{token}` | without a sign-in: whose invite it is, and setting the password, once |
+| `DELETE /api/portal/me` | for chino-api, with the person's bearer and the services' shared deletion token: deletes the person's own account, their invites and notices |
+| `GET /api/portal/accounts/{sub}` | for chino-api, with the deletion token alone: whether the identity provider has the account, `{"account": "…", "state": "gone"}` or `"there"`; an error where it can't be told |
 
 A deletion that chino-api refuses deletes nothing. Where the account's own
 deletion fails after chino-api has deleted the data, the admin is answered the
@@ -88,6 +90,12 @@ still there: if it is, portal-api asks chino-api to forget that deletion
 account, can write again at once rather than after an hour. Their data stays
 deleted. Where the look fails, or chino-api named no deletion, nothing is
 undone, and its log says so.
+
+A person deletes their own account from the apps, through chino-api. It has
+portal-api delete the account, and deletes the person's data once the account
+is gone. Where it couldn't, it asks portal-api later whether the account is
+gone, and deletes the data only when the answer is that it is
+([Settings](../chino/settings.md), section 16.5.6).
 
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes

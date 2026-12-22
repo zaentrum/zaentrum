@@ -363,11 +363,13 @@ doesn't have.
   failure with a code in `error` and a sentence for the person in `message`:
   `bearer_in_url`, 400, for a bearer in the address instead of its header;
   `account_deletion_unavailable`, 501, on a server that deletes no accounts
-  from the apps; `data_not_deleted`, 500, where the data couldn't be deleted,
-  so nothing was, or where the account is gone and some of its data is not;
+  from the apps; `data_not_deleted`, 500, where the database fails before the
+  account is touched, so nothing was deleted;
   `refused`, 409, with portal-api's own sentence, such as for the last admin;
-  and `account_not_deleted`, 502, where portal-api didn't delete the account,
-  so nothing was.
+  and `account_not_deleted`, 502, where portal-api didn't say that the account
+  is deleted, so no data was. An account that is gone is answered 200, also
+  where its data couldn't be deleted yet: the answer then has `data`,
+  `pending`, and the data follows without the person (section 16.5.6).
 
 ## 16.3 Settings
 
@@ -929,8 +931,17 @@ Figure 16.19: Change server, on a phone.
 progress, lists, likes and watch history there, and the sign-in itself. It
 can't be undone, so it always asks first, in the dialog of figure 16.20.
 
-Once the server has begun to delete an account it keeps nothing more for it.
-What a device that is still signed in sends during the deletion or after it,
+The server deletes the account first and its data once the account is gone. A
+deletion that is refused, or that gets no answer, leaves the account and its
+data as they were, with what a device sent meanwhile. Where the account is
+gone and its data couldn't be deleted, or the server stopped in between, the
+server deletes the data later by itself, and the person has nothing left to
+do. Until then it keeps the id of the account whose deletion was asked for,
+and nothing else about the deletion. It deletes data later only where the
+sign-in service says that the account is gone, never because it got no answer.
+
+Once the data is deleted, the server keeps nothing more for the account.
+What a device that is still signed in sends after it,
 a watch position or a title saved to a list, is refused, and that device signs
 the account out. To refuse it, the server keeps the deleted account's id for
 an hour, longer than a sign-in's token lives, and nothing else of the account.
