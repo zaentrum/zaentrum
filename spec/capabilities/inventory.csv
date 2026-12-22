@@ -1594,6 +1594,7 @@ route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/peop
 route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:374
 route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:292
 route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:372
+route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:447
 route:chino-api:GET /api/v1/play/subs/{id}.vtt,route,chino-api,GET /api/v1/play/subs/{id}.vtt,,,internal/http/router.go:366
 route:chino-api:GET /api/v1/play/zap-feed,route,chino-api,GET /api/v1/play/zap-feed,,,internal/http/router.go:299
 route:chino-api:GET /api/v1/search,route,chino-api,GET /api/v1/search,,,internal/http/router.go:126

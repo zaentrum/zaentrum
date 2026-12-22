@@ -263,9 +263,9 @@ doesn't have, and “not found” one its code was searched for and doesn't have
 chino-api hands out every subtitle file kept beside a title at
 `/api/v1/play/subs/{id}.vtt`, in that file's own bytes whatever its kind: a PGS
 track's .sup, a VobSub track's .idx. A styled subtitle's script is at the same
-address with `.ass`. chino-api has no route for a VobSub track's .sub, the file
-with its pictures, which chino-stream serves inside the platform at
-`/api/play/subs/{id}.sub`, so no app can reach it.
+address with `.ass`. A VobSub track's pictures, its .sub, are at the same
+address with `.sub`, which the list of a title's subtitles names as
+`pictures_url`.
 
 ## 12.3 The panel on a computer
 
@@ -689,7 +689,7 @@ to a TV ([chapter 14](./casting.md)).
 | 12.C6 | Samsung TV: the one look | Samsung TV | the line in a dark box, one size, 5rem above the foot of the screen and 17rem while the controls show; the cue's markup dropped, italics too; the TV's caption settings not found | section 12.8: white with a black outline and no box, 5.33% of the picture's height, 8% above its foot, within 80% of its width and the safe area; italics and ruby kept; the TV's caption settings win | approved |
 | 12.C7 | PGS drawn on iOS and Samsung TV | Phone app (iOS), Samsung TV | iOS: PGS not drawn, listed greyed. Samsung TV: left out on the TV's own player; only the browser engine it falls back to draws it. The web, the Android app and Android TV draw it | drawn on the picture, as section 12.8 says and ADR-0015 decides | approved |
 | 12.C8 | Styled subtitles drawn as they were made | Web, Phone app, Android TV, Samsung TV | every app shows the plain copy the package keeps beside a styled subtitle, in the one look | drawn as made, with the fonts the title carries (section 12.8), as ADR-0015 decides; the plain copy only in an app that can't draw them yet | approved |
-| 12.C9 | VobSub drawn on every app | Web, Phone app, Android TV, Samsung TV | no app draws VobSub. Web, Samsung TV: left out. Phone app: Android lists it and shows nothing, iOS lists it greyed. Android TV: handed to the player, which has no decoder for it, so it shows nothing. chino-api hands out a track's .idx alone, at its .vtt address, and has no route for its .sub | drawn on the picture, as section 12.8 says and ADR-0015 decides, from the two files the server hands out for each VobSub track, its .idx and its .sub | approved |
+| 12.C9 | VobSub drawn on every app | Web, Phone app, Android TV, Samsung TV | no app draws VobSub. Web, Samsung TV: left out. Phone app: Android lists it and shows nothing, iOS lists it greyed. Android TV: handed to the player, which has no decoder for it, so it shows nothing. chino-api hands out a track's .idx at its .vtt address and its .sub at `pictures_url` | drawn on the picture, as section 12.8 says and ADR-0015 decides, from the two files the server hands out for each VobSub track, its .idx and its .sub | approved |
 | 12.C10 | An original language for every title | the server | the catalog keeps no original language per title, and package.json has only a per-track “original” flag, the file's own mark, which releases rarely set. So nothing tells the original audio from a dub; the apps' Original plays the track the file marks as its default, which in a release with two languages is often the dub | the catalog keeps each title's original language, the one it was made in, and chino-stream's play info marks the audio tracks in that language; the tag “(original)” (11.C30 of [chapter 11](./playback.md)) and the audio setting's Original (16.C18 of [chapter 16](./settings.md)) go by it | approved |
 | 12.C11 | The phone app on iOS follows the phone's caption style | Phone app | on iOS the app draws a title's subtitles on an overlay of its own, in the one look, and reads no caption setting | section 12.8: where the person set a caption style on the iPhone or iPad, it wins over the look, as on Android | approved |
 

@@ -484,7 +484,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 - Choose a title's subtitles, or turn them off: a menu of its own in each app today; iOS lists every track as it comes; Samsung numbers two that read the same
 - Turn subtitles on by themselves when the audio isn't in the person's language: else the foreign-language parts in the audio's language; every app lists those parts as rows, and off turns them off
 - Show Blu-ray subtitles made as pictures (PGS) on the picture: Android and Android TV draw them with a reader of their own, in testing; iOS greys them; Samsung only on its fallback engine
-- Show DVD subtitles made as pictures (VobSub) on the picture: the web and Samsung leave them out; Android and Android TV list them and show nothing; iOS greys them; chino-api hands out no .sub
+- Show DVD subtitles made as pictures (VobSub) on the picture: the web and Samsung leave them out; Android and Android TV list them and show nothing; iOS greys them
 - Show broadcast subtitles made as pictures (DVB) on the picture: the server hands them out by their format; no app draws them, and the spec names only PGS and VobSub
 - Show styled subtitles (ASS) as they were made, with the title's fonts: every app shows the plain copy the package keeps beside them, in the one look
 - Show text subtitles in one readable look, sized by the picture, clear of the controls: iOS: sized by the screen, italics dropped; Samsung: a dark box at one size; an open menu covers the line on web, phone, Samsung
@@ -496,7 +496,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 | `choose-subtitles` | 11.C2, 11.C4, 11.C41, 12.C1, 12.C2, 12.C3, 12.C5 | — | `chino-api GET /api/v1/items/{id}/subtitles`, `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /api/v1/items/{id}/play/subtitles/{streamIndex}.vtt` and 6 more | `subtitle-language` |
 | `switch-on-subtitles` | 12.C4 | — | `chino-api GET /api/v1/items/{id}/subtitles` | `subtitle-language` |
 | `show-pgs-subtitles` | 12.C7 | build | `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-stream GET /api/play/subs/{subID}.sup`, `katalog-api GET /api/v1/subtitles/{id}/asset` | — |
-| `show-vobsub-subtitles` | 12.C9 | build | `chino-stream GET /api/play/subs/{subID}.idx`, `chino-stream GET /api/play/subs/{subID}.sub`, `katalog-api GET /api/v1/subtitles/{id}/asset` | — |
+| `show-vobsub-subtitles` | 12.C9 | build | `chino-api GET /api/v1/play/subs/{id}.sub`, `chino-stream GET /api/play/subs/{subID}.idx`, `chino-stream GET /api/play/subs/{subID}.sub` and 1 more | — |
 | `show-dvb-subtitles` | — | later | `chino-stream GET /api/play/subs/{subID}.dvb` | — |
 | `show-styled-subtitles` | 12.C8 | build | `chino-api GET /api/v1/play/subs/{id}.ass`, `chino-api GET /api/v1/play/fonts/{id}.`, `chino-stream GET /api/play/subs/{subID}.ass` and 2 more | — |
 | `keep-subtitles-readable` | 12.C6, 11.C33 | build | — | `subtitle-look` |

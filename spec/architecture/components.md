@@ -41,7 +41,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `chino-api` | chino's API, for every app | service | runs | [chino-api](https://github.com/zaentrum/chino-api) | `chino-api` | 90 | 24 | ADR-0001, ADR-0005, ADR-0022, ADR-0023, ADR-0018, ADR-0021, ADR-0025 |
+| `chino-api` | chino's API, for every app | service | runs | [chino-api](https://github.com/zaentrum/chino-api) | `chino-api` | 91 | 24 | ADR-0001, ADR-0005, ADR-0022, ADR-0023, ADR-0018, ADR-0021, ADR-0025 |
 | `chino-stream` | the stream origin: packages and the renditions made while playing | service | runs | [chino-stream](https://github.com/zaentrum/chino-stream) | `chino-stream` | 13 | 15 | ADR-0002, ADR-0004, ADR-0013, ADR-0018 |
 | `live-worker` | warm GPU workers for the renditions made while playing | service | runs | [live-worker](https://github.com/zaentrum/live-worker) | `live-worker` | 3 | 15 | ADR-0013, ADR-0017 |
 | `notifications` | push to the apps | service | idle | [notifications](https://github.com/zaentrum/notifications) | — | — | — | ADR-0019 |
