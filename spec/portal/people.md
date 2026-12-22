@@ -308,7 +308,7 @@ portal-api offers the page what it offers today, and more:
 |---|---|
 | `GET /api/portal/people` | each person also carries `libraries`, `downloads`, `maxHeight` and `maxStreams`, beside `maxRating`; and the answer carries `libraries`, the catalog's libraries with id, name and kind, which portal-api asks of the catalog with the admin's own sign-in: an empty list while the catalog has none |
 | `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, and `secondFactor` (`set`, `kinds`) |
-| `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null) |
+| `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null); and `ifRole` (`admin` or `user`), the role the change was decided for: where the person has another by then, nothing is written and the answer is 409 `role_changed`, “The role of {name} has changed. Nothing was saved.” |
 | `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); with an outside identity provider too, `{id}` then the account's subject |
 | `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
@@ -317,6 +317,11 @@ user. Choosing the role admin in the form empties the rights. A library id
 the catalog does not name is refused with 400. After each write portal-api
 reads the values back, as it does for the cap, and refuses with 502 when the
 identity provider did not keep one.
+
+The page sends `ifRole` with a change of the role, and wherever it removes a
+limit the admin did not type. On `role_changed` it reads the person anew,
+keeps what was typed and shows the sentence. While another save of the person
+is under way it removes no limit that was not typed.
 
 ## Rights
 
