@@ -127,8 +127,8 @@ portal-api for the account again and deletes what chino-api keeps of it, its
 code among it, only where the answer is gone. An account that is there keeps
 its data, and so does one that can't be told of. No page offers either step.
 chino-api declares both as commands, `accounts gone` and `accounts gone
-delete`; `zae` has them once portal-api reads chino-api's descriptor, which it
-doesn't yet. Both steps are in no release yet.
+delete`; portal-api reads chino-api's descriptor, so `zae` has them. Both steps
+are in no release yet.
 
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes
