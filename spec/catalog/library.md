@@ -878,13 +878,16 @@ its own, that role is granted them.
 |---|---|---|---|
 | `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles, its scan mode and interval, whether it is a first library; once L.C6 is built, the number of its titles whose file is gone, the scan that runs and its last scan; once L.C7 is built, when its next scan is due; once L.C8 is built, whether it is watched and, if not, why | |
 | `library` | `id` | that library, or none | |
+| `libraryCount`, `defaultFolder` | nothing | how many libraries there are; the default folder's name, also while no library has it | |
+| `titlesFingerprint` | `itemIds` | one value over the library each of these titles is in: another once one of them is in another library, or gone | |
+| `items` with `ids` | up to 500 ids | the titles of these ids alone | |
 | `createLibrary` | `name`, `kind`; optional `id`, `scanMode`, `scanInterval`, and a first folder as `volume` and `path` | the library; with a folder, its first scan has started | `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `LIBRARY_ID`, `LIBRARY_ID_TAKEN`, `LIBRARY_LIMIT`, `SCAN_INTERVAL`, `UNAVAILABLE`, `CATALOG_BUSY`, and a folder's refusals |
-| `updateLibrary` | `id`, and any of `name`, `scanMode`, `scanInterval` | the library | `NOT_FOUND`, `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `SCAN_INTERVAL`, `UNAVAILABLE`, `CATALOG_BUSY` |
-| `deleteLibrary` | `id`; optional `moveTitlesTo`, a library's id | true | `NOT_FOUND`, `LIBRARY_NOT_EMPTY`, `LIBRARY_KIND`, `UNAVAILABLE`, `CATALOG_BUSY` |
-| `moveTitles` | `itemIds`, up to 500, and `library` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE`, `TOO_MANY`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `updateLibrary` | `id`, and any of `name`, `scanMode`, `scanInterval`; optional `fingerprint` | the library | `NOT_FOUND`, `LIBRARY_CHANGED`, `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `SCAN_INTERVAL`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `deleteLibrary` | `id`; optional `moveTitlesTo`, another library's id, `fingerprint`, `toFingerprint`, that library's, and `expectedTitles` | true | `NOT_FOUND`, `LIBRARY_CHANGED`, `LIBRARY_NOT_EMPTY`, `LIBRARY_ITSELF`, `LIBRARY_KIND`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `moveTitles` | `itemIds`, up to 500, and `library`; optional `fingerprint` and `titlesFingerprint` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_CHANGED`, `TITLES_CHANGED`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE`, `TOO_MANY`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `folderChoices` | optional `volume`, `path` and `forLibrary` | without a volume, the volumes by name. With one, that folder's folders by name, at most 500, how many more there are, and the way back as the folders above it. Each folder says whether `addLibraryFolder` would take it for that library, or without one for a new library, and if not, the code and the sentence. A hidden folder and a link that leads out of the volume are never answered | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND` |
-| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started; once L.C6 is built, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
-| `removeLibraryFolder` | `library`, `folder` | the library | `NOT_FOUND`, `FOLDER_DEFAULT`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` and `fingerprint` | the library, and as `addedFolder` the folder it was given; a scan of it is started, once L.C6 is built with the trigger `folder`; where none can start, the folder is added all the same | `NOT_FOUND`, `LIBRARY_CHANGED`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `removeLibraryFolder` | `library`, `folder`; optional `fingerprint` | the library | `NOT_FOUND`, `LIBRARY_CHANGED`, `FOLDER_DEFAULT`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `Item.inLibrary` | | the library a title belongs to: its id and its name; none for an item of another type | |
 
 `UNAVAILABLE` says that the catalog's database does not have the changes
@@ -897,6 +900,25 @@ its volume and path, whether it is the default folder, whether it lies inside
 the default folder (`insideDefault`: once taken out, a scan of the first
 libraries looks there again), how many of the library's titles have their file
 in it, and whether it could be reached at the last scan.
+
+A library also answers, for a caller that asks before it changes something:
+
+- `fingerprint`: another once its name, its kind, its scan mode, its interval
+  or one of its folders changes, the same while titles come and go and scans
+  run; and `unchangedSince`, whether it still has the one given;
+- `folderNames`, its folders by their names, and `folder`, the one of an id or
+  of a name, the letters' case included;
+- `deletion`, with an optional `moveTitlesTo`: whether `deleteLibrary` would
+  delete it so (`canDelete`), if not the refusal's sentence (`reason`), else
+  the library its titles go to (`to`), and whether the default folder is no
+  library's then (`freesDefaultFolder`).
+
+A change that is given a `fingerprint`, a `toFingerprint`, `expectedTitles` or
+a `titlesFingerprint` is made only while each still fits: else it is refused,
+with `TITLES_CHANGED` for the last and `LIBRARY_CHANGED` for the others, and
+nothing changes. Without them it is made to the library as it is.
+`LIBRARY_ITSELF` says that a library without titles was to give them to
+itself; one that holds titles answers `LIBRARY_NOT_EMPTY` then.
 
 ### Scans
 
@@ -1008,7 +1030,7 @@ declares, in the words of the section Words.
 |---|---|---|
 | `zae catalog libraries` | once L.C3 is built: lists the libraries: name, id, kind, the number of titles, how it is scanned, its last scan, and its folders | `libraries` |
 | `zae catalog find <words>` | lists the titles whose name holds the words, 50 at a time: id, type, year, title, and once L.C3 is built their library | `items` with `search`; `titles` once K.C3 is built |
-| `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it. Asks first, with the library its plan reads | `addLibraryFolder`; the plan `library` |
+| `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it, out of the library each is in. Asks first, with the library its plan reads, and sends that library's `fingerprint` back | `addLibraryFolder`; the plan `library` |
 | `zae catalog export options <id>` | once L.C17 is built: what can be had of a movie or an episode, as the console's dialog says it: from its package and from its original, whether each can be had, why not, and its size; the file's name; what goes into the file, and what the package lacks against the original. Of a season or a series: the archive's name, how many episodes go in from each and their size in all, and each episode with its path in the archive, and why one is left out | `exportOptions` |
 | `zae catalog export <id>` | once L.C17 is built: writes a movie or an episode as one file, and a season or a series as one archive of its episodes' files (section A show as one archive); `--source original` takes the originals, `package` being the default. The file goes to `--output`: a file, or a folder where it takes the name the catalog gives it; on a terminal without `--output`, into the current folder under that name. It is written to a name ending `.part`, renamed once the answer ended whole, and never over a file that is there unless `--force` says so, as every file a declared command writes is ([how zae runs a declared command](../portal/operations.md#how-zae-runs-a-declared-command)) | `GET /api/manage/export/{itemId}`, with the admin's bearer |
 
@@ -1111,7 +1133,11 @@ chapter adds, as the server answers them, and of the commands.
 | `zae catalog libraries` | no library yet | the line for an install without a library | 0 |
 | `zae catalog find` | nothing matches | the line for no match | 0 |
 | `zae catalog libraries add-folder` | the catalog refuses the folder | the catalog's sentence, as for every declared command | 1 |
-| `zae catalog libraries add-folder` | no library has that id | the catalog's sentence for a library that is not there | 1 |
+| `zae catalog libraries add-folder` | no library has that id | the catalog's sentence for a library that is not there; nothing is asked or sent | 1 |
+| `zae catalog libraries set`, `remove`, `remove-folder`, `zae catalog move` | no library has that id, or it has no such folder | the same, or the line for a folder it does not have; nothing is asked or sent | 1 |
+| `zae catalog libraries remove` | the library can't be deleted so | what its plan read, and “refused:” with the catalog's sentence; no id is asked for and nothing is sent | 1 |
+| `zae catalog libraries set`, `remove`, `add-folder`, `remove-folder`, `zae catalog move` | the library was changed, or a title moved, after the plan was read | the catalog's sentence; nothing changed | 1 |
+| `zae catalog libraries set`, `zae catalog move` | it is so already | “nothing to change” | 0 |
 | `zae catalog libraries add-folder` | no terminal and no `--yes` | the line that asks for `--yes`; nothing is written | 2 |
 | `zae catalog export` | the catalog refuses | the catalog's sentence, as for every declared command | 1 |
 | `zae catalog export` | the file is there already | the line that names `--force`; nothing is written | 2 |
@@ -1186,7 +1212,10 @@ inside one is filled in.
 | `LIBRARY_ID_TAKEN` | “This id is in use, or was a deleted library's. Choose another id.” |
 | `LIBRARY_LIMIT` | “The catalog keeps 50 libraries at most.” |
 | `LIBRARY_NOT_EMPTY` | “This library still holds titles. Move them to another library of its kind first.” |
+| `LIBRARY_ITSELF` | “A library's titles can't move to the library itself. Choose another one of its kind.” |
 | `LIBRARY_KIND` | “Movies go into a movies library, and shows into a shows library.” |
+| `LIBRARY_CHANGED` | “This library was changed meanwhile. Nothing was changed now. Look at it again.” |
+| `TITLES_CHANGED` | “These titles were moved meanwhile. Nothing was changed now. Look at them again.” |
 | `TITLE_NOT_MOVABLE` | “An episode moves with its series. Move the series.” |
 | `TOO_MANY` | “Move 500 titles at most at a time.” |
 | `UNAVAILABLE` | “The catalog's libraries can't be changed until its database is updated.” |
@@ -1230,7 +1259,13 @@ as every declared command's is, with the lines
 |---|---|
 | `zae catalog libraries` | “3 libraries” · “1 library” · “no library yet; files put into the default folder, media:/media, make the first ones” · the columns “NAME”, “ID”, “KIND”, “TITLES”, “SCANS”, “LAST SCAN”, “FOLDERS” · the kinds “movies” · “shows” · the scans “when files change” · “on a schedule” · “only by hand” · the last scan its date, or “never scanned” · the folders by their names, “media:/media, archive:/films” |
 | `zae catalog find` | the columns “ID”, “TYPE”, “YEAR”, “TITLE”, “LIBRARY” · the types “movie” · “series” · “episode” · “no title matches “pioneer”” · after a page, as every paged list prints it, how many match in all, or that there are more |
-| `zae catalog libraries add-folder` | the question's line for what it does: “adds the folder to the library; the catalog scans it, and the titles it finds join the library” · the plan's fields “library” and “kind” · then “added archive:/kids to Kids; a scan has started, and zae catalog libraries shows when it has ended” |
+| `zae catalog libraries add-folder` | the question's line for what it does: “adds the folder to the library; the catalog scans it, and the titles it finds join the library” · the plan's fields “library” and “kind” · “With --move-titles, titles already taken in from this folder leave their library for this one.” · then “added archive:/kids to Kids”, the folder by its name, as `remove-folder` takes it |
+| `zae catalog libraries add` | “Library added” · the fields “name”, “id”, “kind”, “scans” and, on a schedule, “every, in minutes” |
+| `zae catalog libraries set` | under “now” the fields “name”, “scans” and “every, in minutes” · then “Library saved” or “nothing to change”, and the fields as they are then |
+| `zae catalog libraries remove` | the plan's fields “library”, “kind”, “titles”, “folders”, and with `--move-titles-to` “titles move to” and “its kind” · “The library goes. Its folders are free again, and no file is deleted.” · of a first library “The default folder goes to “Films”, with its titles.”, or “It has the default folder: the catalog makes another first library when it meets a file of this kind there.” · where titles move “People limited to the old library no longer see these titles; people with the new one do.” · where it can't be deleted so “refused: This library still holds titles. Move them to another library of its kind first.” · then “Library deleted” |
+| `zae catalog libraries remove-folder` | the plan's fields “library”, “folder” and “titles” · “The catalog stops looking in this folder.”, or “The folder lies inside the default folder: the next scan takes the new files in it into the first libraries.” · “The titles it took in from it stay in the library, and no file is deleted.” · “unknown folder of the library kids: archive:/other” · then “Folder removed” |
+| `zae catalog move` | the plan's fields “move to” and “kind” · the columns “ID”, “TITLE”, “TYPE”, “YEAR”, “LIBRARY” · “People limited to the old library no longer see these titles; people with the new one do.” · then “1 title moved to kids” · “12 titles moved to kids” · “nothing to change” |
+| `zae catalog folders` | the columns “VOLUME”, “PATH”, “CAN BE ADDED”, “WHY NOT” · “yes” · “no” and the refusal's sentence · “folders: 0” · “1 more folder is not listed.” · “12 more folders are not listed.” |
 | `zae catalog export options` | the fields “file”, “Big Buck Bunny (2008).mkv” · “from its package”, its size, “about 3.4 GB”, or the refusal's sentence · “from its original”, the same · “holds”, “1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · “lacks”, “surround, lossless audio”, or “—” where the library keeps no record of the title · for a season or a series “Pioneer One.zip” · “from their packages: 6 episodes, about 21.4 GB” · “from their originals: 4 episodes, about 30.2 GB” · then the columns “EPISODE”, “TITLE”, “IN THE ARCHIVE”, “PACKAGE”, “ORIGINAL”, a source its size, or “no” and the refusal's sentence |
 | `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Alone in the Night: This title has no package yet. Take its original instead.” |
 | every command | the catalog's sentence where it refuses, as every declared command prints a service's refusal · where the instance doesn't declare the command, `zae`'s line for a command not offered |
