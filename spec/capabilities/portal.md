@@ -21,7 +21,7 @@ Where everyone signs in: the spaces, their tiles, the search across them, an app
 | Read the notifications addons sent in the portal's bell, mark them read, delete them | person | built | [As deployed](../portal/home.md#as-deployed), [The home page on a computer](../portal/home.md#the-home-page-on-a-computer), [notices](../../docs/extending/notices.md) |
 
 - Sign in to the portal once, stay signed in, and sign out: OIDC code flow with PKCE, back where one was going; apps on this origin share the session; admin role via another client opens no console
-- Open an app one may use from its tile on the home page: in place or in a new tab, as the tile says; admins get 7 console tiles too; an account with no tile gets the top bar alone (H.C16)
+- Open an app one may use from its tile on the home page: in place or in a new tab; admins also get settings: consoles and addon setup tiles; with no tile, the top bar alone (H.C16)
 - Move between spaces in a bar, each space at an address of its own: a bar under the top bar, one space at a time, each at /portal/spaces/ and its key; someone with one space sees no bar
 - Find a tile by its name or description across every space: a field in the top bar of the home page; while it holds words, every space's tiles that match, in groups named after their spaces
 - Use an app's console inside the portal, on the portal's sign-in: an app with a proxy address; its bundle under /embed/ is open, the rest needs a signed-in person, whose bearer goes on to the app
@@ -49,7 +49,7 @@ What the home page shows and where: the registry admins edit. Specified in [port
 | Edit the buttons addons add to the apps' screens, or add one by hand | admin | built | built | [slots](../../docs/extending/slots.md), [From a terminal](../portal/home.md#from-a-terminal) |
 
 - Register an app, change it, switch it off, or delete it with its tiles: a core app (chino) can be switched off, never deleted; a proxy address makes an app open inside the portal
-- Add, rename, reorder or delete a space of the home page: a deleted space takes its tiles; apps and manage are core, never deleted; any number of spaces, any name (H.C12: five)
+- Add, rename, reorder or delete a space of the home page: a deleted space takes its tiles; apps and manage stay; four spaces beside settings, one word, eight letters; older ones stay
 - Place a tile for an app in a space, with its words, icon, order and how it opens: badges and status squares are stored words, never checked; a deleted seed tile comes back at the next start
 - Show a space or a tile only to the people who hold given roles: everyone signed in, admins, or named realm roles; the server leaves out what one may not see, and a space left empty
 - Edit the buttons addons add to the apps' screens, or add one by hand: a row that breaks the slot rules is refused; an addon writes its own rows through the same routes
@@ -92,7 +92,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - Upgrade an addon's chart or change its values, planned before anything applies: secret inputs are write-only, never shown again; putting a plan back restores chart and values, not secret inputs
 - Remove an addon and what the platform made for it, keeping its secrets if wanted: a chart addon's parts and data go with it; an address addon's containers keep running; its notifications go too
 - See each addon's parts and their state, its version and whether a refresh waits: a chart addon's phase, plan and running chart too; the operator console groups addon parts apart from the platform's
-- See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for address and chart addons
+- See an addon's setup checklist and open where each section is configured: asked of the addon with the admin's sign-in; registry → addons, or its tile in settings; zae shows it for address and chart addons
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
 - Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run them; no check is run
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link

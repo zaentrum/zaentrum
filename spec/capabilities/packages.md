@@ -204,9 +204,9 @@ flowchart LR
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
 | 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 1 | 20 | 5 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
-| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 5 | 14 | 0 |
+| 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 2 | 17 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
-| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
+| 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 22 | 1 | 0 |
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 8 | 5 | 0 |
@@ -720,18 +720,18 @@ The spaces bar, the spaces and their tiles, the search across spaces, and what t
 | [H.C3](../portal/home.md#changes) | Spaces, under the top bar | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | built |
 | [H.C5](../portal/home.md#changes) | No greeting and no foot | Web | built |
-| [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
+| [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | built |
 | [H.C7](../portal/home.md#changes) | The tiles' words | Server, Web | built |
 | [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | built |
 | [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
 | [H.C10](../portal/home.md#changes) | A tile that can't be opened isn't shown | Server | built |
 | [H.C11](../portal/home.md#changes) | The search across spaces | Web | built |
-| [H.C12](../portal/home.md#changes) | Five spaces at most | Server | approved |
+| [H.C12](../portal/home.md#changes) | Five spaces at most | Server | built |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
 | [H.C14](../portal/home.md#changes) | Loading: grey blocks | Web | built |
 | [H.C15](../portal/home.md#changes) | Couldn't load: say why | Web | built |
 | [H.C16](../portal/home.md#changes) | Nothing to open | Server, Web | built |
-| [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
+| [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | built |
 | [H.C21](../portal/home.md#changes) | The design system 0.7.0, one copy for the shell and its consoles | Web, Server, Docs | approved |
 | [H.C22](../portal/home.md#changes) | An addon's setup from the CLI | CLI | built |
 
@@ -786,7 +786,7 @@ Images for both processors, encoders for Intel and AMD chips, the smallest machi
 | [I.C20](../platform/install.md#changes) | The database mode single goes | Operator, Docs | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [I.C22](../platform/install.md#changes) | The documentation names every field of spec.pipeline | Docs | approved |
-| [I.C23](../platform/install.md#changes) | `zae setup` says where people get their accounts | CLI | approved |
+| [I.C23](../platform/install.md#changes) | `zae setup` says where people get their accounts | CLI | built |
 
 ## Running the platform: mail, alerts, backups, storage
 

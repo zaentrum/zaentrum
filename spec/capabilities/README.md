@@ -164,12 +164,12 @@ capability, the face that has it and the face that lacks it.
 | Samsung TV | 46 | 29 | 65 | 185 | 1 |
 | Portal | 52 | 17 | 28 | 229 | 0 |
 | Catalog console | 15 | 12 | 27 | 272 | 0 |
-| CLI | 54 | 11 | 41 | 220 | 0 |
+| CLI | 54 | 12 | 40 | 220 | 0 |
 | Resource | 34 | 5 | 7 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 548 | 509 | 39 | 48 | 384 | 113 | 0 |
+| 548 | 509 | 39 | 48 | 380 | 117 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
