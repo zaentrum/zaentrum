@@ -35,9 +35,21 @@ addon adds to the apps names its icon in the menu the same way
 
 ## The API
 
-- **Write** — `POST /api/portal/extensions` (upsert by `key`), `PATCH`/`DELETE
+- **Write** — `POST /api/portal/extensions`, `PATCH`/`DELETE
   /api/portal/extensions/{key}`. Callers need the admin role **or** the addon
   role — see [identity](./identity.md) for the honest state of the addon role.
+  - **`POST`** writes a row whole: a field left out is stored empty, and a row
+    without `enabled` is off. An addon keeps its own rows by their keys with
+    it: a `POST` of a key it holds already writes over that row. For an admin it
+    only adds: a key that is there is refused with 409, “There is a slot row
+    {key} already.”
+  - **`PATCH`** changes only the fields the body holds and keeps every other; a
+    field given empty is emptied, one given as `null` is kept. The row as it
+    will be stored is checked by the rules below. A key that isn't there is
+    answered 404, “There is no slot row {key}.”, and no row is made.
+  - From a terminal an admin lists and removes rows, and changes what a row
+    holds other than its `url`, with
+    [`zae portal slots`](../../spec/portal/home.md#from-a-terminal).
 - **Read** — `GET /api/portal/slots/{slot}` returns the enabled rows for one
   slot, ordered. Any signed-in user; product apps forward the user's bearer.
 
