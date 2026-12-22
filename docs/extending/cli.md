@@ -296,7 +296,7 @@ what changes for an addon a release ahead.
 | `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `"confirm": {}` asks with nothing more |
 | `commands[].output` | [How the answer is shown](#how-an-answer-is-shown) |
 | `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own |
-| `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends or its time is up, with a `when` that [may name the call's answer](#how-an-answer-is-shown); `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | How long one call may take: a number of seconds, or a text such as `"90s"`; 10 minutes at most, 60 seconds where it says none. For an answer that is a file, how long it may go without a byte |
 | `checks[]` | `name` and `path`, as in version 1; and `role`, who may run one — [below](#declared-checks) |
 | `extends` | What an addon adds to the apps people watch in — [extending the apps](./apps.md). portal-api reads it at install; the discovery document holds none of it, and `zae` is never given it |
@@ -382,6 +382,17 @@ lines of a label and a value, sentences, and four formats.
   holds a value that is not `null`, empty, `0` or `false`. A sentence, a
   field or a section whose `when` doesn't hold is left out — so *1 thing* and
   *2 things* are two sentences.
+- **A `when` of what a wait prints** may name `"{answer.<path>}"` in `is` and
+  `not`, a value of the call's own answer, as `until` does: of a section, a
+  sentence or a field, in the wait's own `output` or one it borrows with
+  `as`. A wait prints its read where its time is up too, so a part that says
+  how the run ended holds where `is` names the request asked for, and a part
+  that says where it stood where `not` does. A `when` holds one `path`: a
+  sentence that also depends on a state stands in a section whose `when`
+  names the request. A `zae` built before this compares the text as it is
+  written, so an `is` that names it matches nothing and a `not` leaves
+  nothing out for it: such a `zae` prints where it stood and no sentence
+  about an end.
 - **The formats.** `bytes`: in decimal units, in MB below 1 GB, then in GB
   with one decimal and no trailing zero, and in TB from 1,000 GB. `age`: how
   long ago a time was, in its largest whole unit — *45 seconds*, *12 minutes*.

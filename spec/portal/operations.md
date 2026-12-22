@@ -1653,7 +1653,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]” |
 | `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path, or a list of paths, whose values together are a row's key in the command's own answer |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, with `default`, 50 where it names none, and `max`, the most `--limit` takes, 500 where it names none and never more; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one. The inputs it names are filled by `zae`, from `--limit` and `--all`, and take no flag of their own, so they may carry any name, `limit` and `offset` included |
-| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `when` (section How an answer is shown), its `path` in the read's answer and in `is` the values that end the wait, one of which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `when` of the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends; `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
+| `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `when` (section How an answer is shown), its `path` in the read's answer and in `is` the values that end the wait, one of which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `when` of the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends or its time is up, with a `when` that may name `"{answer.<path>}"` as `until` does (section How an answer is shown); `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
 | `commands[].timeout` | how long one call may take, 10 minutes at most; 60 seconds where it says none. For an answer that is a file, how long it may go without a byte, so that a file of any length is written whole |
 | `checks[]` | as in version 1, `name` and `path`; and `role`, who may run one (section Declared checks) |
 
@@ -1790,6 +1790,16 @@ descriptor's, and `zae` knows none of them.
   {last.bytes|bytes}” where `state` is `ok`, “the backup failed:
   {failure.reason}” where it is `failed`. A plan without either is printed as
   fields, a label for each value at the top of its answer.
+- **A `when` of what a wait prints**, of a section, a sentence or a field, in
+  its own `output` or one borrowed with `as`, may name `"{answer.<path>}"`, a
+  value of the call's own answer, in `is` and `not`, as `until` does. A wait
+  prints its read where its time is up too, so a sentence of how a run ended
+  stands in a section whose `when` holds where `is` names the request asked
+  for, as `request` is the answer's `request`, and what says where it stood in
+  one where `not` does. So no sentence about an end is printed for a run
+  before the one asked for. A `zae` built before this compares the text as it
+  is written: an `is` that names it matches nothing and a `not` leaves nothing
+  out for it, so it prints where it stood and no sentence about an end.
 - **`--json`** prints the service's answer as it came, whatever `output`
   says; a plan's and a wait's too.
 - **Text, and nothing else.** What `zae` prints of a descriptor, a summary,
@@ -2098,8 +2108,9 @@ descriptor's, and `zae` knows none of them.
   ends the wait with exit 1, any other with exit 0. While `until` doesn't
   hold, `failed` isn't read, so what an earlier run left, such as a backup
   that failed before, doesn't end the wait for the one asked for now. At its
-  limit, or at `--timeout`, it prints where it stood and ends with exit 4. A
-  read that gets no answer is made again.
+  limit, or at `--timeout`, it prints where it stood, without a sentence of
+  how the run asked for ended (section How an answer is shown), and ends with
+  exit 4. A read that gets no answer is made again.
 - **No redirect is followed.** `zae` follows no redirect for a command of the
   document, of either version: its call, the reads of its plan and its wait,
   its stream, a file it fetches, and a check. An answer of 3xx is the
