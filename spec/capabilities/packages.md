@@ -210,7 +210,7 @@ flowchart LR
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 8 | 5 | 0 |
-| 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 24 | 1 | 0 |
+| 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 23 | 2 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
@@ -854,7 +854,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C1](../catalog/console.md#changes) | The design system 0.7.0 | Catalog console | approved |
+| [K.C1](../catalog/console.md#changes) | The design system 0.7.0 | Catalog console | built |
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |
 | [K.C3](../catalog/console.md#changes) | A page of titles, counted and sorted | Server | built |
 | [K.C4](../catalog/console.md#changes) | titles: every title, 50 at a time | Catalog console | approved |
