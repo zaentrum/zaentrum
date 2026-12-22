@@ -272,7 +272,7 @@ ready-made qualities, so it starts at once.
 
 The server's ready pool (`GET /api/v1/play/zap-feed`) leaves out the cards
 whose titles the account's rating cap doesn't allow, as the lists of movies and
-shows do ([people](../portal/people.md#the-rating-cap-the-one-right)).
+shows do ([people](../portal/people.md#the-rating-cap)).
 
 ## 10.3 Zap on a computer
 

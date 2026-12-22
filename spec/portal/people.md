@@ -70,17 +70,22 @@ the address, where the account has one. On a phone each person is a card with
 the same facts. A row opens the person's page: **new invite link**, **switch
 off** or **switch on**, **delete**, and the tabs account (name, username,
 email, role), rights (libraries, rating cap and highest quality; no field yet
-for downloads or streams) and security (password, with **new invite
+for downloads or streams) and security (account lock, with **clear code**;
+second factor, with **remove second factor**; password, with **new invite
 link**). **add person** is a dialog with Name, Username, email, Role and Rating
-cap. Switching off, deleting and a new invite link ask first; a save and
-switching on do not. This page is in no release yet: v0.6.9 has one table with
-buttons in each row, and no field for an address.
+cap. Switching off, deleting, a new invite link and each removal on the
+security tab ask first; a save and switching on do not. This page is in no
+release yet: v0.6.9 has one table with buttons in each row, and no field for an
+address.
 
 | Route of portal-api | What it does |
 |---|---|
 | `GET /api/portal/people` | everyone, at most 2,000 accounts, by name, each with the state of their newest invite; and the mode: `bundled`, `external` or `unavailable` |
 | `POST /api/portal/people` | adds a person, enabled and without a password, from `username`, `displayName`, `email`, `role` and `maxRating`; answers their first invite link, mailed to their address with `sendInvite` |
 | `PATCH /api/portal/people/{id}` | changes `displayName`, `email` (empty removes the address), `role`, `maxRating` (null removes the cap), `libraries`, `downloads`, `maxHeight`, `maxStreams` and `enabled` |
+| `GET /api/portal/people/{id}` | one person, as the list has them, with whether a code and a second factor are set and whether there is a password |
+| `DELETE /api/portal/people/{id}/lock` | clears the person's code, which chino-api keeps, asked with the admin's bearer; with an outside identity provider too, `{id}` then the account's subject |
+| `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; not of the admin's own account, nor of one that administers Keycloak |
 | `DELETE /api/portal/people/{id}` | deletes what chino-api keeps of the person, then the account, then their invites and notices |
 | `POST /api/portal/people/{id}/invite` | a new invite link, mailed to their address with `send`; the older ones stop working |
 | `GET` and `POST /api/portal/invites/{token}` | without a sign-in: whose invite it is, and setting the password, once |
@@ -115,7 +120,8 @@ With an outside identity provider (`identity.mode: external`) the page has no
 list. It says “People sign in with your identity provider. Add them, change
 them and give them their roles there.”, with **open identity provider** and
 the claims to map for libraries, a rating cap and a highest quality, and
-portal-api refuses every change.
+portal-api refuses every change to an account; it still clears a code, by the
+account's subject.
 
 ### Invites, and a forgotten password
 
@@ -148,10 +154,9 @@ password? Ask an admin for a new invite link.” The documentation still sends
 an admin to Keycloak's admin console for password resets and second factors,
 and that console is not on the public host.
 
-### The rating cap, the one right
+### The rating cap
 
-A person has a role and, at most, a rating cap: nothing finer. The cap travels
-in four steps.
+A person has a role and may have a rating cap. The cap travels in four steps.
 
 1. **On the account.** The user attribute `max_rating`, an age from 0 to 21.
    The realm's user profile declares it so that only an admin sees or changes
@@ -195,12 +200,12 @@ hours at most.
 `max_rating` there, as [the prerequisites](../../docs/prerequisites.md#identity)
 say.
 
-**Nothing finer.** The catalog keeps one set of titles, with no libraries to
-tell apart. Downloads are one switch for the whole server
-(`DOWNLOADS_ENABLED`, told to the apps as `features.downloads`), and the
-switch changes nothing on the server: a download is fetched from the playback
-routes, as a stream is. Nothing limits a person's quality or the number of
-their streams.
+**Beside the cap.** A person can be held to libraries (P.C5): the claim
+`libraries`, the parameter `libraries` on every catalog request and the list on
+the stream pass (section What chino-api does with them). The other rights of
+the section Rights are built as far as the section Changes says.
+`DOWNLOADS_ENABLED` still switches downloads for the whole server, told to the
+apps as `features.downloads`.
 
 ### Several accounts on one device
 
@@ -949,9 +954,9 @@ the change it rests on is built:
 |---|---|---|
 | `zae portal watching` | once P.C10 is built: the streams that are alive, newest first, as the page watching now has them: the stream's id, person, title, device, quality, since | `GET /api/portal/streams` |
 | `zae portal watching stop <id>` | once P.C10 is built: ends a stream, with the admin's name, as **stop** does; asks first | `DELETE /api/portal/streams/{id}` |
-| `zae portal people security <username>` | once P.C14 is built: whether a code is set and since when, and whether a second factor is on, as the security tab says them | `GET /api/portal/people/username:{username}`, its `security` |
-| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first. Where none is set it says so, changes nothing and ends with 0. With an outside identity provider `--sub` and the account's subject in place of the username | `DELETE /api/portal/people/username:{username}/lock`; with `--sub`, `DELETE /api/portal/people/{sub}/lock` |
-| `zae portal people remove-second-factor <username>` | once P.C14 is built: removes the person's second factor, as **remove second factor** does; asks first. Where there is none it says so, changes nothing and ends with 0 | `DELETE /api/portal/people/username:{username}/second-factor` |
+| `zae portal people security <username>` | not declared yet: whether a code is set and since when, and whether a second factor is on, as the security tab says them | `GET /api/portal/people/username:{username}`, its `security` |
+| `zae portal people clear-code <username>` | clears the person's account code, as **clear code** does; asks first. Where none is set it says so, changes nothing and ends with 0. With an outside identity provider `--sub` and the account's subject in place of the username; `--sub` is not declared yet | `DELETE /api/portal/people/username:{username}/lock`; with `--sub`, `DELETE /api/portal/people/{sub}/lock` |
+| `zae portal people remove-second-factor <username>` | removes the person's second factor, as **remove second factor** does; asks first. Where there is none it says so, changes nothing and ends with 0 | `DELETE /api/portal/people/username:{username}/second-factor` |
 
 ## Changes
 
@@ -968,8 +973,8 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | P.C1 | The rights as values on the account and claims in the token | Operator, Docs | the realm's user profile declares one attribute of the platform's, `max_rating`, and the realm's job keeps one mapper for it, `max-rating`, on five clients; the prerequisites name one claim for an outside identity provider | the section On the account and in the token: the attributes `libraries`, `downloads`, `max_height` and `max_streams` declared for admins alone, and their mappers on the same five clients, kept by the realm's job before the audience, in new realms and at the next upgrade of an old one; the prerequisites name the five claims and their types; the realm's job also puts the time of the sign-in, `auth_time`, into the tokens of the five clients (the client scope `basic`, which the imported realm lacks, or a mapper of the session's own), as a fresh sign-in in place of an account's code needs it (P.C13) | built |
-| P.C2 | A person's rights through portal-api | Server | portal-api reads and writes a name, a role, a switch and `maxRating`; there is no route for one person | portal-api, the section The person's page: `libraries`, `downloads`, `maxHeight` and `maxStreams` in the list and in `PATCH`; `GET /api/portal/people/{id}`; a right on an admin refused with 400; a library id the catalog does not name refused with 400 unless the account holds it (amended on 22 December 2026); every value read back after it is written | approved |
-| P.C3 | The people worklist and the person's page | Portal | one page: a table with four icon buttons in each row, and a dialog with Name, Username, Role and Rating Cap; no page for one person, no search, no filter; labels in capitals, “Add Person”, “Rating Cap” | the section The person's page: the views people and watching now in the console's own navigation; people a worklist with a filter bar and the columns name, username, role, limits, status and invite; a row opens the person's page, a detail page with the tabs account, rights and security, the actions new invite link, switch off or on and delete; the forms of account and rights with the design system's footer, save changes always to press, unsaved changes and cancel, a save asking nothing and a toast after it; a question only before new invite link, switch off and delete; the words of the section Words, labels in lowercase; with an outside identity provider the claims to map (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
+| P.C2 | A person's rights through portal-api | Server | portal-api reads and writes a name, a role, a switch and `maxRating`; there is no route for one person | portal-api, the section The person's page: `libraries`, `downloads`, `maxHeight` and `maxStreams` in the list and in `PATCH`; `GET /api/portal/people/{id}`; a right on an admin refused with 400; a library id the catalog does not name refused with 400 unless the account holds it (amended on 22 December 2026); every value read back after it is written | built |
+| P.C3 | The people worklist and the person's page | Portal | one page: a table with four icon buttons in each row, and a dialog with Name, Username, Role and Rating Cap; no page for one person, no search, no filter; labels in capitals, “Add Person”, “Rating Cap” | the section The person's page: the views people and watching now in the console's own navigation; people a worklist with a filter bar and the columns name, username, role, limits, status and invite; a row opens the person's page, a detail page with the tabs account, rights and security, the actions new invite link, switch off or on and delete; the forms of account and rights with the design system's footer, save changes always to press, unsaved changes and cancel, a save asking nothing and a toast after it; a question only before new invite link, switch off and delete; the words of the section Words, labels in lowercase; with an outside identity provider the claims to map (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05). Missing on 22 December 2026: the view watching now (P.C11) and the fields downloads (with P.C8 and P.C9) and streams at once (with P.C8) | approved |
 | P.C4 | chino-api reads the rights and says them | Server | chino-api reads `max_rating` from a bearer and nothing else of a person's; `GET /api/v1/me` answers the account's id alone; the stream pass carries the id and the cap | chino-api, the section What chino-api does with them: the five claims read from every bearer, a claim gone wrong counted as the strictest value; `GET /api/v1/me` with `name`, `rights` and `lock`; the stream pass with a mark for the libraries, the height and the cap, the cap's last; the mark of a play session comes with P.C8 | built |
 | P.C5 | A person sees their libraries only | Server | the catalog keeps one set of titles, and nothing holds a person to a part of it | once the catalog keeps libraries ([the library](../catalog/library.md), L.C1): katalog-api, katalog-manager and chino-api hold a person to the list in their token, as the section What chino-api does with them sets out: the claim `libraries`, the parameter `libraries` on every catalog request and on `GET /api/v1/visible`, the stream pass's list, a title of another library answered as one that is not there, in every list, count and route that is held to the rating cap today | built |
 | P.C6 | The highest quality | Server | chino-stream leaves out what a client's `caps` say it cannot decode; nothing limits a person | chino-api and chino-stream, the section What chino-api does with them: `max_height` put on every play request chino-api proxies for a person with the right, a client's own taken out; chino-stream serves no rendition that is taller, in the master, in `/info` and by its own address | approved |
@@ -980,7 +985,7 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | P.C11 | The page watching now | Portal | none | the section The page watching now: a table of person, title, device, quality and since, asked again every 10 seconds; stop, after a question; the banner while a stream needs no session; its states and words | approved |
 | P.C12 | A stream needs a session | Server | chino-api serves every play route for an account's own stream pass or bearer | Recommended: from the release in which the fourth app is built to P.C9, chino-api serves every play route only for the pass of a session that is alive, so every stream is listed and can be stopped; `required` in the list of P.C10 says so. The other choice is to keep serving an account's own pass for good, which leaves the page incomplete for an app that is not updated | approved |
 | P.C13 | The account lock on the server | Server | no code: nothing is kept or checked when an account is chosen | chino-api, the section What chino-api keeps and checks: the code as a salted hash by account; `PUT /api/v1/me/lock`, `POST /api/v1/me/lock/check`, `GET` and `DELETE /api/v1/admin/accounts/{sub}/lock`; 5 wrong tries, then 15 minutes, by account and device; a sign-in at most 5 minutes old in place of the current code; deleted with the account | built |
-| P.C14 | The security tab: clearing a code, removing a second factor | Server, Portal | an admin cannot see or change either; a lost second factor needs the identity provider's admin console, which is not on the public host | portal-api: `security` in `GET /api/portal/people/{id}`, `DELETE /api/portal/people/{id}/lock` and `DELETE /api/portal/people/{id}/second-factor`; the portal: the security tab with account lock, second factor and password, each with its question (sections An admin clears a code and Sign-in and security); `security.lock` null where chino-api didn't answer; the second factor's removal takes an authenticator app and a passkey, never the password, and answers 409 for the admin's own account and one that administers the identity provider; with an outside identity provider the clearing of a code is still served, by the account's subject (amended on 12 December 2026, the owner) | approved |
+| P.C14 | The security tab: clearing a code, removing a second factor | Server, Portal | an admin cannot see or change either; a lost second factor needs the identity provider's admin console, which is not on the public host | portal-api: `security` in `GET /api/portal/people/{id}`, `DELETE /api/portal/people/{id}/lock` and `DELETE /api/portal/people/{id}/second-factor`; the portal: the security tab with account lock, second factor and password, each with its question (sections An admin clears a code and Sign-in and security); `security.lock` null where chino-api didn't answer; the second factor's removal takes an authenticator app and a passkey, never the password, and answers 409 for the admin's own account and one that administers the identity provider; with an outside identity provider the clearing of a code is still served, by the account's subject (amended on 12 December 2026, the owner) | built |
 | P.C15 | Sign-in and security: one address, one entry | Operator, Server, Portal | the identity provider's account page is on the public host and nothing leads to it; the platform's resource has no field for it; the portal's bar has no user menu | the platform's resource takes `spec.identity.accountUrl` for an outside identity provider; the chart gives chino-api `ACCOUNT_URL`, derived with the bundled one; `GET /api/config` answers `accountUrl`; the portal's user menu, which H.C2 builds, holds sign-in and security while there is an address (section Sign-in and security). chino's entry is 16.C22 | approved |
 | P.C16 | A new stream pass when the account changes | Web, Android TV | Android TV keeps one stream pass while the app runs and drops it only when an account is deleted; the web keeps it with the browser tab and not by account, also after a sign-out | both drop the pass when the account changes or signs out, and ask for a new one as the account now active, as the phone app does; so nobody's streams and pictures are served under another person's rights | built |
 | P.C17 | People from the CLI | CLI, Server | the people page alone lists people, adds one, makes an invite link, changes a name, a role, a rating cap or the switch, and deletes one; portal-api's routes also take an address and mail a link, which the page doesn't offer; `zae` has no command for any of it | section From a terminal: portal-api declares `zae portal people`, `people add`, `people invite`, `people set` and `people remove` in its capability descriptor of version 2 ([Running the platform](./operations.md), R.C23); its people routes take `username:` and a username in the place of an account's id, and `GET /api/portal/people` takes `role` and `status`; portal-api serves `GET /api/portal/people/{id}`, one person as the list answers each, which `people set` reads as its plan and P.C2 names too, whichever of the two is built first serving it; an invite link printed once, with the dialog's sentences; the rights as flags of `people set` once P.C2 is built (ADR-0025, the owner 2026-12-05) | built |

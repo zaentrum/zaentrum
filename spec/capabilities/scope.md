@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 548 |
 | proposed | 48 |
-| approved | 393 |
-| built | 104 |
+| approved | 391 |
+| built | 106 |
 | verified | 0 |
 | withdrawn | 3 |
 

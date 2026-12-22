@@ -140,15 +140,15 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | Change a person's name or role, or switch their account off and on | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
 | Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | built | [From a terminal](../portal/people.md#from-a-terminal) |
 | Delete a person's account, with their data in the apps | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
-| Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | no | partial | [portal people](../portal/people.md) |
+| Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | partial | partial | [portal people](../portal/people.md) |
 | Limit how many streams a person plays at once | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See who is watching what right now, and stop a stream | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See what was watched over time: by title, by person, by device | admin | — | — | — | — | no | no | — |
 | Send a person a mail: an invite, a reset link, a notice | system | — | — | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Bring people, their watch history and their lists from another media server | admin | — | — | — | — | no | no | — |
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
-| Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
-| Remove a person's second factor when they lost it | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
+| Clear a person's account code, so that they can set a new one | admin | — | — | — | — | built | no | [portal people](../portal/people.md) |
+| Remove a person's second factor when they lost it | admin | — | — | — | — | built | no | [portal people](../portal/people.md) |
 | Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | built | built | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out

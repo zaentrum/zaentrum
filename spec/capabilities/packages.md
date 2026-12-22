@@ -213,7 +213,7 @@ flowchart LR
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
-| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 16 | 5 | 0 |
+| 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -914,7 +914,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [16.C22](../chino/settings.md#167-changes) | sign-in and security | Web, Phone app | approved |
 | [17.C16](../chino/errors.md#1715-changes) | What the apps say when an account's limits refuse | Web, Phone app, Android TV, Samsung TV | approved |
 | [P.C1](../portal/people.md#changes) | The rights as values on the account and claims in the token | Operator, Docs | built |
-| [P.C2](../portal/people.md#changes) | A person's rights through portal-api | Server | approved |
+| [P.C2](../portal/people.md#changes) | A person's rights through portal-api | Server | built |
 | [P.C3](../portal/people.md#changes) | The people worklist and the person's page | Portal | approved |
 | [P.C4](../portal/people.md#changes) | chino-api reads the rights and says them | Server | built |
 | [P.C5](../portal/people.md#changes) | A person sees their libraries only | Server | built |
@@ -926,7 +926,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [P.C11](../portal/people.md#changes) | The page watching now | Portal | approved |
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
 | [P.C13](../portal/people.md#changes) | The account lock on the server | Server | built |
-| [P.C14](../portal/people.md#changes) | The security tab: clearing a code, removing a second factor | Server, Portal | approved |
+| [P.C14](../portal/people.md#changes) | The security tab: clearing a code, removing a second factor | Server, Portal | built |
 | [P.C15](../portal/people.md#changes) | Sign-in and security: one address, one entry | Operator, Server, Portal | approved |
 | [P.C16](../portal/people.md#changes) | A new stream pass when the account changes | Web, Android TV | built |
 | [P.C19](../portal/people.md#changes) | A wait that grows after wrong codes | Server, Phone app, Android TV, Samsung TV, Web | proposed |

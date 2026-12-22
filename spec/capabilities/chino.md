@@ -48,7 +48,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Add the web app to a phone's home screen: a hint where the browser offers no install of its own; once closed it stays away
 - Find the servers on the home network without typing an address: every app asks for an address; nothing announces a server on the network
 - Get the app from the device's own store: Android on Google Play for internal testing only; iOS, Samsung and a public listing not yet
-- Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the security tab and the one sign-in entry are not built
+- Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the one sign-in entry is not built
 - Sign in with a second factor: no app or console offers or links to it; bundled identity's account page under /auth/realms lets one add an authenticator app, by default
 - Lock an account on a shared device behind a code: the server keeps codes (P.C13); in the apps switching accounts asks for nothing, so a rating cap ends at the chooser
 - Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; the phone and TV apps know no home address
