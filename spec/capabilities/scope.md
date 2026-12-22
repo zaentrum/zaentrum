@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 551 |
-| proposed | 48 |
+| Numbered changes | 552 |
+| proposed | 49 |
 | approved | 381 |
 | built | 119 |
 | verified | 0 |
@@ -99,6 +99,7 @@ Approving the change takes the recommendation.
 | [6.C14](../chino/title-actions.md#69-changes) | No Analyzed fact | Web, Phone app, Samsung TV | approved |
 | [6.C16](../chino/title-actions.md#69-changes) | The seasons: specials last, the first numbered season open | Web, Phone app, Android TV | approved |
 | [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | approved |
+| [6.C28](../chino/title-actions.md#69-changes) | Marking a whole show marks its episodes | Web, Phone app, Android TV, Samsung TV, the server | proposed |
 | [8.C3](../chino/watchlist.md#89-changes) | see all, the row's last card | Web, Phone app, Samsung TV | built |
 | [8.C7](../chino/watchlist.md#89-changes) | The Watchlist keeps its name | Web, Android TV, Samsung TV, the server | approved |
 | [9.C1](../chino/search.md#97-changes) | The results in the page, as people type | Web | approved |

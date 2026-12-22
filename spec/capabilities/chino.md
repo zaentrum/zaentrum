@@ -309,7 +309,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | `create-list-from-title` | 6.C10, 6.C9 | build | `chino-api POST /api/v1/me/watchlists`, `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}` | `list-name-length`, `lists-per-account` |
 | `rename-list` | 8.C5, 8.C6, 8.C7, 8.C9, 8.C17 | — | `chino-api PATCH /api/v1/me/watchlists/{listId}` | `list-name-length` |
 | `delete-list` | 8.C8, 8.C9 | build | `chino-api DELETE /api/v1/me/watchlists/{listId}` | — |
-| `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 8.C13, 16.C30 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |
+| `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 6.C28, 8.C13, 16.C30 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |
 | `count-as-watched` | 11.C39 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api POST /api/v1/items/{id}/progress` | `watched-rule` |
 | `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 2 more | `watch-history-size` |
 | `see-title-marks` | 4.C13, 5.C8, 6.C17 | build | `chino-api GET /api/v1/me/watchlists/memberships`, `chino-api GET /api/v1/me/watchlist` | — |
