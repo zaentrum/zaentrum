@@ -1,6 +1,6 @@
 # ADR-0021: The catalog keeps several libraries with their own folders, scans them by itself, reads what lies beside a title, keeps collections, and gives a title back as one file
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it · amended by [ADR-0027](./0027-automations-between-the-steps.md) (decided, not built: for a take-over alone, in a move an admin starts, each file gets a second name in place, and what becomes of the household's own names is decided at the take-over's decision point) · Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it · amended by [ADR-0027](./0027-automations-between-the-steps.md) (decided, not built: for a take-over alone, in a move an admin starts, each file gets a second name in place, and what becomes of the household's own names is decided at the take-over's decision point). What the section To prove first names is shown before the changes that depend on it are built. As of 22 December 2026, by the rows of [The library](../../spec/catalog/library.md) and the chino chapters on collections: built are L.C1, L.C2 and L.C4; approved and not built are L.C3, L.C5 to L.C19, 5.C21, 5.C22 and 6.C26.
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0018: One account per person; rights travel in the token, a code guards an account on a shared device, and the identity provider keeps passwords
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. What the section To prove first names is shown before the changes that depend on it are built. As of 22 December 2026, by the rows of [People and what they may do](../../spec/portal/people.md#changes) and the chino chapters it names: built are P.C1, P.C2, P.C4, P.C5, P.C13, P.C14, P.C16 and P.C17; approved and not built are P.C3, P.C6 to P.C12, P.C15, P.C18, 3.C16, 3.C17, 16.C21, 16.C22 and 17.C16; proposed is P.C19.
 
 ## Context
 

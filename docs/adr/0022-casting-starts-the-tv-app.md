@@ -1,6 +1,6 @@
 # ADR-0022: A cast starts chino on the TV, through the TV's own system, and plays as the person who sent it
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built. Extended on 2026-12-14: decisions 7 and 8 (the request a sender sends, and the server it names) and the section Registering, which come with changes 14.C6, back to proposed, and 14.C7; where the receiver page is served is open, change 14.C10, proposed.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. What the section To prove first names is shown before the changes that depend on it are built. Extended on 2026-12-14: decisions 7 and 8 (the request a sender sends, and the server it names) and the section Registering, which come with changes 14.C6, back to proposed, and 14.C7; where the receiver page is served is open, change 14.C10, proposed. As of 22 December 2026, by the rows of [chapter 14](../../spec/chino/casting.md#147-changes): built is 14.C5 (the cast pass); approved and not built are 14.C4 and 14.C7 to 14.C9; proposed are 14.C6 and 14.C10.
 
 ## Context
 

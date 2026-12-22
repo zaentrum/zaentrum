@@ -1,6 +1,6 @@
 # ADR-0016: At home the platform is reached over plain http at a home address, and plain http is used nowhere else
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. What the section To prove first names is shown before the changes that depend on it are built. As of 22 December 2026, by the rows of [Reaching it at home](../../spec/platform/home.md#changes) and of [Getting started](../../spec/chino/start.md): built are N.C3 to N.C5 (the web apps on plain http); approved and not built are N.C1, N.C2, N.C6 to N.C14, 3.C14 and 3.C15.
 
 ## Context
 
