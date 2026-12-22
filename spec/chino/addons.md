@@ -420,10 +420,17 @@ notifications.
 
 - **A signed-in person**, and nobody else.
 - **By role.** A contribution for admins is answered to an admin alone.
-- **Not an account with a rating cap.** The list is empty for it, and each
-  contribution is none: the catalog can't rate an addon's titles. A
-  notification about a library title still reaches it, held to the cap as
-  [chapter 15](./notifications.md) has it.
+- **Not an account with a rating cap, nor one limited to some libraries**
+  (P.C5). The list is empty for it and each contribution is none, so no read
+  and no action of it reaches an addon: an addon's titles have no rating and
+  are in no library, and the pass names no limit. portal-api reads both limits
+  from the token of each request, so a limit that is set or taken away holds
+  from the account's next token, and a token whose limits can't be read counts
+  as limited. A picture's sealed address made before the limit was set still
+  holds until it ends, and its picture is still fetched with a pass (section
+  19.4.6). A notification about a library title still reaches the account,
+  held to its limit as [chapter 15](./notifications.md) has it. (Amended on
+  22 December 2026.)
 - **Only what is approved and on**, of an addon that is installed and whose
   app is switched on.
 
@@ -1119,7 +1126,7 @@ Figure 19.31: A download that failed, on a phone held upright.
 | An action that failed | The warning banner on the page, and no toast |
 | An addon switched off, or removed, while its page shows | The next read answers that the page is gone: the app goes back one step, and the page leaves the menu |
 | The server has no addon that adds to the app | No group, no section, no item in the menu, no **more**, no group in settings |
-| An account with a rating cap | The same as a server without such an addon |
+| An account with a rating cap, or limited to some libraries | The same as a server without such an addon |
 | The phone app can't reach the server | No contributions; the banner of [chapter 13](./downloads.md) |
 | Something on its way (19.C21) | Figures 19.19 to 19.22: the bar and its value line: “62% · 1.4 of 2.2 GB · 12 MB/s · about 4 minutes left”; the page reads again every 5 seconds |
 | Its share isn't known | No bar: the small loader and the value line, “1.4 GB · 12 MB/s” |

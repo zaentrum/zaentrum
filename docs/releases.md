@@ -364,7 +364,8 @@ What a store's data-safety form asks, as the apps are built today:
   asks in
   ([extending the apps](./extending/apps.md)). An admin of that server
   approved it when they installed the addon. Nothing goes to an addon on a
-  server without one, and an account with a rating cap sends none.
+  server without one, and an account with a rating cap, or limited to some
+  libraries, sends none.
 - Offline titles on Android stay in the app's own storage; nothing of the
   Android apps goes into a device backup.
 - The web app loads its typefaces from a public font service; the Samsung TV

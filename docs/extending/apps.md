@@ -265,10 +265,11 @@ fields. Your answer never reaches an app as it is.
 
 - **To whom.** A signed-in person, and nobody else: what is approved and on,
   of an addon installed and switched on; a contribution whose `role` is
-  `admin` to an admin alone. An account with a rating cap is answered none of
-  it: the catalog can't rate your titles. Of all addons, an app shows two
-  groups in search, three sections on a title's page and four pages, those of
-  the addons installed first.
+  `admin` to an admin alone. An account with a rating cap, or limited to some
+  libraries, is answered none of it: your titles have no rating and are in no
+  library, and the [pass](#the-pass) names no limit. Of all addons, an app
+  shows two groups in search, three sections on a title's page and four pages,
+  those of the addons installed first.
 - **What your API is called with.** Only what a contribution declares: its
   `read`, a row's `read`, an action's `call`, a picture under `pictures`,
   each with the values the contribution declares, held to their `type` and
