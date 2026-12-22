@@ -330,9 +330,9 @@ The view **titles** lists every item of the catalog.
 
 | Column | Shows | Sorts | Folds |
 |---|---|---|---|
-| (no name) | the poster, small | | first |
+| (no name) | the poster, small, beside the title in its cell | | never; left out in a very narrow table |
 | **title** | the title, a link to its page; the row's name | A first, by the sort title | never |
-| **type** | movie, series, episode, season, album or track, a badge | | never |
+| **type** | movie, series, episode, season, album or track, a badge | | only in a very narrow table |
 | **year** | the year | newest first | second |
 | **library** | the name of the library the title belongs to | | second |
 | **match** | “matched”, “not matched” or “by hand” for a movie and a series; an episode shows its series'; “—” for anything else | | second |
@@ -340,8 +340,17 @@ The view **titles** lists every item of the catalog.
 | **original** | the size of its originals | largest first | first |
 | **package** | the size of its package | largest first | first |
 | **packaged** | “ready” or “—”, as today | | first |
-| **status** | the pipeline's word for the title, as today | | never |
+| **status** | the pipeline's word for the title, as today | | only in a very narrow table |
 | **added** | when the catalog first listed it | newest first; the order the view opens in | first |
+
+The widths at which this view's columns move under the title:
+
+- A column marked first moves when the table is 871 px wide or less, not 720:
+  with every column the table needs that much. One marked second moves at
+  480 px or less.
+- The table is very narrow where the text would break in the middle of a
+  word. Under 320 px (20 times the text size) the poster is left out; under
+  256 px (16 times) type and status move under the title too.
 
 | Filter | Values | In the address |
 |---|---|---|
@@ -355,8 +364,11 @@ The view **titles** lists every item of the catalog.
 | **file** | all, gone: the titles whose file the last full scan of their library did not find | `file`: `gone` |
 | the sort | a column that sorts, and its direction | `sort`: `added`, `title`, `year`, `original`, `package`; `dir`: `asc`, `desc` |
 
-The toolbar holds **download CSV**. A row has no menu: its title opens its
-page.
+The toolbar holds **download CSV**. A column that moves under the title loses
+its header, and with it the way to sort by it. So while one that sorts has
+moved, a select **sort** stands beside **download CSV**, with title, year,
+original, package and added; choosing one sorts by it in its first direction.
+**clear all** leaves the sort. A row has no menu: its title opens its page.
 
 ## A title's page
 
@@ -1354,7 +1366,7 @@ that is the owner's, or takes away something the console has today.
 | K.C1 | The design system 0.7.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.7.0, the version the portal and the consoles it hosts take ([the home page](../portal/home.md), change H.C21), with the app layout and the side navigation an app's views are in; every part this chapter calls the design system's is that version's component, in every view: the rules view's own banner, toasts, empty states, selection toolbar and sortable table give way to the package's (section The design system's parts, and the console's own) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05; rewritten 2026-12-14 for design system 0.7.0, before it was built) | built |
 | K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings, opening on scan; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin needs attention, new, scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; catalog admin opens on what needs attention, as the design system's app navigation asks: on needs attention, the failed processing steps and the titles that break a rule with their count (section What needs attention), where a step has failed or a title breaks a rule, and on scans where nothing does (the owner, 2026-12-05); the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all nine views in one navigation (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05; on 2026-12-14 “the design system 0.6.0's app navigation” became “the design system's app navigation”, for 0.7.0 (K.C1)) | approved |
 | K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title, five orders, 1 to 200 rows after a cursor, and the count of all that match | built |
-| K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | approved |
+| K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | built |
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
 | K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | approved |
 | K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go | approved |
@@ -1443,6 +1455,8 @@ built keeps its words.
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
 | titles, the filter bar | “search titles” · “type” · “all” · “movie” · “series” · “episode” · “album” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |
 | titles, the columns | “title” · “type” · “year” · “library” · “match” · “has original” · “original” · “package” · “packaged” · “status” · “added” |
+| titles, the toolbar on a narrow screen | “sort” · “title” · “year” · “original” · “package” · “added” |
+| titles, against a katalog-manager without them | “newest 200” |
 | titles, nothing yet | “no titles yet” · “The catalog lists a title for every movie and episode a scan takes in.” · “open scans” |
 | A title's page, the head | “enrich” · “match by hand” · “package” · “Re-encode” · “validate” · “delete” |
 | A title's page, the tabs | “details” · “episodes” · “artwork” · “files” · “subtitles” · “extras” · “trailers (2)” · “cast (14)” · “chapters (12)” · “tracks” · “segments (3)” · “steps (9)” · “diagnostics” |

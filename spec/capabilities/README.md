@@ -163,13 +163,13 @@ capability, the face that has it and the face that lacks it.
 | Android TV | 81 | 24 | 36 | 184 | 1 |
 | Samsung TV | 46 | 29 | 65 | 185 | 1 |
 | Portal | 52 | 17 | 28 | 229 | 0 |
-| Catalog console | 15 | 12 | 27 | 272 | 0 |
+| Catalog console | 15 | 13 | 26 | 272 | 0 |
 | CLI | 54 | 12 | 40 | 220 | 0 |
 | Resource | 34 | 5 | 7 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 552 | 513 | 39 | 48 | 381 | 120 | 0 |
+| 552 | 513 | 39 | 48 | 380 | 121 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

@@ -39,7 +39,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Choose a title's poster and backdrop, or give it one's own | admin | — | no | no | [catalog console](../catalog/console.md) |
 | Put titles into a collection everyone sees | admin | — | no | no | [catalog library](../catalog/library.md) |
 | Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
-| List the titles enrichment could not match, and describe one by hand | admin | — | no | partial | [catalog console](../catalog/console.md) |
+| List the titles enrichment could not match, and describe one by hand | admin | — | partial | partial | [catalog console](../catalog/console.md) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: Never on a schedule: a scan runs when started. The console lists the last 25 scans, not the files a scan passed over
@@ -51,7 +51,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Edit a title's texts, genres, tags and age rating by hand, kept from enrichment: Console: title, year, tagline, description, and the lock. Genres, tags, a by-hand age rating and a new title API only
 - Remove a title from the catalog, and its files and package when asked: A show takes its episodes; files go only when ticked and the title typed. Each removal is logged; the log is API only
 - Correct the language of a title's audio or subtitle track: Wins over the file's tag; the packager labels the track with it the next time it packages the title
-- Browse every title with its state and files, its episodes, and each person's credits: The list filters by type, genre, year and kept original, with sizes on disk, but shows the newest 200 that match: no paging
+- Browse every title with its state and files, its episodes, and each person's credits: The list shows every title its filters keep, 50 at a time; a title's page and the states of the views are not the spec's yet (K.C5, K.C25)
 - Change the catalog's settings: Beyond its four API keys, a table of keys and values: a key is typed by hand; the console names no other setting or its values
 - See which titles break the master spec's rules, and why: Against the rules the transcoder and packager report, checked in the background; sorted on the server, saved as CSV
 - Read what the library holds, by catalog id or by a title's outside identity: With the addon's service account; holdings are refused to a capped token (403). The apps' reads of this API are chino rows
