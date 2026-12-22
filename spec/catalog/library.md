@@ -263,9 +263,10 @@ more than one year from the year the show's folder names is another show, and is
 not taken; one year apart counts as the same year. If that is so of the series
 in the first shows library, a moved one that fits comes before it. With `v2`,
 an episode whose original has left its folder counts by the folder the catalog
-kept with the original. One whose file is in no library's folder any more, and
-whose folder the catalog does not know, counts as one from the default folder,
-unless its library has a folder an admin added.
+kept with the original, also when that folder has been taken out since: it never
+becomes one from the default folder by itself. One whose file is in no library's
+folder any more, and whose folder the catalog does not know, counts as one from
+the default folder, unless its library has a folder an admin added.
 Only if no such series is found does the catalog make one, in the first shows
 library.
 
@@ -371,7 +372,9 @@ A folder is a volume's name and a path inside that volume. It is written
    may belong to two, one of each kind.
 4. **Two added folders never contain one another.** A folder that is, holds or
    lies inside another added folder is refused, and so is one that holds the
-   default folder.
+   default folder. In rules 2 to 5 a folder is the one on the disk, however its
+   path is written: through a link, or in other capitals where the volume makes
+   no difference between them.
 5. **An added folder may lie inside the default folder.** The files under it
    are then that folder's, not the default folder's: a scan of a first library
    passes over them.
@@ -385,10 +388,13 @@ A folder is a volume's name and a path inside that volume. It is written
    file under it, whole, into a shows library; a title of the other kind stays.
    A title whose original has left the folder for the library's record is not
    among them.
-8. **Taking a folder out changes no title either.** The catalog stops looking
-   there; the titles it took in from it stay in their library. The default
-   folder is not taken out of a first library; the library is deleted instead,
-   once it is empty.
+8. **Taking a folder out changes no title either.** The titles the catalog took
+   in from it stay in their library. The catalog stops looking there, unless the
+   folder lies inside the default folder (rule 5): then its files are the default
+   folder's again, and a new one becomes a title of a first library. The folder
+   says beforehand that this is so (`insideDefault`). The default folder is not
+   taken out of a first library; the library is deleted instead, once it is
+   empty.
 
 ### What a file is
 
@@ -415,9 +421,15 @@ title's new file with `replaceSource`, an extra's file with `addExtra`, and
 the files a removal deletes. With `v2` these stay held to the arrivals folder,
 as today.
 
-A file handed over from a folder an admin added becomes a title of that
-library. One handed over as a title of the other kind is refused. A removal
-leaves a file that lies in no library's folder where it is, and says so.
+A movie or an episode handed over from a folder an admin added becomes a title
+of that library. There are two exceptions: an episode handed over with its
+series' id in the catalog (`parentId`) goes to that series' library, and an
+audio file is a `track`, which belongs to no library, wherever it lies. One
+handed over as a title of the other kind is refused. A path that leads through a
+link is of the folder that holds the file. A removal leaves a file that lies in
+no library's folder where it is, and says so; it is refused, and nothing is
+removed, while the file may lie in a library's folder on a volume that is not
+mounted.
 
 A change of `library.layout` to `v2` is refused while a library has a folder
 outside the default folder (`LAYOUT_FOLDERS`). At the change, the libraries
@@ -869,7 +881,7 @@ its own, that role is granted them.
 | `deleteLibrary` | `id`; optional `moveTitlesTo`, a library's id | true | `NOT_FOUND`, `LIBRARY_NOT_EMPTY`, `LIBRARY_KIND`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `moveTitles` | `itemIds`, up to 500, and `library` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE`, `TOO_MANY`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `folderChoices` | optional `volume`, `path` and `forLibrary` | without a volume, the volumes by name. With one, that folder's folders by name, at most 500, how many more there are, and the way back as the folders above it. Each folder says whether `addLibraryFolder` would take it for that library, or without one for a new library, and if not, the code and the sentence. A hidden folder and a link that leads out of the volume are never answered | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND` |
-| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started; once L.C6 is built, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `removeLibraryFolder` | `library`, `folder` | the library | `NOT_FOUND`, `FOLDER_DEFAULT`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `Item.inLibrary` | | the library a title belongs to: its id and its name; none for an item of another type | |
 
@@ -879,9 +891,10 @@ held the same titles three times in a row; nothing is changed, and the call can
 be made again. `updateItem` and `deleteItem` answer it too.
 
 A folder answers its id, its name as the catalog writes it (`archive:/films`),
-its volume and path, whether it is the default folder, how many of the
-library's titles have their file in it, and whether it could be reached at the
-last scan.
+its volume and path, whether it is the default folder, whether it lies inside
+the default folder (`insideDefault`: once taken out, a scan of the first
+libraries looks there again), how many of the library's titles have their file
+in it, and whether it could be reached at the last scan.
 
 ### Scans
 

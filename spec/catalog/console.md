@@ -1236,7 +1236,7 @@ and `zae catalog export`, as L.C18 has them in
 | `zae catalog libraries add <name>` | once L.C3 is built: a library with `--kind`, `movies` or `shows`, `--id`, `--scans`, `watch`, `schedule` or `manual`, and `--every`, its interval; asks first | `createLibrary` |
 | `zae catalog libraries set <id>` | once L.C3 is built: changes what it is given of `--name`, `--scans` and `--every`; asks first | `updateLibrary` |
 | `zae catalog libraries remove <id>` | once L.C3 is built: deletes the library, its titles moved with `--move-titles-to` to another of its kind; asks for the library's id to be typed | `deleteLibrary` |
-| `zae catalog libraries remove-folder <id> <folder>` | once L.C5 is built: the catalog stops looking in the folder; its titles stay; asks first | `removeLibraryFolder` |
+| `zae catalog libraries remove-folder <id> <folder>` | once L.C5 is built: the catalog stops looking in the folder, or, inside the default folder, scans it for the first libraries again; its titles stay; asks first | `removeLibraryFolder` |
 | `zae catalog folders [<volume> [<path>]]` | once L.C5 is built: one level of the folders the platform mounts, each with whether a library given with `--for-library` would take it, and why not | `folderChoices` |
 | `zae catalog move <title>… --library <id>` | once L.C3 is built: moves movies and series into another library of their kind; asks first | `moveTitles` |
 | `zae catalog scan [<library>…]` | once L.C6 is built: a full scan of the libraries named, or of every library; a library being scanned answers with its running scan | `scanLibraries` |
