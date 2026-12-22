@@ -57,13 +57,13 @@
     <op-page title="automations">
       <op-actions><span data-co="1" data-co-side="right"><ds-switch checked>automations</ds-switch></span></op-actions>
       <op-tabs on="1" one="1" co="2"></op-tabs>
-      <op-table cols="automation|from|version|state|last run|next run" count="6 of 6">
-        <op-r><op-c>requests at night</op-c><op-c>an addon</op-c><op-c>0.4.0</op-c><op-c><ds-status state="warning">waits for approval</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c><op-c>—</op-c></op-r>
-        <op-r><op-c>first encode by day</op-c><op-c>own</op-c><op-c>1.0.0</op-c><op-c sub="admin"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c><op-c>—</op-c></op-r>
-        <op-r><op-c>re-encode</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c sub="free-space floor"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c><op-c>—</op-c></op-r>
-        <op-r><op-c>failed steps</op-c><op-c>platform</op-c><op-c>1.1.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c><op-c>—</op-c></op-r>
-        <op-r><op-c>free-space floor</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 minutes ago</op-d></op-c><op-c>in 48 minutes</op-c></op-r>
-        <op-r><op-c>retire originals</op-c><op-c dco="3:bottom">platform</op-c><op-c>1.0.0</op-c><op-c dco="4:bottom"><ds-status state="success">on</ds-status></op-c><op-c dco="5:bottom"><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c><op-c>in 21 hours</op-c></op-r>
+      <op-table cols="automation|from|version|state|last run" count="6 of 6">
+        <op-r><op-c>requests at night</op-c><op-c>an addon</op-c><op-c sub="new 0.4.0">0.3.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
+        <op-r><op-c>first encode by day</op-c><op-c>own</op-c><op-c>1.0.0</op-c><op-c sub="admin"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
+        <op-r><op-c>re-encode</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c sub="free-space floor"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
+        <op-r><op-c>failed steps</op-c><op-c>platform</op-c><op-c>1.1.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
+        <op-r><op-c>free-space floor</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 minutes ago</op-d></op-c></op-r>
+        <op-r><op-c>retire originals</op-c><op-c dco="3:bottom">platform</op-c><op-c dco="4:bottom">1.0.0</op-c><op-c dco="5:bottom"><ds-status state="success">on</ds-status></op-c><op-c dco="6:bottom"><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
       </op-table>
     </op-page>
   </div>
@@ -151,12 +151,12 @@
 
 <!-- Figure 5 · approving a new version that asks for more -->
 <figure class="shot" id="automation-approve-computer">
-  <div class="computer" data-frame="portal">
-    <op-page title="requests at night" status="warning:waits for approval"><op-actions><ds-button variant="primary">approve</ds-button></op-actions></op-page>
+  <div class="computer" data-frame="portal" style="height:1160px">
+    <op-page title="requests at night" status="success:on"><op-actions><ds-button variant="primary">approve</ds-button></op-actions></op-page>
     <ds-modal title="approve requests at night" width="680">
       <ds-body>
         <div class="col">
-          <op-facts co="1"><op-f label="from">an addon</op-f><op-f label="version">0.4.0</op-f><op-f label="approved version">0.3.0</op-f></op-facts>
+          <op-facts co="1"><op-f label="version">0.4.0</op-f><op-f label="approved version">0.3.0</op-f><op-f label="starts"><div>schedule</div><div>before a release is taken</div></op-f><op-f label="fills the library">yes</op-f></op-facts>
           <op-table cols="actions|service|changes|" dco="2">
             <op-r><op-c>requests</op-c><op-c>an addon</op-c><op-c>no</op-c><op-c></op-c></op-r>
             <op-r><op-c>requests take</op-c><op-c>an addon</op-c><op-c>yes</op-c><op-c></op-c></op-r>
@@ -165,11 +165,18 @@
           <op-table cols="decision points|service|" dco="3">
             <op-r><op-c>before a release is taken</op-c><op-c>an addon</op-c><op-c></op-c></op-r>
           </op-table>
-          <op-table cols="sent to a model|where|">
+          <op-table cols="sent to a model|where|" dco="4">
             <op-r><op-c>title facts</op-c><op-c>on the installation</op-c><op-c></op-c></op-r>
             <op-r><op-c>data about a person</op-c><op-c>on the installation</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
           </op-table>
-          <span data-co="4"><ds-checkbox>send data about a person</ds-checkbox></span>
+          <op-table cols="parameters|default|" dco="5">
+            <op-r><op-c>titles a night</op-c><op-c>5</op-c><op-c></op-c></op-r>
+          </op-table>
+          <op-table cols="files|">
+            <op-r><op-c>flow.json</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
+            <op-r><op-c>night.star</op-c><op-c></op-c></op-r>
+          </op-table>
+          <span data-co="6"><ds-checkbox>send data about a person</ds-checkbox></span>
         </div>
       </ds-body>
       <ds-footer><ds-button variant="ghost">cancel</ds-button><ds-button variant="primary" disabled>approve</ds-button></ds-footer>
@@ -195,16 +202,13 @@
         <ds-card title="progress" data-co="3" data-co-side="right"><op-progress value="40" max="120"></op-progress></ds-card>
       </div>
       <ds-card title="steps" class="card-flush" data-co="4">
-        <op-table cols="time|step|kind|state|answer" count="9 of 9">
-          <op-r><op-c>14:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="information">waiting</ds-status></op-c><op-c>—</op-c></op-r>
-          <op-r><op-c dco="5">14:00</op-c><op-c>retire a batch</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">19</op-kv><op-kv k="kept">1</op-kv></op-c></op-r>
-          <op-r><op-c>14:00</op-c><op-c>retire a batch</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
-          <op-r><op-c>14:00</op-c><op-c>next batch</op-c><op-c>script</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
-          <op-r><op-c>12:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>—</op-c></op-r>
-          <op-r><op-c>12:00</op-c><op-c>retire a batch</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">20</op-kv><op-kv k="kept">0</op-kv></op-c></op-r>
-          <op-r><op-c>12:00</op-c><op-c>retire a batch</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
-          <op-r><op-c>12:00</op-c><op-c>next batch</op-c><op-c>script</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
-          <op-r><op-c>11:00</op-c><op-c>due originals</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">120</op-kv></op-c></op-r>
+        <op-table cols="time|step|kind|state|answer" count="6 of 6">
+          <op-r><op-c>13:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="information">waiting</ds-status></op-c><op-c>—</op-c></op-r>
+          <op-r><op-c dco="5">13:00</op-c><op-c>catalog retire due</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">19</op-kv><op-kv k="kept">1</op-kv></op-c></op-r>
+          <op-r><op-c>13:00</op-c><op-c>catalog retire due</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="due">100</op-kv><op-kv k="titles">20</op-kv></op-c></op-r>
+          <op-r><op-c>11:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>—</op-c></op-r>
+          <op-r><op-c>11:00</op-c><op-c>catalog retire due</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">20</op-kv><op-kv k="kept">0</op-kv></op-c></op-r>
+          <op-r><op-c>11:00</op-c><op-c>catalog retire due</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="due">120</op-kv><op-kv k="titles">20</op-kv></op-c></op-r>
         </op-table>
       </ds-card>
     </op-page>
@@ -286,10 +290,7 @@ encode: device lost</op-code>
         return {"outcome": "now"}
     if hour &gt;= first and hour &lt; last:
         return {"outcome": "now"}
-    return {
-        "outcome": "later",
-        "askAgainAfter": 60,
-    }</op-code>
+    return {"outcome": "later"}</op-code>
           </div>
           <div class="col">
             <span data-co="2" data-co-side="right"><ds-field label="run"><ds-select value="19 December 2026, 21:12"></ds-select></ds-field></span>
@@ -298,8 +299,7 @@ encode: device lost</op-code>
             <span class="mono">past answer</span>
             <op-code>{"outcome": "now"}</op-code>
             <span class="mono">answer now</span>
-            <op-code>{"outcome": "later",
- "askAgainAfter": 60}</op-code>
+            <op-code>{"outcome": "later"}</op-code>
           </div>
         </div>
       </ds-body>
@@ -331,7 +331,7 @@ encode: device lost</op-code>
   <div class="phone" data-frame="portal">
     <op-page title="automations">
       <op-tabs on="2"></op-tabs>
-      <ds-banner state="error" action="try again" details="no answer within 6 seconds">catalog did not answer.</ds-banner>
+      <ds-banner state="error" action="try again" details="no answer within 6 seconds">service: catalog, no answer</ds-banner>
       <op-table pop="1" cols="point|handed to|default|outcomes|deadline|waiting|" count="1 of 1">
         <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c>free-space floor</op-c><op-c>take</op-c><op-c list="take|hold"></op-c><op-c>1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
       </op-table>
@@ -399,7 +399,7 @@ encode: device lost</op-code>
         <div class="fields">
           <span data-co="1"><ds-field label="order"><ds-select value="frees the most first"></ds-select></ds-field></span>
           <div class="field-row"><ds-field label="from"><ds-input value="23:00"></ds-input></ds-field><ds-field label="until"><ds-input value="07:00"></ds-input></ds-field></div>
-          <span data-co="2"><ds-field label="titles at once" error="A number from 1 to 8."><ds-input value="12" invalid></ds-input></ds-field></span>
+          <span data-co="2"><ds-field label="titles at once" error="allowed: 1 to 8"><ds-input value="12" invalid></ds-input></ds-field></span>
           <div class="field-row" data-co="3" data-co-side="right"><ds-field label="titles an hour"><ds-input value="6"></ds-input></ds-field><ds-button variant="ghost">default 4</ds-button></div>
           <ds-switch checked>pause while somebody watches</ds-switch>
         </div>

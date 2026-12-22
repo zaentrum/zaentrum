@@ -60,8 +60,8 @@ Figure 1: the parameters of the re-encode automation.
 |---|---|
 | Loading | grey blocks in the shape of the fields |
 | An automation without parameters | **parameters** is left out of its page |
-| A value outside its range | the field's error, “A number from {least} to {most}.”; **save** off |
-| Saved | the toast, “Saved.” |
+| A value outside its range | the field's error, “allowed: {least} to {most}”; **save** off |
+| Saved | the toast, “saved” |
 | Couldn't save | an error banner in the dialog, couldn't save the parameters, with the server's words under **details**; the values typed stay |
 | Couldn't load | the empty state of its error kind, couldn't load the parameters, with **try again** |
 
@@ -83,15 +83,16 @@ a second place in the portal.
 | The address, the account or the key, the model | the addon's own setup |
 | Whether its parts run | Settings → registry → **addons** |
 | Whether automations may ask a model adapter, and how often | Settings → **automations** → **model adapters** |
-| Whether a model adapter sends questions outside the installation | the same row, **questions go**; the addon declares it and an admin can't change it |
+| Whether a model adapter sends questions outside the installation | the same row, **questions go**; the addon declares it and an admin can't change it. Where the addon changes it, the adapter is disconnected until an admin connects it again |
 | When an import adapter is asked, and for what | the move that uses it. It is connected for a move alone and removed after it |
 
 ## What an automation may send to a model
 
 It is no setting. The automation's manifest declares the kinds of data each step
-sends, and an admin approves them with the automation
-([approving one](./operations.md#approving-one)). To send less, an admin copies
-the automation and takes the step out; to send nothing, no adapter is connected.
+sends, and an admin approves them, and whether they leave the installation, with
+the automation ([approving one](./operations.md#approving-one)). To send less,
+an admin copies the automation and takes the step out; to send nothing, no
+adapter is connected.
 
 | Kind of data | Approved with |
 |---|---|
