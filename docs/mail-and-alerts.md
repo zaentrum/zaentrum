@@ -132,11 +132,13 @@ spec:
 | Same alert again within 24 hours | not mailed |
 | A mail the server refuses | tried three times, 5 minutes apart |
 | A new install | no alerts in the first hour |
+| While the portal (`portal-api`) or its database is down | no alert is raised or mailed |
 | Kept | 90 days |
 
 The portal has no page and no bell for alerts yet. Mail is where you see them,
-so set it up and send a test mail. The resource also shows the state they come
-from:
+so set it up and send a test mail. v0.6.9 has no test mail: check the
+[`Mail` condition](#through-the-resource) there. The resource also shows the
+state the alerts come from:
 
 ```sh
 kubectl -n zaentrum get zaentrum zaentrum -o yaml

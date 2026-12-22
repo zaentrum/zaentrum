@@ -15,6 +15,8 @@ update, and what you have to keep yourself.
 | Restore into another install without the old install's Secrets | no | yes |
 
 `zae backup restore` is not in a released `zae` yet: build `zae` from `main`.
+The `zae` commands on this page need `zae login --url https://zaentrum.example.org`
+first.
 
 ## What a backup holds
 
@@ -34,10 +36,11 @@ One backup is one folder, a **set**, named after the moment it began, in UTC:
 It does **not** hold your library's files. See
 [the library](#the-librarys-files).
 
-There are no backups with `databases.mode: external` (back that database up
-yourself), and none while the bundled database is still on an `emptyDir`
-(`DatabasePersistent` says `EmptyDir`;
-[how to move it](./operator.md#specstorage)).
+There are no backups with `databases.mode: external`: back that database up
+yourself. While the bundled database is still on an `emptyDir`
+(`DatabasePersistent` says `EmptyDir`), backups are off unless you set
+`backup.enabled: true`. Better also
+[move it to a claim](./operator.md#specstorage).
 
 ## Settings
 
@@ -86,8 +89,12 @@ on one disk, a dead disk takes both.
 3. Back up now, and check that a set appears.
 
 The sets made before stay on the claim `backups`, which the operator never
-removes. To bring one over, [copy it](./moving.md#copy-a-set-out) out and into
-the new claim.
+removes. To bring one over:
+
+1. [Raise `retention`](#keep-more-sets): the next backup keeps only that many
+   sets on the new claim, the older ones you bring included.
+2. [Copy it out](./moving.md#copy-a-set-out) and into the new claim. `claimName`
+   in `sets.yaml` is `backups` to copy out, `backups-elsewhere` to copy in.
 
 The backup job runs as user and group `65532` (on OpenShift: a user from the
 namespace's range), so the volume has to be writable by it.
@@ -103,9 +110,12 @@ dumps=$(docker exec zaentrum sh -c 'echo /var/lib/rancher/k3s/storage/pvc-*_zaen
 docker cp zaentrum:"$dumps"/. ./zaentrum-backups/
 ```
 
-With v0.6.9, keep the platform's Secrets with them
-([below](#what-a-backup-does-not-hold)); run that command through
+If the platform you would restore into runs v0.6.9, keep the platform's Secrets
+with them ([below](#what-a-backup-does-not-hold)); run that command through
 `docker exec zaentrum`.
+
+How to put a copied set back into a one-container install is not documented
+yet.
 
 ## Back up now
 
@@ -145,12 +155,17 @@ A failed or old backup also raises [an alert](./mail-and-alerts.md#alerts).
 A restore replaces every database with the set's. **What was written after the
 backup is gone.** The platform is down while it runs.
 
+A restore makes no backup first. If one ends `Failed`,
+[keep more sets](#keep-more-sets) until a restore succeeds, so that the nightly
+backups don't push out the set you need.
+
 1. Pick a set from the list above.
 2. Ask for the restore, with one of these:
    - **Backups page:** **restore** in the set's row, then type the platform's
      name.
-   - **`zae`:** `zae backup restore <set> --url https://zaentrum.example.org`
-     (without a set it lists them). You have to be signed in as an admin.
+   - **`zae`:** `zae login --url https://zaentrum.example.org` as an admin,
+     then `zae backup restore <set> --url https://zaentrum.example.org`
+     (without a set it lists them).
    - **Resource:** this works even when nobody can sign in.
 
      ```sh
@@ -162,6 +177,15 @@ backup is gone.** The platform is down while it runs.
 
    ```sh
    kubectl -n zaentrum get zaentrum zaentrum -o jsonpath='{.status.backup.restore}'; echo
+   ```
+
+   This is your restore only when `request` is the value you set. While yours
+   waits, it still shows the restore before it, and the `Restore` condition says
+   what it waits for:
+
+   ```sh
+   kubectl -n zaentrum get zaentrum zaentrum \
+     -o jsonpath='{.status.conditions[?(@.type=="Restore")].message}'; echo
    ```
 
 | Result | Meaning |
@@ -216,28 +240,45 @@ does not stop the update, so check: the `Backup` condition
 Going back means the old version **and** the backup from before the update.
 Everything written since that backup is lost.
 
-1. Find that set: the newest one of the **old** version in the list. Copy its
-   name. The nightly backups push it out after `retention` sets, so act in
-   time or raise `spec.backup.retention`.
-2. If you also updated the operator, install the earlier release's operator:
+1. Find that set: the newest one of the **old** version in the list. Note its
+   name.
+2. **Before anything else, [keep more sets](#keep-more-sets).** Going back makes
+   one more backup, and each backup removes the sets beyond `retention`, which
+   can be the one you need.
+3. If you also updated the operator, install the earlier release's operator:
    the [operator and the release go together](./releases.md#the-operator-and-the-release-go-together).
-3. Pin the old version.
+4. Pin the old version.
 
    ```sh
    kubectl -n zaentrum patch zaentrum zaentrum --type merge \
      -p '{"spec":{"version":"vX.Y.Z"}}'
    ```
 
-4. Wait until the old version is the one that runs. The operator first backs up
+5. Wait until the old version is the one that runs. The operator first backs up
    the newer one, which can take up to 35 minutes.
 
    ```sh
    kubectl -n zaentrum get zaentrum zaentrum -o jsonpath='{.status.currentVersion}'; echo
    ```
 
-   The old services may not become ready on the newer databases. The next step
-   fixes that.
-5. [Restore](#restore) the set from step 1.
+6. Restore the set from step 1 through the resource. The old services may not
+   start on the newer databases, so the page and `zae` may not answer.
+
+   ```sh
+   kubectl -n zaentrum annotate zaentrum zaentrum --overwrite \
+     zaentrum.io/restore-request=2026-10-04T00-00-05Z
+   ```
+
+   [Watch it](#restore) as above.
+
+### Keep more sets
+
+```sh
+kubectl -n zaentrum patch zaentrum zaentrum --type merge \
+  -p '{"spec":{"backup":{"retention":30}}}'
+```
+
+Set it back once you are done.
 
 ## What a backup does not hold
 
@@ -245,10 +286,16 @@ Everything written since that backup is lost.
 `zaentrum-keycloak-admin`, `zaentrum-demo-user`, `zaentrum-people` and
 `zaentrum-stream-signing`.
 
-| Restoring into | v0.6.9 | Builds of `main` |
+| Restoring into | which runs v0.6.9 | which runs a build of `main` |
 |---|---|---|
 | the install that made the set | not needed | not needed |
 | another install | **needed** | not needed |
+
+They go only onto a **new** install, after its namespace exists and before its
+resource does, without `ownerReferences`, `uid` and `resourceVersion`
+([moving](./moving.md#on-the-new-platform)). Never apply them to a running
+platform: its database keeps its own password, and the platform would be locked
+out.
 
 To keep them, somewhere as safe as the sets:
 
@@ -261,8 +308,8 @@ kubectl -n zaentrum get secret zaentrum-db zaentrum-keycloak zaentrum-keycloak-a
 password, `katalog-tmdb`, `zaentrum-feedback`. Keep your own copy of each.
 `backup.json` lists their names, never their values.
 
-**Also not in a set:** the library's files, and what the event broker and the
-cache hold. The platform makes the last two again.
+**Also not in a set:** the library's files, addons' own data, and what the
+event broker and the cache hold. The platform makes the last two again.
 
 ## The library's files
 
