@@ -259,10 +259,12 @@ library. If there is none, it goes to the series of its name in another shows
 library that already has an episode from the default folder. Of several, one the
 catalog made under that name comes before one that was given the name later, and
 then the oldest comes first. A series in another library whose year is known and
-is not the year the show's folder names is another show, and is not taken. An
-episode whose file is in no library's folder any more counts as one from the
-default folder, unless its library has a folder an admin added. Only if no such
-series is found does the catalog make one, in the first shows library.
+is not the year the show's folder names is another show, and is not taken. If
+that is so of the series in the first shows library, a moved one that fits comes
+before it. An episode whose file is in no library's folder any more counts as
+one from the default folder, unless its library has a folder an admin added.
+Only if no such series is found does the catalog make one, in the first shows
+library.
 
 This is how today's one folder becomes the first libraries. At its first start
 with this change, on a catalog that has no library, katalog-manager does this
