@@ -1294,7 +1294,7 @@ empty states, selection toolbar and sortable table give way to the package's.
   banner says what could not be done and stays until it is dismissed (section
   States).
 
-Three parts are the console's own, drawn with the design system's parts and
+Seven parts are the console's own, drawn with the design system's parts and
 on its colours, faces and sizes, until the design system has them:
 
 - **A page about one thing**: the head and the row of tabs of a title's page,
@@ -1303,6 +1303,15 @@ on its colours, faces and sizes, until the design system has them:
   with a path and a list.
 - **The grid of pictures** of the tab artwork: cards, each with a picture, a
   tag and one quiet button.
+- **The tree of a series' seasons** of the tab episodes: each season opens and
+  closes over its episodes.
+- **The timeline of a title's steps** of the tab steps: each step with its
+  mark, its facts, its status and its menu.
+- **The disclosure** of the rules view: the technical part of a worker's
+  setting, under **details**.
+- **The rule's link-like button** of the rules view's summary by rule: drawn as
+  a link and pressed like a toggle, where the design system's link is an
+  address.
 
 ## Language and accessibility
 
