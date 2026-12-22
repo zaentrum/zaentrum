@@ -1,0 +1,464 @@
+<!doctype html>
+<!--
+  The automations and the free-space floor: the target figures of
+  spec/portal/operations.md, and the parameters' one of spec/portal/settings.md.
+  Each <figure class="shot" id="…"> becomes spec/portal/img/<id>.png:
+    node scripts/render-mockups.mjs portal [id …]
+  Drawn on the chino kit, linked from spec/chino/img/, as home.html is: the
+  design system's components as <ds-*> tags (ds.js). Its worklist, data table,
+  code and progress bar have no tag there; the script at the end writes the
+  package's own markup for them from the tags below, before the kit runs:
+    <op-page title="automations"> <op-actions>…</op-actions> <op-tabs on="1" one="1"/> … </op-page>
+    <op-table cols="automation|from" count="6 of 6" [pop="2"] [cos="1:3:top"]>
+        <op-r> <op-c>…</op-c> … </op-r> </op-table>
+      pop: on a phone, the first columns that stay; the others stand under the
+      first cell. cos: numbers on the head's cells, column:number:side.
+    <op-facts> <op-f label="state">…</op-f> </op-facts>   an attribute and its value, on the tokens
+    <op-code>…</op-code>  <op-progress value="40" max="120"></op-progress>
+    <op-loading rows="4"></op-loading>
+  The film titles are the public demo's. Pink numbers mark the parts the page explains.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>portal · automations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../chino/img/screens.css">
+<script src="../../chino/img/icons.js"></script>
+<style>
+  .ppage, .phone[data-frame="portal"] > .scroll { display: flex; flex-direction: column; }
+  .pg.op { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .phone .pg.op { padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row.end { justify-content: flex-end; }
+  /* an attribute and its value, one to a line */
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 0; align-items: center; }
+  .facts dt { font: 500 12px/1.5 var(--ff-mono); color: var(--fg-muted); }
+  .facts dd { margin: 0; font: 400 13px/1.5 var(--ff-ui); color: var(--fg); }
+  .state { display: flex; justify-content: center; margin-top: 96px; }
+  .card-flush .nc-card__body { padding: 0; }
+  .card-flush .nc-dt { border: 0; }
+  .mono { font: 500 12px/1.5 var(--ff-mono); color: var(--fg-2); }
+  .fields { display: grid; gap: 16px; }
+  .field-row { display: flex; align-items: flex-end; gap: 12px; }
+  .field-row > .nc-field { flex: 1; }
+  .nc-worklist__title .nc-status { margin-left: 12px; vertical-align: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Figure 1 · the automations tab on a computer -->
+<figure class="shot" id="automations-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="automations">
+      <op-actions><span data-co="1" data-co-side="right"><ds-switch checked>automations</ds-switch></span></op-actions>
+      <op-tabs on="1" one="1" co="2"></op-tabs>
+      <op-table cols="automation|from|version|state|last run|next run" count="6 of 6">
+        <op-r><op-c>requests at night</op-c><op-c>an addon</op-c><op-c>0.4.0</op-c><op-c><ds-status state="warning">waits for approval</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c><op-c>—</op-c></op-r>
+        <op-r><op-c>first encode by day</op-c><op-c>own</op-c><op-c>1.0.0</op-c><op-c sub="admin"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c><op-c>—</op-c></op-r>
+        <op-r><op-c>re-encode</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c sub="free-space floor"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c><op-c>—</op-c></op-r>
+        <op-r><op-c>failed steps</op-c><op-c>platform</op-c><op-c>1.1.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c><op-c>—</op-c></op-r>
+        <op-r><op-c>free-space floor</op-c><op-c>platform</op-c><op-c>1.0.0</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 minutes ago</op-d></op-c><op-c>in 48 minutes</op-c></op-r>
+        <op-r><op-c>retire originals</op-c><op-c dco="3:bottom">platform</op-c><op-c>1.0.0</op-c><op-c dco="4:bottom"><ds-status state="success">on</ds-status></op-c><op-c dco="5:bottom"><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c><op-c>in 21 hours</op-c></op-r>
+      </op-table>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 2 · the same on a phone: loading, empty, failed -->
+<figure class="shot" id="automations-phones">
+  <div class="phone" data-frame="portal"><op-page title="automations" plain><op-tabs on="1"></op-tabs><op-loading rows="5"></op-loading></op-page></div>
+  <div class="phone" data-frame="portal"><op-page title="automations"><op-actions><ds-switch checked>automations</ds-switch></op-actions><op-tabs on="1"></op-tabs><div class="state"><ds-empty illustration="empty" title="no automations"></ds-empty></div></op-page></div>
+  <div class="phone" data-frame="portal"><op-page title="automations"><op-tabs on="1"></op-tabs><div class="state"><ds-empty illustration="error" title="couldn&#39;t load the automations" details="HTTP 502 Bad Gateway"><ds-button>try again</ds-button></ds-empty></div></op-page></div>
+</figure>
+
+<!-- Figure 3 · an automation's page -->
+<figure class="shot" id="automation-computer">
+  <div class="computer" data-frame="portal" style="height:1100px">
+    <op-page title="free-space floor" status="success:on">
+      <op-actions><span class="row" data-co="1" data-co-side="right"><ds-button>pause</ds-button><ds-menubutton label="more" size="md"></ds-menubutton></span></op-actions>
+      <div class="two">
+        <div class="col">
+          <ds-card title="automation" data-co="2">
+            <op-facts>
+              <op-f label="from">platform</op-f>
+              <op-f label="version">1.0.0</op-f>
+              <op-f label="starts"><div>each measuring</div><div>before the first encode</div><div>before a release is taken</div></op-f>
+              <op-f label="approved by">au</op-f>
+              <op-f label="approved on">15 December 2026, 19:20</op-f>
+            </op-facts>
+          </ds-card>
+          <ds-card title="parameters" data-co="3">
+            <ds-aside><ds-button size="sm" variant="ghost">change</ds-button></ds-aside>
+            <op-facts>
+              <op-f label="pause below">10 % free</op-f>
+              <op-f label="resume above">15 % free</op-f>
+            </op-facts>
+          </ds-card>
+          <ds-card title="files" data-co="5">
+            <op-facts>
+              <op-f label="flow.json"><ds-button size="sm" variant="ghost">open</ds-button></op-f>
+              <op-f label="floor.star"><ds-button size="sm" variant="ghost">open</ds-button></op-f>
+            </op-facts>
+          </ds-card>
+        </div>
+        <div class="col">
+          <ds-card title="may do" class="card-flush" data-co="4" data-co-side="right">
+            <op-table cols="action|service|changes">
+              <op-r><op-c>automations</op-c><op-c>portal</op-c><op-c>no</op-c></op-r>
+              <op-r><op-c>automations pause</op-c><op-c>portal</op-c><op-c>yes</op-c></op-r>
+              <op-r><op-c>automations resume</op-c><op-c>portal</op-c><op-c>yes</op-c></op-r>
+              <op-r><op-c>storage</op-c><op-c>portal</op-c><op-c>no</op-c></op-r>
+            </op-table>
+          </ds-card>
+          <ds-card title="decision points">
+            <op-facts>
+              <op-f label="before the first encode">catalog</op-f>
+              <op-f label="before a release is taken">an addon</op-f>
+            </op-facts>
+          </ds-card>
+          <ds-card title="sent to a model"><span class="mono">none</span></ds-card>
+        </div>
+      </div>
+      <ds-card title="runs" class="card-flush" data-co="6">
+        <op-table cols="started|started by|state|took" count="4 of 164" more>
+          <op-r><op-c>22 December 2026, 14:05</op-c><op-c>each measuring</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>1 s</op-c></op-r>
+          <op-r><op-c>22 December 2026, 13:31</op-c><op-c>before the first encode</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>1 s</op-c></op-r>
+          <op-r><op-c>22 December 2026, 13:05</op-c><op-c>each measuring</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>1 s</op-c></op-r>
+          <op-r><op-c>22 December 2026, 12:05</op-c><op-c>each measuring</op-c><op-c sub="no answer"><ds-status state="error">failed</ds-status></op-c><op-c>11 min</op-c></op-r>
+        </op-table>
+      </ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 4 · an automation's page on a phone: loading, no runs yet, failed -->
+<figure class="shot" id="automation-phones">
+  <div class="phone" data-frame="portal"><op-page plain><div class="sk" style="height:24px;width:180px"></div><div class="sk" style="height:150px"></div><div class="sk" style="height:110px"></div><div class="sk" style="height:200px"></div></op-page></div>
+  <div class="phone" data-frame="portal">
+    <op-page title="re-encode" status="success:on">
+      <op-actions><ds-button>run now</ds-button><ds-button>pause</ds-button><ds-menubutton label="more" size="md"></ds-menubutton></op-actions>
+      <ds-card title="automation"><op-facts><op-f label="from">platform</op-f><op-f label="version">1.0.0</op-f><op-f label="starts">schedule</op-f><op-f label="next run">in 9 hours</op-f><op-f label="approved by">au</op-f></op-facts></ds-card>
+      <ds-card title="runs"><div style="display:flex;justify-content:center"><ds-empty illustration="empty" size="sm" title="no runs yet"></ds-empty></div></ds-card>
+    </op-page>
+  </div>
+  <div class="phone" data-frame="portal"><op-page plain><div class="state" style="margin-top:140px"><ds-empty illustration="error" title="couldn&#39;t load the automation" details="HTTP 502 Bad Gateway"><ds-button>try again</ds-button></ds-empty></div></op-page></div>
+</figure>
+
+<!-- Figure 5 · approving a new version that asks for more -->
+<figure class="shot" id="automation-approve-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="requests at night" status="warning:waits for approval"><op-actions><ds-button variant="primary">approve</ds-button></op-actions></op-page>
+    <ds-modal title="approve requests at night" width="680">
+      <ds-body>
+        <div class="col">
+          <op-facts co="1"><op-f label="from">an addon</op-f><op-f label="version">0.4.0</op-f><op-f label="approved version">0.3.0</op-f></op-facts>
+          <op-table cols="actions|service|changes|" dco="2">
+            <op-r><op-c>requests</op-c><op-c>an addon</op-c><op-c>no</op-c><op-c></op-c></op-r>
+            <op-r><op-c>requests take</op-c><op-c>an addon</op-c><op-c>yes</op-c><op-c></op-c></op-r>
+            <op-r><op-c>rework matching</op-c><op-c>catalog</op-c><op-c>yes</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
+          </op-table>
+          <op-table cols="decision points|service|" dco="3">
+            <op-r><op-c>before a release is taken</op-c><op-c>an addon</op-c><op-c></op-c></op-r>
+          </op-table>
+          <op-table cols="sent to a model|where|">
+            <op-r><op-c>title facts</op-c><op-c>on the installation</op-c><op-c></op-c></op-r>
+            <op-r><op-c>data about a person</op-c><op-c>on the installation</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
+          </op-table>
+          <span data-co="4"><ds-checkbox>send data about a person</ds-checkbox></span>
+        </div>
+      </ds-body>
+      <ds-footer><ds-button variant="ghost">cancel</ds-button><ds-button variant="primary" disabled>approve</ds-button></ds-footer>
+    </ds-modal>
+  </div>
+</figure>
+
+<!-- Figure 6 · a campaign's run that waits for a batch -->
+<figure class="shot" id="automation-run-computer">
+  <div class="computer" data-frame="portal" style="height:960px">
+    <op-page title="retire originals" status="information:waiting">
+      <op-actions><span data-co="1" data-co-side="right"><ds-button>stop</ds-button></span></op-actions>
+      <div class="two">
+        <ds-card title="run" data-co="2">
+          <op-facts>
+            <op-f label="version">1.0.0</op-f>
+            <op-f label="started">22 December 2026, 11:00</op-f>
+            <op-f label="started by">schedule</op-f>
+            <op-f label="waits for">the time</op-f>
+            <op-f label="until">22 December 2026, 15:00</op-f>
+          </op-facts>
+        </ds-card>
+        <ds-card title="progress" data-co="3" data-co-side="right"><op-progress value="40" max="120"></op-progress></ds-card>
+      </div>
+      <ds-card title="steps" class="card-flush" data-co="4">
+        <op-table cols="time|step|kind|state|answer" count="9 of 9">
+          <op-r><op-c>14:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="information">waiting</ds-status></op-c><op-c>—</op-c></op-r>
+          <op-r><op-c dco="5">14:00</op-c><op-c>retire a batch</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">19</op-kv><op-kv k="kept">1</op-kv></op-c></op-r>
+          <op-r><op-c>14:00</op-c><op-c>retire a batch</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
+          <op-r><op-c>14:00</op-c><op-c>next batch</op-c><op-c>script</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
+          <op-r><op-c>12:01</op-c><op-c>pause between batches</op-c><op-c>wait</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c>—</op-c></op-r>
+          <op-r><op-c>12:00</op-c><op-c>retire a batch</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="retired">20</op-kv><op-kv k="kept">0</op-kv></op-c></op-r>
+          <op-r><op-c>12:00</op-c><op-c>retire a batch</op-c><op-c>plan</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
+          <op-r><op-c>12:00</op-c><op-c>next batch</op-c><op-c>script</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">20</op-kv></op-c></op-r>
+          <op-r><op-c>11:00</op-c><op-c>due originals</op-c><op-c>action</op-c><op-c><ds-status state="success">done</ds-status></op-c><op-c><op-kv k="titles">120</op-kv></op-c></op-r>
+        </op-table>
+      </ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 7 · a run that failed: a step that asked a model, and a script -->
+<figure class="shot" id="automation-run-failed-computer">
+  <div class="computer" data-frame="portal" style="height:1100px">
+    <op-page title="failed steps" status="error:failed">
+      <ds-card title="run">
+        <op-facts>
+          <op-f label="reason" co="1">script error</op-f>
+          <op-f label="version">1.1.0</op-f>
+          <op-f label="started">22 December 2026, 12:14</op-f>
+          <op-f label="started by">a fact</op-f>
+          <op-f label="ended">22 December 2026, 12:14</op-f>
+        </op-facts>
+      </ds-card>
+      <ds-card title="what to do" data-co="2">
+        <ds-aside><ds-status state="error">failed</ds-status><span data-co="3" data-co-side="right"><ds-button size="sm">try</ds-button></span></ds-aside>
+        <div class="col">
+          <op-facts><op-f label="kind">script</op-f></op-facts>
+          <span class="mono">details</span>
+          <op-code>choose.star:14: key "cause" not in dict</op-code>
+        </div>
+      </ds-card>
+      <ds-card title="read the log" data-co="4">
+        <ds-aside><ds-status state="success">done</ds-status></ds-aside>
+        <div class="col">
+          <op-facts>
+            <op-f label="kind">model</op-f>
+            <op-f label="adapter">model server adapter</op-f>
+            <op-f label="model">example-small</op-f>
+            <op-f label="version">2</op-f>
+            <op-f label="sent">step log</op-f>
+          </op-facts>
+          <span class="mono">question</span>
+          <op-code>Which of these made this step fail: file, card, memory, other?
+
+decode: 212 frames without a reference, 00:41:07
+encode: device lost</op-code>
+          <span class="mono">answer</span>
+          <op-code>"card"</op-code>
+        </div>
+      </ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 8 · a run's page on a phone: loading, before its first step, failed to load -->
+<figure class="shot" id="automation-run-phones">
+  <div class="phone" data-frame="portal"><op-page plain><div class="sk" style="height:24px;width:180px"></div><div class="sk" style="height:180px"></div><div class="sk" style="height:72px"></div><div class="sk" style="height:240px"></div></op-page></div>
+  <div class="phone" data-frame="portal">
+    <op-page title="re-encode" status="information:waiting">
+      <op-actions><ds-button>stop</ds-button></op-actions>
+      <ds-card title="run"><op-facts><op-f label="version">1.0.0</op-f><op-f label="started">22 December, 23:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">a place</op-f></op-facts></ds-card>
+      <ds-card title="steps"><div style="display:flex;justify-content:center"><ds-empty illustration="empty" size="sm" title="no steps yet"></ds-empty></div></ds-card>
+    </op-page>
+  </div>
+  <div class="phone" data-frame="portal"><op-page plain><div class="state" style="margin-top:140px"><ds-empty illustration="error" title="couldn&#39;t load the run" details="HTTP 502 Bad Gateway"><ds-button>try again</ds-button></ds-empty></div></op-page></div>
+</figure>
+
+<!-- Figure 9 · trying a copy's script with a past run's input -->
+<figure class="shot" id="automation-script-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="first encode by day" status="neutral:paused"></op-page>
+    <ds-modal title="when.star" width="960">
+      <ds-body>
+        <div class="two" style="grid-template-columns: 1.35fr 1fr">
+          <div class="col" data-co="1">
+            <op-code>def run(input):
+    ask = input["start"]
+    hour = input["now"]["hour"]
+    first = input["setting"]["from"]
+    last = input["setting"]["until"]
+
+    if ask["waiting"] &gt; 50:
+        return {"outcome": "now"}
+    if hour &gt;= first and hour &lt; last:
+        return {"outcome": "now"}
+    return {
+        "outcome": "later",
+        "askAgainAfter": 60,
+    }</op-code>
+          </div>
+          <div class="col">
+            <span data-co="2" data-co-side="right"><ds-field label="run"><ds-select value="19 December 2026, 21:12"></ds-select></ds-field></span>
+            <span class="row"><ds-button icon="play">try</ds-button></span>
+            <op-facts co="3:right"><op-f label="state"><ds-status state="warning">different</ds-status></op-f><op-f label="steps of the script">41</op-f></op-facts>
+            <span class="mono">past answer</span>
+            <op-code>{"outcome": "now"}</op-code>
+            <span class="mono">answer now</span>
+            <op-code>{"outcome": "later",
+ "askAgainAfter": 60}</op-code>
+          </div>
+        </div>
+      </ds-body>
+      <ds-footer><ds-button variant="ghost">cancel</ds-button><span data-co="4" data-co-side="right"><ds-button variant="primary">save</ds-button></span></ds-footer>
+    </ds-modal>
+  </div>
+</figure>
+
+<!-- Figure 10 · the decision points tab -->
+<figure class="shot" id="automation-points-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="automations">
+      <op-actions><ds-switch checked>automations</ds-switch></op-actions>
+      <op-tabs on="2" one="1"></op-tabs>
+      <op-table cols="point|handed to|default|outcomes|deadline|waiting|" count="4 of 4">
+        <op-r><op-c sub2="catalog" dco="1">after enrichment</op-c><op-c>—</op-c><op-c>go on</op-c><op-c list="go on|hold until matched"></op-c><op-c>5 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+        <op-r><op-c sub2="catalog">before the first encode</op-c><op-c>free-space floor</op-c><op-c>now</op-c><op-c list="now|later|with priority"></op-c><op-c>1 min</op-c><op-c>7</op-c><op-c><span data-co="6" data-co-side="right"><ds-button size="sm">change</ds-button></span></op-c></op-r>
+        <op-r><op-c sub2="catalog">after a failure</op-c><op-c>failed steps</op-c><op-c>wait</op-c><op-c list="try again|try on the processor|wait|tell the admins"></op-c><op-c>10 min</op-c><op-c>1</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c dco="2:bottom">free-space floor</op-c><op-c dco="3:bottom">take</op-c><op-c list="take|hold" dco="4:bottom"></op-c><op-c dco="5:bottom">1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+      </op-table>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 11 · the decision points on a phone: loading, empty, a service missing -->
+<figure class="shot" id="automation-points-phones">
+  <div class="phone" data-frame="portal"><op-page title="automations" plain><op-tabs on="2"></op-tabs><op-loading rows="4"></op-loading></op-page></div>
+  <div class="phone" data-frame="portal"><op-page title="automations"><op-tabs on="2"></op-tabs><div class="state"><ds-empty illustration="empty" title="no decision points"></ds-empty></div></op-page></div>
+  <div class="phone" data-frame="portal">
+    <op-page title="automations">
+      <op-tabs on="2"></op-tabs>
+      <ds-banner state="error" action="try again" details="no answer within 6 seconds">catalog did not answer.</ds-banner>
+      <op-table pop="1" cols="point|handed to|default|outcomes|deadline|waiting|" count="1 of 1">
+        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c>free-space floor</op-c><op-c>take</op-c><op-c list="take|hold"></op-c><op-c>1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+      </op-table>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 12 · the model adapters tab -->
+<figure class="shot" id="automation-adapters-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="automations">
+      <op-actions><ds-switch checked>automations</ds-switch></op-actions>
+      <op-tabs on="3" three="1"></op-tabs>
+      <op-table cols="adapter|questions go|state|questions an hour|last hour|default||" cos="4:4:top" count="2 of 2">
+        <op-r><op-c sub2="model server" dco="1">model server adapter</op-c><op-c>on the installation</op-c><op-c><ds-status state="success">connected</ds-status></op-c><op-c><ds-input size="sm" value="60" style="width:72px"></ds-input></op-c><op-c>3</op-c><op-c><ds-badge tone="blue">default</ds-badge></op-c><op-c><ds-button size="sm">disconnect</ds-button></op-c><op-c dco="6:right"><ds-button size="sm" variant="ghost">setup</ds-button></op-c></op-r>
+        <op-r><op-c sub2="model service">model service adapter</op-c><op-c dco="2:bottom">outside</op-c><op-c dco="3:bottom"><ds-status state="warning">waits for approval</ds-status></op-c><op-c><ds-input size="sm" value="60" style="width:72px"></ds-input></op-c><op-c>0</op-c><op-c dco="5:bottom"></op-c><op-c><ds-button size="sm" variant="primary">connect</ds-button></op-c><op-c><ds-button size="sm" variant="ghost">setup</ds-button></op-c></op-r>
+      </op-table>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 13 · the model adapters on a phone: loading, empty, failed -->
+<figure class="shot" id="automation-adapters-phones">
+  <div class="phone" data-frame="portal"><op-page title="automations" plain><op-tabs on="3"></op-tabs><op-loading rows="2"></op-loading></op-page></div>
+  <div class="phone" data-frame="portal"><op-page title="automations"><op-tabs on="3"></op-tabs><div class="state"><ds-empty illustration="empty" title="no model adapters"></ds-empty></div></op-page></div>
+  <div class="phone" data-frame="portal"><op-page title="automations"><op-tabs on="3"></op-tabs><div class="state"><ds-empty illustration="error" title="couldn&#39;t load the model adapters" details="HTTP 502 Bad Gateway"><ds-button>try again</ds-button></ds-empty></div></op-page></div>
+</figure>
+
+<!-- Figure 14 · the free-space floor on the storage page -->
+<figure class="shot" id="storage-floor-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="storage">
+      <op-actions><ds-button variant="ghost">measure now</ds-button></op-actions>
+      <ds-card title="volumes" class="card-flush">
+        <op-table cols="volume|size|used|free|measured">
+          <op-r><op-c>library</op-c><op-c>8 TB</op-c><op-c><ds-status state="error">92 %</ds-status></op-c><op-c>640 GB</op-c><op-c>12 minutes ago</op-c></op-r>
+          <op-r><op-c>one disk: databases, backups, event broker</op-c><op-c>250 GB</op-c><op-c><ds-status state="success">31 %</ds-status></op-c><op-c>172.5 GB</op-c><op-c>12 minutes ago</op-c></op-r>
+        </op-table>
+      </ds-card>
+      <ds-card title="free-space floor">
+        <div class="two">
+          <op-facts>
+            <op-f label="state" co="1"><ds-status state="warning">below</ds-status></op-f>
+            <op-f label="free" co="2">8 %</op-f>
+            <op-f label="paused" co="4">2</op-f>
+            <op-f label="">re-encode</op-f>
+            <op-f label="">requests at night</op-f>
+          </op-facts>
+          <div class="fields">
+            <div class="field-row"><ds-field label="pause below, % free"><ds-input value="10"></ds-input></ds-field><ds-field label="resume above, % free"><ds-input value="15"></ds-input></ds-field></div>
+            <div class="row end" data-co="3" data-co-side="right"><ds-button variant="primary">save</ds-button></div>
+          </div>
+        </div>
+      </ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Settings and setup, figure 1 · an automation's parameters -->
+<figure class="shot" id="automation-settings-computer">
+  <div class="computer" data-frame="portal">
+    <op-page title="re-encode" status="success:on"></op-page>
+    <ds-modal title="parameters of re-encode" width="560">
+      <ds-body>
+        <div class="fields">
+          <span data-co="1"><ds-field label="order"><ds-select value="frees the most first"></ds-select></ds-field></span>
+          <div class="field-row"><ds-field label="from"><ds-input value="23:00"></ds-input></ds-field><ds-field label="until"><ds-input value="07:00"></ds-input></ds-field></div>
+          <span data-co="2"><ds-field label="titles at once" error="A number from 1 to 8."><ds-input value="12" invalid></ds-input></ds-field></span>
+          <div class="field-row" data-co="3" data-co-side="right"><ds-field label="titles an hour"><ds-input value="6"></ds-input></ds-field><ds-button variant="ghost">default 4</ds-button></div>
+          <ds-switch checked>pause while somebody watches</ds-switch>
+        </div>
+      </ds-body>
+      <ds-footer><ds-button variant="ghost">cancel</ds-button><span data-co="4" data-co-side="right"><ds-button variant="primary" disabled>save</ds-button></span></ds-footer>
+    </ds-modal>
+  </div>
+</figure>
+
+<script>
+  // the package's own markup for what ds.js has no tag for (the design system 0.5.0's Worklist, DataTable, Code
+  // and ProgressBar); runs before the kit, so that the <ds-*> tags inside are expanded with the rest
+  const put = (el, html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); el.replaceWith(t.content); };
+  const co = (v) => { if (!v) return ''; const [n, side] = v.split(':'); return ` data-co="${n}"${side ? ` data-co-side="${side}"` : ''}`; };
+  const all = (tag, fn) => { for (const el of [...document.querySelectorAll(tag)]) fn(el, (a, d = '') => el.getAttribute(a) ?? d); };
+
+  all('op-d', (el, at) => put(el, `<span class="nc-cell-date">${at('abs') ? `<span class="nc-cell-date__abs">${at('abs')}</span>` : ''}<span class="nc-cell-date__rel">${el.innerHTML}</span></span>`));
+  all('op-kv', (el, at) => put(el, `<span class="mono" style="margin-right:14px"><span style="color:var(--fg-muted)">${at('k')}</span> ${el.innerHTML}</span>`));
+  all('op-code', (el) => put(el, `<pre class="nc-code nc-code--block"><code>${el.innerHTML}</code></pre>`));
+  all('op-progress', (el, at) => { const v = +at('value'), m = +at('max'), p = Math.floor(v / m * 100);
+    put(el, `<div class="nc-progress nc-progress--running" data-state="running"><span class="nc-progress__track"><progress class="nc-progress__native" value="${v}" max="${m}"></progress><span class="nc-progress__fill" style="width:${p}%"></span></span><div class="nc-progress__foot"><span class="nc-progress__value"><span class="nc-progress__words">${v} of ${m}</span></span><div class="nc-progress__end" role="status"></div></div></div>`); });
+  all('op-facts', (el, at) => put(el, `<dl class="facts"${co(at('co'))}>${[...el.children].map((f) => `<dt${co(f.getAttribute('co'))}>${f.getAttribute('label')}</dt><dd>${f.innerHTML}</dd>`).join('')}</dl>`));
+  all('op-loading', (el, at) => put(el, Array.from({ length: +at('rows') }, () => '<div class="sk" style="height:56px"></div>').join('')));
+
+  all('op-table', (el, at) => {
+    const cols = at('cols').split('|'), pop = +at('pop', '0') || cols.length;
+    const cos = Object.fromEntries(at('cos').split(',').filter(Boolean).map((s) => { const [c, n, side] = s.split(':'); return [c, `${n}:${side || ''}`]; }));
+    const cell = (c) => { let h = c.innerHTML;
+      if (c.hasAttribute('list')) h = c.getAttribute('list').split('|').map((x) => `<div>${x}</div>`).join('');
+      if (c.hasAttribute('sub')) h = `<div class="nc-cell-status">${h}<span class="nc-cell-status__detail">${c.getAttribute('sub')}</span></div>`;
+      if (c.hasAttribute('sub2')) h = `<span class="nc-cell-id"><span class="nc-cell-id__title">${h}</span><span class="nc-cell-id__text">${c.getAttribute('sub2')}</span></span>`;
+      return h; };
+    const head = cols.slice(0, pop).map((c, i) => `<th scope="col" class="nc-dt__th" style="text-align:left"><span${co(cos[i + 1])}>${c}</span></th>`).join('');
+    const body = [...el.children].map((r) => { const cs = [...r.children];
+      const pops = cs.slice(pop).map((c, i) => `<div class="nc-dt__popin">${cols[pop + i] ? `<span class="nc-dt__popin-label">${cols[pop + i]}</span>` : ''}<span class="nc-dt__popin-value">${cell(c)}</span></div>`).join('');
+      return `<tr class="nc-dt__row">${cs.slice(0, pop).map((c, i) => i === 0
+        ? `<th scope="row" class="nc-dt__cell nc-dt__primary" style="text-align:left"${co(c.getAttribute('dco'))}>${cell(c)}${pops ? `<div class="nc-dt__popins">${pops}</div>` : ''}</th>`
+        : `<td class="nc-dt__cell" style="text-align:left"${co(c.getAttribute('dco'))}>${cell(c)}</td>`).join('')}</tr>`; }).join('');
+    const foot = at('count') ? `<div class="nc-dt__growing">${el.hasAttribute('more') ? '<ds-button size="sm">show more</ds-button>' : ''}<span class="nc-dt__growing-count">${at('count')}</span></div>` : '';
+    put(el, `<div class="nc-dt${pop < cols.length ? ' nc-dt--narrow' : ''}"${co(at('dco'))}><table role="grid" class="nc-dt__table"><thead class="nc-dt__head"><tr>${head}</tr></thead><tbody class="nc-dt__body">${body}</tbody></table>${foot}</div>`);
+  });
+
+  all('op-tabs', (el, at) => { const n = (k) => (at(k) ? ` <ds-badge tone="amber">${at(k)}</ds-badge>` : '');
+    const tab = (i, word, k) => `<ds-tab${at('on') === String(i) ? ' selected' : ''}>${word}${n(k)}</ds-tab>`;
+    put(el, `<div class="nc-worklist__tabs"${co(at('co'))}><ds-tabs>${tab(1, 'automations', 'one')}${tab(2, 'decision points', 'two')}${tab(3, 'model adapters', 'three')}</ds-tabs></div>`); });
+
+  all('op-page', (el, at) => {
+    const acts = el.querySelector(':scope > op-actions'), actions = acts ? acts.innerHTML : '';
+    if (acts) acts.remove();
+    const [state, word] = at('status').split(':');
+    const head = at('title') ? `<header class="nc-worklist__header"><div class="nc-worklist__titles"><h1 class="nc-worklist__title">${at('title')}${word ? `<ds-status state="${state}">${word}</ds-status>` : ''}</h1></div>${actions ? `<div class="nc-worklist__header-actions">${actions}</div>` : ''}</header>` : '';
+    put(el, `<div class="pg op"><section class="nc-worklist">${head}${el.innerHTML}</section></div>`);
+  });
+</script>
+<script src="../../chino/img/ds.js"></script>
+<script src="../../chino/img/frame.js"></script>
+<script>
+  // the portal's frame keeps a dialog inside its page; the design system's covers the window
+  for (const f of document.querySelectorAll('[data-frame="portal"]')) for (const m of f.querySelectorAll('.nc-modal')) f.appendChild(m);
+</script>
+</body>
+</html>
