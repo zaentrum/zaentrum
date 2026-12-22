@@ -99,6 +99,17 @@ What it rules out:
 ## To prove first
 
 - **Watching.** On the kinds of storage a library lies on, the appliance's own claim, a folder of the machine, and a network share: which of them report a file that arrives, and how many folders can be watched before the system refuses. The changes for `watch` are built once the first two report reliably. If the appliance's own claim does not, the default mode becomes `schedule`, and `watch` is offered where the catalog found that it works.
+
+  Shown on 22 December 2026, with Linux's inotify:
+
+  | Storage | A file that arrives |
+  |---|---|
+  | the appliance's own claim: its cluster's local storage class, written from the machine, by a copy into the container and by another pod | reported |
+  | a folder of the machine: ext4, XFS, Btrfs, vfat, exFAT, tmpfs, an overlay, and a folder mounted at a second place | reported |
+  | an NFS 4.2 share, an SMB 3.1.1 share | not reported when its server or another machine writes it |
+  | the folder a server gives out as an NFS share, watched on the server | reported, whoever writes it |
+
+  100,000 folders were watched within 2 seconds, with 23 MB of memory. Past `fs.inotify.max_user_watches`, and past `fs.inotify.max_user_instances`, the system refuses and says so; when more than 16,384 reports wait to be read, it says that some were lost. So `watch` stays the default mode, and a share is found by its file system, as writing a file to it as a trial is reported and proves nothing. Not shown: a file system in user space, which therefore counts as one that does not report, and the published appliance itself, whose storage class ran in a cluster of the same kind.
 - **The join.** On real packages, a two-hour film copied from an HDR10 source with a 5.1 companion, picture subtitles and a styled subtitle with fonts, and an episode: picture and sound stay in step to the frame over the whole length, every track arrives with its name and flags, and the file opens and seeks in the players a household would use, a computer's and a TV's among them. Known already, from a trial with the pipeline's media tool on a one-minute test title cut into segments as a package is: joined into a file on disk, the result has an index and its length; joined into a stream, it has no index, and says how long it runs only when the join is told beforehand; tracks, names, chapters and the cover arrive either way. If a player households use cannot seek in the streamed file, the join writes into the library's work folder first and the route serves the finished file, with its length and byte ranges; the route and what it takes stay.
 - **Details files as households have them.** A sample written by the tools people use: that the rules of the chapter read them, also with a byte order mark, with text after the first element, and with ids in the older elements. If a common form is not read, the chapter's table of what is read is changed before the change is built.
 - **The first libraries on a copy of a real catalog.** Every title lands in one library, no id changes, and the apps list what they listed before. If a title lands in none, or a list differs, the rule of part 2 is corrected before it is built.

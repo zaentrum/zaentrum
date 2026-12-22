@@ -286,18 +286,23 @@ in one transaction:
 
 A catalog that holds no movie and no episode gets no library at that start. On a
 new install the default folder is then looked after by the catalog itself: it is
-scanned at the first start, every night and whenever `triggerScan` is called,
-and watched once L.C8 is built. Such a scan belongs to no library and takes
-nothing in; for each kind it finds a file of, it makes the first library of that
-kind, with the scan mode `watch`, and starts that library's scan. So the first
-run stays what the documentation says: copy files into the default folder, and
-they appear.
+watched, and scanned at the first start, every night and whenever `triggerScan`
+is called. Such a scan belongs to no library and takes nothing in; for each kind
+it finds a file of, it makes the first library of that kind, with the scan mode
+`watch`, and starts that library's scan. So the first run stays what the
+documentation says: copy files into the default folder, and they appear.
 
 An install is new when its catalog holds no title of any kind and no version
 before the libraries scanned it. Any other was there before: one that holds
 songs alone, or that was scanned and holds nothing, is scanned only when asked,
 as an update starts no scan. A new install the catalog has already scanned by
 itself stays one.
+
+Once the last library is deleted, the catalog looks after the default folder the
+same way, and starts nothing at once: the files that lie there wait for the next
+nightly scan. When every deleted library had the scan mode `manual`, the default
+folder is scanned only when asked too, and the first library such a scan makes
+has `manual`.
 
 ### Who sees a library
 
@@ -510,13 +515,34 @@ scanning, so the console's form shows them:
   or a folder moved in, moved out, made or deleted.
 - It waits until a reported file has been quiet for `scan.settle`, then scans
   the reported paths together, as one scan with the scope `changes`. A new
-  folder is watched and scanned as soon as it is reported.
-- If the file system loses reports, the library is scanned in full.
-- Where a folder cannot be watched, or the system's limit of watches is
-  reached, the library says so (`watching: unavailable`, with the reason) and
+  folder is watched as soon as it is reported, and what lies in it is scanned
+  after the same wait. While another scan of the library runs, the reported
+  paths wait for its end.
+- Such a scan looks at the reported paths alone. A title whose file went is
+  marked by the rules of a full scan. An extra that went, and a trailer that
+  came before its film, are left to the next full scan.
+- If the file system loses reports, the library is scanned in full. So it is
+  after a scan of reported paths failed, and after its folders or their disks
+  became others: nothing says what happened before the new watch began.
+- The full scan after a watch began, that at the start of the service too,
+  comes no sooner than 10 minutes after the library's last full scan ended, and
+  an hour after one that failed, so that a service that starts again and again
+  does not read the disks each time.
+- Where a folder cannot be watched or reached, or the system's limit of watches
+  is reached, the library says so (`watching: unavailable`, with the reason) and
   is scanned in full every hour instead, until it can be watched again or its
-  mode is changed.
-- The watch runs in one instance of katalog-manager at a time.
+  mode is changed. One such folder is enough. A folder that is away is looked
+  for all the time, any other is tried again every hour.
+- **Which storage reports** is told by its file system, not by a trial: a
+  network share reports what is written through it on the same machine, and
+  nothing its server or another machine writes. A file system counts as
+  reporting only when it is known as one of a machine's own (ext4, XFS, Btrfs,
+  ZFS and the like); a network share, a folder a virtual machine shares, a file
+  system in user space and any the catalog does not know do not.
+- A folder or file whose name begins with a dot is not watched, nor is a folder
+  that katalog-manager may not read; the others are.
+- The watch runs in one instance of katalog-manager at a time. While none
+  watches, as in the first moments after a start, `watching` is empty.
 
 ### What a scan does
 
@@ -923,6 +949,7 @@ proposal.
 | `com_nalet_katalog_playbackassets` | for a title's file: `filemodifiedat`, when the file was last modified as the scan read it, and `missingsince` |
 | `com_nalet_katalog_itemsources` | for an original: `folder_id`, the folder it was taken in from: an added folder's id, kept when that folder is taken out, or `default`; empty when it is not known |
 | `com_nalet_katalog_scanjobs` | for a scan: `library_id`, `scope`, `trigger`, `startedby`, `added`, `changed`, `gone`, `passedover`, `unlisted` |
+| `com_nalet_katalog_librarywatches` | whether a library with the mode `watch` is watched: `library_id`, `state` (`on`, `unavailable`), `note`, `since`; of the instance that watches, and of no meaning while none does |
 | `com_nalet_katalog_scanfiles` | a file of a scan: `scanjob_id`, `folder`, `path`, `outcome`, `kind`, `reason`, `item_id` |
 | `com_nalet_katalog_sidecarfiles` | a file beside a title: `item_id`, its role (`details`, `poster`, `backdrop`, `logo`), `path`, its size and last modification, whether it could be read, and what it gave |
 | `com_nalet_katalog_collections` | a collection: `id`, `name`, `description`, `madeby`, the id of its series of films, who made and changed it and when |
@@ -936,7 +963,7 @@ its own, that role is granted them.
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
-| `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles, its scan mode and interval, whether it is a first library; once L.C6 is built, the number of its titles whose file is gone, the scan that runs and its last scan; once L.C7 is built, when its next scan is due (`nextScan`): now for one that waits for another library's, none with `manual`, without a folder, and with `schedule` while it is being scanned; once L.C8 is built, whether it is watched and, if not, why | |
+| `libraries` | nothing | every library, by name: its id, name, kind, folders, the number of its titles, its scan mode and interval, whether it is a first library; once L.C6 is built, the number of its titles whose file is gone, the scan that runs and its last scan; once L.C7 is built, when its next scan is due (`nextScan`): now for one that waits for another library's, none with `manual`, without a folder, and with `schedule` while it is being scanned; once L.C8 is built, whether it is watched (`watching`: on, unavailable or off; empty while it is not known) and, if it can't be, why (`watchingNote`) | |
 | `library` | `id` | that library, or none | |
 | `libraryCount`, `defaultFolder` | nothing | how many libraries there are; the default folder's name, also while no library has it | |
 | `titlesFingerprint` | `itemIds` | one value over the library each of these titles is in: another once one of them is in another library, or gone | |
@@ -1260,6 +1287,7 @@ inside one is filled in.
 |---|---|
 | the file system does not report changes | “This folder's storage doesn't report changes. The library is scanned every hour instead.” |
 | the limit of watches is reached | “The system can't watch this many folders. The library is scanned every hour instead.” |
+| a folder is not there, or its volume is not mounted | “A folder can't be reached. The library is scanned every hour instead.” |
 
 ### Why a folder is unavailable
 
