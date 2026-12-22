@@ -190,8 +190,8 @@ flowchart LR
 | 6 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 11 | 5 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 21 | 3 | 0 |
-| 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 1 | 20 | 0 | 0 |
-| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 1 | 25 | 0 | 0 |
+| 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
+| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 26 | 0 | 26 | 0 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 15 | 2 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
@@ -202,7 +202,7 @@ flowchart LR
 | 18 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 19 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 20 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
-| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 2 | 20 | 5 | 0 |
+| 21 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 1 | 21 | 5 | 0 |
 | 22 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 2 | 17 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
@@ -401,7 +401,7 @@ The library by kind, with its filters. After: [The frame, and the design system 
 | [5.C18](../chino/browse.md#59-changes) | Couldn't load, under the view's name | Android TV, Samsung TV | approved |
 | [5.C19](../chino/browse.md#59-changes) | More couldn't load | Phone app, Android TV, Samsung TV | approved |
 | [5.C20](../chino/browse.md#59-changes) | The count in the filter bar | Web, Phone app, Android TV, Samsung TV | approved |
-| [5.C23](../chino/browse.md#59-changes) | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | proposed |
+| [5.C23](../chino/browse.md#59-changes) | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | approved |
 
 ## The title page
 
@@ -434,7 +434,7 @@ A film or a show, and what can be done with it. After: [The frame, and the desig
 | [6.C23](../chino/title-actions.md#69-changes) | TV: where the focus starts and where it comes back | Android TV, Samsung TV | approved |
 | [6.C24](../chino/title-actions.md#69-changes) | Couldn't load, removed and no access, by cause | Web, Android TV, Samsung TV | approved |
 | [6.C25](../chino/title-actions.md#69-changes) | The episodes that couldn't load say so | Phone app, Android TV, Samsung TV | approved |
-| [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | proposed |
+| [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | approved |
 
 ## People
 
@@ -702,7 +702,7 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | built |
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C31](../chino/settings.md#167-changes) | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | built |
-| [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | proposed |
+| [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | approved |
 
 ## The apps in their devices' stores
 
