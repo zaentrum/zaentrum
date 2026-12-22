@@ -318,10 +318,10 @@ portal-api offers the page what it offers today, and more:
 | Route of portal-api | What it does |
 |---|---|
 | `GET /api/portal/people` | each person also carries `libraries`, `downloads`, `maxHeight` and `maxStreams`, beside `maxRating`; and the answer carries `libraries`, the catalog's libraries with id, name and kind, which portal-api asks of the catalog with the admin's own sign-in: an empty list while the catalog has none |
-| `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, and `secondFactor` (`set`, `kinds`) |
+| `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, `secondFactor` (`set`, `kinds`) and `password` (`set`) |
 | `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null); and `ifRole` (`admin` or `user`), the role the change was decided for: where the person has another by then, nothing is written and the answer is 409 `role_changed`, “The role of {name} has changed. Nothing was saved.” |
-| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); with an outside identity provider too, `{id}` then the account's subject |
-| `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
+| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); 200 with `id` and `cleared`, false where no code was set and nothing was changed; with an outside identity provider too, `{id}` then the account's subject |
+| `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 200 with `id`, `removed`, false where there was none, and `kinds`, those that went; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
 A right on an admin is refused with 400, as a cap is today: a right is for a
 user. Choosing the role admin in the form empties the rights. A library id
@@ -609,15 +609,16 @@ and removing it. Their rules:
 
 ### An admin clears a code
 
-The security tab of the person's page shows **account lock**: “A code is set,
-since 3 Nov 2026.” or “No code is set.”, and **clear code**, the danger
-button, while one is set. It asks first, and then calls
+The security tab of the person's page shows **account lock** with its
+**status**, “set” or “not set”, and while one is set **since**, the day it was
+set, and **clear code**, the danger button. It asks first, and then calls
 `DELETE /api/portal/people/{id}/lock`, which portal-api passes to chino-api
 with the admin's own bearer. The person then sets a new code in their app. An
 admin sees that a code is set, never the code. Where chino-api doesn't
-answer, `GET /api/portal/people/{id}` carries `security.lock` as null, and
-the rest of the person as always. Clearing a code keeps none of the four
-rules of the people page: an admin may clear any account's code.
+answer, `GET /api/portal/people/{id}` carries `security.lock` as null, the
+status is “unknown”, and the rest of the person is as always. Clearing a code
+keeps none of the four rules of the people page: an admin may clear any
+account's code.
 
 With an outside identity provider the portal lists no people, so there an
 admin has no page to clear a code on. `DELETE /api/portal/people/{id}/lock`
@@ -672,16 +673,18 @@ P.C15 and 16.C22 are built, with what the list of devices shows of a TV or a
 phone, whose sign-in outlives a browser's.
 
 **A lost second factor.** The security tab of the person's page shows
-**second factor**: “On: an authenticator app.” or “Off.”, and **remove second
-factor**, the danger button, while one is set. It asks first, and then calls
+**second factor** with its **status**, the kinds that are set, such as
+“authenticator app, passkey”, or “off”, and **remove second factor**, the
+danger button, while one is set. It asks first, and then calls
 `DELETE /api/portal/people/{id}/second-factor`, which removes every second
 factor of the account, an authenticator app and a passkey alike, and never
 the password. The person then signs in with the password alone and may add a
 second factor again. A new invite link does not remove a second factor. An
 admin can't remove their own second factor here, but does so under sign-in
 and security, nor that of an account that administers the identity provider,
-which is changed in the provider's console: portal-api answers both with
-409.
+which is changed in the provider's console: the button is off, with the
+reason “own account” or “administers the identity provider” beside its name,
+and portal-api answers both with 409.
 
 ## Forgotten passwords
 
@@ -700,7 +703,8 @@ for someone who forgot their password:
   ([the sign-in page](./operations.md#the-sign-in-page), R.C5). With an
   outside identity provider the sign-in page is that provider's.
 - **A new invite link** is made on the person's page, by **new invite link**
-  in its actions and under **password** on the security tab. It does what it
+  in its actions and under **password** on the security tab, whose **status**
+  is “set”, or “not set” until the person has chosen one. It does what it
   does today: the person chooses a new password with it, and their old one
   works until they do. Where mail is ready and the account has an address, the
   link's dialog offers to send it
@@ -893,8 +897,8 @@ the change it rests on is built:
 | `zae portal watching` | once P.C10 is built: the streams that are alive, newest first, as the page watching now has them: the stream's id, person, title, device, quality, since | `GET /api/portal/streams` |
 | `zae portal watching stop <id>` | once P.C10 is built: ends a stream, with the admin's name, as **stop** does; asks first | `DELETE /api/portal/streams/{id}` |
 | `zae portal people security <username>` | once P.C14 is built: whether a code is set and since when, and whether a second factor is on, as the security tab says them | `GET /api/portal/people/username:{username}`, its `security` |
-| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first. With an outside identity provider `--sub` and the account's subject in place of the username | `DELETE /api/portal/people/username:{username}/lock`; with `--sub`, `DELETE /api/portal/people/{sub}/lock` |
-| `zae portal people remove-second-factor <username>` | once P.C14 is built: removes the person's second factor, as **remove second factor** does; asks first | `DELETE /api/portal/people/username:{username}/second-factor` |
+| `zae portal people clear-code <username>` | once P.C14 is built: clears the person's account code, as **clear code** does; asks first. Where none is set it says so, changes nothing and ends with 0. With an outside identity provider `--sub` and the account's subject in place of the username | `DELETE /api/portal/people/username:{username}/lock`; with `--sub`, `DELETE /api/portal/people/{sub}/lock` |
+| `zae portal people remove-second-factor <username>` | once P.C14 is built: removes the person's second factor, as **remove second factor** does; asks first. Where there is none it says so, changes nothing and ends with 0 | `DELETE /api/portal/people/username:{username}/second-factor` |
 
 ## Changes
 
@@ -951,7 +955,8 @@ and [loading and progress](https://nalet.github.io/design-system/patterns/loadin
 | The rights tab: an admin | the five fields are off, under the information banner “An admin has no limits. Make this account a user to set some.” |
 | The rights tab: one library, or none yet | Libraries is not shown |
 | A change the server refused | the form stays as it was typed, under the error banner with portal-api's sentence |
-| The security tab: chino-api did not answer | account lock says “Couldn't ask whether a code is set.”, with **try again**; the rest of the tab shows |
+| The security tab: chino-api did not answer | the status of account lock is “unknown”, with **try again**; the rest of the tab shows |
+| The security tab: the person can't be read | “couldn't load security” with why and **try again**; the status of password is “unknown”, and **new invite link** is there |
 | The security tab: an outside identity provider | the tab does not exist: there is no person's page |
 | watching now: loading | grey rows in the shape of the table |
 | watching now: nobody | the empty state: “nobody is watching”, over “A stream shows here while it plays.” |
@@ -1000,15 +1005,16 @@ stand for any.
 | The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
 | `zae portal people set`'s question | each value given, as `zae` lists a declared command's inputs, under its name; then “now” and the person's fields: “name”, “role”, “rating cap” (“none”, “up to 12”), “status” (“enabled”, “disabled”), and once P.C2 is built “libraries” (“every library”, “1 library”, “2 libraries”), “downloads” (“on”, “no downloads”), “highest quality” (“no limit”, “High (1080p)”) and “streams at once” (“no limit”, “1 stream”, “2 streams”) · “go on? [y/N]” (amended on 22 December 2026, the owner) |
 | `zae portal people add` and `people invite`, after the question | “invite link for {username}:” and the link · “Send {username} this link. With it they choose their own password, then sign in on any app with their username.” · “Works once, until {date}. It is shown only now; a new one replaces it.” · with `--send`, by `mail`, the sentences of the link's dialog in [Running the platform](./operations.md#words-of-the-people-page-and-the-sign-in-page), {address} the address given, or for `people invite` the `email` its route answers, {name} the username (amended on 22 December 2026, the owner) |
-| The security tab | “account lock” · “A code is set, since 3 Nov 2026.” · “No code is set.” · “clear code” · “second factor” · “On: an authenticator app.” · “Off.” · “remove second factor” · “password” · “A new invite link lets Mia choose a new password. The old one works until then.” · “new invite link” |
-| clear code | “clear code” · “Mia's account opens without a code on a shared device until Mia sets a new one.” · “cancel” · “clear code” · the toast “Code cleared” |
-| remove second factor | “remove second factor” · “Mia signs in with the password alone until Mia adds a second factor again.” · “cancel” · “remove second factor” · the toast “Second factor removed” |
+| The security tab | “account lock” · “status” · “set” · “not set” · “unknown” · “since” · “3 Nov 2026” · “clear code” · “second factor” · “authenticator app” · “passkey” · “recovery codes” · “on”, for a kind without a word of its own · “off” · “remove second factor” · why it is off: “own account” · “administers the identity provider” · “password” · “new invite link” · “couldn't load security” (amended on 22 December 2026) |
+| clear code | “clear code” · “Mia's account opens without a code on a shared device until Mia sets a new one.” · “cancel” · “clear code” · the toast “Mia's code cleared” |
+| remove second factor | “remove second factor” · “Mia signs in with the password alone until Mia adds a second factor again.” · “cancel” · “remove second factor” · the toast “Mia's second factor removed” · refused for the admin's own account: “Your own second factor is changed under sign-in and security, not here.” |
+| `zae portal people clear-code` and `people remove-second-factor` | the line of the question above, then “{username}'s code cleared” or “{username}'s second factor removed” · where there is nothing to clear, before the question and after it, “code: not set” or “second factor: off” · where chino-api did not say, before the question, “code: unknown” |
 | The invite link's dialog | “invite link for Mia” · “Send Mia this link. With it they choose their own password, then sign in on any app with their username.” · “copy invite link” · “copied” · “Works once, for 7 days, until 22 Nov, 18:00. It is shown only now; a new one replaces it.” · “done” · what it says of mail is in [Running the platform](./operations.md#words) |
 | The toasts | “Mia added” · “Changes saved” · “No changes to save” · “Mia switched off” · “Mia switched on” · “Mia deleted” |
 | watching now | “watching now” · “1 stream”, “3 streams” · the columns “person” · “title” · “device” · “quality” · “since” · “Sintel (2010)” · “Pioneer One · S01E01 · Earthfall” · “Sintel · trailer” · “zap” · “TV · Living Room TV” · “phone”, “tablet”, “computer” · “paused” · “18:42 · 35 min” · “stop” |
 | stop | “stop stream” · “Mia's stream of Sintel on Living Room TV stops, and the player says that you stopped it.” · “cancel” · “stop stream” · the toast “Stream stopped” · “That stream had ended already” |
 | watching now: its states | “nobody is watching” · “A stream shows here while it plays.” · “couldn't load the streams” · “Couldn't refresh the streams; this is what played 20 seconds ago.” · “An app that hasn't been updated plays without showing here.” |
-| The states | for a screen reader “Loading the people” · “no people match” · “Change the search or the filters.” · “couldn't load the people” · “this person isn't here anymore” · “This account administers the identity provider itself. Change it in the identity provider's admin console.” · “An admin has no limits. Make this account a user to set some.” · “The person is added, but no invite link could be made: use new invite link.” · “Couldn't ask whether a code is set.” · “try again” · “details” · “back” · the reasons a page couldn't load, as [the home page](./home.md#states) has them |
+| The states | for a screen reader “Loading the people” · “no people match” · “Change the search or the filters.” · “couldn't load the people” · “this person isn't here anymore” · “This account administers the identity provider itself. Change it in the identity provider's admin console.” · “An admin has no limits. Make this account a user to set some.” · “The person is added, but no invite link could be made: use new invite link.” · “try again” · “details” · “back” · the reasons a page couldn't load, as [the home page](./home.md#states) has them |
 | The portal's user menu | “sign-in and security” |
 | portal-api, refusing a value | “An admin has no limits: a limit is for a user.” · “The catalog has no library with that id.” · “The highest quality is 480, 720, 1080 or 2160, or none.” · “Streams at once is a whole number from 1 to 10, or none.” |
 | portal-api, when a value was not kept | “The identity provider did not keep the change: the realm does not declare that right yet. The realm's job declares it; then try again.” |
