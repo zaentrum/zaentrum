@@ -426,7 +426,9 @@ of that library. There are two exceptions: an episode handed over with its
 series' id in the catalog (`parentId`) goes to that series' library, and an
 audio file is a `track`, which belongs to no library, wherever it lies. One
 handed over as a title of the other kind is refused. A path that leads through a
-link is of the folder that holds the file. A removal leaves a file that lies in
+link is of the folder that holds the file. A link to a file, met by a scan, counts
+for the library whose folder the link lies in, and the file it points to stays
+when that title is removed. A removal leaves a file that lies in
 no library's folder where it is, and says so; it is refused, and nothing is
 removed, while the file may lie in a library's folder on a volume that is not
 mounted.
