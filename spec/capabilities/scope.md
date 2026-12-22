@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 548 |
 | proposed | 48 |
-| approved | 384 |
-| built | 113 |
+| approved | 380 |
+| built | 117 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -128,11 +128,11 @@ Approving the change takes the recommendation.
 | [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | built |
-| [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | approved |
+| [H.C6](../portal/home.md#changes) | settings in three groups | Server, Web | built |
 | [H.C8](../portal/home.md#changes) | catalog admin, a name that fits | Server; catalog management's own heading | built |
 | [H.C9](../portal/home.md#changes) | No badge or square the portal doesn't check | Server, Web | built |
 | [H.C13](../portal/home.md#changes) | An addon joins a space | Server | approved |
-| [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | approved |
+| [H.C17](../portal/home.md#changes) | An addon's setup in the settings space | Server, Web | built |
 | [I.C19](../platform/install.md#changes) | A release waits for its operator | Operator, Server, Portal, CLI | approved |
 | [I.C21](../platform/install.md#changes) | The setting identity.loginTheme goes | Operator, Docs | approved |
 | [K.C2](../catalog/console.md#changes) | Two apps, each with its views | Catalog console | approved |

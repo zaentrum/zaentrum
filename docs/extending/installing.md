@@ -386,6 +386,12 @@ Setup section targets follow the same rule.
 Tiles without an `icon` inherit the app's. Without a `space`, they land in
 the space the admin picked at install.
 
+A home page has five spaces at most, settings included, so the registry holds
+four, each named with one word of eight letters at most. **check** and
+**install** refuse a manifest whose new space would break either rule. A space
+that is already there never refuses an update: where the manifest's title
+would rename it against the rule, it keeps the stored title.
+
 ## Upgrades
 
 A chart addon is upgraded through its chart: a new version, planned with its
