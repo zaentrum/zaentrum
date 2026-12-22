@@ -434,7 +434,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - File a bug report by itself when a title won't play, showing its number: the phone app files one per failure shown, Android TV one per spell of trouble, errors it got past included; neither shows the number
 - Send how playback went to the server, for the people who run it: web and Android TV: batched about every 30 s and on leaving; the phone sends none of the quality events, the Samsung TV nothing
 - Control the player with the keyboard or the remote's keys: Samsung: fast forward and rewind 30 s, no subtitles or audio key, down with the controls hidden does nothing
-- Choose the audio track a title plays in: no app marks the original or a described track: the catalog keeps no original language; the phone greys one it can't play
+- Choose the audio track a title plays in: no app marks the original or a described track; the phone greys one it can't play
 - Hear a title in surround where the device and the room play it: a 5.1 track only where an instance turns it on; which apps play it is not checked
 - Keep a session for every stream: who plays what, on which device: no server keeps one: the streams playing now and a limit on them rest on it
 

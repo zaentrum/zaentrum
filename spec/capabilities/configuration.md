@@ -68,7 +68,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
 - `server-address`: Kept by each app; change server keeps the recent addresses
-- `audio-language`: 16.C18: Original first everywhere; Original plays the file's default track, as the catalog keeps no original language
+- `audio-language`: 16.C18: Original first everywhere; Original plays the file's default track, as no app goes by the original language the server marks yet
 - `subtitle-language`: Samsung offers eight fixed languages; 16.C18: the device's language where the server offers it, else off
 - `auto-skip-intros`: the phone app's player doesn't read it
 - `auto-skip-credits`: 11.C27 and 16.C4 take it away: the credits are never skipped by themselves
