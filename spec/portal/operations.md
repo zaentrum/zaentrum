@@ -234,11 +234,11 @@ sets.
   that zone. The backups page and `zae portal backups` show them: the zone
   beside the schedule's time, the next backup and, where a zone is refused, the
   reason. Without a zone the time is the cluster's; a schedule that names its
-  own zone is read in that one. While a zone is refused, the schedule shown can
-  differ from the one that runs: the CronJob, where it exists already, keeps
-  the schedule and zone it has, and `status.backup.schedule` names that
-  schedule. A cluster whose CronJobs take no time zone is the exception: there
-  the new schedule runs.
+  own zone is read in that one. While a zone is refused, the CronJob, where it
+  exists already, keeps the schedule and zone it has: the page and `zae` show
+  that schedule, as `status.backup.schedule` names it, and apart the one of the
+  resource that waits, in no release yet. A cluster whose CronJobs take no time
+  zone is the exception: there the new schedule runs.
 - **Where nothing is backed up.** An install whose Postgres still runs on a
   volume that goes with its pod, and an install with external databases
   (`databases.mode: external`).
@@ -1117,11 +1117,13 @@ restoring”, which opens `/portal/backups`. The page is the design system's
 worklist, from top to bottom:
 
 1. **The summary**, at the top: **last backup** (when, and its size),
-   **where** (the claim, its size and what is free), **schedule** (with the
-   zone it is read in where it shows a time of day or the cron schedule
-   itself),
+   **where** (the claim, its size and what is free), **schedule** (the one
+   that runs, with the zone it is read in where it shows a time of day or the
+   cron schedule itself),
    **next backup** (where the status says when, in the browser's time zone),
-   **kept** and, where the zone asked for is not used, **time zone** “refused”
+   **kept**, **waiting schedule** (where another schedule runs than the
+   resource asks for: that one, with a zone only where it names its own)
+   and, where the zone asked for is not used, **time zone** “refused”
    with the operator's words under **details**.
 2. **Warnings**, each one of the design system's banners above the table:
    - an error banner when the last backup failed, or when no good backup is
@@ -1149,7 +1151,7 @@ resource alone.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `noVolume`, true where no backup is made because the databases are not on a volume of their own, which `enabled` and `state` answer as they do for backups switched off; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `restoreAsked`, the value of a restore asked for that the operator has not taken up, `""` for none; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it; `timeZone`, `nextRun` and `timeZoneRefused`, as `status.backup` has them (`""`, `null` and `""` where it says none; no next run and no refusal while backups are off); `scheduleText`, the schedule as it is said |
+| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `noVolume`, true where no backup is made because the databases are not on a volume of their own, which `enabled` and `state` answer as they do for backups switched off; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `restoreAsked`, the value of a restore asked for that the operator has not taken up, `""` for none; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it; `timeZone`, `nextRun` and `timeZoneRefused`, as `status.backup` has them (`""`, `null` and `""` where it says none; no next run and no refusal while backups are off); `runningSchedule`, as `status.backup.schedule` has it (`""` where it names none and while backups are off); `scheduleText`, the schedule that runs, else the one of `schedule`, as it is said; `waitingScheduleText`, the one of `schedule` while another runs, else `""` |
 | `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup`; answers the four as they are now written |
 | `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202 with `request`, the value it set, or 409 with the reason |
 | `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
@@ -1161,7 +1163,7 @@ All are for admins. portal-api declares them as commands of `zae`, named
 
 | Command | Does | Calls |
 |---|---|---|
-| `zae portal backups` | the summary and the table, the newest first: name, made, size, version, state, and whether it can be restored here; the schedule with its zone, the next backup in the terminal's time zone and, where a zone is refused, the reason | `GET /api/portal/backups` |
+| `zae portal backups` | the summary and the table, the newest first: name, made, size, version, state, and whether it can be restored here; the schedule that runs with its zone, the next backup in the terminal's time zone, where a zone is refused the reason and where another schedule waits that one | `GET /api/portal/backups` |
 | `zae portal backups look` | has the operator read what the claim holds; `--wait` waits for the reading, 2 minutes at most, until `claim.request` is the answer's `request`, and prints what `zae portal backups` prints | `POST /api/portal/backups/look` |
 | `zae portal backups now` | a backup now; `--wait` follows it to its end, until `request` is the answer's `request`, and fails where `state` is then `failed`, with the sentence of its end | `POST /api/portal/backups` |
 | `zae portal backups set` | changes what it is given: `--enabled`, `--schedule`, a cron schedule, `--keep`, from 1 to 365, and `--claim`, empty for the platform's own; asks first; prints the settings as they are now | `PATCH /api/portal/backups` |
@@ -3436,7 +3438,7 @@ words it. No line holds an address, a title or a text.
 
 | Where | Text |
 |---|---|
-| The page | backups · last backup · where · schedule · next backup · kept · time zone · made · size · version · state · the last restore |
+| The page | backups · last backup · where · schedule · next backup · kept · waiting schedule · time zone · made · size · version · state · the last restore |
 | The summary | “{date} · {size}” · “a backup runs” · “none yet” · “claim {name} · {size}, {free} free” · “every day at 00:00, the cluster's time” · “every day at 00:00, {zone}” · “every 12 hours” · “every 6 hours” · “every week” · “{cron}, the cluster's time” · “{cron}, {zone}” · “@every {interval}” · “the newest {n}” · “refused” · details |
 | Buttons | back up now · settings · look again · restore · turn on · how · save · cancel · sign in |
 | **state** | “whole” · “incomplete” |
@@ -3470,10 +3472,9 @@ words it. No line holds an address, a title or a text.
 | No set on the claim | no backups here · “Copy the old platform's backups into this claim, then look again.” |
 | After a restore from the first-run page | “The restore has ended. Sign in with an account of the platform the backup is from.” |
 
-The time zone is shown as `status.backup` reports it (the operator, in no
-release yet). While a zone is refused, the schedule shown is not the one that
-runs if it was changed in the meantime: the status does not name the schedule
-the CronJob keeps.
+The schedule and time zone are shown as `status.backup` reports them (the
+operator, in no release yet); where it names no schedule, the one of the
+resource is shown.
 
 ### Words of the storage page
 
@@ -3537,7 +3538,7 @@ are written as they come there.
 
 | Command | Text |
 |---|---|
-| `zae portal backups` | “backups of {platform} · {schedule} · the newest {n} kept · claim {claim}, {free} free”, {schedule} “{cron}, {zone}”, “{cron}, the cluster's time” or “@every {interval}” · where the status says when: “next backup: {date}” · where a zone is refused: “time zone refused: {reason}” · where `state` says so: “a backup runs” · “the last backup failed: {reason}” · “backups are off” · where `last` is set: “last backup: {name}, {age} ago”, else “no backup yet: the first runs on the schedule” · the columns “NAME”, “MADE”, “SIZE”, “VERSION”, “STATE”, “RESTORE”; a state “whole” or “incomplete”; restore “yes”, “newer”, “not comparable” or “incomplete” |
+| `zae portal backups` | “backups of {platform} · {schedule} · the newest {n} kept · claim {claim}, {free} free”, {schedule} “{cron}, {zone}”, “{cron}, the cluster's time” or “@every {interval}” · where the status says when: “next backup: {date}” · where a zone is refused: “time zone refused: {reason}” · where another schedule waits: “waiting schedule: {cron}”, with “, {zone}” where it names its own · where `state` says so: “a backup runs” · “the last backup failed: {reason}” · “backups are off” · where `last` is set: “last backup: {name}, {age} ago”, else “no backup yet: the first runs on the schedule” · the columns “NAME”, “MADE”, “SIZE”, “VERSION”, “STATE”, “RESTORE”; a state “whole” or “incomplete”; restore “yes”, “newer”, “not comparable” or “incomplete” |
 | `zae portal backups now` | “a backup was asked for” · with `--wait`, where it ends: “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
 | `zae portal backups set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}”, {on or off} “on” or “off”, and {claim} “the platform's own” where the claim is empty |
 | `zae backup restore` | without a name: the table of `zae portal backups` · under its summary “the last restore: {line}”, {line} the page's **the last restore** line, “none” where there was none, “restoring” while one runs · then “restore one with zae backup restore <name> --url {address}” · “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · with R.C40, where it paused some: “automations paused: {n}; to resume: zae portal automations resume-restored” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae backup restore to see how it went.” · on the first run: “setup code (not shown):” · “looking for backups on {claim}…” · the table of `zae portal backups` · “no backup on {claim}: copy the old platform's backups into it, then run this again” |

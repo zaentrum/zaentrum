@@ -98,21 +98,24 @@ one itself (`TZ=`, `CRON_TZ=`) and a name the cluster refuses leave the schedule
 and zone as they were, and `timeZoneRefused` says why. Where there is no CronJob
 yet, the schedule runs without a zone.
 
-The backups page shows the zone beside the schedule's time (`every day at
-00:00, Europe/Zurich`; “every 12 hours”, “every 6 hours” and “every week” name
-no time and no zone), **next backup** in the browser's time zone and, for a
-refused zone, **time zone** `refused` with the operator's words under
-**details**. `zae portal backups` prints the schedule as the resource has it
-with its zone, the next backup in the terminal's time zone and the reason of a
-refusal. A schedule that names its own zone is shown with that one, an `@every`
-schedule with none. Where the status names no zone, as with backups switched
-off, the time is the cluster's.
+The backups page shows the schedule that runs, with its zone beside the time
+(`every day at 00:00, Europe/Zurich`; “every 12 hours”, “every 6 hours” and
+“every week” name no time and no zone), **next backup** in the browser's time
+zone and, for a refused zone, **time zone** `refused` with the operator's words
+under **details**. `zae portal backups` prints the same schedule with its zone,
+the next backup in the terminal's time zone and the reason of a refusal. A
+schedule that names its own zone is shown with that one, an `@every` schedule
+with none. Where the status names no zone, the time is the cluster's; where it
+names no schedule, as with backups switched off, the one of the resource is
+shown.
 
-While a zone is refused and the CronJob already exists, the schedule shown is
-not the one that runs if it was changed in the meantime: the CronJob keeps the
+While a zone is refused and the CronJob already exists, the CronJob keeps the
 earlier schedule and zone, and `status.backup.schedule` and `timeZone` name
-them. The exception is a cluster whose CronJobs take no time zone at all: there
-the new schedule runs, in the cluster's zone.
+them. Where the resource asks for another schedule by then, the page shows it
+as **waiting schedule** and `zae portal backups` prints it as such. The settings
+keep editing the one the resource asks for. The exception is a cluster whose
+CronJobs take no time zone at all: there the new schedule runs, in the
+cluster's zone.
 
 ### Which sets are kept
 
