@@ -554,6 +554,10 @@ with the error drawing, as no access has it (section 17.10):
 Its one button is **back**. A session that ran out only because the player's signs of life didn't reach
 the server is opened again without a word, and the title plays on.
 
+Only a session that was playing shows this screen. A 410 to an opening, as one gets that a later opening
+of the same device overtook ([a play session](../portal/people.md#a-play-session)), shows nothing: the
+title plays on, or starts without a session.
+
 ## 17.11 A sign-in that expired
 
 A sign-in doesn't last for ever. When the server no longer accepts it, the app

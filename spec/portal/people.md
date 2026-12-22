@@ -742,7 +742,8 @@ and closes the session when it leaves.
   one that reached chino-api last is the one that stays, though the other may
   be written after it, as the title is looked up in between. That late one is
   answered 410 `session_ended` with `by` `self`: nothing of it is kept, and it
-  counts toward no limit.
+  counts toward no limit. The later opening ends the other one only when it is
+  itself accepted: where it is refused, the older one stays.
 - **What is kept.** For each session: its id, the account's id and name as
   the bearer gave them, the kind, the device, the app, the highest quality it
   started with, when it began, its last beat with title, state, position and
