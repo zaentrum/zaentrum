@@ -19,6 +19,9 @@ single `Zaentrum` custom resource. Chart values map 1:1 onto the CR spec.
 | **Understand / reference every `Zaentrum` CR field** | [Operator & CR reference](./operator.md) |
 | **Reproduce the public reference demo** (OKD + GitLab CI GitOps) | [Reference demo](./reference-demo.md) |
 | **Ship a change** to a running platform (day-2) | [Updating](./updating.md) |
+| **Back up, restore, or undo an update** | [Backups and restoring](./backups.md) |
+| **Move to another machine** (a cluster) | [Moving](./moving.md) |
+| **Send mail and be told when something is wrong** | [Mail and alerts](./mail-and-alerts.md) |
 | **Check a change on a running instance** (end-to-end tests against the demo, read-only) | [`e2e/`](https://github.com/zaentrum/zaentrum/tree/main/e2e) |
 | **Update the operator's own controller** (OLM, install manifest, appliance) | [Updating the operator](./updating-the-operator.md) |
 | **Pick a release channel, install a release, or cut one** | [Releases](./releases.md) |
