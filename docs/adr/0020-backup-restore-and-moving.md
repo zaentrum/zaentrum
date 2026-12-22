@@ -1,6 +1,6 @@
 # ADR-0020: A backup is one set that restores into any install of its version or a newer one; the library's files stay with their storage
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. What the section To prove first names is shown before the changes that depend on it are built. As of 22 December 2026, by the rows of [Running the platform](../../spec/portal/operations.md#changes): built are R.C10 to R.C16; not yet R.C17 (a restore on the first run), R.C18 (built in part: the commands, without the first run), R.C19 (sets onto and off one machine) and R.C22 (the documentation, written in part).
 
 > **Status — the commands renamed for ADR-0025.** Under
 > [ADR-0025](./0025-every-face-offers-what-it-is-meant-to.md), change R.C18 of
