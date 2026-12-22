@@ -28,7 +28,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Correct the language of a title's audio or subtitle track | admin | — | built | no | [From a terminal](../catalog/console.md#from-a-terminal) |
 | Browse every title with its state and files, its episodes, and each person's credits | admin | — | partial | no | [architecture](../../docs/architecture.md), [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Change the catalog's settings | admin | — | partial | no | [catalog console](../catalog/console.md), [From a terminal](../catalog/console.md#from-a-terminal) |
-| See which titles break the master spec's rules, and why | admin | — | built | no | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| See which titles break the master spec's rules, and why | admin | — | built | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Read what the library holds, by catalog id or by a title's outside identity | addon | — | — | — | [holdings](../../docs/extending/holdings.md), [0012 catalog identity for addons](../../docs/adr/0012-catalog-identity-for-addons.md), [0003 catalog cqrs sole writer](../../docs/adr/0003-catalog-cqrs-sole-writer.md) |
 | Read a title's original or its subtitles straight from the catalog | system | — | — | — | — |
 | Add a folder that already holds films or shows to the library, from the console | admin | — | no | no | [Getting content in](../../docs/self-hosting.md#getting-content-in), [catalog library](../catalog/library.md) |
@@ -76,7 +76,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `set-track-language` | K.C28 | build | `katalog-manager mutation setTrackLanguage` | — |
 | `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
 | `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 2 more | — |
-| `check-compliance` | K.C29 | build | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
+| `check-compliance` | K.C29 | — | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
 | `read-library-holdings` | — | — | `katalog-api ANY /api/v1`, `katalog-api GET /api/v1/holdings` | `holdings-page-size` |
 | `read-originals-directly` | — | — | `katalog-manager GET /api/play/{itemId}`, `katalog-manager GET /api/subtitles/items/{itemId}`, `katalog-manager GET /api/subtitles/{subId}` | — |
 | `add-library-folder` | L.C4, L.C5, L.C18, L.C19, K.C20 | build | — | — |
@@ -102,8 +102,8 @@ The packages the apps play, and the originals they were made from: verified, the
 | Hold a title's originals so that none is retired | admin | — | no | no | — | — |
 | Decide whether an original another file replaced may go when it gives up more | admin | — | no | — | — | — |
 | Give a title another file and keep its id, history, ratings and progress | addon | — | — | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
-| Encode queued titles again at a set pace and in set hours | system | — | partial | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
-| Queue titles that break a rule to be processed again under the current rules | admin | — | built | no | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Encode queued titles again at a set pace and in set hours | system | — | partial | partial | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
+| Queue titles that break a rule to be processed again under the current rules | admin | — | built | built | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [From a terminal](../catalog/console.md#from-a-terminal) |
 | Keep a title that gets no package playable from its original in the library | system | — | no | — | — | — |
 | Move a platform's store into the library layout, verify it, and undo it | operator | — | — | — | — | [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md) |
 | Check a title's files on disk: its original, its package, and whether they match | admin | — | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal) |
@@ -119,7 +119,7 @@ The packages the apps play, and the originals they were made from: verified, the
 - Hold a title's originals so that none is retired: API only; a show's hold is its episodes'. The retire job then leaves them, whatever library.originals says
 - Decide whether an original another file replaced may go when it gives up more: API only. Lists the originals held for an admin with what each gives up against the title's master; accept or keep
 - Give a title another file and keep its id, history, ratings and progress: Addons library.replace.clients names; admins too, API only. With v2 the old original stays superseded till the new one verifies
-- Encode queued titles again at a set pace and in set hours: The rules view shows the queue's counts and pace; clearing it, and its oldest and newest titles, API only
+- Encode queued titles again at a set pace and in set hours: The rules view and zae show the queue's counts and pace; clearing it, and its oldest and newest titles, API only
 - Queue titles that break a rule to be processed again under the current rules: A selection, or every title the filter matches. One that processing again can't help is not queued, and says why
 - Keep a title that gets no package playable from its original in the library: v2 layout: after a refused transcode or a packaging that failed for good, the original gets a version of its own; admins by hand
 - Move a platform's store into the library layout, verify it, and undo it: A staging tool, then the catalog's routes with a service token; no zae command. library.layout v2 switches the scan and workers
@@ -138,7 +138,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `decide-superseded` | — | later | `katalog-manager query supersededOriginals`, `katalog-manager mutation decideSupersededOriginal` | `superseded-accept`, `superseded-delay`, `retire-rate` |
 | `replace-title-file` | — | — | `katalog-manager mutation replaceSource`, `katalog-manager query replaceSourceDone` | `replace-clients`, `superseded-delay`, `superseded-accept`, `superseded-grace`, `library-layout` |
 | `reencode-queue` | K.C29 | build, the rest later | `katalog-manager POST /api/library/reencode`, `katalog-manager GET /api/library/reencode`, `katalog-manager mutation clearReencodeQueue` and 1 more | `reencode-rate`, `reencode-inflight`, `reencode-window`, `retry-interval` |
-| `queue-rework` | K.C29 | build | `katalog-manager mutation queueRework`, `katalog-manager mutation queueReworkMatching` | — |
+| `queue-rework` | K.C29 | — | `katalog-manager mutation queueRework`, `katalog-manager mutation queueReworkMatching` | — |
 | `take-in-title` | — | later | `katalog-manager POST /api/items/{id}/takein` | `library-layout` |
 | `move-to-library` | — | — | `katalog-manager POST /api/library/migrations/{run}/adopt`, `katalog-manager POST /api/library/migrations/{run}/revert`, `katalog-manager POST /api/library/migrations/{run}/names` and 4 more | `library-layout` |
 | `check-title-files` | K.C28 | build | `katalog-manager mutation validateItem` | `small-file-threshold` |
@@ -167,8 +167,8 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | Attach a subtitle file to a title, and remove one it attached | addon | — | — | — | [0014 subtitles in every language](../../docs/adr/0014-subtitles-in-every-language.md) |
 | Convert a title as it plays where its package doesn't fit the device or the connection | system | — | — | built | [0013 live rungs safety net](../../docs/adr/0013-live-rungs-safety-net.md), [11.13](../chino/playback.md#1113-when-the-quality-changes-by-itself) |
 | Retry failed steps by themselves after a backoff, and take silent ones for failed | system | built | — | — | [Decision points](../catalog/pipeline.md#decision-points) |
-| See which steps failed and why, and retry one or every one | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal), [In the console](../catalog/pipeline.md#in-the-console) |
-| Follow what the pipeline does to each title, as it happens | admin | built | no | — | [From a terminal](../catalog/console.md#from-a-terminal), [Facts](../catalog/pipeline.md#facts) |
+| See which steps failed and why, and retry one or every one | admin | built | built | — | [From a terminal](../catalog/console.md#from-a-terminal), [In the console](../catalog/pipeline.md#in-the-console) |
+| Follow what the pipeline does to each title, as it happens | admin | built | built | — | [From a terminal](../catalog/console.md#from-a-terminal), [Facts](../catalog/pipeline.md#facts) |
 
 - Find a title's intro, recap and credits: An outside database of intro times first, then black frames, silence, subtitle gaps, chapter names, and an episode's siblings
 - Read a title's chapters from its original, and of titles that miss them at a set pace: Kept in the catalog, not the package; an original stays until they are read. The chapters tab lists them; progress API only
@@ -201,8 +201,8 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | `attach-subtitle` | — | — | `katalog-manager GET /api/library/items/{itemId}/subtitles`, `katalog-manager POST /api/library/items/{itemId}/subtitles`, `katalog-manager DELETE /api/library/items/{itemId}/subtitles/{subtitleId}` and 1 more | `subtitle-languages` |
 | `encode-while-playing` | — | — | `live-worker POST /v1/segment`, `live-worker POST /v1/init`, `live-worker POST /v1/subtitle` and 3 more | `live-queue`, `live-deadlines`, `live-attempts`, `live-watchdog`, `live-circuit-breaker`, `live-threads`, `live-tonemap`, `live-hw-frames`, `live-process-timeouts`, `live-audio-bitrate`, `live-diagnostics` |
 | `heal-failed-steps` | S.C7, S.C14 | — | `katalog-manager query retryPolicy` | `retry-attempts`, `retry-backoff`, `retry-backoff-max`, `retry-interval`, `step-timeouts`, `step-heartbeat` |
-| `retry-steps` | K.C29, S.C14, S.C15 | build | `katalog-manager query processingOverview`, `katalog-manager mutation retryStep`, `katalog-manager mutation retryFailed` and 1 more | `failed-steps-shown` |
-| `follow-activity` | K.C29, S.C1, S.C2, S.C3, S.C5 | build | `katalog-manager query activity`, `katalog-manager GET /api/manage/stream` | — |
+| `retry-steps` | K.C29, S.C14, S.C15 | — | `katalog-manager query processingOverview`, `katalog-manager mutation retryStep`, `katalog-manager mutation retryFailed` and 1 more | `failed-steps-shown` |
+| `follow-activity` | K.C29, S.C1, S.C2, S.C3, S.C5 | — | `katalog-manager query activity`, `katalog-manager GET /api/manage/stream` | — |
 
 ## Moving in
 

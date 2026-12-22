@@ -217,7 +217,7 @@ flowchart LR
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 9 | 1 | 0 |
+| 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 7 | 3 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 2 | 0 | 0 |
 | 38 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
 | 39 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
@@ -966,12 +966,12 @@ Each service declares what an admin does as commands in its capability descripto
 |---|---|---|---|
 | [H.C20](../portal/home.md#changes) | The registry from the CLI | CLI, Server, Docs | approved |
 | [K.C28](../catalog/console.md#changes) | A title from the CLI | CLI, Server | approved |
-| [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | approved |
+| [K.C29](../catalog/console.md#changes) | Rules, processing and activity from the CLI | CLI, Server | built |
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
 | [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | approved |
 | [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | approved |
 | [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | approved |
-| [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | approved |
+| [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | built |
 | [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | approved |
 | [R.C24](../portal/operations.md#changes) | Mail from the CLI | CLI, Server | built |
 

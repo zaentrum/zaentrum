@@ -94,7 +94,7 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 - See each addon's parts and their state, its version and whether a refresh waits: a chart addon's phase, plan and running chart too; the operator console groups addon parts apart from the platform's
 - See an addon's setup checklist and open where each section is configured: asked of the addon each time, with the admin's sign-in; only in registry → addons; zae shows it for address and chart addons
 - Add an addon's buttons to the apps' screens, as where a search found nothing: one slot today, search.empty; rows from the manifest or the addon's service account; a TV shows a link's address instead of opening it
-- Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run an addon's; no check is run; platform services declare none
+- Use the commands services and addons declare, from the CLI: discover lists commands, checks and topics; require and <service> <command> run them; no check is run
 - Tell one person something, shown in the bell of every app they use: its service account posts to anyone; its console posts to its own person with their bearer; plain text; TVs follow no link
 - Count each addon's notifications, read and unread, never what they say: GET /api/portal/notices answers it; no screen or command shows it
 - Look through the addons there are, and install one from the list: an addon is added by its address or its chart's; there is no list
@@ -133,14 +133,14 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Portal | CLI | Spec |
 |---|---|---|---|---|---|---|---|---|
-| See everyone who may use the platform, with role, rating cap, status and invite | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
-| Add an account for a person, as a user or as an admin | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
-| Give a person an invite link to choose their own password | admin | — | — | — | — | built | no | [From a terminal](../portal/people.md#from-a-terminal) |
+| See everyone who may use the platform, with role, rating cap, status and invite | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Add an account for a person, as a user or as an admin | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Give a person an invite link to choose their own password | admin | — | — | — | — | built | built | [From a terminal](../portal/people.md#from-a-terminal) |
 | Choose one's password from an invite link, then sign in on every app | person | — | — | — | — | built | — | — |
-| Change a person's name or role, or switch their account off and on | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
-| Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | no | [From a terminal](../portal/people.md#from-a-terminal) |
-| Delete a person's account, with their data in the apps | admin | — | — | — | — | built | no | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
-| Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
+| Change a person's name or role, or switch their account off and on | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | built | [From a terminal](../portal/people.md#from-a-terminal) |
+| Delete a person's account, with their data in the apps | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | no | partial | [portal people](../portal/people.md) |
 | Limit how many streams a person plays at once | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See who is watching what right now, and stop a stream | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See what was watched over time: by title, by person, by device | admin | — | — | — | — | no | no | — |
@@ -149,7 +149,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
-| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | no | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
+| Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | partial | built | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
@@ -158,20 +158,21 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Change a person's name or role, or switch their account off and on: the last enabled admin stays one; nobody changes their own role or switches themselves off; an identity provider admin is changed there
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
 - Delete a person's account, with their data in the apps: their app data first, then the account, its invites and notifications; without the deletion token the app data stays
-- Say what each person may do: which libraries, downloads and the highest quality: a person has a role, a rating cap and the libraries their token names; no page or command sets the libraries
+- Say what each person may do: which libraries, downloads and the highest quality: zae portal people set saves them; libraries are held to, the highest quality not yet
+- Limit how many streams a person plays at once: zae portal people set saves the number; nothing holds a person to it yet
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
 - Send a person a mail: an invite, a reset link, a notice: the identity provider sends the reset link, portal-api an invite to an address; no page sets an address or sends the invite
 - Give a person an e-mail address, for their invite and a forgotten password: portal-api takes an address on add and change; the people page has no field for it
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-people` | P.C3, P.C17 | build | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
-| `add-person` | P.C3, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
-| `invite-person` | P.C3, P.C14, R.C4, P.C17 | build | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
+| `see-people` | P.C3, P.C17 | — | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
+| `add-person` | P.C3, R.C4, P.C17 | — | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
+| `invite-person` | P.C3, P.C14, R.C4, P.C17 | — | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
 | `accept-invite` | — | — | `zaentrum-portal GET /api/portal/invites/{token}`, `zaentrum-portal POST /api/portal/invites/{token}` | `invite-lifetime` |
-| `change-person` | P.C2, P.C3, P.C14, P.C17 | build | `zaentrum-portal PATCH /api/portal/people/{id}` | `user-role`, `person-name-length` |
-| `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17, P.C17 | build | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
-| `delete-person` | P.C17 | build | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` | `admin-subjects` |
+| `change-person` | P.C2, P.C3, P.C14, P.C17 | — | `zaentrum-portal PATCH /api/portal/people/{id}` | `user-role`, `person-name-length` |
+| `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17, P.C17 | — | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
+| `delete-person` | P.C17 | — | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` | `admin-subjects` |
 | `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16, P.C17 | build | — | — |
 | `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16, P.C17 | build | — | — |
 | `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12, P.C18 | build | — | — |
