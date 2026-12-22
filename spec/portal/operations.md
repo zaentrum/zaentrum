@@ -1087,7 +1087,7 @@ resource alone.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it |
+| `GET /api/portal/backups` | `available` and, when not, `reason` (`no-operator`, `external-databases`); `platform`, the name to type, the one the platform is reached at; `version`; `enabled`, `schedule`, `retention`; `noVolume`, true where no backup is made because the databases are not on a volume of their own, which `enabled` and `state` answer as they do for backups switched off; `claim` (`name`, `sizeBytes`, `freeBytes`, `withDatabases`, `measuredAt`); `state` (`ok`, `failed`, `old`, `none-yet`, `off`, `running`); `last` (`name`, `at`, `bytes`); `failure` (`at`, `reason`); `backups[]` (`name`, `madeAt`, `bytes`, `version`, `whole`, `own`, `restorable`: `yes`, `newer`, `not-comparable`, `incomplete`); `restore`, the last one, as `status.backup.restore` has it; `restoreAsked`, the value of a restore asked for that the operator has not taken up, `""` for none; `request`, the backup asked for that the operator answered last, as `status.backup.request` has it, and `claim.request`, the reading of the claim answered last, as `status.storage.request` has it |
 | `PATCH /api/portal/backups` | takes any of `enabled`, `schedule`, `retention`, `claimName`; writes `spec.backup`; answers the four as they are now written |
 | `POST /api/portal/backups` | a backup now: sets `zaentrum.io/backup-request`; 202 with `request`, the value it set, or 409 with the reason |
 | `POST /api/portal/backups/look` | sets `zaentrum.io/storage-request`; 202 with `request`, the value it set |
@@ -3325,7 +3325,7 @@ words it. No line holds an address, a title or a text.
 | Where | Text |
 |---|---|
 | The page | backups · last backup · where · schedule · kept · made · size · version · state · the last restore |
-| The summary | “{date} · {size}” · “a backup runs” · “none yet” · “claim {name} · {size}, {free} free” · “every day at 00:00” · “every 12 hours” · “every 6 hours” · “every week” · “{cron}, the cluster's time” · “the newest {n}” |
+| The summary | “{date} · {size}” · “a backup runs” · “none yet” · “claim {name} · {size}, {free} free” · “every day at 00:00, the cluster's time” · “every 12 hours” · “every 6 hours” · “every week” · “{cron}, the cluster's time” · “the newest {n}” |
 | Buttons | back up now · settings · look again · restore · turn on · how · save · cancel · sign in |
 | **state** | “whole” · “incomplete” |
 | Under a date | “from another platform” · “version unknown” · a version that cannot be compared: “made by {version}” |
@@ -3335,7 +3335,7 @@ words it. No line holds an address, a title or a text.
 | Backups are off | “Backups are off. No new backup is made.” |
 | No volume of their own | “The databases are not on a volume of their own yet. Backups start once they are.” |
 | External databases | not the platform's to back up · “The databases run outside the platform. Back them up where they run.” |
-| No backup yet | no backups yet · “The first backup runs at {time}.” · “Moving from another machine? Copy its backups into this claim, then look again.” |
+| No backup yet | no backups yet · “The first backup runs at {time}.” (where the schedule names a time of day, {time} is that with the cluster's, “00:00, the cluster's time”; else the sentence is left out) · “Moving from another machine? Copy its backups into this claim, then look again.” |
 | The settings' dialog | backup settings · back up on a schedule · how often · “every day” · “every 12 hours” · “every 6 hours” · “every week” · “another schedule” · schedule · “A cron schedule, in the cluster's time zone.” · keep · “The newest backups are kept. Older ones are deleted.” · claim · “The claim that holds the backups. Empty: the platform's own.” |
 | **back up now** | “A backup was made: {size}.” · “The backup failed: {reason}” · “A backup already runs.” |
 | The `Backup` condition | as today: “the bundled Postgres is not backed up: spec.backup.enabled is false” · “the bundled Postgres keeps its data on an emptyDir and is not backed up: backups start once it is on its claim (spec.storage.postgres.migrate), or with spec.backup.enabled true” · “no backup has run yet: the first runs on the schedule {schedule}” · “{job} runs the first backup” · “{job} failed: {reason}; the latest that succeeded wrote {dump}, {time}” · “{job} failed: {reason}; no backup has succeeded yet” · “{dump}: {n} databases, {size}; {n} dumps kept, {free} free” |
