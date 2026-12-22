@@ -481,7 +481,12 @@ for it. The code is the account's: one code, on every device.
 
 chino-api keeps the code in its own database as a salted hash (bcrypt, cost
 10), by the account's id, with the day it was set. It never answers the code
-or the hash. It deletes them with the account.
+or the hash. It deletes them with the account: in a person's own deletion with
+the rest of what it keeps; in an admin's, once portal-api tells it, with
+`DELETE /api/v1/admin/accounts/{sub}/lock` and the admin's own bearer, that the
+identity provider has deleted the account. Where chino-api doesn't answer,
+portal-api keeps the account's id, never the bearer, and tells it again with
+the bearer of the next admin who opens or changes people.
 
 | Route of chino-api | For | What it does |
 |---|---|---|
