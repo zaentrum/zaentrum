@@ -916,9 +916,10 @@ A library also answers, for a caller that asks before it changes something:
 A change that is given a `fingerprint`, a `toFingerprint`, `expectedTitles` or
 a `titlesFingerprint` is made only while each still fits: else it is refused,
 with `TITLES_CHANGED` for the last and `LIBRARY_CHANGED` for the others, and
-nothing changes. Without them it is made to the library as it is.
-`LIBRARY_ITSELF` says that a library without titles was to give them to
-itself; one that holds titles answers `LIBRARY_NOT_EMPTY` then.
+nothing changes. Without them it is made to the library as it is; an empty one
+fits nothing. `LIBRARY_ITSELF` says that a library that holds nothing was to
+give its titles to itself; one that holds any answers `LIBRARY_NOT_EMPTY`
+then.
 
 ### Scans
 
@@ -1136,7 +1137,9 @@ chapter adds, as the server answers them, and of the commands.
 | `zae catalog libraries add-folder` | no library has that id | the catalog's sentence for a library that is not there; nothing is asked or sent | 1 |
 | `zae catalog libraries set`, `remove`, `remove-folder`, `zae catalog move` | no library has that id, or it has no such folder | the same, or the line for a folder it does not have; nothing is asked or sent | 1 |
 | `zae catalog libraries remove` | the library can't be deleted so | what its plan read, and “refused:” with the catalog's sentence; no id is asked for and nothing is sent | 1 |
-| `zae catalog libraries set`, `remove`, `add-folder`, `remove-folder`, `zae catalog move` | the library was changed, or a title moved, after the plan was read | the catalog's sentence; nothing changed | 1 |
+| `zae catalog libraries set`, `remove`, `add-folder`, `remove-folder`, `zae catalog move` | the library was changed after the plan was read | the catalog's sentence; nothing changed | 1 |
+| `zae catalog libraries remove` | the number of its titles, or the library they move to, was changed after the plan was read | the same | 1 |
+| `zae catalog move` | one of the titles was moved, or is gone, after the plan was read | the catalog's sentence for titles that were moved; nothing changed | 1 |
 | `zae catalog libraries set`, `zae catalog move` | it is so already | “nothing to change” | 0 |
 | `zae catalog libraries add-folder` | no terminal and no `--yes` | the line that asks for `--yes`; nothing is written | 2 |
 | `zae catalog export` | the catalog refuses | the catalog's sentence, as for every declared command | 1 |
@@ -1211,7 +1214,7 @@ inside one is filled in.
 | `LIBRARY_ID` | “A library's id has 1 to 32 lowercase letters, digits and hyphens, and starts with a letter.” |
 | `LIBRARY_ID_TAKEN` | “This id is in use, or was a deleted library's. Choose another id.” |
 | `LIBRARY_LIMIT` | “The catalog keeps 50 libraries at most.” |
-| `LIBRARY_NOT_EMPTY` | “This library still holds titles. Move them to another library of its kind first.” |
+| `LIBRARY_NOT_EMPTY` | “This library still holds titles. Move them to another library of its kind first.” · where it counts no title, but holds episodes whose series is not there: “This library still holds seasons or episodes without their series. Name another library of its kind that they move to.” |
 | `LIBRARY_ITSELF` | “A library's titles can't move to the library itself. Choose another one of its kind.” |
 | `LIBRARY_KIND` | “Movies go into a movies library, and shows into a shows library.” |
 | `LIBRARY_CHANGED` | “This library was changed meanwhile. Nothing was changed now. Look at it again.” |
