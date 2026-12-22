@@ -869,13 +869,13 @@ say of an alert holds for it, but for this:
 | Its setting | none |
 | Its fact | the run log, in portal-api's own database, where the other five have the resource's status |
 | About | the automation, by its full name: one alert for an automation, however many of its runs fail |
-| It ends when | a run of it that began after the failed one ends as `done`, or it goes on again after the pause; or an admin paused it, its approval was withdrawn, it was removed, or the runner was switched off |
+| It ends when | a run of it that began after the failed one ends as `done`, or it goes on again after the pause; or an admin paused it too, its approval was withdrawn, it was removed, or the runner was switched off |
 | **open** leads to | the run that failed first; after a pause, the automation's page |
 | `kind` | `automation-stopped` |
 | **when**, on the alerts page | “when a run fails, or an automation pauses it” |
 
-- **Not counted:** what an admin stopped or paused, and a decision point that
-  took its default.
+- **Not counted:** what an admin stopped or paused, what a restore paused, and
+  a decision point that took its default.
 - **Within 15 minutes.** The run log is read every 60 seconds with the
   resource's status. So a failed run is an alert within 1 minute and a silent
   one within 4, and with the mail's three tries, at once and after 5 and 10
@@ -1133,6 +1133,9 @@ the sixth:
    the sign-in addresses of this install's name, the people client's secret
    and, where mail is set up, the mail settings.
 
+Every automation is paused afterwards, with R.C33
+([the runner](#the-runner)).
+
 ### The version rule
 
 | The set's version | The platform's version | The restore |
@@ -1187,7 +1190,10 @@ asks portal-api every 10 seconds. While nothing answers, it stays. When
 portal-api answers again, the page says that the restore has ended and
 offers **sign in**: a sign-in made after the set was made is gone with what
 was written since. After signing in, the backups page shows how the restore
-ended under **the last restore**.
+ended under **the last restore**, and with R.C38, while the restore's pause
+stands on an automation, how many it paused and **resume automations**, which
+lifts that pause on them all. So those go on that ran when the backup was made;
+one that was paused then stays paused.
 
 ### From the CLI
 
@@ -1399,9 +1405,10 @@ The platform's automation `zaentrum.free-space-floor` does the pausing. It
 runs after each measuring and at each question it is asked, and reads that
 state:
 
-- **Below** it pauses every automation that is on and whose manifest says
-  `fills`.
-- **Above** it resumes what it paused itself.
+- **Below** it pauses every approved automation whose manifest says `fills`, but
+  one an admin paused. Where an admin lifts its pause, the next measuring below
+  sets it again.
+- **Above** it lifts the pauses it set itself.
 - **At a decision point it is handed** it answers below the floor with the
   outcome that waits, `later` before a new title's first encode
   ([the pipeline](../catalog/pipeline.md)) and `hold` before an addon takes a
@@ -1845,7 +1852,11 @@ descriptor's, and `zae` knows none of them.
   reason its log would give, so that no admin sees an install go well whose
   commands no `zae` is given: an addon that calls itself `portal`,
   `catalog`, `backup` or `machine` among them, though a `zae` of version 1
-  would run its commands.
+  would run its commands. With R.C30 `zaentrum`, `own`, `portal` and `catalog`
+  are refused as an addon's `service` and as the key of its app, as they stand
+  in an automation's name and in the pass for its calls; an addon kept from
+  before under one of them declares no automation and is called with no such
+  pass.
 - **`zae` holds to the same**: it calls a `base` only for a service the
   document marks `platform`. A command of a service marked `addon` that names
   a `base`, a command whose `file` or `secret` input has a `default`, and a
@@ -2158,7 +2169,7 @@ portal's database (section Copying one). The manifest is JSON:
 | Field | Says |
 |---|---|
 | `schema` | `1` |
-| `key` | one word of lowercase letters, digits and hyphens, at most 32 characters. The automation's full name puts whose it is in front: `zaentrum.free-space-floor` for one of the platform's, `<addon>.<key>` for an addon's, `own.<key>` for a copy |
+| `key` | one word of lowercase letters, digits and hyphens, at most 32 characters. The automation's full name puts whose it is in front: `zaentrum.free-space-floor` for one of the platform's, `<addon>.<key>` for an addon's, `own.<key>` for a copy. Whose it is follows from where its files come from, portal-api's image, an addon or an admin's copy, never from a name |
 | `version` | its version, three numbers with dots |
 | `title` | its name on the pages, at most 40 characters; `titles`, the same in other languages, by the language's code |
 | `starts[]` | what starts a run, each one of: `event`, a fact on the bus, with the `step`, the `outcome` and the `reason` it has to have; `schedule`, a cron schedule in the platform's time zone; `point`, a question of a decision point (section Handing a decision point over); `measured`, each time the volumes were measured; `hand`, an admin's **run now** |
@@ -2245,8 +2256,13 @@ Nothing an automation brings runs before an admin has approved it.
   for approval as a new one does. Its runs end as `stopped`; its open
   questions take the point's default, or hold where the default would destroy
   something; the holds it set stay until an admin releases them; what a service
-  has begun goes on to its end. The same follows where it, or its addon, is
-  removed.
+  has begun goes on to its end, but for a batch that retires, which ends before
+  its next original. The same follows where it, or its addon, is removed.
+- **To install an addon is to trust it.** Its own console is handed the admin's
+  sign-in whole
+  ([what an addon is trusted with](../platform/trust.md#what-an-addon-builds-on)).
+  The approval guards against mistakes and against what the addon's automations
+  do later, not against a hostile console.
 
 An automation is in one of three states: `on`, `paused`, `waits for approval`.
 One whose approved version goes on while a newer one waits is `on` or `paused`.
@@ -2263,28 +2279,33 @@ reaches the runner. For each call portal-api signs a pass with the key of
 | `iss`, `iat`, `exp` | as in the addons' pass; 60 seconds |
 | `aud` | the one service it is for: `portal`, `catalog` or an addon's key |
 | `sub` | the automation's full name |
-| `run`, `step` | the run and the step |
+| `run`, `step`, `call` | the run, the step, and the call's number, counted over the whole run |
 | `command` | the one command it is for; for a question to a model adapter, `model` |
+| `request` | the SHA-256 of the one request it is for: its method, its path with the query as the service receives it, and its body, with a line break between them |
 
 It names no `role`, so that a route that takes the addons' pass refuses it.
 
 - **Before each pass and each question** portal-api checks, at that moment,
   that the runner is on and the automation approved, installed and not paused.
-  Otherwise it signs nothing, and the run ends as `stopped`.
+  Otherwise it signs nothing: a paused run waits, any other ends as `stopped`.
 - **It signs a pass only for a command the approved manifest lists**, and for
   the service's `points.answer` where the question was asked of this
   automation.
 - **The service checks** the signature, the type, that the pass is for it and
-  still holds, that the request is the command the pass names, and that this
-  command is open to automations. It writes the automation's name and the run
-  where it writes an admin's name today.
+  still holds, that `request` is the hash of the request it got, that this is
+  the command the pass names, its inputs read, that the call's key is the pass's
+  run, step and call, and that the command is open to automations. So
+  `catalog hold` and `catalog unhold`, one call with another input, are told
+  apart. It writes the automation's name and the run where it writes an admin's
+  name today.
 - **An addon does the same** for its own commands and its `points.answer`.
   portal-api calls it at its own address, not through the app proxy, which
   hands on a person's bearer. An addon that doesn't know this pass refuses it.
 
 **A command is open to an automation only where its declaration says
-`automation`, `true`.** Each service's tests hold the list of its open
-commands, and that a pass is refused for every other one. Never open are:
+`automation`, `true`,** and one that changes something only where it also says
+`key`, `true`. Each service's tests hold the list of its open commands, and
+that a pass is refused for every other one. Never open are:
 
 | Never open | Because |
 |---|---|
@@ -2292,23 +2313,34 @@ commands, and that a pass is refused for every other one. Never open are:
 | of portal-api's commands that change something, all but `automations pause` and `automations resume` | an automation could change its own limits, approve itself or send mail |
 | people, their rights, rating caps, invites and sign-in | what a person may do is an admin's word |
 | anything past the deletion gate; removing a title, a version or a file; emptying the trash | an automation narrows what may be lost and never widens it |
-| the pipeline's options, the master spec and the package's format | every player relies on them |
+| changing the pipeline's options, the master spec or the package's format | every player relies on them |
 | a restore, an update of the platform with the backup before it and the check after it, and what an addon's chart is held to | they stay the platform's own |
 | what else [the pipeline](../catalog/pipeline.md) never hands over | as said there |
 
-- **Pausing.** An automation can't pause or resume itself, and resumes only
-  what it paused itself. A pause by an automation is told to the admins, as a
-  failed run is ([the sixth alert](#the-sixth-alert)).
-- **Holds.** An automation may hold an original with `catalog hold`. Until a
-  hold says who set it, `catalog unhold` refuses every pass; after that, an
-  automation releases only a hold it set itself.
+- **Pausing.** Each pause is kept with who set it: an admin, an automation or a
+  restore. The automation goes on only when none is left. An automation can't
+  pause or resume itself, and lifts only the pauses it set. An admin may pause
+  one that something else paused already, and an admin's **resume** lifts every
+  pause. A pause stays though the automation that set it is gone. A pause by an
+  automation is told to the admins, as a failed run is
+  ([the sixth alert](#the-sixth-alert)).
+- **Holds.** `catalog hold` and `catalog unhold` are open to automations only
+  once a hold says who set it. An automation then releases only a hold it set
+  itself. Holding an original that is held already changes nothing, and makes
+  nobody its owner.
 - **Retiring.** The one command that lets an automation retire is
   `catalog retire due`. Its plan is a dry run of the originals the policy lets
   go; the call takes what the plan found and nothing else, through the deletion
-  gate. Its inputs are the order, the most of a batch, and a rate in originals
-  a minute, refused above `library.retire.rate`: an automation may be slower
-  than the admin's setting, never faster. The command is a change of
-  [the library](../catalog/library.md) (zaentrum/zaentrum#761).
+  gate. Its inputs are the order, the most of a batch, 50 at most, and a rate
+  in originals a minute, refused above `library.retire.rate`: an automation may
+  be slower than the admin's setting, never faster. That setting counts for all
+  callers together, the policy's own runs and an admin's among them. The
+  command is a change of [the library](../catalog/library.md)
+  (zaentrum/zaentrum#761).
+- **A batch that retires can be ended.** Before each original katalog-manager
+  asks portal-api whether the run goes on. A stop, a pause, a withdrawal or the
+  switch ends the batch there, and so does no answer within 10 seconds. The
+  command then answers what it did and what is left.
 
 An installation's own tool, outside the platform, reads the facts and calls the
 commands with an account an admin gives it at the identity provider. It is no
@@ -2328,11 +2360,13 @@ source, and nothing here needs an engine from outside.
   its own.
 - **10 runs go on at once**, the others wait in the order they came; a wait
   holds no place. Runs that a question or a measuring started take none of the
-  10: each begins at once, as a point has 10 open questions at most.
-- **An action is called once.** The runner sends the run's id and the step's
-  as the command's key. A service that doesn't answer is asked again after 1
-  and after 5 minutes with the same key; the service answers a key it has
-  seen with the first call's answer and starts nothing (`commands[].key`).
+  10: each begins at once. Of one point the runner takes 10 questions at a time
+  and leaves any other unanswered, whatever the asking service does.
+- **An action is called once.** The command's key is the run's id, the step's
+  and the call's number, so that a step that comes again and a script's second
+  call each have one of their own. A service that doesn't answer is asked again
+  after 1 and after 5 minutes with the same key; the service answers a key it
+  has seen with the first call's answer and starts nothing (`commands[].key`).
 - **A changed selection is refused.** A command whose plan answered a count
   and a fingerprint gets them back, and refuses where the titles changed
   since. The step then has no answer.
@@ -2342,10 +2376,19 @@ source, and nothing here needs an engine from outside.
   for a minute is taken up by another.
 - **After a restore** of the databases nothing old goes on: a run the set holds
   as `running`, `waiting` or `paused` ends as `stopped`, and raises no alert.
-- **Paused**, an automation starts no run, and one between two steps waits
-  there and goes on once it is resumed. One in the middle of a step ends at the
-  step's next call, and is started again on resume, unless a question started
-  it. What a service has already begun, it ends.
+  Every automation, the platform's own too, gets a pause by the restore, beside
+  those the set holds. portal-api learns of the restore from the resource's
+  status, where an operator runs the platform, and starts no run before it has
+  read it. One action lifts these pauses together
+  ([restoring, from the portal](#from-the-portal)).
+- **Paused**, an automation starts no run, and a run that goes on waits before
+  its next step or its next call. Once the automation goes on, so does the run,
+  each check made anew; a script begins again, and gets the calls it had made
+  answered from the run log. A run that a question started ends as `stopped`
+  instead, as its point takes the default.
+- **A stop, a withdrawal, a removal and the switch** end a run before its next
+  call. What a service has already begun, it ends, but for a batch that retires
+  (section What an automation acts as).
 - **Off** (section The switch, in the resource), the runner reads nothing and
   answers nothing, and every run ends as `stopped`. Each decision point takes
   its default.
@@ -2365,7 +2408,7 @@ and says so. A value a command declares `secret` is written as “set”.
 | `waiting` | for a fact, a time, the end of an action or, before its first step, a place among the 10 |
 | `paused` | with the automation |
 | `done` | it came to its end |
-| `stopped` | it ended from outside, for one of these reasons: `by an admin`, `restored`, `switched off`, `approval withdrawn`, `removed`, `paused` |
+| `stopped` | it ended from outside, for one of these reasons: `by an admin`, `restored`, `switched off`, `approval withdrawn`, `removed`, `paused`, the last only for one a question started |
 | `failed` | it ended any other way, a campaign that ended before its end among them |
 
 A run that failed has one of these reasons: `refused` (a service said no),
@@ -2497,7 +2540,15 @@ server on the installation or a model service outside it. The platform ships
 none, names none and needs none. The addon declares it in its descriptor of
 version 2, under `extends.adapters`: `kind`, `model`; `path`, where a question
 is posted; `health`, a check; `outside`, `true` where a question leaves the
-installation; and `connects`, what it connects to, in the addon's words.
+installation; `address`, `fixed`, `installation` or `any`; and `connects`, what
+it connects to, in the addon's words.
+
+`outside` is only the adapter's own word. So portal-api counts one as `outside`
+also where its address can be set, `address` `any`, or where it says nothing of
+its address. `installation` is for one whose address can be set and which
+refuses every address off the installation, any but a Service of the platform's
+cluster. Every page, question and approval shows `outside` as portal-api counts
+it.
 
 - It is installed as every addon is, and its address, its model and its key are
   set in the addon's own setup ([Settings and setup](./settings.md)). The
@@ -2505,8 +2556,8 @@ installation; and `connects`, what it connects to, in the addon's words.
 - The check of its install and the question that connects it both say where
   questions go, `on the installation` or `outside`, and what it connects to. An
   admin connects it on the model adapters' page.
-- Where its `outside` or its `connects` changes, it is disconnected until an
-  admin connects it again.
+- Where its `outside`, its `address` or its `connects` changes, it is
+  disconnected until an admin connects it again.
 - Each question carries a pass for that adapter alone, with `model` for the
   command (section What an automation acts as). The adapter refuses a question
   without one.
@@ -2537,8 +2588,8 @@ Figure 1: the automations tab, six automations.
 3. **from**: `platform`, the addon's name, or `own`.
 4. **version**: the one that runs. Under it `new` with the newer one that waits
    for approval, where there is one.
-5. **state**: `on`, `paused`, `waits for approval`. Under `paused`, who paused
-   it: `admin` or the automation's name.
+5. **state**: `on`, `paused`, `waits for approval`. Under `paused`, each who
+   paused it: `admin`, `restore` or an automation's title.
 6. **last run**: its state, and how long ago it began.
 
 The rows are in the order: something to approve, paused, on; then by title. A row
@@ -2557,7 +2608,8 @@ Figure 2: loading; no automations; couldn't load.
 `/portal/automations/<name>`, figure 3. Its header has the actions its state
 allows: **approve** where it or its newer version waits, or where its questions
 to a model would now go outside and were not approved so; **run now** where
-`starts[]` holds `hand`; **pause** or **resume**; and under the menu **copy**,
+`starts[]` holds `hand`; **pause** until an admin has paused it, and **resume**
+while any pause stands; and under the menu **copy**,
 **withdraw approval**, which asks first, and for a copy **remove**.
 
 ![Figure 3: an automation's page on a computer, at 1280 × 1100](./img/automation-computer.png)
@@ -2593,7 +2645,7 @@ Figure 5: approving a new version of an addon's automation.
 2. **actions**: the command, its service, and whether it changes anything.
 3. **decision points**.
 4. **sent to a model** by kind of data, with where it goes:
-   `on the installation` or `outside`, as the adapter it would ask has it.
+   `on the installation` or `outside`, as the adapter it would ask is counted.
 5. **parameters** with their defaults, and **files**.
 6. The tick for data about a person, there only where the manifest sends it;
    **approve** is off until it is set.
@@ -2689,7 +2741,7 @@ others shown.
 Figure 12: two adapters, one on the installation and one that leaves it.
 
 1. **adapter**, by the addon's title, with what it connects to under it.
-2. **questions go**: `on the installation` or `outside`.
+2. **questions go**: `on the installation` or `outside`, as portal-api counts it.
 3. **state**, and **connect** where it waits.
 4. **questions an hour**, with how many the last hour had.
 5. **default**, on one of them.
@@ -2733,24 +2785,27 @@ changes.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `state`, `pausedBy`, `lastRun`; and those left out, with why |
+| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `state`, `pausedBy`, each who paused it, `lastRun`; `pausedByRestore`, how many a restore's pause stands on; and those left out, with why |
 | `PATCH /api/portal/automations/settings` | takes `enabled`, `runsKeptDays` and `floor` with its two marks; writes `spec.automations` |
 | `GET /api/portal/automations/{name}` | the manifest with its hash, the version approved, by whom and when, the parameters, the files, and what is new since the approval |
 | `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves it: takes `hash`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the manifest sends data about a person; withdraws the approval |
 | `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it, resumes it, starts a run |
+| `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation |
 | `PATCH /api/portal/automations/{name}/settings` | takes the parameters to change |
 | `POST /api/portal/automations/{name}/copy` | takes `title` and `key`; answers the copy |
 | `PUT /api/portal/automations/{name}/files/{file}`, `DELETE /api/portal/automations/{name}` | changes a copy's file; removes a copy. Refused for any other |
 | `POST /api/portal/automations/{name}/try` | takes `file`, `run`, and `text` where the script changed; calls nothing |
 | `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit` and `offset` |
 | `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its steps; stops it |
+| `GET /api/portal/automation-runs/{id}/goes-on` | `true` or `false`: what katalog-manager asks before each original of a batch, with the platform's service account |
 | `GET /api/portal/automation-points`, `PUT /api/portal/automation-points/{service}/{point}` | every service's points, as `points.read` answers them; takes `automation`, or `null` for none, and has the service set it |
 | `GET /api/portal/automation-adapters`, `PATCH /api/portal/automation-adapters/{app}` | the adapters; takes `connected`, `questionsAnHour`, `default` |
 
-All are for admins. A refusal is a code with its values, and the page writes
-the sentence ([ADR-0023](../../docs/adr/0023-languages-and-accessibility.md)).
-`pause`, `resume` and the reads whose commands are open take an automation's
-pass too, every other route an admin's bearer alone.
+All but `goes-on` are for admins. A refusal is a code with its values, and the
+page writes the sentence
+([ADR-0023](../../docs/adr/0023-languages-and-accessibility.md)). `pause`,
+`resume` and the reads whose commands are open take an automation's pass too,
+every other route an admin's bearer alone.
 
 ### Automations from a terminal
 
@@ -2764,6 +2819,7 @@ portal-api declares, as `portal`:
 | `zae portal automations approve <name>` | shows what it asks for, with what is new, then asks; `--person` where it sends data about a person | `POST …/approve`, with the plan's `hash` and `outside` |
 | `zae portal automations withdraw <name>` | withdraws its approval; asks first | `POST …/withdraw` |
 | `zae portal automations pause <name>`, `resume`, `start` | pauses, resumes, starts a run; asks first | `POST …/pause`, `/resume`, `/start` |
+| `zae portal automations resume-restored` | lifts the pause a restore set, on every automation; asks first | `POST /api/portal/automations/resume-restored` |
 | `zae portal automations set <name>` | changes its parameters, `--set name=value` once for each; shows them before and after, and asks | `PATCH …/settings` |
 | `zae portal automations copy <name>` | `--title`, `--key`; asks first | `POST …/copy` |
 | `zae portal automations file <name> <file>`, `save <name> <file> <path>` | writes one of its files to the disk; saves one of a copy's from it, after a question | `GET …`, `PUT …/files/{file}` |
@@ -2780,7 +2836,7 @@ both read:
 | Field | Says |
 |---|---|
 | `commands[].key` | `true` where a second call with the same key is harmless. The caller sends the key in the header `Idempotency-Key`; the service keeps it for 7 days, answers it again with the first call's answer and starts nothing, and refuses it with other inputs, as `key-used`. `zae` makes a key for each command it runs and sends it again only where it repeats that call |
-| `commands[].automation` | `true` where an automation may call it. Without it the service refuses every pass (section What an automation acts as) |
+| `commands[].automation` | `true` where an automation may call it. Without it, or on a command that changes something and doesn't say `key` `true`, the service refuses every pass (section What an automation acts as) |
 | `commands[].data` | the kinds of data its answer and its plan hold, a list of `title`, `file`, `log` and `person`, empty where they hold none. What a command without the field answers is never sent to a model (section A step that asks a model) |
 
 The count and the fingerprint a plan read go back as version 2 has it today, in
@@ -2826,20 +2882,21 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C27 | The database page reads the catalog through katalog-manager | Server | portal-api's database browser reads four of the catalog's tables, its items, the pipeline's status, the steps and the playback assets, from the catalog's database itself, on the login the chart gives it, which [ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out (story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)) | section The database page: katalog-manager offers admins `debugTables` and `debugRows`, the four tables with the columns, the order, the labels, the masking, the cut and the page sizes the page reads today, each read in a read-only transaction of 6 seconds at most; portal-api lists and reads the catalog's tables through them with the admin's bearer, and its own three from its database as today, answering both routes in the shape it answers today, and 502 with its sentence where katalog-manager doesn't answer; it opens no connection to the catalog's database any more; the page stays as it is built. Only after it does a command of `zae` for the database page follow, declared by portal-api (R.C23) in a change of its own; until then the page alone has it (ADR-0003, ADR-0025; the owner 2026-12-05) | approved |
 | R.C28 | A platform service that doesn't answer is named so | CLI, Server | discovery lists the platform services whose descriptors portal-api could read; one that doesn't answer is left out, as one that declares nothing is, so `zae` answers its commands as not offered, and `zae doctor --sign-in`, and with it the platform's verification after an update, passes without its checks (story [zaentrum#653](https://github.com/zaentrum/zaentrum/issues/653)) | sections Whose descriptor it is and Declared checks: the document of version 2 names each platform service portal-api knows, one it could not read with `answered` `false` and `why` `no answer`, one the rules leave out with `why` `left out`, neither with a command, a check or a topic; `zae` answers a command of it, and `zae require`, with its line and exit code 4, sending nothing; `zae doctor --sign-in` fails the run for it with its line, and plain `zae doctor` prints the line; the document of version 1 stays as it is; tests in portal-api and `zae` that fail before (the owner 2026-12-07) | built |
 | R.C29 | Discovery keeps its last reading, and holds an app's key to a path | Server | a reading of the descriptors that fails answers 503, though a complete one is kept; a fault in one descriptor's read isn't caught; the registry takes any key that isn't empty and a setup path with a `.` segment, and an install reads the origin's descriptor of version 1 where discovery reads none (story [zaentrum-portal#21](https://github.com/zaentrum/zaentrum-portal/issues/21)) | sections Which version a zae is given and Whose descriptor it is: a reading that fails answers the last complete one, with `readAt` in the document of version 2, and 503 only where none is kept; a fault in one descriptor's read counts as that descriptor unread, and is logged; an app's key is one segment of a path, and the registry refuses another key and a setup path that breaks the rule of a path; discovery reads no descriptor of an app that breaks either; an install reads the places discovery reads, and none it leaves out; tests in portal-api that fail before (the owner 2026-12-07) | built |
-| R.C30 | An automation is a manifest and its files | Server, Docs | nothing declares an automation; the descriptor of version 2 has no `extends.automations` | section Automations, What an automation is and The flow: portal-api reads the manifests of the addons and of its own image, holds each to the shape, the checksums and the 256 KiB, leaves out one that breaks a rule and says why; the full names `zaentrum.<key>`, `<addon>.<key>` and `own.<key>`; the seven kinds of step; the extending documentation describes both for an addon's author; tests that fail before (ADR-0027, point 7) | proposed |
-| R.C31 | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | a command's declaration has no key; a call made twice runs twice, but where the service notices by itself | section Automations, Automations from a terminal: `commands[].key`, `.automation` and `.data`; a service keeps a key for 7 days and answers it again with the first answer; `zae` sends a key with each command that declares one; a command whose plan answered a count and a fingerprint refuses a changed selection as `selection-changed`; additions to version 2, which an older `zae` ignores. portal-api and katalog-manager keep the keys, each in a table of its own, katalog-manager's commands being those of K.C28 to K.C32 of [the catalog console](../catalog/console.md#changes); chino-api with the first command it declares (ADR-0027, point 3) | proposed |
-| R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | a person's bearer calls a service's admin commands; at katalog-manager the platform's service account may start a scan too, and an addon's replace a source; no service takes a pass | Recommended: section Automations, Approving one and What an automation acts as: an admin approves what the question showed, and can withdraw it; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, after it has checked the switch, the approval, the install and the pause; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list. The extending documentation describes the pass for an addon's author. The other choice for the identity is an account for each automation at the identity provider, which an external provider's admin would have to make by hand; the other choice for a new version is that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7) | proposed |
-| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | Recommended: section Automations, The runner and The run log, after the pipeline's facts, S.C2 and S.C3: a part of portal-api that starts an automation on a fact, a schedule, a decision point's question, a measuring or an admin's word, with one consumer group of its own and its runs, steps and waits in the portal's database; one run for one start, places apart for questions and measurings, the plan before the call, a key for each action, a run that goes on after a restart; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The other choice is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10) | proposed |
-| R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline; a point has 10 open questions at most. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | proposed |
+| R.C30 | An automation is a manifest and its files | Server, Docs | nothing declares an automation; the descriptor of version 2 has no `extends.automations` | section Automations, What an automation is and The flow: portal-api reads the manifests of the addons and of its own image, holds each to the shape, the checksums and the 256 KiB, leaves out one that breaks a rule and says why; the full names `zaentrum.<key>`, `<addon>.<key>` and `own.<key>`, by where the files come from; `zaentrum`, `own`, `portal` and `catalog` refused as an addon's service name and app key ([whose descriptor it is](#whose-descriptor-it-is)); the seven kinds of step; the extending documentation describes both for an addon's author; tests that fail before (ADR-0027, point 7) | proposed |
+| R.C31 | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | a command's declaration has no key; a call made twice runs twice, but where the service notices by itself | section Automations, Automations from a terminal: `commands[].key`, `.automation` and `.data`; one that changes something is open to automations only with a key; a service keeps a key for 7 days and answers it again with the first answer; `zae` sends a key with each command that declares one; a command whose plan answered a count and a fingerprint refuses a changed selection as `selection-changed`; additions to version 2, which an older `zae` ignores. portal-api and katalog-manager keep the keys, each in a table of its own, katalog-manager's commands being those of K.C28 to K.C32 of [the catalog console](../catalog/console.md#changes); chino-api with the first command it declares (ADR-0027, point 3) | proposed |
+| R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | a person's bearer calls a service's admin commands; at katalog-manager the platform's service account may start a scan too, and an addon's replace a source; no service takes a pass | Recommended: section Automations, Approving one and What an automation acts as: an admin approves what the question showed, and can withdraw it; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, good for that one request by its hash, after it has checked the switch, the approval, the install and the pauses, each kept with who set it; `catalog hold` and `catalog unhold` open once a hold says who set it; a batch that retires holds 50 originals at most, keeps to one rate for all callers, and ends before its next original at a stop, a pause, a withdrawal or the switch; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list, and that a pass is refused for another request, `unhold` with the pass of `hold` among them. The extending documentation describes the pass for an addon's author. The other choice for the identity is an account for each automation at the identity provider, which an external provider's admin would have to make by hand; the other choice for a new version is that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7) | proposed |
+| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | Recommended: section Automations, The runner and The run log, after the pipeline's facts, S.C2 and S.C3: a part of portal-api that starts an automation on a fact, a schedule, a decision point's question, a measuring or an admin's word, with one consumer group of its own and its runs, steps and waits in the portal's database; one run for one start, places apart for questions and measurings, 10 questions of a point at a time, the plan before the call, a key for each call, one that a loop or a script makes again too, a run that goes on after a restart and after a pause, every automation paused after a restore until an admin resumes them; tests hold each; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The other choice is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10) | proposed |
+| R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline; a point has 10 open questions at most, and the runner takes no more. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | proposed |
 | R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: Starlark, `plan` and `call` for the declared actions alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | proposed |
 | R.C36 | Steps that ask a model | Server | nothing asks a model | section Automations, A step that asks a model: the question and the answer within their limits, the answer checked against its shape, the four kinds of data as the commands declare them, nothing sent that isn't declared and approved, data about a person only where an admin approved exactly that, a text answer in no action's input, the question and the answer kept in the run log and shown there alone; no answer without an adapter (ADR-0027, point 9) | proposed |
-| R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, disconnected where `outside` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | proposed |
-| R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page: the tile and `/portal/automations` with its three tabs, an automation's page, a run's page, the questions for approving, withdrawing, copying and connecting, and the script's dialog, figures 1 to 13, with the states and the words of the sections States and Words (ADR-0027, point 7) | proposed |
+| R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, and counted so where its address can be set and may lie off the installation, disconnected where `outside`, `address` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | proposed |
+| R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page: the tile and `/portal/automations` with its three tabs, an automation's page, a run's page, the questions for approving, withdrawing, copying and connecting, and the script's dialog, figures 1 to 13, and on the backups page what a restore paused with **resume automations**, with the states and the words of the sections States and Words (ADR-0027, point 7) | proposed |
 | R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | proposed |
-| R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2; each that changes something shows its plan and asks (ADR-0025; ADR-0027, point 7) | proposed |
+| R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2; each that changes something shows its plan and asks; `zae backup restore --wait` says how many automations the restore paused (ADR-0025; ADR-0027, point 7) | proposed |
 | R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | proposed |
-| R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 14, after the commands its manifest lists, `portal storage` (R.C18) and those of R.C40: the automation `zaentrum.free-space-floor` ships with the platform, pauses what fills the library below 10 % free, resumes above 15 % what it paused itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | proposed |
+| R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 14, after the commands its manifest lists, `portal storage` (R.C18) and those of R.C40: the automation `zaentrum.free-space-floor` ships with the platform, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | proposed |
 | R.C43 | The documentation of automations | Docs | nothing describes an automation to an admin | pages in `docs/`: what an automation is, approving, pausing and copying one, reading a run, writing a script step, what a model step sends and where, connecting an adapter, the floor, and handing a decision point over and back | proposed |
+| R.C44 | A viewer's bug report is a fact | Server | chino-api files a viewer's report itself, in one of two issue trackers compiled into it | waits for zaentrum/chino-api#34, whose own chapter says what a report holds and how admins see it: chino-api keeps the report and publishes it as a fact, of the kind `person`; where it is filed is an automation's or an addon's choice, and the two trackers go (ADR-0027, point 2) | proposed |
 
 ## States
 
@@ -2910,6 +2967,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | Restoring | the whole page: the title, the two sentences, a loader |
 | The restore has ended and the sign-in is gone | the sentence and **sign in** |
 | The restore was refused, or failed | **the last restore** says so with the operator's reason |
+| The restore's pause stands on an automation | under **the last restore**, **automations paused** with their number, and **resume automations** |
 | The platform is not run by the operator | a warning banner; nothing else |
 | Couldn't load | the empty state of its error kind, with the reason and **try again** |
 
@@ -2960,7 +3018,7 @@ for, with the same **details**.
 | One waits for approval | its row first; the tab's number; **approve** on its page |
 | A newer version waits | its row first; the tab's number; **state** as it is, `new` with the version; **approve** on its page |
 | One is left out | a row with the state `left out` and the reason under **details**; it opens nothing |
-| Paused | the state with who paused it; **resume** |
+| Paused | the state with each who paused it; **resume**, and **pause** where no admin did |
 | Automation's page, no runs | **runs** with the empty state in its small size: no runs yet |
 | An automation whose addon is gone | its page and its runs, until their time is over; state `removed`; no action |
 | Approving, the manifest changed meanwhile | the question again, with what it asks for now; **approve** off until it is read again |
@@ -2980,7 +3038,7 @@ for, with the same **details**.
 | Decision points, a service that didn't answer | an error banner with the service's name and **try again**; the others' rows |
 | The automation a point is handed to is paused, not approved or gone | **handed to** its title, with its state under it |
 | Model adapters, none | the empty state of its nothing-yet kind: no model adapters |
-| An adapter whose `outside` or `connects` changed | **state** `waits for approval`; **connect** |
+| An adapter whose `outside`, `address` or `connects` changed | **state** `waits for approval`; **connect** |
 | An adapter unreachable | **state** `unreachable`; the check's words under **details** |
 
 ### In the CLI
@@ -3233,7 +3291,7 @@ words it. No line holds an address, a title or a text.
 | The restore's dialog | restore from {date}? · “The platform goes down for a few minutes.” · “Its databases are set back to this backup: the accounts, the watch history, the lists, the catalog and the portal's settings as they were then. Everything written since is lost.” · “The library's files are not set back.” · “Whoever signed in after this backup was made signs in again.” · another platform's: “This backup is from another platform. Afterwards, sign in with an account of that platform.” · “Restore although its version is unknown.” · “Restore although its version, {version}, cannot be compared with this platform's.” · “This backup was made by {version}, which is newer than this platform ({version}). Update the platform first.” · “type the platform's name, {name}, to restore” |
 | Restoring | restoring · “The platform is down while its databases are set back. This takes a few minutes.” · “Keep this page open, or come back later.” |
 | The restore has ended | “The restore has ended. Sign in to see how it went.” |
-| **the last restore** | “Restored from {date}, on {date}.” · “The restore from {date} was refused: {reason} Nothing was changed.”, where {reason} is by the condition's reason “It was made by {version}, which is newer than this platform ({version}).”, “Its version cannot be compared with this platform's.”, “There is no backups' claim to restore from.”, “The backups' claim does not hold it.”, “The backups' claim could not be read.” or “It did not pass the restore's check.” · “The restore from {date} failed: {reason} Restore again.” · “none” |
+| **the last restore** | “Restored from {date}, on {date}.” · “The restore from {date} was refused: {reason} Nothing was changed.”, where {reason} is by the condition's reason “It was made by {version}, which is newer than this platform ({version}).”, “Its version cannot be compared with this platform's.”, “There is no backups' claim to restore from.”, “The backups' claim does not hold it.”, “The backups' claim could not be read.” or “It did not pass the restore's check.” · “The restore from {date} failed: {reason} Restore again.” · “none” · with R.C38: automations paused: {n} · resume automations |
 | The operator's refusals | “refused: {name} was made by {version}, which is newer than this platform ({version}): update the platform first; nothing was changed” · “refused: the version of {name} cannot be compared with this platform's ({version}): to restore it all the same, set zaentrum.io/restore-any-version to {name} and ask again with a new value; nothing was changed” · “refused: there is no set {name} on the claim {claim} (it holds: {newest names}); nothing was changed” · “refused: {name} has no SHA256SUMS; nothing was changed” · “refused: there is no claim {claim} to restore from; nothing was changed”, as today · “refused: the claim {claim} is not bound to a volume yet; nothing was changed” · “refused: the claim {claim} could not be read, so the version of {name} is not known: {reason}; nothing was changed”, where {reason} is the measuring's, “{job} has not ended in 2 minutes”, “the backup {job} runs”, “a backup is about to start” or “the backups' Jobs could not be listed” · {newest names} are up to 10 names joined by “, ”, or “none” · the ending “; nothing was changed” is kept whole however long a {reason} is · while the claim is read: “the restore of {name} starts once the claim {claim} has been read: its version is checked before anything stops” · while something could not be read: “the restore of {name} waits: {why}; it is read again”, where {why} is “the claim {claim} could not be read”, “the measuring runs could not be listed” or “{job} could not be read” |
 | The restore's message while it stops the platform | “restoring {name}: stopping the database's clients”, as today, with “; {which clients still run}” where some do · “restoring {name}: waiting for the backup {job} to end” · “restoring {name}: waiting for {job}, which measures the backups' claim, to end” · “restoring {name}: waiting for the backups' claim: the measuring runs could not be listed” |
 | Not run by the operator | “This platform is not run by the operator, so its backups cannot be read from here.” |
@@ -3272,7 +3330,7 @@ are written as they come there.
 | `automations.tab.*` | `automations`: automations · `points`: decision points · `adapters`: model adapters |
 | `automations.switch` | automations |
 | `automations.off`, `.switch-on` | automations off · switch on |
-| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by |
+| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore |
 | `automations.from.*` | `platform`: platform · `own`: own · an addon: its title |
 | `automations.state.*` | `on`: on · `paused`: paused · `waiting`: waits for approval · `left-out`: left out · `removed`: removed |
 | `automations.start.*` | `event`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand |
@@ -3284,7 +3342,7 @@ are written as they come there.
 | `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `defaults`: default · `changes`: changes · `yes`: yes · `no`: no · `new`: new · `none`: none · `inside`: on the installation · `outside`: outside |
 | `automations.approve.person` | send data about a person |
 | `automations.approve.changed` | what it asks for: changed |
-| `automations.withdraw.*` | `title`: withdraw approval of {title} · `runs`: runs: stopped · `questions`: open questions: default or hold · `holds`: holds: stay |
+| `automations.withdraw.*` | `title`: withdraw approval of {title} · `runs`: runs: stopped · `questions`: open questions: default or hold · `holds`: holds: stay · `begun`: actions begun: go on · `retiring`: retiring: stops |
 | `automations.copy.*` | `title`: copy {title} · `name`: title · `key`: name |
 | `automations.remove.*` | `title`: remove {title} · `text`: deleted: files, parameters |
 | `automations.kind.*` | `title`: title facts · `file`: file facts · `log`: step log · `person`: data about a person |
@@ -3292,7 +3350,7 @@ are written as they come there.
 | `automations.run.state.*` | `running`: running · `waiting`: waiting · `paused`: paused · `done`: done · `stopped`: stopped · `failed`: failed |
 | `automations.run.reason.*` | `refused`: refused · `no-answer`: no answer · `selection-changed`: selection changed · `script-error`: script error · `over-limit`: over its limit · `not-declared`: not declared · `ended-early`: ended early · `runner-stopped`: runner stopped · `no-adapter`: no adapter · `not-approved`: not approved · `by-admin`: by an admin · `restored`: restored · `switched-off`: switched off · `withdrawn`: approval withdrawn · `removed`: removed · `paused`: paused |
 | `automations.run.step.*` | `plan`: plan · `action`: action · `script`: script · `model`: model · `choose`: choice · `wait`: wait · `answer`: answer · `end`: end |
-| `automations.run.stop`, `.stop-title`, `.stop-text` | stop · stop this run · actions begun: go on |
+| `automations.run.stop`, `.stop-title`, `.stop-begun`, `.stop-retiring` | stop · stop this run · actions begun: go on · retiring: stops |
 | `automations.run.none`, `.failed`, `.gone` | no steps yet · couldn't load the run · no such run |
 | `automations.script.*` | `try`: try · `run`: run · `then`: past answer · `now`: answer now · `same`: same · `different`: different · `steps`: steps of the script |
 | `automations.points.*` | `point`: point · `handed-to`: handed to · `default`: default · `outcomes`: outcomes · `deadline`: deadline · `waiting`: waiting · `none`: no decision points · `failed`: couldn't load the decision points · `service`: service: {service}, no answer |
@@ -3309,7 +3367,7 @@ are written as they come there.
 | `zae portal backups` | “backups of {platform} · {schedule}, the cluster's time · the newest {n} kept · claim {claim}, {free} free” · where `state` says so: “a backup runs” · “the last backup failed: {reason}” · “backups are off” · where `last` is set: “last backup: {name}, {age} ago”, else “no backup yet: the first runs on the schedule” · the columns “NAME”, “MADE”, “SIZE”, “VERSION”, “STATE”, “RESTORE”; a state “whole” or “incomplete”; restore “yes”, “newer”, “not comparable” or “incomplete” |
 | `zae portal backups now` | “a backup was asked for” · with `--wait`, where it ends: “a backup was made: {name}, {size}” · “the backup failed: {reason}” |
 | `zae portal backups set` | “backups: {on or off} · {schedule} · the newest {n} kept · claim {claim}”, {on or off} “on” or “off”, and {claim} “the platform's own” where the claim is empty |
-| `zae backup restore` | without a name: the table of `zae portal backups`, then “restore one with zae backup restore <name> --url {address}” · “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae portal backups to see how it went.” · on the first run: “setup code (not shown):” · “looking for backups on {claim}…” · the table of `zae portal backups` · “no backup on {claim}: copy the old platform's backups into it, then run this again” |
+| `zae backup restore` | without a name: the table of `zae portal backups`, then “restore one with zae backup restore <name> --url {address}” · “This restores {name} into {platform}. The platform goes down for a few minutes. Everything written since {date} is lost. The library's files are not set back.” · “Type the platform's name to go on:” · “the restore was asked for” · “the platform is down while it restores…” · “restored from {name}” · with R.C40, where it paused some: “automations paused: {n}; to resume: zae portal automations resume-restored” · “the restore was refused: {reason}” · “the restore failed: {reason}” · “The platform is back, and this sign-in is gone with the restore. Sign in again with zae login, then run zae portal backups to see how it went.” · on the first run: “setup code (not shown):” · “looking for backups on {claim}…” · the table of `zae portal backups` · “no backup on {claim}: copy the old platform's backups into it, then run this again” |
 | `zae portal backups look` | “the backups' claim is being read” · with `--wait`, then what `zae portal backups` prints |
 | `zae portal storage measure` | “the volumes are being measured” · with `--wait`, then what `zae portal storage` prints |
 | `zae portal storage` | the columns “VOLUME”, “SIZE”, “FREE”, “MEASURED”, a volume named as the storage page names it and measured “{age} ago” or “not measured” · “library: packages {size} · originals kept {size} · extras {size} · everything else {size}”, or where the catalog didn't answer “library: the catalog did not answer, so its figures are missing” · the columns “DATABASE”, “SIZE”, the databases “catalog”, “apps”, “identity”, “portal” · the columns “TITLE”, “KIND”, “TOTAL”, a kind “movie” or “show” |
