@@ -169,12 +169,13 @@ open http://localhost:8080/auth/admin/
 
 ### Persistence
 
-A fresh appliance keeps the platform's data on two claims, which k3s's `local-path`
+A fresh appliance keeps the platform's data on three claims, which k3s's `local-path`
 StorageClass keeps under `/var/lib/rancher/k3s/storage`, inside the Docker volume the image
 declares for `/var/lib/rancher/k3s`: `media`, the library — your files and, with the pipeline
-on, their packaged streams — and `postgres-data`, the bundled Postgres's: the catalog,
-Keycloak's accounts and the portal's settings. Both outlive their pods. Kafka and the HLS cache
-run on `emptyDir`s.
+on, their packaged streams — `postgres-data`, the bundled Postgres's: the catalog,
+Keycloak's accounts and the portal's settings — and `backups`, a nightly backup of those
+databases, which you [copy off the machine](./backups.md#on-one-machine). All outlive their
+pods. Kafka and the HLS cache run on `emptyDir`s.
 
 - **A restart keeps the platform.** `docker stop` / `docker start`, a Docker restart, or a reboot
   with `--restart unless-stopped` bring back the same cluster, pods and claims, data included.

@@ -35,6 +35,7 @@ The tag an install renders is applied to every `ghcr.io/zaentrum/*` image, and
 the operator resolves each one to the digest that tag points at, on every
 reconcile. A release's tag never moves, so a push to `main` moves nothing in an
 install on a release; it moves exactly the installs that render `latest`.
+To go back to the version before an update: [undo an update](./backups.md#undo-an-update).
 
 Two more cases:
 
