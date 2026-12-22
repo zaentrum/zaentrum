@@ -431,7 +431,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Keep the screen on and the screen saver away while a title plays: Samsung: webapis.appcommon.setScreenSaver held off while the player is on the screen, paused included (11.C38)
 - See how a title plays and reaches the screen: for the people who fix things; the phone's dialog lacks the quality changes; Android TV's card closes after 8 s
 - Say why a title couldn't play, also when no picture comes within 20 seconds: iOS gives up after 20 s too, Android never; Android TV shows the raw error without try again; Samsung the error's text
-- File a bug report by itself when a title won't play, showing its number: the phone app files one for each failure shown, Android TV one for every player error; neither shows the number
+- File a bug report by itself when a title won't play, showing its number: the phone app files one per failure shown, Android TV one per spell of trouble, errors it got past included; neither shows the number
 - Send how playback went to the server, for the people who run it: web and Android TV: batched about every 30 s and on leaving; the phone sends none of the quality events, the Samsung TV nothing
 - Control the player with the keyboard or the remote's keys: Samsung: fast forward and rewind 30 s, no subtitles or audio key, down with the controls hidden does nothing
 - Choose the audio track a title plays in: no app marks the original or a described track: the catalog keeps no original language; the phone greys one it can't play
