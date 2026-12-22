@@ -338,6 +338,16 @@ The pipeline is pure event-driven: stage handoffs are Kafka events keyed by `ite
 The bundled broker (`kafka:9092`, PLAINTEXT) carries it; production can point at an external
 cluster. GPU needs the NVIDIA device plugin on the GPU node.
 
+> **The package store.** The pipeline writes to `packages/`, beside `media/` on the `media`
+> volume (`/var/lib/katalog/packages` in the pods). A new install needs nothing made by hand:
+> the first title the pipeline writes there makes the folder. A volume you bring
+> (`storage.provisionMedia: false`) keeps the packages it holds. The workers must be able to
+> write `packages/`, or the volume's root while there is none: they run as user 65532, on
+> OpenShift as a user of the namespace's range in group 0. `packager.not_ready` with
+> `folder missing` means that a run failed, or found its files missing, and that the volume
+> holds nothing. Check first that the right volume is mounted, with its content. Only where it
+> is in fact new, make the folder once: `mkdir -m 775 packages` in the volume's root.
+
 > **Kafka durability.** With `storage.kafkaPvc` empty (the default) the broker's log dir is
 > an ephemeral `emptyDir`, so topics are lost on a restart (they auto-recreate and producers
 > retry, so it self-heals). Set `storage.kafkaPvc` (+ `storage.kafkaNode` for a node-local
