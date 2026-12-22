@@ -294,7 +294,12 @@ page, with the invite link in its dialog over it.
 The person's page is a detail page with tabs, at `/portal/people/` and the
 account's id. Its heading is the person's name; under it stand the username,
 the role and the status. Its actions are **new invite link**, **switch off**
-or **switch on**, and **delete**, the danger button.
+or **switch on**, and **delete**, the danger button. An action that is off has
+its reason as a value beside its name: “own account” for the admin's own,
+“last admin” for **switch off** and **delete** of the last enabled admin,
+“administers the identity provider” for such an account, and “disabled” for
+**new invite link** of an account that is switched off. The **new invite
+link** of the security tab has the same reason beside it.
 
 What can't be undone asks first, in the design system's dialog: **new invite
 link**, which stops the older links, **switch off**, which ends the person's
@@ -340,7 +345,7 @@ portal-api offers the page what it offers today, and more:
 | `GET /api/portal/people` | each person also carries `libraries`, `downloads`, `maxHeight` and `maxStreams`, beside `maxRating`; and the answer carries `libraries`, the catalog's libraries with id, name and kind, which portal-api asks of the catalog with the admin's own sign-in: an empty list while the catalog has none |
 | `GET /api/portal/people/{id}` | one person, as the list has them, with `security`: `lock` (`set`, `setAt`), null where chino-api didn't answer, `secondFactor` (`set`, `kinds`) and `password` (`set`) |
 | `PATCH /api/portal/people/{id}` | also takes `libraries` (a list of library ids, or null for every library), `downloads` (true or false), `maxHeight` (480, 720, 1080 or 2160, or null) and `maxStreams` (1 to 10, or null); and `ifRole` (`admin` or `user`), the role the change was decided for: where the person has another by then, nothing is written and the answer is 409 `role_changed`, “The role of {name} has changed. Nothing was saved.”; and `ifLibraries` (a list of library ids, or null for every library), the list a change of libraries was made over: where the person has another by then, nothing is written and the answer is 409 `libraries_changed`, “The libraries of {name} have changed. Nothing was saved.” |
-| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); 200 with `id` and `cleared`, false where no code was set and nothing was changed; with an outside identity provider too, `{id}` then the account's subject |
+| `DELETE /api/portal/people/{id}/lock` | clears the person's code (section Account lock); 200 with `id` and `cleared`, false where no code was set and nothing was changed, and true where chino-api does not say whether a code is set but takes the clearing; with an outside identity provider too, `{id}` then the account's subject |
 | `DELETE /api/portal/people/{id}/second-factor` | removes every second factor of the account at the identity provider, never the password; 200 with `id`, `removed`, false where there was none, and `kinds`, those that went; 409 for the admin's own account and for one that administers the identity provider (section Sign-in and security) |
 
 A right on an admin is refused with 400, as a cap is today: a right is for a
@@ -1023,8 +1028,9 @@ and [loading and progress](https://nalet.github.io/design-system/patterns/loadin
 | add person: added, and no invite link could be made | the person's page, under the warning banner “The person is added, but no invite link could be made: use new invite link.” |
 | The person's page: loading | grey blocks in the shape of the heading and the form |
 | The person's page: the account is gone | the empty state: “this person isn't here anymore”, **back** |
-| The person's page: the admin's own account | Role, **switch off** and **delete** are off, each with the reason it gives today |
-| The person's page: an account that administers the identity provider | the forms are shown and off, under the information banner “This account administers the identity provider itself. Change it in the identity provider's admin console.” |
+| The person's page: the admin's own account | Role, **new invite link**, **switch off** and **delete** are off, each with the reason “own account” |
+| The person's page: the last enabled admin, not the admin's own account | **switch off** and **delete** are off, each with the reason “last admin” |
+| The person's page: an account that administers the identity provider | the forms are shown and off, under the information banner “This account administers the identity provider itself. Change it in the identity provider's admin console.”; **new invite link**, **switch off** and **delete** are off, each with the reason “administers the identity provider” |
 | The rights tab: an admin | the five fields are off, under the information banner “An admin has no limits. Make this account a user to set some.” |
 | The rights tab: one library, or none yet | Libraries is not shown, unless the account holds a list |
 | The rights tab: an id the catalog does not name | the id as a choice of Libraries, and under the field “not in the catalog” with the id |
@@ -1079,7 +1085,7 @@ stand for any.
 | people: the invite's hints, as today | “The link works for 3 more days.” · “They chose their password with the link.” · “The link stopped working: send a new one.” · “The link expired before it was used: send a new one.” |
 | people: an outside identity provider | “People sign in with your identity provider. Add them, change them and give them their roles there.” · “open identity provider” · “What a person may do travels in their token. To limit a person, map these claims in your identity provider:” · “libraries, a list of library ids” · “max_rating, an age” · “downloads, false to switch them off” · “max_height, 480, 720, 1080 or 2160” · “max_streams, a whole number” |
 | add person | “add person” · “Name” · “Username” · “What they sign in with, in every app: letters a to z, digits, and . _ - between them. It cannot change later.” · “Role” · “user: watches” · “admin: runs the server and its people” · “Rating cap” · “An age from 0 to 21. Titles rated above it are hidden, in every app. Empty: no cap.” · the buttons “add person” · “cancel” |
-| The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “cancel” · “save changes” · “unsaved changes” |
+| The person's page | the person's name · “mia · user · enabled” · “new invite link” · “switch off” · “switch on” · “delete” · “account” · “rights” · “security” · “cancel” · “save changes” · “unsaved changes” · why an action is off, beside its name: “own account” · “last admin” · “administers the identity provider” · “disabled” (amended on 22 December 2026) |
 | The rights tab | “Libraries” · “every library” · a library's name, or “2 chosen” · “clear libraries” · “None chosen: every library, and each one added later.” · “not in the catalog” · “the catalog did not answer” · “not saved: the catalog did not answer” · “try again” · “Rating cap” · “Downloads” · “Off: no app offers this account a download.” · “Highest quality” · “no limit” · “Ultra (2160p)” · “High (1080p)” · “Medium (720p)” · “Low (480p)” · “Nothing sharper plays for this account, on any device.” · “Streams at once” · “no limit” · “1” to “10” · “How many devices this account plays on at the same time.” · “A change applies to what this account starts next, within 5 minutes. A title that is playing plays on; stop it under watching now.”, with the number the page works out (section When a change takes effect) |
 | The questions before what can't be undone | the titles “switch Mia off?” · “delete Mia?” · “new invite link for Mia?” · the buttons “switch off” · “delete” · “make link” · “cancel” · the lines of today, each with a capital and a full stop: “They cannot sign in any more; where they are signed in, the apps stop within five minutes.” |
 | `zae portal people set`'s question | each value given, as `zae` lists a declared command's inputs, under its name; then “now” and the person's fields: “name”, “role”, “rating cap” (“none”, “up to 12”), “status” (“enabled”, “disabled”), and once P.C2 is built “libraries” (“every library”, “1 library”, “2 libraries”), “downloads” (“on”, “no downloads”), “highest quality” (“no limit”, “High (1080p)”) and “streams at once” (“no limit”, “1 stream”, “2 streams”) · “go on? [y/N]” (amended on 22 December 2026, the owner) |
