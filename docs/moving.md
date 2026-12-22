@@ -130,8 +130,10 @@ sha256sum -c SHA256SUMS        # on macOS: shasum -a 256 -c SHA256SUMS
 
 ### If the new cluster reaches the old storage
 
-You can then use the old claim's volume instead of copying the set. The new
-platform's backups remove old sets beyond `retention`, so:
+You can then use the old claim's volume instead of copying the set. On v0.6.9 the
+new platform's backups remove old sets beyond `retention`, the old platform's
+too. Builds of `main` count only the new platform's own sets and keep the old
+ones until you delete them; the `retention` in step 3 is then not needed. So:
 
 1. After your last backup, stop the old platform's backups:
 

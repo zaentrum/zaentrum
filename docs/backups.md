@@ -14,6 +14,7 @@ update, and what you have to keep yourself.
 | `zae portal backups` and `zae backup restore` | no | yes |
 | Restore into another install without the old install's Secrets | no | yes |
 | A [time zone](#the-schedules-time-zone) for the schedule | no | yes |
+| [Sets held back](#which-sets-are-kept) that an undone update or a failed restore still needs | no | yes |
 
 `zae backup restore` is not in a released `zae` yet: build `zae` from `main`.
 The `zae` commands on this page need `zae login --url https://zaentrum.example.org`
@@ -53,8 +54,8 @@ Backups are on by default on every new install. Change them under
 | `enabled` | on, where the database is on a claim | switches the backups |
 | `schedule` | `@daily` | a cron schedule, read in `timeZone` |
 | `timeZone` | the zone of the cluster's controller manager | [the zone the schedule is read in](#the-schedules-time-zone). Builds of `main` |
-| `retention` | `7` | how many sets are kept, newest first |
-| `size` | `5Gi` | size of the claim `backups` |
+| `retention` | `7` | how many of the platform's own sets are kept, newest first. In builds of `main` [some are kept longer](#which-sets-are-kept) |
+| `size` | `5Gi` | size of the claim `backups` ([how much it needs](#how-big-the-claim-has-to-be)) |
 | `className` | the database's StorageClass | StorageClass of that claim. Set it at install: the class of an existing claim cannot change |
 | `claimName` | — | a claim of your own instead |
 
@@ -112,6 +113,63 @@ earlier schedule and zone, and the status does not name them. The exception is
 a cluster whose CronJobs take no time zone at all: there the new schedule runs,
 in the cluster's zone.
 
+### Which sets are kept
+
+v0.6.9 keeps the newest `retention` sets on the claim, whoever made them, and
+removes the rest after each backup.
+
+Builds of `main` keep the platform's own newest `retention` sets, and hold these
+back however old they are:
+
+| Reason | The set | For how long |
+|---|---|---|
+| `OtherInstallation` | another installation made it | until you delete it |
+| `UnknownMaker` | nothing says who made it: no `backup.json`, or one that cannot be read | until you delete it |
+| `BeforeFailedRestore` | made before a restore that ended `Failed` | [see there](#after-a-failed-restore) |
+| `BeforeVersionChange` | the newest one before an update, or before an update was undone | 30 days from when it was made |
+
+Sets of the first three kinds take no place in `retention`.
+
+Which sets are held, and why:
+
+```sh
+kubectl -n zaentrum get zaentrum zaentrum \
+  -o jsonpath='{range .status.backup.held[*]}{.name}{"  "}{.reason}{"\n"}{end}'
+```
+
+The command lists the first 25, and one for a failed restore; the `Backup`
+condition counts them all.
+
+To delete one by hand, follow
+[the operator's README](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#backups-of-the-bundled-postgres-specbackup),
+"Delete a dump by hand".
+
+### How big the claim has to be
+
+In builds of `main`, count these sets, and multiply by the size of one:
+
+| Sets | With the defaults |
+|---|---|
+| `retention` | 7 |
+| one for each update of the last 30 days | 3, with an update every ten days |
+| the one being written | 1 |
+| after a failed restore: as many again as there were when it failed | 10 |
+
+So 11 sets, and 21 after a failed restore. Each further restore that fails adds
+the sets made since the one before. If restores fail less than 30 days apart,
+these add up, also with a good restore in between. If you ever said that the
+databases are good ([below](#after-a-failed-restore)), say so again after each
+later restore that fails, even if you then restored a good set. Otherwise all
+sets from before it stay and add up.
+
+### When the claim is full
+
+Nothing is removed to make room. The backup fails, and the `Backup` condition
+([above](#see-what-there-is)) says how many bytes were free and how many sets are
+held back. Make the claim bigger, if its StorageClass allows it, or delete sets
+you do not need. Saying that the databases are good ([below](#after-a-failed-restore))
+frees nothing here: sets are removed only after a backup that succeeded.
+
 ## Keep the backups on other storage
 
 By default the backups use the same StorageClass as the database. If both are
@@ -143,8 +201,10 @@ on one disk, a dead disk takes both.
 The sets made before stay on the claim `backups`, which the operator never
 removes. To bring one over:
 
-1. [Raise `retention`](#keep-more-sets): the next backup keeps only that many
-   sets on the new claim, the older ones you bring included.
+1. On v0.6.9, [raise `retention`](#keep-more-sets) first: the next backup keeps
+   only that many sets on the new claim, the older ones you bring included. In
+   builds of `main` this holds for the platform's own sets; those of another
+   installation, and those without a `backup.json`, stay until you delete them.
 2. [Copy it out](./moving.md#copy-a-set-out) and into the new claim. `claimName`
    in `sets.yaml` is `backups` to copy out, `backups-elsewhere` to copy in.
 
@@ -207,9 +267,10 @@ A failed or old backup also raises [an alert](./mail-and-alerts.md#alerts).
 A restore replaces every database with the set's. **What was written after the
 backup is gone.** The platform is down while it runs.
 
-A restore makes no backup first. If one ends `Failed`,
-[keep more sets](#keep-more-sets) until a restore succeeds, so that the nightly
-backups don't push out the set you need.
+A restore makes no backup first. If one ends `Failed` on v0.6.9,
+[keep more sets](#keep-more-sets) at once, until a restore succeeds, so that the
+nightly backups don't push out the set you need. Builds of `main`
+[hold the sets back themselves](#after-a-failed-restore).
 
 1. Pick a set from the list above.
 2. Ask for the restore, with one of these:
@@ -249,6 +310,47 @@ backups don't push out the set you need.
 
 To run the same set again, give the request a new value:
 `2026-10-04T00-00-05Z#2`.
+
+### After a failed restore
+
+In builds of `main`. The databases may be partly restored, so the backups made
+from then on may be worth nothing. The sets made **before** the failure are held
+back, and take no place in `retention`; those made after it are pruned as usual.
+
+| Then | The sets made before the failure |
+|---|---|
+| nothing | stay |
+| you restore one made before the first failure, and it succeeds | stay 30 more days, and until `retention` new sets were made |
+| you restore a set made after the failure, and it succeeds | stay: that set may be worth nothing |
+| you say the databases are good as they are | the others beyond `retention` go, one with each backup. Up to three sets stay: the newest before the first failure, before the first failure after an earlier annotation, and before the last one. They stay until such a restore succeeds or you delete them. |
+| another restore fails | stay, and so do those made between the two |
+
+Restore again if you can: a set **older** than the time this prints, not the
+newest in the list. After several failures it prints two times: take a set
+older than the second, the first failure's. A set taken while an earlier
+failure's half-restored databases were in place counts as good for the operator;
+choose by what you know of it.
+
+```sh
+kubectl -n zaentrum get zaentrum zaentrum \
+  -o jsonpath='{.status.backup.pruningHeld.since}{"  "}{.status.backup.pruningHeld.firstSince}'; echo
+```
+
+If the databases are good as they are, say so with the first of these times:
+
+```sh
+kubectl -n zaentrum annotate zaentrum zaentrum --overwrite \
+  zaentrum.io/backup-pruning-resume=2026-10-04T09:12:00Z
+```
+
+Say so again after each later restore that fails, even if you then restored a
+good set. Otherwise all sets from before it stay and add up.
+
+If your last restore had already failed when you updated to such a build, the
+sets you still have from before that restore are held from then on.
+
+Apply the new CRD together with the operator. With an older CRD the hold is lost
+as soon as another restore is asked for, and the next backup removes the sets.
 
 ### Which sets can be restored
 
@@ -294,9 +396,12 @@ Everything written since that backup is lost.
 
 1. Find that set: the newest one of the **old** version in the list. Note its
    name.
-2. **Before anything else, [keep more sets](#keep-more-sets).** Going back makes
-   one more backup, and each backup removes the sets beyond `retention`, which
-   can be the one you need.
+2. **[Keep more sets](#keep-more-sets) first**, if you run v0.6.9, or if step 3
+   installs an operator older than the builds of `main`: such an operator keeps
+   only the newest `retention` sets and removes the others with its first backup,
+   the ones held back too. Set it higher than the number of sets kept, which the
+   `Backup` condition says; the list shows only the newest 30. A newer
+   operator that stays holds the set from before the update for 30 days.
 3. If you also updated the operator, install the earlier release's operator:
    the [operator and the release go together](./releases.md#the-operator-and-the-release-go-together).
 4. Pin the old version.
@@ -330,7 +435,8 @@ kubectl -n zaentrum patch zaentrum zaentrum --type merge \
   -p '{"spec":{"backup":{"retention":30}}}'
 ```
 
-Set it back once you are done.
+Set it higher than the number of sets kept now, which the `Backup` condition
+says (the list shows only the newest 30). Set it back once you are done.
 
 ## What a backup does not hold
 
