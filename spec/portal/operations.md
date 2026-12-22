@@ -364,7 +364,8 @@ The user's name is in the resource, where an admin can read it; the password
 alone is in the Secret, which portal-api writes and never reads. A change of
 the password is a new Secret with a new name. The password kept is the one of
 the server, the port and the user it was typed for: a save through portal-api
-that changes one of them brings it again (section The mail page).
+that changes one of them, or makes the encryption weaker, brings it again
+(section The mail page).
 
 Mail is **ready** once the condition is `Configured` and the portal-api that
 answers runs with the settings, with the password where a user is set, and
@@ -540,7 +541,10 @@ encryption would become weaker. A request whose result has no user needs no
 password: nothing signs in. The server's name is compared without case and
 without a last dot; the port is the one in use, the encryption's own where
 none is set; “TLS from the start” is stronger than “STARTTLS”, and “STARTTLS”
-than “none”.
+than “none”. The check is made against the very settings the save writes over:
+where the platform's resource changed meanwhile, portal-api reads it and checks
+again, and where it changes under every try the save is refused and nothing is
+written.
 
 A value of the wrong kind in a body, a port that is no whole number for
 instance, is refused with its field's sentence and code like any other value,
@@ -3136,6 +3140,9 @@ is filled in. Dates are written as “15 November 2026, 00:00”.
 | Under encryption, with STARTTLS and the bundled identity provider | “A password reset mail goes out unencrypted if the mail server offers no encryption. Choose TLS from the start where the server has it.” |
 | Under the fields | server: “The name of your mail provider's SMTP server.” · user: “Leave it empty if the server asks for none.” · password: “It is kept as a secret of the platform and never shown again.” · a password is kept: “A password is kept. Type a new one to replace it.” · a password is kept and the server, the port or the user differs from the saved one, or the encryption is weaker: “needed for a new server” · further addresses: “Up to 10. They get every alert mail.” |
 | Buttons | save · send test mail · remove mail settings · send · cancel · remove |
+| Beside the buttons, while something is not saved | “unsaved changes” |
+| The password's field where nothing can be typed and one is kept | “kept” |
+| While the page loads, for a screen reader | “loading mail” |
 | Not set up | “Mail is not set up. Invite links are handed over by hand, a forgotten password needs an admin, and alerts show in the bell only.” · with an external identity provider: “Mail is not set up. Alerts show in the bell only.” |
 | No encryption | “Without encryption the password and every mail cross the network readable.” |
 | After **save** | “Saved.” · “Applying the settings…” · “Mail is ready.” |
@@ -3147,7 +3154,7 @@ is filled in. Dates are written as “15 November 2026, 00:00”.
 | Removing | remove mail settings? · “The platform stops sending mail: no invite, no password reset link and no alert leaves it. The settings and the password are deleted.” |
 | Why a mail failed | “Can't reach the mail server. Check its name and its port.” · “The mail server doesn't offer this encryption. Choose another.” · “The mail server's certificate could not be checked.” · “The mail server refused the user or the password.” · “The mail server refused the sender's address.” · “The mail server refused the address {address}.”, and once the address is no longer kept “The mail server refused an address.” · “The mail server didn't answer in time.” · “The mail server answered: {its words}” · “The mail settings are still being applied.” · “The mail server's password is missing.” |
 | **save** refused | no server: “Type the name of the mail server.” · not a server's name: “The server is not a host name or an IP address.” · the port: “The port is a number from 1 to 65535.” · the encryption, from a client of the API: “Encryption is starttls, tls or none.” · no sender: “Type the sender's address.” · not an address: “The sender's address is not an e-mail address.” · the name: “The sender's name has at most 60 characters.” · the further addresses: “One of the further addresses is not an e-mail address.” · “There are more than 10 further addresses. Keep up to 10.” · a user, and no password typed or kept, under the password: “Type the password of this user.” · a password kept for another server, and none typed, under the password: “needed for a new server”; from a client of the API: “password: needed for a new server” · an address with accented or non-Latin letters, the sender's or a further one: “Addresses with accented or non-Latin letters are not supported.” · a placeholder address, the sender's or a further one: “This address is a placeholder: nothing is sent to it. Type another.” · a control character, from a client of the API: “The mail settings hold a character that cannot be used.” · a value of the wrong kind in a field that has no sentence of its own, from a client of the API: “{field} has a value of the wrong kind.” |
-| The cluster refused | reading the settings: “The portal is not allowed to read the platform's settings. Update the operator, which gives the portal that right.” · changing them: “The portal is not allowed to change the mail settings. Update the operator, which gives the portal that right.” · the settings refused as invalid: “The cluster refused the mail settings.” · the cluster does not know mail settings: “The cluster does not know mail settings. Update the operator, which brings them.” · any other failure: “The cluster did not answer as expected.” · each with the cluster's own words under **details** |
+| The cluster refused | reading the settings: “The portal is not allowed to read the platform's settings. Update the operator, which gives the portal that right.” · changing them: “The portal is not allowed to change the mail settings. Update the operator, which gives the portal that right.” · the settings refused as invalid: “The cluster refused the mail settings.” · the cluster does not know mail settings: “The cluster does not know mail settings. Update the operator, which brings them.” · the settings changed under every try of a save: “The platform's settings changed meanwhile. Try again.” · any other failure: “The cluster did not answer as expected.” · each with the cluster's own words under **details** |
 | Not run by the operator | “This platform is not run by the operator. Mail is set in its chart's values.” |
 | Couldn't load | couldn't load mail · try again |
 
