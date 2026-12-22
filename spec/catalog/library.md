@@ -261,9 +261,11 @@ catalog made under that name comes before one that was given the name later, and
 then the oldest comes first. A series in another library whose year is known and
 more than one year from the year the show's folder names is another show, and is
 not taken; one year apart counts as the same year. If that is so of the series
-in the first shows library, a moved one that fits comes before it. An episode
-whose file is in no library's folder any more counts as one from the default
-folder, unless its library has a folder an admin added.
+in the first shows library, a moved one that fits comes before it. With `v2`,
+an episode whose original has left its folder counts by the folder the catalog
+kept with the original. One whose file is in no library's folder any more, and
+whose folder the catalog does not know, counts as one from the default folder,
+unless its library has a folder an admin added.
 Only if no such series is found does the catalog make one, in the first shows
 library.
 
@@ -353,7 +355,11 @@ A folder is a volume's name and a path inside that volume. It is written
 `media:/media` or `archive:/films`.
 
 1. **It is a folder that exists inside a mounted volume.** A path that leads
-   out of its volume through a link is refused.
+   out of its volume, through a link or `..`, is refused. A link that stays
+   inside is followed, and the folder it leads to is the one kept. A folder that
+   cannot be read counts as not there, and so does a hidden one: its name, or
+   one above it, begins with a dot. The arrivals folder and what holds it are
+   not hidden.
 2. **It is not one of the platform's own places**, and holds none: the
    package store, the folder of the extras the API took in, the library's
    record and its work folder. By default these are `packages`, `extras`,
@@ -364,7 +370,8 @@ A folder is a volume's name and a path inside that volume. It is written
 3. **A folder an admin adds belongs to one library.** The default folder alone
    may belong to two, one of each kind.
 4. **Two added folders never contain one another.** A folder that is, holds or
-   lies inside another added folder is refused.
+   lies inside another added folder is refused, and so is one that holds the
+   default folder.
 5. **An added folder may lie inside the default folder.** The files under it
    are then that folder's, not the default folder's: a scan of a first library
    passes over them.
@@ -373,7 +380,11 @@ A folder is a volume's name and a path inside that volume. It is written
    the packager moves it by a rename, which does not cross volumes.
 7. **Adding a folder changes no title.** A title already made from a file
    under it keeps its library, unless the admin asks for those titles to move
-   with it (`addLibraryFolder` with `moveTitles`).
+   with it (`addLibraryFolder` with `moveTitles`). Then the movies with their
+   file under it move into a movies library, and the series with an episode's
+   file under it, whole, into a shows library; a title of the other kind stays.
+   A title whose original has left the folder for the library's record is not
+   among them.
 8. **Taking a folder out changes no title either.** The catalog stops looking
    there; the titles it took in from it stay in their library. The default
    folder is not taken out of a first library; the library is deleted instead,
@@ -404,11 +415,16 @@ title's new file with `replaceSource`, an extra's file with `addExtra`, and
 the files a removal deletes. With `v2` these stay held to the arrivals folder,
 as today.
 
+A file handed over from a folder an admin added becomes a title of that
+library. One handed over as a title of the other kind is refused. A removal
+leaves a file that lies in no library's folder where it is, and says so.
+
 A change of `library.layout` to `v2` is refused while a library has a folder
 outside the default folder (`LAYOUT_FOLDERS`). At the change, the libraries
 that had the old default folder have the arrivals folder, and a folder inside
 the old default folder becomes the folder of the same path inside the arrivals
-folder, where the library's migration puts its files.
+folder, where the library's migration puts its files. A change back to `legacy`
+does the same the other way round.
 
 ## Scans
 
@@ -831,6 +847,7 @@ proposal.
 | `com_nalet_katalog_libraryfolders` | a folder of a library: `id`, `library_id`, `volume`, `path`, whether it is the default folder, whether it could be reached at the last scan, since when and why not, who added it and when |
 | `com_nalet_katalog_items` | for a movie, a series, a season and an episode: `library_id` |
 | `com_nalet_katalog_playbackassets` | for a title's file: `filemodifiedat`, when the file was last modified as the scan read it, and `missingsince` |
+| `com_nalet_katalog_itemsources` | for an original: `folder_id`, the folder it was taken in from: an added folder's id, kept when that folder is taken out, or `default`; empty when it is not known |
 | `com_nalet_katalog_scanjobs` | for a scan: `library_id`, `scope`, `trigger`, `startedby`, `added`, `changed`, `gone`, `passedover`, `unlisted` |
 | `com_nalet_katalog_scanfiles` | a file of a scan: `scanjob_id`, `path`, `outcome`, `kind`, `reason`, `item_id` |
 | `com_nalet_katalog_sidecarfiles` | a file beside a title: `item_id`, its role (`details`, `poster`, `backdrop`, `logo`), `path`, its size and last modification, whether it could be read, and what it gave |
@@ -851,9 +868,9 @@ its own, that role is granted them.
 | `updateLibrary` | `id`, and any of `name`, `scanMode`, `scanInterval` | the library | `NOT_FOUND`, `LIBRARY_NAME`, `LIBRARY_NAME_TAKEN`, `SCAN_INTERVAL`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `deleteLibrary` | `id`; optional `moveTitlesTo`, a library's id | true | `NOT_FOUND`, `LIBRARY_NOT_EMPTY`, `LIBRARY_KIND`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `moveTitles` | `itemIds`, up to 500, and `library` | how many titles moved, a series with its seasons and episodes counted once | `NOT_FOUND`, `LIBRARY_KIND`, `TITLE_NOT_MOVABLE`, `TOO_MANY`, `UNAVAILABLE`, `CATALOG_BUSY` |
-| `folderChoices` | optional `volume` and `path`, and `forLibrary` | without a volume, the volumes by name. With one, that folder's folders by name, at most 500, how many more there are, and the way back as the folders above it. Each folder says whether `addLibraryFolder` would take it for that library, and if not, the code and the sentence. A hidden folder and a link that leads out of the volume are never answered | `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND` |
-| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT` |
-| `removeLibraryFolder` | `library`, `folder` | the library | `NOT_FOUND`, `FOLDER_DEFAULT` |
+| `folderChoices` | optional `volume`, `path` and `forLibrary` | without a volume, the volumes by name. With one, that folder's folders by name, at most 500, how many more there are, and the way back as the folders above it. Each folder says whether `addLibraryFolder` would take it for that library, or without one for a new library, and if not, the code and the sentence. A hidden folder and a link that leads out of the volume are never answered | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND` |
+| `addLibraryFolder` | `library`, `volume`, `path`; optional `moveTitles` | the library; a scan of it has started, with the trigger `folder` | `NOT_FOUND`, `VOLUME_UNKNOWN`, `FOLDER_NOT_FOUND`, `FOLDER_TAKEN`, `FOLDER_NESTED`, `FOLDER_RESERVED`, `FOLDER_OUTSIDE`, `FOLDER_ARRIVALS`, `FOLDER_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `removeLibraryFolder` | `library`, `folder` | the library | `NOT_FOUND`, `FOLDER_DEFAULT`, `UNAVAILABLE`, `CATALOG_BUSY` |
 | `Item.inLibrary` | | the library a title belongs to: its id and its name; none for an item of another type | |
 
 `UNAVAILABLE` says that the catalog's database does not have the changes
