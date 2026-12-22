@@ -733,7 +733,15 @@ and closes the session when it leaves.
   one visit to zap. `download` is a phone taking titles along.
 - **The title.** The player names it at the opening, and again in its next
   beat when it goes on to another: the next episode, the next card of zap. The
-  session stays the same.
+  session stays the same. A `download` is for the one title it was opened for:
+  a phone that takes several titles along opens a session for each, when its
+  turn comes, and closes it when the title is there, its subtitles included. A
+  title that waits has no session.
+- **Several episodes in one file** are one download, opened for the episode
+  that holds the file. For another episode of the file the opening is refused
+  with 409 `episode_covered`, and `values.coveredBy` is the id of the one that
+  holds it. A download of an extra is opened for the episode the extra
+  belongs to.
 - **The device.** `id` is the app's installation id (section Account lock).
   `name` is what the device calls itself: the name its owner gave it, else its
   model; in a browser, the browser and the system, “Firefox on Linux”. `kind`
@@ -746,24 +754,36 @@ and closes the session when it leaves.
   session itself, as the sender.
 - **What is checked at the opening, in this order.** The title is one the
   person may see, else 404. For a download, the right allows it, else 403
-  `downloads_off`. For `play` and `zap`, the person is under their limit of
-  streams, else 409 `too_many_streams` (section Streams at once).
+  `downloads_off`; and the title holds its own file, else 409
+  `episode_covered`. For `play` and `zap`, the person is under their limit of
+  streams, else 409 `too_many_streams`; for a download, the account is under
+  its limit of downloads, else 409 `too_many_downloads` (section Streams at
+  once).
 - **The session's pass.** `stream` is a stream pass with the session's id in
   it: `;sid=` and the id, straight after the account's id. chino-api serves a
   play request that carries it only while the session is alive, and holds it
   to the person's rights as it holds every pass. For a session that ended it
   answers 410. The pass runs out with the session, 6 hours after it
   opened at the latest; a player still open then opens a new session.
+  A download's pass also names its title, `;item=` and the title's id, straight
+  after the session's: it opens that title, its extras, its subtitles and
+  their fonts. For any other title chino-api answers 403
+  `download_other_title`, and chino-stream refuses it too. Pictures it opens
+  for every title the person may see, as an episode is kept with its show's
+  poster.
 - **Alive.** A session is alive from its opening until it is closed or
   stopped, or until 90 seconds pass without a beat. A player sends a beat
   every 30 seconds while it is open, playing or paused. A `download` sends no
   beat: its session is alive until the phone closes it, 6 hours at the
-  latest.
+  latest. A title that is not there by then goes on with a new session for the
+  same title, from where it was.
 - **One a device.** Opening a session ends the one the same person had on the
   same device, without counting it: a player started again after it was
-  closed without a word. Of two openings of `play` or `zap` on a device, the
-  one that reached chino-api last is the one that stays, though the other may
-  be written after it, as the title is looked up in between. That late one is
+  closed without a word. A download ends only a download, and a player only a
+  player, so a phone plays while it takes titles along. Of two openings of
+  `play` or `zap` on a device, the one that reached chino-api last is the one
+  that stays, though the other may be written after it, as the title is looked
+  up in between. That late one is
   answered 410 `session_ended` with `by` `self`: nothing of it is kept, and it
   counts toward no limit. The later opening ends the other one only when it is
   itself accepted: where it is refused, the older one stays.
@@ -839,7 +859,12 @@ a title plays.
   was stopped from another device.
 - A stream that ended without saying so, because its app was closed or its
   device lost the network, stops counting 90 seconds after its last beat.
-- A download is never counted.
+- A download is not counted as a stream; it has its own limit of 5 an account,
+  the same for everyone. chino-api counts the account's downloads that are
+  alive on other devices. At 5 the opening is refused with 409
+  `too_many_downloads`, with `maxDownloads` in place of `maxStreams` and the
+  downloads that count in `sessions`. The phone lists them, by device, title
+  and time, and offers **stop** on each, as a player does for streams.
 - From P.C8 on, chino-api serves the play routes to a person with the right
   only for a session's pass: the pass an app gets without a session is marked
   `;play=session` (section What chino-api does with them). So an app that
@@ -977,7 +1002,10 @@ What the servers answer, and what each answer means to a client:
 | 503 `account lock busy`, with `Retry-After: 1` | chino-api, the lock | two codes are being checked: the app sends it once more after a second, then takes it as no answer |
 | 404 | chino-api, opening a session | the title is not one the person may see |
 | 403 `downloads_off` | chino-api, opening a session | downloads are switched off for the account |
+| 409 `episode_covered`, with `values.coveredBy` | chino-api, opening a download | the episode is in another episode's file: the phone opens the download for that one |
 | 409 `too_many_streams`, with `sessions` | chino-api, opening a session | the person's limit of streams is reached |
+| 409 `too_many_downloads`, with `maxDownloads` and `sessions` | chino-api, opening a download | the account has 5 downloads alive on other devices |
+| 403 `download_other_title` | chino-api, a request with a download's pass | the pass is for another title: the phone opens a session for each title |
 | 410 `session_ended`, with `by` and `name` | chino-api, a beat, a play request or a late opening | the stream was stopped, or ran out; a late opening was overtaken by a later one of the device |
 | 403 `session_needed` | chino-api, a play request | the person's streams are limited or their downloads switched off, and the request carries no session's pass |
 | 400 | portal-api, a person | a value it does not take, in a sentence for the admin |
