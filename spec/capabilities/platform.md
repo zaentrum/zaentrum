@@ -27,8 +27,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | Encode titles on an NVIDIA GPU or on the CPU | operator | no | no | built | [prerequisites](../../docs/prerequisites.md), [troubleshooting](../../docs/troubleshooting.md), [platform install](../platform/install.md) |
 | Choose the renditions, segments, audio and subtitles the packages get | operator | no | no | built | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [extras](../../docs/extending/extras.md), [The pipeline profile](../catalog/pipeline.md#the-pipeline-profile) |
 | Run the live worker for the encodes made while a title plays | operator | no | no | built | [0013 live rungs safety net](../../docs/adr/0013-live-rungs-safety-net.md) |
-| Back up the bundled databases on a schedule, keeping the newest dumps | operator | built | no | built | [portal operations](../portal/operations.md) |
-| Restore the bundled databases from one of their dumps | operator | built | no | built | [portal operations](../portal/operations.md) |
+| Back up the bundled databases on a schedule, keeping the newest dumps | operator | built | built | built | [portal operations](../portal/operations.md) |
+| Restore the bundled databases from one of their dumps | operator | built | built | built | [portal operations](../portal/operations.md) |
 | Choose the release channel, and whether its updates apply themselves | operator | built | built | built | [operator](../../docs/operator.md), [updating](../../docs/updating.md), [releases](../../docs/releases.md) |
 | Give addons a VPN their pods reach the internet through | operator | no | no | built | — |
 | Provide the platform's secrets yourself instead of generated ones | operator | no | no | built | [operator](../../docs/operator.md), [self hosting](../../docs/self-hosting.md), [reference demo](../../docs/reference-demo.md) |
@@ -42,8 +42,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | Mount further volumes for the library's folders | operator | — | — | built | [catalog library](../catalog/library.md) |
 | Check a machine before installing: processor, cores, memory, disk, container runtime | operator | — | no | — | [platform install](../platform/install.md) |
 | See which encoder the workers run with, and why not the one asked for | admin | no | no | no | [platform install](../platform/install.md) |
-| See where the backups are, how old and how large the newest is, and each one's version | admin | built | no | — | [portal operations](../portal/operations.md) |
-| Make a backup of the bundled databases now, without waiting for the schedule | admin | built | no | built | [portal operations](../portal/operations.md) |
+| See where the backups are, how old and how large the newest is, and each one's version | admin | built | built | — | [portal operations](../portal/operations.md) |
+| Make a backup of the bundled databases now, without waiting for the schedule | admin | built | built | built | [portal operations](../portal/operations.md) |
 | Back up the bundled databases before an update is applied | system | — | — | built | [portal operations](../portal/operations.md) |
 | Copy the backups of a one-machine install to a folder outside it, and back | operator | — | no | — | [portal operations](../portal/operations.md) |
 
@@ -61,7 +61,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Choose the renditions, segments, audio and subtitles the packages get: Empty fields keep each worker's own default; a change reaches new packages only. Of these fields the docs name only surroundAudio
 - Run the live worker for the encodes made while a title plays: Mode off, shadow or on; GPU or CPU slots. Without it chino-stream encodes itself, on the CPU; features.gpu changes nothing
 - Back up the bundled databases on a schedule, keeping the newest dumps: Bundled Postgres only; on by default on a claim. Each set carries its checksums and says what made it; status.backup lists them
-- Restore the bundled databases from one of their dumps: Asked with the annotation zaentrum.io/restore-request naming a set: its version is checked before anything stops, then it is restored
+- Restore the bundled databases from one of their dumps: Asked on the backups page, by zae backup restore or the annotation zaentrum.io/restore-request; the set's version is checked first
 - Choose the release channel, and whether its updates apply themselves: stable: the newest release; edge: latest. manual reports status.availableUpdate; auto rolls to it
 - Give addons a VPN their pods reach the internet through: Pods labelled zaentrum.io/vpn reach only the cluster networks directly; addons get the proxy in their values. No platform pod uses it
 - Provide the platform's secrets yourself instead of generated ones: Off: the operator generates each Secret once and never rotates it; on: it makes, reads and reports none
@@ -72,8 +72,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Encode on an Intel or AMD graphics chip: the encoders are NVIDIA's and the CPU's
 - Move the platform to another machine with its people, settings, history and library: a dump restores into the install that made it; nothing carries an install over
 - Mount further volumes for the library's folders: spec.storage.libraryVolumes mounts up to 8 further claims; one that cannot be mounted is named by the condition LibraryVolumes
-- See where the backups are, how old and how large the newest is, and each one's version: the backups page lists the sets on the claim with their version
-- Make a backup of the bundled databases now, without waiting for the schedule: asked on the backups page or with the annotation zaentrum.io/backup-request, answered in status.backup.request
+- See where the backups are, how old and how large the newest is, and each one's version: the backups page and zae portal backups list the sets on the claim with their version
+- Make a backup of the bundled databases now, without waiting for the schedule: asked on the backups page, with zae portal backups now or with the annotation zaentrum.io/backup-request, answered in status.backup.request
 - Back up the bundled databases before an update is applied: another version waits for a backup of the one that runs: stopped at 30 minutes and applied by 35 at the latest; not on the all-in-one image
 
 | Key | Changes | Next | Served by | Settings |
@@ -91,8 +91,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `choose-encoder` | I.C4, I.C7, I.C8 | build | `Zaentrum.spec.pipeline.encoder` | `encoder`, `nvenc-quality` |
 | `configure-pipeline` | I.C22, S.C6, S.C7, S.C9 | build | `Zaentrum.spec.pipeline.ladder`, `Zaentrum.spec.pipeline.extraLadder`, `Zaentrum.spec.pipeline.segmentSeconds` and 3 more | `rendition-ladder`, `extras-ladder`, `segment-length`, `surround-audio`, `playlist-subtitles`, `default-audio-language`, `speech-recognition`, `chapters-lookup` |
 | `enable-live-worker` | I.C4, I.C6 | build, the rest later | `Zaentrum.spec.liveWorker.*` | `nvenc-quality`, `live-worker-switch`, `live-worker-mode`, `live-worker-slots`, `live-worker-gpu`, `live-worker-placement`, `live-worker-resources`, `stream-encoder`, `stream-gpu`, `service-tokens`, `live-worker-wiring` |
-| `schedule-backups` | R.C10, R.C11, R.C12, R.C14, R.C15, R.C18, R.C19 | build | `Zaentrum.spec.backup.*` | `backup-switch`, `backup-schedule`, `backup-retention`, `backup-volume-size`, `backup-volume-class`, `backup-claim` |
-| `restore-backup` | R.C10, R.C13, R.C14, R.C15, R.C18 | build | `Zaentrum.spec.backup.claimName` | `backup-claim` |
+| `schedule-backups` | R.C10, R.C11, R.C12, R.C14, R.C15, R.C18, R.C19 | — | `Zaentrum.spec.backup.*` | `backup-switch`, `backup-schedule`, `backup-retention`, `backup-volume-size`, `backup-volume-class`, `backup-claim` |
+| `restore-backup` | R.C10, R.C13, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.claimName` | `backup-claim` |
 | `choose-update-channel` | — | — | `Zaentrum.spec.channel`, `Zaentrum.spec.update.mode`, `zaentrum-portal PATCH /api/portal/operator` and 1 more | `release-channel`, `update-mode`, `releases-url`, `digest-pinning` |
 | `connect-vpn` | — | later | `Zaentrum.spec.vpn.proxy`, `Zaentrum.spec.vpn.clusterCIDRs` | `vpn-proxy`, `vpn-cluster-networks` |
 | `bring-own-secrets` | — | later | `Zaentrum.spec.secrets.external` | `external-secrets`, `service-tokens` |
@@ -106,8 +106,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `mount-library-volumes` | L.C4 | — | — | — |
 | `check-machine-before-install` | I.C9, I.C11 | build | — | — |
 | `see-encoder-in-use` | I.C4, I.C8 | build | — | — |
-| `see-backups` | R.C10, R.C14, R.C15, R.C18 | build | — | — |
-| `back-up-now` | R.C11, R.C14, R.C15, R.C18 | build | `Zaentrum.spec.backup.enabled` | `backup-switch` |
+| `see-backups` | R.C10, R.C14, R.C15, R.C18 | — | — | — |
+| `back-up-now` | R.C11, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.enabled` | `backup-switch` |
 | `back-up-before-update` | R.C12 | — | `Zaentrum.spec.backup.enabled` | `backup-switch` |
 | `copy-backups-off-machine` | R.C19 | build | — | — |
 

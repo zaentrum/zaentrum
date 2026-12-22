@@ -204,7 +204,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | Sign in with the CLI by a code in any browser, see who one is, sign out | operator | — | built | — | [cli](../../docs/extending/cli.md) |
 | Report each service's liveness, readiness and metrics, and the API's description | system | — | — | — | — |
 | Tell the admins when a part fails, a volume fills or a certificate nears its end | system | partial | — | — | [portal operations](../portal/operations.md) |
-| See how much room the library, its packages and the databases take, and what is free | admin | no | no | partial | [portal operations](../portal/operations.md) |
+| See how much room the library, its packages and the databases take, and what is free | admin | built | built | partial | [portal operations](../portal/operations.md) |
 | Choose the first administrator's name and password in the browser | admin | no | — | — | [First run](../../docs/self-hosting.md#first-run), [platform install](../platform/install.md) |
 | Update the operator itself, and the one-container install, from the portal or the CLI | admin | no | no | — | [updating the operator](../../docs/updating-the-operator.md), [platform install](../platform/install.md) |
 | Call the platform's APIs from a script with a token of one's own | admin | no | no | — | — |
@@ -229,14 +229,14 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
 - Report each service's liveness, readiness and metrics, and the API's description: for probes and for what collects the metrics; portal-api's own /healthz and /actuator/health/* are not in the inventory
 - Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the five alerts and mails them to the admins (R.C8); the bell and the page come with R.C9
-- See how much room the library, its packages and the databases take, and what is free: status.storage holds claim and database sizes; the catalog adds up what the library takes; the page comes with R.C21
+- See how much room the library, its packages and the databases take, and what is free: status.storage holds claim and database sizes, the catalog adds up what the library takes; the storage page and zae portal storage show both
 - Choose the first administrator's name and password in the browser: the first sign-in is admin, with a one-time password read from a secret of the cluster
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
 - Call the platform's APIs from a script with a token of one's own: the CLI signs in by a code in a browser; no token is issued to keep
 - Tell another service when something happens: a title added, a title played: events are on the bus for addons; nothing calls an address outside
 - Name the mail server the platform sends through, and test it: the resource names the server; portal-api has the mail routes and sends, and declares zae portal mail, set, test and remove
 - See what is wrong now and was in the last 90 days, and set the thresholds: the resource holds the thresholds, its status what is wrong now; nothing keeps the last 90 days, and no page shows them
-- Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets and StorageMeasured; no page shows them
+- Measure each volume's size and free space, every hour and on request: a job a claim, hourly and on zaentrum.io/storage-request, writes status.storage, backup.sets, StorageMeasured; the storage page shows it
 - Go back to the version before when an update fails the platform's own check: on one machine; nothing undoes an update today
 - Refuse an update whose image the project did not sign: releases are signed from v0.6.4 on; nothing that updates the platform checks a signature yet: the updater is I.C16
 

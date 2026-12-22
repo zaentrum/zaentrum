@@ -162,14 +162,14 @@ capability, the face that has it and the face that lacks it.
 | Phone | 76 | 42 | 38 | 169 | 1 |
 | Android TV | 81 | 24 | 36 | 184 | 1 |
 | Samsung TV | 46 | 29 | 65 | 185 | 1 |
-| Portal | 46 | 17 | 33 | 230 | 0 |
+| Portal | 47 | 17 | 32 | 230 | 0 |
 | Catalog console | 15 | 12 | 27 | 272 | 0 |
-| CLI | 42 | 10 | 54 | 220 | 0 |
+| CLI | 47 | 10 | 49 | 220 | 0 |
 | Resource | 34 | 4 | 8 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 548 | 509 | 39 | 48 | 396 | 101 | 0 |
+| 548 | 509 | 39 | 48 | 395 | 102 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
