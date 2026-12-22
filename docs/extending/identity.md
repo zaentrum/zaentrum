@@ -49,7 +49,10 @@ hand today:
 2. Assign the realm role `zaentrum-addon` to that client's service account.
 3. For the [holdings](./holdings.md), give the client's tokens the
    instance's audience (the CR's `identity.audience`, `chino` by default) with
-   an audience mapper: katalog-api takes a token for that audience only.
+   an audience mapper: katalog-api takes a token for that audience only. A
+   client people sign in through needs the mappers of a person's limits before
+   it gets that audience ([the prerequisites](../prerequisites.md#identity)
+   name the claims): a token for it without them limits nobody.
 4. Provide the client id + secret to the addon (a Secret its Deployment
    mounts).
 

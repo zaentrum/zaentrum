@@ -361,8 +361,8 @@ What a store's data-safety form asks, as the apps are built today:
 - On a server with an addon that adds to the apps — a group in search, a
   section on a title's page — what a slot hands over goes on to that addon,
   from the server: the words typed in search, the title a person has open,
-  who the person is, their subject and their role, and the languages the app
-  asks in
+  who the person is, their subject, their role and, where known, that they have
+  no limit, and the languages the app asks in
   ([extending the apps](./extending/apps.md)). An admin of that server
   approved it when they installed the addon. Nothing goes to an addon on a
   server without one, and an account with a rating cap, or limited to some

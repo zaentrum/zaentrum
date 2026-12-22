@@ -178,7 +178,7 @@ and nothing else is handed over:
 | `detail` | none | the values the card or the row that opened it gave (`open.with`) |
 
 Every call also says who the person is, in the pass (section 19.4.2): their
-subject and their role.
+subject, their role and, where they are known, their limits.
 
 ### 19.3.3 How an answer is shown
 
@@ -345,8 +345,11 @@ token never reaches the addon on these routes.
 - **What it names.** `iss`, the platform's public origin, as portal-api knows
   it, followed by `/api/portal`; `aud`, the addon's key; `sub`, the person's
   subject, as their sign-in has it; `role`, `user` or `admin`; `iat` and
-  `exp`, 60 seconds apart. Nothing else: no name, no email address, no rating
-  cap, no libraries.
+  `exp`, 60 seconds apart. And, where the token of the request says them, the
+  person's limits: `limited`, `true` or `false`, and beside `true` `libraries`
+  and `max_rating`, as the token has them. Left out, the limits are not known;
+  a picture's pass never says them. Nothing else: no name, no email address.
+  (Amended on 22 December 2026.)
 - **The key.** The operator makes the key at install and keeps it in a Secret
   of the platform, which every replica of portal-api reads.
   `GET /api/portal/pass/keys` answers the public half as a JWK Set, without a
@@ -423,7 +426,7 @@ notifications.
 - **Not an account with a rating cap, nor one limited to some libraries**
   (P.C5). The list is empty for it and each contribution is none, so no read
   and no action of it reaches an addon: an addon's titles have no rating and
-  are in no library, and the pass names no limit. portal-api reads both limits
+  are in no library. portal-api reads both limits
   from the token of each request, so a limit that is set or taken away holds
   from the account's next token, and a token whose limits can't be read counts
   as limited. A picture's sealed address made before the limit was set still

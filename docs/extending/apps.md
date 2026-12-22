@@ -267,7 +267,7 @@ fields. Your answer never reaches an app as it is.
   of an addon installed and switched on; a contribution whose `role` is
   `admin` to an admin alone. An account with a rating cap, or limited to some
   libraries, is answered none of it: your titles have no rating and are in no
-  library, and the [pass](#the-pass) names no limit. Of all addons, an app
+  library. Of all addons, an app
   shows two groups in search, three sections on a title's page and four pages,
   those of the addons installed first.
 - **What your API is called with.** Only what a contribution declares: its
@@ -283,8 +283,8 @@ fields. Your answer never reaches an app as it is.
   10. An answer is 256 KiB at the most. A person calls your addon 60 times
   and runs 10 actions a minute at the most. Two of your contributions that
   name the same read with the same values are one call: portal-api keeps a
-  read's answer for ten seconds, for the person and the language it was made
-  for, and one that carries a progress in the state active for 4
+  read's answer for ten seconds, for the person, their limits and the language
+  it was made for, and one that carries a progress in the state active for 4
   ([showing how far something is](#showing-how-far-something-is)).
 - **Your answer** is mapped as `show` says. Every value is plain text, cut
   to its field's limit with “…”; a list holds 20 cards, a page's list 50
@@ -327,9 +327,21 @@ that one call, and names this and nothing else:
 | `sub` | the person's subject, as their sign-in has it |
 | `role` | `user` or `admin` |
 | `iat`, `exp` | when it was made, and 60 seconds later |
+| `limited` | `true`: the person is limited to some libraries or an age; `false`: they have no limit; left out: not known |
+| `libraries` | only beside `limited` `true`: the ids of the libraries the person sees, a list as in their own token; an empty list is no library |
+| `max_rating` | only beside `limited` `true`: the age the person is capped at, a whole number as in their own token |
 
-No name, no email address, no rating cap, no libraries. Check four things, and
-refuse the call, `401`, where one fails:
+No name, no email address.
+
+**The person's limits.** Read `limited` first. Where it is left out, don't take
+the person to have no limit: portal-api couldn't tell from their token, the
+pass is a picture's, or the portal-api is from before these claims. Beside
+`true`, a limit left out is no limit of its kind. A changed limit is in the
+passes made with the person's next token, with the bundled realm 5 minutes
+later at the most. An account with a limit is answered none of your
+contributions, so today a pass says `false` or nothing.
+
+Check four things, and refuse the call, `401`, where one fails:
 
 1. **The signature**, ES256 alone, against the JWK Set your platform's
    portal-api answers at `GET /api/portal/pass/keys`, without a sign-in: in
@@ -387,6 +399,7 @@ addon the person's token as before ([identity](./identity.md)).
 | What an addon adds listed at install and approved there, waiting where a refresh asks for more | ✅ shipped in portal-api, the portal and `zae` in `v0.6.6` (19.C2) |
 | A switch for each contribution, and approving what waits | ✅ shipped in portal-api and the portal, and declared to `zae` as `zae portal contributions`, in `v0.6.6` (19.C3) |
 | The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | ✅ shipped in portal-api, the operator and the sample addon in `v0.6.6` (19.C5) |
+| The person's limits in the pass: `limited`, `libraries` and `max_rating` | 🔶 as built in portal-api, in no release yet |
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | ✅ shipped in portal-api and chino-api in `v0.6.6` (19.C4) |
 | A notification that names a page | 🔶 shipped in portal-api and chino-api (19.C6) and opened by the web (19.C13) in `v0.6.6`; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
 | The web draws contributions | ✅ shipped on the web in `v0.6.6` (19.C7 to 19.C14) |
