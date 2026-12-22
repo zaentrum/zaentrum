@@ -293,6 +293,7 @@ what changes for an addon a release ahead.
 | `commands[].role` | `user` or `admin`, as in version 1; or `none`, for a route that takes no sign-in: `zae` then sends no bearer |
 | `commands[].params[]` | The command's inputs — [below](#inputs) |
 | `commands[].body` | The request's body as JSON — [below](#the-body) |
+| `commands[].needsOption` | Whether a line that gives none of the command's options is refused; an option is an input a line may leave out: not required, no part of the path and not one a `page` fills. `true`: it is refused; `false`: it runs. Left out, a `PATCH` whose call would hold nothing is refused — its body and the query of its path have no fixed value, and no input is sent by default or because it is required — and every other command runs. The refusal names the options and exits `2`, before anything is read, asked or sent. A portal-api or a `zae` that does not know the word takes no notice of it |
 | `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `typeIf`, `stop` and `bind` go by what the plan answered — [below](#a-question-that-goes-by-its-plan). `"confirm": {}` asks with nothing more |
 | `commands[].output` | [How the answer is shown](#how-an-answer-is-shown) |
 | `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own. A service answers as many rows as `size` asks, where it has them, up to `max`; a page with neither `next` nor `total` takes one more than `max`, which `--limit <max>` asks for, as a shorter page is taken for the last |
@@ -839,6 +840,12 @@ zae <service> <words…> [arguments] [flags] --url https://media.example.org
 - **A command of version 1** is one call: `--arg name=value` fills a path's
   placeholder, `--query name=value` adds a parameter, `--data '{…}'` sends a
   body, and the answer is printed as it came.
+- **A refusal that names a field.** Where the service's JSON answer refuses
+  one field, it names it at `values.field`: a member of the body the command
+  declares, or an input sent under its own name. `zae` shows the option that
+  fills it before the sentence,
+  `HTTP 400: --volume-full-percent: A number from 50 to 99.`; where no one
+  option fills the field, the sentence stands alone.
 - **A command that changes something shows its plan and asks**: the instance,
   what the command does, each input with its value, a secret as *set*, and
   the answer of its `plan`; then *go on? [y/N]*, or the value that has to be
