@@ -97,6 +97,10 @@ COMPONENTS = [
     ),
 ]
 
+# The release workflows that, started by hand, require the input `tag`. gh
+# refuses an input a workflow does not declare, so no other is given one.
+TAKES_TAG = {("zae", "release.yml")}
+
 
 class Failure(Exception):
     pass
@@ -571,10 +575,17 @@ def cmd_check(args):
     return 0 if ready else 1
 
 
+def start_command(repo, wf, version):
+    """The command that starts a repository's workflow on the tag."""
+    cmd = ["gh", "workflow", "run", wf, "-R", f"{ORG}/{repo}", "--ref", version]
+    return cmd + (["-f", f"tag={version}"] if (repo, wf) in TAKES_TAG else [])
+
+
 def start_skipped_builds(states, version, settle=60):
     """Start the release workflows on the tag of each repository whose tagged
     commit says [skip ci] — GitHub ran none for its tag's push — unless one ran
-    after all. Returns what was started."""
+    after all. Returns what was started. Every one is tried; those that could not
+    be started fail the step together."""
     skipped = [s for s in states if s.skip_ci]
     if not skipped:
         return []
@@ -582,15 +593,29 @@ def start_skipped_builds(states, version, settle=60):
     print(f"\n{names}: the tagged commit says [skip ci], which GitHub applies to its tag too. "
           f"Waiting {settle} s for any run to show, then starting the missing ones on {version}:")
     time.sleep(settle)
-    started = []
+    started, failed = [], []
     for s in skipped:
-        for wf, (name, status, _, _) in zip(s.comp.workflows, build_states(s.comp, s.path, version)):
+        try:
+            states = build_states(s.comp, s.path, version)
+        except Failure as e:
+            failed.append(f"{s.comp.name}: its runs cannot be listed, none started ({e})")
+            failed += [" ".join(start_command(s.comp.name, wf, version)) for wf in s.comp.workflows]
+            continue
+        for wf, (name, status, _, _) in zip(s.comp.workflows, states):
             if status != "missing":
                 print(f"  {s.comp.name}/{name}: runs on {version} already ({status})")
                 continue
-            run(["gh", "workflow", "run", wf, "-R", f"{ORG}/{s.comp.name}", "--ref", version])
+            try:
+                run(start_command(s.comp.name, wf, version))
+            except Failure as e:
+                failed.append(str(e))
+                print(f"  {s.comp.name}/{name}: not started")
+                continue
             started.append(f"{s.comp.name}/{name}")
             print(f"  {s.comp.name}/{name}: started on {version}")
+    if failed:
+        raise Failure("not every build was started. Start the missing ones by hand, then finish:\n  "
+                      + "\n  ".join(failed))
     return started
 
 
@@ -630,7 +655,7 @@ def cmd_tag(args):
     for s in pushes:
         if s.skip_ci:
             for wf in s.comp.workflows:
-                print(f"  gh workflow run {wf} -R {ORG}/{s.comp.name} --ref {args.version}"
+                print(f"  {' '.join(start_command(s.comp.name, wf, args.version))}"
                       f"   (its commit says [skip ci]; started after the push unless a run shows)")
     if args.push and not args.dry_run:
         print()

@@ -292,5 +292,109 @@ class TestAReleaseThatHoldsAComponent(unittest.TestCase):
         self.assertEqual([("zaentrum-portal", None), ("analyzer", "v0.6.1")], seen)
 
 
+class TestStartingTheBuildsOfASkippedCommit(unittest.TestCase):
+    """A [skip ci] commit's tag builds nothing: the release workflows are
+    started on the tag by hand."""
+
+    def states(self, *names):
+        by_name = {c.name: c for c in release.COMPONENTS}
+        out = []
+        for name in names:
+            st = release.State(by_name[name], name)
+            st.skip_ci, st.sha, st.tagged = True, "0" * 40, "local"
+            out.append(st)
+        return out
+
+    def start(self, states, refuse=(), unlisted=()):
+        """Runs the start with gh refusing the workflows of refuse (repo,
+        workflow) and failing to list the runs of the repositories in unlisted.
+        Returns the commands asked of gh, and the failure."""
+        calls, failure = [], None
+
+        def run(cmd, cwd=None, check=True):
+            calls.append(cmd)
+            if (cmd[cmd.index("-R") + 1].split("/")[1], cmd[3]) in refuse:
+                raise release.Failure(f"{' '.join(cmd)}: HTTP 422")
+            return done(0)
+
+        def build_states(comp, path, version):
+            if comp.name in unlisted:
+                raise release.Failure("gh run list: HTTP 502")
+            return [(wf, "missing", "", "") for wf in comp.workflows]
+
+        with mock.patch.object(release, "run", run), \
+                mock.patch.object(release, "build_states", build_states), \
+                contextlib.redirect_stdout(io.StringIO()):
+            try:
+                release.start_skipped_builds(states, "v0.7.0", settle=0)
+            except release.Failure as e:
+                failure = str(e)
+        return calls, failure
+
+    def command(self, repo, wf, *more):
+        return ["gh", "workflow", "run", wf, "-R", f"zaentrum/{repo}", "--ref", "v0.7.0", *more]
+
+    def test_only_zaes_release_workflow_is_given_the_tag(self):
+        """zae's release.yml requires the input tag; the others declare no input"""
+        calls, failure = self.start(self.states("zae", "zaentrum-operator"))
+        self.assertIsNone(failure)
+        self.assertEqual(calls, [
+            self.command("zae", "image.yml"),
+            self.command("zae", "release.yml", "-f", "tag=v0.7.0"),
+            *[self.command("zaentrum-operator", wf)
+              for wf in ("build-images.yml", "operator-bundle.yml", "all-in-one.yml", "release.yml")],
+        ])
+
+    def test_a_start_that_fails_does_not_stop_the_others(self):
+        calls, failure = self.start(self.states("chino-api", "zae", "packager"),
+                                    refuse={("chino-api", "image.yml"), ("zae", "image.yml")})
+        self.assertEqual([(c[5], c[3]) for c in calls], [
+            ("zaentrum/chino-api", "image.yml"), ("zaentrum/zae", "image.yml"),
+            ("zaentrum/zae", "release.yml"), ("zaentrum/packager", "image.yml"),
+        ])
+        self.assertIn(" ".join(self.command("chino-api", "image.yml")), failure)
+        self.assertIn(" ".join(self.command("zae", "image.yml")), failure)
+        self.assertNotIn("release.yml", failure)
+
+    def test_runs_that_cannot_be_listed_do_not_stop_the_others(self):
+        calls, failure = self.start(self.states("zae", "packager"), unlisted={"zae"})
+        self.assertEqual(calls, [self.command("packager", "image.yml")])
+        self.assertIn("HTTP 502", failure)
+        self.assertIn(" ".join(self.command("zae", "release.yml", "-f", "tag=v0.7.0")), failure)
+
+    def test_a_failed_start_ends_the_step_non_zero(self):
+        states = self.states("chino-api")
+
+        def run(cmd, cwd=None, check=True):
+            if cmd[:3] == ["gh", "workflow", "run"]:
+                raise release.Failure("HTTP 422")
+            return done(0)
+        err = io.StringIO()
+        with mock.patch.object(release, "run", run), \
+                mock.patch.object(release, "git"), \
+                mock.patch.object(release, "inspect", return_value=states[0]), \
+                mock.patch.object(release, "report", return_value=True), \
+                mock.patch.object(release, "front_door_note"), \
+                mock.patch.object(release.time, "sleep"), \
+                mock.patch.object(release, "build_states", return_value=[("image", "missing", "", "")]), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = release.main(["tag", "v0.7.0", "--only", "chino-api", "--push"])
+        self.assertEqual(1, code)
+        self.assertIn("HTTP 422", err.getvalue())
+
+    def test_the_printed_command_carries_the_tag(self):
+        """what `tag` prints is what it runs"""
+        out = io.StringIO()
+        with mock.patch.object(release, "run"), \
+                mock.patch.object(release, "inspect", return_value=self.states("zae")[0]), \
+                mock.patch.object(release, "report", return_value=True), \
+                mock.patch.object(release, "front_door_note"), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(0, release.main(["tag", "v0.7.0", "--only", "zae", "--dry-run"]))
+        self.assertIn("gh workflow run release.yml -R zaentrum/zae --ref v0.7.0 -f tag=v0.7.0 ", out.getvalue())
+        self.assertIn("gh workflow run image.yml -R zaentrum/zae --ref v0.7.0 ", out.getvalue())
+        self.assertNotIn("image.yml -R zaentrum/zae --ref v0.7.0 -f", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
