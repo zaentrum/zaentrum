@@ -207,9 +207,9 @@ flowchart LR
 | 23 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 5 | 14 | 0 |
 | 24 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 23 | 0 | 0 |
-| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 9 | 15 | 0 |
+| 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 8 | 16 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
-| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 11 | 2 | 0 |
+| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 10 | 3 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 25 | 0 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
@@ -809,7 +809,7 @@ Mail through a server the admin names, alerts to the admins, backups and restore
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | approved |
 | [R.C14](../portal/operations.md#changes) | Backups through portal-api | Server | built |
-| [R.C15](../portal/operations.md#changes) | The backups page | Portal | approved |
+| [R.C15](../portal/operations.md#changes) | The backups page | Portal | built |
 | [R.C16](../portal/operations.md#changes) | The setup checklist offers a restore | Portal, CLI | approved |
 | [R.C20](../portal/operations.md#changes) | The catalog adds up what the library takes | Server | built |
 | [R.C21](../portal/operations.md#changes) | The storage page | Server, Portal | approved |
@@ -837,7 +837,7 @@ Several libraries with their folders, scans that run by themselves, collections 
 | [L.C1](../catalog/library.md#changes) | Libraries in the catalog | Server | built |
 | [L.C2](../catalog/library.md#changes) | A library's kind says what a file is | Server | built |
 | [L.C3](../catalog/library.md#changes) | Operations on libraries | Server | approved |
-| [L.C4](../catalog/library.md#changes) | Further volumes | Operator, Server | approved |
+| [L.C4](../catalog/library.md#changes) | Further volumes | Operator, Server | built |
 | [L.C5](../catalog/library.md#changes) | Folders of a library | Server | approved |
 | [L.C6](../catalog/library.md#changes) | A scan of a library, and the files it lists | Server | approved |
 | [L.C7](../catalog/library.md#changes) | Scans on a schedule | Server | approved |
