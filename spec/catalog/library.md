@@ -510,11 +510,14 @@ flowchart TD
    in it, is listed as passed over (`folder-unavailable`), and nothing in it is
    marked gone. The other folders are scanned. A hidden file counts as none, and
    a folder of a library that lies inside the default folder is asked for itself.
-   A title's own folder that is there but holds no file is listed the same way,
-   and its title is not marked. While the volume of one of the library's folders
-   is not mounted, a file that may have been on it is not marked either. A disk
-   mounted below a library's folder that takes its folder with it cannot be told
-   from a folder someone deleted: its titles are marked until it is back.
+   For a title's file that is not there, the nearest folder above it that is
+   still there is asked too: when that one holds no file, it is listed the same
+   way, and the title is not marked. While the volume of one of the library's
+   folders is not mounted, a file that may have been on it is not marked either;
+   where that folder is the volume's root, that is every title in a folder of its
+   own that went with its file. A disk mounted below a library's folder that
+   takes its folder with it cannot be told from a folder someone deleted: its
+   titles are marked until it is back.
 2. **A file the catalog knows by its path** is compared with what it recorded:
    its size and when it was last modified. The same, and the scan writes
    nothing for it. Different, and it is listed as changed; the catalog records
@@ -542,7 +545,8 @@ flowchart TD
    reported changes does the same for a path reported as gone. A title whose
    file lies in another library's folder is marked by neither library's scan. An
    original the library retired is never missing. An extra is marked missing only
-   while the folder walked is there.
+   while the folder walked is there, and its file is asked by point 1 as a
+   title's is; one that is left as it is is not listed.
 6. **With `v2`** a file found with the size and quick hash of a known original
    is handled as today: followed when it moved (listed as changed), passed
    over when it is a copy, or an original the library retired or replaced.
@@ -1227,7 +1231,7 @@ inside one is filled in.
 |---|---|
 | its volume is not mounted | “The volume “archive” is not mounted.” |
 | it is not there or cannot be read | “The folder can't be reached.” |
-| it is empty, and the catalog knows files in it | “The folder is empty, but the catalog knows files in it.” |
+| it holds no file but hidden ones, and the catalog knows files in it | “The folder is empty, but the catalog knows files in it.” |
 
 ### Refusals
 
