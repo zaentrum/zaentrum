@@ -24,7 +24,7 @@ the source library it came from.
 | `type` | `movie`, `series` or `episode`. |
 | `title` | Primary title as matched: the English title where the reference database has one, otherwise the original title. Localised and edited titles are in [metadata](./metadata.md). |
 | `year` | Release year (first air year for a series). |
-| `externalIds` | Explicit reference keys: `tmdbMovie`, `tmdbCollection`, `imdb` on a movie; `tmdbTv`, `imdb`, `tvdb` on a series; `tmdbTv` (the parent series), `tmdbSeason`, `tmdbEpisode` on an episode. Enough to fetch every text and image again. |
+| `externalIds` | Explicit reference keys: `tmdbMovie`, `imdb` on a movie, whose series of films is in the `collection` field of its [metadata](./metadata.md); `tmdbTv`, `imdb`, `tvdb` on a series; `tmdbTv` (the parent series), `tmdbSeason`, `tmdbEpisode` on an episode. Enough to fetch every text and image again. |
 | `match` | How far to trust `externalIds`: `status` (`matched`, `unmatched`, `manual`, `disputed`), who decided, the evidence, and `review` when a person should look — for example an episode whose original filename names a different episode than the one it was matched to. A person's decision is never overwritten by automation. |
 | `metadata.file` | Always `metadata/metadata.json`. |
 

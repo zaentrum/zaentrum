@@ -835,9 +835,15 @@ collections stay.
   is no admin's deletion: it is made again once there are two.
 - Films count across every library. Two copies of one film count as one, and
   both are in the collection. Of more than 500 films the first 500 are in it.
-- **An enriched film is counted at once.** A film that was deleted, given
-  another type or matched anew, and a collection handed back, are counted within
-  a minute.
+- **An enriched film is counted at once.** A film that was deleted or given
+  another type, and a collection handed back, are counted within a minute.
+- **A film matched to another film** changes its series once the reference
+  database has answered for the new match: at once where it answers the
+  enrichment, else when it is asked again, about five minutes later, or an hour
+  after an answer that did not come. Until then the film stays in the collection
+  it is in, as the new match can be of the same series. Without a key for the
+  reference database, or matched by another source while it does not answer, the
+  film stays until it is enriched again.
 - **The films matched before** the catalog kept their series are asked for in
   the background, 30 a minute at most, one request a film: 10,000 films take
   about 5.6 hours. What was asked is kept over a restart.
