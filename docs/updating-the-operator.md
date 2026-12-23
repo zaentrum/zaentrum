@@ -77,9 +77,10 @@ that anything is broken; tagged releases (`v0.5.0`) are what make the
 comparison precise.
 
 **2. The portal.** The operator console (`/portal/operator`, admin-only) shows
-an **operator controller** card with the same facts and the same one line
-naming the path. There is no button on it, for the reasons
-[below](#why-the-product-will-not-do-it-for-you).
+an **operator controller** card with the same facts, each a name and its
+value; where the operator does not say how it was installed, the card lists
+where to look for each way of installing. There is no button on it, for the
+reasons [below](#why-the-product-will-not-do-it-for-you).
 
 **3. The cluster**, if you have access to it:
 

@@ -18,8 +18,15 @@ test('the operator console shows the platform’s last check of itself, and that
     await expect(page.getByText('running', { exact: true })).toHaveCount(0);
   }, 'no verification run is still in flight').toPass({ timeout: 150_000, intervals: [5_000, 10_000] });
   // The verdict, and every check counted: a failed check would name itself below the counts.
-  await expect(page.getByText('passed', { exact: true }), 'the result badge').toBeVisible();
-  await expect(page.getByText(/^\d+ passed · 0 failed$/), 'the counts').toBeVisible();
+  // A field of the card: its name, then its value.
+  const field = (name: string) =>
+    page.locator('label.op__field').filter({ has: page.locator('.op__field-label', { hasText: new RegExp(`^${name}$`) }) });
+  await expect(field('result').getByText('passed', { exact: true }), 'the result badge').toBeVisible();
+  // The counts: one line on a portal before zaentrum-portal#72, then a field each.
+  await expect(
+    page.getByText(/^\d+ passed · 0 failed$/).or(field('failed').getByText('0', { exact: true })),
+    'no check failed',
+  ).toBeVisible();
   // An administrator can ask for another run; the button is there and idle.
   await expect(page.getByRole('button', { name: 'verify now' })).toBeEnabled();
   await snap('operator console: verification');
