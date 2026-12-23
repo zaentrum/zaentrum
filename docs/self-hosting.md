@@ -114,9 +114,9 @@ same three steps as below, which also work by hand:
    ```
 
    A new install watches that folder, and takes a file in once it has not changed for a
-   minute. **trigger scan** (catalog admin, **scans**) still starts a scan by hand, and on
-   v0.6.9 it is the only way: there, nothing is scanned by itself
-   ([getting content in](#getting-content-in)).
+   minute. **scan now** (catalog admin, **scans**) still starts a scan by hand. On
+   v0.6.9 the button is **trigger scan**, and it is the only way: there, nothing is scanned
+   by itself ([getting content in](#getting-content-in)).
 
    A file under a `series/`, `tv/`, `shows/` or `tvshows/` folder, or named with `S01E02`,
    becomes an episode; every other video file becomes a movie.
