@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 552 |
 | proposed | 48 |
-| approved | 377 |
-| built | 124 |
+| approved | 374 |
+| built | 127 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -95,11 +95,11 @@ Approving the change takes the recommendation.
 | [5.C7](../chino/browse.md#59-changes) | The card: the name and the year | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C15](../chino/browse.md#59-changes) | Samsung TV: no load more button | Samsung TV | approved |
 | [5.C21](../chino/browse.md#59-changes) | Collections, from movies | Web, Phone app, Android TV, Samsung TV | approved |
-| [5.C23](../chino/browse.md#59-changes) | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | approved |
+| [5.C23](../chino/browse.md#59-changes) | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | built |
 | [6.C14](../chino/title-actions.md#69-changes) | No Analyzed fact | Web, Phone app, Samsung TV | approved |
 | [6.C16](../chino/title-actions.md#69-changes) | The seasons: specials last, the first numbered season open | Web, Phone app, Android TV | approved |
 | [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | built |
-| [6.C28](../chino/title-actions.md#69-changes) | Marking a whole show marks its episodes | Web, Phone app, Android TV, Samsung TV, the server | approved |
+| [6.C28](../chino/title-actions.md#69-changes) | Marking a whole show marks its episodes | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [8.C3](../chino/watchlist.md#89-changes) | see all, the row's last card | Web, Phone app, Samsung TV | built |
 | [8.C7](../chino/watchlist.md#89-changes) | The Watchlist keeps its name | Web, Android TV, Samsung TV, the server | approved |
 | [9.C1](../chino/search.md#97-changes) | The results in the page, as people type | Web | approved |
@@ -128,7 +128,7 @@ Approving the change takes the recommendation.
 | [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | built |
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C31](../chino/settings.md#167-changes) | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | built |
-| [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | approved |
+| [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | built |
 | [17.C2](../chino/errors.md#1715-changes) | The Samsung TV's requests give up | Samsung TV | approved |
 | [17.C15](../chino/errors.md#1715-changes) | The web's not-accepted sentence | Web | built |
 | [H.C4](../portal/home.md#changes) | settings in the server's answer | Server, Web | built |

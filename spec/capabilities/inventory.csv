@@ -258,6 +258,10 @@ constant:chino-api:files.fileTTL,constant,chino-api,files.fileTTL,time.Minute,,i
 constant:chino-api:finished.MinResumeSec,constant,chino-api,finished.MinResumeSec,30,,internal/store/finished.go:31
 constant:chino-api:finished.finishedTailMinSec,constant,chino-api,finished.finishedTailMinSec,120,,internal/store/finished.go:26
 constant:chino-api:finished.finishedTailPercent,constant,chino-api,finished.finishedTailPercent,5,,internal/store/finished.go:23
+constant:chino-api:history_mostwatched.episodesTTL,constant,chino-api,history_mostwatched.episodesTTL,time.Minute,,internal/http/history_mostwatched.go:45
+constant:chino-api:history_mostwatched.maxShowsKept,constant,chino-api,history_mostwatched.maxShowsKept,5000,,internal/http/history_mostwatched.go:46
+constant:chino-api:history_mostwatched.rankingPage,constant,chino-api,history_mostwatched.rankingPage,200,,internal/http/history_mostwatched.go:38
+constant:chino-api:history_mostwatched.showsAtOnce,constant,chino-api,history_mostwatched.showsAtOnce,6,,internal/http/history_mostwatched.go:40
 constant:chino-api:kinds.kindAskWait,constant,chino-api,kinds.kindAskWait,2 * time.Second,,internal/katalog/kinds.go:59
 constant:chino-api:kinds.kindFailedTTL,constant,chino-api,kinds.kindFailedTTL,24 * time.Hour,,internal/katalog/kinds.go:40
 constant:chino-api:kinds.kindNoneTTL,constant,chino-api,kinds.kindNoneTTL,time.Minute,,internal/katalog/kinds.go:28
@@ -606,6 +610,7 @@ constant:chino-web:heroSwipe.SWIPE_FLICK_PX_PER_MS,constant,chino-web,heroSwipe.
 constant:chino-web:heroSwipe.SWIPE_MIN_PX,constant,chino-web,heroSwipe.SWIPE_MIN_PX,24,,src/lib/heroSwipe.ts:18
 constant:chino-web:heroSwipe.SWIPE_SLOP_PX,constant,chino-web,heroSwipe.SWIPE_SLOP_PX,10,,src/lib/heroSwipe.ts:7
 constant:chino-web:heroSwipe.VELOCITY_WINDOW_MS,constant,chino-web,heroSwipe.VELOCITY_WINDOW_MS,100,,src/lib/heroSwipe.ts:21
+constant:chino-web:historyMostWatched.MOST_WATCHED_PAGE,constant,chino-web,historyMostWatched.MOST_WATCHED_PAGE,60,,src/lib/historyMostWatched.ts:26
 constant:chino-web:notices.MINUTE,constant,chino-web,notices.MINUTE,60_000,,src/lib/notices.ts:198
 constant:chino-web:notices.NOTICE_POLL_MS,constant,chino-web,notices.NOTICE_POLL_MS,60_000,,src/lib/notices.ts:38
 constant:chino-web:pictureFit.EDGE_SLACK,constant,chino-web,pictureFit.EDGE_SLACK,0.001,,src/lib/pictureFit.ts:43
@@ -1587,6 +1592,7 @@ route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,inte
 route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:111
 route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:156
 route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:155
+route:chino-api:GET /api/v1/me/viewings/most-watched,route,chino-api,GET /api/v1/me/viewings/most-watched,,,internal/http/router.go:193
 route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:132
 route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:192
 route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:179
@@ -1692,6 +1698,8 @@ route:katalog-api:GET /people/{id},route,katalog-api,GET /people/{id},,,internal
 route:katalog-api:GET /search,route,katalog-api,GET /search,,,internal/http/router.go:78
 route:katalog-api:GET /series,route,katalog-api,GET /series,,,internal/http/router.go:88
 route:katalog-api:GET /series/{id}/episodes,route,katalog-api,GET /series/{id}/episodes,,,internal/http/router.go:108
+route:katalog-api:POST /movies,route,katalog-api,POST /movies,,,internal/http/router.go:104
+route:katalog-api:POST /series,route,katalog-api,POST /series,,,internal/http/router.go:105
 route:katalog-ingest:ANY /metrics,route,katalog-ingest,ANY /metrics,,,cmd/server/main.go:57
 route:katalog-ingest:GET /healthz,route,katalog-ingest,GET /healthz,,,cmd/server/main.go:54
 route:katalog-manager:ANY /api/manage/graphql,route,katalog-manager,ANY /api/manage/graphql,,,cmd/server/routes.go:28

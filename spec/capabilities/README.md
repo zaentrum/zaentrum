@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 552 | 513 | 39 | 48 | 377 | 124 | 0 |
+| 552 | 513 | 39 | 48 | 374 | 127 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -202,7 +202,7 @@ Nothing serves 61 of the 326 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 313 | a capability |  |
+| HTTP routes | 316 | a capability |  |
 | GraphQL operations | 72 | a capability |  |
 | screens | 90 | a capability |  |
 | tabs | 24 | a capability |  |
@@ -210,7 +210,7 @@ Nothing serves 61 of the 326 capabilities yet: no app or face has them, and no s
 | fields of the operator's resources | 100 | a setting |  |
 | environment variables | 294 | a setting |  |
 | the catalog's settings | 46 | a setting |  |
-| constants in the code | 984 | listed | 286 in a setting |
+| constants in the code | 989 | listed | 286 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

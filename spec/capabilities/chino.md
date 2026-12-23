@@ -184,7 +184,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 - Narrow movies or shows to a genre: one genre at a time, from one list for both kinds, so some lead to nothing; the target ticks several
 - Narrow movies or shows to a decade: “Older” is 1900 to 1979; no choice for all, a second press takes a decade off
 - Narrow movies or shows to a rating and above: 8.0+, 7.0+, 6.0+; the target drops it for the sort by rating
-- Put movies or shows in order: title, newest added, rating or year: Samsung: by rating first, newest and A–Z, no year
+- Put movies or shows in order: title, newest added, rating or year: Samsung: by rating first, newest and A–Z, no year; web, phone and Android TV also by viewings, one's own or everyone's
 - Clear every filter at once: today it sets the sort back too; the target leaves the sort
 - Narrow movies or shows by a name typed in the view: the target's filter bar search; on a TV the search in the top bar finds names
 - See how many titles the view holds, and how many fit the filters: a total under the grid once all of it is in, “26 movies in all.”; nothing counts what the filters keep
@@ -198,7 +198,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 | `filter-by-genre` | 5.C1, 5.C3 | — | `chino-api GET /api/v1/genres`, `katalog-api GET /genres`, `chino-api GET /api/v1/items` | — |
 | `filter-by-decade` | 5.C1, 5.C2, 5.C5 | build | `chino-api GET /api/v1/items` | — |
 | `filter-by-rating` | 5.C1 | build | `chino-api GET /api/v1/items` | — |
-| `sort-titles` | 5.C1, 5.C5, 5.C23 | build | `chino-api GET /api/v1/items` | — |
+| `sort-titles` | 5.C1, 5.C5, 5.C23 | build | `chino-api GET /api/v1/items`, `katalog-api POST /movies`, `katalog-api POST /series` | — |
 | `clear-filters` | 5.C4, 5.C5, 5.C16 | build | — | — |
 | `search-in-view` | 5.C1 | build | — | — |
 | `see-filter-count` | 5.C20 | build | — | — |
@@ -311,7 +311,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | `delete-list` | 8.C8, 8.C9 | build | `chino-api DELETE /api/v1/me/watchlists/{listId}` | — |
 | `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 6.C28, 8.C13, 16.C30 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |
 | `count-as-watched` | 11.C39 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api POST /api/v1/items/{id}/progress` | `watched-rule` |
-| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 3 more | `watch-history-size` |
+| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 4 more | `watch-history-size` |
 | `see-title-marks` | 4.C13, 5.C8, 6.C17 | build | `chino-api GET /api/v1/me/watchlists/memberships`, `chino-api GET /api/v1/me/watchlist` | — |
 
 ## Search
