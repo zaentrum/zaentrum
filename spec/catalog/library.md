@@ -828,10 +828,32 @@ collections stay.
 - **When two or more films of the catalog share one**, the catalog makes the
   collection, made by `catalog`: its name, its description and its pictures
   are the reference database's for that series; its films stand in the order
-  of their release, a film without a year last, by title.
+  of their release, a film without a year last, by title. Films of one year
+  stand by the day of their release, as far as the reference database gives it.
 - **A film that joins later is added** at its place in that order.
-- **When fewer than two of its films are left**, the collection is deleted.
-- Films count across every library.
+- **When fewer than two of its films are left**, the collection is deleted. That
+  is no admin's deletion: it is made again once there are two.
+- Films count across every library. Two copies of one film count as one, and
+  both are in the collection. Of more than 500 films the first 500 are in it.
+- **An enriched film is counted at once.** A film that was deleted, given
+  another type or matched anew, and a collection handed back, are counted within
+  a minute.
+- **The films matched before** the catalog kept their series are asked for in
+  the background, 30 a minute at most, one request a film: 10,000 films take
+  about 5.6 hours. What was asked is kept over a restart.
+- **The name, the description and the pictures are read again** when a film of
+  the series is enriched, at most once a day. What the reference database does
+  not say stays as it is.
+- **While the reference database does not answer**, nothing the catalog has is
+  changed or deleted for it; what did not come is asked for again after an hour.
+- **A name another collection has** is not taken: none is made for the series,
+  which is tried again every hour, and one that is there keeps the name it has.
+- A locked title keeps the id of its series and is in the collection like any
+  other.
+- **The film's record** names the series in its `collection` field
+  (`tmdbCollection`) and, while the film is in the collection of that series,
+  the collection's name and the film's place in it. A collection of no series of
+  films is in no record.
 
 ### The collections an admin makes or changes
 
@@ -847,8 +869,8 @@ collections stay.
   stays made by `catalog`, and its date stays.
 - **An admin can hand such a collection back** (`releaseCollection`): it is
   made by `catalog` again, and enrichment sets its name, its description and
-  its films anew. Until L.C13 is built no collection has a series of films,
-  and the call is refused with `COLLECTION_NO_SERIES`.
+  its films anew. One that has no series of films is refused with
+  `COLLECTION_NO_SERIES`.
 - When an admin deletes a collection that has a series of films, the catalog
   keeps the id of that series, when and by whom.
 - A picture chosen or uploaded by hand is kept by hand like a title's
@@ -1015,6 +1037,8 @@ proposal.
 | `com_nalet_katalog_collectionitems` | a title of a collection: `collection_id`, `item_id`, `position` |
 | `com_nalet_katalog_collectionartwork` | a picture of a collection: `collection_id`, `kind` (`poster`, `backdrop`), `contenttype`, `bytes`, `url` it came from, `fetchedat` |
 | `com_nalet_katalog_collectionsdeleted` | a series of films whose collection an admin deleted: `filmseries`, `deletedat`, `deletedby` |
+| `com_nalet_katalog_filmseriesreads` | a film the reference database was asked for its series of films: `item_id`, `tmdbid`, the id it was asked by, `readat`, `triedat`, `releasedate` |
+| `com_nalet_katalog_filmseries` | a series of films whose name, description and pictures were asked for: `id`, `readat`, `triedat` |
 | `com_nalet_katalog_itemexternalids` | as today, with one more source: `tmdb-collection`, a film's series of films |
 
 katalog-api reads the new tables; where an install gives it a database role of
@@ -1231,7 +1255,7 @@ other choice last.
 | L.C10 | Pictures read from beside a title | Server | a title's poster and backdrop come from enrichment, or from a frame of the video; the catalog keeps no logo | katalog-manager takes a movie's and a show's poster and backdrop from the picture files the section Details beside the files names, a JPEG or a PNG of at most 25 MiB. The file's picture is the title's unless one is kept by hand, and enrichment and the pipeline's frame leave it; it has the source `FILES` among the title's choices. A file named `logo` is kept as a third kind, `logo`, read at the artwork route like the others; no app and no console view shows it | approved |
 | L.C11 | An id in a details file settles the match | Server | enrichment searches the reference database by the title's cleaned name and year, unless the title already has its id | a `tmdb`, `imdb` or `tvdb` id a details file gives becomes the title's id. Enrichment takes the `tmdb` id as the match, or asks the reference database which title has the `imdb` or `tvdb` id, and never searches by name for such a title. Where the reference database knows none, the title keeps the file's details and counts as not found. An id that differs from the title's match replaces it and the title is matched again, unless an admin matched it by hand (section Details beside the files, Ids) | approved |
 | L.C12 | Collections kept by the catalog | Server | the catalog keeps no collection | katalog-manager keeps collections (sections Collections and What the catalog keeps): a name, a description, a poster and a backdrop, who made it, and up to 500 movies and series in an order. It offers admins `collections`, `collection`, `createCollection`, `updateCollection`, `addToCollection`, `removeFromCollection`, `moveInCollection`, `releaseCollection`, `deleteCollection` and `Item.collections`, and serves a collection's pictures at `/api/artwork/collection/{collectionId}/{kind}` | built |
-| L.C13 | Collections made from enrichment | Server | enrichment reads a film's details from the reference database and takes nothing from them about the series of films it belongs to | enrichment keeps the id of a film's series of films with the film's ids, as `tmdb-collection`. When two or more films of the catalog share one, katalog-manager makes the collection, made by `catalog`, with the name, the description and the pictures the reference database gives the series, its films in the order of their release. It adds a film that joins later and deletes the collection when fewer than two of its films are left. One an admin changed is made by `hand` from then on, is never changed by enrichment, and gets no twin (section Collections). One an admin deleted does not come back: the catalog keeps the id of its series of films and makes no collection for it again. It fills the `collection` field of a title's record | approved |
+| L.C13 | Collections made from enrichment | Server | enrichment reads a film's details from the reference database and takes nothing from them about the series of films it belongs to | enrichment keeps the id of a film's series of films with the film's ids, as `tmdb-collection`. When two or more films of the catalog share one, katalog-manager makes the collection, made by `catalog`, with the name, the description and the pictures the reference database gives the series, its films in the order of their release. It adds a film that joins later and deletes the collection when fewer than two of its films are left. One an admin changed is made by `hand` from then on, is never changed by enrichment, and gets no twin (section Collections). One an admin deleted does not come back: the catalog keeps the id of its series of films and makes no collection for it again. It fills the `collection` field of a title's record | built |
 | L.C14 | Collections on the read side | Server | katalog-api has no route for a collection, and a title says nothing of one | katalog-api serves `GET /api/v1/collections` and `GET /api/v1/collections/{id}`, and with `include=collections` a title's `collections`, as the section What the server offers sets them out. A person is given a collection only when they may see two or more of its titles; its count and its titles are those they may see | approved |
 | L.C15 | Collections for the apps | Server | chino-api has no route for a collection | chino-api serves `GET /api/v1/collections`, `GET /api/v1/collections/{id}`, and a collection's `poster` and `backdrop` beside a title's artwork routes; a title's detail carries its `collections` (section What the server offers, The read side) | approved |
 | L.C16 | The media tool in the catalog's image | Images | katalog-manager's image holds its one program, on a base without a media tool | katalog-manager's image carries `ffmpeg`, the release the transcoder's and chino-stream's images pin. The service starts without it, and then refuses an export from a package with `EXPORT_UNAVAILABLE` | approved |
