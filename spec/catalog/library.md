@@ -296,7 +296,8 @@ they appear.
 An install is new when its catalog holds no title of any kind and no version
 before the libraries scanned it. Any other was there before: one that holds
 songs alone, or that was scanned and holds nothing, is scanned only when asked,
-as an update starts no scan.
+as an update starts no scan. A new install the catalog has already scanned by
+itself stays one.
 
 ### Who sees a library
 
@@ -487,8 +488,8 @@ For the full scans the catalog starts by itself:
 - **Each night has one scan**, also where the clocks go forward at that hour.
 - **A scan that failed counts as one that ended**: the next is at its time.
 - **The server's local time** is that of the zone `TZ` names, UTC without one.
-  Scans are counted by the database's clock; a time ahead of it, from before a
-  clock was set back, counts for nothing.
+  Scans are counted by the database's clock; a time more than a minute ahead
+  of it, from before a clock was set back, counts for nothing.
 - **A library without a folder** is not scanned.
 
 Three settings of the catalog apply to every library. They are settings of the
