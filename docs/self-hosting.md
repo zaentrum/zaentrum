@@ -634,8 +634,9 @@ Before you switch them on:
 - What you edited before the update is kept **only by a lock**: lock those titles first. From the
   update on, a title, sort title, year, description, rating or genres you change are kept
   without one.
-- A library you scan by hand changes at its next scan. One that watches its folders is scanned
-  in full once a night.
+- The files that lie there are read at each library's next full scan: a library you scan by
+  hand changes only when you scan it, and one that watches its folders at its nightly scan at
+  the latest.
 
 | Title | Details file |
 |---|---|
