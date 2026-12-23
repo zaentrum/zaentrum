@@ -1027,6 +1027,7 @@ env:analyzer:KAFKA_GROUP_ID,env,analyzer,KAFKA_GROUP_ID,analyzer-workers,,src/an
 env:analyzer:KAFKA_SECURITY_PROTOCOL,env,analyzer,KAFKA_SECURITY_PROTOCOL,PLAINTEXT,,src/analyzer/config.py:56
 env:analyzer:KATALOG_API_URL,env,analyzer,KATALOG_API_URL,,,src/analyzer/config.py:48
 env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/worker.py:383
+env:analyzer:MEDIA_ROOTS,env,analyzer,MEDIA_ROOTS,,,src/analyzer/media.py:142
 env:analyzer:OIDC_CLIENT_ID,env,analyzer,OIDC_CLIENT_ID,,,src/analyzer/config.py:50
 env:analyzer:OIDC_CLIENT_SECRET,env,analyzer,OIDC_CLIENT_SECRET,,,src/analyzer/config.py:51
 env:analyzer:OIDC_TOKEN_URL,env,analyzer,OIDC_TOKEN_URL,,,src/analyzer/config.py:49
@@ -2024,6 +2025,7 @@ wire:zaentrum-operator:analyzer KAFKA_BROKERS,wire,zaentrum-operator,analyzer KA
 wire:zaentrum-operator:analyzer KAFKA_GROUP_ID,wire,zaentrum-operator,analyzer KAFKA_GROUP_ID,analyzer-workers,,operator/platform/chart/templates/pipeline.yaml:78
 wire:zaentrum-operator:analyzer KAFKA_TOPIC_PREFIX,wire,zaentrum-operator,analyzer KAFKA_TOPIC_PREFIX,stube.,,operator/platform/chart/templates/pipeline.yaml:13
 wire:zaentrum-operator:analyzer KATALOG_API_URL,wire,zaentrum-operator,analyzer KATALOG_API_URL,http://katalog-manager-api,,operator/platform/chart/templates/pipeline.yaml:56
+wire:zaentrum-operator:analyzer MEDIA_ROOTS,wire,zaentrum-operator,analyzer MEDIA_ROOTS,/var/lib/katalog/media:/var/lib/katalog,,operator/platform/chart/templates/pipeline.yaml:60
 wire:zaentrum-operator:analyzer OIDC_CLIENT_ID,wire,zaentrum-operator,analyzer OIDC_CLIENT_ID,zaentrum-manager,,operator/platform/chart/templates/pipeline.yaml:67
 wire:zaentrum-operator:analyzer OIDC_CLIENT_SECRET,wire,zaentrum-operator,analyzer OIDC_CLIENT_SECRET,secret zaentrum-keycloak client-secret,,operator/platform/chart/templates/pipeline.yaml:69
 wire:zaentrum-operator:analyzer OIDC_TOKEN_URL,wire,zaentrum-operator,analyzer OIDC_TOKEN_URL,http://keycloak/auth/realms/zaentrum/protocol/openid-connect/token,,operator/platform/chart/templates/pipeline.yaml:65
@@ -2175,6 +2177,7 @@ wire:zaentrum-operator:packager KAFKA_BROKERS,wire,zaentrum-operator,packager KA
 wire:zaentrum-operator:packager KAFKA_GROUP_ID,wire,zaentrum-operator,packager KAFKA_GROUP_ID,packager-workers,,operator/platform/chart/templates/pipeline.yaml:210
 wire:zaentrum-operator:packager KAFKA_TOPIC_PREFIX,wire,zaentrum-operator,packager KAFKA_TOPIC_PREFIX,stube.,,operator/platform/chart/templates/pipeline.yaml:159
 wire:zaentrum-operator:packager KATALOG_API_URL,wire,zaentrum-operator,packager KATALOG_API_URL,http://katalog-manager-api,,operator/platform/chart/templates/pipeline.yaml:191
+wire:zaentrum-operator:packager MEDIA_ROOTS,wire,zaentrum-operator,packager MEDIA_ROOTS,/var/lib/katalog/media:/var/lib/katalog,,operator/platform/chart/templates/pipeline.yaml:203
 wire:zaentrum-operator:packager OIDC_CLIENT_ID,wire,zaentrum-operator,packager OIDC_CLIENT_ID,zaentrum-manager,,operator/platform/chart/templates/pipeline.yaml:200
 wire:zaentrum-operator:packager OIDC_CLIENT_SECRET,wire,zaentrum-operator,packager OIDC_CLIENT_SECRET,secret zaentrum-keycloak client-secret,,operator/platform/chart/templates/pipeline.yaml:202
 wire:zaentrum-operator:packager OIDC_TOKEN_URL,wire,zaentrum-operator,packager OIDC_TOKEN_URL,http://keycloak/auth/realms/zaentrum/protocol/openid-connect/token,,operator/platform/chart/templates/pipeline.yaml:198
@@ -2239,6 +2242,7 @@ wire:zaentrum-operator:transcoder KAFKA_GROUP_ID,wire,zaentrum-operator,transcod
 wire:zaentrum-operator:transcoder KAFKA_TOPIC_PREFIX,wire,zaentrum-operator,transcoder KAFKA_TOPIC_PREFIX,stube.,,operator/platform/chart/templates/pipeline.yaml:305
 wire:zaentrum-operator:transcoder KATALOG_API_URL,wire,zaentrum-operator,transcoder KATALOG_API_URL,http://katalog-manager-api,,operator/platform/chart/templates/pipeline.yaml:342
 wire:zaentrum-operator:transcoder LD_LIBRARY_PATH,wire,zaentrum-operator,transcoder LD_LIBRARY_PATH,/usr/local/nvidia/lib64:/usr/local/nvidia/lib,,operator/platform/chart/templates/pipeline.yaml:386
+wire:zaentrum-operator:transcoder MEDIA_ROOTS,wire,zaentrum-operator,transcoder MEDIA_ROOTS,/var/lib/katalog/media:/var/lib/katalog,,operator/platform/chart/templates/pipeline.yaml:362
 wire:zaentrum-operator:transcoder NVENC_CQ,wire,zaentrum-operator,transcoder NVENC_CQ,23,,operator/platform/chart/templates/pipeline.yaml:384
 wire:zaentrum-operator:transcoder NVENC_PRESET,wire,zaentrum-operator,transcoder NVENC_PRESET,p5,,operator/platform/chart/templates/pipeline.yaml:382
 wire:zaentrum-operator:transcoder OIDC_CLIENT_ID,wire,zaentrum-operator,transcoder OIDC_CLIENT_ID,zaentrum-manager,,operator/platform/chart/templates/pipeline.yaml:351

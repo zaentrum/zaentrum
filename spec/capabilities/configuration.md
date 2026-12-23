@@ -563,7 +563,7 @@ apps fix the same thing, the default names each app's value.
 - `sign-in-lifetimes`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
 - `sign-in-code-lifetime`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
 - `sign-in-lockout`: The bundled realm's import; changed later only in the identity provider's own console; bundled identity only
-- `media-paths`: The chart mounts the media claim at /var/lib/katalog; portal-api reads katalog-manager's roots to show them
+- `media-paths`: The chart mounts the media claim at /var/lib/katalog and sets MEDIA_ROOTS for the originals; portal-api shows the manager's roots
 - `nvenc-quality`: Fixed in the operator's chart for both
 - `speech-recognition`: Fixed off in the operator's chart; the model's settings are left to the pipeline The model, device and precision are read; no pass uses them
 - `chapters-lookup`: Fixed off in the operator's chart; the database is at CHAPTERSDB_BASE_URL
@@ -606,7 +606,7 @@ apps fix the same thing, the default names each app's value.
 | An existing claim to keep the bundled database on `database-claim` | resource | `Zaentrum.spec.storage.postgres.claimName` |
 | A claim you made for the bundled broker to keep its topics on `broker-claim` | resource | `Zaentrum.spec.storage.kafkaPvc` |
 | The node the bundled broker is pinned to `broker-node` | resource | `Zaentrum.spec.storage.kafkaNode` |
-| Where the services find the library, the packages and their caches `media-paths` | code | `MEDIA_ROOT`, `HLS_CACHE_DIR`, `NFS_ROOT`, `SCANNER_NFS_ROOT` and 10 more |
+| Where the services find the library, the packages and their caches `media-paths` | code | `MEDIA_ROOT`, `HLS_CACHE_DIR`, `NFS_ROOT`, `SCANNER_NFS_ROOT` and 11 more |
 | The database host, names, TLS mode and credentials each service connects with `database-connection` | resource | `Zaentrum.spec.databases.chino`, `Zaentrum.spec.databases.katalog`, `Zaentrum.spec.databases.keycloak`, `Zaentrum.spec.databases.portal` and 18 more |
 | The brokers every service connects to `kafka-brokers` | resource | `Zaentrum.spec.eventStreaming.bootstrap`, `KAFKA_BROKERS`, `KAFKA_BROKERS`, `KAFKA_BROKERS` and 4 more |
 | The client certificate the services reach an external broker with `kafka-tls` | resource | `Zaentrum.spec.eventStreaming.certSecret`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR` and 7 more |

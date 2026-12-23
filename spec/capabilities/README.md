@@ -208,7 +208,7 @@ Nothing serves 61 of the 326 capabilities yet: no app or face has them, and no s
 | tabs | 24 | a capability |  |
 | CLI commands | 30 | a capability |  |
 | fields of the operator's resources | 100 | a setting |  |
-| environment variables | 293 | a setting |  |
+| environment variables | 294 | a setting |  |
 | the catalog's settings | 46 | a setting |  |
 | constants in the code | 984 | listed | 286 in a setting |
 

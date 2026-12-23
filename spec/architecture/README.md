@@ -187,7 +187,7 @@ commits already name or whose tests already mention, so they are marked built or
 | volumes | 3 | a component |
 | services | 18 | listed: each leads to a workload |
 | paths of the Ingress | 11 | listed: each leads to a workload |
-| wires | 293 | 47 lead to another component, each a connection's via |
+| wires | 296 | 47 lead to another component, each a connection's via |
 | repositories of the organisation | 33 | a component: 29 active, 4 archived |
 
 | Decision records | Accepted | Proposed |
