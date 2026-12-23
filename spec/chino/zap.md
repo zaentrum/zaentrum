@@ -454,6 +454,15 @@ itself. Zap skips at most six in a row, so a run of titles that won't play
 can't spin through the library; after the sixth it stays where it is until the
 person moves on.
 
+Where zap stays on a title that can't be played, after the sixth or with no
+other to go to, it says why, as the player does
+([chapter 11](./playback.md), figure 11.12): “couldn't play this title” with
+the sentence for the cause ([chapter 17](./errors.md)) and **try again**; for a
+title the server doesn't have, “this title isn't in the library anymore” with
+**back**; and for one the account may not see, “you don't have access to this”
+with **back**. At the foot stand the title and its year, an episode's code
+before the year, and the keys that move on, only those that lead somewhere.
+
 ## 10.6 What zap plays
 
 ### 10.6.1 The titles
@@ -602,7 +611,7 @@ shows it on a TV.
 | A card starting | The title's backdrop in the clip's place, as its light, without a word (section 10.7) |
 | The titles couldn't load | Figure 10.10, with the sentence for the cause |
 | Nothing to zap | Figure 10.11 |
-| A title that can't be played | On a computer and a phone, the card keeps its backdrop and the next swipe moves on; on a TV, zap skips it (section 10.5) |
+| A title that can't be played | On a computer and a phone, the card keeps its backdrop and the next swipe moves on; on a TV, zap skips it, and where it stays, says why (section 10.5) |
 | A title too short for a scene | Left out (section 10.6.2) |
 | Every title has had its card | No next card; the last one stays (section 10.6.1) |
 | The browser blocked the sound | **unmute** in the middle of the card (section 10.3) |
@@ -620,4 +629,5 @@ shows it on a TV.
 | The TV's Watchlist chip | add to Watchlist · in your Watchlist |
 | The TV's keys, each key in its key cap | OK watch from here · down or CH+ next · CH− previous · up info · left mute, while muted unmute · right Watchlist |
 | The titles couldn't load | couldn't load the movies and shows · Can't reach the server. · try again |
+| A title that can't be played, where a TV's zap stays | couldn't play this title · the sentence for the cause · try again · this title isn't in the library anymore · you don't have access to this · back · down or CH+ next · CH− previous |
 | Nothing to zap | nothing to zap yet · Zap plays the movies and shows you haven't watched yet. |
