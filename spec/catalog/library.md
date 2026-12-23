@@ -529,6 +529,12 @@ scanning, so the console's form shows them:
   is scanned in full, as a new folder may be among what was lost. So it is
   after a scan of reported paths failed, and after its folders or their disks
   became others: nothing says what happened before the new watch began.
+- After lost reports, and after such a failed scan, the folders are watched
+  anew a minute later, and twice as long each time it happens again, at most as
+  long as a library that cannot be watched rests between two full scans: a new
+  watch reads the name of every folder. An hour without a loss after that wait
+  makes it a minute again. Meanwhile the library says `watching: unavailable`
+  with the reason, and is scanned at intervals as below.
 - The full scan after a watch began, that at the start of the service too,
   comes no sooner than 10 minutes after the library's last full scan ended, and
   an hour after one that failed, so that a service that starts again and again
@@ -1189,7 +1195,7 @@ chapter adds, as the server answers them, and of the commands.
 | a library | not scanned yet | no scan of it has ended | no last scan |
 | a library | being scanned | a scan of it runs | the scan that runs; a scan asked for answers it |
 | a library | watched | its mode is `watch` and every folder can be watched | `watching` |
-| a library | not watched | its mode is `watch` and a folder cannot be watched | `watching: unavailable` and the reason; it is scanned at intervals |
+| a library | not watched | its mode is `watch` and a folder cannot be watched, or reports were lost a moment ago | `watching: unavailable` and the reason; it is scanned at intervals |
 | a library | not watched, by its mode | its mode is `schedule` or `manual` | `watching: off` |
 | a folder | reachable | the last scan walked it | |
 | a folder | unavailable | the last scan could not reach it, or its volume is not mounted | since when, and why; nothing in it is marked gone |
@@ -1298,6 +1304,7 @@ inside one is filled in.
 |---|---|
 | the file system does not report changes | “The storage of media:/films doesn't report changes. The library is scanned at intervals instead.”, with the folder as the library's page writes it, or “the default folder” |
 | the limit of watches is reached | “The system can't watch this many folders. The library is scanned at intervals instead.” |
+| reports were lost, until the folders are watched anew | “Reports of changes were lost. The library is scanned at intervals instead.” |
 | a folder is not there, or its volume is not mounted | “A folder can't be reached. The library is scanned at intervals instead.” |
 
 ### Why a folder is unavailable
