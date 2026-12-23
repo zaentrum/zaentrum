@@ -782,7 +782,9 @@ and everyone sees it; it is not a person's list.
 | made by | `catalog` or `hand` |
 | titles | up to 500 movies and series, in an order. An episode is not put into a collection |
 
-A title may be in several collections.
+A title may be in several collections. A title that is deleted leaves them,
+and so does one that is given another type than movie or series; the
+collections stay.
 
 ### The collections the catalog makes
 
@@ -806,9 +808,14 @@ A title may be in several collections.
   change of it**: its name, its description, its titles or their order. From
   then on enrichment leaves it as it is and adds no film to it, and makes no
   second collection for the same series of films.
+- A change that changes nothing is no change: a collection the catalog made
+  stays made by `catalog`, and its date stays.
 - **An admin can hand such a collection back** (`releaseCollection`): it is
   made by `catalog` again, and enrichment sets its name, its description and
-  its films anew.
+  its films anew. Until L.C13 is built no collection has a series of films,
+  and the call is refused with `COLLECTION_NO_SERIES`.
+- When an admin deletes a collection that has a series of films, the catalog
+  keeps the id of that series, when and by whom.
 - A picture chosen or uploaded by hand is kept by hand like a title's
   ([the catalog console](./console.md), section Pictures); it does not make
   the collection one made by hand.
@@ -971,6 +978,8 @@ proposal.
 | `com_nalet_katalog_sidecarfiles` | a file beside a title: `item_id`, its role (`details`, `poster`, `backdrop`, `logo`), `path`, its size and last modification, whether it could be read, and what it gave |
 | `com_nalet_katalog_collections` | a collection: `id`, `name`, `description`, `madeby`, the id of its series of films, who made and changed it and when |
 | `com_nalet_katalog_collectionitems` | a title of a collection: `collection_id`, `item_id`, `position` |
+| `com_nalet_katalog_collectionartwork` | a picture of a collection: `collection_id`, `kind` (`poster`, `backdrop`), `contenttype`, `bytes`, `url` it came from, `fetchedat` |
+| `com_nalet_katalog_collectionsdeleted` | a series of films whose collection an admin deleted: `filmseries`, `deletedat`, `deletedby` |
 | `com_nalet_katalog_itemexternalids` | as today, with one more source: `tmdb-collection`, a film's series of films |
 
 katalog-api reads the new tables; where an install gives it a database role of
@@ -1053,17 +1062,30 @@ of titles, take `missing`, true for the titles whose file is gone.
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
-| `collections` | optional `search`, words in a name; `by`: `catalog`, `hand`; `sort`: `name`, `titles`, `changed`; `descending`; `first`, `after` | a page of collections, by name when no sort is given: id, name, description, made by, the number of its titles, when it last changed | |
+| `collections` | optional `search`, words in a name; `by`: `catalog`, `hand`; `sort`: `name`, `titles`, `changed`; `descending`; `first`, `after` | a page of collections, by name when no sort is given: id, name, description, made by, the number of its titles, when it last changed | `BAD_CURSOR` |
 | `collection` | `id` | the collection with its titles in order, or none | |
-| `createCollection` | `name`; optional `description` | the collection, made by `hand` | `COLLECTION_NAME`, `COLLECTION_NAME_TAKEN` |
-| `updateCollection` | `id`, and `name` or `description` | the collection | `NOT_FOUND`, `COLLECTION_NAME`, `COLLECTION_NAME_TAKEN`, `COLLECTION_DESCRIPTION` |
-| `addToCollection` | `id`, `itemIds` | the collection, the titles at the end of its order; one that is in it already stays where it is | `NOT_FOUND`, `COLLECTION_TITLE_KIND`, `COLLECTION_LIMIT` |
-| `removeFromCollection` | `id`, `itemId` | the collection | `NOT_FOUND` |
-| `moveInCollection` | `id`, `itemId`, `position`, 1 for the first | the collection, the title at that place | `NOT_FOUND` |
-| `releaseCollection` | `id` | the collection, made by `catalog` again | `NOT_FOUND`, `COLLECTION_NO_SERIES` |
-| `deleteCollection` | `id` | true; its titles stay | `NOT_FOUND` |
-| `Item.collections` | | the collections a title is in | |
-| `GET /api/artwork/collection/{collectionId}/{kind}` | `kind`: `poster` or `backdrop`; a bearer or a stream token, as a title's artwork | the picture, cached as a title's is; 404 without one | |
+| `createCollection` | `name`; optional `description` | the collection, made by `hand` | `COLLECTION_NAME`, `COLLECTION_NAME_TAKEN`, `COLLECTION_DESCRIPTION`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `updateCollection` | `id`, and `name` or `description`, an empty one for none; optional `fingerprint` | the collection | `NOT_FOUND`, `COLLECTION_CHANGED`, `COLLECTION_NAME`, `COLLECTION_NAME_TAKEN`, `COLLECTION_DESCRIPTION`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `addToCollection` | `id`, `itemIds`; optional `fingerprint` | the collection, the titles at the end of its order, one that is in it already staying where it is; as `added`, how many it added | `NOT_FOUND`, `COLLECTION_CHANGED`, `COLLECTION_TITLE_KIND`, `COLLECTION_LIMIT`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `removeFromCollection` | `id`, `itemId`; optional `fingerprint` | the collection | `NOT_FOUND`, also for a title that is not in it, `COLLECTION_CHANGED`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `moveInCollection` | `id`, `itemId`, `position`, 1 for the first; optional `fingerprint` | the collection, the title at that place; a place past an end is that end | `NOT_FOUND`, also for a title that is not in it, `COLLECTION_CHANGED`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `releaseCollection` | `id`; optional `fingerprint` | the collection, made by `catalog` again | `NOT_FOUND`, `COLLECTION_CHANGED`, `COLLECTION_NO_SERIES`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `deleteCollection` | `id`; optional `fingerprint` | true; its titles stay | `NOT_FOUND`, `COLLECTION_CHANGED`, `UNAVAILABLE`, `CATALOG_BUSY` |
+| `Item.collections` | | the collections a title is in, by name | |
+| `GET /api/artwork/collection/{collectionId}/{kind}` | `kind`: `poster` or `backdrop`; a bearer or a stream token, as a title's artwork | the picture, cached as a title's is; 404 without one, and to a person who may see fewer than two of the collection's titles. An admin without a rating cap or a library limit is given it whatever the collection holds | |
+
+A collection also answers `fingerprint`, another once its name, its
+description, who made it, or its titles or their order change, and
+`unchangedSince`, whether it still has the one given. The number of titles an
+answer gives, the titles in their order and the fingerprint are of one read of
+the collection; a title that is deleted from the catalog while the answer is
+made can be missing from the list. A change that is given a `fingerprint` is
+made only while it still fits: else it is refused with
+`COLLECTION_CHANGED`, and nothing changes. On a catalog whose database does not
+have the changes collections need yet, `collections` answers none and every
+change is refused with `UNAVAILABLE`. `CATALOG_BUSY` says that other changes
+held the collection or its titles three times in a row; nothing is changed, and
+the call can be made again.
 
 A collection's pictures are chosen, uploaded and given back as a title's are
 ([the catalog console](./console.md), section Pictures).
@@ -1174,7 +1196,7 @@ other choice last.
 | L.C10 | Pictures read from beside a title | Server | a title's poster and backdrop come from enrichment, or from a frame of the video; the catalog keeps no logo | katalog-manager takes a movie's and a show's poster and backdrop from the picture files the section Details beside the files names, a JPEG or a PNG of at most 25 MiB. The file's picture is the title's unless one is kept by hand, and enrichment and the pipeline's frame leave it; it has the source `FILES` among the title's choices. A file named `logo` is kept as a third kind, `logo`, read at the artwork route like the others; no app and no console view shows it | approved |
 | L.C11 | An id in a details file settles the match | Server | enrichment searches the reference database by the title's cleaned name and year, unless the title already has its id | a `tmdb`, `imdb` or `tvdb` id a details file gives becomes the title's id. Enrichment takes the `tmdb` id as the match, or asks the reference database which title has the `imdb` or `tvdb` id, and never searches by name for such a title. Where the reference database knows none, the title keeps the file's details and counts as not found. An id that differs from the title's match replaces it and the title is matched again, unless an admin matched it by hand (section Details beside the files, Ids) | approved |
 | L.C12 | Collections kept by the catalog | Server | the catalog keeps no collection | katalog-manager keeps collections (sections Collections and What the catalog keeps): a name, a description, a poster and a backdrop, who made it, and up to 500 movies and series in an order. It offers admins `collections`, `collection`, `createCollection`, `updateCollection`, `addToCollection`, `removeFromCollection`, `moveInCollection`, `releaseCollection`, `deleteCollection` and `Item.collections`, and serves a collection's pictures at `/api/artwork/collection/{collectionId}/{kind}` | built |
-| L.C13 | Collections made from enrichment | Server | enrichment reads a film's details from the reference database and takes nothing from them about the series of films it belongs to | enrichment keeps the id of a film's series of films with the film's ids, as `tmdb-collection`. When two or more films of the catalog share one, katalog-manager makes the collection, made by `catalog`, with the name, the description and the pictures the reference database gives the series, its films in the order of their release. It adds a film that joins later and deletes the collection when fewer than two of its films are left. One an admin changed is made by `hand` from then on, is never changed by enrichment, and gets no twin (section Collections) | approved |
+| L.C13 | Collections made from enrichment | Server | enrichment reads a film's details from the reference database and takes nothing from them about the series of films it belongs to | enrichment keeps the id of a film's series of films with the film's ids, as `tmdb-collection`. When two or more films of the catalog share one, katalog-manager makes the collection, made by `catalog`, with the name, the description and the pictures the reference database gives the series, its films in the order of their release. It adds a film that joins later and deletes the collection when fewer than two of its films are left. One an admin changed is made by `hand` from then on, is never changed by enrichment, and gets no twin (section Collections). One an admin deleted does not come back: the catalog keeps the id of its series of films and makes no collection for it again. It fills the `collection` field of a title's record | approved |
 | L.C14 | Collections on the read side | Server | katalog-api has no route for a collection, and a title says nothing of one | katalog-api serves `GET /api/v1/collections` and `GET /api/v1/collections/{id}`, and with `include=collections` a title's `collections`, as the section What the server offers sets them out. A person is given a collection only when they may see two or more of its titles; its count and its titles are those they may see | approved |
 | L.C15 | Collections for the apps | Server | chino-api has no route for a collection | chino-api serves `GET /api/v1/collections`, `GET /api/v1/collections/{id}`, and a collection's `poster` and `backdrop` beside a title's artwork routes; a title's detail carries its `collections` (section What the server offers, The read side) | approved |
 | L.C16 | The media tool in the catalog's image | Images | katalog-manager's image holds its one program, on a base without a media tool | katalog-manager's image carries `ffmpeg`, the release the transcoder's and chino-stream's images pin. The service starts without it, and then refuses an export from a package with `EXPORT_UNAVAILABLE` | approved |
@@ -1218,7 +1240,7 @@ chapter adds, as the server answers them, and of the commands.
 | made by the catalog | two or more films of one series of films are in the catalog | enrichment keeps its name, description, pictures and films |
 | made by hand | an admin made it, or changed one the catalog made | enrichment leaves it |
 | not given to a person | they may see fewer than two of its titles | the read side leaves it out, and answers 404 for its id |
-| gone | made by the catalog, and fewer than two of its films are left; or an admin deleted it | its titles stay |
+| gone | made by the catalog, and fewer than two of its films are left; or an admin deleted it | its titles stay; one of a series of films that an admin deleted is not made again |
 
 ### An export
 
@@ -1332,7 +1354,7 @@ inside one is filled in.
 | `TITLES_CHANGED` | “These titles were moved meanwhile. Nothing was changed now. Look at them again.” |
 | `TITLE_NOT_MOVABLE` | “An episode moves with its series. Move the series.” |
 | `TOO_MANY` | “Move 500 titles at most at a time.” |
-| `UNAVAILABLE` | “The catalog's libraries can't be changed until its database is updated.” |
+| `UNAVAILABLE` | “The catalog's libraries can't be changed until its database is updated.” · of a collection: “The catalog's collections can't be changed until its database is updated.” |
 | `CATALOG_BUSY` | “The catalog is busy. Nothing was changed. Try again.” |
 | `SCAN_INTERVAL` | “Use an interval from 1 minute to 7 days.” |
 | `VOLUME_UNKNOWN` | “No volume with this name is mounted.” |
@@ -1351,6 +1373,7 @@ inside one is filled in.
 | `COLLECTION_TITLE_KIND` | “A collection holds movies and shows, not single episodes.” |
 | `COLLECTION_LIMIT` | “A collection holds 500 titles at most.” |
 | `COLLECTION_NO_SERIES` | “Only a collection the catalog made from a series of films can be handed back.” |
+| `COLLECTION_CHANGED` | “This collection was changed meanwhile. Nothing was changed now. Look at it again.” |
 | `EXPORT_NOT_ONE_FILE` | “A show is not one file. Export its episodes one by one.”, until L.C18 is built |
 | `EXPORT_NO_EPISODE` | from its packages: “No episode of this show has a whole package yet. Take their originals instead.” · from its originals: “No episode of this show still has its original. Take the files made from their packages.” |
 | `EXPORT_NO_PACKAGE` | “This title has no package yet. Take its original instead.” |
