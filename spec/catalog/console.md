@@ -835,7 +835,34 @@ scan does and keeps is in [the library](./library.md).
 one library it scans that library; with several it opens a menu of “every
 library” and each library by name. The toast says “Scan started”, or “3 scans
 started”. A library that is being scanned is not scanned twice: its running
-scan is the answer.
+scan is the answer. Where the libraries can't be had, it starts a scan of
+everything.
+
+The view reads again when the catalog's stream says something changed, when
+the window comes back to the front, and every 10 seconds while a scan it shows
+is running, as a scan that finds nothing new says nothing on the stream.
+
+Where the view differs from the above:
+
+- “when” is not a link until a scan has its page (K.C22), and “library” not
+  until a library has one (K.C20).
+- A scan that took in only the files that had changed says “the changed files”
+  under what started it.
+- For the library the filter names, or the only one, the view says above the
+  table when it is scanned by itself (“scans”: “when files change”, “every 6
+  hours” or “only by hand”), when next (“next scan”, the date cell) and whether
+  its folders are watched (“watching”: “on”, or “unavailable”, warning, with
+  katalog-manager's line under it). A fact katalog-manager doesn't say is left
+  out.
+- A column that moves under “when” loses its header. So while one that sorts
+  has moved, a select **sort** stands beside **scan now**. In a table under
+  272 px (17 times the text size) “library” and “state” move under “when” too.
+- With no scan yet, the empty state is “no scans yet” with **scan now**, without
+  a sentence.
+- Against a katalog-manager without the list of scans, or a catalog whose
+  database is older than that list, the view lists the newest 200 scans with
+  “when”, “state”, “files”, “inserted” and “updated”, without filters or a sort,
+  and **scan now** scans everything.
 
 ### A scan's page
 
@@ -1383,7 +1410,7 @@ that is the owner's, or takes away something the console has today.
 | K.C18 | extras | Catalog console | trailers lists links to online videos; a title's extras have no screen | Recommended: the tab extras of the section extras: the extras with kind, language, season, length and state; add extra with a file chosen on the storage the platform mounts, package again, package all again and remove; the other choice is an upload from the admin's computer, which needs a route that takes files of several gigabytes | approved |
 | K.C19 | collections | Catalog console | none | the view collections and a collection's page of the section Collections: the table with name, titles, made by and changed; new collection; on the page edit, delete, artwork, the titles in order with move up, move down and remove, and add titles; a collection the catalog made says what a change does to it, and one made by hand can be handed back; what katalog-manager offers for collections is [the library](./library.md)'s | approved |
 | K.C20 | libraries | Catalog console | none; the catalog scans one folder, the `media` folder of the platform's media volume | the view libraries and a library's page of the section Libraries: the table with name, kind, folders, titles, files gone, audience, scans and last scan; add library; on the page scan now, who sees it, read from portal-api's list of people, the fields name and scans, the folders with add folder and remove, the folder chooser of the mounted volumes one level at a time, which says why a folder can't be taken, the last scans, and delete with the titles moved; move on a title's tab details; what katalog-manager offers for libraries and their folders is [the library](./library.md)'s | approved |
-| K.C21 | scans: every scan, by library | Catalog console | scan: trigger scan, and the last 25 scans with source, status, started, files, inserted and updated; a scan's error is not shown | the view scans of the section Scans: when, library, started by, state, added, changed, gone, passed over and took; the filters library, started by, state and changes; 50 rows at a time; scan now for one library or every library; the scans are [the library](./library.md)'s | approved |
+| K.C21 | scans: every scan, by library | Catalog console | scan: trigger scan, and the last 25 scans with source, status, started, files, inserted and updated; a scan's error is not shown | the view scans of the section Scans: when, library, started by, state, added, changed, gone, passed over and took; the filters library, started by, state and changes; 50 rows at a time; scan now for one library or every library; the scans are [the library](./library.md)'s | built |
 | K.C22 | A scan's page | Catalog console | none; what a scan passed over is in the API alone | the page of the section A scan's page: the scan's files with what happened to each and the scan's own sentence for it; the tabs everything, added, changed, gone and passed over with their counts; the search; download CSV; a banner for files the scan did not list; open title, match by hand and describe by hand in a row's menu; the files are [the library](./library.md)'s | approved |
 | K.C23 | The catalog's settings, named | Server | `settings` lists the rows someone created; `createSetting` takes any key and any value; nothing says which settings there are, what they take or their defaults | katalog-manager answers `knownSettings`, and takes `setSetting` and `resetSetting`, as the section Settings, named sets them out: the 43 settings with group, kind, limits, default and the value stored; a value outside the limits and an unknown key refused | approved |
 | K.C24 | settings: one form | Catalog console, Docs | the four keys, then a table of the rows that exist, with new setting: a key typed by hand, a value, a type and a description; a setting nobody created is not shown | Recommended: the page of the section Settings: the keys as today; one form with a card for each group, each setting with its name, its sentence, its control, its default and reset; one save changes; the rows the catalog doesn't know listed with remove; no key is typed and none is made, where today any key can be; [extras](../../docs/extending/extras.md) then says to tick Extras from the folders; the other choice keeps the table of rows beside the form | approved |
@@ -1496,6 +1523,9 @@ built keeps its words.
 | libraries, the mistakes | the server's sentences for a name and an interval ([the library](./library.md), section Words): “Give the library a name of 1 to 60 characters.” · “A library with this name already exists. Choose another name.” · “Use an interval from 1 minute to 7 days.” |
 | libraries, nothing yet | “no libraries yet” · “A library is a set of folders that hold movies or shows. Add one to take its files in.” · “add library” |
 | scans, the view | “scans” · the filters “library” · “started by” · “all” · “an admin” · “the schedule” · “a file change” · “state” · “running” · “done” · “failed” · “changes” · “with changes” · the columns “when” · “library” · “started by” · “state” · “added” · “changed” · “gone” · “passed over” · “took” · what started a scan, in the server's words · “42 s” · “3 min” · “scan now” · “every library” · “Scan started” · “3 scans started” · “Couldn't start the scan.” |
+| scans, a library by itself | “scans” · “next scan” · “watching” · “on” · “unavailable” · “when files change” · “every hour” · “every 6 hours” · “every 2 days” · “only by hand” · under what started a scan, “the changed files” |
+| scans, the toolbar on a narrow screen | “sort” · “when” · “added” · “changed” · “gone” · “passed over” · “took” |
+| scans, against a katalog-manager without them | “when” · “state” · “files” · “inserted” · “updated” · “newest 200” |
 | scans, nothing yet | “no scans yet” · “A scan reads a library's folders for new, changed and missing files.” · “scan now” |
 | A scan's page | “scan of Movies” · “12 Nov 2026, 14:00 · started by the schedule · a full scan · took 42 s” · “started by Alex Urban” · “started by a file change” · “a full scan” · “the changed files” · “Scanning…” · “This scan found 12,400 more files than it lists.” · the tabs “everything” · “added” · “changed” · “gone” · “passed over” · “search files” · the columns “file” · “what happened” · “title” · “match” · the sentence under what happened, in the server's words · “open title” · “match by hand” · “describe by hand” |
 | A scan's page, nothing to list | “nothing changed” · “This scan found every file as the last scan left it.” · on a tab: “nothing added” · “nothing changed” · “nothing gone” · “nothing passed over” |

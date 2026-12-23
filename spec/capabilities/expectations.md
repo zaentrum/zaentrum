@@ -87,8 +87,8 @@ For the goal [Keep the library](../goals/README.md#keep-the-library).
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
 | Use the folders that already hold the library | partly | build; later: `configure-storage` | [`add-library-folder`](./catalog.md#the-catalog) no, [`configure-storage`](./platform.md#installing-and-configuring) partial, [`scan-library`](./catalog.md#the-catalog) partial | Files stay where they are unless an admin moves the platform to the library layout |
-| Keep several libraries, each with its folders and its audience | not there | build | [`keep-several-libraries`](./catalog.md#the-catalog) no | — |
-| New files appear by themselves | partly | build | [`scan-by-itself`](./catalog.md#the-catalog) no, [`scan-library`](./catalog.md#the-catalog) partial | — |
+| Keep several libraries, each with its folders and its audience | partly | build | [`keep-several-libraries`](./catalog.md#the-catalog) partial | — |
+| New files appear by themselves | partly | build | [`scan-by-itself`](./catalog.md#the-catalog) partial, [`scan-library`](./catalog.md#the-catalog) partial | — |
 | Titles get their details with no account elsewhere | partly | build; later: `enrich-without-own-key` | [`enrich-without-own-key`](./catalog.md#the-catalog) no, [`enrich-titles`](./catalog.md#the-catalog) partial, [`set-metadata-key`](./catalog.md#the-catalog) built | — |
 | Details and artwork kept beside the files are used | not there | build | [`read-local-metadata`](./catalog.md#the-catalog) no | — |
 | Correct a title's match, details and artwork by hand | partly | build | [`match-title`](./catalog.md#the-catalog) partial, [`edit-title`](./catalog.md#the-catalog) partial, [`choose-artwork`](./catalog.md#the-catalog) no | — |
