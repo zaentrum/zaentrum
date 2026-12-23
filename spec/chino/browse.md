@@ -397,6 +397,15 @@ blue, and clear all leaves it as it is.
 | newest added | The titles added to the library last come first |
 | rating | The highest rated first |
 | year (newest) | The latest year first |
+| most watched by me | By this account's viewings, the most first |
+| most watched here | By the viewings of all accounts, the most first |
+
+In the two sorts by viewings a movie ranks by its number of viewings, a show by
+its episodes' viewings divided by its number of episodes, the specials left out
+of both. Titles never watched follow at the end, and ties go by title. While
+either is chosen, each card also shows the number it is ranked by, “1 time”,
+“3 times”, “0 times”, a show's to one decimal, “1.5 times”. Samsung TV has
+neither.
 
 ### 5.7.3 Where the view starts
 
@@ -538,7 +547,7 @@ the tabs are [chapter 2](./frame.md)'s.
 | 5.C20 | The count in the filter bar | Web, Phone app, Android TV, Samsung TV | Web, Phone app: “26 movies in all.” under the grid, once all of it is in. Android TV: “You've reached the end — 10 movies.”, “1 movies” for one. Samsung TV: “You’ve reached the end — 10 movies.” | the filter bar's count, in the design system's words: “10” while nothing filters, “9 of 10” while the filters leave nine, from the first page on, with the totals the server gives with it; no line under the last card (figure 5.6, part 4; section 5.8) | approved |
 | 5.C21 | Collections, from movies | Web, Phone app, Android TV, Samsung TV | no app shows a collection: movies holds the grid of every movie and its filters alone, and the server hands the apps none | Recommended: section 5.8.1: **collections**, the design system's standard button at the end of the movies heading's line, there while the server gives the account at least one collection; it opens **collections**, a screen of its own with the back arrow, “12 collections” under its heading and the collections as cards in the grid of movies, by name, each with its poster, its name and “5 titles”, without status marks and without a menu; a card opens the collection (5.C22); the other choice is a choice inside the movies filter bar, which a phone folds away behind **filters** | approved |
 | 5.C22 | A collection's page | Web, Phone app, Android TV, Samsung TV | there is no such page | section 5.8.2: the back arrow, the collection's name as the heading, “5 titles” under it, then its description, cut after six lines with **read more** as a person's biography is (section 7.6.3), then its titles, movies and shows, in the collection's own order in the grid of movies, with their status marks and menus, without filters and without a sort; loading, couldn't load and removed as the table of section 5.10 has them | approved |
-| 5.C23 | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | the sorts are title, newest added, rating and year (newest) (section 5.7.2); no view can be ordered by how often a title was watched, and no card says it. Samsung TV is left out of this row | Recommended: two more choices at the end of **sort** (section 5.7.2, figure 5.6, part 3), in movies and in shows: **most watched by me**, by this account's viewings, and **most watched here**, by those of all accounts. A movie ranks by its number of viewings, a show by its episodes' viewings divided by its number of episodes, the specials left out of both; the most comes first, titles never watched follow at the end, and ties go by title. While either sort is chosen, each card (section 5.8) also shows the number it is ranked by, “1 time”, “3 times”, “0 times”, for a show the same average to one decimal, “1.5 times”, so number and order agree; under **most watched here** it is the total of all accounts. No name and no date of another account is shown, and no number of accounts is needed before a number shows. Only titles the viewer may see are listed and, in a show, only such episodes counted. The server orders and counts; no app does. The other choice for a show's number: its episodes' viewings, not divided | approved |
+| 5.C23 | The sorts most watched by me and most watched here | Web, Phone app, Android TV, the server | the sorts are title, newest added, rating and year (newest) (section 5.7.2); no view can be ordered by how often a title was watched, and no card says it. Samsung TV is left out of this row | Recommended: two more choices at the end of **sort** (section 5.7.2, figure 5.6, part 3), in movies and in shows: **most watched by me**, by this account's viewings, and **most watched here**, by those of all accounts. A movie ranks by its number of viewings, a show by its episodes' viewings divided by its number of episodes, the specials left out of both; the most comes first, titles never watched follow at the end, and ties go by title. While either sort is chosen, each card (section 5.8) also shows the number it is ranked by, “1 time”, “3 times”, “0 times”, for a show the same average to one decimal, “1.5 times”, so number and order agree; under **most watched here** it is the total of all accounts. No name and no date of another account is shown, and no number of accounts is needed before a number shows. Only titles the viewer may see are listed and, in a show, only such episodes counted. The server orders and counts; no app does. The other choice for a show's number: its episodes' viewings, not divided | built |
 
 ## 5.10 States
 
@@ -618,10 +627,11 @@ Figure 5.14: Movies when they couldn't load, on a phone.
 | The filters | genres · any · 2 chosen · clear genres · decade · all · clear all |
 | The genres | the view's own, lowercase, each with its number: drama · science fiction · sci-fi & fantasy |
 | The decades | 2020s · 2010s · 2000s · 1990s · 1980s · before 1980 |
-| The sort | sort · title · newest added · rating · year (newest) |
+| The sort | sort · title · newest added · rating · year (newest) · most watched by me · most watched here |
 | The count | 10 · 9 of 10 · 1 of 2 · 0 of 10 |
 | The filters on a narrow bar | filters · filters · 1 |
 | A card | the name, the year: 2012, and the menu button |
+| A card under a sort by viewings | 1 time · 3 times · 0 times · 1.5 times |
 | A card's menu button, for screen readers | actions for Sintel, after the card's title |
 | A card's menu | play · resume · mark as watched · mark as unwatched |
 | No match | no matches · Nothing fits these filters. · clear filters |
