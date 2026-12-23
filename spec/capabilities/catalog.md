@@ -42,7 +42,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | List the titles enrichment could not match, and describe one by hand | admin | — | partial | partial | [catalog console](../catalog/console.md) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
-- Scan the library for new, moved and missing files: Never on a schedule: a scan runs when started. The console lists the last 25 scans, not the files a scan passed over
+- Scan the library for new, moved and missing files: The console starts a scan of every library and lists the last 25, not the files passed over; the CLI lists scans and their files
 - Hand a file on disk to the catalog as a title, by its outside identity: In-cluster only; idempotent on the path. A title the library holds already is refused (409), never relinked
 - Add a trailer or other extra to a title, remove one, or package them again: API only: the console's trailers tab lists a title's links, not its extras. Addons and Jobs take one in with POST /api/extras
 - Set the metadata key the catalog looks titles up with: A TMDB key, write-only, checked with TMDB first: a refused one is not stored. Cleared, the env default (katalog-tmdb Secret) holds
@@ -58,7 +58,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Read a title's original or its subtitles straight from the catalog: Kept from an earlier service; nothing calls it: chino-stream serves playback and subtitles
 - Add a folder that already holds films or shows to the library, from the console: API only: the catalog takes in further folders, on the media volume or a further one; no page or command adds one
 - Keep several libraries, each with its own folders, kind and audience: API only: no page or command makes, changes or deletes a library
-- Take in new files by themselves, on a schedule or as they arrive: a scan is started by an admin or the CLI; an addon hands its files over itself
+- Take in new files by themselves, on a schedule or as they arrive: on arrival, at intervals and nightly; an existing catalog's libraries are manual at first; no page shows or sets this
 - Read a title's details and artwork from the files kept beside it: subtitle files beside a video are taken in; files of details and artwork are not read
 - Fill titles' details without a key of the admin's own: the published images carry no key; a file scanned without one is listed by its file name
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
