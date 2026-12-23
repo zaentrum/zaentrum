@@ -609,7 +609,7 @@ Three settings apply to every library. Set one in catalog admin, **settings**, *
 |---|---|---|
 | `scan.settle` | `60s` | How long a file has to be unchanged before it is taken in; `0` to `1h` |
 | `scan.nightly` | `03:00` | When a library that watches its folders is scanned in full each night, in UTC |
-| `scan.sidecars` | `on` | Whether a scan reads the details files beside titles; `on` or `off` |
+| `scan.sidecars` | `on`; `off` where you had titles before the update | Whether a scan reads the details files beside titles; `on` or `off` |
 
 ### Files beside a title
 
@@ -617,11 +617,25 @@ Three settings apply to every library. Set one in catalog admin, **settings**, *
 |---|---|
 | Subtitles (`.srt`, `.vtt`, `.ass`, `.ssa`) named as the video, with a language before the extension or without | ✅ |
 | [Trailers and other extras](./extending/extras.md#the-scanners-convention) | with the setting `extras.scan` on; off by default |
-| Details (`.nfo`) | ✅ unless `scan.sidecars` is `off` |
+| Details (`.nfo`) | with `scan.sidecars` `on`; off where you had titles before the update |
 | Pictures | ❌ |
 
 A details file is the small XML file of the common sidecar format. A scan reads it and writes
 nothing into a library's folder.
+
+**Where you had titles before the update, details files are not read** until you switch them on,
+so that the update changes none of your titles. To switch them on, set `scan.sidecars` to `on`
+in catalog admin, **settings**: the setting is in the list, with `off`. A new installation
+reads them from the start.
+
+Before you switch them on:
+
+- A file's values replace what enrichment had written, in every title that is not locked.
+- What you edited before the update is kept **only by a lock**: lock those titles first. From the
+  update on, a title, sort title, year, description, rating or genres you change are kept
+  without one.
+- A library you scan by hand changes at its next scan. One that watches its folders is scanned
+  in full once a night.
 
 | Title | Details file |
 |---|---|
@@ -633,19 +647,26 @@ nothing into a library's folder.
 - **Format:** XML of at most 1 MiB whose first element is `<movie>`, `<tvshow>` or
   `<episodedetails>`, as the title's type. Anything after that element is ignored.
 - **Read:** title, year (`<year>`, else the year of `<premiered>`, for an episode of `<aired>`),
-  plot, up to 20 genres and the rating. A value that is out of range is left out. No age rating,
-  cast, season or episode number, or picture address is read.
+  the plot's first 10,000 characters, up to 20 genres and the rating; a rating of 0 is none. A
+  value that is out of range is left out. No age rating, cast, season or episode number, or
+  picture address is read.
 - **Order:** a locked title and a field you set by hand come first, then the file, then what
   enrichment finds, then the file's name. Locking a title and unlocking it again gives your
   fields back to the files.
-- **Changes:** a file is read again when its size or modification time changes. When it goes, its
-  fields are enrichment's again. With a library that watches its folders, this happens as the
-  file arrives.
+- **Matching:** a file's title and year do not choose what enrichment matches. It searches by the
+  name the title had before the file, so a wrong file cannot give a title another one's age
+  rating. A show keeps the name it is found by, whatever its `tvshow.nfo` calls it.
+- **Changes:** a file is read again when its size or modification time changes. With a library
+  that watches its folders, this happens as the file arrives; any other changes at its next
+  scan. When a file goes, the title and year are what they were before it, and its other fields
+  are enrichment's again.
 - **A file that can't be read** is listed among the scan's files as `details-unreadable`, and the
-  title keeps what it had.
-- **The first scan after the update** reads the files that lie there already, and their values
-  replace what enrichment had written. To keep that from happening, set `scan.sidecars` to `off`
-  before the update.
+  title keeps what it had. Plain text under a `.nfo` name, or an empty file, is listed once for
+  each change of it.
+- **Switching it off again** does not bring every old value back. A title enrichment has matched
+  takes the match's values at its next refresh. A title it has not matched keeps the file's
+  description, rating and genres, and so does one whose file went. To change those, edit the
+  title.
 
 ## Bug reports from the apps (optional)
 

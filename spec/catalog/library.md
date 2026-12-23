@@ -508,7 +508,7 @@ scanning, so the console's form shows them:
 |---|---|---|---|---|---|
 | `scan.settle` | Wait before taking a file in | number and unit | a duration from 0 to 1 hour; 0 takes a file in at once | 60 seconds | A file is taken in once it has not changed for this long, so that a file still being copied is left alone. |
 | `scan.nightly` | Nightly scan | a time of day | a time such as 03:00, in the server's local time | 03:00 | When a library that is scanned as its files change is scanned in full each night. |
-| `scan.sidecars` | Details and pictures beside the files | checkbox | on, off; stored `on`, `off` | on | A scan reads a title's details file and the pictures that lie beside it. |
+| `scan.sidecars` | Details and pictures beside the files | checkbox | on, off; stored `on`, `off` | on; off in an install that held titles when it got the setting | A scan reads a title's details file and the pictures that lie beside it. |
 
 ### Watching
 
@@ -684,12 +684,22 @@ order. Names are compared whatever the case of their letters.
 - **An episode** takes its details file alone, named like its video. Its
   picture stays the one enrichment or the pipeline gives it.
 - **A picture** has to be a JPEG or a PNG by its content, of at most 25 MiB.
-- **A details file** is XML of at most 1 MiB. Its first element has to be
-  `<movie>` for a movie, `<tvshow>` for a show or `<episodedetails>` for an
-  episode; what follows that element is ignored.
+- **A details file** is XML of at most 1 MiB, well formed, with at most 64
+  levels of elements. Its first element has to be `<movie>` for a movie,
+  `<tvshow>` for a show or `<episodedetails>` for an episode; what follows that
+  element is ignored. It is read in UTF-8, UTF-16 or the encoding its first
+  line names, also where it is UTF-8 and names UTF-16. No entity beyond XML's
+  five is expanded, and none is fetched.
+- **A show that lies in several folders** takes each folder's `tvshow.nfo`;
+  of two that give the same field, the first by path wins.
+- **A link** is followed, as a video's is.
 
 A file that breaks these rules is passed over, with the reason
-`details-unreadable` or `picture-unreadable`, and gives nothing.
+`details-unreadable` or `picture-unreadable`. It gives nothing new: what a
+details file gave before it broke stays with the title. Plain text under a
+details file's name, as a release's note is, or an empty file, is listed once
+for each change of it; any other file that can't be read is listed at every
+scan.
 
 ### What a details file gives
 
@@ -698,9 +708,9 @@ A file that breaks these rules is passed over, with the reason
 | title | `<title>` | 1 to 255 characters |
 | original title | `<originaltitle>` | 1 to 255 characters |
 | year | `<year>`; else the first four digits of `<premiered>`, for an episode of `<aired>` | 1888 to 2100 |
-| description | `<plot>` | |
+| description | `<plot>` | its first 10,000 characters |
 | genres | each `<genre>` | up to 20, each 1 to 80 characters; they are the title's genres, in place of any others |
-| rating | `<rating>`, when it holds a number; else under `<ratings>` the `<rating>` marked `default="true"`, else the first, its `<value>` brought to a scale of 10 by its `max` | 0 to 10, one decimal |
+| rating | `<rating>`, when it holds a number; else under `<ratings>` the `<rating>` marked `default="true"`, else the first, its `<value>` brought to a scale of 10 by its `max` | 0 to 10, one decimal; 0 says nothing |
 | ids | each `<uniqueid>` whose `type` is `tmdb`, `imdb` or `tvdb`; else `<tmdbid>`, `<imdbid>`, `<tvdbid>`, and `<id>` when it holds `tt` and digits | digits; for `imdb`, `tt` and digits |
 
 A value that breaks its rule is left out; the others are taken. Nothing else
@@ -724,7 +734,13 @@ highest first:
 
 - **A source writes a field only when no higher source holds it.** A file
   never changes a field kept by hand; enrichment never changes a field a file
-  gave.
+  gave or one kept by hand. A locked title takes nothing from a file.
+- **A file's title chooses no match.** Enrichment searches by the name and
+  year the title had before a file wrote them, never by a title or year a
+  details file gave, so that a wrong file cannot give a title another one's
+  details or age rating. An id in a file is what settles a match (Ids).
+- **A file's title merges no shows.** A show is found again by the name the
+  scan made it under, whatever its `tvshow.nfo` calls it.
 - **The pictures follow the same order**: a picture chosen or uploaded by
   hand, then the file's, then enrichment's, then a frame of the video.
 - **The rating and the ids** have sources too. A rating is a file's or
@@ -738,14 +754,24 @@ highest first:
 
 - **At a scan**, for a new title before enrichment is asked, and for a known
   title when a file beside it appeared, changed or went. A file's size and its
-  last modification say whether it changed.
+  last modification say whether it changed; a changed details file is not
+  counted among the scan's changed files. A title an ingest makes takes its
+  file's values at the next scan.
 - **Only while the title's video lies in a library's folder.** With `v2` the
   video leaves the arrivals; from then on the title keeps what its files gave.
 - **When a file that gave something is gone** while the video is still there,
-  the fields it gave are enrichment's again: the catalog asks enrichment for
-  the title.
+  the title and year are at once what they were before the file wrote them, and
+  the other fields it gave are enrichment's again: the catalog asks enrichment
+  for the title after the scan. What enrichment has nothing for, as of a title
+  it did not match, keeps the file's description, rating and genres. A file
+  that went while its title was locked is taken back at the first scan after
+  the title is unlocked.
+- **`scan.sidecars`** is on in a new install. In one that holds titles when it
+  gets the setting it is off, so that an update changes nobody's titles, until
+  an admin turns it on.
 - **With `scan.sidecars` off** no file is read. A field a file gave keeps its
-  value, and enrichment may replace it at its next refresh of the title.
+  value, and enrichment may replace it at its next refresh of the title: a
+  matched title's genres by the match's.
 
 ### Ids
 
@@ -1192,7 +1218,7 @@ other choice last.
 | L.C6 | A scan of a library, and the files it lists | Server | `triggerScan` walks the one root; a scan job keeps its status, when it ran and three counts, and names up to 1000 disc images and unlinked episodes once it has ended; nothing says what started it; two scans can run side by side; with the layout `legacy` every known file's title is marked changed at every scan; a file that is gone is not noticed | the sections Scans and What the server offers: `scanLibrary` and `scanLibraries` scan libraries, one scan of a library at a time, and `triggerScan` scans every library. A file is taken in once it has not changed for `scan.settle`. A scan job says its library, its scope, what started it and who, and counts and lists, while it runs, each file it added, found changed, found gone or passed over, with the kind and the sentence of the section Words, up to 100,000. A title whose file is gone is marked `missingSince` and never removed; nothing is marked in a folder that cannot be reached; a file met as it was recorded writes nothing. `scans`, `scanFiles` and the CSV answer them; scans are kept 90 days | built |
 | L.C7 | Scans on a schedule | Server | a scan starts only when someone asks | Recommended: katalog-manager starts scans by itself, in one instance at a time: of a library with the scan mode `schedule`, `scanInterval` after its last full scan ended, and of one with `watch` every night at `scan.nightly`. A library made from an existing catalog starts with `manual`, any other with `watch`; on a new install, without a library, the catalog scans the default folder itself and makes the first libraries (sections Libraries and Scans). The other choice is `watch` for the libraries of an existing catalog too, which starts scanning an install that nobody asked to | built |
 | L.C8 | Scans as files arrive | Server | nothing watches a folder | with the scan mode `watch`, katalog-manager has the file system report what arrives, changes and goes under the library's folders, waits until a reported file has been quiet for `scan.settle`, and scans the reported paths together, with the scope `changes`. It scans the library in full once when the service starts, and when reports were lost. Where a folder cannot be watched, or the limit of watches is reached, the library says `watching: unavailable` with the reason and is scanned in full at intervals instead, 1 hour or ten times as long as its last full scan took (section Scans, Watching; ADR-0021, To prove first) | built |
-| L.C9 | Details read from the files beside a title | Server | the scanner takes in subtitle files beside a video and reads no other file; enrichment overwrites every field of a title that is not locked | Recommended: at a scan katalog-manager reads the details file of a movie, a show and an episode, as the section Details beside the files names them: title, original title, year, description, genres, rating and ids. A field a file gave has the source `FILES`; a file never changes a field kept by hand, and enrichment never changes a field a file gave. The catalog keeps what each file gave and lists the files in `Item.sidecarFiles`. `scan.sidecars` turns the reading off, and is on. No file beside a title is ever written, moved or deleted. It is built on the sources of a title's fields ([the catalog console](./console.md), change K.C6). The other choice is to start with `scan.sidecars` off on an install that exists, so that no title changes at the first scan until an admin turns it on | built |
+| L.C9 | Details read from the files beside a title | Server | built in part: a scan reads the details file of a movie, a show and an episode and gives the title its title, year, description, genres and rating, which enrichment leaves; `Item.sidecarFiles` lists the files and `scan.sidecars` turns the reading on and off. Missing: the sources of a title's fields ([the catalog console](./console.md), change K.C6), so no field answers the source `FILES`; the original title, kept with the file's record and not written to the title; the ids, kept the same way; and K.C6's own record of the fields kept by hand, in whose place the catalog notes the title, sort title, year, description, rating and genres an admin changes from this change on (an earlier edit is kept by a lock alone). Locking and unlocking a title gives its fields back; a value a file gave is not kept once the file has gone | Recommended: at a scan katalog-manager reads the details file of a movie, a show and an episode, as the section Details beside the files names them: title, original title, year, description, genres, rating and ids. A field a file gave has the source `FILES`; a file never changes a field kept by hand, and enrichment never changes a field a file gave. The catalog keeps what each file gave and lists the files in `Item.sidecarFiles`. `scan.sidecars` turns the reading off; it is on in a new install, and off in one that holds titles when it gets it, so that no title changes until an admin turns it on. No file beside a title is ever written, moved or deleted. It is built on the sources of a title's fields ([the catalog console](./console.md), change K.C6) | approved |
 | L.C10 | Pictures read from beside a title | Server | a title's poster and backdrop come from enrichment, or from a frame of the video; the catalog keeps no logo | katalog-manager takes a movie's and a show's poster and backdrop from the picture files the section Details beside the files names, a JPEG or a PNG of at most 25 MiB. The file's picture is the title's unless one is kept by hand, and enrichment and the pipeline's frame leave it; it has the source `FILES` among the title's choices. A file named `logo` is kept as a third kind, `logo`, read at the artwork route like the others; no app and no console view shows it | approved |
 | L.C11 | An id in a details file settles the match | Server | enrichment searches the reference database by the title's cleaned name and year, unless the title already has its id | a `tmdb`, `imdb` or `tvdb` id a details file gives becomes the title's id. Enrichment takes the `tmdb` id as the match, or asks the reference database which title has the `imdb` or `tvdb` id, and never searches by name for such a title. Where the reference database knows none, the title keeps the file's details and counts as not found. An id that differs from the title's match replaces it and the title is matched again, unless an admin matched it by hand (section Details beside the files, Ids) | approved |
 | L.C12 | Collections kept by the catalog | Server | the catalog keeps no collection | katalog-manager keeps collections (sections Collections and What the catalog keeps): a name, a description, a poster and a backdrop, who made it, and up to 500 movies and series in an order. It offers admins `collections`, `collection`, `createCollection`, `updateCollection`, `addToCollection`, `removeFromCollection`, `moveInCollection`, `releaseCollection`, `deleteCollection` and `Item.collections`, and serves a collection's pictures at `/api/artwork/collection/{collectionId}/{kind}` | built |
