@@ -59,7 +59,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Add a folder that already holds films or shows to the library, from the console: API only: the catalog takes in further folders, on the media volume or a further one; no page or command adds one
 - Keep several libraries, each with its own folders, kind and audience: The console lists the titles and the scans by library and scans one; no page or command makes, changes or deletes a library
 - Take in new files by themselves, on a schedule or as they arrive: on arrival, at intervals and nightly; an existing catalog's libraries are manual at first; the scans view shows it, no page sets it
-- Read a title's details and artwork from the files kept beside it: subtitle files beside a video are taken in; files of details and artwork are not read
+- Read a title's details and artwork from the files kept beside it: details files are read; files of artwork are not; no page shows the files
 - Fill titles' details without a key of the admin's own: the published images carry no key; a file scanned without one is listed by its file name
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one

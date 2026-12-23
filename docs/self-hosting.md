@@ -603,12 +603,13 @@ minutes. It counts from the end of a scan, and there is then no nightly scan. Lo
 scan takes with `zae catalog scans`; an interval ten times that long keeps the disks busy with
 scans less than a tenth of the time.
 
-Two settings apply to every library. Set one in catalog admin, **settings**, **new setting**:
+Three settings apply to every library. Set one in catalog admin, **settings**, **new setting**:
 
 | Key | Default | Meaning |
 |---|---|---|
 | `scan.settle` | `60s` | How long a file has to be unchanged before it is taken in; `0` to `1h` |
 | `scan.nightly` | `03:00` | When a library that watches its folders is scanned in full each night, in UTC |
+| `scan.sidecars` | `on` | Whether a scan reads the details files beside titles; `on` or `off` |
 
 ### Files beside a title
 
@@ -616,7 +617,35 @@ Two settings apply to every library. Set one in catalog admin, **settings**, **n
 |---|---|
 | Subtitles (`.srt`, `.vtt`, `.ass`, `.ssa`) named as the video, with a language before the extension or without | ✅ |
 | [Trailers and other extras](./extending/extras.md#the-scanners-convention) | with the setting `extras.scan` on; off by default |
-| Details (`.nfo`) and pictures | ❌ |
+| Details (`.nfo`) | ✅ unless `scan.sidecars` is `off` |
+| Pictures | ❌ |
+
+A details file is the small XML file of the common sidecar format. A scan reads it and writes
+nothing into a library's folder.
+
+| Title | Details file |
+|---|---|
+| Movie | `<video name>.nfo`, else `movie.nfo` where the folder holds no other title's video |
+| Show | `tvshow.nfo` in the folder that names the show |
+| Episode | `<video name>.nfo` |
+
+- **Names** are matched whatever their letters' case.
+- **Format:** XML of at most 1 MiB whose first element is `<movie>`, `<tvshow>` or
+  `<episodedetails>`, as the title's type. Anything after that element is ignored.
+- **Read:** title, year (`<year>`, else the year of `<premiered>`, for an episode of `<aired>`),
+  plot, up to 20 genres and the rating. A value that is out of range is left out. No age rating,
+  cast, season or episode number, or picture address is read.
+- **Order:** a locked title and a field you set by hand come first, then the file, then what
+  enrichment finds, then the file's name. Locking a title and unlocking it again gives your
+  fields back to the files.
+- **Changes:** a file is read again when its size or modification time changes. When it goes, its
+  fields are enrichment's again. With a library that watches its folders, this happens as the
+  file arrives.
+- **A file that can't be read** is listed among the scan's files as `details-unreadable`, and the
+  title keeps what it had.
+- **The first scan after the update** reads the files that lie there already, and their values
+  replace what enrichment had written. To keep that from happening, set `scan.sidecars` to `off`
+  before the update.
 
 ## Bug reports from the apps (optional)
 

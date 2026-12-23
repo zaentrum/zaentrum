@@ -211,7 +211,7 @@ flowchart LR
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 4 | 9 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 21 | 4 | 0 |
-| 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
+| 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 2 | 1 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
@@ -890,7 +890,7 @@ The catalog reads the details and pictures kept beside a title; it rests on the 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | approved |
+| [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | built |
 | [L.C10](../catalog/library.md#changes) | Pictures read from beside a title | Server | approved |
 | [L.C11](../catalog/library.md#changes) | An id in a details file settles the match | Server | approved |
 
