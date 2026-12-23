@@ -74,8 +74,9 @@ Response: `{ "itemId": "<uuid>", "created": true, "seriesId": "<uuid>" }`.
   is.
 - **A scan may take the file first.** A library that watches its folders, or
   scans them on a schedule, takes in what lies there once it is unchanged. An
-  ingest of such a path answers `created: false`, and the identity given is
-  not added to the title.
+  ingest of such a path answers `created: false`, and the title takes the
+  identity given ([below](#a-file-a-scan-took-first)). In v0.6.9 the identity
+  is not added to the title.
 - **Episodes must arrive linked**: `type: "episode"` requires its series —
   by its catalog id (`parentId`, a series or a season of one) or by its
   identity (`series`), one or the other — and `seasonNumber` and
@@ -132,17 +133,51 @@ episodes of its parent's series.
 **A movie** with an `identity` arrives matched: it gets those ids rather than
 being found by its title.
 
+### A file a scan took first
+
+A title a scan made is of its file's name, and so is what enrichment matched it
+to by that name. An ingest of its path puts the identity given in its place, and
+the title keeps its catalog id:
+
+| Of the title | After the ingest |
+|---|---|
+| Its ids | Those given. The ids its name matched go when the identity names another title, with that one's texts, images and age rating: until the title is rated by its own certifications, it is served to no one held to an age. |
+| Its texts | The body's, and then those of its own match. |
+| An episode's series | The one the identity names: found, or made. A series the scan made that is empty then is removed. |
+| An episode's numbers, and the episodes its file covers | The body's. |
+| What a person set, or matched by hand | Stays. |
+| An episode recorded in the library | Takes other numbers, and keeps its series. |
+
+The answer is 200 with `created: false`. It says what was taken over, and why
+something was not:
+
+```json
+{"itemId": "8c1cee73-…", "created": false, "seriesId": "f3ab0c45-…",
+ "takenOver": ["series", "numbers", "texts"],
+ "notTakenOver": "the series 5e1f…, which is empty now, stays: it is in a collection"}
+```
+
+| Field | What it says |
+|---|---|
+| `takenOver` | Any of `ids`, `series`, `numbers`, `covered` and `texts`. Not there when nothing changed. |
+| `notTakenOver` | The reason, in words, why something stayed. Without `takenOver`: the title may not become what the body says, and nothing of it changed. |
+
+**A 200 always means that the library has taken the file in.** It plays there,
+also when `notTakenOver` says that it is still another title than the one you
+named: show the reason to an admin, and leave the file where it is.
+
 ### Refusals
 
-A refusal names the item in the way, `{"error": "...", "itemId": "<uuid>"}`,
-and writes nothing:
+A refusal says why, `{"error": "..."}`, and writes nothing. One with an `itemId`
+names another item that is in the way:
 
-| Status | When |
-|---|---|
-| 409 | The path is held, and the identity given contradicts what the catalog holds of it: a title of another type, an episode of another series or other numbers, another movie, an episode's own id of another value. A title is never relinked to an identity. |
-| 409 | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file. Replacing a held title's file is another decision, never an ingest's. |
-| 409 | With the v2 layout, the file is a copy of an original the library holds, or one it retired. |
-| 400 | The body is malformed, as above, or names an episode's series both ways. |
+| Status | `itemId` | When |
+|---|---|---|
+| 409 | none | The path was handed over before, and the identity given contradicts that: a title of another type, an episode of another series or other numbers, another movie, an episode's own id of another value. The title at the path plays your file: do not delete it. |
+| 409 | the item | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file. Replacing a held title's file is another decision, never an ingest's. |
+| 409 | the item | With the v2 layout, the file is a copy of an original the library holds, or one it retired. |
+| 400 | none | The body is malformed, as above, or names an episode's series both ways. |
+| 503 | none | The title at the path is being changed, or was removed, at this moment. Send the same ingest again a little later. |
 
 An episode of those numbers with no file holds none: the file becomes that
 episode's, as a scanned one does.
