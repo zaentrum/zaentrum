@@ -237,7 +237,9 @@ Each volume is mounted at `/var/lib/katalog-volumes/<name>` in every service
 that mounts the library. Where those run on several nodes, the claim has to be
 `ReadWriteMany`. A claim that no pod could mount (not there, not bound yet, one
 of the platform's own) is left out, and the `LibraryVolumes` condition names
-it. More:
+it. A volume holds no library by itself: an admin
+[adds its folders to one](./self-hosting.md#the-default-folder-and-libraries).
+More:
 [the operator's README](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#further-volumes-for-libraries-specstoragelibraryvolumes).
 
 ### `spec.backup`

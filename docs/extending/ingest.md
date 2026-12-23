@@ -32,7 +32,7 @@ A movie, with its identity:
 
 ```json
 {
-  "path": "/var/lib/katalog/inbox/Some Film (2024)/some-film.mkv",
+  "path": "/var/lib/katalog/media/inbox/Some Film (2024)/some-film.mkv",
   "type": "movie",
   "title": "Some Film",
   "year": 2024,
@@ -47,7 +47,7 @@ An episode, by its series' identity:
 
 ```json
 {
-  "path": "/var/lib/katalog/inbox/Some Show/Some Show - S02E05.mkv",
+  "path": "/var/lib/katalog/media/inbox/Some Show/Some Show - S02E05.mkv",
   "type": "episode",
   "title": "Some Show",
   "year": 2020,
@@ -63,10 +63,19 @@ Response: `{ "itemId": "<uuid>", "created": true, "seriesId": "<uuid>" }`.
 
 - `path`, `type`, `title` are required. A disc image is refused (400): it is
   no file the library holds.
-- **`path` must live under the media root or the packages root** — or, with
-  the library's [v2 layout](../library/record.md), under its arrivals
+- **`path` must live under the media root, the packages root or in a
+  [library's folder](../self-hosting.md#the-default-folder-and-libraries)** — or,
+  with the library's [v2 layout](../library/record.md), under its arrivals
   (`.work/incoming/`). An ingest can never point the catalog at an arbitrary
-  host path.
+  host path. Libraries' folders are not in v0.6.9.
+- **A library's folder says whose the title is.** A movie or an episode from a
+  folder added to a library is that library's, and one of the other kind is
+  refused (400). An episode handed over by `parentId` goes where its series
+  is.
+- **A scan may take the file first.** A library that watches its folders, or
+  scans them on a schedule, takes in what lies there once it is unchanged. An
+  ingest of such a path answers `created: false`, and the identity given is
+  not added to the title.
 - **Episodes must arrive linked**: `type: "episode"` requires its series —
   by its catalog id (`parentId`, a series or a season of one) or by its
   identity (`series`), one or the other — and `seasonNumber` and
@@ -142,6 +151,6 @@ episode's, as a scanned one does.
 
 The path you send must be visible to the pipeline workers, which means your
 addon writes into the platform's media storage (typically a subdirectory of the
-shared media volume such as an `inbox/`, or with the v2 layout of the
-arrivals). Mount the same volume the platform uses; the
+media root such as `media/inbox/`, a library's folder, or with the v2 layout a
+subdirectory of the arrivals). Mount the same volume the platform uses; the
 [installing](./installing.md) page shows where that is declared.

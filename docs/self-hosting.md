@@ -67,7 +67,7 @@ portal's launchpad shows a **Set Up Your Server** checklist above the tiles unti
 done, each step with its state and one action:
 
 - **Metadata**: save a TMDB key (it is stored write-only and never shown again).
-- **Library**: where your files go, and **Scan Now**.
+- **Library**: where your files go, and **Scan Now** (**Scan Again** once a scan ran).
 - **Processing**: whether the media pipeline runs. Turning it on or off asks first, and the
   card says why a worker can't start (today the transcoder needs an NVIDIA GPU).
 - **Devices**: whether phones and TVs can sign in, which needs https.
@@ -98,15 +98,14 @@ same three steps as below, which also work by hand:
    own account, password resets and second factors — and is not on the public host: see
    [the admin console](#the-admin-console). With `identity.mode: external`, people live in
    your identity provider, and the page says so.
-2. **Add a TMDB key — before the first scan.** Titles, posters and plots come from TMDB, and
-   the published images carry no key of their own. In **Catalog Management** on the launchpad
+2. **Add a TMDB key — before you copy files.** Titles, posters and plots come from TMDB, and
+   the published images carry no key of their own. In **catalog admin** on the launchpad
    (`/katalog-manage/`), open **settings** and enter a TMDB v4 read access token as **TMDB api
    key**; it applies from the next lookup, no restart. A file scanned without a key is listed by
    its file name; its page in the **Catalog** can look it up again once there is one.
-3. **Fill the library, then scan.** The catalog reads `/var/lib/katalog/media` — the `media/`
-   folder of the platform's `media` volume. On the appliance that volume is a directory under
-   k3s's storage path inside the container. Copy your files there, then press **trigger scan**
-   in Catalog Management:
+3. **Fill the library.** The default folder is `/var/lib/katalog/media`, the `media/` folder of
+   the platform's `media` volume. On the appliance that volume is a directory under k3s's
+   storage path inside the container. Copy your files there:
 
    ```bash
    lib=$(docker exec zaentrum sh -c 'echo /var/lib/rancher/k3s/storage/pvc-*_zaentrum_media')/media
@@ -114,8 +113,13 @@ same three steps as below, which also work by hand:
    docker cp ./my-library/. zaentrum:"$lib/"
    ```
 
-   A file under a `series/`, `tv/` or `shows/` folder, or named with `S01E02`, becomes an
-   episode; every other video file becomes a movie.
+   A new install watches that folder, and takes a file in once it has not changed for a
+   minute. **trigger scan** (catalog admin, **scans**) still starts a scan by hand, and on
+   v0.6.9 it is the only way: there, nothing is scanned by itself
+   ([getting content in](#getting-content-in)).
+
+   A file under a `series/`, `tv/`, `shows/` or `tvshows/` folder, or named with `S01E02`,
+   becomes an episode; every other video file becomes a movie.
 
 ### The admin console
 
@@ -515,15 +519,104 @@ Postgres.
 
 ## Getting content in
 
-Zaentrum catalogs the `media/` folder of the platform's `media` volume, which the catalog sees
-as `/var/lib/katalog/media`. Put files you own there and trigger a scan in Catalog Management
-([first run](#first-run)), or register a staged file through the neutral
+Put files you own into a library's folder, or register a staged file through the neutral
 [ingest API](./extending/ingest.md). `katalog-manager-api` registers and manages those entries,
 enriches them from TMDB once a key is set, and — with `features.pipeline` on — hands them to the
 transcode/package pipeline for adaptive streaming.
 
 > Zaentrum intentionally has **no** built-in downloaders or indexer integrations. It catalogs
 > and streams files that are already on disk. How they got there is out of scope.
+
+Libraries, further folders and scans that start by themselves are not in v0.6.9; builds of
+`main` ([channel `edge`](./releases.md#the-channels)) have them. v0.6.9 reads the default
+folder alone, and only when someone starts a scan.
+
+### The default folder and libraries
+
+The default folder is the `media/` folder of the platform's `media` volume, which the catalog
+sees as `/var/lib/katalog/media`. A library is a named part of the catalog, of the kind `movies`
+or `shows`, with its own folders. The first ones, **Movies** and **Shows**, share the default
+folder; the catalog makes each when it has a title of its kind.
+
+| Where a video file lies | What it becomes |
+|---|---|
+| The default folder | An episode under a `series/`, `tv/`, `shows/` or `tvshows/` folder or named with `S01E02`, else a movie |
+| A folder added to a `movies` library | A movie, whatever its name |
+| A folder added to a `shows` library | An episode. It needs `S01E02` in its name, or it is passed over |
+
+The consoles have no page for libraries yet. An admin makes them with
+[`zae`](https://github.com/zaentrum/zae#install):
+
+```bash
+zae login --url https://zaentrum.example.org
+zae catalog libraries --url https://zaentrum.example.org
+zae catalog libraries add "Kids movies" --kind movies --url https://zaentrum.example.org
+zae catalog libraries add-folder kids-movies media /kids --url https://zaentrum.example.org
+```
+
+`media /kids` is the folder `kids/` at the top of the `media` volume. A folder:
+
+- exists already, on the `media` volume or a
+  [further volume](./operator.md#further-volumes-for-libraries); `zae catalog folders` lists
+  what can be added
+- is not the top of the `media` volume, nor a place of the platform's own (`packages/`,
+  `extras/`, `library/`, `.work/`; with the [v2 layout](./library/record.md) also `movies/`,
+  `series/` and `people/`), and no part of its path starts with a dot
+- neither holds nor lies in another added folder; it may lie inside the default folder
+- with the v2 layout lies inside the arrivals folder, `.work/incoming/`
+
+### When a library is scanned
+
+| Scans | The library is scanned | `zae` |
+|---|---|---|
+| when files change | as files arrive, change or go, every night, and after the service starts | `--scans watch` |
+| on a schedule | in full, an interval after its last full scan ended; 60 minutes unless set | `--scans schedule --every <minutes>` |
+| only by hand | when someone starts a scan | `--scans manual` |
+
+```bash
+zae catalog libraries set movies --scans watch --url https://zaentrum.example.org
+zae catalog scan movies --url https://zaentrum.example.org    # a full scan now, in any mode
+zae catalog scans --url https://zaentrum.example.org          # what ran, and how long it took
+```
+
+- **A library you make** watches its folders unless you say otherwise.
+- **An update starts no scan.** A catalog that holds movies or episodes gets its first
+  libraries as **only by hand**; `libraries set` changes that. One that holds neither, but was
+  scanned before or holds music, stays scanned by hand until a scan makes its first library.
+- **A file is taken in** once it has not changed for a minute, so a copy that is still running
+  is left alone.
+- **A scan removes no title.** One whose file is gone is marked as missing.
+
+**A network share (NFS, SMB) does not report arriving files.** Nor does any storage the catalog
+cannot watch: a virtual machine's shared folder, a file system in user space. A library that
+**watches** such a folder is scanned in full at intervals instead: an hour after the last full
+scan ended, or ten times as long as that scan took where that is longer, and every night. The
+catalog's log says so, and why:
+
+```bash
+kubectl -n zaentrum logs deploy/katalog-manager-api | grep "can't be watched"
+```
+
+For a big share, nothing has to be set: a scan that takes 30 minutes comes back every 5 hours.
+To choose the interval yourself, set the library to `schedule` with `--every`, from 1 to 10080
+minutes. It counts from the end of a scan, and there is then no nightly scan. Look up what a
+scan takes with `zae catalog scans`; an interval ten times that long keeps the disks busy with
+scans less than a tenth of the time.
+
+Two settings apply to every library. Set one in catalog admin, **settings**, **new setting**:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `scan.settle` | `60s` | How long a file has to be unchanged before it is taken in; `0` to `1h` |
+| `scan.nightly` | `03:00` | When a library that watches its folders is scanned in full each night, in UTC |
+
+### Files beside a title
+
+| File | Read |
+|---|---|
+| Subtitles (`.srt`, `.vtt`, `.ass`, `.ssa`) named as the video, with a language before the extension or without | ✅ |
+| [Trailers and other extras](./extending/extras.md#the-scanners-convention) | with the setting `extras.scan` on; off by default |
+| Details (`.nfo`) and pictures | ❌ |
 
 ## Bug reports from the apps (optional)
 
