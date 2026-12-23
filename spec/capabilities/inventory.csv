@@ -163,6 +163,7 @@ constant:chino-androidtv:CatalogSearch.PAGE_SIZE,constant,chino-androidtv,Catalo
 constant:chino-androidtv:CatalogSearch.PEOPLE_LIMIT,constant,chino-androidtv,CatalogSearch.PEOPLE_LIMIT,12,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/search/CatalogSearch.kt:36
 constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1290
 constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1294
+constant:chino-androidtv:DetailViewModel.VIEWINGS_WAIT_MS,constant,chino-androidtv,DetailViewModel.VIEWINGS_WAIT_MS,2_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailViewModel.kt:622
 constant:chino-androidtv:EventQueue.QUEUE_FLUSH_MS,constant,chino-androidtv,EventQueue.QUEUE_FLUSH_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/telemetry/EventQueue.kt:7
 constant:chino-androidtv:LibraryViewModel.HERO_POOL_SIZE,constant,chino-androidtv,LibraryViewModel.HERO_POOL_SIZE,8,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:426
 constant:chino-androidtv:LibraryViewModel.HERO_ROTATE_MS,constant,chino-androidtv,LibraryViewModel.HERO_ROTATE_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:427
@@ -1580,6 +1581,7 @@ route:chino-api:GET /api/v1/items/{id}/similar,route,chino-api,GET /api/v1/items
 route:chino-api:GET /api/v1/items/{id}/subtitles,route,chino-api,GET /api/v1/items/{id}/subtitles,,,internal/http/router.go:143
 route:chino-api:GET /api/v1/me,route,chino-api,GET /api/v1/me,,,internal/http/router.go:105
 route:chino-api:GET /api/v1/me/continue-watching,route,chino-api,GET /api/v1/me/continue-watching,,,internal/http/router.go:113
+route:chino-api:GET /api/v1/me/items/{id}/viewings,route,chino-api,GET /api/v1/me/items/{id}/viewings,,,internal/http/router.go:185
 route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:198
 route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:111
 route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:156

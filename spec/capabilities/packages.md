@@ -191,7 +191,7 @@ flowchart LR
 | 7 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 11 | 5 | 0 |
 | 8 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 21 | 3 | 0 |
 | 9 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 21 | 0 | 0 |
-| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 0 | 27 | 0 | 0 |
+| 10 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 0 | 26 | 1 | 0 |
 | 11 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 12 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 15 | 2 | 0 |
 | 13 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
@@ -434,7 +434,7 @@ A film or a show, and what can be done with it. After: [The frame, and the desig
 | [6.C23](../chino/title-actions.md#69-changes) | TV: where the focus starts and where it comes back | Android TV, Samsung TV | approved |
 | [6.C24](../chino/title-actions.md#69-changes) | Couldn't load, removed and no access, by cause | Web, Android TV, Samsung TV | approved |
 | [6.C25](../chino/title-actions.md#69-changes) | The episodes that couldn't load say so | Phone app, Android TV, Samsung TV | approved |
-| [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | approved |
+| [6.C27](../chino/title-actions.md#69-changes) | How many times a title was watched, and when | Web, Phone app, Android TV, the server | built |
 | [6.C28](../chino/title-actions.md#69-changes) | Marking a whole show marks its episodes | Web, Phone app, Android TV, Samsung TV, the server | approved |
 
 ## People
