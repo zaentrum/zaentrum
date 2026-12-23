@@ -160,22 +160,26 @@ something was not:
 | Field | What it says |
 |---|---|
 | `takenOver` | Any of `ids`, `series`, `numbers`, `covered` and `texts`. Not there when nothing changed. |
-| `notTakenOver` | The reason, in words, why something stayed. Without `takenOver`: the title may not become what the body says, and nothing of it changed. |
+| `notTakenOver` | The reason, in words, why something stayed. Without `takenOver`, nothing of the title changed. |
 
-**A 200 always means that the library has taken the file in.** It plays there,
-also when `notTakenOver` says that it is still another title than the one you
-named: show the reason to an admin, and leave the file where it is.
+**A 200 always means that the library has a title for this path**, also when
+`notTakenOver` says that it is still another title than the one you named: show
+the reason to an admin, and leave the file where it is.
 
 ### Refusals
 
-A refusal says why, `{"error": "..."}`, and writes nothing. One with an `itemId`
-names another item that is in the way:
+A refusal says why, `{"error": "..."}`, and writes nothing. **Do not delete your
+file for a 409 without an `itemId`:** a title of the library plays it, or may. A
+409 with an `itemId` names another item, which is in the way:
 
 | Status | `itemId` | When |
 |---|---|---|
-| 409 | none | The path was handed over before, and the identity given contradicts that: a title of another type, an episode of another series or other numbers, another movie, an episode's own id of another value. The title at the path plays your file: do not delete it. |
-| 409 | the item | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file. Replacing a held title's file is another decision, never an ingest's. |
-| 409 | the item | With the v2 layout, the file is a copy of an original the library holds, or one it retired. |
+| 409 | none | The path was handed over before, and the identity given contradicts that: a title of another type, an episode of another series or other numbers, another movie, an episode's own id of another value. The title at the path plays your file. |
+| 409 | none | A scan took the file first, and the library holds the title you name already as another item. The scan's title plays your file, and stays as it is. |
+| 409 | none | The file changed or went while it was read. If it is there, take it in again. |
+| 409 | none | With the v2 layout, the file is the old original of a title that plays another file now, kept at its place. |
+| 409 | the item | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file; and no title plays the file you sent, else no item is named. Replacing a held title's file is another decision, never an ingest's. |
+| 409 | the item | With the v2 layout, the file is a copy of an original the library holds, retired or replaced; and no title plays the file you sent, else no item is named. |
 | 400 | none | The body is malformed, as above, or names an episode's series both ways. |
 | 503 | none | The title at the path is being changed, or was removed, at this moment. Send the same ingest again a little later. |
 

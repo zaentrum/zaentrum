@@ -43,7 +43,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: The console scans one library or every one and lists every scan, not the files passed over; the CLI lists scans and their files
-- Hand a file on disk to the catalog as a title, by its outside identity: In-cluster only; idempotent on the path. A title the library holds already is refused (409), never relinked
+- Hand a file on disk to the catalog as a title, by its outside identity: In-cluster only; idempotent on the path, where a scan's title takes the identity. A title held with another file is refused (409)
 - Add a trailer or other extra to a title, remove one, or package them again: API only: the console's trailers tab lists a title's links, not its extras. Addons and Jobs take one in with POST /api/extras
 - Set the metadata key the catalog looks titles up with: A TMDB key, write-only, checked with TMDB first: a refused one is not stored. Cleared, the env default (katalog-tmdb Secret) holds
 - Fill titles' texts, artwork, cast and crew and age ratings from a reference database: Console: enrich one title again. Pending titles, people, ratings and backdrops API only. A video still fills missing artwork

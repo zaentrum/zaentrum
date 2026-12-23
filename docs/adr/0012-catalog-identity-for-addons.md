@@ -1,6 +1,6 @@
 # ADR-0012: Addons hand over and look up by identity
 
-**Status:** Proposed · 2026-10-15 · extends the ingest seam of [ADR-0001](./0001-neutral-core-and-addon-seams.md) and the event contracts of [ADR-0005](./0005-kafka-event-bus-and-schema-contracts.md). §1 and §2 are built, on `main` since 2026-10-15 ([ingest](../extending/ingest.md#by-identity), [holdings](../extending/holdings.md)); §3 is not built yet.
+**Status:** Proposed · 2026-10-15 · extends the ingest seam of [ADR-0001](./0001-neutral-core-and-addon-seams.md) and the event contracts of [ADR-0005](./0005-kafka-event-bus-and-schema-contracts.md). §1 and §2 are built, on `main` since 2026-10-15 ([ingest](../extending/ingest.md#by-identity), [holdings](../extending/holdings.md)); §3 is not built yet. Amended 2026-12-24: §1 says what becomes of a file a scan took before it was handed over.
 
 ## Context
 
@@ -22,7 +22,7 @@ Three contracts, each in the core's own vocabulary: titles, series, seasons, epi
 - For a movie: `identity: {tmdb | imdb}`, so it arrives matched rather than by title alone.
 - The answer is the catalog's ids: `{itemId, created, seriesId?, covered?: [itemId…]}`. Identity goes in, catalog ids come out.
 - `parentId` stays accepted for the scanner and for callers that already hold one. No addon needs a catalog id to hand a file over.
-- Ingest stays idempotent on the path. An identity that contradicts what the catalog holds for that path is refused (409), never quietly relinked.
+- Ingest stays idempotent on the path. A title that a scan made of the file takes the identity handed over; where it may not, it stays as it is and the answer says why (200, `notTakenOver`). An identity that contradicts what the path was handed over as before is refused (409), naming no item.
 
 **2. Holdings by identity.** The read side (katalog-api) says what the library holds, by identity.
 
