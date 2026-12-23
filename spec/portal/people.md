@@ -570,9 +570,10 @@ gives an access token; with an outside one, the lifetime it gives.
 
 ## Account lock
 
-A person may guard their account with a code of 4 to 8 digits. Where several
-accounts are signed in on one device, choosing an account that has a code asks
-for it. The code is the account's: one code, on every device.
+A person may guard their account with a code of 4 to 8 digits. A code is asked
+whenever an account that has one is chosen, also when it is the only account on
+the device and no account is open. The code is the account's: one code, on every
+device.
 
 ### What chino-api keeps and checks
 
@@ -638,11 +639,12 @@ The apps' screens are chino's: change 3.C16 for the code asked when an account
 is chosen, 3.C17 for the request to set one, and 16.C21 for setting, changing
 and removing it. Their rules:
 
-- **When it is asked.** On the phone app, Android TV and the Samsung TV,
-  wherever an account is chosen while the device holds two accounts or more:
-  on who's watching, and on a switch from settings. The app asks
-  `GET /api/v1/me` as each account to learn whether it has a code, and keeps
-  the answer with the account for when the server cannot be reached.
+- **When it is asked.** On the phone app, Android TV and the Samsung TV. A code
+  is asked whenever an account that has one is chosen, also when it is the only
+  account on the device and no account is open: on who's watching, and on a
+  switch from settings. The app asks `GET /api/v1/me` as each account to learn
+  whether it has a code, and keeps the answer with the account for when the
+  server cannot be reached.
 - **Who checks.** The server, through the route above, with the bearer of the
   account being chosen. The app makes the account the active one only after
   204.
@@ -651,10 +653,10 @@ and removing it. Their rules:
   open stays open. An account whose last answer said it has no code opens as
   it does with the server: a code set on another device since is asked once
   the server answers again.
-- **Back after a while.** Where an account on the device has a code, the app
-  opens on who's watching whenever it starts, and whenever it comes back to
-  the front after 15 minutes or more away, so that an account left open does
-  not stay open.
+- **Back after a while.** Where a device holds two accounts or more and one of
+  them has a code, the app opens on who's watching whenever it starts, and
+  whenever it comes back to the front after 15 minutes or more away, so that an
+  account left open does not stay open.
 - **When the open account goes**, because it signs out, is removed or its
   sign-in is refused, the app opens on who's watching, whether an account on
   the device has a code or not, and on sign in where no account is left. It
@@ -672,7 +674,9 @@ and removing it. Their rules:
   for no code. Its account page sets, changes and removes the code like the
   apps'. Once 3.C19 is built it asks for the code as the phone app does,
   where ADR-0018 still rules a code on the web out.
-- **A device with one account** asks for no code.
+- **A device with one account.** An app start on a device whose one account is
+  still open asks nothing. Once no account is open, choosing that account asks
+  for its code, as any other's.
 
 ### An admin clears a code
 
