@@ -843,7 +843,8 @@ collections stay.
   after an answer that did not come. Until then the film stays in the collection
   it is in, as the new match can be of the same series. Without a key for the
   reference database, or matched by another source while it does not answer, the
-  film stays until it is enriched again.
+  film stays until it is enriched or matched again and the reference database
+  answers. A new match that finds nothing anywhere leaves the film in its series.
 - **The films matched before** the catalog kept their series are asked for in
   the background, 30 a minute at most, one request a film: 10,000 films take
   about 5.6 hours. What was asked is kept over a restart.
@@ -1043,7 +1044,7 @@ proposal.
 | `com_nalet_katalog_collectionitems` | a title of a collection: `collection_id`, `item_id`, `position` |
 | `com_nalet_katalog_collectionartwork` | a picture of a collection: `collection_id`, `kind` (`poster`, `backdrop`), `contenttype`, `bytes`, `url` it came from, `fetchedat` |
 | `com_nalet_katalog_collectionsdeleted` | a series of films whose collection an admin deleted: `filmseries`, `deletedat`, `deletedby` |
-| `com_nalet_katalog_filmseriesreads` | a film the reference database was asked for its series of films: `item_id`, `tmdbid`, the id it was asked by, `readat`, `triedat`, `releasedate` |
+| `com_nalet_katalog_filmseriesreads` | a film the reference database was asked for its series of films: `item_id`, `tmdbid`, the id it was asked by, `readat`, `triedat`, `releasedate`, and `otherfilm`, that it was matched to another film while the database did not answer |
 | `com_nalet_katalog_filmseries` | a series of films whose name, description and pictures were asked for: `id`, `readat`, `triedat` |
 | `com_nalet_katalog_itemexternalids` | as today, with one more source: `tmdb-collection`, a film's series of films |
 
