@@ -654,13 +654,16 @@ Before you switch them on:
 - **Order:** a locked title and a field you set by hand come first, then the file, then what
   enrichment finds, then the file's name. Locking a title and unlocking it again gives your
   fields back to the files.
-- **Matching:** a file's title and year do not choose what enrichment matches. It searches by the
-  name the title had before the file, so a wrong file cannot give a title another one's age
-  rating. A show keeps the name it is found by, whatever its `tvshow.nfo` calls it.
+- **Matching:** a file's title and year do not choose what enrichment matches, so a wrong file
+  cannot give a title another one's age rating. It searches by the name the title has apart from
+  the file, also when you match by hand and leave the file's title as it is; type other words,
+  or give the id, to search for something else.
+- **Shows:** a show is found again by its folder's name, whatever its `tvshow.nfo` calls it, and
+  by the name enrichment matched it to.
 - **Changes:** a file is read again when its size or modification time changes. With a library
   that watches its folders, this happens as the file arrives; any other changes at its next
-  scan. When a file goes, the title and year are what they were before it, and its other fields
-  are enrichment's again.
+  scan. When a file goes, the title and year are what they are apart from it, and its other
+  fields are enrichment's again, at its next refresh that reaches TMDB.
 - **A file that can't be read** is listed among the scan's files as `details-unreadable`, and the
   title keeps what it had. Plain text under a `.nfo` name, or an empty file, is listed once for
   each change of it.

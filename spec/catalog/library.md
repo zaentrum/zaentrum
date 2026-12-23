@@ -735,12 +735,20 @@ highest first:
 - **A source writes a field only when no higher source holds it.** A file
   never changes a field kept by hand; enrichment never changes a field a file
   gave or one kept by hand. A locked title takes nothing from a file.
-- **A file's title chooses no match.** Enrichment searches by the name and
-  year the title had before a file wrote them, never by a title or year a
-  details file gave, so that a wrong file cannot give a title another one's
-  details or age rating. An id in a file is what settles a match (Ids).
-- **A file's title merges no shows.** A show is found again by the name the
-  scan made it under, whatever its `tvshow.nfo` calls it.
+- **A file's title chooses no match.** Enrichment never searches by a title or
+  year a details file gave, so that a wrong file cannot give a title another
+  one's details or age rating. While a title holds a file's, it searches by
+  what the title is called apart from its files: its name and year before the
+  first file, and of a series the reference database's since its latest match.
+  A match by hand that sends the title a file gave, with or without its year,
+  and no id, is taken as sent without a title; an id, or other words, are used
+  as typed. The dialog of [the catalog console](./console.md), section Match by
+  hand and describe by hand, is filled with the title's own and matches the one
+  chosen there by its id. An id in a file is what settles a match (Ids).
+- **A file's title makes no two shows one, and no show two.** A show is found
+  again by the name the scan made it under, by its sort title unless a file
+  wrote that one, and by the name it is called apart from its files. A name
+  that only a `tvshow.nfo` gave finds no show.
 - **The pictures follow the same order**: a picture chosen or uploaded by
   hand, then the file's, then enrichment's, then a frame of the video.
 - **The rating and the ids** have sources too. A rating is a file's or
@@ -760,12 +768,13 @@ highest first:
 - **Only while the title's video lies in a library's folder.** With `v2` the
   video leaves the arrivals; from then on the title keeps what its files gave.
 - **When a file that gave something is gone** while the video is still there,
-  the title and year are at once what they were before the file wrote them, and
-  the other fields it gave are enrichment's again: the catalog asks enrichment
-  for the title after the scan. What enrichment has nothing for, as of a title
-  it did not match, keeps the file's description, rating and genres. A file
-  that went while its title was locked is taken back at the first scan after
-  the title is unlocked.
+  the title and year are at once what they are apart from the files, and the
+  other fields it gave are enrichment's again: the catalog asks enrichment for
+  the title after the scan. Genres a file gives no more are replaced by the
+  match's at the next refresh that reaches the reference database, also after a
+  restart. What enrichment has nothing for, as of a title it did not match,
+  keeps the file's description, rating and genres. A file that went while its
+  title was locked is taken back at the first scan after the title is unlocked.
 - **`scan.sidecars`** is on in a new install. In one that holds titles when it
   gets the setting it is off, so that an update changes nobody's titles, until
   an admin turns it on.
