@@ -37,7 +37,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Read a title's details and artwork from the files kept beside it | system | — | no | — | [catalog library](../catalog/library.md) |
 | Fill titles' details without a key of the admin's own | system | — | no | — | [First run](../../docs/self-hosting.md#first-run) |
 | Choose a title's poster and backdrop, or give it one's own | admin | — | no | no | [catalog console](../catalog/console.md) |
-| Put titles into a collection everyone sees | admin | — | no | no | [catalog library](../catalog/library.md) |
+| Put titles into a collection everyone sees | admin | — | no | built | [catalog library](../catalog/library.md) |
 | Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
 | List the titles enrichment could not match, and describe one by hand | admin | — | partial | partial | [catalog console](../catalog/console.md) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
@@ -62,6 +62,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Read a title's details and artwork from the files kept beside it: subtitle files beside a video are taken in; files of details and artwork are not read
 - Fill titles' details without a key of the admin's own: the published images carry no key; a file scanned without one is listed by its file name
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
+- Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
 - Move a title into another library: API only
 
