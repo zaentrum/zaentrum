@@ -1544,6 +1544,10 @@ route:chino-api:GET /api/healthz,route,chino-api,GET /api/healthz,,,internal/htt
 route:chino-api:GET /api/openapi.yaml,route,chino-api,GET /api/openapi.yaml,,,internal/http/router.go:51
 route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:274
 route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:217
+route:chino-api:GET /api/v1/collections,route,chino-api,GET /api/v1/collections,,,internal/http/router.go:178
+route:chino-api:GET /api/v1/collections/{id},route,chino-api,GET /api/v1/collections/{id},,,internal/http/router.go:179
+route:chino-api:GET /api/v1/collections/{id}/backdrop,route,chino-api,GET /api/v1/collections/{id}/backdrop,,,internal/http/router.go:374
+route:chino-api:GET /api/v1/collections/{id}/poster,route,chino-api,GET /api/v1/collections/{id}/poster,,,internal/http/router.go:373
 route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:236
 route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:152
 route:chino-api:GET /api/v1/genres,route,chino-api,GET /api/v1/genres,,,internal/http/router.go:142
@@ -1685,6 +1689,8 @@ route:katalog-api:GET /api/v1/items/{id}/playback,route,katalog-api,GET /api/v1/
 route:katalog-api:GET /api/v1/packaged-ids,route,katalog-api,GET /api/v1/packaged-ids,,,internal/http/router.go:58
 route:katalog-api:GET /api/v1/subtitles/{id}/asset,route,katalog-api,GET /api/v1/subtitles/{id}/asset,,,internal/http/router.go:44
 route:katalog-api:GET /api/v1/visible,route,katalog-api,GET /api/v1/visible,,,internal/http/router.go:62
+route:katalog-api:GET /collections,route,katalog-api,GET /collections,,,internal/http/router.go:123
+route:katalog-api:GET /collections/{id},route,katalog-api,GET /collections/{id},,,internal/http/router.go:124
 route:katalog-api:GET /episodes,route,katalog-api,GET /episodes,,,internal/http/router.go:89
 route:katalog-api:GET /genres,route,katalog-api,GET /genres,,,internal/http/router.go:93
 route:katalog-api:GET /healthz,route,katalog-api,GET /healthz,,,internal/http/router.go:25

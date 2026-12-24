@@ -190,7 +190,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 - See how many titles the view holds, and how many fit the filters: a total under the grid once all of it is in, “26 movies in all.”; nothing counts what the filters keep
 - Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV keeps them for a title's page only; Samsung keeps nothing, movies and shows share filters
 - Play or resume a title from its card, without opening its page: the card's menu; a grid's plays, never resumes; Android TV only a movie's; list cards in the apps and Samsung's have none
-- See the collections everyone shares: a film series, a theme: lists are each person's own; the catalog keeps no collection
+- See the collections everyone shares: a film series, a theme: the server offers the collections to each person; no app shows one yet
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -204,7 +204,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 | `see-filter-count` | 5.C20 | build | — | — |
 | `keep-view-state` | 5.C12, 5.C13 | build | — | — |
 | `play-from-card` | 4.C13, 5.C9, 8.C13 | build | — | — |
-| `see-collections` | L.C14, L.C15, 5.C21, 5.C22, 6.C26 | build | — | — |
+| `see-collections` | L.C14, L.C15, 5.C21, 5.C22, 6.C26 | build | `chino-api GET /api/v1/collections`, `chino-api GET /api/v1/collections/{id}`, `chino-api GET /api/v1/collections/{id}/poster` and 3 more | — |
 
 ## The title page
 
