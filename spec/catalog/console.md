@@ -1102,8 +1102,10 @@ As built:
 |---|---|---|---|
 | `Item.fieldSources` | | the source of each of the nine fields | |
 | `Item.originalTitle` | | the original title, or none | |
-| `updateItemFields` | `id`; `set`, the fields by hand, one given `null`, `""` or `[]` empty; `giveBack`, the fields given back | the item as it is then | `ENRICHMENT_UNAVAILABLE`; `ITEM_FIELD`, with the field, for a value the field does not take, for an empty title, and for a field in both; `CATALOG_BUSY`; `NOT_FOUND` |
+| `updateItemFields` | `id`; `set`, the fields by hand, one given `null`, `""` or `[]` empty; `giveBack`, the fields given back | the item as it is then | `ENRICHMENT_UNAVAILABLE`; `ITEM_FIELD`, with the field, for a value the field does not take, for an empty title, for more than 100 tags, and for a field in both; `VARIABLE_NOT_SENT`, for a variable that was not sent and that the operation uses outside `set` too; `CATALOG_BUSY`; `NOT_FOUND`; `CATALOG_FAILED`, for a failure of the catalog itself, whose log says why |
 
+- **A field of `set` given by a variable that was not sent** is left out, and
+  stays as it is.
 - **What enrichment gives is asked by the title's match**, never by a search.
   A title without a match has nothing of enrichment, and giving a field of it
   back is not refused. A title that is given another match meanwhile is asked
@@ -1123,8 +1125,9 @@ As built:
   other reads `ENRICHMENT` where the title is matched and `FILE_NAME` where it
   is not. `FILE_NAME` is also said of a value nothing else says the source of,
   as one the title was handed over with. An unlocked title whose details file
-  gives an original title has it at once with the update; any other gets its
-  own at its next refresh.
+  gives an original title has it at once with the update, a locked one once it
+  is unlocked or the field is given back; a title whose files give none gets
+  its own at its next refresh.
 
 ### Matches
 
