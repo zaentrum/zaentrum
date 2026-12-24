@@ -1115,14 +1115,16 @@ As built:
   as it is while the title is by hand.
 - **A minimum age emptied by hand** leaves the certification's age in force.
 - **A field given back of a locked title** is the next source's from then on,
-  though the lock stands. A lock and `updateItem` keep fields by hand as this
-  write does, and unlocking gives back all but the tags and the minimum age.
+  a changed details file's too, though the lock stands. A lock and `updateItem`
+  keep fields by hand as this write does, and unlocking gives back all but the
+  tags and the minimum age.
 - **A title from before this change** has no source noted. Until its next
   refresh, scan or edit, a value its details file gives reads `FILES`; any
   other reads `ENRICHMENT` where the title is matched and `FILE_NAME` where it
   is not. `FILE_NAME` is also said of a value nothing else says the source of,
-  as one the title was handed over with. The title gets its original title at
-  its next refresh.
+  as one the title was handed over with. An unlocked title whose details file
+  gives an original title has it at once with the update; any other gets its
+  own at its next refresh.
 
 ### Matches
 
@@ -1292,7 +1294,7 @@ of this chapter is built, or today where the operation is there already:
 |---|---|---|
 | `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
 | `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
-| `zae catalog edit <id>` | once K.C6 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with the title's fields as they are now, which its plan `item` reads, and each value given | the write of the section A title's fields, and `setMinAgeOverride` |
+| `zae catalog edit <id>` | once K.C31 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with the title's fields as they are now, which its plan `item` reads, and each value given | the write of the section A title's fields, and `setMinAgeOverride` |
 | `zae catalog artwork <id>` | once K.C10 is built: for the poster and the backdrop, the picture in use and the other choices, each with its id, its source and its size | the choices of the section Pictures |
 | `zae catalog artwork use <id> <kind> <choice>` | once K.C10 is built: makes a choice the title's poster or backdrop, kept by hand | `setPicture` |
 | `zae catalog artwork upload <id> <kind> <file>` | once K.C10 is built: a JPEG or a PNG of 25 MB or less becomes the title's poster or backdrop, kept by hand | `POST /api/manage/artwork/{itemId}/{kind}` |
