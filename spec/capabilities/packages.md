@@ -212,7 +212,7 @@ flowchart LR
 | 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 3 | 10 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 21 | 4 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 3 | 0 | 0 |
-| 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 5 | 0 | 0 |
+| 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 4 | 1 | 0 |
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
@@ -903,7 +903,7 @@ Collections on the read side and in chino: a view under movies, a collection's p
 | [5.C21](../chino/browse.md#59-changes) | Collections, from movies | Web, Phone app, Android TV, Samsung TV | approved |
 | [5.C22](../chino/browse.md#59-changes) | A collection's page | Web, Phone app, Android TV, Samsung TV | approved |
 | [6.C26](../chino/title-actions.md#69-changes) | The collections a title is part of | Web, Phone app, Android TV, Samsung TV | approved |
-| [L.C14](../catalog/library.md#changes) | Collections on the read side | Server | approved |
+| [L.C14](../catalog/library.md#changes) | Collections on the read side | Server | built |
 | [L.C15](../catalog/library.md#changes) | Collections for the apps | Server | approved |
 
 ## People and what they may do
