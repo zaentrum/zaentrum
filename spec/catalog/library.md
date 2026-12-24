@@ -787,16 +787,27 @@ highest first:
 An id in a details file makes the match certain.
 
 - The catalog writes the file's ids as the title's ids, with the source
-  `FILES`.
-- Enrichment takes a `tmdb` id as the match. With an `imdb` or a `tvdb` id
-  alone, it asks the reference database which title has that id, and takes the
-  answer as the match. It never searches by name for a title whose file gave
-  an id.
-- Where the reference database knows no title for the id, the title keeps the
-  file's details and counts as not found.
-- A file's id that differs from the title's match replaces it, and the title
-  is matched again, as a match by hand does today. Not so when an admin
-  matched the title by hand: then the file's ids are left out.
+  `FILES`. A number of zeros alone, or what is no number, is no id.
+- Enrichment takes a `tmdb` id as the match. With an `imdb` or a `tvdb` id it
+  asks the reference database which title has that id, and takes the answer as
+  the match. It never searches by name for a title whose file gave an id.
+- Where the reference database knows no title for the ids of a title without a
+  match, the title keeps the file's details and counts as not found.
+- **A file's id replaces a match only once the reference database has answered
+  for it.** The title's ids, texts, age rating and film series then change
+  together, and it is matched again. Until then nothing of the old match goes;
+  without an answer the database is asked again.
+- **Ids of one file that disagree**: where one of them names the title's match,
+  the match stays. Else the `imdb` and `tvdb` ids count for more than the
+  `tmdb` id.
+- **An id changes nothing** of a match when the reference database does not
+  know it, when it names a title of the other kind, or when another title of
+  the same type has it; such an id is never given to a second title. The
+  title's step says which id of which file.
+- **Left out** are the file's ids of a title an admin matched by hand, and of a
+  movie or a show matched before the catalog noted who made a match. A file
+  that is removed or broken leaves the title the ids it gave.
+- **The way back** for an admin is a match by hand, which no file's id moves.
 
 ### Never written
 
