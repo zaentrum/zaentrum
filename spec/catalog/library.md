@@ -806,8 +806,10 @@ An id in a details file makes the match certain.
   second title. A `tmdb` id is read as one of the title's own kind. The
   title's step says which id of which file.
 - **Left out** are the file's ids of a title an admin matched by hand, and of a
-  movie or a show matched before the catalog noted who made a match. A file
-  that is removed or broken leaves the title the ids it gave.
+  movie or a show matched before the catalog noted who made a match. Such a
+  match held by an `imdb` or a `tvdb` id alone takes a file's id once somebody
+  has changed the title. A file that is removed or broken leaves the title the
+  ids it gave.
 - **The way back** for an admin is a match by hand, which no file's id moves.
 
 ### Never written
