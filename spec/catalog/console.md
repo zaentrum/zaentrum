@@ -177,6 +177,7 @@ page.
 | catalog admin | **activity** | `activity` | `activity` | as built |
 | catalog admin | **processing** | `workflow` | `processing` | as built, its name in lowercase |
 | catalog admin | **rules** | `list-checks` | `rules` | as built |
+| catalog admin | **leftovers** | `folder-x` | `leftovers` | new: what removals left behind, as the section Leftovers sets it out |
 | catalog admin | **libraries** | `folders` | `libraries` | new |
 | catalog admin | **settings** | `settings` | `settings` | the form of the section Settings |
 
@@ -190,8 +191,9 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
 - **The order** is the table's, in the groups of the design system's
   [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
   catalog's titles and collections in the group work; catalog admin's needs
-  attention, scans, activity, processing and rules in work, the exceptions
-  first, and the two an admin sets up once, libraries and settings, in setup.
+  attention, scans, activity, processing, rules and leftovers in work, the
+  exceptions first, and the two an admin sets up once, libraries and settings,
+  in setup.
 - **Where each app opens.** catalog opens on titles. catalog admin opens on
   what needs attention, as the design system's app navigation has an app
   open on its exceptions and not on its longest list: on **needs attention**
@@ -396,6 +398,28 @@ changed on the tab details; and the tabs are these, each named in lowercase:
 The page opens on details. The tab is part of the address, as `tab` and the
 tab's name, `item/` the id `?tab=files`, so a link opens a title on one of its
 tabs. A tab that counts what it holds keeps its count, “trailers (2)”.
+
+### A title that waits
+
+The head says what the title waits for, as names and values; on the tab steps
+the step says it instead.
+
+| Name | Value |
+|---|---|
+| **waits for** | “storage” or “permission” |
+| **subtitle file** | the file's name, where the step names one |
+| **record** | the record's file name, where that is what can't be read |
+
+It is read from the `details` of a pending or running step, in two forms:
+
+| Written by | Form |
+|---|---|
+| katalog-manager, on the package or take-in step it keeps waiting | `waits_for=storage` or `waits_for=permission`, then `subtitle_file=<name>` or `record=<name>` |
+| the transcoder, on its own step | `waiting=storage why=<technical text>`; the text is not shown |
+
+Any other text shows nothing, and so does a step that ended or failed. While a
+title waits, the page reads it again every 10 seconds, and on the catalog's
+stream.
 
 ### details
 
@@ -897,6 +921,57 @@ passed over, its sentence says what to do.
 
 While the scan runs, the page says “Scanning…” beside the loader, and reads
 again every 10 seconds; it lists what the scan has found by then.
+
+## Leftovers
+
+The view **leftovers** of catalog admin lists the handoff and package folders
+of titles and extras the catalog no longer has, as `leftovers` answers them: by
+path, 50 at a time.
+
+| Column | Shows | Folds |
+|---|---|---|
+| **title** | the title, as its removal kept it, or “—” | never |
+| **removed on** | a date cell | second |
+| **kind** | “handoff” or “package” | first |
+| **folder** | the folder's path | second |
+| **size** | its size, or “—” where it could not be read whole | first |
+| **state** | the status below | second |
+
+A row with more to say of its state has it under **details**, in the server's
+words. The folders that could not be read are named below the list, each as
+“not read”; where there are only those, they stand in place of the list.
+
+| State, as katalog-manager has it | Shown | Meaning | Can be removed |
+|---|---|---|---|
+| `REMOVABLE` | removable | information | yes |
+| `LINK` | link | warning | no |
+| `UNREADABLE` | unreadable | warning | no |
+| `UNKNOWN`, and one the console doesn't know | unknown | neutral | no |
+| `IN_USE` | in use | neutral | no |
+| `ORIGINAL` | original | warning | no |
+| `RESTORABLE` | can be taken in again | neutral | no |
+| `KEPT` | kept by the removal | neutral | no |
+| `WRITTEN` | being written | information | no |
+
+- **remove**, in the menu of a removable row, asks first, in the dialog
+  **remove leftovers**: the title and when it was removed; **what goes**, every
+  removable folder of the title with its size; **what stays**, its other
+  folders with their state; and what was not read. **cancel**, and **remove**,
+  a danger button. A removal takes the title's removable folders together
+  (`removeLeftovers`).
+- **Before it sends**, the console reads the title's folders again. Where what
+  goes is no longer what was shown, nothing is sent: the dialog shows the
+  folders as they are now, under “folders changed”.
+- **After it**, the toast says “removed”. A removal that kept a folder, removed
+  fewer than shown or could not read one is a warning banner, “partly removed”
+  or “not removed”, with what happened under **details**. A refusal leaves the
+  dialog open under “couldn’t remove the leftovers”, with the server's words
+  under **details**.
+- **It is not read again** on the catalog's stream, as each read walks the
+  disks: it reads when it opens, when the window comes back to the front and
+  after a removal.
+- **Nothing left** shows “no leftovers”. A katalog-manager without the list
+  shows “couldn’t load the leftovers”.
 
 ## Settings
 
@@ -1504,7 +1579,7 @@ built keeps its words.
 |---|---|
 | The apps | the headings “catalog” · “catalog admin” · under them “Every title and its files” · “Scans, processing and rules” · in the top bar “/ catalog” · “/ catalog admin” |
 | The side navigation of catalog | the group “work”: “titles” · “collections” |
-| The side navigation of catalog admin | the group “work”: “needs attention” · “scans” · “activity” · “processing” · “rules” · the group “setup”: “libraries” · “settings” |
+| The side navigation of catalog admin | the group “work”: “needs attention” · “scans” · “activity” · “processing” · “rules” · “leftovers” · the group “setup”: “libraries” · “settings” |
 | needs attention | the headings “failed steps” · “titles that break a rule” · their counts “12” · the columns “title” · “step” · “attempts” · “last error” · “failed” · “next retry”, its values as the view processing writes them · “retry” · “all in processing” · the rules by the names the view rules gives them, each with its count · “all in rules” · a screen reader's “needs attention, 12” |
 | needs attention, nothing to fix | “nothing needs attention” · “No processing step has failed, and every title keeps the rules.” · “open scans” |
 | The top bar | the search “search apps…”, its results and the bell's words as [the home page](../portal/home.md#words) and the portal's bell have them · where portal-api doesn't answer, under the search “Can't reach the portal.” |
@@ -1517,6 +1592,7 @@ built keeps its words.
 | titles, nothing yet | “no titles yet” · “The catalog lists a title for every movie and episode a scan takes in.” · “open scans” |
 | A title's page, the head | “enrich” · “match by hand” · “package” · “Re-encode” · “validate” · “delete” |
 | A title's page, the tabs | “details” · “episodes” · “artwork” · “files” · “subtitles” · “extras” · “trailers (2)” · “cast (14)” · “chapters (12)” · “tracks” · “segments (3)” · “steps (9)” · “diagnostics” |
+| A title that waits | “waits for” · “storage” · “permission” · “subtitle file” · “record” |
 | details, the fields | “Title” · “Sort title” · “How the title sorts in lists.” · “Original title” · “Year” · “Tagline” · “Description” · “Genres” · “New genres” · “Genres the catalog doesn't have yet, separated by commas.” · “Tags” · “Separated by commas.” · “Minimum age (years)” · “From 0 to 21. People with an age limit see the title only when their limit is at least this.” |
 | details, a field's source | “by hand” · “files” · “enrichment” · “file name” · “use the catalog's value” · “The catalog's value after saving” |
 | details, the age rating | “Rated 12 in DE, which means from 12 years.” · “Rated as its series: from 12 years.” · “No rating found in CH, DE, US.” |
@@ -1559,6 +1635,8 @@ built keeps its words.
 | scans, nothing yet | “no scans yet” · “scan now” |
 | A scan's page | “scan of Movies” · “12 Nov 2026, 14:00 · started by the schedule · a full scan · took 42 s” · “started by Alex Urban” · “started by a file change” · “a full scan” · “the changed files” · “Scanning…” · “This scan found 12,400 more files than it lists.” · the tabs “everything” · “added” · “changed” · “gone” · “passed over” · “search files” · the columns “file” · “what happened” · “title” · “match” · the sentence under what happened, in the server's words · “open title” · “match by hand” · “describe by hand” |
 | A scan's page, nothing to list | “nothing changed” · “This scan found every file as the last scan left it.” · on a tab: “nothing added” · “nothing changed” · “nothing gone” · “nothing passed over” |
+| leftovers | “leftovers” · the columns “title” · “removed on” · “kind” · “folder” · “size” · “state” · “handoff” · “package” · the states “removable” · “link” · “unreadable” · “unknown” · “in use” · “original” · “can be taken in again” · “kept by the removal” · “being written” · “details” · “not read” · “no leftovers” |
+| leftovers, removing | “remove” · “remove leftovers” · “title” · “removed on” · “what goes” · “what stays” · “nothing to remove” · “folders changed” · “cancel” · “removed” · “partly removed” · “not removed” · “folders removed” · “size” · “kept” · “state” · “loading” · “couldn’t remove the leftovers” · “couldn’t load the leftovers” · “Loading the leftovers” |
 | settings, the page | “settings” · the groups “keys” · “scanning” · “age ratings” · “languages and sound” · “originals” · “processing again” · “rules check” · “chapters” · “picture areas” · “file check” · “other settings” · “Default: 24 hours.” · “Default: off.” · “reset” · “unsaved changes” · “cancel” · “save changes” · “Settings saved” · “No changes to save” · “Couldn't save the settings.” |
 | settings, the keys | “set” · “not set” · “clear” · “A key is never shown again once it is set.” · “Not set. The key this installation was given is used, where it has one.” · “TMDB key set” · “TMDB key cleared” · “TMDB doesn't take this key. It was not stored.” |
 | settings, the controls | “any time” · “between” · “and” · “off” · “at” · “lifted to” · “LUFS” · “seconds” · “minutes” · “hours” · “days” · the names, the values and the sentences of the table in the section Settings |
