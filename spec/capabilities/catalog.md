@@ -48,7 +48,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Set the metadata key the catalog looks titles up with: A TMDB key, write-only, checked with TMDB first: a refused one is not stored. Cleared, the env default (katalog-tmdb Secret) holds
 - Fill titles' texts, artwork, cast and crew and age ratings from a reference database: Console: enrich one title again. Pending titles, people, ratings and backdrops API only. A video still fills missing artwork
 - Match a title by hand: search again by a corrected title, or pin its TMDB id: For a title the search got wrong, or one scanned before there was a key, which is listed by its file name
-- Edit a title's texts, genres, tags and age rating by hand, kept from enrichment: Console: title, year, tagline, description, and the lock. Genres, tags, a by-hand age rating and a new title API only
+- Edit a title's texts, genres, tags and age rating by hand, kept from enrichment: Console: title, year, tagline, description, the lock. The other fields, their sources, emptying or giving back one, a new title: API only
 - Remove a title from the catalog, and its files and package when asked: A show takes its episodes; files go only when ticked and the title typed. Each removal is logged; the log is API only
 - Correct the language of a title's audio or subtitle track: Wins over the file's tag; the packager labels the track with it the next time it packages the title
 - Browse every title with its state and files, its episodes, and each person's credits: The list shows every title its filters keep, 50 at a time; a title's page and the states of the views are not the spec's yet (K.C5, K.C25)

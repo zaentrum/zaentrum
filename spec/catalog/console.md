@@ -1036,9 +1036,7 @@ last page. `items` stays as it is.
 
 - **The search** is one text, not a list of words: an item matches where its
   title, its sort title or its original title holds it whole. No character in
-  it is a wildcard, and the two lowercase sigmas of Greek are one. The catalog
-  keeps no original title until K.C6 is built, and until then a search reads
-  the title and the sort title.
+  it is a wildcard, and the two lowercase sigmas of Greek are one.
 - **A file that is gone** is an item's own file: `missing` picks a movie or an
   episode whose file is gone, as `items` does. A series and a season have no
   file, so an episode whose file is gone is picked and its series is not,
@@ -1097,6 +1095,34 @@ refused, so that a filter named wrongly never answers every item.
    title, sort title, year, tagline and description as `MANUAL`, and the lock
    goes on keeping what else it keeps today: the rating, the runtime and the
    credits. The console sets `metadataLocked` no more.
+
+As built:
+
+| Operation | Takes | Answers | Refuses with |
+|---|---|---|---|
+| `Item.fieldSources` | | the source of each of the nine fields | |
+| `Item.originalTitle` | | the original title, or none | |
+| `updateItemFields` | `id`; `set`, the fields by hand, one given `null`, `""` or `[]` empty; `giveBack`, the fields given back | the item as it is then | `ENRICHMENT_UNAVAILABLE`; `ITEM_FIELD`, with the field, for a value the field does not take, for an empty title, and for a field in both; `CATALOG_BUSY`; `NOT_FOUND` |
+
+- **What enrichment gives is asked by the title's match**, never by a search.
+  A title without a match has nothing of enrichment, and giving a field of it
+  back is not refused. A title that is given another match meanwhile is asked
+  for again.
+- **After enrichment comes the file's name**, for the title, the sort title and
+  the year. A title no source names keeps the one it has. Tags and a minimum
+  age given back are none.
+- **A sort title that is not by hand** goes with a title given back, and stays
+  as it is while the title is by hand.
+- **A minimum age emptied by hand** leaves the certification's age in force.
+- **A field given back of a locked title** is the next source's from then on,
+  though the lock stands. A lock and `updateItem` keep fields by hand as this
+  write does, and unlocking gives back all but the tags and the minimum age.
+- **A title from before this change** has no source noted. Until its next
+  refresh, scan or edit, a value its details file gives reads `FILES`; any
+  other reads `ENRICHMENT` where the title is matched and `FILE_NAME` where it
+  is not. `FILE_NAME` is also said of a value nothing else says the source of,
+  as one the title was handed over with. The title gets its original title at
+  its next refresh.
 
 ### Matches
 
@@ -1394,7 +1420,7 @@ that is the owner's, or takes away something the console has today.
 | K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title, five orders, 1 to 200 rows after a cursor, and the count of all that match | built |
 | K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | built |
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
-| K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | approved |
+| K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | built |
 | K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go | approved |
 | K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title and a year, the best first; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched | approved |
 | K.C9 | match by hand, and describe by hand | Catalog console | identify: a dialog with a title and a “tmdb id”; the match is taken unseen, and what happened is a line of the server's words; a title that is not matched is told by its missing ids alone | the section Match by hand and describe by hand: identify is named match by hand, and its dialog has a search by title and year, the matches to choose from, the id, what a match replaces, and the toast; describe by hand on the tab details; the banner of a title that is not matched; both reached from a scan's page | approved |
