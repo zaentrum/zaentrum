@@ -801,8 +801,9 @@ An id in a details file makes the match certain.
   the match stays. Else the `imdb` and `tvdb` ids count for more than the
   `tmdb` id.
 - **An id changes nothing** of a match when the reference database does not
-  know it, when it names a title of the other kind, or when another title of
-  the same type has it; such an id is never given to a second title. The
+  know it, when an `imdb` or a `tvdb` id names a title of the other kind, or
+  when another title of the same type has it; such an id is never given to a
+  second title. A `tmdb` id is read as one of the title's own kind. The
   title's step says which id of which file.
 - **Left out** are the file's ids of a title an admin matched by hand, and of a
   movie or a show matched before the catalog noted who made a match. A file
