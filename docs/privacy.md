@@ -1,6 +1,6 @@
 # Privacy policy for the chino apps
 
-This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 20 December 2026.
+This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 25 December 2026.
 
 ## Who holds your data
 
@@ -32,7 +32,6 @@ The apps have no switch for these events. The operator of your server can read t
 
 ## Other services
 
-- **Google Fonts, web app only.** When the page loads, your browser asks Google's font service for the typefaces. Google sees your IP address and your browser's details. The app has no switch for this; a browser can block the request. The other apps carry their typefaces inside.
 - **Google Cast, Android phone app only.** When you press Cast, the phone gives your TV's Google player the address of the video on your server, with a temporary pass, and the title, pictures and subtitle addresses. The TV loads the video from your server. Google's Cast software, part of Google Play services, finds the TV and runs the session under Google's terms; this page does not cover that. If you never press Cast, none of it happens. The iPhone app has no Cast.
 - **Trailer links.** A trailer that exists only online opens outside the app, in the YouTube app or a browser, when you choose it. That service sees what you open.
 
