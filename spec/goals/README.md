@@ -100,7 +100,7 @@ flowchart TD
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 2 there, 5 partly, 4 not there | 17 in 1 area, 5 served by nothing | 2, 2 with a target, 2 approved |
 | [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 7 partly, 3 not there | 67 in 5 areas, 13 served by nothing | 8, 8 with a target, 6 approved |
 | [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 1 partly, 3 not there | 26 in 3 areas, 14 served by nothing | 2, 2 with a target, 1 approved |
-| [Trust it](#trust-it) | what being open adds | — | 4: 3 there, 1 partly | 5 in 1 area | 4, 4 with a target, 4 approved |
+| [Trust it](#trust-it) | what being open adds | — | 4: 4 there | 5 in 1 area | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
 
 <!-- generated: by-goal -->
@@ -206,7 +206,7 @@ The platform leaves things out on purpose; anyone adds them as an addon, and cha
 
 Anyone can see what it does, check it, change it, and count on it staying open. Needed by: [Run it oneself](#run-it-oneself).
 
-- **Expected of it:** [4 expectations](../capabilities/expectations.md#trust-it): 3 there, 1 partly.
+- **Expected of it:** [4 expectations](../capabilities/expectations.md#trust-it): 4 there.
 - **Capabilities:** [Releases one can trust](../capabilities/platform.md#releases-one-can-trust) (5).
 - **Served by:** `chino-web`, `zaentrum-portal`, `katalog-manager-ui`, `chino-api`, `chino-stream`, `live-worker`, `katalog-api`, `katalog-manager`, `katalog-ingest`, `analyzer`, `transcoder`, `packager`, `zaentrum-operator`, `zae`, `shared-files`.
 
@@ -214,7 +214,7 @@ Anyone can see what it does, check it, change it, and count on it staying open. 
 |---|---|---|---|---|---|
 | A security hole can be reported in private | security | a policy that says where and how | a security policy in every repository, private reporting on, an answer within 7 days | a security policy in every repository, with private reporting on and an answer within 7 days | — |
 | Every image can be traced to the source it was built from | security | signatures, a record of each build, a list of what an image holds | every image of a release is signed with the build's record and list, from v0.6.4 on; the subtitler's are not signed | every released image signed, with the record of its build and the list of what it holds published | — |
-| What the apps send stays with whoever runs the server | security | what leaves the apps for anyone else | nothing to their publisher; an avatar service, a font service and Google Cast are called | nothing but to the server, and to what the person starts themselves, such as casting; avatars and fonts come from the server | [What the apps send](../../docs/releases.md#what-the-apps-send) |
+| What the apps send stays with whoever runs the server | security | what leaves the apps for anyone else | nothing to their publisher; Google Cast is called, and the server's sign-in page asks a font service | nothing but to the server, and to what the person starts themselves, such as casting; avatars and fonts come from the server | [What the apps send](../../docs/releases.md#what-the-apps-send) |
 | A stranger can change it and have the change taken in | maintainability | a guide to contributing, and tests that run on every change | one guide to contributing shows in every repository, each has an AGENTS.md of its own; every repository's tests run on its pull requests | a guide to contributing in every repository, and its tests run on every change | — |
 <!-- end: by-goal -->
 

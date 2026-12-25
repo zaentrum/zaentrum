@@ -157,6 +157,6 @@ For the goal [Trust it](../goals/README.md#trust-it).
 |---|---|---|---|---|
 | Report a security hole in private | there | — | [`report-security-hole`](./platform.md#releases-one-can-trust) built | — |
 | Check where an image comes from and what it holds | there | — | [`trace-image-to-source`](./platform.md#releases-one-can-trust) built | — |
-| The apps send nothing to anyone but the server | partly | build | [`call-only-the-server`](./platform.md#releases-one-can-trust) partial | — |
+| The apps send nothing to anyone but the server | there | — | [`call-only-the-server`](./platform.md#releases-one-can-trust) built | — |
 | Change it and have the change taken in | there | — | [`contribute-change`](./platform.md#releases-one-can-trust) built | — |
 <!-- end: expectations -->

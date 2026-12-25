@@ -158,18 +158,18 @@ capability, the face that has it and the face that lacks it.
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 87 | 20 | 37 | 181 | 1 |
+| Web | 88 | 19 | 37 | 181 | 1 |
 | Phone | 76 | 42 | 38 | 169 | 1 |
 | Android TV | 81 | 24 | 36 | 184 | 1 |
-| Samsung TV | 46 | 29 | 65 | 185 | 1 |
-| Portal | 52 | 17 | 28 | 229 | 0 |
-| Catalog console | 15 | 15 | 24 | 272 | 0 |
+| Samsung TV | 47 | 28 | 65 | 185 | 1 |
+| Portal | 53 | 16 | 28 | 229 | 0 |
+| Catalog console | 16 | 14 | 24 | 272 | 0 |
 | CLI | 55 | 12 | 39 | 220 | 0 |
 | Resource | 34 | 5 | 7 | 280 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 552 | 513 | 39 | 48 | 366 | 135 | 0 |
+| 552 | 513 | 39 | 48 | 365 | 136 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -191,8 +191,8 @@ a decision record rules it out.
 | [Share it with a household](./expectations.md#share-it-with-a-household) | 11 | 2 | 5 | 4 | 0 | 0 |
 | [Run it oneself](./expectations.md#run-it-oneself) | 12 | 2 | 7 | 3 | 0 | 0 |
 | [Make it one's own](./expectations.md#make-it-ones-own) | 6 | 2 | 1 | 3 | 0 | 0 |
-| [Trust it](./expectations.md#trust-it) | 4 | 3 | 1 | 0 | 0 | 0 |
-| all | 62 | 10 | 32 | 18 | 1 | 1 |
+| [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
+| all | 62 | 11 | 31 | 18 | 1 | 1 |
 
 Nothing serves 57 of the 326 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
