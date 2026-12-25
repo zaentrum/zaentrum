@@ -215,7 +215,7 @@ flowchart LR
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 32 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 33 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
-| 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
+| 34 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 35 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 36 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 5 | 5 | 0 |
 | 37 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
@@ -951,7 +951,7 @@ The typefaces in the apps' own bundles, and the addon interfaces listed with a v
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [T.C5](../platform/trust.md#changes) | The typefaces in the apps' own bundles | Web, Samsung TV, Portal, Catalog console | approved |
+| [T.C5](../platform/trust.md#changes) | The typefaces in the apps' own bundles | Web, Samsung TV, Portal, Catalog console | built |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 
 ## The capability descriptor's version 2
