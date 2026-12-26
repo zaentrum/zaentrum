@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 552 |
 | proposed | 48 |
-| approved | 365 |
-| built | 136 |
+| approved | 363 |
+| built | 138 |
 | verified | 0 |
 | withdrawn | 3 |
 
@@ -145,7 +145,7 @@ Approving the change takes the recommendation.
 | [L.C5](../catalog/library.md#changes) | Folders of a library | Server | built |
 | [L.C7](../catalog/library.md#changes) | Scans on a schedule | Server | built |
 | [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | built |
-| [L.C17](../catalog/library.md#changes) | A title as one file | Server | approved |
+| [L.C17](../catalog/library.md#changes) | A title as one file | Server | built |
 | [N.C10](../platform/home.md#changes) | The Samsung TV app keeps plain http to home addresses | Samsung TV | approved |
 | [N.C12](../platform/home.md#changes) | The one-machine install announces itself | Images | approved |
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
