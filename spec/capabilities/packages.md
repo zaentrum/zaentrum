@@ -209,7 +209,7 @@ flowchart LR
 | 25 | [The household's machine: installing and updating](#the-households-machine-installing-and-updating) | Groundwork in every repository | 23 | 0 | 22 | 1 | 0 |
 | 26 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 27 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
-| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 3 | 10 | 0 |
+| 28 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
 | 29 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 20 | 5 | 0 |
 | 30 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 31 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
@@ -848,8 +848,8 @@ Several libraries with their folders, scans that run by themselves, collections 
 | [L.C8](../catalog/library.md#changes) | Scans as files arrive | Server | built |
 | [L.C12](../catalog/library.md#changes) | Collections kept by the catalog | Server | built |
 | [L.C13](../catalog/library.md#changes) | Collections made from enrichment | Server | built |
-| [L.C16](../catalog/library.md#changes) | The media tool in the catalog's image | Images | approved |
-| [L.C17](../catalog/library.md#changes) | A title as one file | Server | approved |
+| [L.C16](../catalog/library.md#changes) | The media tool in the catalog's image | Images | built |
+| [L.C17](../catalog/library.md#changes) | A title as one file | Server | built |
 | [L.C19](../catalog/library.md#changes) | The documentation | Docs | approved |
 
 ## The catalog console

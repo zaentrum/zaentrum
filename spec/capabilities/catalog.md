@@ -128,7 +128,7 @@ The packages the apps play, and the originals they were made from: verified, the
 - Move a platform's store into the library layout, verify it, and undo it: A staging tool, then the catalog's routes with a service token; no zae command. library.layout v2 switches the scan and workers
 - Check a title's files on disk: its original, its package, and whether they match: Read-only: ok, no package, original missing, stale, codec mismatch, retired or lost; a show rolls up its episodes
 - Fill in what the catalog records of titles' originals: probe, size and tracks: API only, for titles packaged before the catalog kept these; running one again changes nothing
-- Take a title out of the library again as one ordinary file: matters once an original is retired: its package is renditions in segments, not a file
+- Take a title out of the library again as one ordinary file: API only: a movie or an episode comes back as one file, from its package or original; no page or command; a whole series is refused
 - Back up the library's files along with the databases: the backups are dumps of the bundled databases; the media volume is left to its storage
 - Rebuild the catalog from the library's files after the database is lost: a tool outside the platform reads the records of the id-named layout; nothing in the platform starts it
 
