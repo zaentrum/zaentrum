@@ -70,6 +70,9 @@ flowchart LR
   p_consoles_words["The portal and the consoles in the person's language"]
   p_open_product["What an open product owes"]
   p_descriptor_v2["The capability descriptor's version 2"]
+  p_several_storages["New titles on another storage"]
+  p_storages_looked_after["Storages looked after"]
+  p_move_titles["Titles moved between storages"]
   p_admin_commands["Everything an admin does, also from a terminal"]
   p_running_commands["Backups, storage and alerts, also from a terminal"]
   p_step_facts["The pipeline's facts and triggers"]
@@ -156,6 +159,11 @@ flowchart LR
   p_catalog_console --> p_consoles_words
   p_groundwork --> p_open_product
   p_groundwork --> p_descriptor_v2
+  p_library --> p_several_storages
+  p_descriptor_v2 --> p_several_storages
+  p_several_storages --> p_storages_looked_after
+  p_catalog_console --> p_storages_looked_after
+  p_storages_looked_after --> p_move_titles
   p_descriptor_v2 --> p_admin_commands
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
@@ -224,21 +232,24 @@ flowchart LR
 | 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
-| 39 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 40 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
-| 41 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 42 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
-| 43 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 44 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 45 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 46 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 47 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal, The pipeline's facts and triggers, The pipeline's decision points | 7 | 7 | 0 | 0 | 0 |
-| 48 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
-| 49 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
-| 50 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
-| 51 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, The pipeline's decision points | 2 | 2 | 0 | 0 | 0 |
-| 52 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
+| 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
+| 39 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 4 | 4 | 0 | 0 | 0 |
+| 40 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
+| 41 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
+| 42 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
+| 43 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
+| 44 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 45 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
+| 46 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 47 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 48 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 49 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 50 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal, The pipeline's facts and triggers, The pipeline's decision points | 7 | 7 | 0 | 0 | 0 |
+| 51 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
+| 52 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
+| 53 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
+| 54 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, The pipeline's decision points | 2 | 2 | 0 | 0 | 0 |
+| 55 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -988,6 +999,38 @@ Version 2 of the descriptor in which services and addons declare their commands:
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C23](../portal/operations.md#changes) | The capability descriptor's version 2 | CLI, Server, Docs | built |
+
+## New titles on another storage
+
+A second storage takes the new titles, the old ones stay and play, room is counted before a job starts, and a storage that is away stops its own titles alone (ADR-0028). L.C23 and L.C24 are released first. After: [The library](#the-library), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [L.C20](../catalog/library.md#changes) | Storages for titles | Server | proposed |
+| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | proposed |
+| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | proposed |
+| [L.C23](../catalog/library.md#changes) | A storage that is away | Server | proposed |
+| [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | proposed |
+| [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | proposed |
+
+## Storages looked after
+
+Further volumes measured and checked, originals retired on named storages, the console's view, and the format's tools and the documentation with several storages (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [K.C37](../catalog/console.md#changes) | storages | Catalog console | proposed |
+| [L.C25](../catalog/library.md#changes) | Further volumes measured and checked | Operator, Portal, Server | proposed |
+| [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
+| [L.C29](../catalog/library.md#changes) | The format and the documentation with several storages | Docs, Server | proposed |
+
+## Titles moved between storages
+
+An admin moves a title to another storage while it may be playing (ADR-0028). After: [Storages looked after](#storages-looked-after).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, Catalog console, CLI | proposed |
 
 ## Everything an admin does, also from a terminal
 
