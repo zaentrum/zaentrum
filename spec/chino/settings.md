@@ -832,7 +832,9 @@ when an account signs in or another is chosen, and when settings open. Until
 the server has answered, it uses what it last knew for that account, and the
 first values where it knew nothing. It doesn't wait for the answer to start a
 title. The audio and the subtitles of what is playing don't change when an
-answer comes; the next title goes by it.
+answer comes, the server's list of subtitle languages among them; the next
+title goes by it. While that list is unknown, empty or couldn't be read, no
+language counts as offered, and subtitles are `off` at first.
 
 A change applies on the device at once, and the app sends that field alone.
 Of two devices that change one field, the one whose change reaches the server
@@ -865,12 +867,15 @@ A choice made on a device before this change is not lost, and it never
 replaces one the account already has. After the first read of an account's
 settings from a server that keeps them, the app sends the device's earlier
 choice for each of the five fields the server answers `null`, and only for
-those. It does this once for each account on the device.
+those. It does this once for each account on the device. Each is sent right
+after such a read: where the request fails, the app reads again before the
+next try, so that a choice the account got meanwhile stays.
 
-- **Which accounts.** Those signed in on the device when the updated app first
-  runs, as the device's settings were everyone's there; where none is, the
-  first one that signs in. An account added later takes nothing from the
-  device.
+- **Which accounts.** Those signed in on the device when the app first finds
+  that the server keeps the settings, as the device's settings were everyone's
+  there; where none is, the first one that signs in. An account added later
+  takes nothing from the device. A sign-out before that uses nothing up. The
+  deletion of an account ends that account's part in it alone.
 - **What is a choice.** A value that is only the default is not one. Android's
   apps keep a setting once the person sets it, so a value they keep is a
   choice. The web, the iOS app and the Samsung TV app write every setting when
@@ -885,6 +890,13 @@ A server that doesn't say `features.playback_settings` keeps none of the five
 fields. The app sends none of them, and each setting works on the device as
 before, one for everyone who watches there, with no error and no other text.
 What is set meanwhile is a choice made before, for when the server is updated.
+
+A server can also stop keeping them while an app runs, when it is set back to
+an earlier version. The app sees it by an answer without the five fields, or by
+`setting_unknown`. It then drops nothing, neither a change that waits nor the
+values last known, says nothing, and asks for `features.playback_settings`
+again. Only an answer named for the field, such as `countdown_seconds_invalid`,
+is a refusal.
 
 ## 16.5 The account
 
