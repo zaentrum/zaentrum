@@ -205,7 +205,7 @@ flowchart LR
 | 19 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 20 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 21 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
-| 22 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 1 | 20 | 6 | 0 |
+| 22 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 28 | 0 | 22 | 6 | 0 |
 | 23 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 24 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 2 | 17 | 0 |
 | 25 | [Reaching it at home](#reaching-it-at-home) | Groundwork in every repository | 16 | 0 | 13 | 3 | 0 |
@@ -694,9 +694,9 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C3](../chino/settings.md#167-changes) | The languages offered, and their order | Web, Phone app, Samsung TV | approved |
 | [16.C4](../chino/settings.md#167-changes) | Binge watching: three settings with their lines | Web, Phone app, Android TV, Samsung TV | approved |
 | [16.C5](../chino/settings.md#167-changes) | Downloads: the picked quality | Phone app | approved |
-| [16.C6](../chino/settings.md#167-changes) | The server group | Phone app, Samsung TV | approved |
+| [16.C6](../chino/settings.md#167-changes) | The server group | Phone app, Android TV, Samsung TV | approved |
 | [16.C7](../chino/settings.md#167-changes) | The feedback group | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C8](../chino/settings.md#167-changes) | about, with the version | Web, Phone app, Android TV, Samsung TV | approved |
+| [16.C8](../chino/settings.md#167-changes) | about, with the version and the privacy policy | Web, Phone app, Android TV, Samsung TV | approved |
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
 | [16.C10](../chino/settings.md#167-changes) | Report a bug: the dialog | Web, Phone app | approved |
 | [16.C11](../chino/settings.md#167-changes) | Report a bug on a TV | Android TV, Samsung TV | approved |
@@ -710,12 +710,13 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C19](../chino/settings.md#167-changes) | Loading and couldn't load | Web, Phone app, Android TV | approved |
 | [16.C20](../chino/settings.md#167-changes) | iOS: a crash files a report | Phone app (iOS) | approved |
 | [16.C26](../chino/settings.md#167-changes) | Reports into a GitLab project | Server, Operator | built |
-| [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
 | [16.C28](../chino/settings.md#167-changes) | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | built |
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C31](../chino/settings.md#167-changes) | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | built |
 | [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | built |
+| [16.C35](../chino/settings.md#167-changes) | A switch for every on or off setting, after its name | Web, Phone app, Android TV, Samsung TV | approved |
+| [16.C36](../chino/settings.md#167-changes) | No explaining text under a setting or a group | Web, Phone app, Android TV, Samsung TV | approved |
 
 ## The apps in their devices' stores
 

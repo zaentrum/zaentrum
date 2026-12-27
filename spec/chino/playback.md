@@ -899,12 +899,11 @@ browser engine instead, it sends what the web sends.
 
 ## 11.14 The audio setting
 
-Settings has one audio language, “Original” or a language, with this text under
-it, the same in every app:
-
-> Titles play with audio in the language you pick here, where they have it.
-> With Original, each title plays in the language it was made in. A choice in
-> the player applies only to what's playing now.
+Settings has one audio language, “Original” or a language, the same in every
+app, with no text under it ([chapter 16](./settings.md), section 16.4.1). A
+title plays with audio in the language picked, where it has it; with Original,
+each title plays in the language it was made in. A choice in the player applies
+only to what's playing.
 
 ### 11.14.1 A title's 5.1 track
 
@@ -1199,4 +1198,4 @@ sideways, at 780 × 360 dp.
 | A trailer that isn't there | trailer not available |
 | The web only | play · unmute |
 | Playback info | playback info · how it plays · the package · the stream now · quality changes · this browser can decode · this device can decode |
-| The audio setting | the text of section 11.14 |
+| The audio setting | Audio · Original ([chapter 16](./settings.md)) |

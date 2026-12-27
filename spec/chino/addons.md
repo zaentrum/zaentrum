@@ -1022,11 +1022,11 @@ Figure 19.25: Settings on a phone, further down: what the server's addons add.
 
 1. **addons**, a group of its own before **about**, there while the server
    has a contribution for the person.
-2. **An addon**: its name, and what it adds, in the app's own words: search,
-   a title's page, pages.
+2. **An addon**: its name and, as its value, what it adds, in the app's own
+   words: search, a title's page, pages.
 
-The group holds nothing to press. On a computer and a TV it is the same
-group, in the place settings have for it there.
+The group holds nothing to press, and no line explains it. On a computer and a
+TV it is the same group, in the place settings have for it there.
 
 ## 19.11 Changes
 
@@ -1163,8 +1163,8 @@ status, an action's label, its question and its toast.
 | An action that failed | That didn't work: requests didn't answer. · That didn't work: requests refused it. |
 | A progress's value line (19.C21), in the person's language | “62%” (in German “62 %”) · “1.4 of 2.2 GB” · “3 of 8 episodes” · “12 MB/s” · “about 4 minutes left”, “about 1 hour left”, “less than a minute left” · joined by “ · ” |
 | A progress, for a screen reader | the title, then the value: “Sintel, 62%, 1.4 of 2.2 GB” |
-| Settings, the group | addons · What the people who run this server added to the app. |
-| Settings, what an addon adds | search · a title's page · pages |
+| Settings, the group | addons |
+| Settings, what an addon adds | search · a title's page · pages; more than one joined by “, ”: “search, a title's page” |
 
 The words of the portal and of `zae`:
 

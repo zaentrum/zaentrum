@@ -303,7 +303,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 |---|---|---|---|---|
 | `keep-on-watchlist` | 6.C8, 6.C9, 6.C20 | build | `chino-api PUT /api/v1/me/watchlist/{id}`, `chino-api DELETE /api/v1/me/watchlist/{id}`, `chino-api GET /api/v1/me/watchlist` and 2 more | — |
 | `see-lists` | 8.C1, 8.C2, 8.C3, 8.C9, 8.C10, 8.C11, 8.C12, 8.C15, 8.C16 | — | `chino-api GET /api/v1/me/watchlists`, `chino-api GET /api/v1/me/watchlists/{listId}` | `watchlist-shelf-size` |
-| `see-lists-by-kind` | 8.C18, 16.C25 | — | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
+| `see-lists-by-kind` | 8.C18, 16.C25, 16.C35, 16.C36 | — | `chino-api GET /api/v1/me/settings`, `chino-api PATCH /api/v1/me/settings`, `chino-api GET /api/v1/me/watchlists` and 1 more | `watchlist-by-kind` |
 | `put-title-in-lists` | 6.C8, 6.C9, 6.C10 | build | `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api DELETE /api/v1/me/watchlists/{listId}/items/{itemId}`, `chino-api GET /api/v1/me/watchlists/memberships` | — |
 | `create-list` | 8.C4, 8.C5, 8.C17 | — | `chino-api POST /api/v1/me/watchlists` | `list-name-length`, `lists-per-account` |
 | `create-list-from-title` | 6.C10, 6.C9 | build | `chino-api POST /api/v1/me/watchlists`, `chino-api PUT /api/v1/me/watchlists/{listId}/items/{itemId}` | `list-name-length`, `lists-per-account` |
@@ -593,7 +593,8 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | Set the audio and subtitle languages titles start in | person | built | built | built | partial | — | — | [16.4.1](../chino/settings.md#1641-language), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account), [11.14](../chino/playback.md#1114-the-audio-setting), [12.10](../chino/subtitles.md#1210-the-setting) |
 | Set how episodes follow one another: auto-skip, auto-play next, the countdown | person | built | partial | built | built | — | — | [16.4.2](../chino/settings.md#1642-binge-watching), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account) |
 | Set every setting back to its first value at once | person | built | — | — | — | — | — | [16.2.1](../chino/settings.md#1621-the-web) |
-| See the app's version, to tell the people who run the server | person | no | no | no | no | — | — | [16.4.6](../chino/settings.md#1646-about) |
+| See the app's version, to tell the people who run the server | person | built | no | no | no | — | — | [16.4.6](../chino/settings.md#1646-about) |
+| Read the apps' privacy policy from settings | person | no | no | no | built | — | — | [16.4.6](../chino/settings.md#1646-about) |
 | Report a bug to the people who run the server | person | built | built | built | partial | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug), [17.13](../chino/errors.md#1713-when-an-action-fails) |
 | Report a bug from the player's error, with what the player knows of it | person | built | built | built | no | — | — | [11.17](../chino/playback.md#1117-states), [16.4.5](../chino/settings.md#1645-report-a-bug) |
 | File a bug report by itself when the app crashes | system | built | partial | built | built | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug) |
@@ -605,7 +606,8 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 - Set the audio and subtitle languages titles start in: Samsung: Original and eight fixed languages with texts of its own, not the server's subtitle languages
 - Set how episodes follow one another: auto-skip, auto-play next, the countdown: the phone app has no countdown, and its player reads only auto-play next; the phone and the TVs add auto-skip credits
 - Set every setting back to its first value at once: the web only, without asking; the spec recommends leaving it out
-- See the app's version, to tell the people who run the server: no app shows its version
+- See the app's version, to tell the people who run the server: only the web shows its version
+- Read the apps' privacy policy from settings: only the Samsung TV app has the row
 - Report a bug to the people who run the server: only where the server takes reports, but Samsung offers it always; the TVs pick one of six choices instead of typing
 - Report a bug from the player's error, with what the player knows of it: Android TV: report this problem, with its list of choices; Samsung's failure screen offers no report
 - File a bug report by itself when the app crashes: iOS files none
@@ -615,10 +617,11 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19, 16.C33, 16.C34 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
-| `set-binge-watching` | 16.C1, 16.C4, 16.C27, 16.C33, 16.C34 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
+| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19, 16.C33, 16.C34, 16.C36 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
+| `set-binge-watching` | 16.C1, 16.C4, 16.C33, 16.C34, 16.C35, 16.C36 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
 | `reset-settings` | 16.C9 | — | — | — |
 | `see-app-version` | 16.C8 | build | — | — |
+| `read-privacy-policy` | 16.C8 | build | — | — |
 | `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | build | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-playback-bug` | 11.C45, 16.C10 | build | `chino-api POST /api/v1/feedback` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-crash` | 16.C20 | build | `chino-api POST /api/v1/feedback` | `auto-report-limit`, `report-dedup-window`, `bug-report-target` |

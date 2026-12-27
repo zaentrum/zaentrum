@@ -374,33 +374,64 @@ doesn't have.
 
 ## 16.3 Settings
 
+The web, the phone app, Android TV and the Samsung TV app have one settings
+page, and the two TV apps the same one. The groups come in this order, with
+these names:
+
+| Group | Holds | Where |
+|---|---|---|
+| account | who is signed in · watch history | the TV apps |
+| language | Audio · Subtitles | every app |
+| binge watching | Auto-skip intros · Auto-play next episode · Countdown before skip or next episode | every app |
+| watchlist | Separate movies and shows | every app (section 16.4.7) |
+| home rows | continue watching · next up · recently added movies · recently added shows · top rated | every app (section 16.4.8) |
+| downloads | Download quality · Download over Wi-Fi only | the phone app (section 16.4.3) |
+| server | Connected to · change server | the phone and TV apps |
+| feedback | report a bug | every app, where the server takes reports |
+| addons | each addon and what it adds | every app, where an addon adds something ([chapter 19](./addons.md), section 19.10) |
+| about | Version · Privacy policy | every app |
+
+A setting that is on or off is a switch, and one that takes one of several
+values is a select. A switch stands after its setting's name: the name at the
+left and the switch at the right end of the same line. No line explains a
+setting or a group: a setting is its name and its value or state.
+
+Only what the platform needs differs:
+
+| Platform | Difference |
+|---|---|
+| Computer | cards in two columns |
+| Phone | one column; the groups downloads and server; back in the bar |
+| TV | sections without cards, larger rows, the focus ring, lists opened with OK; the account first; no downloads |
+
+The web has no server group, as it belongs to the server it comes from.
+
 ### 16.3.1 On a computer
 
-Figure 16.7 shows settings on a computer, with the gear at the rail's foot
-current: the heading, then the groups in two columns, each the design system's
+Figure 16.7 shows the whole of settings on a computer, with the gear at the
+rail's foot current: the heading, then the groups in two columns, language in
+the left one and the others in the right one, each the design system's
 card with the group's name as its title, as its [forms and
 settings](https://nalet.github.io/design-system/patterns/forms-and-settings/)
 draws a card of settings that apply at once.
 
-![Figure 16.7: Settings on a computer, at 1280 × 800](./img/settings-computer.png)
+![Figure 16.7: Settings on a computer, the whole page, 1280 wide](./img/settings-computer.png)
 
-Figure 16.7: Settings on a computer, at 1280 × 800.
+Figure 16.7: Settings on a computer, the whole page, 1280 wide.
 
-1. **Audio**, the design system's select, in a field with its label and its
-   hint: the language titles play in, “Original” or a language (section
-   16.4.1). Its list is the browser's own.
+1. **Audio**, the design system's select, in a field with its label: the
+   language titles play in, “Original” or a language (section 16.4.1). Its list
+   is the browser's own.
 2. **Subtitles**, a select too: the language subtitles come on in, “off” or one
    of the server's subtitle languages (section 16.4.1).
-3. **The text under a setting**, the field's hint, says what it does. The two
-   language settings have the same text in every app, the audio's from [chapter
-   11](./playback.md) and the subtitles' from [chapter 12](./subtitles.md).
-4. **A switch**, the design system's: its track comes before the setting's
-   name, and it applies at once, with nothing to save. The line under it says
-   what it does (section 16.4.2).
-5. **Countdown**, a select of the seconds, from 1 s to 15 s.
-6. **report a bug**, a button, only where the server takes reports (section
+3. **A switch**, the design system's, at the right end of the line its
+   setting's name starts: it applies at once, with nothing to save.
+4. **Countdown before skip or next episode**, a select of the seconds, from
+   1 s to 15 s.
+5. **report a bug**, a button, only where the server takes reports (section
    16.4.5).
-7. **Version**, the app's version (section 16.4.6).
+6. **Version**, the app's version (section 16.4.6).
+7. **Privacy policy**, a row that opens it (section 16.4.6).
 
 ### 16.3.2 On a phone held upright
 
@@ -417,10 +448,9 @@ Figure 16.8: Settings on a phone held upright, at 360 × 780 dp.
 2. **A language field**, the design system's select, 42 dp high on a phone.
    Its list is the phone's own: it opens over the page, with the chosen
    language marked as the phone marks a choice.
-3. **The text** under the field, as on a computer.
-4. **The switches**, as on a computer, each with its track before its name. A
-   tap on the switch or on its name flips it; the area that takes the tap is 48 dp
-   high, more than the switch draws.
+3. **The switches**, as on a computer, each at the right end of its name's
+   line. A tap on the switch or on the name flips it; the area that takes the
+   tap is 48 dp high, more than the switch draws.
 
 Figure 16.9 shows the end of the page, which on a phone holds two groups more.
 
@@ -432,15 +462,15 @@ Figure 16.9: Settings on a phone held upright, further down.
    download in. The phone's own list shows each quality with what an hour takes
    at it, “Medium (720p) · about 932 MB an hour”, as
    [chapter 13](./downloads.md) specifies; the field shows the picked quality's
-   name, and its hint what an hour takes at it. The group, **downloads**, shows
-   only where the phone keeps downloads and the server offers them.
+   name. The group, **downloads**, shows only where the phone keeps downloads
+   and the server offers them.
 2. **Download over Wi-Fi only**, a switch, on until it is switched off
    ([chapter 13](./downloads.md)).
-3. **server**: the server the app is connected to, and **change server**, a
-   button (section 16.4.4).
+3. **server**: **Connected to** with the server's address, and **change
+   server**, a button (section 16.4.4).
 
-The groups **feedback** and **about** follow, as on a computer. The web on a
-phone has the layout of figure 16.8, without downloads and server.
+The groups **feedback**, **addons** and **about** follow, as on a computer. The
+web on a phone has the layout of figure 16.8, without downloads and server.
 
 ### 16.3.3 On a phone held sideways
 
@@ -452,11 +482,10 @@ differs from figure 16.8.
 
 Figure 16.10: Settings on a phone held sideways, at 780 × 360 dp.
 
-1. **language**, alone in the left column, with Audio and Subtitles and their
-   texts.
-2. **binge watching** heads the right column, and downloads, server, feedback
-   and about follow under it, as the computer has its groups; the page
-   scrolls.
+1. **language**, alone in the left column, with Audio and Subtitles.
+2. **binge watching** heads the right column, and watchlist, home rows,
+   downloads, server, feedback, addons and about follow under it, as the
+   computer has its groups; the page scrolls.
 
 The tabs are the rail at the left and the bar is slimmer, as on every screen of
 a phone held sideways ([chapter 2](./frame.md)). A language field's list is the
@@ -473,66 +502,59 @@ that more of them fits inside the safe area.
 
 Figure 16.11: Settings on a TV, at 960 × 540 dp.
 
-1. **account**: who is signed in, in a row that takes the focus. OK opens the
-   account page (section 16.5.4). A TV has no avatar's menu, so this row is its
-   way to the account.
-2. **A language**, the design system's select, 42 dp high, shows what is set.
-   Focused, it has the TV focus of a row: the ring inside its edge, the lighter
-   surface. OK opens the TV's own list over the page, in the look of the
-   player's menus, with the setting's language focused; picking one closes it,
-   and so does Back. This was set out while the design system had no list for
-   a TV; since 0.5.0 its select opens one itself on a TV, over the dimmed
-   page.
-3. **The text** under the row, as on a computer.
-4. **binge watching** and the groups after it follow below. The page scrolls as
-   the focus goes down, and OK flips a switch. A switch that is busy shows its
-   choice and takes no press.
+1. **account**, the first group: who is signed in, the name and the email
+   address, in a row that takes the focus, and under it the row **watch
+   history**. OK on the first opens the account page (section 16.5.4), OK on
+   the second the history's page (section 16.5.1). A TV has no avatar's menu,
+   so these rows are its way to both.
+2. **A select**, the design system's, shows what is set. Its rows are larger
+   than a phone's, and focused it has the design system's TV focus of a row.
+   OK opens the TV's own list over the page, in the look of the player's menus,
+   headed by the setting's name in lowercase, with the value that is set
+   focused; picking one closes it, and so does Back. This was set out while
+   the design system had no list for a TV; since 0.5.0 its select opens one
+   itself on a TV, over the dimmed page. The countdown opens the same way.
+3. **binge watching** and the groups after it follow below. The page scrolls as
+   the focus goes down, and OK flips a switch, which is the computer's and the
+   phone's, drawn larger. A switch that is busy shows its choice and takes no
+   press.
 
-A TV has no downloads: watchlist, where the server has it (section 16.4.7),
-then server, feedback and about follow binge watching, as on a phone.
+A TV has no downloads: after binge watching come watchlist, home rows, server,
+feedback, addons and about.
 
 ## 16.4 What settings holds
 
 ### 16.4.1 Language
 
-Three settings: the app's own language, and one each for the audio and the
-subtitles. Each has a text under it that is the same in every app.
-
-**App language**, the first field of the group, is the design system's select.
-It offers “Same as the phone”, then each language the app has, by its own name
-and in alphabetical order: “Deutsch”, “English”. The first option names the
-device: “Same as the tablet”, “Same as the TV”, and on the web “Same as the
-browser”. With it the app speaks the first of the device's languages it has,
-and English where it has none of them. A choice applies at once, on every
-screen. Its text:
-
-> The language of chino's menus and messages. Your choice goes with your
-> account, to every device you sign in on.
-
-The choice is kept with the account, on the server, as the other settings a
-person makes are (section 16.4.9). An app asks for it when it starts and when it comes back to the
-front, and until the server has answered it speaks the language it spoke last
-for that account. On a TV, each account's language holds while that account is
-watching. A server that keeps no language for an account leaves the choice on
-the device, and the text ends after its first sentence. Titles keep the
-language the library has them in; their audio and their subtitles have the two
-settings below.
+Two settings, one for the audio and one for the subtitles, each the design
+system's select.
 
 **Audio** offers “Original”, then every language by name, as no server names
-the languages of its audio. With “Original”, each title plays in the language
-it was made in. Its text, from [chapter 11](./playback.md):
-
-> Titles play with audio in the language you pick here, where they have it.
-> With Original, each title plays in the language it was made in. A choice in
-> the player applies only to what's playing now.
+the languages of its audio. A title plays with audio in the language picked,
+where it has it, and with “Original” in the language it was made in
+([chapter 11](./playback.md), section 11.14).
 
 **Subtitles** offers “off”, then the server's subtitle languages, read from its
-configuration; a server that names none offers every language by name. Its text, from [chapter 12](./subtitles.md):
+configuration; a server that names none offers every language by name. The
+subtitles picked come on when a title's audio is in another language; otherwise
+only the foreign-language parts get subtitles, where a title has them
+([chapter 12](./subtitles.md), section 12.10). A choice in the player, of audio
+or of subtitles, applies only to what's playing.
 
-> Subtitles in the language you pick here come on when a title's audio is in
-> another language. Otherwise, only the foreign-language parts get subtitles,
-> where a title has them. A choice in the player applies only to what's playing
-> now.
+**App language** is not on the page while an app speaks one language. Once it
+has more than one (change 16.C23), it is the first field of the group, a select
+too. It offers “Same as the phone”, then each language the app has, by its own
+name and in alphabetical order: “Deutsch”, “English”. The first option names
+the device: “Same as the tablet”, “Same as the TV”, and on the web “Same as the
+browser”. With it the app speaks the first of the device's languages it has,
+and English where it has none of them. A choice applies at once, on every
+screen. It is kept with the account, on the server, as the other settings a
+person makes are (section 16.4.9). An app asks for it when it starts and when
+it comes back to the front, and until the server has answered it speaks the
+language it spoke last for that account. On a TV, each account's language holds
+while that account is watching. A server that keeps no language for an account
+leaves the choice on the device. Titles keep the language the library has them
+in.
 
 Where every language is offered, the person's own come first: the one set, and
 the language of the device or the browser. All the others follow in
@@ -574,19 +596,19 @@ its own controls send; one that arrives all the same is a save that failed
 
 ### 16.4.2 Binge watching
 
-| Setting | The line under it | At first |
+| Setting | What the player does with it | At first |
 |---|---|---|
-| Auto-skip intros | Skips the intro and the recap on every episode after the first one you watch in a row. | on |
-| Auto-play next episode | Starts the next episode when the credits roll. Off, the up next card waits until you play it. | on |
-| Countdown | Seconds the player counts down before it skips the intro or the recap, or starts the next episode. | 3 seconds, from 1 to 15 |
+| Auto-skip intros | skips the intro and the recap on every episode after the first one watched in a row | on |
+| Auto-play next episode | starts the next episode when the up next card has counted down; off, the card waits until it is played | on |
+| Countdown before skip or next episode | counts down these seconds before it skips the intro or the recap, or starts the next episode | 3 seconds, from 1 to 15 |
 
 Auto-skip intros and Auto-play next episode are the design system's switches,
-and Countdown is its select, “1 s” to “15 s”, each with its line as the hint.
-What the player skips, its countdown and its up next card are specified in
-[chapter 11](./playback.md). An episode that starts with its intro and was
-opened from the one before starts past it at once, without a countdown, while
-Auto-skip intros is on. Whether the lines name the recap on an app whose
-player doesn't skip one yet is change 16.C27.
+and the countdown is its select, “1 s” to “15 s”. What the player skips, its
+countdown and its up next card are specified in [chapter 11](./playback.md). An
+episode that starts with its intro and was opened from the one before starts
+past it at once, without a countdown, while Auto-skip intros is on. No app has
+a setting for the credits: up next takes their place, and Auto-play next
+episode says whether the next episode starts by itself.
 
 ### 16.4.3 Downloads
 
@@ -596,8 +618,9 @@ group shows only where the phone keeps downloads and the server offers them.
 
 ### 16.4.4 Server
 
-The phone and TV apps say which server they are connected to: “Connected to
-media.example.com.” **change server** opens the screen of
+The phone and TV apps say which server they are connected to: **Connected to**
+with the server's address, as a name and its value. **change server**, a button
+under it, opens the screen of
 [chapter 3](./start.md) headed **change server**, with the address of the server
 connected now in its field, and **cancel**. Once the new server has answered,
 the app asks first where something would be lost (section 16.5.5), then signs
@@ -608,10 +631,8 @@ has no server group: it belongs to the server it comes from.
 
 The group **feedback** shows only when the server takes reports, which its
 configuration says. Without it, the group isn't there at all, so the app never
-offers a report that goes nowhere. Its text says who receives the reports and
-what goes with them: “Reports go to the people who run this server, with
-details of the app and the device. Crashes and playback failures are reported
-on their own.”
+offers a report that goes nowhere. It holds one button and no text: who receives
+a report, and what goes with it, is said in the dialog.
 
 **report a bug** opens the design system's dialog of figure 16.12.
 
@@ -716,27 +737,33 @@ The iOS app does this as the Android app does:
 
 ### 16.4.6 About
 
-**about** holds the app's version, so the person can tell the people who run
-the server which one they have when something goes wrong.
+**about** is the page's last group, in every app, with two rows.
+
+**Version** is the app's version, so the person can tell the people who run the
+server which one they have when something goes wrong.
+
+**Privacy policy** opens the apps' [privacy policy](../../docs/privacy.md): the
+web in a new tab, the phone app in the phone's browser. A TV has no browser, so
+the TV apps show the whole text and the address it is published at on a screen
+of their own, which Back closes.
 
 ### 16.4.7 Watchlist
 
-| Setting | The line under it | At first |
-|---|---|---|
-| Separate movies and shows | Every list shows its movies in one row and its shows in another. Your choice goes with your account, to every device you sign in on. | off |
+| Setting | At first |
+|---|---|
+| Separate movies and shows | off |
 
 The group **watchlist** comes after binge watching. Separate movies and shows
-is the design system's switch, its line as the hint; what it does to the lists
-is specified in section 8.8.1 of [chapter 8](./watchlist.md). The group shows
+is the design system's switch; on, every list shows its movies in one row and
+its shows in another, as section 8.8.1 of [chapter 8](./watchlist.md)
+specifies. The group shows
 only where the server keeps the setting and can fill a list by kind; elsewhere
 it is left out. While the account's choice is being read, the switch is busy
 and shows the choice last known on the device, off where there is none. Where
 that read failed, the switch shows that choice and works, and the lists follow
 it until the choice is read again. A device forgets that choice when the
 account leaves it: at a sign-out, where the account is removed from a TV or
-deleted, and at a change of server. The group's heading is written in the case
-the page's other groups have. The figures of section 16.3 don't draw the
-group.
+deleted, and at a change of server.
 
 ### 16.4.8 Home
 
@@ -744,11 +771,9 @@ group.
 |---|---|
 | continue watching · next up · recently added movies · recently added shows · top rated | on |
 
-The group **home** comes after watchlist. Under its heading one line says what
-it is for: “Choose which rows home shows. Your choice goes with your account,
-to every device you sign in on.” Each row has one switch, the design system's,
-named as the row is written in section 4.6.2, and no line of its own. The
-group shows only where `/api/config` says `features.home_rows`; elsewhere it is
+The group **home rows** comes after watchlist. Each row has one switch, the
+design system's, named as the row is written in section 4.6.2. The group shows
+only where `/api/config` says `features.home_rows`; elsewhere it is
 left out, and home shows every row.
 
 A switch changes on the device at once, and home follows without a reload. The
@@ -782,8 +807,10 @@ on one device alone, and no settings page gains a text for any of this.
 | Separate movies and shows | `watchlist_by_kind` | `true`, `false` | `false` |
 | The rows of home | `home_rows_hidden` | ids of rows (section 16.4.8) | none, every row shows |
 
-The credits are never skipped by themselves (change 16.C4), so there is no
-field for it.
+The credits are never skipped by themselves (change 16.C4), so no app has the
+setting Auto-skip credits and there is no field for it: no account holds a value
+for it. A value an app has kept on a device under that setting stays kept and is
+ignored; nothing is deleted.
 
 | Kept on the device, or not kept | Why |
 |---|---|
@@ -902,7 +929,9 @@ is a refusal.
 
 The account page says who is signed in and holds what ends a sign-in. On a
 computer and a phone, **account** in the
-avatar's menu opens it; on a TV, the first row of settings.
+avatar's menu opens it; on a TV, the first row of settings. Settings itself holds
+no account actions: switch account, sign out and delete account are on this page.
+The Samsung TV app has this page as Android TV has it.
 
 ### 16.5.1 On a computer
 
@@ -997,9 +1026,9 @@ Figure 16.16: The account, on a TV, at 960 × 540 dp.
 
 1. **sign out**, a button, has the focus when the page opens.
 2. **delete account**, the danger button, right of it.
-3. **The watch history** is not on this page. A row of settings' account group,
-   beside **see your account**, opens it on a page of its own, as section
-   16.5.1 says; OK on an entry opens the title page.
+3. **The watch history** is not on this page. The row **watch history** of
+   settings' account group, under who is signed in, opens it on a page of its
+   own, as section 16.5.1 says; OK on an entry opens the title page.
 
 On a TV, the avatar in the top bar opens who's watching
 ([chapter 2](./frame.md)), so the page has no switch account.
@@ -1187,19 +1216,19 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
-| 16.C1 | The groups, their order and their headings | Web, Phone app, Android TV, Samsung TV | Web: binge watching, audio, subtitles, feedback, then reset to defaults, the first three with a line under the heading. Phone app: Account, Binge watching, Downloads, Server, Support, Audio, Subtitles, in mixed case. Android TV: binge watching, audio, subtitles, account, server, feedback, each with a line under its controls. Samsung TV: Binge watching, Audio, Subtitles, Account, Server, Feedback, in mixed case, each with a line | figures 16.7 to 16.11: language, binge watching, downloads (phone), server (phone and TV), feedback, about, lowercase, without a line of a group's own; each group the design system's card with its name as the title, on a TV a section under the design system's heading; on a TV the account row first; on a computer and on a phone held sideways, two columns. The phone app's Account group goes with 16.C12 | approved |
-| 16.C2 | The language settings: their names, texts and menus | Web, Phone app, Android TV, Samsung TV | Web: the groups audio and subtitles, their texts above the cards, each field named “Preferred language”, the browser's own list; a server's few subtitle languages a row of buttons. Phone app: a field opens its menu under it, in the page, the chosen language blue with a small square before it. Android TV: rows named “Language”, their menus headed “audio language” and “subtitle language”. Samsung TV: buttons, each language in its own words, “Deutsch”, “日本語”, and texts of its own, “Default audio language. …” | figures 16.7, 16.8 and 16.11: one group, language, with Audio and Subtitles after App language (16.C23), each the design system's select in a field with its label and its text as the hint (section 16.4.1); on the web and the phone its list is the browser's or the phone's own; on a TV the TV's own list over the page, in the look of the player's menus, the chosen language blue with the small square, set out while the design system had no list for a TV (since 0.5.0 its select opens one itself on a TV) | approved |
+| 16.C1 | The groups, their order and their headings | Web, Phone app, Android TV, Samsung TV | Web: language, binge watching, watchlist, home, feedback, addons, about. Phone app: Account, Binge watching, Watchlist, Home, Downloads, Server, Support, Audio, Subtitles, addons, in mixed case. Android TV: binge watching, watchlist, home, audio, subtitles, account, server, feedback, addons. Samsung TV: Binge watching, Audio, Subtitles, Watchlist, Home, Account, Privacy, Server, Feedback, addons, in mixed case, its focus a blue ring that doesn't grow | the table of section 16.3 and figures 16.7 to 16.11: account (TV), language, binge watching, watchlist, home rows, downloads (phone), server (phone and TV), feedback, addons, about, in this order and in lowercase; each group the design system's card with its name as the title, on a TV a section without a card under the design system's heading, with larger rows and the design system's TV focus; on a computer and on a phone held sideways, two columns, language alone in the left one. The phone app's Account group goes with 16.C12 | approved |
+| 16.C2 | The language settings: their names, texts and menus | Web, Phone app, Android TV, Samsung TV | Web: the groups audio and subtitles, their texts above the cards, each field named “Preferred language”, the browser's own list; a server's few subtitle languages a row of buttons. Phone app: a field opens its menu under it, in the page, the chosen language blue with a small square before it. Android TV: rows named “Language”, their menus headed “audio language” and “subtitle language”. Samsung TV: buttons, each language in its own words, “Deutsch”, “日本語”, and texts of its own, “Default audio language. …” | figures 16.7, 16.8 and 16.11: one group, language, with Audio and Subtitles, each the design system's select in a field with its label and nothing under it (section 16.4.1), App language before them only once an app has a second language (16.C23); on the web and the phone its list is the browser's or the phone's own; on a TV the TV's own list over the page, in the look of the player's menus, the chosen language blue with the small square, set out while the design system had no list for a TV (since 0.5.0 its select opens one itself on a TV) | approved |
 | 16.C3 | The languages offered, and their order | Web, Phone app, Samsung TV | Web: Original or off, then every language in alphabetical order. Phone app: Original and eight languages for the audio. Samsung TV: Original or Off and the same eight, for both | section 16.4.1: Original, then the person's own languages, the one set and the device's or the browser's, then every other in alphabetical order, each named as the player's menus name it; for the subtitles off, then the server's subtitle languages, or every language where it names none | approved |
-| 16.C4 | Binge watching: three settings with their lines | Web, Phone app, Android TV, Samsung TV | Web, since 14 December 2026: Countdown the design system's select, “1 s” to “15 s”, 3 s at first, its line as the hint; the lines of Auto-skip intros and Countdown without the recap (16.C27); Auto-skip intros and Auto-play next episode still switches of the web's own, not yet the design system's. Phone app: “Auto-skip intros & recaps”, “Auto-skip credits” and “Auto-play next episode”, without lines, and no countdown. Android TV: the same three as on and off buttons with lines of their own, and “Countdown before auto-skip”, 5 s at first. Samsung TV: the same as one ON or OFF button each, the countdown 10 s at first | the table in section 16.4.2: Auto-skip intros and Auto-play next episode as the design system's switches, Countdown as its select, 1 s to 15 s, 3 s at first, each with its line as the hint; no Auto-skip credits. The player's side is chapter 11's (11.C20, 11.C22, 11.C27) | approved |
-| 16.C5 | Downloads: the picked quality | Phone app | the chosen quality's row blue, with a check mark | the design system's select (figure 16.9): its list the phone's own, each quality with what an hour takes at it, in the words of [chapter 13](./downloads.md); the field shows the picked quality's name, and its hint what an hour takes at it, “About 932 MB an hour.” | approved |
-| 16.C6 | The server group | Phone app, Samsung TV | Phone app: a row, “Change server”, with the server's address under it. Samsung TV: “Connected to media.example.com.”, then “Connecting to a different server signs out the accounts on this one.” and **Change server** | “Connected to media.example.com.” and **change server**, a button (figure 16.9) | approved |
-| 16.C7 | The feedback group | Web, Phone app, Android TV, Samsung TV | Web: “Reports go to the people who run this server, with a screenshot of the page if you attach one.”, a row “Report a bug” with “Opens a short form. Crashes and playback failures are also reported automatically, without a screenshot.” Phone app: “Support”, a row “Report a bug” with “Tell the people who run this server. The app's and the device's details go with your report.” Android TV: that line, and **report a problem**. Samsung TV: always there, “Something not working? File a bug straight to the dev backlog — …”, **Report a problem** | feedback, only where the server takes reports, with “Reports go to the people who run this server, with details of the app and the device. Crashes and playback failures are reported on their own.” and **report a bug**, a button (figure 16.7, section 16.4.5) | approved |
-| 16.C8 | about, with the version | Web, Phone app, Android TV, Samsung TV | no app shows its version | **about**, with Version and the app's version (figure 16.7, section 16.4.6) | approved |
+| 16.C4 | Binge watching: three settings with their lines | Web, Phone app, Android TV, Samsung TV | Web, since 14 December 2026: Countdown the design system's select, “1 s” to “15 s”, 3 s at first, its line as the hint; the lines of Auto-skip intros and Countdown without the recap (16.C27); Auto-skip intros and Auto-play next episode still switches of the web's own, not yet the design system's. Phone app: “Auto-skip intros & recaps”, “Auto-skip credits” and “Auto-play next episode”, without lines, and no countdown. Android TV: the same three as on and off buttons with lines of their own, and “Countdown before auto-skip”, 5 s at first. Samsung TV: the same as one ON or OFF button each, the countdown 10 s at first | the table in section 16.4.2: Auto-skip intros and Auto-play next episode as the design system's switches, **Countdown before skip or next episode** as its select, 1 s to 15 s, 3 s at first, nothing under any of them; no Auto-skip credits in any app, a value kept under it staying kept and ignored (section 16.4.9). The player's side is chapter 11's (11.C20, 11.C22, 11.C27) | approved |
+| 16.C5 | Downloads: the picked quality | Phone app | the chosen quality's row blue, with a check mark | the design system's select (figure 16.9): its list the phone's own, each quality with what an hour takes at it, in the words of [chapter 13](./downloads.md); the field shows the picked quality's name, with nothing under it | approved |
+| 16.C6 | The server group | Phone app, Android TV, Samsung TV | Phone app: a row, “Change server”, with the server's address under it. Android TV: “Connected to media.example.com.” and **change server**. Samsung TV: “Connected to media.example.com.”, then “Connecting to a different server signs out the accounts on this one.” and **Change server** | **Connected to** with the server's address, as a name and its value, and **change server**, a button (figure 16.9, section 16.4.4). The Samsung TV's sentence about signing out goes together with 16.C14, not before it: until then a press signs every account out at once | approved |
+| 16.C7 | The feedback group | Web, Phone app, Android TV, Samsung TV | Web: “Reports go to the people who run this server, with a screenshot of the page if you attach one.”, a row “Report a bug” with “Opens a short form. Crashes and playback failures are also reported automatically, without a screenshot.” Phone app: “Support”, a row “Report a bug” with “Tell the people who run this server. The app's and the device's details go with your report.” Android TV: that line, and **report a problem**. Samsung TV: always there, “Something not working? File a bug straight to the dev backlog — …”, **Report a problem** | feedback, only where the server takes reports, holding **report a bug**, a button, and no text (figure 16.7, section 16.4.5) | approved |
+| 16.C8 | about, with the version and the privacy policy | Web, Phone app, Android TV, Samsung TV | the web shows its Version under about, the other apps no version. Samsung TV alone has a row **Privacy policy**, in a group of its own, Privacy | **about**, the last group, with **Version** and the app's version, then **Privacy policy**, which opens the policy (figure 16.7, section 16.4.6); the Samsung TV's row moves here and its group Privacy goes | approved |
 | 16.C9 | Web: no reset to defaults | Web | **reset to defaults** at the page's end sets every setting back at once, without asking | Recommended: left out, as no other app has it: a setting is set back by hand, and a stray press loses nothing | approved |
 | 16.C10 | Report a bug: the dialog | Web, Phone app | Web: the instruction “What were you doing, what did you expect, what happened instead?” the box's placeholder; sent, the dialog says “Thanks for the report.” and “It went to the people who run this server as #482.”; not sent, “Couldn't file the report.” and the reason, or “Bug reporting is switched off on this server, so this report can't be filed.” Phone app: the screenshot taken before the dialog opens and attached until “Include screenshot” is switched off; the box without a label, “What went wrong? What did you expect to happen?”, from the player with its error in it; **Cancel** and **Submit**; sent, “Filed bug #482” or “Added to existing bug #482” and “Thanks — the report reached the people who run this server.” | figures 16.12 and 16.23: the design system's dialog: What happened?, a text area in a field, empty, with “What were you doing, what did you expect, what happened instead?” as its hint, as the design system puts an instruction in the hint and not in the placeholder; Attach a screenshot of the page, a checkbox off until ticked, the screenshot taken then; the player's details under **details** and never in the box; **cancel** and **send report**; sent, the dialog closes and the design system's toast says “Report sent as #482”, or “Already reported as #482, your details added”, as it confirms with a toast and not with a dialog that only says it went; not sent, “Couldn't send the report.” and the reason in an error banner in the dialog (section 16.4.5) | approved |
 | 16.C11 | Report a bug on a TV | Android TV, Samsung TV | headed “report a problem” (Samsung TV “Report a problem”), the choices in sentence case, “Playback won't start”, “App is slow”; sent, “Filed bug #482”, then “Sent to the people who run this server.” (Android TV) or “Thanks — the report landed on the dev backlog.” (Samsung TV), and **Close** | **report a bug**, with “What's going wrong? Pick the closest match.” and the choices of section 16.4.5 in lowercase, **playback won't start** to **something else**; sent, the toast of figure 16.23 | approved |
-| 16.C12 | The account page on a computer and a phone | Web, Phone app | Web: “Account”, “Sign out” and “Delete Account” capitalised in the body face, Delete Account in a red outline, “Watch history”, dates such as “Oct 25”. Phone app: **Sign out** beside the name; switch account and delete account only in settings' Account group, with “Your account” and “Sign out” | figures 16.13 and 16.14: **account**, the design system's heading; **sign out**, and on a phone **switch account**, its buttons, across the width on a phone; **delete account** its danger button, amber-outlined; **watch history** its card with that title, dates such as “5 nov”; settings without an account group | approved |
-| 16.C13 | The account on a TV | Android TV, Samsung TV | Android TV: settings' account group with **see your account**, **switch account** and **delete account**; the account page without buttons; nothing signs out. Samsung TV: settings' Account group with the name, **Switch account**, **Sign out** and **Delete Account**; no account page and no watch history; after a sign-out another account becomes active and settings stays | figures 16.11 and 16.16: the account row first in settings; the account page with **sign out**, a button, focused, **delete account**, the danger button, and the watch history; switching from the avatar ([chapter 3](./start.md)); after a sign-out, who's watching or sign in (section 16.5.5) | approved |
+| 16.C12 | The account page on a computer and a phone | Web, Phone app | Web: “Account”, “Sign out” and “Delete Account” capitalised in the body face, Delete Account in a red outline, “Watch history”, dates such as “Oct 25”. Phone app: **Sign out** beside the name; switch account and delete account only in settings' Account group, with “Your account” and “Sign out” | figures 16.13 and 16.14: **account**, the design system's heading; **sign out**, and on a phone **switch account**, its buttons, across the width on a phone; **delete account** its danger button, amber-outlined; **watch history** its card with that title, dates such as “5 nov”; settings without an account group: the phone app's rows Your account, Switch account, Sign out and Delete Account leave settings for the account page | approved |
+| 16.C13 | The account on a TV | Android TV, Samsung TV | Android TV: settings' account group with **see your account**, **switch account** and **delete account**; the account page without buttons; nothing signs out. Samsung TV: settings' Account group with the name, **Switch account**, **Sign out** and **Delete Account**; no account page and no watch history; after a sign-out another account becomes active and settings stays | figures 16.11 and 16.16: the group account first in settings, with the row of who is signed in, which opens the account page, and the row **watch history**, which opens the history's page (16.C29); the account page with **sign out**, a button, focused, and **delete account**, the danger button; switching from the avatar ([chapter 3](./start.md)); after a sign-out, who's watching or sign in (section 16.5.5). The Samsung TV app gets both pages as Android TV has them | approved |
 | 16.C14 | The questions before an account leaves a device | Phone app, Android TV, Samsung TV | Phone app: remove account without downloads, “This removes Anna from this phone. You'll need to sign in again to use the account.”; change server asked only where downloads go or a cast stops, with “Your 31 downloads, 15 GB, are deleted from this phone.”, and nothing of the other accounts. Android TV: remove account, “You'll need to sign in again to use this account on this TV.”; change server asks nothing. Samsung TV: change server signs every account out at once, before an address is typed, and asks nothing | the table in section 16.5.5, each question the design system's dialog, its confirming button the danger button and **cancel** the quiet one before it: “This removes Anna from this phone. Signing in again brings the account back.”, on a TV without the ✕ and with the focus on cancel (figure 16.18); change server from the screen of [chapter 3](./start.md), asked once the new server has answered, where downloads, a cast or another account's sign-in would go (figure 16.19). One change with 13.C5 | approved |
 | 16.C15 | Delete account: one dialog, by name, with nothing to type | Web, Phone app, Android TV, Samsung TV | Web: headed “Delete Account”, the account by its email address “on this server”, “Type DELETE to confirm”, the button filled red. Phone app: only in settings. Android TV, Samsung TV: a screen of its own without the frame, ending in “Press BACK to keep your account.”, the Samsung TV's headed “Delete Account”. The apps: a deleted account goes without a word | figure 16.20: the design system's dialog **delete account**, the account and the server by name, what goes, its amber-outline danger button, nothing to type; on a TV a dialog without the ✕, with the focus on cancel; after a deletion the toast “Account deleted” in the apps (section 16.5.6) | approved |
 | 16.C16 | Delete account's answers | Web, Phone app, Android TV, Samsung TV | each answer under a heading of its own: “Not Deleted” with the server's reason or “This server won't delete your account.”; “Not Available” with “Deleting your account isn't available on this server — ask its administrator.”; “Try Again Later” with the server's message, “Your account couldn't be deleted right now (HTTP 500).”, “The server couldn't be reached.” or “Another account is signed in now. Open Delete Account again.” | the table in section 16.5.6: the code's sentence (17.C17) in the design system's error banner in the dialog; “This server doesn't delete accounts from the apps. Ask the people who run it.” (figure 16.22); “Couldn't delete the account, so nothing was deleted.” and the reason by cause ([chapter 17](./errors.md)) | approved |
@@ -1209,18 +1238,20 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C20 | iOS: a crash files a report | Phone app (iOS) | the iOS app files no report when it ends on an error nobody caught: it has no handler for one and nowhere to keep a report; the Android app, Android TV, the Samsung TV and the web each file one | section 16.4.5: the iOS app writes one report of the kind `crash` before it ends, for a Kotlin error and for an Objective-C exception nobody caught, keeps at most 5 in its own storage and sends them at the next start once someone is signed in, as the Android app does; its fingerprint names the three nearest places in the code by their functions, without addresses, and its details leave out the device's name | approved |
 | 16.C21 | Account lock: setting, changing and removing one's code | Web, Phone app, Android TV, Samsung TV | no app has a code, and the account page says nothing of one | section 16.5.7: on the account page the group **account lock**: without a code “No code. On a device with several accounts, anyone can switch to this account.” and **set a code**; with one “A code is asked before this account opens on a device with several accounts.”, **change code** and **remove code**; each a dialog of the design system with New code and New code again, 4 to 8 digits, and Current code while a code is set; the server keeps and checks it (P.C13), wrong codes counted as in section 3.5.5; **forgot code?** on the web and in the phone app signs the person in again and then asks for a new code alone; on a TV the pad of section 3.5.5; the toasts “Code set”, “Code changed”, “Code removed” | approved |
 | 16.C22 | sign-in and security | Web, Phone app | no app leads to the server's own page for a password, a second factor and one's sign-ins; a password is changed there alone, and nothing says so | section 16.5.8: on the account page **sign-in and security**, a button, over “Change your password, add a second step to your sign-in, and see where you're signed in. This opens the server's sign-in service.”; it opens the address the server names in its configuration, `accountUrl` (P.C15), on the web in a new tab and in the phone app in the phone's browser; not shown on a server that names none, in the phone app while the phone holds two accounts or more, and on a TV | approved |
-| 16.C23 | The app's language | Web, Phone app, Android TV, Samsung TV | no setting: every app is in English whatever the device's language; the group language is to hold Audio and Subtitles alone, and every setting is kept on the device | section 16.4.1: **App language**, the first field of the group language, the design system's select: “Same as the phone” (the tablet, the TV, on the web the browser), then each language the app has by its own name, “Deutsch”, “English”; the app speaks the choice, else the first of the device's languages it has, else English, and before anyone is signed in the device's; a choice applies at once and is kept with the account (16.C24), so the next device speaks it; the app names its language when it opens the sign-in page (`ui_locales`) and first in `Accept-Language`; on a server that keeps no language the choice stays on the device. Built after 2.C13 and 16.C24 | approved |
+| 16.C23 | The app's language | Web, Phone app, Android TV, Samsung TV | no setting: every app is in English whatever the device's language; the group language is to hold Audio and Subtitles alone, and every setting is kept on the device | Later, once an app has more than one language; until then no page shows the setting. Section 16.4.1: **App language**, the first field of the group language, the design system's select: “Same as the phone” (the tablet, the TV, on the web the browser), then each language the app has by its own name, “Deutsch”, “English”; the app speaks the choice, else the first of the device's languages it has, else English, and before anyone is signed in the device's; a choice applies at once and is kept with the account (16.C24), so the next device speaks it; the app names its language when it opens the sign-in page (`ui_locales`) and first in `Accept-Language`; on a server that keeps no language the choice stays on the device. Built after 2.C13 and 16.C24 | approved |
 | 16.C24 | chino-api keeps the app's language and answers with codes | Server | chino-api keeps nothing of a person's settings, and `GET /api/v1/me` answers the subject alone. `DELETE /api/v1/me` answers a refusal or a failure with a sentence for the person in `message`, portal-api's among them, beside a code of its own in `error`: `bearer_in_url`, `account_deletion_unavailable`, `data_not_deleted`, `refused` and `account_not_deleted` (section 16.2.6). Every other failure is a line of English text, and two are read for a word: `POST /api/v1/me/watchlists` and `PATCH /api/v1/me/watchlists/{listId}` (“name exists” and “too many lists”, both 409), and the sign-in check of every route (“invalid token: …”); `POST /api/v1/feedback` says “feedback not configured” with 503 | chino-api: `GET /api/v1/me/settings` answers `{"language": "de"}`, with `null` while nothing is chosen; `PATCH /api/v1/me/settings` sets it or, with `null`, clears it, and answers the settings; any language tag of at most 35 characters is kept, another value is 400 `language_invalid`; kept by the account's subject, deleted with its data. A failure that is a case of its own answers `{"error": code, "detail": "…"}`, with `values` where the code has any, and no `message` (ADR-0023, part 4): `list_name_taken` with `name`, `list_limit` with `limit`, `account_last_admin`, `account_identity_admin`, `account_deletion_unavailable`, `feedback_off`, `token_audience`. portal-api names why it refuses to delete an account (`DELETE /api/portal/me`: `last_admin`, `identity_admin`), and chino-api passes that on. The codes are listed in chino-api's `openapi.yaml`. Every other failure keeps its status and its line | approved |
 | 16.C25 | The watchlist group: Separate movies and shows | Web, Phone app, Android TV, Samsung TV, the server | no app has the setting, and chino-api keeps nothing of a person's settings | Section 16.4.7: the group watchlist after binge watching, with Separate movies and shows, off at first, kept by the account; section 8.8.1 and change 8.C18 say what it does. chino-api keeps it as `watchlist_by_kind` in the store of change 16.C24: `GET /api/v1/me/settings` answers `{"watchlist_by_kind": false}` and `PATCH /api/v1/me/settings` sets it and answers the settings, kept by the account's subject and deleted with its data, a field the store doesn't know refused as `setting_unknown` with its `name`, a value that is no boolean as `watchlist_by_kind_invalid`, both in the form of ADR-0023, part 4, and listed in chino-api's `openapi.yaml`. This change brings the store's server half with this one field; 16.C24 adds `language` to it in its own turn. The apps offer the group where `/api/config` says `features.watchlist_kinds`, which a server with this store says too. Brought forward and approved by the owner on 17 November 2026 | built |
 | 16.C26 | Reports into a GitLab project | Server, Operator | chino-api files reports into an OpenProject project alone, named by the Secret `zaentrum-feedback` with `url`, `token`, `project-id` and `bug-type-id` | section 16.4.5, Where a report goes: the Secret's `kind`, `openproject` as before or `gitlab`, with `url`, `project` and `token`; an issue with the work package's title and text, the screenshot uploaded to the project, the labels `report`, the face and the way it came; the same limits; an unknown kind or a missing key takes no reports and is logged; the operator passes the Secret's keys on as it does today; [self-hosting](../../docs/self-hosting.md#bug-reports-from-the-apps-optional) says both; tests in chino-api that fail before (the owner 2026-12-07) | built |
-| 16.C27 | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | the lines of section 16.4.2 name the recap, which not every player skips yet (11.C20). Web: its player skips the intro alone, and its lines leave the recap out: “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.” Phone app: its player skips nothing, and its switches have no lines. Android TV, Samsung TV: their players skip the intro and the recap, and their lines are their own (16.C4) | Recommended: the lines name only what the app on that device skips; an app whose player skips recaps names them, with the lines of section 16.4.2, and one whose player doesn't yet says “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.”, until 11.C20 is built there. The other choice: the lines stay whole on every app, and 11.C20 comes first, so no app names the recap before its player skips it | proposed |
-| 16.C28 | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | no setting of home; every row of home shows | Recommended: section 16.4.8. The group **home** after watchlist, with one switch for each row of section 4.6.2, named as the row is, in the design system's switch, all on at first, under one line for the whole group. Kept by the account, as 16.C25 keeps Separate movies and shows: chino-api keeps `home_rows_hidden`, the list of the ids of the rows switched off, in the store of 16.C24, `GET /api/v1/me/settings` answering the list, so the choice follows the person to every device. The ids are `continue-watching`, `next-up`, `recently-added-movies`, `recently-added-shows` and `top-rated`. A device changes the list with `PATCH /api/v1/me/settings` and `{"home_rows_hidden": {"add": ["next-up"], "remove": ["top-rated"]}}`, the rows it changed and no others, so a change made on another device from an older copy is kept; the server applies it to the list it holds and answers the settings. An id that is no row, or a value of another shape, is refused as `home_rows_hidden_invalid`, in the form of ADR-0023, part 4. The apps offer the group where `/api/config` says `features.home_rows`, which a server with this store says. Change 4.C26 says what home does with it. The other choice: kept on each device | built |
-| 16.C29 | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | the watch history of section 16.5.1 is one list on the account page of what the person has finished, newest first, up to 60 titles: a movie or a single episode is a row, and each row shows the day. Web, Phone app, Android TV: all three cut it at 60. Samsung TV has no account page and no history (16.C13). chino-api's answer has no total and no count for a month. The store keeps one timestamp for each account and item (`watched_history`; marking sets it to now), so a title that is watched again has only its latest mark, and a viewing before it is lost | Recommended: the history leaves the account page and gets a page of its own, **Watch history**, opened from an entry of the avatar's menu in the same way as an addon's page (section 19.5.5); on a phone it is the same menu. A TV has no avatar's menu, so on Android TV the entry is a row of settings' account group, beside **see your account** (16.C13). The page has a heading for each year with the year's total beside it (“2026 (142)”), and inside it a heading for each month (“November 2026”) with its count. Both can be collapsed. Above them is a choice: all, movies, shows. The counts follow the choice. Each entry has the day it was watched as a number in a boxed square at the left, then the poster, then the title with its year; an episode shows its show, its code and its name. An entry opens the title page. The page opens with the current year and its current month expanded, and everything else collapsed. If the history has nothing in the current month, it opens with the newest year and its newest month. One finished viewing of a movie or an episode counts as one, so a month's count is its number of rows, and a year's total is the sum of its months. A day and a month are those of the viewer's time zone, for the month's boundary and for the day shown on an entry alike: the app sends its zone with the request. A count counts the rows that are visible to that account under the selected choice, across all pages; items that are unavailable to the account are neither listed nor counted. Example: 75 entries in March: the count says 75, the month loads in pages, and all 75 show. Every viewing counts: a movie watched in November and again in December counts twice, once in each month; watched on 11 Nov, 12 Nov and 3 Dec, it is two entries in November and one in December. The list has one row for each viewing, so a title can appear several times, once for each viewing, each with its own day, and a month's count is its number of viewings under the choice. A mark set by hand is one viewing at the time it is set; what taking a mark off does to the viewings is left to issue zaentrum/zaentrum#800. This change depends on that issue, which covers only the store keeping several viewings for one item apart from the watched mark; until it is built the store has one mark for each item. The list is no longer cut at 60: a month's entries load when it is expanded, in pages. Each count comes from chino-api, which gets two new answers that it doesn't give today, so a count is never wrong because of a cut: one request answers the months with their counts, under the choice (all, movies, shows) and the zone; another answers one month's entries in pages, under the same choice and zone. Their exact routes and parameters are left to chino-api's contract. Once this change is built, section 16.5.1 no longer lists the history on the account page (the page of its own does), and the limit of 60 titles is gone; that section is edited when the change is built. Samsung TV is not one of this row's built apps: it follows with the history once its account page lands (16.C13, approved), and then gets the same page. The other choice: a title counts once in a month, or only its latest mark counts (what the store keeps today, without issue #800). The other choice: a show counts once in a month, however many of its episodes were finished. The other choice for the cap: the list stays cut at 60 and a count is only what is listed. The other choice for the place: the history stays on the account page, under its months. Relates to 16.C12, 16.C13 and 16.C19 | built |
+| 16.C27 | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | the lines of section 16.4.2 name the recap, which not every player skips yet (11.C20). Web: its player skips the intro alone, and its lines leave the recap out: “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.” Phone app: its player skips nothing, and its switches have no lines. Android TV, Samsung TV: their players skip the intro and the recap, and their lines are their own (16.C4) | Recommended: the lines name only what the app on that device skips; an app whose player skips recaps names them, with the lines of section 16.4.2, and one whose player doesn't yet says “Skips the intro on every episode after the first one you watch in a row.” and “Seconds the player counts down before it skips the intro or starts the next episode.”, until 11.C20 is built there. The other choice: the lines stay whole on every app, and 11.C20 comes first, so no app names the recap before its player skips it. Withdrawn: the settings have no lines (16.C36) | withdrawn |
+| 16.C28 | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | no setting of home; every row of home shows | Recommended: section 16.4.8. The group **home** after watchlist, with one switch for each row of section 4.6.2, named as the row is, in the design system's switch, all on at first, under one line for the whole group. Kept by the account, as 16.C25 keeps Separate movies and shows: chino-api keeps `home_rows_hidden`, the list of the ids of the rows switched off, in the store of 16.C24, `GET /api/v1/me/settings` answering the list, so the choice follows the person to every device. The ids are `continue-watching`, `next-up`, `recently-added-movies`, `recently-added-shows` and `top-rated`. A device changes the list with `PATCH /api/v1/me/settings` and `{"home_rows_hidden": {"add": ["next-up"], "remove": ["top-rated"]}}`, the rows it changed and no others, so a change made on another device from an older copy is kept; the server applies it to the list it holds and answers the settings. An id that is no row, or a value of another shape, is refused as `home_rows_hidden_invalid`, in the form of ADR-0023, part 4. The apps offer the group where `/api/config` says `features.home_rows`, which a server with this store says. Change 4.C26 says what home does with it. The other choice: kept on each device. The group's name is **home rows** since 16.C1, and its line goes with 16.C36 | built |
+| 16.C29 | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | the watch history of section 16.5.1 is one list on the account page of what the person has finished, newest first, up to 60 titles: a movie or a single episode is a row, and each row shows the day. Web, Phone app, Android TV: all three cut it at 60. Samsung TV has no account page and no history (16.C13). chino-api's answer has no total and no count for a month. The store keeps one timestamp for each account and item (`watched_history`; marking sets it to now), so a title that is watched again has only its latest mark, and a viewing before it is lost | Recommended: the history leaves the account page and gets a page of its own, **Watch history**, opened from an entry of the avatar's menu in the same way as an addon's page (section 19.5.5); on a phone it is the same menu. A TV has no avatar's menu, so on Android TV the entry is a row of settings' account group (16.C13). The page has a heading for each year with the year's total beside it (“2026 (142)”), and inside it a heading for each month (“November 2026”) with its count. Both can be collapsed. Above them is a choice: all, movies, shows. The counts follow the choice. Each entry has the day it was watched as a number in a boxed square at the left, then the poster, then the title with its year; an episode shows its show, its code and its name. An entry opens the title page. The page opens with the current year and its current month expanded, and everything else collapsed. If the history has nothing in the current month, it opens with the newest year and its newest month. One finished viewing of a movie or an episode counts as one, so a month's count is its number of rows, and a year's total is the sum of its months. A day and a month are those of the viewer's time zone, for the month's boundary and for the day shown on an entry alike: the app sends its zone with the request. A count counts the rows that are visible to that account under the selected choice, across all pages; items that are unavailable to the account are neither listed nor counted. Example: 75 entries in March: the count says 75, the month loads in pages, and all 75 show. Every viewing counts: a movie watched in November and again in December counts twice, once in each month; watched on 11 Nov, 12 Nov and 3 Dec, it is two entries in November and one in December. The list has one row for each viewing, so a title can appear several times, once for each viewing, each with its own day, and a month's count is its number of viewings under the choice. A mark set by hand is one viewing at the time it is set; what taking a mark off does to the viewings is left to issue zaentrum/zaentrum#800. This change depends on that issue, which covers only the store keeping several viewings for one item apart from the watched mark; until it is built the store has one mark for each item. The list is no longer cut at 60: a month's entries load when it is expanded, in pages. Each count comes from chino-api, which gets two new answers that it doesn't give today, so a count is never wrong because of a cut: one request answers the months with their counts, under the choice (all, movies, shows) and the zone; another answers one month's entries in pages, under the same choice and zone. Their exact routes and parameters are left to chino-api's contract. Once this change is built, section 16.5.1 no longer lists the history on the account page (the page of its own does), and the limit of 60 titles is gone; that section is edited when the change is built. Samsung TV is not one of this row's built apps: it follows with the history once its account page lands (16.C13, approved), and then gets the same page. The other choice: a title counts once in a month, or only its latest mark counts (what the store keeps today, without issue #800). The other choice: a show counts once in a month, however many of its episodes were finished. The other choice for the cap: the list stays cut at 60 and a count is only what is listed. The other choice for the place: the history stays on the account page, under its months. Relates to 16.C12, 16.C13 and 16.C19 | built |
 | 16.C30 | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | a mark set by hand is one viewing at the time it is set (16.C29), and a play that is marked again as it goes on adds none. A title that is already marked can be marked again by the server, and that adds a viewing too; the mark's date is the time it was last set. No app offers it: the watched control of a marked title only takes the mark off, so a rewatch can't be logged by hand. `POST /api/v1/me/items/{id}/watched` takes no day for a manual mark, only `played_ms_ago` | Recommended: marking a movie or an episode as watched offers **Today** or a chosen day, today or earlier and never later; the viewing is recorded at that day, stored at noon in the viewer's time zone so that it lands on that day in Watch history (16.C29), and a later day is refused. On a title or an episode that is already marked, the page or the episode row also offers **mark again** beside the watched control, which still only takes the mark off, in one press and without a question. **mark again** asks the same question as a first mark, adds another viewing, a rewatch, at the chosen day, and leaves the mark on; the mark's date is the latest viewing. Where: the watched action of the title page and of an episode row (6.C9, 6.C17 to 6.C20); the TV apps use a simple day control that a remote can work. The words are in section 16.9. This replaces the sentence of 16.C29 that a mark set by hand is one viewing at the time it is set. The other choice: a manual mark always has today's date. Relates to 16.C29 and 16.C31 | built |
 | 16.C31 | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | each row of Watch history (16.C29) only opens the title page; a viewing is not changed or removed once it is kept, and taking a mark off keeps the viewings. Samsung TV has no history page (16.C13) | Recommended: each row has an action to **change day**, to any day up to today under the rules of 16.C30, a viewing recorded by playback too, and an action to **delete** it after a confirm. The mark follows the latest viewing: deleting or moving the newest viewing moves the mark's date to the then newest one, and deleting the last viewing takes the mark off, so the Watched pill goes and the title leaves the history. The counts of the page update. Built after 16.C30, in the same area of the server. The other choice: a viewing stays as it was recorded. Relates to 16.C29 and 16.C30 | built |
 | 16.C32 | Watch history: most watched | Web, Phone app, Android TV, the server | the watch history lists viewings by year and month, one row for each (16.C29): a title watched several times is several rows, and nothing ranks them. Samsung TV is left out of this row | Recommended: the page **watch history** (section 16.5.1) gets a choice between **by date**, the list as it is and chosen when the page opens, and **most watched**, of this account only. **most watched** lists each title once, by its number of viewings in the chosen period, the most first and ties by title: its poster, its title with its year, that number, “1 time”, “3 times”, and the day of the last viewing in the period, “last 5 nov 2026”; an entry opens the title page. The period is **this year**, **last year** or **all time**, **all time** at first, its years and days those of the viewer's time zone. The choice all, movies, shows applies as it does by date. A movie counts its viewings; a show is one entry, its number its episodes' viewings in the period divided by its number of episodes, the specials left out of both, to one decimal, as in 5.C23. A title unavailable to the account is neither listed nor counted. The server ranks and counts, and the list loads in pages. A period or choice with nothing in it says “nothing matches this choice”. The other choices for a show: the total of its episodes' viewings, or an entry for each episode | built |
 | 16.C33 | chino-api keeps the playback settings with the account | Server | the store keeps `language`, `watchlist_by_kind` and `home_rows_hidden`, and refuses any other field as `setting_unknown`, the whole request with it | section 16.4.9, The requests: `audio_language`, `subtitle_language`, `auto_skip_intro`, `auto_play_next` and `countdown_seconds`, each `null` until chosen, with their values and refusals; kept by the account's subject and deleted with its data; listed in chino-api's `openapi.yaml`; `features.playback_settings` in `/api/config` | approved |
 | 16.C34 | The settings a person makes go with the account | Web, Phone app, Android TV, Samsung TV | audio, subtitles, the binge watching switches and the countdown are kept on the device, for everyone who watches on it, with first values and language codes that differ by app | section 16.4.9: the five settings read from and saved to the account, one form for a language, one first value in every app (those of 16.C4 and 16.C18), the last known values without a connection with a change sent later, an earlier choice taken over once, and on a server without them the device's own setting as before; nothing new on the settings pages. Built after 16.C33 | approved |
+| 16.C35 | A switch for every on or off setting, after its name | Web, Phone app, Android TV, Samsung TV | the web and the phone app have switches, not all of them the design system's and not placed alike; Android TV has **on** and **off** buttons, Samsung TV one button that reads **ON** or **OFF** | every on or off setting is the design system's switch, its name at the left and the switch at the right end of the same line, in every group (figures 16.7 to 16.9); a tap or OK on the line flips it; on a TV the same switch, larger (section 16.3.4) | approved |
+| 16.C36 | No explaining text under a setting or a group | Web, Phone app, Android TV, Samsung TV | Web: a line under audio, subtitles, each binge watching setting, watchlist, home, feedback and addons. Phone app: under watchlist, home, audio, subtitles, Report a bug, addons and the account rows. Android TV, Samsung TV: under nearly every setting and group. An addon's row: its name over “search · a title's page · pages” | no line under a setting or a group: a setting is its name and its value or state (section 16.3). An addon's row is its name and, as its value, what it adds, “search, a title's page” ([chapter 19](./addons.md), section 19.10). The server's line is 16.C6's | approved |
 
 ## 16.8 States
 
@@ -1278,9 +1309,9 @@ Figure 16.23: The report was sent, on a computer.
 | The server refused to delete it | The code's sentence in an error banner, and **close** |
 | The server doesn't delete accounts | Figure 16.22 |
 | Deleting failed | “Couldn't delete the account, so nothing was deleted.” and the reason, with **delete account** |
-| The app's language is being saved | The select is busy, and shows the choice |
+| The app's language is being saved (16.C23) | The select is busy, and shows the choice |
 | It couldn't be saved | The design system's error banner under the field: “Couldn't save the language.” and the cause's sentence ([chapter 17](./errors.md)); the select and the app go back to the language as it was |
-| The server keeps no language for an account | The choice is kept on the device, and the text under the field ends after its first sentence |
+| The server keeps no language for an account | The choice is kept on the device |
 | Separate movies and shows is being read | The switch is busy, and shows the choice last known on the device, off where there is none |
 | It couldn't be read | The switch shows that choice and works; the lists follow it until the choice is read again |
 | Separate movies and shows is being saved | The switch is busy, and shows the choice |
@@ -1297,15 +1328,16 @@ Figure 16.23: The report was sent, on a computer.
 
 | Where | Text |
 |---|---|
-| Settings | settings · account (TV) · language · binge watching · watchlist · downloads · server · feedback · about |
-| Language | Audio · Original · Subtitles · off · their two texts in section 16.4.1 |
-| Binge watching | Auto-skip intros · Skips the intro and the recap on every episode after the first one you watch in a row. · Auto-play next episode · Starts the next episode when the credits roll. Off, the up next card waits until you play it. · Countdown · Seconds the player counts down before it skips the intro or the recap, or starts the next episode. · 1 s to 15 s · 3 s |
-| Watchlist | watchlist · Separate movies and shows · Every list shows its movies in one row and its shows in another. Your choice goes with your account, to every device you sign in on. · Couldn't save the setting. |
-| Home | home · Choose which rows home shows. Your choice goes with your account, to every device you sign in on. · continue watching · next up · recently added movies · recently added shows · top rated · Couldn't save the setting. |
-| Downloads | Download quality · Medium (720p) · About 932 MB an hour. · in the phone's list: Medium (720p) · about 932 MB an hour · Download over Wi-Fi only ([chapter 13](./downloads.md)) |
-| Server | Connected to media.example.com. · change server |
-| Feedback | Reports go to the people who run this server, with details of the app and the device. Crashes and playback failures are reported on their own. · report a bug |
-| About | Version · 0.1.0 |
+| Settings | settings · account (TV) · language · binge watching · watchlist · home rows · downloads · server · feedback · addons · about |
+| Account (TV) | the account's name and email address · watch history |
+| Language | Audio · Original · Subtitles · off |
+| Binge watching | Auto-skip intros · Auto-play next episode · Countdown before skip or next episode · 1 s to 15 s · 3 s |
+| Watchlist | watchlist · Separate movies and shows · Couldn't save the setting. |
+| Home rows | home rows · continue watching · next up · recently added movies · recently added shows · top rated · Couldn't save the setting. |
+| Downloads | Download quality · Medium (720p) · in the phone's list: Medium (720p) · about 932 MB an hour · Download over Wi-Fi only ([chapter 13](./downloads.md)) |
+| Server | Connected to · media.example.com · change server |
+| Feedback | report a bug |
+| About | Version · 0.1.0 · Privacy policy |
 | The subtitle languages couldn't load | couldn't load the subtitle languages · Can't reach the server. · try again |
 | The account | account · switch account · sign out · delete account · watch history · 5 nov |
 | An empty history | nothing watched yet · A movie or an episode shows here once you finish it, or mark it as watched. |
@@ -1322,7 +1354,7 @@ Figure 16.23: The report was sent, on a computer.
 | The questions | sign out · remove account · change server · cancel · the sentences in section 16.5.5 · Casting on Living Room TV stops. |
 | Delete account | delete account · This deletes the account alex@example.com on media.example.com, and with it: · your watch progress · your lists · your likes · your watch history · your sign-in: you can't sign in with this account again · This can't be undone. · close |
 | Its answers | This server doesn't delete accounts from the apps. Ask the people who run it. · Couldn't delete the account, so nothing was deleted. · Account deleted · account deleted · Your account is deleted, with everything this server kept of you, and you're signed out. · sign in · You are this server's last admin. Make someone else an admin first. · This account also administers the server's sign-in service. Delete it in that service's own console. |
-| App language | App language · Same as the phone · Same as the tablet · Same as the TV · Same as the browser · each language by its own name: Deutsch · English · The language of chino's menus and messages. Your choice goes with your account, to every device you sign in on. · Couldn't save the language. |
+| App language (16.C23) | App language · Same as the phone · Same as the tablet · Same as the TV · Same as the browser · each language by its own name: Deutsch · English · Couldn't save the language. |
 | Account lock | account lock · No code. On a device with several accounts, anyone can switch to this account. · A code is asked before this account opens on a device with several accounts. · set a code · change code · remove code |
 | Its dialogs | New code · New code again · Current code · 4 to 8 digits. · set code · change code · remove code · cancel · A code has 4 to 8 digits. · The two codes differ. · forgot code? · Sign in again to set a new code. · sign in |
 | Its toasts and failures | Code set · Code changed · Code removed · Couldn't set the code. · Couldn't change the code. · Couldn't remove the code. |

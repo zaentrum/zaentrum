@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 208 |
-| a numbered change builds them | 176 |
+| Capabilities that are not built | 209 |
+| a numbered change builds them | 177 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -52,12 +52,12 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 558 |
-| proposed | 48 |
-| approved | 365 |
+| Numbered changes | 560 |
+| proposed | 47 |
+| approved | 367 |
 | built | 142 |
 | verified | 0 |
-| withdrawn | 3 |
+| withdrawn | 4 |
 
 | Of the proposals |  |
 |---|---|
@@ -123,7 +123,6 @@ Approving the change takes the recommendation.
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
-| [16.C27](../chino/settings.md#167-changes) | Binge watching's lines name what the player skips | Web, Phone app, Android TV, Samsung TV | proposed |
 | [16.C28](../chino/settings.md#167-changes) | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C29](../chino/settings.md#167-changes) | Watch history on its own page, by year and month, with a count and a choice of movies or shows | Web, Phone app, Android TV, the server | built |
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |

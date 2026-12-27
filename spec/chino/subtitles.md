@@ -612,15 +612,14 @@ Figure 12.13: What switches on by itself as a title starts.
 
 ## 12.10 The setting
 
-Settings has one subtitle language, “off” or a language, with this text under
-it, the same in every app. The languages offered are the server's subtitle
-languages, read from its configuration, never a list fixed in the app; a server
-that names none offers every language by name.
-
-> Subtitles in the language you pick here come on when a title's audio is in
-> another language. Otherwise, only the foreign-language parts get subtitles,
-> where a title has them. A choice in the player applies only to what's playing
-> now.
+Settings has one subtitle language, “off” or a language, the same in every app,
+with no text under it ([chapter 16](./settings.md), section 16.4.1). The
+languages offered are the server's subtitle languages, read from its
+configuration, never a list fixed in the app; a server that names none offers
+every language by name. Subtitles in the language picked come on when a title's
+audio is in another language; otherwise only the foreign-language parts get
+subtitles, where a title has them. A choice in the player applies only to what's
+playing.
 
 ## 12.11 For the builders
 
@@ -727,4 +726,4 @@ between:
 | The subtitles column's first row | off |
 | The subtitles rows | “English”, “English (CC)”, “German (AI)”, “English (CC, AI)”, “Chinese (Simplified) (AI)”, “English (Commentary)”, “English (Commentary) (CC)”: a track's own words first, then its tags |
 | The timing, in the player's settings menu | subtitle timing · − · + · “0.00s”, “+0.25s”, “−0.50s” · reset ([chapter 11](./playback.md)) |
-| The setting | the text of section 12.10; its first choice “off” |
+| The setting | Subtitles; its first choice “off” ([chapter 16](./settings.md)) |
