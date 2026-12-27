@@ -1,6 +1,6 @@
 # Privacy policy for the chino apps
 
-This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 25 December 2026.
+This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 28 December 2026.
 
 ## Who holds your data
 
@@ -54,7 +54,7 @@ The apps do not ask your age and have no content of their own. What an account c
 
 ## Delete your data
 
-- **Delete account.** Every app has Delete Account in settings (on the web, on the Profile page). It asks your server to delete the account and what the server keeps of it: progress, lists, likes, history and sign-in. When the server confirms, the app removes the account from the device. The server can refuse, for example for its last administrator, or can offer no deletion. Then ask its operator.
+- **Delete account.** Every app has Delete Account, in its settings or on the page of your account. It asks your server to delete the account and what the server keeps of it: progress, lists, likes, history and sign-in. When the server confirms, the app removes the account from the device. The server can refuse, for example for its last administrator, or can offer no deletion. Then ask its operator.
 - **Sign out or remove the account.** This removes the sign-in from this device. On the phone it also deletes that account's downloads. It does not delete anything on the server.
 - **Clear the app's data** in your device's settings, or uninstall the app, to remove everything the app keeps on the device. On the web, clear the site's data in the browser.
 - Everything on the server is the operator's to delete.
