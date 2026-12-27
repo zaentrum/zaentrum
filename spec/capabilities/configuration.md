@@ -68,12 +68,12 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
 - `server-address`: Kept by each app; change server keeps the recent addresses
-- `audio-language`: 16.C18: Original first everywhere; Original plays the file's default track, as no app goes by the original language the server marks yet
-- `subtitle-language`: Samsung offers eight fixed languages; 16.C18: the device's language where the server offers it, else off
-- `auto-skip-intros`: the phone app's player doesn't read it
+- `audio-language`: 16.C18: Original first everywhere; it plays the file's default track yet. 16.C33, 16.C34: kept with the account
+- `subtitle-language`: Samsung offers eight fixed languages. 16.C18: the device's language, else off. 16.C33, 16.C34: kept with the account
+- `auto-skip-intros`: the phone app's player doesn't read it. 16.C33, 16.C34: kept with the account
 - `auto-skip-credits`: 11.C27 and 16.C4 take it away: the credits are never skipped by themselves
-- `auto-play-next`: off, the web's up next card waits; the phone app then shows no up next at all
-- `binge-countdown`: 16.C4: 3 s at first in every app
+- `auto-play-next`: off, the web's up next card waits; the phone app then shows no up next. 16.C33, 16.C34: kept with the account
+- `binge-countdown`: 16.C4: 3 s at first in every app. 16.C33, 16.C34: kept with the account
 - `download-quality`: the Android app only
 - `download-wifi-only`: the Android app only; downloads never wait for a charger
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it

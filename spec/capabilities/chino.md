@@ -590,8 +590,8 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Portal | Catalog console | Spec |
 |---|---|---|---|---|---|---|---|---|
-| Set the audio and subtitle languages titles start in | person | built | built | built | partial | — | — | [16.4.1](../chino/settings.md#1641-language), [11.14](../chino/playback.md#1114-the-audio-setting), [12.10](../chino/subtitles.md#1210-the-setting) |
-| Set how episodes follow one another: auto-skip, auto-play next, the countdown | person | built | partial | built | built | — | — | [16.4.2](../chino/settings.md#1642-binge-watching) |
+| Set the audio and subtitle languages titles start in | person | built | built | built | partial | — | — | [16.4.1](../chino/settings.md#1641-language), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account), [11.14](../chino/playback.md#1114-the-audio-setting), [12.10](../chino/subtitles.md#1210-the-setting) |
+| Set how episodes follow one another: auto-skip, auto-play next, the countdown | person | built | partial | built | built | — | — | [16.4.2](../chino/settings.md#1642-binge-watching), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account) |
 | Set every setting back to its first value at once | person | built | — | — | — | — | — | [16.2.1](../chino/settings.md#1621-the-web) |
 | See the app's version, to tell the people who run the server | person | no | no | no | no | — | — | [16.4.6](../chino/settings.md#1646-about) |
 | Report a bug to the people who run the server | person | built | built | built | partial | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug), [17.13](../chino/errors.md#1713-when-an-action-fails) |
@@ -615,8 +615,8 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
-| `set-binge-watching` | 16.C1, 16.C4, 16.C27 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
+| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19, 16.C33, 16.C34 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
+| `set-binge-watching` | 16.C1, 16.C4, 16.C27, 16.C33, 16.C34 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
 | `reset-settings` | 16.C9 | — | — | — |
 | `see-app-version` | 16.C8 | build | — | — |
 | `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | build | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |

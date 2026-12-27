@@ -27,9 +27,10 @@ the first row of settings.
 
 A setting applies the moment it changes, as the design system's
 [forms and settings](https://nalet.github.io/design-system/patterns/forms-and-settings/)
-has it for switches: there is no save button. Settings are kept on the device,
-for everyone who watches on it, but one: the app's language is the account's,
-and goes with it to every device (section 16.4.1).
+has it for switches: there is no save button. A setting a person makes is the
+account's: it is kept on the server and is the same on every device that
+account signs in on. Only what depends on the device itself, such as the
+download quality, is kept on the device (section 16.4.9).
 
 ## 16.2 As deployed
 
@@ -508,8 +509,8 @@ screen. Its text:
 > The language of chino's menus and messages. Your choice goes with your
 > account, to every device you sign in on.
 
-The choice is kept with the account, on the server; every other setting stays
-on the device. An app asks for it when it starts and when it comes back to the
+The choice is kept with the account, on the server, as the other settings a
+person makes are (section 16.4.9). An app asks for it when it starts and when it comes back to the
 front, and until the server has answered it speaks the language it spoke last
 for that account. On a TV, each account's language holds while that account is
 watching. A server that keeps no language for an account leaves the choice on
@@ -547,7 +548,8 @@ an error takes the box's place, with the reason and **try again** (figure
 16.21).
 
 chino-api keeps each account's settings in one place: the app's language
-(change 16.C24) and Separate movies and shows (change 16.C25). A field is
+(change 16.C24), Separate movies and shows (change 16.C25), the rows of home
+(change 16.C28) and, with change 16.C33, the fields of section 16.4.9. A field is
 answered from the change that brings it on: until 16.C24 is built the answer
 holds `watchlist_by_kind` alone.
 
@@ -762,6 +764,128 @@ last known on the device, on for every row where there is none. A device
 forgets that choice when the account leaves it, as for watchlist (section
 16.4.7). The states are those of section 16.8.
 
+### 16.4.9 Settings kept with the account
+
+Every setting a person makes is kept with the account, by chino-api, and is
+the same on every device the account signs in on. Only what depends on the
+device itself is kept on the device. No app has a switch that keeps a setting
+on one device alone, and no settings page gains a text for any of this.
+
+| Kept with the account | Field | Values | At first, in every app |
+|---|---|---|---|
+| App language | `language` | a language tag | the device's (section 16.4.1) |
+| Audio | `audio_language` | `original`, or a language tag | `original` |
+| Subtitles | `subtitle_language` | `off`, or a language tag | the device's or the browser's language where the server offers it, else `off` |
+| Auto-skip intros | `auto_skip_intro` | `true`, `false` | `true` |
+| Auto-play next episode | `auto_play_next` | `true`, `false` | `true` |
+| Countdown | `countdown_seconds` | a whole number from 1 to 15 | `3` |
+| Separate movies and shows | `watchlist_by_kind` | `true`, `false` | `false` |
+| The rows of home | `home_rows_hidden` | ids of rows (section 16.4.8) | none, every row shows |
+
+The credits are never skipped by themselves (change 16.C4), so there is no
+field for it.
+
+| Kept on the device, or not kept | Why |
+|---|---|
+| Download quality, Download over Wi-Fi only | the device's storage and network |
+| Picture fill ([chapter 11](./playback.md)) | the shape of the device's screen |
+| The look of subtitles ([chapter 12](./subtitles.md)) | the device's own caption settings |
+| The server, the accounts signed in and the one that is open | the device's sign-ins |
+| Volume, mute, speed, quality, and a track picked in the player | they are for what is playing, and no app keeps them |
+| A page's filters, order and view | they are for that visit |
+
+#### The requests
+
+A server that keeps the five fields of change 16.C33 says
+`features.playback_settings` in `/api/config`. `GET /api/v1/me/settings`
+answers each of the five, `null` while the person has chosen nothing, so that
+a choice can be told from a first value. `PATCH` sets the fields its body
+names and no others, `null` clears one, and it answers the settings as kept.
+
+| A `PATCH` with | Answer |
+|---|---|
+| `audio_language` that is neither `original`, `null` nor a language tag of at most 35 characters, or is `off` or `orig` | 400 `{"error": "audio_language_invalid"}` |
+| `subtitle_language` that is neither `off`, `null` nor a language tag of at most 35 characters, or is `original` or `orig` | 400 `{"error": "subtitle_language_invalid"}` |
+| `auto_skip_intro` that is neither `true`, `false` nor `null` | 400 `{"error": "auto_skip_intro_invalid"}` |
+| `auto_play_next` that is neither `true`, `false` nor `null` | 400 `{"error": "auto_play_next_invalid"}` |
+| `countdown_seconds` that is neither a whole number from 1 to 15 nor `null` | 400 `{"error": "countdown_seconds_invalid"}` |
+
+`original` and `off` are words of these two fields, written so, although each
+also has the form of a language tag. A language is sent in one form for audio
+and subtitles alike: its shortest tag, `en` and not `eng`, `de` and not `ger`,
+with a script or a region only where it says which one is meant, `zh-Hans`.
+An app reads any spelling of a language as that language, and shows a language
+it doesn't offer as the one set (section 16.4.1).
+
+| App | Kept on the device until now | Sent |
+|---|---|---|
+| Web, phone app | `eng`, `deu`, another code or tag; `orig`; `off` | `en`, `de`, the shortest tag; `original`; `off` |
+| Android TV | `en`, `de`, another code or tag; `orig`; `off` | the shortest tag; `original`; `off` |
+| Samsung TV | `en`, `de`; nothing for Original and for Off | the same tag; nothing |
+
+A value that names no language is not sent.
+
+#### Reading and saving
+
+An app reads the settings when it starts, when it comes back to the front,
+when an account signs in or another is chosen, and when settings open. Until
+the server has answered, it uses what it last knew for that account, and the
+first values where it knew nothing. It doesn't wait for the answer to start a
+title. The audio and the subtitles of what is playing don't change when an
+answer comes; the next title goes by it.
+
+A change applies on the device at once, and the app sends that field alone.
+Of two devices that change one field, the one whose change reaches the server
+last wins; changes to different fields both stay.
+
+#### Without a connection
+
+A device keeps the last known values of each account. A change of one of the
+five fields made while the server can't be reached applies on the device and
+is kept there, for that account, until the server answers again. The app then
+sends it before it takes up what the server answers. A later change of the
+same field replaces the one waiting. Sent late, it wins over a change made
+meanwhile on another device. A change the server refuses is dropped: the
+setting goes back and says so (section 16.8). App language, Separate movies
+and shows and the rows of home are saved as sections 16.4.1, 16.4.7 and
+16.4.8 say.
+
+#### Several accounts
+
+Each account has its own settings, and another account chosen brings its own.
+While no account is chosen, on who's watching and on sign in, no account's
+settings apply. A device forgets an account's values, a change still waiting
+among them, when the account leaves it: at a sign-out, where it is removed or
+deleted, and at a change of server. A deleted account's settings are deleted
+on the server with the rest of its data (section 16.5.6).
+
+#### A choice made before
+
+A choice made on a device before this change is not lost, and it never
+replaces one the account already has. After the first read of an account's
+settings from a server that keeps them, the app sends the device's earlier
+choice for each of the five fields the server answers `null`, and only for
+those. It does this once for each account on the device.
+
+- **Which accounts.** Those signed in on the device when the updated app first
+  runs, as the device's settings were everyone's there; where none is, the
+  first one that signs in. An account added later takes nothing from the
+  device.
+- **What is a choice.** A value that is only the default is not one. Android's
+  apps keep a setting once the person sets it, so a value they keep is a
+  choice. The web, the iOS app and the Samsung TV app write every setting when
+  one changes, so a value there is a choice only where it differs from that
+  app's first value before this change: on the web `eng` for both languages
+  and 3 seconds; on iOS `eng`, `off` and 5 seconds; on a Samsung TV no
+  language and 10 seconds; and the switches on in all three.
+
+#### An older server
+
+A server that doesn't say `features.playback_settings` keeps none of the five
+fields. The app sends none of them, and each setting works on the device as
+before, one for everyone who watches there, with no error and no other text.
+What is set meanwhile is a choice made before, for when the server is updated.
+
 ## 16.5 The account
 
 The account page says who is signed in and holds what ends a sign-in. On a
@@ -936,7 +1060,7 @@ Figure 16.19: Change server, on a phone.
 ### 16.5.6 Delete account
 
 **delete account** deletes the account on the server: the person's watch
-progress, lists, likes and watch history there, and the sign-in itself. It
+progress, lists, likes, watch history and settings there, and the sign-in itself. It
 can't be undone, so it always asks first, in the dialog of figure 16.20.
 
 The server deletes the account first and its data once the account is gone. A
@@ -1083,6 +1207,8 @@ Where settings and the account open from belongs to [chapter 2](./frame.md)
 | 16.C30 | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | a mark set by hand is one viewing at the time it is set (16.C29), and a play that is marked again as it goes on adds none. A title that is already marked can be marked again by the server, and that adds a viewing too; the mark's date is the time it was last set. No app offers it: the watched control of a marked title only takes the mark off, so a rewatch can't be logged by hand. `POST /api/v1/me/items/{id}/watched` takes no day for a manual mark, only `played_ms_ago` | Recommended: marking a movie or an episode as watched offers **Today** or a chosen day, today or earlier and never later; the viewing is recorded at that day, stored at noon in the viewer's time zone so that it lands on that day in Watch history (16.C29), and a later day is refused. On a title or an episode that is already marked, the page or the episode row also offers **mark again** beside the watched control, which still only takes the mark off, in one press and without a question. **mark again** asks the same question as a first mark, adds another viewing, a rewatch, at the chosen day, and leaves the mark on; the mark's date is the latest viewing. Where: the watched action of the title page and of an episode row (6.C9, 6.C17 to 6.C20); the TV apps use a simple day control that a remote can work. The words are in section 16.9. This replaces the sentence of 16.C29 that a mark set by hand is one viewing at the time it is set. The other choice: a manual mark always has today's date. Relates to 16.C29 and 16.C31 | built |
 | 16.C31 | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | each row of Watch history (16.C29) only opens the title page; a viewing is not changed or removed once it is kept, and taking a mark off keeps the viewings. Samsung TV has no history page (16.C13) | Recommended: each row has an action to **change day**, to any day up to today under the rules of 16.C30, a viewing recorded by playback too, and an action to **delete** it after a confirm. The mark follows the latest viewing: deleting or moving the newest viewing moves the mark's date to the then newest one, and deleting the last viewing takes the mark off, so the Watched pill goes and the title leaves the history. The counts of the page update. Built after 16.C30, in the same area of the server. The other choice: a viewing stays as it was recorded. Relates to 16.C29 and 16.C30 | built |
 | 16.C32 | Watch history: most watched | Web, Phone app, Android TV, the server | the watch history lists viewings by year and month, one row for each (16.C29): a title watched several times is several rows, and nothing ranks them. Samsung TV is left out of this row | Recommended: the page **watch history** (section 16.5.1) gets a choice between **by date**, the list as it is and chosen when the page opens, and **most watched**, of this account only. **most watched** lists each title once, by its number of viewings in the chosen period, the most first and ties by title: its poster, its title with its year, that number, “1 time”, “3 times”, and the day of the last viewing in the period, “last 5 nov 2026”; an entry opens the title page. The period is **this year**, **last year** or **all time**, **all time** at first, its years and days those of the viewer's time zone. The choice all, movies, shows applies as it does by date. A movie counts its viewings; a show is one entry, its number its episodes' viewings in the period divided by its number of episodes, the specials left out of both, to one decimal, as in 5.C23. A title unavailable to the account is neither listed nor counted. The server ranks and counts, and the list loads in pages. A period or choice with nothing in it says “nothing matches this choice”. The other choices for a show: the total of its episodes' viewings, or an entry for each episode | built |
+| 16.C33 | chino-api keeps the playback settings with the account | Server | the store keeps `language`, `watchlist_by_kind` and `home_rows_hidden`, and refuses any other field as `setting_unknown`, the whole request with it | section 16.4.9, The requests: `audio_language`, `subtitle_language`, `auto_skip_intro`, `auto_play_next` and `countdown_seconds`, each `null` until chosen, with their values and refusals; kept by the account's subject and deleted with its data; listed in chino-api's `openapi.yaml`; `features.playback_settings` in `/api/config` | approved |
+| 16.C34 | The settings a person makes go with the account | Web, Phone app, Android TV, Samsung TV | audio, subtitles, the binge watching switches and the countdown are kept on the device, for everyone who watches on it, with first values and language codes that differ by app | section 16.4.9: the five settings read from and saved to the account, one form for a language, one first value in every app (those of 16.C4 and 16.C18), the last known values without a connection with a change sent later, an earlier choice taken over once, and on a server without them the device's own setting as before; nothing new on the settings pages. Built after 16.C33 | approved |
 
 ## 16.8 States
 
@@ -1151,6 +1277,9 @@ Figure 16.23: The report was sent, on a computer.
 | They couldn't be read | The switches show that choice and work; home follows it until the choice is read again |
 | A home row is being saved | The switches are busy, and show the choice; the next change waits |
 | It couldn't be saved | The design system's error banner under the group: “Couldn't save the setting.” and the cause's sentence ([chapter 17](./errors.md)); the switch and home go back to the last saved choice, and the banner stays until a switch is used again |
+| The settings of section 16.4.9 are being read | Settings show the values last known, or the first ones, and work |
+| A change to one is made without a connection | The setting shows the choice, and works; it is sent when the server answers again |
+| The server refused a change to one | The setting goes back, with the design system's error banner under it: “Couldn't save the setting.” and the cause's sentence ([chapter 17](./errors.md)) |
 
 ## 16.9 Words
 

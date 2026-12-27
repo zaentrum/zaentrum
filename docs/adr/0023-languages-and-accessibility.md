@@ -1,6 +1,6 @@
 # ADR-0023: Every text comes from one message catalogue, in the person's language; every screen meets WCAG 2.2 at level AA, checked with every change
 
-**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built.
+**Status:** Accepted · 2026-11-15 by the owner, with the recommendations of the changes that rest on it. Design ahead of the code: nothing of it is built; what the section To prove first names is shown before the changes that depend on it are built. Amended 2026-12-27: part 3, what a server keeps of a person's settings: every setting a person makes is kept with the account, not the app's language alone.
 
 ## Context
 
@@ -113,7 +113,7 @@ flowchart LR
    An app has a language when its build holds that language's file. A tag with a region falls back to its language, `de-CH` to `de`.
 
    - **The choice** is one setting, **App language**, in chino's settings ([chapter 16](../../spec/chino/settings.md)): the device's language, or one of the languages the app has, each by its own name. It applies at once.
-   - **It is kept with the account.** chino-api keeps it by the account's subject and gives it to every app the person signs in on (`GET` and `PATCH /api/v1/me/settings`, `{"language": "de"}`). It is the first setting a server keeps; the others stay on the device. chino-api keeps any well-formed language tag, also one no app has yet: each app takes the nearest language it has, so a new language needs no change to the server.
+   - **It is kept with the account.** chino-api keeps it by the account's subject and gives it to every app the person signs in on (`GET` and `PATCH /api/v1/me/settings`, `{"language": "de"}`). It was the first setting a server kept. *(Amended 2026-12-27: every setting a person makes is kept with the account in the same way and is the same on every device; only what depends on the device itself stays on it, [chapter 16](../../spec/chino/settings.md#1649-settings-kept-with-the-account).)* chino-api keeps any well-formed language tag, also one no app has yet: each app takes the nearest language it has, so a new language needs no change to the server.
    - **Before anyone is signed in**, an app speaks the device's language. On a TV with several accounts, each account's language holds while that account is watching.
    - **The portal and its consoles** speak the same language. portal-api reads the account's choice from chino-api and gives it with the account (`GET /api/portal/me`, `language`), and the shell hands it to each console it hosts. Without a choice they follow the browser. The portal has no language setting of its own.
    - **An app tells the servers the language it speaks**, first in `Accept-Language`, so that what a server picks by language, a person's biography or a file it writes, matches the screen.
