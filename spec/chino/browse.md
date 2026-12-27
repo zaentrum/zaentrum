@@ -226,8 +226,8 @@ Figure 5.6: Movies on a computer, at 1280 × 800.
    view has, “10”, while nothing filters. clear all, a quiet button, empties
    the search and sets every filter back; it leaves the sort, and it is dimmed
    while there is nothing to clear.
-5. **A card**: the poster, then the title's name on one line, cut with “…”
-   where it's too long, and its year. Choosing the card opens the title's page.
+5. **A card**: the poster, then the title's name on one line, on a phone held
+   upright on up to two, cut with “…” where it's too long, and its year. Choosing the card opens the title's page.
 6. **The status marks** on the poster, as [chapter 6](./title-actions.md)
    draws them: the bookmark on blue for a title in the Watchlist, the check on
    green for a watched one, and the bar along the foot for how far the person
@@ -474,7 +474,7 @@ counts the titles they may see.
 - The collections stand in the grid of movies (section 5.8), in the alphabetical order of
   their names, as the server gives them, and more load, 50 at a time, as the person nears
   the end.
-- **A card** shows the collection's poster, its name on one line, cut with “…”, and where
+- **A card** shows the collection's poster, its name on as many lines as a movie's, cut with “…”, and where
   a movie has its year, how many titles it holds: “5 titles”, “2 titles”. Where a
   collection has no poster, its name stands on the poster's surface in the poster's place,
   so the grid never shows an empty frame. A card has no status marks and no menu, and

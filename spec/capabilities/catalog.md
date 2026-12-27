@@ -51,7 +51,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Edit a title's texts, genres, tags and age rating by hand, kept from enrichment: Console: title, year, tagline, description, the lock. The other fields, their sources, emptying or giving back one, a new title: API only
 - Remove a title from the catalog, and its files and package when asked: A show takes its episodes; files go only when ticked and the title typed. Each removal is logged; the log is API only
 - Correct the language of a title's audio or subtitle track: Wins over the file's tag; the packager labels the track with it the next time it packages the title
-- Browse every title with its state and files, its episodes, and each person's credits: One list of every type, 50 at a time; movies and series as views of their own, and a series on one page, are not built (K.C33-K.C36)
+- Browse every title with its state and files, its episodes, and each person's credits: Movies, series and other as views of their own, a series on one page; what is left is with K.C5 and K.C25
 - Change the catalog's settings: Beyond its four API keys, a table of keys and values: a key is typed by hand; the console names no other setting or its values
 - See which titles break the master spec's rules, and why: Against the rules the transcoder and packager report, checked in the background; sorted on the server, saved as CSV
 - Read what the library holds, by catalog id or by a title's outside identity: With the addon's service account; holdings are refused to a capped token (403). The apps' reads of this API are chino rows

@@ -797,7 +797,7 @@ fraction, below 0 or past its limit, so a row with more than 9,999 more says
 nothing of them.
 
 - **A card** is a poster at the size the library's have on that screen, its
-  title on one line and its line under it, in the faces a library card has. A
+  title on as many lines as theirs and its line under it, in the faces a library card has. A
   badge stands under the line, on a line of its own, in one of the design
   system's tones: neutral, blue, green or amber. It carries no status marks
   and no menu.
