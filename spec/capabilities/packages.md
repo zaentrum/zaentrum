@@ -213,14 +213,14 @@ flowchart LR
 | 27 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 28 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 29 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
-| 30 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 25 | 0 | 20 | 5 | 0 |
+| 30 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 28 | 0 | 23 | 5 | 0 |
 | 31 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 32 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 33 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 34 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 35 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 36 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 37 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 10 | 0 | 5 | 5 | 0 |
+| 37 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 6 | 5 | 0 |
 | 38 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 39 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
 | 40 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
@@ -895,6 +895,9 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 | [K.C23](../catalog/console.md#changes) | The catalog's settings, named | Server | approved |
 | [K.C24](../catalog/console.md#changes) | settings: one form | Catalog console, Docs | approved |
 | [K.C25](../catalog/console.md#changes) | Loading and couldn't load, said by cause | Catalog console | approved |
+| [K.C33](../catalog/console.md#changes) | Views of the list, a title's status and a series' numbers | Server | approved |
+| [K.C34](../catalog/console.md#changes) | movies, series and other, as a table or as posters | Catalog console | approved |
+| [K.C35](../catalog/console.md#changes) | A series on one page, and an episode with its way back and on | Catalog console | approved |
 
 ## Details and artwork beside the files
 
@@ -986,6 +989,7 @@ Each service declares what an admin does as commands in its capability descripto
 | [K.C30](../catalog/console.md#changes) | The catalog's settings from the CLI | CLI, Server | approved |
 | [K.C31](../catalog/console.md#changes) | A title's pages from the CLI | CLI, Server | approved |
 | [K.C32](../catalog/console.md#changes) | Collections, libraries and scans from the CLI | CLI, Server | approved |
+| [K.C36](../catalog/console.md#changes) | Series and episodes from the CLI | CLI, Server | approved |
 | [L.C18](../catalog/library.md#changes) | The library from the CLI | CLI, Server | approved |
 | [P.C17](../portal/people.md#changes) | People from the CLI | CLI, Server | built |
 | [P.C18](../portal/people.md#changes) | Who is watching, a code and a second factor from the CLI | CLI, Server | approved |

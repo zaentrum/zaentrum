@@ -170,8 +170,10 @@ page.
 
 | App | View | Icon | Address | Is |
 |---|---|---|---|---|
-| catalog | **titles** | `film` | the app's own | the list of today, as the section Titles sets it out |
+| catalog | **movies** | `film` | `movies`; the app's own address leads to it | every movie, as the section Movies, series and other sets it out |
+| catalog | **series** | `tv` | `series` | every series, as the same section sets it out |
 | catalog | **collections** | `layers` | `collections` | new |
+| catalog | **other** | `shapes` | `other` | what is neither a movie nor a series, nor part of one: albums, tracks and episodes without a series. In the navigation only while the catalog holds such a thing |
 | catalog admin | **needs attention** | `triangle-alert` | `attention` | new: the failed processing steps and the titles that break a rule, as the section What needs attention sets it out |
 | catalog admin | **scans** | `folder-search` | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
 | catalog admin | **activity** | `activity` | `activity` | as built |
@@ -190,11 +192,21 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
 
 - **The order** is the table's, in the groups of the design system's
   [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
-  catalog's titles and collections in the group work; catalog admin's needs
-  attention, scans, activity, processing, rules and leftovers in work, the
-  exceptions first, and the two an admin sets up once, libraries and settings,
-  in setup.
-- **Where each app opens.** catalog opens on titles. catalog admin opens on
+  catalog's movies, series, collections and other in the group work; catalog
+  admin's needs attention, scans, activity, processing, rules and leftovers in
+  work, the exceptions first, and the two an admin sets up once, libraries and
+  settings, in setup.
+- **other comes and goes.** The console asks how many there are as the
+  catalog app opens and when katalog-manager's stream says the catalog
+  changed. While the answer is 0, or has not come, the navigation has no
+  other; on the view other itself the entry stays. The address `other` opens
+  the view either way.
+- **The old address.** The app's own address was the list of titles. It leads
+  to movies, with its query; with `type=series` it leads to series.
+- **The current view** on a page about one title is the title's: movies for a
+  movie, series for a series and an episode of one, other for anything else.
+  On a person's page it is the view the person was opened from, else movies.
+- **Where each app opens.** catalog opens on movies. catalog admin opens on
   what needs attention, as the design system's app navigation has an app
   open on its exceptions and not on its longest list: on **needs attention**
   where a processing step has failed or a title breaks a rule, and on
@@ -208,17 +220,20 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
   its files” under it; catalog admin's is “catalog admin”, with “Scans,
   processing and rules” under it: the words of each app's tile on the home
   page. The top bar says “/ catalog” and “/ catalog admin”.
-- **The window's title** names the view, the app and the product, “titles ·
+- **The window's title** names the view, the app and the product, “movies ·
   catalog · zaentrum”, “needs attention · catalog admin · zaentrum”, “scans ·
   catalog admin · zaentrum”; on a page about one
   thing, that thing in place of the view: “Big Buck Bunny · catalog ·
   zaentrum”.
-- **A page about one thing** has its own address under its view's: a title
+- **A page about one thing** has its own address: a title
   `item/` and its id, as today; a person `person/` and their id, as today; a
   collection `collections/` and its id; a library `libraries/` and its id; a
   scan `scans/` and its id. Its first line is a quiet button that leads back
-  to its view and is named after it; on a title or a person opened from
-  another title it leads back to that title and is named after it, as today.
+  to its view and is named after it, “movies”, “series” or “other”, with the
+  search, the filters and the sort the view had; on a title or a person opened
+  from another title it leads back to that title and is named after it, as
+  today. An episode's page leads back to its series instead (section An
+  episode's page).
 - **From one app into the other** a link is an ordinary link, as the rules
   view links a title's page today: a title named in catalog admin opens in
   catalog, a library named in catalog opens in catalog admin.
@@ -237,7 +252,8 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
     `GET /api/portal/launchpad`, read when the console opens: a short list
     under the field, the apps first, as the portal's search does while an app
     is open (H.C11), and a result opens its tile as the registry says. A
-    title is found with the view titles' own search, not in the bar.
+    title is found with the search of the views movies, series and other, not
+    in the bar.
   - **The bell** counts the admin's unread notices, from
     `GET /api/portal/me/notices`, read when the console opens and every 60
     seconds, as the portal's bell does. Pressing it opens the same panel the
@@ -285,7 +301,9 @@ time it comes back to the front.
 
 Every list an admin works through is a table, built the same way in every
 view. The rules view is built so already, by hand; the lists of this chapter
-take the design system's parts.
+take the design system's parts. The lists of movies and of series can be shown
+as posters too (section Movies, series and other), and everything below holds
+for them as well, but for what belongs to a table's headers.
 
 1. **The parts, from the top**: the view's heading; the design system's
    [filter bar](https://nalet.github.io/design-system/components/filter-bar/),
@@ -314,8 +332,8 @@ take the design system's parts.
    time is the design system's date cell: the date, and how long ago. Nothing
    is “—”. A kind is a badge. A state is the design system's status, one in a
    row, with why in a line under it; a sentence stands nowhere else in a row.
-7. **download CSV**, a quiet button in the toolbar of the titles and of a
-   scan's page, saves every row the filters match, in the table's order, as
+7. **download CSV**, a quiet button in the toolbar of movies, series, other and
+   a scan's page, saves every row the filters match, in the table's order, as
    the server writes it.
 8. **The list stays current.** It reads again when katalog-manager's stream
    says the catalog changed, as the list of titles does today; the rows shown
@@ -326,26 +344,66 @@ take the design system's parts.
    720 px wide or less, one marked “second” at 480 px or less; a column
    without a mark, or marked “never”, stays.
 
-## Titles
+## Movies, series and other
 
-The view **titles** lists every item of the catalog.
+The catalog app's list of titles is three views. **movies** lists the movies and
+**series** the series, each as a table or as posters. **other** lists, as a
+table alone, what is neither a movie nor a series and belongs to no series:
+albums, tracks, and episodes and seasons without a series. A series' seasons
+and episodes are on its page (section A series' page), and in no list.
+
+### Table or posters
+
+The toolbar of movies and of series holds a switch of two buttons, **table** and
+**posters**, the one in use marked and said so to a screen reader. The browser
+remembers the choice for each of the two views; where it remembers none, the
+view shows the table. The choice is not part of the address. The search, the
+filters, the sort and the count are the same in both.
+
+The toolbar holds the select **sort** (posters only, or a table whose sorting
+column has moved), the switch and **download CSV**.
+
+### The columns of movies
 
 | Column | Shows | Sorts | Folds |
 |---|---|---|---|
 | (no name) | the poster, small, beside the title in its cell | | never; left out in a very narrow table |
 | **title** | the title, a link to its page; the row's name | A first, by the sort title | never |
-| **type** | movie, series, episode, season, album or track, a badge | | only in a very narrow table |
 | **year** | the year | newest first | second |
 | **library** | the name of the library the title belongs to | | second |
-| **match** | “matched”, “not matched” or “by hand” for a movie and a series; an episode shows its series'; “—” for anything else | | second |
-| **has original** | “yes”, “no” or “—”, as today | | first |
+| **match** | “matched”, “not matched” or “by hand” | | second |
+| **has original** | “yes” or “no” | | first |
 | **original** | the size of its originals | largest first | first |
 | **package** | the size of its package | largest first | first |
-| **packaged** | “ready” or “—”, as today | | first |
-| **status** | the pipeline's word for the title, as today | | only in a very narrow table |
+| **packaged** | “ready” or “—” | | first |
+| **status** | the title's status (section A title's status) | | only in a very narrow table |
 | **added** | when the catalog first listed it | newest first; the order the view opens in | first |
 
-The widths at which this view's columns move under the title:
+### The columns of series
+
+| Column | Shows | Sorts | Folds |
+|---|---|---|---|
+| (no name) | the poster, small, beside the title in its cell | | never; left out in a very narrow table |
+| **title** | the title, a link to its page; the row's name | A first, by the sort title | never |
+| **year** | the year | newest first | second |
+| **seasons** | how many seasons it has, specials not counted | most first | first |
+| **episodes** | how many episodes it has, specials counted | most first | first |
+| **ready** | how many of its episodes are ready | most first | first |
+| **files gone** | how many of its episodes have a file that is gone | most first | first |
+| **size** | what its episodes take on disk, originals and packages together | largest first | first |
+| **match** | “matched”, “not matched” or “by hand” | | second |
+| **status** | the series' status, which follows its episodes | | only in a very narrow table |
+| **added** | when the catalog first listed the series; an episode added later does not change it | newest first; the order the view opens in | first |
+
+The series table has no column library; the filter library it has.
+
+### other
+
+other's table has the columns of movies without **match**, and a column
+**type** after title, “episode”, “season”, “album” or “track”, a badge, which
+moves under the title only in a very narrow table.
+
+The widths at which the three tables' columns move under the title:
 
 - A column marked first moves when the table is 871 px wide or less, not 720:
   with every column the table needs that much. One marked second moves at
@@ -354,27 +412,82 @@ The widths at which this view's columns move under the title:
   word. Under 320 px (20 times the text size) the poster is left out; under
   256 px (16 times) type and status move under the title too.
 
-| Filter | Values | In the address |
-|---|---|---|
-| the search, “search titles” | one text; a title matches when its title, its sort title or its original title holds it whole | `q` |
-| **type** | all, movie, series, episode, album | `type` |
-| **genre** | all, then the catalog's genres | `genre` |
-| **year** | a year; empty for any | `year` |
-| **library** | all, then the libraries by name | `library`, the library's id |
-| **match** | all, matched, not matched, by hand | `match`: `matched`, `not-matched`, `by-hand` |
-| **has original** | all, yes, no | `original`: `yes`, `no` |
-| **file** | all, gone: the titles whose file the last full scan of their library did not find | `file`: `gone` |
-| the sort | a column that sorts, and its direction | `sort`: `added`, `title`, `year`, `original`, `package`; `dir`: `asc`, `desc` |
+### Posters
 
-The toolbar holds **download CSV**. A column that moves under the title loses
-its header, and with it the way to sort by it. So while one that sorts has
-moved, a select **sort** stands beside **download CSV**, with title, year,
-original, package and added; choosing one sorts by it in its first direction.
+A grid of the same list, in the same order: six across on a wide screen,
+fewer as it narrows, three on a phone. It shows 50 at a time, as the table
+does, with the count of those shown and **show 50 more**.
+
+Each entry is one link to the title's page: the **poster**, 2 : 3, under it the
+title and the year. A title without a picture has an empty frame.
+
+A poster carries a mark only where something is to be seen to, its status in
+the design system's status, on the poster's lower left corner: “failed”,
+“partly failed”, “running”, “waiting”, “file gone”, and on a series “files
+gone”. A title that is done, or to which the pipeline does not apply, has no
+mark. A screen reader hears the title, the year and the mark.
+
+### Search, filters and sort
+
+| Filter | Values | Views | In the address |
+|---|---|---|---|
+| the search: “search movies”, “search series”, on other “search titles” | one text; a title matches when its title, its sort title or its original title holds it whole. On series a series matches too when one of its episodes does | all three | `q` |
+| **type** | all, episode, album, track | other | `type` |
+| **genre** | all, then the catalog's genres | all three | `genre` |
+| **year** | a year; empty for any | all three | `year` |
+| **library** | all, then the libraries by name | all three | `library`, the library's id |
+| **match** | all, matched, not matched, by hand | movies, series | `match`: `matched`, `not-matched`, `by-hand` |
+| **has original** | all, yes, no | movies, other | `original`: `yes`, `no` |
+| **file** | all, gone: the titles whose file the last full scan of their library did not find; on series, the series with such an episode | all three | `file`: `gone` |
+| the sort | a column that sorts, and its direction | all three | `sort`: `added`, `title`, `year`; on movies and other also `original`, `package`; on series also `seasons`, `episodes`, `ready`, `gone`, `size`. `dir`: `asc`, `desc` |
+
+The column and the filter library, and the filter file, show once the catalog
+has libraries ([the library](./library.md)). A parameter a view does not have,
+or a value a filter does not have, is left aside.
+
+A column that moves under the title loses its header, and with it the way to
+sort by it, and posters have no headers. So while a column that sorts has
+moved, and always in posters, a select **sort** stands in the toolbar with
+every sort of the view; choosing one sorts by it in its first direction.
 **clear all** leaves the sort. A row has no menu: its title opens its page.
+
+The empty states of the three views hold a title and a step, and no sentence:
+“no movies yet” and **open scans**, “no matches” and **clear filters**.
+
+A katalog-manager without the three views (K.C33) does not take the question:
+a view then shows that it couldn't load, with the reason “The server didn't
+accept the request. Check for an app update.”
+
+### A title's status
+
+A status is one word, and the same word wherever the title stands: in a row, on
+a poster and in the head of its page. katalog-manager says it (section A
+title's status and a series' numbers). Where more than one holds, the first of
+this order is the status:
+
+| Order | Status | A movie or an episode | A series |
+|---|---|---|---|
+| 1 | failed | its pipeline failed | an episode's did |
+| 2 | partly failed | its pipeline failed in part | an episode's did |
+| 3 | file gone; a series: files gone | its file is gone | an episode's is |
+| 4 | running | a step is under way | an episode has one |
+| 5 | waiting | a step waits, or none has started | an episode's does |
+| 6 | done | its steps are done | at least one episode is done, and none has a status above |
+| 7 | not applicable | no step applies to it | none applies to any episode |
+
+A series without an episode has its own pipeline's status. A series' own steps
+stand on its tab steps and, where one failed, in needs attention; they do not
+change the status of a series that has episodes.
 
 ## A title's page
 
-The page keeps its head. Three things in it change: **identify** is named
+A movie's page, and the page of anything else but a series and an episode, is
+this one; a series' and an episode's are built from it (sections A series' page
+and An episode's page).
+
+The page keeps its head. Its status is the title's status (section A title's
+status), and the button that leads back is named after its view. Three things
+in it change: **identify** is named
 **match by hand** and shows the matches (section Match by hand and describe by
 hand); **edit**, its dialog and the badge “manual” go, because the fields are
 changed on the tab details; and the tabs are these, each named in lowercase:
@@ -382,7 +495,6 @@ changed on the tab details; and the tabs are these, each named in lowercase:
 | Tab | For | Is |
 |---|---|---|
 | **details** | every type | today's overview, as the section details sets it out |
-| **episodes** | a series | as built |
 | **artwork** | every type | new |
 | **files** | every type | today's assets, with what the library holds of the title |
 | **subtitles** | a movie, an episode | new |
@@ -673,6 +785,102 @@ extra is not listed.
   of the title again. The toast says how many: “2 extras queued to be packaged
   again”.
 
+## A series' page
+
+One page: the head with the series' numbers, then every season with its
+episodes, then the series' own tabs. It has no tab episodes.
+
+### The head
+
+From the top: “series”, the button that leads back; the poster; the title; the
+badges “series”, the year, the rating after a star and the status; then these
+facts, each a name and its value:
+
+| Name | Value |
+|---|---|
+| **seasons** | as in the series table |
+| **episodes** | as in the series table |
+| **ready** | as in the series table |
+| **files gone** | as in the series table |
+| **size** | as in the series table; left out where nothing is recorded |
+| **genres** | the series' genres; left out without one |
+| **age** | the age from which the series may be seen, “12”; left out where none is known |
+
+Then the buttons: **details**, a quiet button that moves to the series' tabs
+below and puts the focus there, and the buttons a title's page has, as they do
+today.
+
+### The seasons
+
+Over them, **expand all** and **collapse all**. Then one season after the
+other, each opening and closing: the numbered seasons in order, then “no
+season”, the episodes that have no season number, and last “specials”, season 0.
+A season's header is a button, reached by the Tab key and pressed with Enter or
+Space, and a screen reader hears whether the season is open. The header names
+the season, “season 2”, and says of it:
+
+| Name | Value |
+|---|---|
+| **episodes** | how many the season has |
+| **ready** | how many of them are ready |
+| **failed** | how many have the status failed or partly failed |
+| **files gone** | how many have a file that is gone, whatever their status says |
+
+An open season lists its episodes by episode number, those without one last,
+each row one link to the episode's page:
+
+1. the episode number;
+2. its picture, 16 : 9: the frame or the still the catalog has for the episode,
+   else the series' backdrop;
+3. its title;
+4. its length, “54 min”;
+5. its status.
+
+On a phone the length and the status stand under the title.
+
+- **Open at first** is one season: the first, in the order above, that has an
+  episode with the status failed or partly failed, or a file that is gone; else
+  the newest, the highest season number; else the first. An address that names
+  a season, `season` with its number, `0` for the specials or `none`, opens
+  that one instead and brings it into view.
+- **The page stays.** When it reads again, what the admin opened or closed
+  stays as it is.
+- A series without an episode shows “no episodes” in place of the seasons.
+
+### The series' own tabs
+
+Under the seasons, the heading “series” and the tabs of a title's page that a
+series has, in their order: details, artwork, files, extras, trailers, cast,
+chapters, segments, steps, diagnostics, each as soon as it is there (changes
+K.C5, K.C11, K.C13 and K.C18); until then today's overview, steps, assets,
+segments, chapters, trailers, cast and diagnostics. The genres are in the head
+and not said again on details. The tab is part of the address as on any title's
+page; an address that names one opens with the tabs in view. `tab=episodes`, of
+a link made before, opens the page as it is.
+
+## An episode's page
+
+A title's page, with these differences:
+
+- **The way back** is two buttons: the series' title, which leads to the
+  series' page, and the season, “season 2” or “specials”, which leads there
+  with that season open.
+- **The episode before and after**, at the head's right, two buttons named by
+  their places, “S02E02” and “S02E04”; on a phone under the way back. A screen
+  reader hears “previous” and “next” before them. The order is the one the
+  seasons are listed in: by season and episode number, the episodes without a
+  season after the numbered seasons, the specials last. The first episode has
+  no button before it, the last none after. An episode whose place has no
+  numbers has “previous” and “next” as the buttons' words.
+- **The head** has the badges “episode”, its place, “S02E03”, the year, the
+  rating, “packaged” where it is, and the status.
+- **Its picture** is the one its row on the series' page shows, 16 : 9.
+- **After delete**, the console opens the series' page with the episode's
+  season open, and says there what was deleted.
+
+An episode without a series has a title's page: it leads back to other and has
+no buttons before and after.
+
 ## Collections
 
 The view **collections** of the catalog app lists the catalog's collections.
@@ -736,7 +944,7 @@ and their rules, is in [the library](./library.md).
 | **kind** | “movies” or “shows”, a badge |
 | **folders** | how many folders it has; in a line under it, how many of them can't be reached: “1 unavailable” |
 | **titles** | how many titles it holds |
-| **files gone** | how many of its titles have a file that is gone, a link to the view titles with this library and file gone chosen; “—” for none |
+| **files gone** | how many of its titles have a file that is gone, a link to the view movies or series, by the library's kind, with this library and file gone chosen; “—” for none |
 | **audience** | who sees the library: “everyone”, or how many of the household's people, “3 of 5 people” |
 | **scans** | “when files change”, “every hour” with the interval it has, or “only by hand”; for a library that can't be watched, “at intervals”, with the server's reason in a line under it |
 | **last scan** | when its last scan began; while one runs, “running”, a link to it |
@@ -1099,7 +1307,8 @@ The query `titles` answers a page of the catalog's items.
 | `library` | a library's id: the items of that library |
 | `match` | `MATCHED`, `NOT_MATCHED` or `BY_HAND` (section Matches) |
 | `missing` | true: the items whose file is gone ([the library](./library.md)) |
-| `sort` | `ADDED`, when the item was first listed, the default; `TITLE`, its sort title, else its title; `YEAR`; `ORIGINAL_SIZE`; `PACKAGE_SIZE` |
+| `view` | a `TitleView`, one of the console's views: `MOVIES`, the movies; `SERIES`, the series; `OTHER`, every item that is neither, but for the episodes and seasons of a series. Left out, every item, as before. It narrows together with `type` |
+| `sort` | `ADDED`, when the item was first listed, the default; `TITLE`, its sort title, else its title; `YEAR`; `ORIGINAL_SIZE`; `PACKAGE_SIZE`; and with `view: SERIES` alone, the series' numbers: `SEASONS`, `EPISODES`, `READY_EPISODES`, `GONE_EPISODES`, `EPISODES_SIZE` |
 | `descending` | the direction. Left out, the newest, the largest and A come first. An item without the value comes last either way, and items that tie keep the order they were added in |
 | `first`, `after` | at most `first` rows, 1 to 200, 50 when left out, after the cursor `after`, which is a `nextCursor` of the same filters and order |
 
@@ -1112,9 +1321,19 @@ last page. `items` stays as it is.
 - **The search** is one text, not a list of words: an item matches where its
   title, its sort title or its original title holds it whole. No character in
   it is a wildcard, and the two lowercase sigmas of Greek are one.
-- **A file that is gone** is an item's own file: `missing` picks a movie or an
-  episode whose file is gone, as `items` does. A series and a season have no
-  file, so an episode whose file is gone is picked and its series is not,
+- **With `view: SERIES`** two filters look at the episodes. `search` picks a
+  series whose title, sort title or original title holds the text, or that has
+  an episode of which one of the three does. `missing: true` picks the series
+  with an episode whose file is gone, `missing: false` those with none. A
+  series' `genre`, `year`, `library` and `match` are its own.
+- **A sort by a series' number** without `view: SERIES` is refused. Series that
+  tie keep the order they were added in; a series with no size recorded comes
+  last by `EPISODES_SIZE` either way.
+- **The other view's count** is `total` of `titles(view: OTHER, first: 1)`,
+  which the console asks to know whether to show the view.
+- **A file that is gone** is, without `view: SERIES`, an item's own file:
+  `missing` picks a movie or an episode whose file is gone, as `items` does. A
+  series and a season have no file, so an episode whose file is gone is picked and its series is not,
   though a library counts such a series among its missing titles. Of the
   episodes that share one file only the first holds it, so when that file is
   gone the first is picked and a second is not. An item with a package alone is
@@ -1131,18 +1350,65 @@ last page. `items` stays as it is.
 - **`first`** below 1 or above 200 is 50.
 
 `GET /api/manage/titles.csv` takes the same filters and the same order as
-query parameters and answers every item they match, in that order, as CSV in
-UTF-8 with a header row: `title`, `type`, `year`, `library`, `match`,
-`has_original`, `original_bytes`, `package_bytes`, `packaged`, `status`,
-`added`, `id`. It names the file after when it was made, in UTC,
-`titles-2026-11-15T1343Z.csv`, as `compliance.csv` names its own.
+query parameters, `view` among them as `MOVIES`, `SERIES` or `OTHER`, and
+answers every item they match, in that order, as CSV in UTF-8 with a header
+row. The columns are the view's:
 
-A fact an item doesn't have is empty; `match` and `status` are the stored
-codes, `has_original` and `packaged` are `true` or `false`, and `added` is RFC
+| `view` | Columns | File's name |
+|---|---|---|
+| left out | `title`, `type`, `year`, `library`, `match`, `has_original`, `original_bytes`, `package_bytes`, `packaged`, `status`, `added`, `id` | `titles-2026-11-15T1343Z.csv` |
+| `MOVIES` | `title`, `year`, `library`, `match`, `has_original`, `original_bytes`, `package_bytes`, `packaged`, `status`, `added`, `id` | `movies-…` |
+| `SERIES` | `title`, `year`, `library`, `match`, `seasons`, `episodes`, `ready`, `files_gone`, `size_bytes`, `status`, `added`, `id` | `series-…` |
+| `OTHER` | as without a view | `other-…` |
+
+It names the file after when it was made, in UTC, as `compliance.csv` names its
+own. With a view, `status` is the title's status as `catalogStatus` answers it,
+`FAILED` to `NOT_APPLICABLE`; without one it stays the pipeline's stored code,
+as before.
+
+A fact an item doesn't have is empty; `match` is the stored code, `has_original` and `packaged` are `true` or `false`, and `added` is RFC
 3339 in UTC. A text a spreadsheet would take for a formula, one that begins
 with `=`, its full-width form, `+`, `-`, `@`, a tab, a carriage return or a
 line feed, has a `'` before it. A parameter the route does not know is
 refused, so that a filter named wrongly never answers every item.
+
+### A title's status and a series' numbers
+
+An item answers these, each read for a page of items at once, as its sizes on
+disk are.
+
+| Field | Answers | On |
+|---|---|---|
+| `catalogStatus: CatalogStatus` | `FAILED`, `PARTLY_FAILED`, `FILE_GONE`, `RUNNING`, `WAITING`, `DONE` or `NOT_APPLICABLE`: the title's status as the section A title's status sets it out, from the pipeline's `failed`, `partial_failure`, `processing`, `queued` or `pending`, `complete` and `not_applicable`, and from its file | every item |
+| `fileGone: Boolean` | whether its file is gone; an episode another's file covers, whether that one is | a movie, an episode; else null |
+| `ready: Boolean` | whether it is packaged, as `isPackaged` says it; an episode another's file covers, whether that one is | a movie, an episode; else null |
+| `seasonCount: Int` | how many season numbers of 1 or more its episodes have | a series; else null |
+| `episodeCount: Int` | as today: its episodes, specials and those without a season included | a series, a season; else null |
+| `readyEpisodeCount: Int` | its episodes that are `ready` | a series; else null |
+| `goneEpisodeCount: Int` | its episodes whose `fileGone` is true | a series; else null |
+| `episodeBytes: Float` | the sum of `originalBytes` and `packageBytes` over its episodes; a file that several episodes share counts once, as both fields count it; extras are not in it; null where nothing is recorded | a series; else null |
+| `series: Item` | the series it is an episode of, directly or through a season | an episode of a series; else null |
+| `previousEpisode: Item`, `nextEpisode: Item` | the episode of the same series before and after it, in the order of the section An episode's page; null at an end | an episode of a series; else null |
+
+A count of nothing is 0. A page that could not be read answers null with an
+error, as the other counts do. `overallStatus`, `isPackaged`, `items`,
+`episodes` and the rules report stay as they are.
+
+**How fast.** For a library of 60,000 episodes in 2,000 series and 8,000
+movies, a page of 50 of each view with its count, its numbers and its
+statuses, sorted by any of its sorts and filtered by any of its filters, is
+answered in under a second, and so is the count of other.
+
+- The numbers and the status of a page's series are read for all of them
+  together, in one query, which reads those series' episodes and no other.
+- The database's view of the overall status is asked for those items by their
+  ids. Joined to the list as it is, it adds up every title's steps.
+- A sort by a series' number reads every series' episodes, and an episode's
+  title in the search reads every episode's title; both stay within the second.
+- The indexes the catalog has are enough: of the items by their parent and by
+  the list's two orders, of the steps by item, of the files and sources by
+  item. No index is added.
+- katalog-manager's tests hold this with a catalog of that size.
 
 ### A title's fields
 
@@ -1323,9 +1589,12 @@ The titles:
 
 | Command | Does | Calls |
 |---|---|---|
-| `zae catalog titles` | the list as the console has it, the newest first: id, title, type, year, original, package, packaged, status; every title that matches, 50 at a time after a cursor, with the count of all; `--search`, `--type`, `--genre`, `--year`, `--has-original`, `--missing`, `--library` and `--match` as its filters, `--sort` and `--descending` as its order | `titles` |
-| `zae catalog titles csv` | writes every title that matches as CSV, with the filters and the order of `titles`, to `--output`, as download CSV does | `GET /api/manage/titles.csv` |
-| `zae catalog title <id>` | a title: its type, year, rating, whether it is packaged and locked, the pipeline's status with its steps done, its tagline, and what the tab details shows | `item` |
+| `zae catalog titles` | the list as the console has it, the newest first: id, title, type, year, original, package, packaged, status; every title that matches, 50 at a time after a cursor, with the count of all; `--search`, `--type`, `--genre`, `--year`, `--has-original`, `--missing`, `--library` and `--match` as its filters, `--sort` and `--descending` as its order. Once K.C36 is built, `--view movies` or `--view other` as the views of that name, and the status is the title's status | `titles` |
+| `zae catalog series` | once K.C36 is built: the series as the view series has them: id, title, year, seasons, episodes, ready, files gone, size, match, status; `--search`, `--genre`, `--year`, `--library`, `--match` and `--missing` as its filters, `--sort`, with `seasons`, `episodes`, `ready-episodes`, `gone-episodes` and `episodes-size` beside `added`, `title` and `year`, and `--descending` | `titles`, its `view` `SERIES` |
+| `zae catalog series csv` | once K.C36 is built: writes every series that matches as CSV, with the filters and the order of `series`, to `--output` | `GET /api/manage/titles.csv`, its `view` `SERIES` |
+| `zae catalog episodes <series>` | once K.C36 is built: a series' episodes: id, season, episode, title, length, status; 200 at a time, from `--offset` | `episodes` |
+| `zae catalog titles csv` | writes every title that matches as CSV, with the filters and the order of `titles`, `--view` among them once K.C36 is built, to `--output`, as download CSV does | `GET /api/manage/titles.csv` |
+| `zae catalog title <id>` | a title: its type, year, rating, whether it is packaged and locked, the pipeline's status with its steps done, its tagline, and what the tab details shows. Once K.C36 is built, the title's status; of a series its seasons, episodes, ready, files gone and size; of an episode its series and the episodes before and after | `item` |
 | `zae catalog person <id>` | a person: what the catalog keeps of them, and the titles that credit them | `person` |
 | `zae catalog match <id>` | matches the title again, by `--title` or by `--tmdb-id`, as identify does; without either nothing is asked or sent, as the title would lose its match | `identify` |
 | `zae catalog edit <id>` | changes what it is given of `--title`, `--year`, `--tagline` and `--description`, and locks the title as edit does in the console; asks first; without any of them nothing is asked or sent, as the title would only be locked | `updateItem`, with `metadataLocked` true |
@@ -1438,7 +1707,7 @@ empty states, selection toolbar and sortable table give way to the package's.
   banner says what could not be done and stays until it is dismissed (section
   States).
 
-Seven parts are the console's own, drawn with the design system's parts and
+Eight parts are the console's own, drawn with the design system's parts and
 on its colours, faces and sizes, until the design system has them:
 
 - **A page about one thing**: the head and the row of tabs of a title's page,
@@ -1447,8 +1716,10 @@ on its colours, faces and sizes, until the design system has them:
   with a path and a list.
 - **The grid of pictures** of the tab artwork: cards, each with a picture, a
   tag and one quiet button.
-- **The tree of a series' seasons** of the tab episodes: each season opens and
-  closes over its episodes.
+- **The seasons of a series' page**: each season opens and closes over its
+  episodes.
+- **The grid of posters** of movies and series: each a link with its poster,
+  title, year and mark.
 - **The timeline of a title's steps** of the tab steps: each step with its
   mark, its facts, its status and its menu.
 - **The disclosure** of the rules view: the technical part of a worker's
@@ -1496,37 +1767,41 @@ that is the owner's, or takes away something the console has today.
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | K.C1 | The design system 0.7.0 | Catalog console | the package 0.1.0, a copy kept in the console's code, without a data table, filter bar, status, banner, toast or empty state; the rules view draws its own | 0.7.0, the version the portal and the consoles it hosts take ([the home page](../portal/home.md), change H.C21), with the app layout and the side navigation an app's views are in; every part this chapter calls the design system's is that version's component, in every view: the rules view's own banner, toasts, empty states, selection toolbar and sortable table give way to the package's (section The design system's parts, and the console's own) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05; rewritten 2026-12-14 for design system 0.7.0, before it was built) | built |
-| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings, opening on scan; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin needs attention, new, scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; catalog admin opens on what needs attention, as the design system's app navigation asks: on needs attention, the failed processing steps and the titles that break a rule with their count (section What needs attention), where a step has failed or a title breaks a rule, and on scans where nothing does (the owner, 2026-12-05); the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all nine views in one navigation (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05; on 2026-12-14 “the design system 0.6.0's app navigation” became “the design system's app navigation”, for 0.7.0 (K.C1)) | approved |
-| K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title, five orders, 1 to 200 rows after a cursor, and the count of all that match | built |
-| K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)) | built |
-| K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change | approved |
+| K.C2 | Two apps, each with its views | Catalog console | “katalog”, with “browse the catalog” under it and no navigation; catalog management with the tabs scan, activity, Processing, rules, settings, opening on scan; the window's title “katalog · zaentrum” in both; a view's filters and a title's tab in no address; an address opened signed out ends on the app's first view after signing in | Recommended: the two apps stay, named catalog and catalog admin (H.C8), with the views, order, addresses, names and window titles of the section The two apps and their views: each app in the design system's app layout with its views in the side navigation, not a row of tabs: catalog titles and collections, in the group work; catalog admin needs attention, new, scans, activity, processing and rules in work, libraries and settings in setup; each view with its icon; catalog admin opens on what needs attention, as the design system's app navigation asks: on needs attention, the failed processing steps and the titles that break a rule with their count (section What needs attention), where a step has failed or a title breaks a rule, and on scans where nothing does (the owner, 2026-12-05); the design system's top bar and user menu in place of the bar the console draws, as the portal's shell has them (H.C2), the search, the bell and the user menu filled from portal-api as the section says; signing in keeps the address; the other choice is one app with all nine views in one navigation (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05; on 2026-12-14 “the design system 0.6.0's app navigation” became “the design system's app navigation”, for 0.7.0 (K.C1)). The catalog's view titles gives way to movies, series and other (K.C34) | approved |
+| K.C3 | A page of titles, counted and sorted | Server | `items` answers the newest first, at most 200 from an offset, without the count of all that match, without another order and without a filter by library or match; nothing answers the list as CSV | katalog-manager answers `titles` and `titles.csv` as the section Titles, paged sets them out: the filters of today and by library, by match and for a file that is gone, a search that also reads the sort title, five orders, 1 to 200 rows after a cursor, and the count of all that match. Extended by K.C33 | built |
+| K.C4 | titles: every title, 50 at a time | Catalog console | the newest 200 that match and no way to the rest; “200 items” counts the rows shown; no column sorts; the filters are lost with a reload; no library, match or added | the sections Lists and Titles: every title 50 rows at a time with show 50 more, the count of all that match, the columns library, match and added, the filters library, match and file, five columns that sort on the server, the search, the filters and the sort in the address, and download CSV; the column and the filter library, and the filter file, show once the catalog has libraries ([the library](./library.md)). The one list is replaced by the three views of K.C34 | built |
+| K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change. A series has no tab episodes: its seasons stand on its page, above its tabs (K.C35) | approved |
 | K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | built |
-| K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go | approved |
+| K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go. On a series the tab stands under its seasons, and its head says the genres and the age (K.C35) | approved |
 | K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title and a year, the best first; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched | approved |
 | K.C9 | match by hand, and describe by hand | Catalog console | identify: a dialog with a title and a “tmdb id”; the match is taken unseen, and what happened is a line of the server's words; a title that is not matched is told by its missing ids alone | the section Match by hand and describe by hand: identify is named match by hand, and its dialog has a search by title and year, the matches to choose from, the id, what a match replaces, and the toast; describe by hand on the tab details; the banner of a title that is not matched; both reached from a scan's page | approved |
 | K.C10 | A title's pictures: the choices, one by hand, an upload | Server | one poster and one backdrop for a title, the match's, else a frame of its file; no other choice is kept; the one route that takes a picture is the analyzer's, inside the cluster | katalog-manager offers what the section Pictures sets out: the choices for a poster and a backdrop with their source and size, `setPicture`, `clearPicture`, and an upload under `/api/manage` of a JPEG or PNG of at most 25,000,000 bytes; a picture chosen or uploaded is kept by hand; a collection's pictures the same way | approved |
 | K.C11 | artwork | Catalog console | the poster in the page's head, and no way to change it | the tab artwork of the section artwork: for the poster and the backdrop the picture in use with its source, the choices as a grid with use this, upload, and use the catalog's choice | approved |
 | K.C12 | A failed verification is kept | Server | the verifier keeps a version it could not verify in its own memory, says why in its log, and tries again 6 hours later, then longer; a version answers when and how far it was verified, and nothing of a failure | katalog-manager keeps, for a version, when its last verification failed, what did not hold and when it is tried again, across a restart, and answers them with the version (section A failed verification) | approved |
-| K.C13 | files: the originals, the versions and the hold | Catalog console | assets lists the title's files; what the library holds of a title and `holdOriginal` have no screen | the tab files of the section files: the switch Hold the original with what it means; the table originals with the states kept, held, couldn't be deleted, replaced, waits for an admin, being deleted, deleted and removed; the table versions with being made, original only, not verified yet, verified, replaced and removed, and verification failed once katalog-manager keeps it (K.C12); today's table as files on disk; and, once the catalog reads them ([the library](./library.md)), a file that is gone marked in its row and the table beside the title | approved |
+| K.C13 | files: the originals, the versions and the hold | Catalog console | assets lists the title's files; what the library holds of a title and `holdOriginal` have no screen | the tab files of the section files: the switch Hold the original with what it means; the table originals with the states kept, held, couldn't be deleted, replaced, waits for an admin, being deleted, deleted and removed; the table versions with being made, original only, not verified yet, verified, replaced and removed, and verification failed once katalog-manager keeps it (K.C12); today's table as files on disk; and, once the catalog reads them ([the library](./library.md)), a file that is gone marked in its row and the table beside the title. On a series the tab stands under its seasons (K.C35) | approved |
 | K.C14 | export as one file | Catalog console | nothing takes a title out of the library as a file | export as one file on the tab files of a movie and an episode (section files): a dialog with what can be had, its package or its original, each with its size, what goes into the file and what it lacks against the original; export asks katalog-manager for the link, good once and for 60 seconds, which the browser follows by itself, so the file is saved without passing through the page; the export is [the library](./library.md)'s | approved |
 | K.C15 | A subtitle file from an admin | Server | the routes that list, attach and remove a title's subtitles answer inside the cluster only; a subtitle came to be as `source`, `provider`, `transcribed`, `translated`, `converted` or `recognized` | katalog-manager offers the three routes to admins under `/api/manage/library/items/{itemId}/subtitles` and takes `manual` for an admin's own file (section Subtitles from an admin) | approved |
 | K.C16 | subtitles | Catalog console | Tracks lists the tracks of the source; the title's subtitles are listed nowhere, and none can be added | the tab subtitles of the section subtitles: the title's subtitles with language, kind, format, from and added; add subtitle file with a file, a language and a kind; remove for one that was added | approved |
 | K.C17 | The files an extra can be taken in from | Server | `addExtra` takes a path the caller has to know; nothing lists what lies on the storage | katalog-manager answers `extraSources`: one level at a time, the folders an extra can be taken in from and their video files with their sizes (section An extra's file) | approved |
-| K.C18 | extras | Catalog console | trailers lists links to online videos; a title's extras have no screen | Recommended: the tab extras of the section extras: the extras with kind, language, season, length and state; add extra with a file chosen on the storage the platform mounts, package again, package all again and remove; the other choice is an upload from the admin's computer, which needs a route that takes files of several gigabytes | approved |
+| K.C18 | extras | Catalog console | trailers lists links to online videos; a title's extras have no screen | Recommended: the tab extras of the section extras: the extras with kind, language, season, length and state; add extra with a file chosen on the storage the platform mounts, package again, package all again and remove; the other choice is an upload from the admin's computer, which needs a route that takes files of several gigabytes. On a series the tab stands under its seasons (K.C35) | approved |
 | K.C19 | collections | Catalog console | none | the view collections and a collection's page of the section Collections: the table with name, titles, made by and changed; new collection; on the page edit, delete, artwork, the titles in order with move up, move down and remove, and add titles; a collection the catalog made says what a change does to it, and one made by hand can be handed back; what katalog-manager offers for collections is [the library](./library.md)'s | approved |
 | K.C20 | libraries | Catalog console | none; the catalog scans one folder, the `media` folder of the platform's media volume | the view libraries and a library's page of the section Libraries: the table with name, kind, folders, titles, files gone, audience, scans and last scan; add library; on the page scan now, who sees it, read from portal-api's list of people, the fields name and scans, the folders with add folder and remove, the folder chooser of the mounted volumes one level at a time, which says why a folder can't be taken, the last scans, and delete with the titles moved; move on a title's tab details; what katalog-manager offers for libraries and their folders is [the library](./library.md)'s. Open from K.C21: “library” in the view scans is not a link until a library has a page | approved |
 | K.C21 | scans: every scan, by library | Catalog console | scan: trigger scan, and the last 25 scans with source, status, started, files, inserted and updated; a scan's error is not shown | the view scans of the section Scans: when, library, started by, state, added, changed, gone, passed over and took; the filters library, started by, state and changes; 50 rows at a time; scan now for one library or every library; the scans are [the library](./library.md)'s | built |
 | K.C22 | A scan's page | Catalog console | none; what a scan passed over is in the API alone | the page of the section A scan's page: the scan's files with what happened to each and the scan's own sentence for it; the tabs everything, added, changed, gone and passed over with their counts; the search; download CSV; a banner for files the scan did not list; open title, match by hand and describe by hand in a row's menu; the files are [the library](./library.md)'s. Open from K.C21: “when” in the view scans is not a link until a scan has a page | approved |
 | K.C23 | The catalog's settings, named | Server | `settings` lists the rows someone created; `createSetting` takes any key and any value; nothing says which settings there are, what they take or their defaults | katalog-manager answers `knownSettings`, and takes `setSetting` and `resetSetting`, as the section Settings, named sets them out: the 43 settings with group, kind, limits, default and the value stored; a value outside the limits and an unknown key refused | approved |
 | K.C24 | settings: one form | Catalog console, Docs | the four keys, then a table of the rows that exist, with new setting: a key typed by hand, a value, a type and a description; a setting nobody created is not shown | Recommended: the page of the section Settings: the keys as today; one form with a card for each group, each setting with its name, its sentence, its control, its default and reset; one save changes; the rows the catalog doesn't know listed with remove; no key is typed and none is made, where today any key can be; [extras](../../docs/extending/extras.md) then says to tick Extras from the folders; the other choice keeps the table of rows beside the form | approved |
-| K.C25 | Loading and couldn't load, said by cause | Catalog console | every view but rules: a loader and “loading catalog…” at once; “error:” and the error as it came, in red, with no way to try again; “no items match.”, “item not found.” | the section States, in every view of this chapter: nothing for 0.4 seconds, then the data table's own line; the design system's empty states for nothing yet, no matches and couldn't load, the last with the reason by cause, try again and details, as the rules view has it; a list that couldn't be read again keeps its rows under a banner | approved |
+| K.C25 | Loading and couldn't load, said by cause | Catalog console | every view but rules: a loader and “loading catalog…” at once; “error:” and the error as it came, in red, with no way to try again; “no items match.”, “item not found.” | the section States, in every view of this chapter: nothing for 0.4 seconds, then the data table's own line; the design system's empty states for nothing yet, no matches and couldn't load, the last with the reason by cause, try again and details, as the rules view has it; a list that couldn't be read again keeps its rows under a banner. The views and pages of K.C34 and K.C35 are built with these states | approved |
 | K.C26 | The catalog console in the person's language, and to WCAG 2.2 AA | Catalog console, Server | about 290 texts typed into its code, in English; numbers fixed to US English; katalog-manager writes each finding of the compliance check, each reason and each result of an action as an English sentence, 853 lines of wording, and the console shows those and the messages of its GraphQL errors as they come; no test draws a page: a harness started by hand | the section Language and accessibility, and ADR-0023: every text of the console from the message catalogue; the language the portal's shell hands it, on its own page the browser's, else English; katalog-manager gives each finding, reason and result a code and its values (`code`, `values`; in a GraphQL error `extensions.code` and `extensions.values`) and keeps its sentence as the detail, which the console shows under **details** and only for a code it doesn't know; the report as a CSV file is written in the language of the request (`Accept-Language`), from the same message catalogue; every view meets WCAG 2.2 AA, with the portal's test (H.C18) over every view and state | approved |
 | K.C27 | A key for every genre | Server | a genre is a name in the one language the catalog reads its reference database in; a title's `genres` and `GET /api/v1/genres` are lists of names | katalog-manager keeps a key beside each genre's name, the reference database's own genre as lowercase words joined by hyphens (`science-fiction`); katalog-api and chino-api give the keys beside the names, in the same order (`genre_keys` on a title, `keys` in `GET /api/v1/genres`), and take a key as the filter (`genre_key`); an app names a key it knows from the message catalogue and shows the stored name for any other (ADR-0023, part 4) | approved |
-| K.C28 | A title from the CLI | CLI, Server | the console alone lists titles, shows a title and a person, matches, edits, removes, enriches, checks, packages and re-encodes a title and sets a track's language; katalog-manager declares no command, and `zae` has none of it | section From a terminal, The titles: katalog-manager declares `zae catalog titles`, `title`, `person`, `match`, `edit`, `unlock`, `remove`, `track-language`, `enrich`, `check`, `package` and `reencode`, each a GraphQL operation the console calls, and once K.C3 is built `titles csv`, the list as download CSV writes it, in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23) (ADR-0025, the owner 2026-12-05) | built |
+| K.C28 | A title from the CLI | CLI, Server | the console alone lists titles, shows a title and a person, matches, edits, removes, enriches, checks, packages and re-encodes a title and sets a track's language; katalog-manager declares no command, and `zae` has none of it | section From a terminal, The titles: katalog-manager declares `zae catalog titles`, `title`, `person`, `match`, `edit`, `unlock`, `remove`, `track-language`, `enrich`, `check`, `package` and `reencode`, each a GraphQL operation the console calls, and once K.C3 is built `titles csv`, the list as download CSV writes it, in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23) (ADR-0025, the owner 2026-12-05). Series and episodes follow with K.C36 | built |
 | K.C29 | Rules, processing and activity from the CLI | CLI, Server | the views rules, processing and activity alone show the titles that break a rule, check again, save the report, queue titles to be processed again, show the re-encode queue, the steps and the failed ones, retry them, and follow the pipeline; `zae` has none of it | section From a terminal, Rules, processing and activity: katalog-manager declares `zae catalog rules`, `rules check`, `rules csv`, `rework`, `rework matching`, `reencode-queue`, `processing`, `failed`, `retry`, `retry all` and `activity` in its capability descriptor of version 2 (R.C23), the report written whole to a file and the activity followed on the catalog's stream, a step printed again each time it changes (ADR-0025, the owner 2026-12-05) | built |
 | K.C30 | The catalog's settings from the CLI | CLI, Server | the view settings alone sets the four keys and the stored settings; `zae setup metadata` sets one key, the reference database's | section From a terminal, The settings: katalog-manager declares `zae catalog settings`, `settings add`, `settings set`, `settings remove`, `keys set` and `keys clear` in its capability descriptor of version 2 (R.C23), a key a secret input; once K.C23 is built the settings by name, `settings reset`, and no `settings add` (ADR-0025, the owner 2026-12-05) | approved |
 | K.C31 | A title's pages from the CLI | CLI, Server | the console's tabs alone will show a title's matches, fields, pictures, files, subtitles and extras, and change them; katalog-manager's `holdOriginal`, `addExtra`, `removeExtra`, `packageExtra` and `packageExtras` are reached through the API alone | section From a terminal, A title's pages: katalog-manager declares `zae catalog matches`, `describe`, `artwork`, `artwork use`, `artwork upload`, `artwork reset`, `files`, `hold`, `unhold`, `subtitles`, `subtitles add`, `subtitles remove`, `extras`, `extras add`, `extras remove`, `extras package` and `extras package-all` in its capability descriptor of version 2 (R.C23), and `edit` keeps fields by hand one by one; each once the change of this chapter it rests on is built, `files`, `hold`, `unhold` and the extras' today (ADR-0025) (the owner 2026-12-05) | approved |
 | K.C32 | Collections, libraries and scans from the CLI | CLI, Server | the views collections, libraries and scans will be the console's alone; L.C18 lists the libraries and adds a folder from the CLI | section From a terminal, Collections, libraries and scans: katalog-manager declares `zae catalog collections`, `collection`, `collections add`, `set`, `remove`, `add-titles`, `remove-title`, `move` and `hand-back`, `collections artwork`, `collections artwork use`, `upload` and `reset` once K.C10 is built too, `libraries add`, `set`, `remove` and `remove-folder`, `folders`, `move`, `scan`, `scans`, `scans files` and `scans csv` in its capability descriptor of version 2 (R.C23), each once the change of [the library](./library.md) it rests on is built (ADR-0025) (the owner 2026-12-05) | approved |
+| K.C33 | Views of the list, a title's status and a series' numbers | Server | `titles` lists every item together and picks by one type; a series answers `episodeCount` and its own steps' status, and nothing of its seasons, ready episodes, gone files or size; no filter or search of `titles` looks at a series' episodes; nothing answers an episode's series or the episodes beside it | the sections Titles, paged and A title's status and a series' numbers: `titles` and `titles.csv` take `view`; with `SERIES`, a search that also finds a series by an episode's title, `missing` over its episodes and five sorts by its numbers; the columns of each view in the CSV; `catalogStatus`, `fileGone`, `ready`, `seasonCount`, `readyEpisodeCount`, `goneEpisodeCount`, `episodeBytes`, `series`, `previousEpisode` and `nextEpisode`; a page in under a second for 60,000 episodes, on the indexes there are | approved |
+| K.C34 | movies, series and other, as a table or as posters | Catalog console | one view, titles, with every type in one table; a status of the pipeline's steps alone, which for a series is its own steps'; no posters | the views of the section Movies, series and other and their place in the navigation: movies and series as a table or as posters, the choice remembered for each in the browser; other as a table, in the navigation only while it holds something; search, filters, sort and count the same in table and posters and in the address; the marks on posters; the status of the section A title's status; the app's own address leads to movies. The list of the newest 200, for a katalog-manager without `titles`, goes. Replaces the list of K.C4 | approved |
+| K.C35 | A series on one page, and an episode with its way back and on | Catalog console | a series' page has ten tabs, its episodes in a tree on the second, each season with episodes, done, failed, in progress and other; an episode's page leads back to the series or to titles, and to no other episode | the sections A series' page and An episode's page: the head with seasons, episodes, ready, files gone, size, genres and age; every season, which opens and closes, with its episodes, each with number, picture, title, length and status; expand all and collapse all; one season open at first; the series' own tabs below; on an episode the way back to series and season and the episodes before and after; the tab episodes and its button refresh go | approved |
+| K.C36 | Series and episodes from the CLI | CLI, Server | `zae catalog titles` lists every item with the pipeline's status, and `title` shows a series as any other title | section From a terminal, The titles: katalog-manager declares `zae catalog series`, `series csv` and `episodes`, `titles` takes `--view`, and `titles` and `title` say the title's status, `title` a series' numbers and an episode's neighbours, in its capability descriptor (ADR-0025) | approved |
 
 ## States
 
@@ -1539,7 +1814,7 @@ as the rules view does today.
 
 | State | What the view shows |
 |---|---|
-| Loading a list | nothing for the first 0.4 seconds; then the data table with its running line over an empty body, the heading and the filter bar in place. A screen reader hears once what loads: “Loading the titles” |
+| Loading a list | nothing for the first 0.4 seconds; then the data table with its running line over an empty body, the heading and the filter bar in place; posters, the design system's loader in place of the grid. A screen reader hears once what loads: “Loading the movies” |
 | Loading a page about one thing | nothing for 0.4 seconds; then the loader in the middle of the page with one line, “Loading the title” |
 | Reading again | the rows stay, with the data table's line along its top |
 | Reading again failed | the rows stay, under a warning banner: “Couldn't refresh the list; it shows what was loaded 5 minutes ago.”, with **try again** and the error under **details** |
@@ -1578,18 +1853,21 @@ built keeps its words.
 | Where | Text |
 |---|---|
 | The apps | the headings “catalog” · “catalog admin” · under them “Every title and its files” · “Scans, processing and rules” · in the top bar “/ catalog” · “/ catalog admin” |
-| The side navigation of catalog | the group “work”: “titles” · “collections” |
+| The side navigation of catalog | the group “work”: “movies” · “series” · “collections” · “other” |
 | The side navigation of catalog admin | the group “work”: “needs attention” · “scans” · “activity” · “processing” · “rules” · “leftovers” · the group “setup”: “libraries” · “settings” |
 | needs attention | the headings “failed steps” · “titles that break a rule” · their counts “12” · the columns “title” · “step” · “attempts” · “last error” · “failed” · “next retry”, its values as the view processing writes them · “retry” · “all in processing” · the rules by the names the view rules gives them, each with its count · “all in rules” · a screen reader's “needs attention, 12” |
 | needs attention, nothing to fix | “nothing needs attention” · “No processing step has failed, and every title keeps the rules.” · “open scans” |
 | The top bar | the search “search apps…”, its results and the bell's words as [the home page](../portal/home.md#words) and the portal's bell have them · where portal-api doesn't answer, under the search “Can't reach the portal.” |
-| The window's title | “titles · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “needs attention · catalog admin · zaentrum” · “scans · catalog admin · zaentrum” |
+| The window's title | “movies · catalog · zaentrum” · “series · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “needs attention · catalog admin · zaentrum” · “scans · catalog admin · zaentrum” |
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
-| titles, the filter bar | “search titles” · “type” · “all” · “movie” · “series” · “episode” · “album” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |
-| titles, the columns | “title” · “type” · “year” · “library” · “match” · “has original” · “original” · “package” · “packaged” · “status” · “added” |
-| titles, the toolbar on a narrow screen | “sort” · “title” · “year” · “original” · “package” · “added” |
-| titles, against a katalog-manager without them | “newest 200” |
-| titles, nothing yet | “no titles yet” · “The catalog lists a title for every movie and episode a scan takes in.” · “open scans” |
+| movies, series, other: headings | “movies” · “series” · “other” |
+| movies, series, other: the filter bar | “search movies” · “search series” · “search titles” · “type” · “all” · “episode” · “album” · “track” · “genre” · “year” · “any” · “library” · “match” · “matched” · “not matched” · “by hand” · “has original” · “yes” · “no” · “file” · “gone” |
+| movies, series, other: the columns | “title” · “type” · “year” · “library” · “match” · “has original” · “original” · “package” · “packaged” · “ready” · “status” · “added” · “seasons” · “episodes” · “files gone” · “size” |
+| movies, series, other: the toolbar | “table” · “posters” · “sort” · “added” · “title” · “year” · “original” · “package” · “seasons” · “episodes” · “ready” · “files gone” · “size” · “download CSV” |
+| A title's status | “failed” · “partly failed” · “file gone” · “files gone” · “running” · “waiting” · “done” · “not applicable” · “unknown”, for a status the console doesn't know |
+| movies, series, other: nothing yet | “no movies yet” · “no series yet” · “no other titles” · “open scans” |
+| A series' page | “series” · “details” · “seasons” · “episodes” · “ready” · “files gone” · “size” · “genres” · “age” · “expand all” · “collapse all” · “season 1” · “no season” · “specials” · “failed” · “54 min” · “no episodes” · “loading episodes…” · “couldn’t load the episodes” |
+| An episode's page | “season 2” · “specials” · “S02E02” · “previous” · “next” |
 | A title's page, the head | “enrich” · “match by hand” · “package” · “Re-encode” · “validate” · “delete” |
 | A title's page, the tabs | “details” · “episodes” · “artwork” · “files” · “subtitles” · “extras” · “trailers (2)” · “cast (14)” · “chapters (12)” · “tracks” · “segments (3)” · “steps (9)” · “diagnostics” |
 | A title that waits | “waits for” · “storage” · “permission” · “subtitle file” · “record” |
@@ -1643,8 +1921,8 @@ built keeps its words.
 | settings, the mistakes | “Use a whole number of 1 or more.” · “Use a whole number of 0 or more.” · “Use a whole number from 1 to 64.” · “Use a number from −35 to −10.” · “Use a time such as 22:00.” · “Use two-letter country codes from the list, separated by commas.” · “Use language codes of two or three letters, separated by commas.” · “Use language tags such as en, de or zh-Hans, separated by commas.” · “2 settings need a fix: Originals deleted a minute and Rating countries.” · “The stored value “abc” can't be read, so the default is in force.” |
 | settings, deleting originals | “delete originals after packaging” · “From now on the catalog deletes a title's original once its package is verified and lacks nothing the rules keep. A deleted original can't be brought back once its time in the trash is over.” · “cancel” · “delete originals” · “No original is deleted while the library's layout is legacy.” |
 | settings, the rows the catalog doesn't know | “The catalog doesn't know these settings. They have no effect.” · the columns “key” · “value” · “remove” · “Setting removed” |
-| Couldn't load, in every view | the titles “couldn't load the failed steps” · “couldn't load the rules' report” · “couldn't load the titles” · “couldn't load the title” · “couldn't load the collections” · “couldn't load the collection” · “couldn't load the libraries” · “couldn't load the library” · “couldn't load the scans” · “couldn't load the scan” · “couldn't load the settings” · the reasons “Can't reach the server.” · “The server ran into a problem.” · “The server is busy.” · “The server didn't accept the request. Check for an app update.” · “try again” · “details” · “HTTP 502 Bad Gateway” · “you don't have access to this” · “back” · “Couldn't refresh the list; it shows what was loaded 5 minutes ago.” · “dismiss” |
+| Couldn't load, in every view | the titles “couldn't load the failed steps” · “couldn't load the rules' report” · “couldn't load the movies” · “couldn't load the series” · “couldn't load the titles” · “couldn't load the title” · “couldn't load the collections” · “couldn't load the collection” · “couldn't load the libraries” · “couldn't load the library” · “couldn't load the scans” · “couldn't load the scan” · “couldn't load the settings” · the reasons “Can't reach the server.” · “The server ran into a problem.” · “The server is busy.” · “The server didn't accept the request. Check for an app update.” · “try again” · “details” · “HTTP 502 Bad Gateway” · “you don't have access to this” · “back” · “Couldn't refresh the list; it shows what was loaded 5 minutes ago.” · “dismiss” |
 | Not there any more | “this title isn't in the catalog anymore” · “this collection isn't in the catalog anymore” · “this library isn't in the catalog anymore” · “this scan isn't kept anymore” · “back” |
 | No matches, in every list | “no matches” · “Nothing in this list fits the search and filters.” · “clear filters” |
-| Loading: the line under a page's loader, and what a screen reader hears | “Loading what needs attention” · “Loading the titles” · “Loading the title” · “Loading the collections” · “Loading the collection” · “Loading the libraries” · “Loading the library” · “Loading the scans” · “Loading the scan” · “Loading the settings” |
+| Loading: the line under a page's loader, and what a screen reader hears | “Loading what needs attention” · “Loading the movies” · “Loading the series” · “Loading the titles” · “Loading the title” · “Loading the collections” · “Loading the collection” · “Loading the libraries” · “Loading the library” · “Loading the scans” · “Loading the scan” · “Loading the settings” |
 | The Tab key's first stop | “skip to content” |

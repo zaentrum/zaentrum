@@ -51,7 +51,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Edit a title's texts, genres, tags and age rating by hand, kept from enrichment: Console: title, year, tagline, description, the lock. The other fields, their sources, emptying or giving back one, a new title: API only
 - Remove a title from the catalog, and its files and package when asked: A show takes its episodes; files go only when ticked and the title typed. Each removal is logged; the log is API only
 - Correct the language of a title's audio or subtitle track: Wins over the file's tag; the packager labels the track with it the next time it packages the title
-- Browse every title with its state and files, its episodes, and each person's credits: The list shows every title its filters keep, 50 at a time; a title's page and the states of the views are not the spec's yet (K.C5, K.C25)
+- Browse every title with its state and files, its episodes, and each person's credits: One list of every type, 50 at a time; movies and series as views of their own, and a series on one page, are not built (K.C33-K.C36)
 - Change the catalog's settings: Beyond its four API keys, a table of keys and values: a key is typed by hand; the console names no other setting or its values
 - See which titles break the master spec's rules, and why: Against the rules the transcoder and packager report, checked in the background; sorted on the server, saved as CSV
 - Read what the library holds, by catalog id or by a title's outside identity: With the addon's service account; holdings are refused to a capped token (403). The apps' reads of this API are chino rows
@@ -77,7 +77,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 2 more | `ratings-countries` |
 | `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
 | `set-track-language` | K.C28 | — | `katalog-manager mutation setTrackLanguage` | — |
-| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
+| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28, K.C33, K.C34, K.C35, K.C36 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
 | `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 2 more | — |
 | `check-compliance` | K.C29 | — | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
 | `read-library-holdings` | — | — | `katalog-api ANY /api/v1`, `katalog-api GET /api/v1/holdings` | `holdings-page-size` |
