@@ -85,7 +85,7 @@ flowchart LR
 |---|---|---|---|
 | 1. New titles on another storage | L.C20 to L.C24 and L.C28: storages with marks, the choice, the room, what is away, playback, the commands | `katalog-manager` | large |
 | | | the addon that hands files over: asks for the folder, mounts the second storage | medium |
-| | | `transcoder`, `packager`: read the mark, wait with a limit, clean up each work folder | small each |
+| | | `analyzer`, `transcoder`, `packager`: read the mark, wait with a limit, clean up each work folder | small each |
 | | | `chino-stream`, `live-worker`: answer at once, start without a root | small each |
 | 2. Storages looked after | L.C25: the operator measures further volumes, refuses a claim for one machine, says which is away | `zaentrum-operator`, `portal-api`, `zaentrum-portal` | medium |
 | | L.C26: retiring originals on named storages | `katalog-manager` | medium |
