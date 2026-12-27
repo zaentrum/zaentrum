@@ -53,7 +53,7 @@ of a household are, and what each may do, is decided by
 [ADR-0018](../../docs/adr/0018-people-rights-and-safety.md) and set out in
 [people](../portal/people.md); this chapter says only what the catalog has to
 carry for the right that names a person's libraries. That titles may lie on
-more than one storage is proposed by
+more than one storage is decided by
 [ADR-0028](../../docs/adr/0028-several-storages-for-titles.md) (section
 Storages).
 
@@ -458,11 +458,14 @@ does the same the other way round.
 
 ## Storages
 
-Everything in this section is proposed
+Nothing in this section is built
 ([ADR-0028](../../docs/adr/0028-several-storages-for-titles.md)); today every
-title of the layout `v2` lies on the first volume. It holds for `v2` alone:
-with `legacy` a file stays where it is found, on any volume a library has a
-folder on.
+title of the layout `v2` lies on the first volume. Approved are what a storage
+is, where a title is kept, the room, a storage that is away, and the commands
+(L.C20 to L.C24 and L.C28). Proposed are the field `originals` (L.C26), moving a
+title (L.C27), what is checked (L.C25), and the format's tools and the
+documentation (L.C29). It holds for `v2` alone: with `legacy` a file stays where
+it is found, on any volume a library has a folder on.
 
 A storage is a mounted volume that keeps titles. A storage is not a library: a
 library says who sees a title, a storage where its files lie, and a library's
@@ -481,7 +484,7 @@ system. The first storage is the volume `media`; it also has `people/`.
 | `newTitles` | whether it takes the new titles: exactly one storage does | `media` does |
 | `leaveFree` | how much of it stays free, in per cent of its size, 1 to 50 | 5; 1 for `media`, which may be nearly full already |
 | `whenFull` | of the storage for new titles: `wait`, or the name of another storage | `wait` |
-| `originals` | `as-set`, what `library.originals` says, or `keep` | `keep` for every storage but the first |
+| `originals`, once L.C26 is built | `as-set`, what `library.originals` says, or `keep` | `keep` for every storage but the first |
 
 1. **An installation with one storage has none of this**: no field, no mark, no
    amount to leave free. It behaves as before.
@@ -574,8 +577,8 @@ automation, looks at the first volume, and stays as it is.
 
 ### What a storage keeps
 
-The original and the package, counted together, as today. `originals` limits
-retiring: a storage with `keep` keeps its originals whatever
+The original and the package, counted together, as today. Until L.C26 is built,
+no original on a further storage is retired. Then `originals` limits retiring: a storage with `keep` keeps its originals whatever
 `library.originals` says, so an admin can turn retiring on for the storages it
 is wanted on. The deletion gate is the same everywhere. An original is never
 put on another storage than its package.
@@ -643,7 +646,7 @@ is away.
 
 ### Moving a title
 
-An admin moves a movie, an episode or a series to another storage while it may
+Proposed, with L.C27. An admin moves a movie, an episode or a series to another storage while it may
 be playing:
 
 1. Room is asked for on the target: what the title's folder holds.
@@ -688,6 +691,8 @@ copied with them. After a restore a storage is found by its volume's name and
 its mark. One that is not there is away, and its titles wait for it.
 
 ### What is checked
+
+Proposed, with L.C25.
 
 | Check | Where | Fails when |
 |---|---|---|
@@ -1305,7 +1310,7 @@ proposal.
 | `com_nalet_katalog_filmseriesreads` | a film the reference database was asked for its series of films: `item_id`, `tmdbid`, the id it was asked by, `readat`, `triedat`, `releasedate`, and `otherfilm`, that it was matched to another film while the database did not answer |
 | `com_nalet_katalog_filmseries` | a series of films whose name, description and pictures were asked for: `id`, `readat`, `triedat` |
 | `com_nalet_katalog_itemexternalids` | as today, with one more source: `tmdb-collection`, a film's series of films |
-| `com_nalet_katalog_storages` | once L.C20 is built, and empty while there is one storage: `id`, `name`, `newtitles`, `leavefree`, `whenfull`, `originals`, who made it and when, its last known state, size and free space, and since when |
+| `com_nalet_katalog_storages` | once L.C20 is built, and empty while there is one storage: `id`, `name`, `newtitles`, `leavefree`, `whenfull`, once L.C26 is built `originals`, who made it and when, its last known state, size and free space, and since when |
 | `com_nalet_katalog_items` | once L.C20 is built: `storage_id`, for a movie, a series and an episode; empty for the first storage |
 | `com_nalet_katalog_storageplaces` | once L.C22 is built, the room promised: `id`, `storage_id`, `item_id` or what was asked for, `bytes`, `askedby`, `renewedat` |
 
@@ -1363,13 +1368,14 @@ then.
 
 ### Storages for titles
 
-Proposed, with L.C20 to L.C27.
+Approved with L.C20 to L.C22, and not built; `moveTitle` (L.C27) and the field
+`originals` (L.C26) are proposed.
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
 | `storages` | nothing | every storage: its fields, its state and since when, its size, what is free and what is promised, and how many movies, series and episodes lie on it. With one storage, that one, without fields | |
 | `addStorage` | `volume`; optional `leaveFree` | the storage, made and marked; it takes no new titles yet | `VOLUME_UNKNOWN`, `LAYOUT_LEGACY`, `STORAGE_IN_USE`, `STORAGE_MARKED`, `STORAGE_UNFIT`, `UNAVAILABLE` |
-| `updateStorage` | `name`, and any of `newTitles` (true), `leaveFree`, `whenFull`, `originals` | the storage | `NOT_FOUND`, `STORAGE_AWAY`, `UNAVAILABLE` |
+| `updateStorage` | `name`, and any of `newTitles` (true), `leaveFree`, `whenFull`, and once L.C26 is built `originals` | the storage | `NOT_FOUND`, `STORAGE_AWAY`, `UNAVAILABLE` |
 | `removeStorage` | `name` | true | `NOT_FOUND`, `STORAGE_HOLDS_TITLES`, `STORAGE_AWAY`, `UNAVAILABLE` |
 | `takePlace` | what the file is: `kind`, or `itemId` for a file of a title the catalog holds; `use` (`new`, `replace`, `extra`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its id, its `storage`, and `folder`, where the file goes; or `waits`, with `no-room` or `storage-away` | `NOT_FOUND` |
 | `moveTitle` | `itemId`, `storage` | the move, once L.C27 is built | `NOT_FOUND`, `STORAGE_AWAY`, `STORAGE_FULL`, `CATALOG_BUSY` |
@@ -1506,9 +1512,9 @@ declares, in the words of the section Words.
 | `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it, out of the library each is in. Asks first, with the library its plan reads, and sends that library's `fingerprint` back | `addLibraryFolder`; the plan `library` |
 | `zae catalog export options <id>` | once L.C17 is built: what can be had of a movie or an episode, as the console's dialog says it: from its package and from its original, whether each can be had, why not, and its size; the file's name; what goes into the file, and what the package lacks against the original. Of a season or a series: the archive's name, how many episodes go in from each and their size in all, and each episode with its path in the archive, and why one is left out | `exportOptions` |
 | `zae catalog export <id>` | once L.C17 is built: writes a movie or an episode as one file, and a season or a series as one archive of its episodes' files (section A show as one archive); `--source original` takes the originals, `package` being the default. The file goes to `--output`: a file, or a folder where it takes the name the catalog gives it; on a terminal without `--output`, into the current folder under that name. It is written to a name ending `.part`, renamed once the answer ended whole, and never over a file that is there unless `--force` says so, as every file a declared command writes is ([how zae runs a declared command](../portal/operations.md#how-zae-runs-a-declared-command)) | `GET /api/manage/export/{itemId}`, with the admin's bearer |
-| `zae catalog storages` | once L.C28 is built: lists the storages: name, new titles, state, size, free, promised, leaves free, when full, originals, titles | `storages` |
+| `zae catalog storages` | once L.C28 is built: lists the storages: name, new titles, state, size, free, promised, leaves free, when full, once L.C26 is built originals, titles | `storages` |
 | `zae catalog storages add <volume>` | once L.C28 is built: makes a mounted volume a storage; asks first | `addStorage` |
-| `zae catalog storages set <name>` | once L.C28 is built: changes what it is given of `--new-titles`, `--leave-free`, `--when-full` and `--originals`; asks first, with the storage as it is | `updateStorage` |
+| `zae catalog storages set <name>` | once L.C28 is built: changes what it is given of `--new-titles`, `--leave-free`, `--when-full` and, once L.C26 is built, `--originals`; asks first, with the storage as it is | `updateStorage` |
 | `zae catalog storages remove <name>` | once L.C28 is built: takes a storage out that no title lies on; asks first | `removeStorage` |
 
 `zae catalog export` is declared, as every other command, and not compiled
@@ -1553,15 +1559,15 @@ other choice last.
 | L.C17 | A title as one file | Server | a title's original can be read whole only while it exists, at a route no app calls and the platform does not publish; once it is retired, the title is its package's segments alone | Recommended: katalog-manager serves `GET /api/manage/export/{itemId}` to admins, by their bearer or by a ticket from `requestExport`. For `source=package` it joins the package into a Matroska file as it sends it, nothing encoded again, holding what the section Getting a title back as a file lists; for `source=original` it sends the original with byte ranges. `exportOptions` says what can be had and what the package lacks. Two joins run at a time, and a join that fails breaks the connection. The other choice is to join into the work folder first and serve the finished file: the file then has an index and the download a length and a resume, and it needs free room of the title's size and a wait before the first byte (ADR-0021, To prove first) | built |
 | L.C18 | The library from the CLI | CLI, Server | the CLI starts a scan, `zae setup scan`, and does nothing else with the library | as the section What the server offers, The CLI sets them out: katalog-manager declares `zae catalog libraries`, `find` and `libraries add-folder` in its capability descriptor of version 2 ([Running the platform](../portal/operations.md), R.C23), each once the change it rests on is built; once L.C17 is built, katalog-manager exports a season or a series in one call, `GET /api/manage/export/{itemId}` answering the archive of section A show as one archive, walking the episodes itself, and `exportOptions` and `requestExport` take a season's or a series' id, with the refusal `EXPORT_NO_EPISODE`; it declares `zae catalog export` and `export options`, as every other command, none compiled in; with the texts of the section Words and the states of the section States (ADR-0025) (rewritten 2026-12-05 for ADR-0025 / design system 0.6.0; approved by the owner 2026-12-05) | approved |
 | L.C19 | The documentation | Docs | `docs/self-hosting.md` says the catalog reads one folder and is scanned by hand; `docs/operator.md` lists no further volume; `docs/extending/ingest.md` holds a path to the media root | `docs/self-hosting.md` (First run, Getting content in) describes the default folder, libraries and their folders, scans that start by themselves, the files read beside a title and a title had back as a file; `docs/operator.md` lists `storage.libraryVolumes` and the condition `LibraryVolumes`; `docs/extending/ingest.md` says a path lies in a library's folder. Each says only what is built by then | approved |
-| L.C20 | Storages for titles | Server | with `v2` every title's folder, the arrivals and the work folder are worked out from one root; a further volume can hold a library's folder with `legacy` alone; what is away is judged by whether a folder holds anything | section Storages, What a storage is: a mounted volume can be made a storage, with a mark, folders and an arrivals folder of its own; a title has its storage, empty for the first; one function gives a title's folders from it, and nothing else works one out; `storages`, `addStorage`, `updateStorage`, `removeStorage` and `Item.storage`. The migration adds, and rewrites no path. A test holds an installation with one storage to what it does today, file for file (ADR-0028) | proposed |
-| L.C21 | Where a new title is kept | Server, Docs | an addon and a person put a file into the one arrivals folder | Recommended: section Where a title is kept: `takePlace` names the folder; a new film, a new series and every new episode go to the storage for new titles, what belongs to a title to the title's own; an episode's folder may lie on another storage than its series'. Hand-overs and scans take files from every storage's arrivals. `docs/extending/ingest.md` says how an addon asks. The other choice is that an episode always follows its series, so that a running series goes on filling its storage | proposed |
-| L.C22 | Room before a job starts | Server | nothing in the catalog or its workers compares what a title will need with what is free before it starts; the packager waits once a volume has run full under it | Recommended: section Room: each storage leaves some of it free; a place, a new title's first step and an encode again are given only where the room is there with what is promised counted; else they wait with `no-room`, and no attempt is counted; `whenFull` is `wait` until an admin names another storage. The other choice is that new titles go to the next storage by default | proposed |
-| L.C23 | A storage that is away | Server | a mount that is empty or missing is told by its folder; one that hangs can hold what asks it; a deletion asks after the files of the whole catalog; the workers' clean-ups know one work folder | section A storage that is away: one place asks each storage; every row of its table holds, each with a test in which a storage is missing, empty, another one's, or does not answer; in katalog-manager, the analyzer, the transcoder and the packager. Released before a second storage can be made | proposed |
-| L.C24 | Playback with a storage away | Server | chino-stream answers 502 for a read that fails and has no limit for one that hangs; the live worker does not start while one of its roots is missing | section A storage that is away, Playback: a limit on the reads that hang for each root, 503 with `storage-away`; the live worker starts with the roots that are there and looks for the others. Released before a second storage can be made | proposed |
+| L.C20 | Storages for titles | Server | with `v2` every title's folder, the arrivals and the work folder are worked out from one root; a further volume can hold a library's folder with `legacy` alone; what is away is judged by whether a folder holds anything | section Storages, What a storage is: a mounted volume can be made a storage, with a mark, folders and an arrivals folder of its own; a title has its storage, empty for the first; one function gives a title's folders from it, and nothing else works one out; `storages`, `addStorage`, `updateStorage`, `removeStorage` and `Item.storage`. The migration adds, and rewrites no path. A test holds an installation with one storage to what it does today, file for file (ADR-0028) | approved |
+| L.C21 | Where a new title is kept | Server, Docs | an addon and a person put a file into the one arrivals folder | Recommended: section Where a title is kept: `takePlace` names the folder; a new film, a new series and every new episode go to the storage for new titles, what belongs to a title to the title's own; an episode's folder may lie on another storage than its series'. Hand-overs and scans take files from every storage's arrivals. `docs/extending/ingest.md` says how an addon asks. The other choice is that an episode always follows its series, so that a running series goes on filling its storage | approved |
+| L.C22 | Room before a job starts | Server | nothing in the catalog or its workers compares what a title will need with what is free before it starts; the packager waits once a volume has run full under it | Recommended: section Room: each storage leaves some of it free; a place, a new title's first step and an encode again are given only where the room is there with what is promised counted; else they wait with `no-room`, and no attempt is counted; `whenFull` is `wait` until an admin names another storage. The other choice is that new titles go to the next storage by default | approved |
+| L.C23 | A storage that is away | Server | a mount that is empty or missing is told by its folder; one that hangs can hold what asks it; a deletion asks after the files of the whole catalog; the workers' clean-ups know one work folder | section A storage that is away: one place asks each storage; every row of its table holds, each with a test in which a storage is missing, empty, another one's, or does not answer; in katalog-manager, the analyzer, the transcoder and the packager. Released before a second storage can be made | approved |
+| L.C24 | Playback with a storage away | Server | chino-stream answers 502 for a read that fails and has no limit for one that hangs; the live worker does not start while one of its roots is missing | section A storage that is away, Playback: a limit on the reads that hang for each root, 503 with `storage-away`; the live worker starts with the roots that are there and looks for the others. Released before a second storage can be made | approved |
 | L.C25 | Further volumes measured and checked | Operator, Portal, Server | the hourly measuring knows the claims of the media, the databases, the backups and the event broker, and no further volume; a claim that one machine attaches is mounted like any other, and pods on other machines then do not start | section What is checked: the operator measures each volume of `spec.storage.libraryVolumes` into `status.storage.volumes[]`, by its name; the storage page and the alert A volume is almost full have each of them; the condition `LibraryVolumes` leaves out, with the reason `NotShared`, a claim that is `ReadWriteOnce` alone where the cluster has more than one machine for these workloads, and names a mounted claim that keeps a pod from starting; katalog-manager declares the three checks | proposed |
 | L.C26 | Retiring originals on named storages | Server | `library.originals` holds for every title; the retire job knows the folders of one root | Recommended: section What a storage keeps: the field `originals` of a storage, `keep` for a further one until an admin says `as-set`; the job, the list, the replaced originals and the trash work on each storage by itself. Until this is built no original on a further storage is retired. The other choice is one setting for all, by which a small storage has its room back only if every storage's originals go | proposed |
 | L.C27 | A title moved to another storage | Server, Catalog console, CLI | none | section Moving a title: `moveTitle`, a button beside the storage on the title's tab details, and `zae catalog storages move <id> <storage>`; tests hold a move broken off at each step, and a title that plays through one | proposed |
-| L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | proposed |
+| L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | approved |
 | L.C29 | The format and the documentation with several storages | Docs, Server | the record's documentation and the tools that check and rebuild a library take one root, and an episode's folder for a part of its series' | `docs/library/record.md` and `docs/self-hosting.md` describe the mark, several roots, and a series' folder that holds episodes only; the tools of the schemas repository take several roots; `docs/operator.md` says what a claim has to offer, how a storage is replaced, and what to do while its server does not answer | proposed |
 
 ## States
@@ -1780,6 +1786,6 @@ as every declared command's is, with the lines
 | `zae catalog scans csv` | the lines of a file a declared command writes; the CSV's header is the server's |
 | `zae catalog export options` | the fields “file”, “Big Buck Bunny (2008).mkv” · “from its package”, its size, “about 3.4 GB”, or the refusal's sentence · “from its original”, the same · “holds”, “1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · “lacks”, “surround, lossless audio”, or “—” where the library keeps no record of the title · for a season or a series “Pioneer One.zip” · “from their packages: 6 episodes, about 21.4 GB” · “from their originals: 4 episodes, about 30.2 GB” · then the columns “EPISODE”, “TITLE”, “IN THE ARCHIVE”, “PACKAGE”, “ORIGINAL”, a source its size, or “no” and the refusal's sentence |
 | `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Alone in the Night: This title has no package yet. Take its original instead.” |
-| `zae catalog storages` | the columns “NAME”, “NEW TITLES”, “STATE”, “SIZE”, “FREE”, “PROMISED”, “LEAVES FREE”, “WHEN FULL”, “ORIGINALS”, “TITLES” · “yes” · “no” · “connected” · “nearly full” · “full” · “away” · “wait” or a storage's name · “kept” · “as set” |
+| `zae catalog storages` | the columns “NAME”, “NEW TITLES”, “STATE”, “SIZE”, “FREE”, “PROMISED”, “LEAVES FREE”, “WHEN FULL”, once L.C26 is built “ORIGINALS”, “TITLES” · “yes” · “no” · “connected” · “nearly full” · “full” · “away” · “wait” or a storage's name · “kept” · “as set” |
 | `zae catalog storages add`, `set`, `remove` | the plan's fields as those columns, in lowercase · then “Storage added” · “Storage saved” · “Storage removed” · “nothing to change” |
 | every command | the catalog's sentence where it refuses, as every declared command prints a service's refusal · where the instance doesn't declare the command, `zae`'s line for a command not offered |

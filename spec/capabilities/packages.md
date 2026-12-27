@@ -232,7 +232,7 @@ flowchart LR
 | 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
+| 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 6 | 0 | 0 |
 | 39 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 4 | 4 | 0 | 0 | 0 |
 | 40 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 41 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
@@ -1006,16 +1006,16 @@ A second storage takes the new titles, the old ones stay and play, room is count
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C20](../catalog/library.md#changes) | Storages for titles | Server | proposed |
-| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | proposed |
-| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | proposed |
-| [L.C23](../catalog/library.md#changes) | A storage that is away | Server | proposed |
-| [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | proposed |
-| [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | proposed |
+| [L.C20](../catalog/library.md#changes) | Storages for titles | Server | approved |
+| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
+| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | approved |
+| [L.C23](../catalog/library.md#changes) | A storage that is away | Server | approved |
+| [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | approved |
+| [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | approved |
 
 ## Storages looked after
 
-Further volumes measured and checked, originals retired on named storages, the console's view, and the format's tools and the documentation with several storages (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
+Proposed: further volumes measured and checked, originals retired on named storages, the console's view, and the format's tools and the documentation with several storages (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1026,7 +1026,7 @@ Further volumes measured and checked, originals retired on named storages, the c
 
 ## Titles moved between storages
 
-An admin moves a title to another storage while it may be playing (ADR-0028). After: [Storages looked after](#storages-looked-after).
+Proposed: an admin moves a title to another storage while it may be playing (ADR-0028). After: [Storages looked after](#storages-looked-after).
 
 | No. | Change | Where | Status |
 |---|---|---|---|

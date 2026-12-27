@@ -1,6 +1,6 @@
 # ADR-0028: Titles are kept on several storages; the catalog chooses one when a title arrives, and a title stays whole on it
 
-**Status:** Proposed · 2026-12-27 · amends [ADR-0021](./0021-libraries-folders-and-scans.md) (with `v2` a further volume can keep titles, with an arrivals folder of its own: decision 3 and “What it rules out”) · Nothing of it is built. The rows are L.C20 to L.C29 of [The library](../../spec/catalog/library.md) and K.C37 of [The catalog console](../../spec/catalog/console.md).
+**Status:** Accepted · 2026-12-27, by the owner, with the recommendations of points 3, 5 and 7: new episodes go to the storage for new titles, a full storage has new titles wait, and originals are kept · amends [ADR-0021](./0021-libraries-folders-and-scans.md) (with `v2` a further volume can keep titles, with an arrivals folder of its own: decision 3 and “What it rules out”) · Nothing of it is built. By the rows of [The library](../../spec/catalog/library.md) and [The catalog console](../../spec/catalog/console.md): approved are L.C20 to L.C24 and L.C28, the first package; proposed are L.C25, L.C26, L.C27, L.C29 and K.C37. What the section To prove first names is shown before a second storage is offered.
 
 ## Context
 
@@ -75,11 +75,15 @@ flowchart LR
 
    Replacing a whole storage by a larger one needs no such move: with the platform stopped, everything is copied, the mark included, and the volume's entry in the resource names the new claim under the same name. Every path stays the same.
 
+   A larger storage that joins later is added like any other and takes the new titles from its first day. The old ones stay and play where they are while they are copied over, by either of the two ways above. So the first package serves a small and a large second storage alike.
+
 9. **A storage has to be a file system that all machines mount at once.** Read and write from every machine that runs a media workload (`ReadWriteMany`); a rename inside it in one step; names that tell capitals apart; a write that is on disk once it was confirmed. Locks help where they exist and are not relied on; hard links are not needed. A block volume that one machine attaches does not do: the pods on the other machines would not start.
 
 10. **Backups stay as they are.** A set holds the catalog and with it the storages; the files of every storage are the admin's to copy (ADR-0020). After a restore each storage is found by its name and its mark, and one that is not there is away, not empty.
 
 ## In which order
+
+Package 1 is approved; packages 2 and 3 are proposed.
 
 | Package | Holds | Repositories | Size |
 |---|---|---|---|

@@ -53,8 +53,8 @@ the targets, and the decision records the changes rest on.
 | Of the changes |  |
 |---|---|
 | Numbered changes | 571 |
-| proposed | 58 |
-| approved | 367 |
+| proposed | 52 |
+| approved | 373 |
 | built | 142 |
 | verified | 0 |
 | withdrawn | 4 |
@@ -67,7 +67,7 @@ the targets, and the decision records the changes rest on.
 | Qualities | 27 |
 | with a target | 27 |
 | with an approved target | 23 |
-| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md), [0028](../../docs/adr/0028-several-storages-for-titles.md) |
+| Decision records still proposed | [0012](../../docs/adr/0012-catalog-identity-for-addons.md), [0014](../../docs/adr/0014-subtitles-in-every-language.md) |
 <!-- end: ready -->
 
 ## Changes that hold a choice
@@ -145,8 +145,8 @@ Approving the change takes the recommendation.
 | [L.C7](../catalog/library.md#changes) | Scans on a schedule | Server | built |
 | [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | built |
 | [L.C17](../catalog/library.md#changes) | A title as one file | Server | built |
-| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | proposed |
-| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | proposed |
+| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
+| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | approved |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [N.C10](../platform/home.md#changes) | The Samsung TV app keeps plain http to home addresses | Samsung TV | approved |
 | [N.C12](../platform/home.md#changes) | The one-machine install announces itself | Images | approved |
