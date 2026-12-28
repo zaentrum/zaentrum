@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 211 |
-| a numbered change builds them | 179 |
+| Capabilities that are not built | 206 |
+| a numbered change builds them | 174 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 581 |
 | proposed | 28 |
-| approved | 407 |
-| built | 142 |
+| approved | 389 |
+| built | 160 |
 | verified | 0 |
 | withdrawn | 4 |
 
@@ -120,7 +120,7 @@ Approving the change takes the recommendation.
 | [14.C9](../chino/casting.md#147-changes) | The cast button on the web | Web, Server | approved |
 | [14.C10](../chino/casting.md#147-changes) | Where the receiver page is served | Receiver page, Server | proposed |
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
-| [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
+| [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | built |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C18](../chino/settings.md#167-changes) | The settings' first values | Web, Phone app, Android TV, Samsung TV, the server | approved |
 | [16.C28](../chino/settings.md#167-changes) | The home group: a switch for each row | Web, Phone app, Android TV, Samsung TV, the server | built |
@@ -146,7 +146,7 @@ Approving the change takes the recommendation.
 | [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | built |
 | [L.C17](../catalog/library.md#changes) | A title as one file | Server | built |
 | [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
-| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | approved |
+| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | built |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C30](../catalog/library.md#changes) | A storage that is lost for good | Server, Catalog console, CLI | proposed |
 | [N.C10](../platform/home.md#changes) | The Samsung TV app keeps plain http to home addresses | Samsung TV | approved |

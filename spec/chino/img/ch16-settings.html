@@ -41,6 +41,10 @@
   /* a TV: the page's sections, the account a row that takes the focus */
   .tset { position: absolute; left: 0; top: 2px; width: 640px; display: flex; flex-direction: column; gap: 12px; }
   .tset .grp { display: flex; flex-direction: column; gap: 8px; }
+  /* in the computer's frame the page starts beside the rail and under the bar, so the sections stand in it */
+  .tv[data-frame="computer"] .tset { position: static; gap: 8px; }
+  .tv[data-frame="computer"] .tset .grp { gap: 6px; }
+  .tv[data-frame="computer"] .trow { height: 48px; }
   .trow { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--surface); border: 1px solid var(--border); }
   .trow .n { font: 500 15px/1.2 var(--ff-ui); color: var(--fg); }
   .trow .v { font: 400 13px/1.3 var(--ff-ui); color: var(--fg-dim); }
@@ -67,8 +71,6 @@
   .wmk { width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--signal-green); color: var(--bg); }
   .phone .hist { gap: 12px; padding: 8px 12px; }
   .phone .hist .th { height: 45px; } .phone .hist .th.ep { width: 80px; } .phone .hist .th.mv { width: 30px; }
-  .tvhist .hist { padding: 6px 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; }
-  .tvhist .hist .th { height: 45px; } .tvhist .hist .th.ep { width: 80px; } .tvhist .hist .th.mv { width: 30px; }
   /* a dialog on a TV: the room the design system's TV focus asks for between buttons (12 dp at least), as
      the focused one grows by 5 %; the modal's own footer keeps 8 px */
   .tv .nc-modal__footer { gap: 16px; }
@@ -146,7 +148,7 @@
 
 <!-- Figure 16.11 · settings on a TV -->
 <figure class="shot" id="settings-tv">
-  <div class="tv" data-view="settings">
+  <div class="tv" data-frame="computer" data-view="settings">
     <div class="page">
       <div class="tset">
         <ds-heading level="1">settings</ds-heading>
@@ -245,7 +247,7 @@
 
 <!-- Figure 16.16 · the account, on a TV -->
 <figure class="shot" id="settings-account-tv">
-  <div class="tv" data-view="settings">
+  <div class="tv" data-frame="computer" data-view="settings">
     <div class="page">
       <div class="tset">
         <ds-heading level="1">account</ds-heading>
@@ -254,10 +256,6 @@
           <ds-button size="lg" icon="log-out" class="focus" style="background:var(--surface-focus)" data-co="1">sign out</ds-button>
           <ds-button size="lg" variant="danger" icon="trash-2" data-co="2" data-co-side="right">delete account</ds-button>
         </div>
-        <section class="grp">
-          <ds-heading level="2">watch history</ds-heading>
-          <div class="tvhist"><div class="hist" data-co="3"><span class="th ep"><span class="art a3"></span></span><span class="m"><span class="t1">Caminandes</span><span class="t2">E01 · Llama Drama</span></span><span class="d">5 nov</span></div><div class="hist"><span class="th mv"><span class="art a6"></span></span><span class="m"><span class="t1">Big Buck Bunny</span><span class="t2">2008</span></span><span class="d">4 nov</span></div><div class="hist"><span class="th mv"><span class="art a1"></span></span><span class="m"><span class="t1">Spring</span><span class="t2">2019</span></span><span class="d">2 nov</span></div><div class="hist"><span class="th ep"><span class="art a1"></span></span><span class="m"><span class="t1">Pioneer One</span><span class="t2">S01E01 · Earthfall</span></span><span class="d">1 nov</span></div></div>
-        </section>
       </div>
     </div>
   </div>

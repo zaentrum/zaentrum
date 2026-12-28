@@ -204,7 +204,7 @@ flowchart LR
 | 2 | [The design system's missing parts](#the-design-systems-missing-parts) | — | — | — | — | — | — |
 | 3 | [The frame, and the design system in the apps](#the-frame-and-the-design-system-in-the-apps) | Groundwork in every repository, The design system's missing parts | 13 | 2 | 7 | 4 | 0 |
 | 4 | [Every text from the message catalogue, in the person's language](#every-text-from-the-message-catalogue-in-the-persons-language) | The frame, and the design system in the apps | 4 | 0 | 4 | 0 | 0 |
-| 5 | [Settings that go with the account](#settings-that-go-with-the-account) | Groundwork in every repository | 2 | 0 | 2 | 0 | 0 |
+| 5 | [Settings that go with the account](#settings-that-go-with-the-account) | Groundwork in every repository | 2 | 0 | 0 | 2 | 0 |
 | 6 | [Screen readers, the keyboard, text size and motion](#screen-readers-the-keyboard-text-size-and-motion) | The frame, and the design system in the apps | 2 | 0 | 2 | 0 | 0 |
 | 7 | [When something goes wrong](#when-something-goes-wrong) | The frame, and the design system in the apps | 15 | 0 | 13 | 2 | 0 |
 | 8 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 11 | 5 | 0 |
@@ -221,7 +221,7 @@ flowchart LR
 | 19 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 20 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 21 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
-| 22 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 28 | 0 | 22 | 6 | 0 |
+| 22 | [Settings and account](#settings-and-account) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 28 | 0 | 11 | 17 | 0 |
 | 23 | [The apps in a second language](#the-apps-in-a-second-language) | Every text from the message catalogue, in the person's language, Settings and account | 1 | 0 | 1 | 0 | 0 |
 | 24 | [The apps in their devices' stores](#the-apps-in-their-devices-stores) | The frame, and the design system in the apps | 1 | 0 | 1 | 0 | 0 |
 | 25 | [The portal's home page](#the-portals-home-page) | Groundwork in every repository, The design system's missing parts | 19 | 0 | 2 | 17 | 0 |
@@ -237,7 +237,7 @@ flowchart LR
 | 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 6 | 0 | 0 |
+| 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 1 | 5 | 0 |
 | 39 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
 | 40 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 41 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
@@ -315,8 +315,8 @@ Every setting a person makes is kept with the account and is the same on every d
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [16.C33](../chino/settings.md#167-changes) | chino-api keeps the playback settings with the account | Server | approved |
-| [16.C34](../chino/settings.md#167-changes) | The settings a person makes go with the account | Web, Phone app, Android TV, Samsung TV | approved |
+| [16.C33](../chino/settings.md#167-changes) | chino-api keeps the playback settings with the account | Server | built |
+| [16.C34](../chino/settings.md#167-changes) | The settings a person makes go with the account | Web, Phone app, Android TV, Samsung TV | built |
 
 ## Screen readers, the keyboard, text size and motion
 
@@ -710,18 +710,18 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [16.C1](../chino/settings.md#167-changes) | The groups, their order and their headings | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C2](../chino/settings.md#167-changes) | The language settings: their names, texts and menus | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C3](../chino/settings.md#167-changes) | The languages offered, and their order | Web, Phone app, Samsung TV | approved |
-| [16.C4](../chino/settings.md#167-changes) | Binge watching: three settings with their lines | Web, Phone app, Android TV, Samsung TV | approved |
+| [16.C1](../chino/settings.md#167-changes) | The groups, their order and their headings | Web, Phone app, Android TV, Samsung TV | built |
+| [16.C2](../chino/settings.md#167-changes) | The language settings: their names, texts and menus | Web, Phone app, Android TV, Samsung TV | built |
+| [16.C3](../chino/settings.md#167-changes) | The languages offered, and their order | Web, Phone app, Samsung TV | built |
+| [16.C4](../chino/settings.md#167-changes) | Binge watching: three settings with their lines | Web, Phone app, Android TV, Samsung TV | built |
 | [16.C5](../chino/settings.md#167-changes) | Downloads: the picked quality | Phone app | approved |
-| [16.C6](../chino/settings.md#167-changes) | The server group | Phone app, Android TV, Samsung TV | approved |
-| [16.C7](../chino/settings.md#167-changes) | The feedback group | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C8](../chino/settings.md#167-changes) | about, with the version and the privacy policy | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | approved |
+| [16.C6](../chino/settings.md#167-changes) | The server group | Phone app, Android TV, Samsung TV | built |
+| [16.C7](../chino/settings.md#167-changes) | The feedback group | Web, Phone app, Android TV, Samsung TV | built |
+| [16.C8](../chino/settings.md#167-changes) | about, with the version and the privacy policy | Web, Phone app, Android TV, Samsung TV | built |
+| [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | built |
 | [16.C10](../chino/settings.md#167-changes) | Report a bug: the dialog | Web, Phone app | approved |
 | [16.C11](../chino/settings.md#167-changes) | Report a bug on a TV | Android TV, Samsung TV | approved |
-| [16.C12](../chino/settings.md#167-changes) | The account page on a computer and a phone | Web, Phone app | approved |
+| [16.C12](../chino/settings.md#167-changes) | The account page on a computer and a phone | Web, Phone app | built |
 | [16.C13](../chino/settings.md#167-changes) | The account on a TV | Android TV, Samsung TV | approved |
 | [16.C14](../chino/settings.md#167-changes) | The questions before an account leaves a device | Phone app, Android TV, Samsung TV | approved |
 | [16.C15](../chino/settings.md#167-changes) | Delete account: one dialog, by name, with nothing to type | Web, Phone app, Android TV, Samsung TV | approved |
@@ -736,8 +736,8 @@ Settings, the account, signing out, reporting a bug. After: [The frame, and the 
 | [16.C30](../chino/settings.md#167-changes) | A manual mark as watched can be given the day it was watched | Web, Phone app, Android TV, Samsung TV, the server | built |
 | [16.C31](../chino/settings.md#167-changes) | A viewing in Watch history can be moved to another day or deleted | Web, Phone app, Android TV, the server | built |
 | [16.C32](../chino/settings.md#167-changes) | Watch history: most watched | Web, Phone app, Android TV, the server | built |
-| [16.C35](../chino/settings.md#167-changes) | A switch for every on or off setting, after its name | Web, Phone app, Android TV, Samsung TV | approved |
-| [16.C36](../chino/settings.md#167-changes) | No explaining text under a setting or a group | Web, Phone app, Android TV, Samsung TV | approved |
+| [16.C35](../chino/settings.md#167-changes) | A switch for every on or off setting, after its name | Web, Phone app, Android TV, Samsung TV | built |
+| [16.C36](../chino/settings.md#167-changes) | No explaining text under a setting or a group | Web, Phone app, Android TV, Samsung TV | built |
 
 ## The apps in a second language
 
@@ -1013,12 +1013,12 @@ A second storage takes the new titles, the old ones stay and play, room is count
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C20](../catalog/library.md#changes) | Storages for titles | Server | approved |
+| [L.C20](../catalog/library.md#changes) | Storages for titles | Server | built |
 | [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
-| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | approved |
-| [L.C23](../catalog/library.md#changes) | A storage that is away | Server, Operator | approved |
-| [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | approved |
-| [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | approved |
+| [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | built |
+| [L.C23](../catalog/library.md#changes) | A storage that is away | Server, Operator | built |
+| [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | built |
+| [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | built |
 
 ## Storages looked after
 

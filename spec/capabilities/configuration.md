@@ -53,12 +53,12 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 |---|---|---|---|---|
 | Whether every list shows its movies and its shows apart `watchlist-by-kind`, for `see-lists-by-kind` | person | app | off in every app (on, off) | keep |
 | The server an app connects to, and the ones it connected to before `server-address`, for `connect-server`, `change-server` | person | app | none: the app asks at first start; the web app uses the address it was served from (an address) | keep |
-| The audio language titles start in `audio-language`, for `set-play-languages`, `choose-audio` | person | app | web English; phone English; androidtv English; samsung Original (Original, or a language) | keep |
-| The subtitle language that comes on when the audio is in another `subtitle-language`, for `set-play-languages`, `choose-subtitles`, `switch-on-subtitles` | person | app | web English; phone off; androidtv off; samsung off (off, or one of the server's subtitle languages) | keep |
+| The audio language titles start in `audio-language`, for `set-play-languages`, `choose-audio` | person | app | Original where the server keeps the settings; else web English; phone English; androidtv English; samsung Original (Original, or a language) | keep |
+| The subtitle language that comes on when the audio is in another `subtitle-language`, for `set-play-languages`, `choose-subtitles`, `switch-on-subtitles` | person | app | the device's language, else off, where the server keeps the settings; else web English; phone off; androidtv off; samsung off (off, or one of the server's subtitle languages) | keep |
 | Whether the player skips intros and recaps by itself `auto-skip-intros`, for `auto-skip-intro`, `set-binge-watching` | person | app | on in every app (on, off) | keep |
-| Whether the player skips the credits by itself `auto-skip-credits`, for `auto-skip-intro`, `set-binge-watching` | person | app | phone on, not read; androidtv on; samsung on; the web has none (on, off) | constant |
+| Whether the player skips the credits by itself `auto-skip-credits`, for `auto-skip-intro`, `set-binge-watching` | person | app | no app offers it (on, off) | constant |
 | Whether the next episode starts by itself after up next `auto-play-next`, for `play-next-episode`, `set-binge-watching` | person | app | on in every app (on, off) | keep |
-| Seconds the player counts down before it skips or starts the next episode `binge-countdown`, for `auto-skip-intro`, `play-next-episode`, `set-binge-watching` | person | app | web 3 s; phone 5 s, not offered; androidtv 5 s; samsung 10 s (1 s to 15 s) | person |
+| Seconds the player counts down before it skips or starts the next episode `binge-countdown`, for `auto-skip-intro`, `play-next-episode`, `set-binge-watching` | person | app | 3 s in every app (1 s to 15 s) | person |
 | The quality a title downloads in `download-quality`, for `download-titles` | person | app | phone Medium (720p) (the qualities the server names, each with what an hour takes) | keep |
 | Whether downloads wait for Wi-Fi `download-wifi-only`, for `download-titles` | person | app | phone on (on, off) | keep |
 | Whether the server offers downloads to the phone app `downloads-switch`, for `download-titles`, `manage-downloads`, `play-downloads-offline` | operator | env | on (on, off) | setting |
@@ -68,12 +68,12 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 
 - `watchlist-by-kind`: Kept by the account on the server (change 16.C25), the same on every device
 - `server-address`: Kept by each app; change server keeps the recent addresses
-- `audio-language`: 16.C18: Original first everywhere; it plays the file's default track yet. 16.C33, 16.C34: kept with the account
-- `subtitle-language`: Samsung offers eight fixed languages. 16.C18: the device's language, else off. 16.C33, 16.C34: kept with the account
+- `audio-language`: 16.C18: Original first everywhere, not yet on a server that keeps no settings. 16.C33, 16.C34: kept with the account
+- `subtitle-language`: 16.C18: the device's language, else off, not yet on a server that keeps no settings. 16.C33, 16.C34: kept with the account
 - `auto-skip-intros`: the phone app's player doesn't read it. 16.C33, 16.C34: kept with the account
-- `auto-skip-credits`: 11.C27 and 16.C4 take it away: the credits are never skipped by themselves
+- `auto-skip-credits`: 16.C4 took it out of settings; 11.C27: the credits are never skipped by themselves
 - `auto-play-next`: off, the web's up next card waits; the phone app then shows no up next. 16.C33, 16.C34: kept with the account
-- `binge-countdown`: 16.C4: 3 s at first in every app. 16.C33, 16.C34: kept with the account
+- `binge-countdown`: 16.C33, 16.C34: kept with the account
 - `download-quality`: the Android app only
 - `download-wifi-only`: the Android app only; downloads never wait for a charger
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it

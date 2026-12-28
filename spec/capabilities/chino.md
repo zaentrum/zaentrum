@@ -19,10 +19,10 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Stay signed in while the sign-in renews itself | system | built | built | built | partial | — | — | [3.4.4](../chino/start.md#344-on-the-web), [17.11](../chino/errors.md#1711-a-sign-in-that-expired) |
 | Come back to the page a link named, once signed in | person | partial | — | — | — | — | — | [3.4.4](../chino/start.md#344-on-the-web) |
 | Choose who's watching as the app starts on a shared device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
-| Switch to another account on this device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
+| Switch to another account on this device | person | no | built | built | built | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5](../chino/settings.md#165-the-account) |
 | Add another account to this device | person | no | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching) |
 | Remove an account from this device | person | — | built | built | no | — | — | [3.5](../chino/start.md#35-whos-watching), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
-| Sign out of this server | person | built | built | no | built | — | — | [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server), [2.3](../chino/frame.md#23-the-frame-on-a-computer) |
+| Sign out of this server | person | built | built | built | built | — | — | [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server), [2.3](../chino/frame.md#23-the-frame-on-a-computer) |
 | Change to another server | person | — | built | built | partial | — | — | [3.3.1](../chino/start.md#331-on-a-phone-held-upright), [16.4.4](../chino/settings.md#1644-server), [16.5.5](../chino/settings.md#1655-sign-out-remove-account-and-change-server) |
 | Add the web app to a phone's home screen | person | built | — | — | — | — | — | — |
 | Find the servers on the home network without typing an address | person | — | no | no | no | — | — | [platform home](../platform/home.md) |
@@ -40,10 +40,10 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Stay signed in while the sign-in renews itself: Samsung renews ahead but not when a request is refused, and shows “chino-api 401”
 - Come back to the page a link named, once signed in: the first sign-in opens home, a title's link too; only a sign-in refused later returns to its page
 - Choose who's watching as the app starts on a shared device: with two accounts or more; Samsung opens the active one's home, its who's watching in the code but never opened
-- Switch to another account on this device: from settings to who's watching, on Android TV from the avatar too; Samsung holds one account: its add account adds none
+- Switch to another account on this device: from settings to who's watching, on Android TV from the avatar too; on the Samsung TV a list on the account page
 - Add another account to this device: the phone in the browser, Android TV with a code; Samsung's add account goes to home without signing in
 - Remove an account from this device: phone: the ✕, Android TV: holding OK, both asking first; Samsung can only sign the active account out
-- Sign out of this server: web at the sign-in service too; the phone asks where downloads go or a cast stops; Samsung asks nothing; Android TV has none
+- Sign out of this server: web at the sign-in service too; the phone asks where downloads go or a cast stops; the TVs ask nothing
 - Change to another server: signs every account out; the phone asks first where downloads go; Samsung signs out before an address is typed, without cancel
 - Add the web app to a phone's home screen: a hint where the browser offers no install of its own; once closed it stays away
 - Find the servers on the home network without typing an address: every app asks for an address; nothing announces a server on the network
@@ -66,7 +66,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `switch-account` | 3.C11, 16.C12, 16.C13, 3.C19 | build | — | — |
 | `add-account` | 3.C10, 3.C11, 3.C19 | build | — | — |
 | `remove-account` | 3.C10, 16.C14 | build | — | — |
-| `sign-out` | 2.C1, 16.C12, 16.C13, 16.C14 | build | — | — |
+| `sign-out` | 2.C1, 16.C12, 16.C13, 16.C14 | — | — | — |
 | `change-server` | 16.C6, 16.C14, 3.C23 | build | `chino-api GET /api/config` | `server-address` |
 | `install-web-app` | — | — | — | — |
 | `find-server-on-network` | N.C12, 3.C14, 3.C15 | build, the rest ruled out | — | — |
@@ -283,7 +283,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | Delete a list of one's own | person | built | built | built | partial | [8.7.3](../chino/watchlist.md#873-deleting-a-list) |
 | Mark a title or an episode as watched, or take the mark off | person | built | built | built | built | [6.5.3](../chino/title-actions.md#653-on-and-off), [5.8](../chino/browse.md#58-the-grid) |
 | Count a title as watched once it is played into its credits or its end | system | built | built | built | built | [11.7](../chino/playback.md#117-play-resume-and-a-finished-title) |
-| See what was watched, newest first | person | built | built | built | no | [16.5](../chino/settings.md#165-the-account) |
+| See what was watched, newest first | person | built | built | built | built | [16.5](../chino/settings.md#165-the-account) |
 | See on a poster whether a title is on the Watchlist, watched or begun | person | partial | partial | partial | partial | [6.5.3](../chino/title-actions.md#653-on-and-off), [6.5.4](../chino/title-actions.md#654-nothing-on-artwork), [5.8](../chino/browse.md#58-the-grid) |
 
 - Put a title on the Watchlist, or take it off: the bookmark on a title's page and its episode rows; Samsung: its + reads any list, so one in another list can't be added
@@ -311,7 +311,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 | `delete-list` | 8.C8, 8.C9 | build | `chino-api DELETE /api/v1/me/watchlists/{listId}` | — |
 | `mark-watched` | 5.C9, 6.C9, 6.C19, 6.C20, 6.C28, 8.C13, 16.C30 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api DELETE /api/v1/me/items/{id}/watched` | `watched-rule` |
 | `count-as-watched` | 11.C39 | — | `chino-api POST /api/v1/me/items/{id}/watched`, `chino-api POST /api/v1/items/{id}/progress` | `watched-rule` |
-| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | build | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 4 more | `watch-history-size` |
+| `see-watch-history` | 16.C12, 16.C13, 16.C19, 16.C29, 16.C31, 6.C27, 16.C32 | — | `chino-api GET /api/v1/me/watched`, `chino-api GET /api/v1/me/viewings`, `chino-api GET /api/v1/me/viewings/months` and 4 more | `watch-history-size` |
 | `see-title-marks` | 4.C13, 5.C8, 6.C17 | build | `chino-api GET /api/v1/me/watchlists/memberships`, `chino-api GET /api/v1/me/watchlist` | — |
 
 ## Search
@@ -590,12 +590,12 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Portal | Catalog console | Spec |
 |---|---|---|---|---|---|---|---|---|
-| Set the audio and subtitle languages titles start in | person | built | built | built | partial | — | — | [16.4.1](../chino/settings.md#1641-language), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account), [11.14](../chino/playback.md#1114-the-audio-setting), [12.10](../chino/subtitles.md#1210-the-setting) |
+| Set the audio and subtitle languages titles start in | person | built | built | built | built | — | — | [16.4.1](../chino/settings.md#1641-language), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account), [11.14](../chino/playback.md#1114-the-audio-setting), [12.10](../chino/subtitles.md#1210-the-setting) |
 | Set how episodes follow one another: auto-skip, auto-play next, the countdown | person | built | partial | built | built | — | — | [16.4.2](../chino/settings.md#1642-binge-watching), [16.4.9](../chino/settings.md#1649-settings-kept-with-the-account) |
-| Set every setting back to its first value at once | person | built | — | — | — | — | — | [16.2.1](../chino/settings.md#1621-the-web) |
-| See the app's version, to tell the people who run the server | person | built | no | no | no | — | — | [16.4.6](../chino/settings.md#1646-about) |
-| Read the apps' privacy policy from settings | person | no | no | no | built | — | — | [16.4.6](../chino/settings.md#1646-about) |
-| Report a bug to the people who run the server | person | built | built | built | partial | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug), [17.13](../chino/errors.md#1713-when-an-action-fails) |
+| Set every setting back to its first value at once | person | — | — | — | — | — | — | [16.2.1](../chino/settings.md#1621-the-web) |
+| See the app's version, to tell the people who run the server | person | built | built | built | built | — | — | [16.4.6](../chino/settings.md#1646-about) |
+| Read the apps' privacy policy from settings | person | built | built | built | built | — | — | [16.4.6](../chino/settings.md#1646-about) |
+| Report a bug to the people who run the server | person | built | built | built | built | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug), [17.13](../chino/errors.md#1713-when-an-action-fails) |
 | Report a bug from the player's error, with what the player knows of it | person | built | built | built | no | — | — | [11.17](../chino/playback.md#1117-states), [16.4.5](../chino/settings.md#1645-report-a-bug) |
 | File a bug report by itself when the app crashes | system | built | partial | built | built | — | — | [16.4.5](../chino/settings.md#1645-report-a-bug) |
 | Delete one's account and what the server keeps of it | person | built | built | built | built | — | — | [16.5.6](../chino/settings.md#1656-delete-account) |
@@ -603,12 +603,9 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | See the devices one is signed in on, and sign one out from afar | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 | See what one's account is limited to: the quality and the streams | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
 
-- Set the audio and subtitle languages titles start in: Samsung: Original and eight fixed languages with texts of its own, not the server's subtitle languages
-- Set how episodes follow one another: auto-skip, auto-play next, the countdown: the phone app has no countdown, and its player reads only auto-play next; the phone and the TVs add auto-skip credits
-- Set every setting back to its first value at once: the web only, without asking; the spec recommends leaving it out
-- See the app's version, to tell the people who run the server: only the web shows its version
-- Read the apps' privacy policy from settings: only the Samsung TV app has the row
-- Report a bug to the people who run the server: only where the server takes reports, but Samsung offers it always; the TVs pick one of six choices instead of typing
+- Set how episodes follow one another: auto-skip, auto-play next, the countdown: the phone app's player doesn't skip intros by itself: it reads auto-play next and the countdown
+- Set every setting back to its first value at once: left out on purpose: a setting is set back by hand, in every app
+- Report a bug to the people who run the server: only where the server takes reports; the TVs pick one of six choices instead of typing
 - Report a bug from the player's error, with what the player knows of it: Android TV: report this problem, with its list of choices; Samsung's failure screen offers no report
 - File a bug report by itself when the app crashes: iOS files none
 - Delete one's account and what the server keeps of it: offered on every server, also one that deletes none; the web asks to type DELETE; the TVs show a screen of their own
@@ -617,12 +614,12 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19, 16.C33, 16.C34, 16.C36 | build | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
+| `set-play-languages` | 12.C10, 16.C1, 16.C2, 16.C3, 16.C18, 16.C19, 16.C33, 16.C34, 16.C36 | — | `chino-api GET /api/v1/subtitles/languages` | `audio-language`, `subtitle-language` |
 | `set-binge-watching` | 16.C1, 16.C4, 16.C33, 16.C34, 16.C35, 16.C36 | build | — | `auto-skip-intros`, `auto-skip-credits`, `auto-play-next`, `binge-countdown` |
-| `reset-settings` | 16.C9 | — | — | — |
-| `see-app-version` | 16.C8 | build | — | — |
-| `read-privacy-policy` | 16.C8 | build | — | — |
-| `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | build | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
+| `reset-settings` | 16.C9 | build | — | — |
+| `see-app-version` | 16.C8 | — | — | — |
+| `read-privacy-policy` | 16.C8 | — | — | — |
+| `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | — | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-playback-bug` | 11.C45, 16.C10 | build | `chino-api POST /api/v1/feedback` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-crash` | 16.C20 | build | `chino-api POST /api/v1/feedback` | `auto-report-limit`, `report-dedup-window`, `bug-report-target` |
 | `delete-account` | 16.C15, 16.C16, 16.C17 | — | `chino-api DELETE /api/v1/me`, `zaentrum-portal DELETE /api/portal/me` | — |

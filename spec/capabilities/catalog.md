@@ -100,7 +100,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Capability | Who | Portal | Catalog console | CLI | Resource | Spec |
 |---|---|---|---|---|---|---|
 | Retire an original once its package is verified and lacks nothing the spec keeps | system | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md), [What is never handed over](../catalog/pipeline.md#what-is-never-handed-over) |
-| Keep titles on more than one storage, and choose which takes the new ones | admin | — | no | no | — | [Storages](../catalog/library.md#storages) |
+| Keep titles on more than one storage, and choose which takes the new ones | admin | — | no | built | — | [Storages](../catalog/library.md#storages) |
 | Move a title from one storage to another while it may be playing | admin | — | no | no | — | [Moving a title](../catalog/library.md#moving-a-title) |
 | Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md), [The other facts](../catalog/pipeline.md#the-other-facts) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
@@ -119,7 +119,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Find titles whose files and catalog disagree after a restore, and put them in step | admin | — | no | no | — | — |
 
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
-- Keep titles on more than one storage, and choose which takes the new ones: Every title of the layout v2 lies on the first volume. Approved: L.C20 to L.C24 and L.C28; the others are proposed
+- Keep titles on more than one storage, and choose which takes the new ones: added with zae catalog storages add, no view in the console (K.C37); built, in no release: L.C20 to L.C24, L.C28, L.C21 not documented
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again
 - Hold a title's originals so that none is retired: API only; a show's hold is its episodes'. The retire job then leaves them, whatever library.originals says
