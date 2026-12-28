@@ -1,10 +1,11 @@
 # Catalog ingest — a file becomes a library item
 
 The catalog has one writer, katalog-manager, and it exposes one neutral seam
-for addons: **`POST /api/ingest`**. Hand it an absolute path to a file that is
-already on disk and it creates the item, attaches the file as the primary
-asset, and emits `catalog.item.discovered` — from there the standard pipeline
-runs (enrich → analyze → transcode → package) and the item becomes playable.
+for addons: **`POST /api/ingest`**. Name a file that is already on disk, by
+[its storage and path](#naming-the-file) or by its full path, and it creates the
+item, attaches the file as the primary asset, and emits
+`catalog.item.discovered` — from there the standard pipeline runs (enrich →
+analyze → transcode → package) and the item becomes playable.
 
 This is what keeps the core honest. The platform never asks *how* a file
 arrived; an addon that produces files simply reports them. The seam is the
@@ -16,6 +17,141 @@ look up and keep ([ADR-0012](../adr/0012-catalog-identity-for-addons.md)). The
 catalog finds the series an episode belongs to, or makes it, and answers with
 its own ids. To learn what the library holds already, ask the read side by the
 same identities: [holdings](./holdings.md).
+
+A hand-over is three steps: [ask where the file goes](#where-the-file-goes-ask-first),
+put it there, and [call ingest](#the-call) with [its name](#naming-the-file).
+
+> **What is released.** `takePlace`, more than one storage and files named by
+> storage and path are not in v0.7.0; builds of `main` have them. With v0.7.0,
+> give the full path, and put the file where this page says without asking.
+
+## Naming the file
+
+A file is given as one of two:
+
+| Given as | Example | The addon mounts the storages |
+|---|---|---|
+| its name: the volume, `:`, the path from the volume's top | `media:/.work/incoming/Sintel (2010).mkv` | where it likes, and keeps a table of them |
+| its full path in katalog-manager's container | `/var/lib/katalog/.work/incoming/Sintel (2010).mkv` | where katalog-manager does: `/var/lib/katalog`, a further storage at `/var/lib/katalog-volumes/<name>` |
+
+Both are taken by `path` here, by `path` and `itemPath` of
+[extras](./extras.md), and by GraphQL `replaceSource` and `addExtra`. Full paths
+stay: nothing has to move to names.
+
+- A volume is `media`, the first, or a further storage's name: a small letter,
+  then up to 29 small letters, digits and `-`.
+- The path is exact: it begins with `/` and has no `.`, `..`, empty part or `/`
+  at its end (`fast:/` alone is the volume's top). Nothing is trimmed or cleaned
+  up, and capitals and accents are told apart. The rule and its examples:
+  [how a file is named](../../spec/catalog/library.md#how-a-file-is-named).
+- What begins with `/` is a full path; everything else has to be a name. One
+  that is none is refused (400 `FILE_NAME`), and so is a volume the catalog does
+  not have mounted (400 `VOLUME_UNKNOWN`).
+
+**The table an addon needs** says where each volume is mounted in its own
+container, in the platform's form `MEDIA_VOLUMES=media=/media`:
+
+| Volume | In the addon's container | A file there | Its name |
+|---|---|---|---|
+| `media` | `/media` | `/media/.work/incoming/Sintel (2010).mkv` | `media:/.work/incoming/Sintel (2010).mkv` |
+
+From a name to a path of its own, the addon takes the volume before the first
+`:` and puts that volume's place in front of what follows. A volume its table
+does not have it does not guess: the file waits.
+
+An addon that sends the header `Zaentrum-File-Names: 1` is answered with names
+where a route answers paths otherwise, sentences of refusals included, and the
+answer carries the same header. A `200` answer without it is of a catalog
+without names: give that one full paths. No other answer says so: a `401` or a
+`403` never carries the header.
+
+## Where the file goes: ask first
+
+With more than one storage a title's files belong on its storage, and the first
+storage may be full. So an addon asks before it writes, with GraphQL
+`takePlace` at `POST http://katalog-manager-api/query`, with the same token as
+ingest. It says which folder the file goes to, and promises the room.
+
+```graphql
+mutation {
+  takePlace(kind: MOVIE, use: NEW, bytes: 4816928512.0) {
+    id storage folder folderName waits
+  }
+}
+```
+
+| Argument | |
+|---|---|
+| `kind` or `itemId` | a new title's `MOVIE`, `SERIES`, `EPISODE` or `TRACK`; or the id of a title the catalog holds |
+| `use` | `NEW`; `REPLACE` or `EXTRA` for another file of a title, named by `itemId` |
+| `bytes` | the file's size, written with a point |
+| `promise` | `false` asks only, and promises nothing |
+| `renew` | the `id` of a place that is still needed |
+
+| Answered | |
+|---|---|
+| `folderName` | the folder as a name, `media:/.work/incoming`; `null` where it lies on no volume |
+| `folder` | the same folder as a full path in katalog-manager's container |
+| `storage` | the storage's name; `null` with one storage |
+| `id` | the place's id, to renew it with; `null` with one storage, and where nothing was promised |
+| `waits` | `null`, or why there is no folder: `NO_ROOM`, no storage the file may go to has room; `STORAGE_AWAY`, the one it goes to does not answer |
+
+A file that waits stays where it is and is asked about again later: nothing is
+wrong with it, and nothing was written. Put a file that has a folder into that
+folder, or a folder of your own inside it, under a name that begins with a dot
+until it is whole: a scan takes no such file.
+
+A place nobody hands a file over to ends 6 hours after it was last renewed.
+Renew it by its `id` while the file is still on its way; the same caller asking
+again for a file of as many bytes, for the same, has its place renewed without
+the id.
+
+### From asking to handing over
+
+For one movie, with the volume `media` at `/media`, the one storage this script
+mounts. It stops at the first thing that does not go, copies into the addon's own
+folder below the arrivals, and replaces no file that is there. `TOKEN` is the
+addon's service account's ([identity](./identity.md)); to try it by hand, get
+one as [extras](./extras.md#step-by-step-with-curl) does.
+
+```bash
+set -euo pipefail                         # stop at the first error
+
+API=http://katalog-manager-api            # from a pod in the platform's namespace
+FILE='/downloads/Sintel (2010).mkv'       # what arrived
+NAME='Sintel (2010).mkv'
+ADDON=example-addon                       # the addon's own folder below the arrivals
+
+# 1. where does it go?
+SIZE=$(stat -c %s "$FILE")
+PLACE=$(curl -sS --fail-with-body -X POST "$API/query" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d "{\"query\":\"mutation { takePlace(kind: MOVIE, use: NEW, bytes: $SIZE.0) { id storage folder folderName waits } }\"}")
+# {"data":{"takePlace":{"id":null,"storage":null,"folder":"/var/lib/katalog/.work/incoming",
+#   "folderName":"media:/.work/incoming","waits":null}}}
+FOLDER=$(jq -r '.data.takePlace.folderName // empty' <<<"$PLACE")
+case $FOLDER in
+  media:/*) ;;                            # the storage mounted here
+  "") echo "No folder, ask again later: $PLACE" >&2; exit 1 ;;
+  *)  echo "The file goes to $FOLDER, on a storage this script does not mount." >&2; exit 1 ;;
+esac
+
+# 2. put it there, through the addon's own mount: whole, and over no other file
+DIR="/media/${FOLDER#media:/}/$ADDON"     # /media/.work/incoming/example-addon
+PART="$DIR/.$NAME.$$"                     # a name that begins with a dot: no scan takes it
+mkdir -p "$DIR"
+trap 'rm -f "$PART"' EXIT
+cp "$FILE" "$PART"
+ln "$PART" "$DIR/$NAME" ||                # ln never replaces: it fails where the name is taken
+  { echo "No $DIR/$NAME: a file of that name, or no hard links here. Nothing handed over." >&2; exit 1; }
+
+# 3. hand it over by its name
+curl -sS --fail-with-body -X POST "$API/api/ingest" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d "{\"path\": \"$FOLDER/$ADDON/$NAME\", \"type\": \"movie\", \"title\": \"Sintel\", \"year\": 2010}"
+# {"itemId":"8c1cee73-…","created":true}
+```
+
+A run that ends at step 3 leaves the file in its place: send step 3 again. The
+same path handed over twice is one title.
 
 ## The call
 
@@ -32,7 +168,7 @@ A movie, with its identity:
 
 ```json
 {
-  "path": "/var/lib/katalog/media/inbox/Some Film (2024)/some-film.mkv",
+  "path": "media:/.work/incoming/Some Film (2024)/some-film.mkv",
   "type": "movie",
   "title": "Some Film",
   "year": 2024,
@@ -47,7 +183,7 @@ An episode, by its series' identity:
 
 ```json
 {
-  "path": "/var/lib/katalog/media/inbox/Some Show/Some Show - S02E05.mkv",
+  "path": "media:/.work/incoming/Some Show/Some Show - S02E05.mkv",
   "type": "episode",
   "title": "Some Show",
   "year": 2020,
@@ -63,11 +199,12 @@ Response: `{ "itemId": "<uuid>", "created": true, "seriesId": "<uuid>" }`.
 
 - `path`, `type`, `title` are required. A disc image is refused (400): it is
   no file the library holds.
-- **`path` must live under the media root, the packages root or in a
-  [library's folder](../self-hosting.md#the-default-folder-and-libraries)** — or,
-  with the library's [v2 layout](../library/record.md), under its arrivals
-  (`.work/incoming/`). An ingest can never point the catalog at an arbitrary
-  host path. Libraries' folders are not in v0.6.9.
+- **The file must lie where the catalog takes files in**: with the library's
+  [v2 layout](../library/record.md), in the arrivals (`.work/incoming/`) of a
+  storage; with the older layout, under the media root, the packages root or in
+  a [library's folder](../self-hosting.md#the-default-folder-and-libraries). An
+  ingest can never point the catalog at an arbitrary host path. Libraries'
+  folders are not in v0.6.9.
 - **A library's folder says whose the title is.** A movie or an episode from a
   folder added to a library is that library's, and one of the other kind is
   refused (400). An episode handed over by `parentId` goes where its series
@@ -116,7 +253,7 @@ when the series has none. One with a file of its own keeps it (its own file
 wins), and so does one another file covers already.
 
 ```json
-{"path": "…/Some Show - S04E07E08.mkv", "type": "episode", "title": "Some Show",
+{"path": "media:/.work/incoming/Some Show - S04E07E08.mkv", "type": "episode", "title": "Some Show",
  "series": {"tmdb": "97546"}, "seasonNumber": 4, "episodeNumber": 7, "episodeEnd": 8}
 ```
 
@@ -180,16 +317,18 @@ file for a 409 without an `itemId`:** a title of the library plays it, or may. A
 | 409 | none | With the v2 layout, the file is the old original of a title that plays another file now, kept at its place. |
 | 409 | the item | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file; and no title plays the file you sent, else no item is named. Replacing a held title's file is another decision, never an ingest's. |
 | 409 | the item | With the v2 layout, the file is a copy of an original the library holds, retired or replaced; and no title plays the file you sent, else no item is named. |
-| 400 | none | The body is malformed, as above, or names an episode's series both ways. |
-| 503 | none | The title at the path is being changed, or was removed, at this moment. Send the same ingest again a little later. |
+| 409 `STORAGE_OTHER` | none | The title is kept on another storage than the file lies on: the sentence names the storage and the folder. Put the file there, and hand it over from there. |
+| 400 | none | The body is malformed, as above, or names an episode's series both ways; `FILE_NAME` and `VOLUME_UNKNOWN` say that the file's [name](#naming-the-file) is not taken. |
+| 503 | none | The title at the path is being changed, or was removed, at this moment; or its storage does not answer (`STORAGE_AWAY`). Send the same ingest again a little later. |
 
 An episode of those numbers with no file holds none: the file becomes that
 episode's, as a scanned one does.
 
 ## The shared filesystem
 
-The path you send must be visible to the pipeline workers, which means your
-addon writes into the platform's media storage (typically a subdirectory of the
-media root such as `media/inbox/`, a library's folder, or with the v2 layout a
-subdirectory of the arrivals). Mount the same volume the platform uses; the
-[installing](./installing.md) page shows where that is declared.
+The file you hand over must be visible to the pipeline workers, which means
+your addon writes into the platform's media storage: with the v2 layout into the
+arrivals (`.work/incoming/`), with the older one into a folder under the media
+root or a library's folder. Mount the same volume the platform uses:
+[addon charts](./charts.md#the-media-claim) says how a chart does, and
+[installing](./installing.md) where the volume is declared.

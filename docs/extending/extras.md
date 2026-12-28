@@ -51,10 +51,15 @@ title's detail lists it once it plays.
 
 ### Where the file goes
 
-The file must already be on the storage the platform mounts, at an absolute
-path under one of three roots:
+The file must already be on the storage the platform mounts. With the library's
+[v2 layout](../library/record.md) it lies in the arrivals (`.work/incoming/`) or
+under `EXTRAS_ROOT`, of its title's storage where there are several. Extras on
+their way in belong in `EXTRAS_ROOT`, by default `.work/extras/`, which
+[`takePlace`](./ingest.md#where-the-file-goes-ask-first) with `use: EXTRA`
+answers. With the older layout the file lies under one of these roots, or in a
+[library's folder](../self-hosting.md#the-default-folder-and-libraries):
 
-| Root | Default | |
+| Root | Default, older layout | |
 |---|---|---|
 | The media root | `/var/lib/katalog/media` | The library; the scanner walks it |
 | `EXTRAS_ROOT` | `/var/lib/katalog/extras` | Files you take in by hand; the scanner never walks it |
@@ -65,17 +70,26 @@ link that leads out of these roots, or be a title's own file. It is a video
 by its extension: `.avi`, `.m2ts`, `.m4v`, `.mkv`, `.mov`, `.mp4`, `.mpeg`,
 `.mpg`, `.ogv`, `.ts`, `.webm` or `.wmv`.
 
+It is given as [ingest's file is](./ingest.md#naming-the-file): by its name,
+`media:/.work/extras/sintel/trailer.mp4`, or by its full path in
+katalog-manager's container, `/var/lib/katalog/.work/extras/sintel/trailer.mp4`.
+The examples here are of the v2 layout. An addon asks
+[where it goes](./ingest.md#where-the-file-goes-ask-first) first, with
+`use: EXTRA` and the title's `itemId`. Names, `takePlace` and more than one
+storage are not in v0.7.0; builds of `main` have them.
+
 The platform mounts its whole `media` volume at `/var/lib/katalog` — in the
-catalog, the pipeline workers and the streaming origin — so an `extras/`
-folder beside `media/` on that volume is `EXTRAS_ROOT`, and every service that
-reads the file finds it there. On the appliance, copy it in as you copy the
-library ([first run](../self-hosting.md#first-run)):
+catalog, the pipeline workers and the streaming origin — so every service that
+reads the file finds it under `.work/extras/` there. With the older layout, the
+catalog's default, the folder is `extras/`, beside `media/`: put `extras/` where
+the commands below have `.work/extras/`. On the appliance, copy the file in as
+you copy the library ([first run](../self-hosting.md#first-run)):
 
 ```bash
 vol=$(docker exec zaentrum sh -c 'echo /var/lib/rancher/k3s/storage/pvc-*_zaentrum_media')
-docker exec zaentrum mkdir -p "$vol/extras/sintel"
-docker cp ./sintel-trailer.mp4 zaentrum:"$vol/extras/sintel/trailer.mp4"
-# the catalog sees /var/lib/katalog/extras/sintel/trailer.mp4
+docker exec zaentrum mkdir -p "$vol/.work/extras/sintel"
+docker cp ./sintel-trailer.mp4 zaentrum:"$vol/.work/extras/sintel/trailer.mp4"
+# the catalog sees /var/lib/katalog/.work/extras/sintel/trailer.mp4
 ```
 
 ### The call
@@ -90,14 +104,14 @@ Content-Type: application/json
 ```
 
 ```json
-{"itemPath": "/var/lib/katalog/media/Sintel/Sintel.mkv",
- "path": "/var/lib/katalog/extras/sintel/trailer.mp4",
+{"itemPath": "media:/movies/3f/3f0c9a52-7d41-4c8e-9b1a-2e6f0d5c8a17/versions/91ab47d2-0c3e-4f65-8a9b-d1e2f3a4b5c6/original.mkv",
+ "path": "media:/.work/extras/sintel/trailer.mp4",
  "kind": "trailer", "title": "Trailer", "language": "en"}
 ```
 
 | Field | |
 |---|---|
-| `itemId`, `itemPath`, or `tmdbId` with `itemType` | Required, exactly one way: the title's id; the path of its file as the catalog has it; or its TMDB id with `itemType` `movie` or `series`. A path outlives a reset that changes ids |
+| `itemId`, `itemPath`, or `tmdbId` with `itemType` | Required, exactly one way: the title's id; the file the catalog has of it, by name or full path; or its TMDB id with `itemType` `movie` or `series`. A file outlives a reset that changes ids |
 | `path` | Required: the extra's file, as above |
 | `kind` | Required: one of the ten kinds |
 | `title` | What it is called; the kind's name when left out |
@@ -114,6 +128,9 @@ material for a title hands it over this way.
 | `201` | Taken in: `{"extraId", "itemId", "created": true, "kind", "title", "state"}` |
 | `200` | The file is this title's extra already: the same answer with `"created": false`. Nothing changes, not its kind, title or language; to change them, remove it and take the file in again |
 | `400` `EXTRA_REFUSED` | A rule is broken: the title is named no way or two ways, or is no movie or series (an episode, say); a season is named for a movie, or for a season with no episodes; the kind or the language is none of the above; or the file is missing, no video, outside the roots or a title's own |
+| `400` `FILE_NAME`, `VOLUME_UNKNOWN` | The file's [name](./ingest.md#naming-the-file) is not taken |
+| `409` `STORAGE_OTHER` | The title is kept on another storage: the sentence names the folder |
+| `503` `STORAGE_AWAY` | The storage does not answer; ask again later |
 | `404` `NOT_FOUND` | No such title. A Job that runs beside the scan may ask again |
 | `409` `EXTRA_CONFLICT` | The file is another title's extra, named in `extraId` and `itemId`; or the title is not one, as when more than one item has the `itemPath` or the TMDB id |
 | `503` `UNAVAILABLE` | The catalog has no extras table: migration 039 is missing |
@@ -121,7 +138,7 @@ material for a title hands it over this way.
 A refusal says why:
 
 ```json
-{"error": "/var/lib/katalog/extras/sintel/trailer.mp4 is extra 1b5c2a8e-… of item ea886f9b-… already",
+{"error": "/var/lib/katalog/.work/extras/sintel/trailer.mp4 is extra 1b5c2a8e-… of item ea886f9b-… already",
  "code": "EXTRA_CONFLICT", "extraId": "1b5c2a8e-…", "itemId": "ea886f9b-…"}
 ```
 
@@ -146,8 +163,8 @@ TOKEN=$(curl -s http://localhost:8080/auth/realms/zaentrum/protocol/openid-conne
 
 curl -s -X POST http://localhost:8081/api/extras \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"itemPath": "/var/lib/katalog/media/Sintel/Sintel.mkv",
-       "path": "/var/lib/katalog/extras/sintel/trailer.mp4",
+  -d '{"itemId": "<the id of the title>",
+       "path": "/var/lib/katalog/.work/extras/sintel/trailer.mp4",
        "kind": "trailer", "language": "en"}'
 # 201 {"extraId":"1b5c2a8e-…","itemId":"ea886f9b-…","created":true,"kind":"trailer","title":"Trailer","state":"queued"}
 
@@ -173,8 +190,8 @@ is one of the codes above. katalog-manager answers GraphQL at
 
 ```graphql
 mutation {
-  addExtra(itemPath: "/var/lib/katalog/media/Sintel/Sintel.mkv",
-           path: "/var/lib/katalog/extras/sintel/trailer.mp4",
+  addExtra(itemId: "<the id of the title>",
+           path: "/var/lib/katalog/.work/extras/sintel/trailer.mp4",
            kind: "trailer", language: "en") {
     created
     extra { id state playable }
