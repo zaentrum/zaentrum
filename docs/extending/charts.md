@@ -190,6 +190,7 @@ zaentrum:
 | `events.topicPrefix` | The tenant prefix every topic carries ([events](./events.md)) |
 | `events.tlsSecret` | The Secret with `user.crt`, `user.key` and `ca.crt` for mutual TLS to the brokers; empty for plaintext. Pods may mount it without the chart rendering it |
 | `media.claimName` | The platform's media PersistentVolumeClaim, the volume `media`, for an addon that writes files for [ingest](./ingest.md): [the media claim](#the-media-claim) |
+| `media.storages` | The claims of the library's further volumes, a list of `{name, claimName}`; not there while there is none. Pods may mount them: [the media claim](#the-media-claim) |
 
 **Precedence**, lowest first: the chart's `values.yaml`, generated values,
 `spec.values`, each `spec.valuesFrom` entry in order, and `zaentrum`.
@@ -200,24 +201,41 @@ An addon that hands files over mounts the claim `zaentrum.media.claimName` and
 says where, in a table of its own that the chart writes from the mounts it
 renders. No platform value holds the table.
 
+A further volume of the library
+([`spec.storage.libraryVolumes`](../operator.md#further-volumes-for-libraries))
+has a claim of its own. `zaentrum.media.storages` lists them, a list of
+`{name, claimName}`, beside the library's own in `zaentrum.media.claimName`, and
+an addon's pods may mount them. It has the volumes that are mounted, not those
+left out, and the key is not there while there is none. A volume that comes or
+goes changes every addon's values, and so starts its pods again. The chart
+makes a volume and a mount for each, and writes each into the table:
+
 ```yaml
           env:
             - name: MEDIA_VOLUMES
-              value: media=/media
+              value: "media=/media{{ range .Values.zaentrum.media.storages }},{{ .name }}=/storages/{{ .name }}{{ end }}"
           volumeMounts:
             - { name: media, mountPath: /media }
+            {{- range .Values.zaentrum.media.storages }}
+            - { name: storage-{{ .name }}, mountPath: /storages/{{ .name }} }
+            {{- end }}
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: {{ .Values.zaentrum.media.claimName }}
+        {{- range .Values.zaentrum.media.storages }}
+        - name: storage-{{ .name }}
+          persistentVolumeClaim:
+            claimName: {{ .claimName | quote }}
+        {{- end }}
 ```
 
 With the table the addon [asks where a file goes](./ingest.md#where-the-file-goes-ask-first)
 and [hands it over by its name](./ingest.md#naming-the-file), so it may mount
 the claim anywhere. An addon that gives full paths mounts it at
-`/var/lib/katalog`, where katalog-manager has it. Names are not in v0.7.0;
-builds of `main` have them.
-
-The claim of a further storage is not given to an addon chart yet: the
-[guardrails](#3-guardrails) refuse every claim but this one and the chart's own.
-Until then an addon writes to the volume `media`, and a file whose title is kept
-on another storage waits.
+`/var/lib/katalog`, where katalog-manager has it, and a further storage at
+`/var/lib/katalog-volumes/<name>`. Names and `zaentrum.media.storages` are not
+in v0.7.0; builds of `main` have them.
 
 ### Templates
 
@@ -260,8 +278,8 @@ spec:
               value: {{ .Values.zaentrum.events.topicPrefix | quote }}
             - name: LOG_LEVEL
               value: {{ .Values.worker.logLevel | quote }}
-            - name: MEDIA_VOLUMES          # where this chart mounts the media claim
-              value: media=/media
+            - name: MEDIA_VOLUMES          # where this chart mounts each volume
+              value: "media=/media{{ range .Values.zaentrum.media.storages }},{{ .name }}=/storages/{{ .name }}{{ end }}"
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef: { name: example-env, key: database-url }
@@ -270,10 +288,18 @@ spec:
                 secretKeyRef: { name: example-env, key: config-key }
           volumeMounts:
             - { name: media, mountPath: /media }
+            {{- range .Values.zaentrum.media.storages }}
+            - { name: storage-{{ .name }}, mountPath: /storages/{{ .name }} }
+            {{- end }}
       volumes:
         - name: media
           persistentVolumeClaim:
             claimName: {{ .Values.zaentrum.media.claimName }}
+        {{- range .Values.zaentrum.media.storages }}
+        - name: storage-{{ .name }}
+          persistentVolumeClaim:
+            claimName: {{ .claimName | quote }}
+        {{- end }}
 ---
 # templates/secret.yaml
 apiVersion: v1
@@ -447,7 +473,7 @@ anything. One refusal is a violation in the plan, and nothing is applied.
 | **Services** | A type other than ClusterIP; `externalIPs`, `externalName`, `loadBalancerIP`, `loadBalancerSourceRanges` |
 | **PersistentVolumeClaims** | `volumeName`, `dataSource`, `dataSourceRef` — binding or cloning an existing volume |
 | **Pods** — in Deployments and Jobs | `hostNetwork`, `hostPID`, `hostIPC`, `hostPort`; privileged containers; `allowPrivilegeEscalation: true`; added capabilities; `runAsUser: 0`; `runAsNonRoot: false`; `procMount: Unmasked`; `seLinuxOptions.type`; `sysctls`; an `Unconfined` AppArmor profile; `windowsOptions.hostProcess`; `priorityClassName`; `nodeName`; a nodeSelector, node affinity or toleration for control-plane nodes, and a toleration matching every taint |
-| **Volumes and references** | Volumes other than `configMap`, `secret`, `emptyDir`, `projected`, `downwardAPI` and `persistentVolumeClaim`; a claim other than one the chart renders or `zaentrum.media.claimName`; a Secret or ConfigMap the chart does not render, referenced from a volume, a projected source, `env`, `envFrom` or `imagePullSecrets` — except `zaentrum.events.tlsSecret` and `zaentrum.imagePullSecrets`; a `serviceAccountName` the chart does not render (empty and `default` are allowed) |
+| **Volumes and references** | Volumes other than `configMap`, `secret`, `emptyDir`, `projected`, `downwardAPI` and `persistentVolumeClaim`; a claim other than one the chart renders, `zaentrum.media.claimName` or one of `zaentrum.media.storages`; a Secret or ConfigMap the chart does not render, referenced from a volume, a projected source, `env`, `envFrom` or `imagePullSecrets` — except `zaentrum.events.tlsSecret` and `zaentrum.imagePullSecrets`; a `serviceAccountName` the chart does not render (empty and `default` are allowed) |
 | **Ownership** | An object of the same kind and name that exists and is not controlled by this addon — a platform service, another addon's object, something created by hand |
 
 Any image may run. Where a pod spec leaves them unset, the operator sets
@@ -645,7 +671,7 @@ database. The addon's registry rows go with it.
   handed over there.
 - Only the allowed kinds, in their API versions; fixed object names, none under
   `zaentrum-addon-`; images that run as non-root, with no host access; volumes
-  from the chart's own claims or the media claim.
+  from the chart's own claims, the media claim or a further volume's claim.
 - Templates that render the same objects every time: no `rand*`, `uuidv4`,
   `genPrivateKey`, `now` or `lookup` for anything kept. Hooks are plain objects;
   Jobs may run again.
