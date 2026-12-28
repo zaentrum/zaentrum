@@ -3228,8 +3228,8 @@ drawing the steps are marked `new`, `changed` and `gone`.
 **copy** makes an automation of the installation's own: the definition and the
 parameters' values as they are, under a title the admin types and the name
 `own.<key>`, as a draft. The original stays as it is; **pause original** in the
-question pauses it when the copy is first published, so that the two don't do
-the same.
+question, set beforehand, pauses it when the copy is first published, so that
+the two don't do the same.
 
 - No update of the platform or an addon changes a copy. Where the original has a
   new version, the copy's page says so, and **compare** shows the two versions
