@@ -780,7 +780,7 @@ read for it. Figure 1 shows a title with its original and its package.
 ![Figure 1: the table files on disk, with a title's original and its package](./img/files-contents.png)
 
 Figure 1: files on disk. The original has one sound track and no subtitle; its
-package has two sound tracks and, of its three subtitles, one added later.
+package has two sound tracks and three subtitles, all added later.
 
 | Column | Shows | From |
 |---|---|---|
@@ -809,6 +809,8 @@ package has two sound tracks and, of its three subtitles, one added later.
 - **Several tracks** stand one under another, four at most; under them “+8”, a
   button that shows the others. It stays under the open list as “−8” and folds
   it again.
+- **A value is never broken**: a line breaks only after “ · ” and between a
+  language and what follows it.
 - **Codecs are named**, never written as the players' codes: HEVC, H.264, AV1,
   VP9, MPEG-2, VC-1, MPEG-4; AAC, E-AC-3, AC-3, DTS, DTS-HD MA, TrueHD, FLAC,
   Opus, MP3, PCM; “Atmos” after one where the record says so; subtitles
