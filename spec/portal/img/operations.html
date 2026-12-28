@@ -142,7 +142,7 @@
 
 <!-- Figure 11 · approving a new version that asks for more -->
 <figure class="shot" id="automation-approve-computer">
-  <div class="computer" data-frame="portal" style="height:1440px">
+  <div class="computer" data-frame="portal" style="height:1580px">
     <op-page title="requests at night" status="success:on"><op-actions><ds-button variant="primary">approve</ds-button></op-actions></op-page>
     <ds-modal title="approve requests at night" width="760">
       <ds-body>
@@ -168,7 +168,10 @@
             <op-r><op-c>titles a night</op-c><op-c>default</op-c><op-c>5</op-c><op-c>10</op-c></op-r>
             <op-r><op-c>nightly</op-c><op-c>at</op-c><op-c>23:00</op-c><op-c>01:00</op-c></op-r>
             <op-r><op-c>read-requests</op-c><op-c>limit</op-c><op-c>20</op-c><op-c>50</op-c></op-r>
+            <op-r><op-c>choose-releases</op-c><op-c>failed</op-c><op-c>tell-failed</op-c><op-c>not-matched</op-c></op-r>
+            <op-r><op-c>not-matched</op-c><op-c>kind</op-c><op-c>—</op-c><op-c>action</op-c></op-r>
             <op-r><op-c>not-matched</op-c><op-c>command</op-c><op-c>—</op-c><op-c>rework matching</op-c></op-r>
+            <op-r><op-c>not-matched</op-c><op-c>next</op-c><op-c>—</op-c><op-c>tell-failed</op-c></op-r>
           </op-table>
           <div class="col" style="gap:8px" data-co="6">
             <span class="row" style="justify-content:space-between"><span class="mono">script · choose-releases</span><ds-button size="sm" variant="ghost">compare</ds-button></span>

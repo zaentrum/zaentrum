@@ -148,7 +148,7 @@ all('op-list', (el, at) => {
 });
 
 all('op-lines', (el, at) => {
-  const on = +at('on'), bad = +at('bad'), marks = at('marks').split(',').filter(Boolean).map((m) => m.split(':'));
+  const on = +at('on'), bad = +at('bad'), marks = at('marks').split(',').filter(Boolean).map((m) => [m.split(':')[0], m.slice(m.indexOf(':') + 1)]);
   const cos = Object.fromEntries(at('cos').split(',').filter(Boolean).map((s) => { const [c, n, side] = s.split(':'); return [c, `${n}:${side || ''}`]; }));
   const colour = (l) => { const m = /^(\s*(?:- )?)([\w-]+)(:)(.*)$/.exec(l), note = /(^|\s)#.*$/.exec(l), body = note ? l.slice(0, note.index) : l, tail = note ? `<i class="rm">${say(l.slice(note.index))}</i>` : '';
     if (!m || (note && note.index < m[0].indexOf(m[2]))) return (body ? say(body) : '') + tail;
