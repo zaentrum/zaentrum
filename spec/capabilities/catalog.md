@@ -79,7 +79,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 2 more | `ratings-countries` |
 | `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
 | `set-track-language` | K.C28 | — | `katalog-manager mutation setTrackLanguage` | — |
-| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28, K.C33, K.C34, K.C35, K.C36 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
+| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28, K.C33, K.C34, K.C35, K.C36, K.C39 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
 | `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 2 more | — |
 | `check-compliance` | K.C29 | — | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
 | `read-library-holdings` | — | — | `katalog-api ANY /api/v1`, `katalog-api GET /api/v1/holdings` | `holdings-page-size` |

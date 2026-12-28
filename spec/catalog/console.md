@@ -686,9 +686,10 @@ The tab says what the library holds of the title. From the top it has:
 4. **versions**, a table of the title's versions, the newest first: **made**,
    when; **state**; **id**, the version's id as the design system's identifier
    cell.
-5. **files on disk**, today's table of the title's files. A file the last full
-   scan did not find says so in its row, in a line under its path: “gone since
-   12 Nov 2026”.
+5. **files on disk**, today's table of the title's files, with **kind**,
+   **storage** and **path** as its first columns, as the section How a file is
+   named sets them out. A file the last full scan did not find says so in its
+   row, in a line under its path: “gone since 12 Nov 2026”.
 6. **beside the title**, a table of the files beside the title that the
    catalog read: **file**, its path; **gives**, “details”, “poster”,
    “backdrop” or “logo”; **read**, when; and, for one that could not be read,
@@ -725,6 +726,39 @@ theirs.”
 Deleting chosen originals, and deciding what becomes of an original that waits
 for an admin, have no screen in this chapter
 ([scope](../capabilities/scope.md)).
+
+### How a file is named
+
+With K.C39. Wherever the console, one of its CSV files or a command of `zae`
+shows where a file or a folder lies, it names the storage and the path within
+it, never the path inside a service's container.
+
+- **storage** is the storage's name, as the section Storages and a library's
+  folders write it. With one storage it is `media`. A storage that is away is
+  still named: the name is read off the path, and no disk is asked for it.
+- **path** is the path within the storage, without a leading slash:
+  `movies/a3/film/original.mkv`. On a narrow screen it breaks over several
+  lines; it is never cut.
+- **Where one text has to do for both**, a list, a sentence or a fact, the two
+  are written as a library's folder is: `media:/movies/a3/film/original.mkv`.
+- **A path that lies on no storage** is shown whole, as the catalog has it, with
+  “—” for the storage. It is a fault, and is meant to be seen.
+
+The kind of a title's file is one of these words:
+
+| Kind | Is |
+|---|---|
+| original | the file the title was given, as the title has it now |
+| package | the title's package |
+| trailer | a trailer's file |
+| deleted original | what the catalog keeps of an original that is deleted: its path is that of its record in the library, not of a video file |
+
+A title has an **original** and a **deleted original** at once where it was
+given a new file after its old one was deleted.
+
+The table files on disk, the question before a title is removed, the fact
+**source path** on the tab diagnostics, with **source storage** before it, and
+the view leftovers, with a column **storage** before **folder**, name files so.
 
 ### subtitles
 
@@ -1822,6 +1856,20 @@ there are. It never answers the package store, a hidden folder or a link that
 leads out of those folders, and it refuses a path outside them. `addExtra`
 stays as it is.
 
+### A file's storage and path
+
+With K.C39 an answer that names a file's path says the storage and the path
+within it beside it: `storage` and `storagePath` on a title's file
+(`PlaybackAsset`) and on a leftover, `sourceStorage` and `sourceStoragePath`
+on a title's diagnostics, the same two and `packageStorage` and
+`packageStoragePath` on a title's check, and `unreadFolders` on the leftovers,
+each as a library's folder is written. `storage` is null for a path on no
+storage, and the path then whole. The fields that hold the path inside the
+service's container (`path`, `sourcePath`, `packagePath`, `unread`) stay, as
+others read them, and are marked deprecated; `kind` stays as it is. A sentence
+the catalog answers that names such a path writes it as a library's folder is
+written.
+
 ### Settings, named
 
 - `knownSettings` answers every setting of the table in the section Settings,
@@ -2086,6 +2134,7 @@ that is the owner's, or takes away something the console has today.
 | K.C35 | A series on one page, and an episode with its way back and on | Catalog console | a series' page has ten tabs, its episodes in a tree on the second, each season with episodes, done, failed, in progress and other; an episode's page leads back to the series or to titles, and to no other episode | the sections A series' page and An episode's page: the head with seasons, episodes, ready, files gone, size, genres and age; every season, which opens and closes, with its episodes, each with number, picture, title, length and status; expand all and collapse all; one season open at first; the series' own tabs below; on an episode the way back to series and season and the episodes before and after; the tab episodes and its button refresh go | built |
 | K.C36 | Series and episodes from the CLI | CLI, Server | `zae catalog titles` lists every item with the pipeline's status, and `title` shows a series as any other title | section From a terminal, The titles: katalog-manager declares `zae catalog series`, `series csv` and `episodes`, `titles` takes `--view`, and `titles` and `title` say the title's status, `title` a series' numbers and an episode's neighbours, in its capability descriptor (ADR-0025) | built |
 | K.C37 | storages | Catalog console | none | the view storages, the storage on a title's tab details, and room as what a title waits for, as the section Storages sets them out, on the operations of L.C20 to L.C22 and L.C26 ([the library](./library.md)) (ADR-0028) | proposed |
+| K.C39 | A title's files: original, storage and the path within it | Catalog console, CLI, Server | the console and `zae` show the path inside the catalog's container, and as a file's kind the catalog's own word, `primary` | section How a file is named: kind, storage and path everywhere the console, its CSV files and `zae` show where a file lies, on the fields of the section A file's storage and path | approved |
 | K.C40 | The episodes a series lacks | Server | a series is read without the lists of its seasons, and nothing says which episodes the library lacks | katalog-manager reads each matched series' episode list, keeps it in a table of its own and reads it again as the section Missing episodes sets out; it answers `gapCount`, `episodeList`, `episodeGaps`, `titles` by gaps, `gaps.csv` and the column in `titles.csv` (section The episode lists) | approved |
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | approved |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | approved |
@@ -2171,6 +2220,7 @@ built keeps its words.
 | artwork, the toasts and banners | “Poster changed” · “Backdrop changed” · “Poster uploaded” · “Backdrop uploaded” · “Couldn't change the picture.” · “Couldn't ask TMDB for pictures.” · “This file is not a JPEG or PNG picture.” · “The picture is larger than 25 MB.” · “The picture can't be read. Save it again as JPEG or PNG.” |
 | artwork, no other choice | “no other pictures” · “Enrichment and the title's folder have no other picture of this kind.” |
 | files | “export as one file” · “Hold the original” · “While it is on, the catalog never deletes this title's original by itself, whatever the settings say.” · “While it is on, the catalog never deletes the originals of this series' episodes by itself, whatever the settings say.” · “Original held” · “Original not held” · “Couldn't change the hold.” · “originals” · “versions” · “files on disk” · “gone since 12 Nov 2026” · “beside the title” · the columns “file” · “gives” · “read” · “details” · “poster” · “backdrop” · “logo” · “The library keeps no record of this title's versions.” · “A series has no file of its own. Its episodes have theirs.” |
+| A file's storage and path (K.C39) | the columns “kind” · “storage” · “path” · the kinds “original” · “package” · “trailer” · “deleted original” · on diagnostics “source storage” · “source path” · on leftovers “storage” · “folder” · on no storage “—” |
 | files, the export | the dialog's title “export as one file” · “From” · “its package” · “its original” · “about 5.3 GB” · “1920 × 800 HEVC HDR10 · 2 audio tracks · 3 subtitles · 12 chapters” · “Not in this file: surround, lossless audio.” · “cancel” · “export” · “Couldn't export the title.” |
 | files, the originals | the columns “file” · “size” · “state” · the states “kept” · “held” · “couldn't be deleted” · “replaced” · “waits for an admin” · “being deleted” · “deleted” · “removed” · the lines “Not deleted while the hold is on.” · “Another file took its place on 12 Nov 2026.” · “12 Nov 2026 · not in the package: surround, lossless audio” |
 | files, the versions | the columns “made” · “state” · “id” · the states “being made” · “original only” · “not verified yet” · “verification failed” · “verified” · “replaced” · “removed” · the lines “No package. It plays from the original.” · “again in 6 h” · “12 Nov 2026 · every file” · “12 Nov 2026 · the records only” |

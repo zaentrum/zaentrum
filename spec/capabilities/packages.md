@@ -240,7 +240,7 @@ flowchart LR
 | 28 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 29 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 30 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
-| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 28 | 0 | 20 | 8 | 0 |
+| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 29 | 0 | 21 | 8 | 0 |
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
@@ -942,6 +942,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 | [K.C33](../catalog/console.md#changes) | Views of the list, a title's status and a series' numbers | Server | built |
 | [K.C34](../catalog/console.md#changes) | movies, series and other, as a table or as posters | Catalog console | built |
 | [K.C35](../catalog/console.md#changes) | A series on one page, and an episode with its way back and on | Catalog console | built |
+| [K.C39](../catalog/console.md#changes) | A title's files: original, storage and the path within it | Catalog console, CLI, Server | approved |
 
 ## Details and artwork beside the files
 
