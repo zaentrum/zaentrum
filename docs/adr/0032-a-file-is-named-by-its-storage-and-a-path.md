@@ -1,6 +1,6 @@
 # ADR-0032: Between services a file is named by its storage and a path within it, and each service knows for itself where that storage is mounted
 
-**Status:** Proposed · 2026-12-28 · builds on [ADR-0028](./0028-several-storages-for-titles.md) and leaves its decision 4 as it is: the catalog's own records keep full paths · nothing of it is built. The rules and the changes are L.C37 to L.C44 of [The library](../../spec/catalog/library.md#how-a-file-is-named).
+**Status:** Accepted · 2026-12-28, by the owner: built before a second storage is added to an installation. Point 5 as recommended; names in the catalog's records can follow later and undo nothing of it · builds on [ADR-0028](./0028-several-storages-for-titles.md) and leaves its decision 4 as it is: the catalog's own records keep full paths · nothing of it is built. The rules and the changes are L.C37 to L.C44 of [The library](../../spec/catalog/library.md#how-a-file-is-named).
 
 ## Context
 

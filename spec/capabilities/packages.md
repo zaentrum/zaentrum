@@ -242,8 +242,8 @@ flowchart LR
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 1 | 5 | 0 |
-| 39 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 6 | 0 | 0 | 0 |
-| 40 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 2 | 0 | 0 | 0 |
+| 39 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 6 | 0 | 0 |
+| 40 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 41 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
 | 42 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 43 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
@@ -1032,12 +1032,12 @@ Proposed, before a second storage is added to an installation: services name a f
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C37](../catalog/library.md#changes) | One rule for a file's name | Server, Docs | proposed |
-| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | proposed |
-| [L.C39](../catalog/library.md#changes) | The workers open files by their own mounts | Server | proposed |
-| [L.C40](../catalog/library.md#changes) | Playback opens files by its own mounts | Server | proposed |
-| [L.C41](../catalog/library.md#changes) | A file is handed over by its name | Server, Docs | proposed |
-| [L.C42](../catalog/library.md#changes) | The chart sets each mount table, and a test mounts at different places | Operator | proposed |
+| [L.C37](../catalog/library.md#changes) | One rule for a file's name | Server, Docs | approved |
+| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | approved |
+| [L.C39](../catalog/library.md#changes) | The workers open files by their own mounts | Server | approved |
+| [L.C40](../catalog/library.md#changes) | Playback opens files by its own mounts | Server | approved |
+| [L.C41](../catalog/library.md#changes) | A file is handed over by its name | Server, Docs | approved |
+| [L.C42](../catalog/library.md#changes) | The chart sets each mount table, and a test mounts at different places | Operator | approved |
 
 ## Full paths between services end
 
@@ -1045,8 +1045,8 @@ Proposed, and later, nothing waits for it: the platform's services get names alo
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C43](../catalog/library.md#changes) | Full paths between services end | Server | proposed |
-| [L.C44](../catalog/library.md#changes) | The catalog's own mount places can change | Server, CLI | proposed |
+| [L.C43](../catalog/library.md#changes) | Full paths between services end | Server | approved |
+| [L.C44](../catalog/library.md#changes) | The catalog's own mount places can change | Server, CLI | approved |
 
 ## Storages looked after
 

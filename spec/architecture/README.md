@@ -192,7 +192,7 @@ commits already name or whose tests already mention, so they are marked built or
 
 | Decision records | Accepted | Proposed |
 |---|---|---|
-| 30 | 27 | 3 |
+| 30 | 28 | 2 |
 <!-- end: state -->
 
 ## What the model finds
@@ -229,6 +229,7 @@ a change to the code, to a decision, or to the model.
 | decided, not built | `portal-api`, `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `sample-addon` | ADR-0026 is accepted, and nothing serves declare-app-contributions and check-contribution-pass and see-addon-search-group and see-addon-title-sections and open-addon-page and act-on-addon-content and open-notification-page and see-what-server-adds and see-addon-home-row and see-addon-suggestions, which it governs | — |
 | decided, not built | `katalog-manager`, `portal-api`, `zaentrum-operator`, `zae`, `analyzer`, `transcoder`, `packager`, `kafka`, `katalog-ingest`, `sample-addon` | ADR-0027 is accepted, and nothing serves import-people-and-history, which it governs | — |
 | decided, not built | `katalog-manager`, `transcoder`, `packager`, `analyzer`, `chino-stream`, `live-worker`, `zaentrum-operator`, `katalog-manager-ui`, `zae`, `media` | ADR-0028 is accepted, and nothing serves move-title-storage, which it governs | — |
+| decided, not built | `katalog-manager`, `katalog-api`, `analyzer`, `transcoder`, `packager`, `chino-stream`, `live-worker`, `zaentrum-operator`, `sample-addon`, `media` | ADR-0032 is accepted, and nothing serves mount-storage-anywhere, which it governs | — |
 <!-- end: findings -->
 
 ## What the architecture cannot do yet
