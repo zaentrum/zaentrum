@@ -82,8 +82,10 @@ flowchart LR
   p_app_addons["Addons in the apps: the server and the web"]
   p_app_addons_ports["Addons in the apps: the phone and the TVs"]
   p_app_addons_later["Addons in the apps: a row on home, and suggestions"]
-  p_automation_runner["Automations: the runner, its scripts and its switch"]
-  p_automation_pages["Automations in the portal, and the alert when one stops"]
+  p_automation_runner["Automations: the definition, its code, the runner and its switch"]
+  p_automation_pages["Automations drawn and as code, in the portal"]
+  p_automation_engine["Automations: the whole engine"]
+  p_automation_points["Decisions handed to an automation"]
   p_automation_models["Automations: steps that ask a model, and the adapters"]
   p_automation_commands["Automations, also from a terminal"]
   p_free_space_floor["The free-space floor"]
@@ -179,16 +181,19 @@ flowchart LR
   p_descriptor_v2 --> p_automation_runner
   p_app_addons --> p_automation_runner
   p_admin_commands --> p_automation_runner
-  p_step_facts --> p_automation_runner
-  p_decision_points --> p_automation_runner
   p_automation_runner --> p_automation_pages
   p_running --> p_automation_pages
-  p_automation_pages --> p_automation_models
+  p_design_system --> p_automation_pages
+  p_automation_pages --> p_automation_engine
+  p_step_facts --> p_automation_engine
+  p_automation_engine --> p_automation_points
+  p_decision_points --> p_automation_points
+  p_automation_engine --> p_automation_models
   p_automation_pages --> p_automation_commands
   p_automation_commands --> p_free_space_floor
   p_running_commands --> p_free_space_floor
-  p_decision_points --> p_free_space_floor
-  p_automation_runner --> p_bug_report_fact
+  p_automation_points --> p_free_space_floor
+  p_automation_engine --> p_bug_report_fact
 ```
 <!-- end: order -->
 
@@ -237,19 +242,21 @@ flowchart LR
 | 40 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 41 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 42 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 43 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 5 | 0 | 0 | 0 |
+| 43 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
 | 44 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 45 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 6 | 0 | 0 | 0 |
+| 45 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 46 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 47 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
 | 48 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 49 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 50 | [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal, The pipeline's facts and triggers, The pipeline's decision points | 7 | 7 | 0 | 0 | 0 |
-| 51 | [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops) | Automations: the runner, its scripts and its switch, Running the platform: mail, alerts, backups, storage | 3 | 3 | 0 | 0 | 0 |
-| 52 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations in the portal, and the alert when one stops | 2 | 2 | 0 | 0 | 0 |
-| 53 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations in the portal, and the alert when one stops | 1 | 1 | 0 | 0 | 0 |
-| 54 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, The pipeline's decision points | 2 | 2 | 0 | 0 | 0 |
-| 55 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the runner, its scripts and its switch | 1 | 1 | 0 | 0 | 0 |
+| 50 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 7 | 0 | 0 |
+| 51 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
+| 52 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
+| 53 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
+| 54 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 55 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 56 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 57 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1066,11 +1073,11 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
-| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | proposed |
-| [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | proposed |
-| [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | proposed |
-| [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Docs | proposed |
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | approved |
+| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | approved |
+| [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | approved |
+| [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | approved |
+| [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Docs | approved |
 
 ## The pipeline's profile
 
@@ -1089,11 +1096,11 @@ After enrichment, before the first encode and after a step failed for good, an i
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C10](../catalog/pipeline.md#changes) | Decision points | Server, Docs | proposed |
-| [S.C11](../catalog/pipeline.md#changes) | The point after enrichment | Server | proposed |
-| [S.C12](../catalog/pipeline.md#changes) | The point before the first encode | Server | proposed |
-| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
-| [S.C15](../catalog/pipeline.md#changes) | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | proposed |
+| [S.C10](../catalog/pipeline.md#changes) | Decision points | Server, Docs | approved |
+| [S.C11](../catalog/pipeline.md#changes) | The point after enrichment | Server | approved |
+| [S.C12](../catalog/pipeline.md#changes) | The point before the first encode | Server | approved |
+| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | approved |
+| [S.C15](../catalog/pipeline.md#changes) | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | approved |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
 
 ## What a face lacks
@@ -1147,59 +1154,82 @@ A row an addon adds on home, and an addon's suggestions from what a person watch
 | [19.C18](../chino/addons.md#1911-changes) | An addon's row on home | Server, Web, Phone app, Android TV, Samsung TV | proposed |
 | [19.C19](../chino/addons.md#1911-changes) | Suggestions from what a person watched | Server, Portal, Web, Phone app, Android TV, Samsung TV | proposed |
 
-## Automations: the runner, its scripts and its switch
+## Automations: the definition, its code, the runner and its switch
 
-The manifest and its approval, an identity for each automation, the key of a command and whether it is open to automations, the runner with its log, decisions given to an automation, script steps, and the switch in the platform's resource (ADR-0027). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2), [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web), [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers), [The pipeline's decision points](#the-pipelines-decision-points).
-
-| No. | Change | Where | Status |
-|---|---|---|---|
-| [R.C30](../portal/operations.md#changes) | An automation is a manifest and its files | Server, Docs | proposed |
-| [R.C31](../portal/operations.md#changes) | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | proposed |
-| [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | proposed |
-| [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
-| [R.C34](../portal/operations.md#changes) | A decision point is handed to an automation | Server | proposed |
-| [R.C35](../portal/operations.md#changes) | Script steps | Server | proposed |
-| [R.C41](../portal/operations.md#changes) | The switch and the floor in the platform's resource | Operator | proposed |
-
-## Automations in the portal, and the alert when one stops
-
-The list, an automation's page, a run, approving, pausing and copying, the decision points, the sixth alert, and the documentation (ADR-0027). After: [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage).
+An automation in the database with its draft, its versions and its code, the steps the services declare, an identity and an admin's approval, a command's key, the runner with its log, by hand and by a schedule, and the switch (ADR-0027, ADR-0031). After: [The capability descriptor's version 2](#the-capability-descriptors-version-2), [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web), [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C38](../portal/operations.md#changes) | The automations' pages | Portal | proposed |
-| [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | proposed |
-| [R.C43](../portal/operations.md#changes) | The documentation of automations | Docs | proposed |
+| [R.C30](../portal/operations.md#changes) | An automation is an object of the platform | Server, Docs | approved |
+| [R.C31](../portal/operations.md#changes) | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | approved |
+| [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | approved |
+| [R.C33](../portal/operations.md#changes) | The runner and its log | Server | approved |
+| [R.C41](../portal/operations.md#changes) | The switch and the floor in the platform's resource | Operator | approved |
+| [R.C45](../portal/operations.md#changes) | The flow as code | Server, Portal | approved |
+| [R.C47](../portal/operations.md#changes) | The palette is made from the declarations | Server, Docs | approved |
+
+## Automations drawn and as code, in the portal
+
+The list, an automation's page, the editor with its drawing, its list and its code, publishing, comparing, a run drawn on the flow, and the alert when one stops (ADR-0027, ADR-0031). With it an admin makes an automation from nothing and watches it run. After: [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The design system's missing parts](#the-design-systems-missing-parts).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C38](../portal/operations.md#changes) | The automations' pages | Portal | approved |
+| [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | approved |
+| [R.C46](../portal/operations.md#changes) | The editor | Portal | approved |
+| [R.C52](../portal/operations.md#changes) | A run drawn on the flow | Portal, Server | approved |
+| [R.C53](../portal/operations.md#changes) | Versions compared, exported and brought back | Portal, Server | approved |
+
+## Automations: the whole engine
+
+Loops over a list, paths side by side, an automation inside another, facts, a person's yes, scripts, a run from a failed step, a test that changes nothing, and the documentation (ADR-0027, ADR-0031). After: [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C35](../portal/operations.md#changes) | Script steps | Server | approved |
+| [R.C43](../portal/operations.md#changes) | The documentation of automations | Docs | approved |
+| [R.C48](../portal/operations.md#changes) | Frames and flows in flows | Server, Portal | approved |
+| [R.C49](../portal/operations.md#changes) | Facts and people's answers in a flow | Server, Portal | approved |
+| [R.C50](../portal/operations.md#changes) | A run that failed | Server, Portal | approved |
+| [R.C51](../portal/operations.md#changes) | A flow is tested without changing anything | Server, Portal | approved |
+
+## Decisions handed to an automation
+
+A service's decision points in the portal, handed to an automation that answers in time, and the service's default without one (ADR-0027). After: [Automations: the whole engine](#automations-the-whole-engine), [The pipeline's decision points](#the-pipelines-decision-points).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [R.C34](../portal/operations.md#changes) | A decision point is handed to an automation | Server | approved |
 
 ## Automations: steps that ask a model, and the adapters
 
-A question to a model within its limits, the answer checked and kept in the run log, and a model adapter connected as an addon; the platform names and ships none (ADR-0027). After: [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops).
+A question to a model within its limits, the answer checked and kept in the run log, and a model adapter connected as an addon; the platform names and ships none (ADR-0027). After: [Automations: the whole engine](#automations-the-whole-engine).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C36](../portal/operations.md#changes) | Steps that ask a model | Server | proposed |
-| [R.C37](../portal/operations.md#changes) | A model adapter is an addon | Server, Portal, Docs | proposed |
+| [R.C36](../portal/operations.md#changes) | Steps that ask a model | Server | approved |
+| [R.C37](../portal/operations.md#changes) | A model adapter is an addon | Server, Portal, Docs | approved |
 
 ## Automations, also from a terminal
 
-portal-api declares what the automations' pages do as commands of zae (ADR-0025, ADR-0027). After: [Automations in the portal, and the alert when one stops](#automations-in-the-portal-and-the-alert-when-one-stops).
+portal-api declares what the automations' pages do as commands of zae, export and import of the code among them (ADR-0025, ADR-0027, ADR-0031). After: [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C40](../portal/operations.md#changes) | Automations from the CLI | CLI, Server | proposed |
+| [R.C40](../portal/operations.md#changes) | Automations from the CLI | CLI, Server | approved |
 
 ## The free-space floor
 
-The first automation the platform ships: it pauses what fills the library below a mark an admin sets, the first encode of a new title too, and resumes it above a second one (ADR-0027). After: [Automations, also from a terminal](#automations-also-from-a-terminal), [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal), [The pipeline's decision points](#the-pipelines-decision-points).
+The first automation the platform ships: it pauses what fills the library below a mark an admin sets, the first encode of a new title too, and resumes it above a second one (ADR-0027). After: [Automations, also from a terminal](#automations-also-from-a-terminal), [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal), [Decisions handed to an automation](#decisions-handed-to-an-automation).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C42](../portal/operations.md#changes) | The free-space floor | Server, Portal | proposed |
-| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
+| [R.C42](../portal/operations.md#changes) | The free-space floor | Server, Portal | approved |
+| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | approved |
 
 ## A viewer's bug report is a fact
 
-chino-api keeps a viewer's report and publishes it; where it is filed is an automation's or an addon's choice (ADR-0027). It waits for zaentrum/chino-api#34. After: [Automations: the runner, its scripts and its switch](#automations-the-runner-its-scripts-and-its-switch).
+chino-api keeps a viewer's report and publishes it; where it is filed is an automation's or an addon's choice (ADR-0027). It waits for zaentrum/chino-api#34. After: [Automations: the whole engine](#automations-the-whole-engine).
 
 | No. | Change | Where | Status |
 |---|---|---|---|

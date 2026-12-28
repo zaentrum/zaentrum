@@ -52,9 +52,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 572 |
-| proposed | 53 |
-| approved | 373 |
+| Numbered changes | 581 |
+| proposed | 28 |
+| approved | 407 |
 | built | 142 |
 | verified | 0 |
 | withdrawn | 4 |
@@ -154,12 +154,10 @@ Approving the change takes the recommendation.
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | built |
-| [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | proposed |
-| [R.C33](../portal/operations.md#changes) | The runner and its log | Server | proposed |
-| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | proposed |
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | approved |
 | [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server, Operator | proposed |
-| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | proposed |
-| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | proposed |
+| [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | approved |
+| [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | approved |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 <!-- end: choices -->
