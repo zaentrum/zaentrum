@@ -987,9 +987,10 @@ Where more than one holds, the first from the top is said.
   season's alone: where the library and the list cut a series into seasons
   differently, the other seasons would show episodes as missing that are there.
   Each episode the list doesn't have carries the badge “not listed” in its row,
-  so that it can be found, renumbered, or the series matched again. Before the
-  number becomes unknown the list is read once more, so that a new episode is
-  not taken for a wrong one.
+  so that it can be found, renumbered, or the series matched again. An episode
+  the list doesn't have makes the number unknown, and the list is read once more
+  at the next pass, within minutes, so that a new episode is not taken for a
+  wrong one for long.
 - **What this does not see.** An order of episodes whose numbers all fit the
   list but name other episodes is taken as it is. One long file that the list
   has as two episodes, named as one, shows the second as missing; naming it as
@@ -1098,7 +1099,7 @@ not.
 | the series is locked against enrichment | read all the same: it is no field of the title | as before |
 | the series is matched by hand, or its match changes | the list of the new match is read with it; one of the earlier match is not used | unknown, “not read”, until then |
 | the series is described by hand | not used | unknown, “not matched” |
-| an episode is added | read once more where it doesn't have the episode | one fewer at once |
+| an episode is added | read once more where it doesn't have the episode | one fewer at once; where the list doesn't have it, unknown, “numbers differ” |
 | an episode is removed | as before | one more |
 | the series moves to another library | goes with it | counted in that library |
 | the series is removed | removed with it | gone |
