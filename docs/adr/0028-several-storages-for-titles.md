@@ -95,9 +95,10 @@ Package 1 is approved; packages 2 and 3 are proposed.
 | | L.C26: retiring originals on named storages | `katalog-manager` | medium |
 | | K.C37: the console's view | `katalog-manager-ui` | small |
 | | L.C29: the format's tools read several storages; the documentation | `schemas`, `zaentrum` | medium |
+| | L.C30: giving up a storage that is lost | `katalog-manager`, `katalog-manager-ui` | small |
 | 3. Moving titles | L.C27 | `katalog-manager`, `katalog-manager-ui` | large |
 
-Package 1 needs no change of the operator: it mounts further volumes and names them to every service today. Within it, what is away (L.C23) and playback (L.C24) are released before a title can be put on a second storage.
+Package 1 needs one change of the operator, which mounts further volumes and names them to every service today: `katalog-manager` is updated by stopping the old instance before the new one starts, as neither knows of a deletion the other gave up on and a share still carries out. Within it, what is away (L.C23) and playback (L.C24) are released before a title can be put on a second storage.
 
 ## Consequences
 

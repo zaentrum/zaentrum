@@ -1073,7 +1073,8 @@ storage**.
 A title's tab details has **storage** under the form, beside its library, while
 there is more than one. A title that waits for its storage or for room says so
 as every title that waits does (section A title that waits): **waits for**
-“storage”, or “room”, which katalog-manager writes as `waits_for=room`.
+“storage”, which katalog-manager writes as `waits_for=storage-away`, or “room”,
+written as `waits_for=no-room`.
 
 ## Scans
 

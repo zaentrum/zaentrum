@@ -463,8 +463,8 @@ Nothing in this section is built
 title of the layout `v2` lies on the first volume. Approved are what a storage
 is, where a title is kept, the room, a storage that is away, and the commands
 (L.C20 to L.C24 and L.C28). Proposed are the field `originals` (L.C26), moving a
-title (L.C27), what is checked (L.C25), and the format's tools and the
-documentation (L.C29). It holds for `v2` alone: with `legacy` a file stays where
+title (L.C27), what is checked (L.C25), the format's tools and the
+documentation (L.C29), and giving up a storage that is lost (L.C30). It holds for `v2` alone: with `legacy` a file stays where
 it is found, on any volume a library has a folder on.
 
 A storage is a mounted volume that keeps titles. A storage is not a library: a
@@ -492,8 +492,9 @@ system. The first storage is the volume `media`; it also has `people/`.
    restart. The catalog first tries it: it makes the folders, writes a file in
    `.work/`, renames it into `movies/`, reads it back and removes it, and finds
    that `A` and `a` are two names. Then it writes the mark.
-3. **The mark** is the file `.storage.json` at the storage's top: the
-   platform's id, the storage's id and its name, written once. `media` gets its
+3. **The mark** is the file `.storage.json` at the storage's top: as `platform`
+   the platform's id, as `storage` the storage's id and as `name` the volume's
+   name, written once. `media` gets its
    mark when a second storage is made, after the catalog has met its titles'
    folders there.
 4. **A volume is refused** while it is not mounted, while a library has a folder
@@ -505,6 +506,8 @@ system. The first storage is the volume `media`; it also has `people/`.
 6. **With `v2`, a folder of a library lies inside the arrivals folder of a
    storage** (Folders, rule 6), and every storage's arrivals folder is part of
    the default folder: a scan goes through all of them.
+7. **With several storages the layout stays `v2`.** A change back to `legacy` is
+   not begun, and no migration of the library runs.
 
 ### Where a title is kept
 
@@ -530,6 +533,10 @@ into. From there on every step is a rename on that storage.
   from one storage to another.
 - **A link in an arrivals folder that leads to another storage** is passed over
   by a scan, with the reason `other-storage`.
+- **The original of a title that is kept on another storage**, where it is gone
+  or can't be asked after, is passed over with the reason `wrong-storage`, which
+  names the folder it belongs in. It may be the only one, so it is never called a
+  copy.
 - **An episode on another storage than its series** lies at the same path there,
   `series/<aa>/<seriesId>/episodes/<episodeId>/`; that series' folder holds
   nothing else. Removing the series removes both, and is refused while one of
@@ -555,13 +562,21 @@ A title is let in when
 
 - **Promised** is what the titles under way still need: from the place given
   until the package is whole. The promise for a place nobody hands a file over
-  to ends 6 hours after it was last renewed.
+  to ends 6 hours after it was last renewed. Renewing asks for the room again, as
+  the storage may be full since: then the promise ends, and the file waits. One
+  caller asking for a file of the same size for the same again has one promise,
+  not two.
 - **Asked twice:** when a place is asked for, and again before the catalog gives
   a worker its folders, as a file may have come by hand and an encode again asks
   for no place.
 - **What waits for room** waits where it is: a download with the addon, a file in
   its arrivals folder, a step of the pipeline. It costs no attempt, goes on by
-  itself, the oldest first, and says `no-room`.
+  itself, and says `no-room`.
+- **The oldest step goes first**, on each storage by itself: while it has no room,
+  no younger one gets any, however little that needs, and a step that asks for the
+  first time waits behind those that wait. Else a large title would never get its
+  room. A step that waits is pending with the details `waits_for=no-room`, and is
+  sent again 10 minutes after its worker asked last, at the earliest.
 - **When the storage for new titles is full**, `whenFull` decides: `wait`, or the
   storage named, asked by the same rule. A title that has a storage never goes to
   another for want of room.
@@ -608,10 +623,20 @@ These are the rules for every job that deletes or marks something:
    from one storage to another.
 4. **What it owes a storage that is away stays owed.** No place in a queue, no
    cursor and no date passes over it.
+5. **What was given up on is still open.** An access is waited for 10 seconds. A
+   share whose server is off carries it out all the same, once the server is back,
+   whatever was done there since. So a storage with a deletion, a move, a link, a
+   new folder or a write that was given up on is away until that has come back,
+   also when it answers before.
+6. **One instance changes files.** An instance knows of the changes it gave up on
+   itself, and of no other's. With more than one storage katalog-manager runs as
+   one instance, and an update stops the old one before the new one starts.
 
 | Job | Today | With a storage away |
 |---|---|---|
 | a scan, and what a watch reports | marks a title's file as gone, after asking the folders above it | walks the arrivals of the connected storages; marks nothing on the other, lists it as `folder-unavailable` |
+| replacing a title's file | refused while its folder can't be reached | refused with `STORAGE_AWAY`. Where the storage goes away in the middle, the title keeps its file, and the answer names the path the new file may lie at too: a scan lists it there as `replacing` and makes no title of it, a hand-over of it is refused, and the replacement asked for again takes it |
+| taking in a file that is handed over, attaching or removing a subtitle | fails | refused with `STORAGE_AWAY`; nothing is dropped |
 | removing a title, a version, an extra | refused while a folder with its files is missing or empty | refused with `STORAGE_AWAY` where one of its own files lies there; the titles of other storages can be removed |
 | retiring an original, by itself or by a list | keeps the original of a title it cannot be sure of | passes over the storage's titles, without an attempt |
 | the removal of a replaced version and a replaced original | after its time, where the folder holds something | waits; the time is not counted anew |
@@ -625,12 +650,16 @@ These are the rules for every job that deletes or marks something:
 | the check of titles against the rules | writes down that a record is not there | keeps what it found last |
 | an addon's clean-up of broken copies | the arrivals folder | that storage's is left alone |
 
-**Workers.** katalog-manager hands a worker no title on a storage that is away.
-With the folders it gives the storage's top and its id; the worker reads the mark
-itself before its first write, as its own mount may be another. A storage that
-goes away under a run: the worker waits 2 minutes, reports the step as waiting
-with `storage-away`, without an attempt, and takes the next title. It keeps no
-more than one blocked run for each storage.
+**Workers.** katalog-manager hands a worker no title on a storage that is away or
+has no room for the step: it answers 503 with `error` and `reason`, which is
+`storage-away` or `no-room`, and the step waits. With the folders it gives, as
+`library.storage`, the storage's `id`, `name`, `platform` and `root`; with one
+storage there is none. The worker reads the mark itself before its first write, as
+its own mount may be another. A storage that goes away under a run: the worker
+waits 2 minutes, reports the step as `pending` with the details
+`waits_for=storage-away`, without an attempt, and takes the next title. It keeps
+no more than one blocked run for each storage. A step reported as failed while its
+storage is away, or within an hour after it was, costs no attempt either.
 
 **Playback.** chino-stream asks the root a file lies under, and no other, and
 holds at most 16 reads that do not come back for each root; beyond that, and when
@@ -643,6 +672,22 @@ mounts it from starting, those of the other storage's work too. That is the
 cluster's rule. Until the server is back, the volume's entry is taken out of
 `spec.storage.libraryVolumes`; its titles stay in the catalog, on a storage that
 is away.
+
+### A storage that is lost
+
+Proposed, with L.C30. A storage whose disks are gone does not come back, and its
+titles wait for it: none of them can be played, replaced or removed. An admin gives
+it up:
+
+1. It has to be away. One that is connected is taken out as any other.
+2. The admin is told how many titles lose their files, and confirms it with the
+   storage's name.
+3. In one transaction its titles lose their files and their packages and get the
+   storage for new titles. They stay in the catalog as titles whose file is gone,
+   with what people watched and their lists. Nothing is deleted on any storage.
+4. A file handed over for such a title is its file anew.
+5. A volume that turns up later with the mark of a storage that was given up is not
+   taken up as the storage it was: its titles have moved on.
 
 ### Moving a title
 
@@ -1368,23 +1413,26 @@ then.
 
 ### Storages for titles
 
-Approved with L.C20 to L.C22, and not built; `moveTitle` (L.C27) and the field
-`originals` (L.C26) are proposed.
+Approved with L.C20 to L.C22, and not built; `moveTitle` (L.C27), `giveUpStorage`
+(L.C30) and the field `originals` (L.C26) are proposed.
 
 | Operation | Takes | Answers | Refuses with |
 |---|---|---|---|
 | `storages` | nothing | every storage: its fields, its state and since when, its size, what is free and what is promised, and how many movies, series and episodes lie on it. With one storage, that one, without fields | |
-| `addStorage` | `volume`; optional `leaveFree` | the storage, made and marked; it takes no new titles yet | `VOLUME_UNKNOWN`, `LAYOUT_LEGACY`, `STORAGE_IN_USE`, `STORAGE_MARKED`, `STORAGE_UNFIT`, `UNAVAILABLE` |
+| `addStorage` | `volume`; optional `leaveFree` | the storage, made and marked; it takes no new titles yet | `VOLUME_UNKNOWN`, `LAYOUT_LEGACY`, `STORAGE_IN_USE`, `STORAGE_MARKED`, `STORAGE_UNFIT`, `STORAGE_AWAY` where the first storage is away, `UNAVAILABLE` |
 | `updateStorage` | `name`, and any of `newTitles` (true), `leaveFree`, `whenFull`, and once L.C26 is built `originals` | the storage | `NOT_FOUND`, `STORAGE_AWAY`, `UNAVAILABLE` |
 | `removeStorage` | `name` | true | `NOT_FOUND`, `STORAGE_HOLDS_TITLES`, `STORAGE_AWAY`, `UNAVAILABLE` |
-| `takePlace` | what the file is: `kind`, or `itemId` for a file of a title the catalog holds; `use` (`new`, `replace`, `extra`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its id, its `storage`, and `folder`, where the file goes; or `waits`, with `no-room` or `storage-away` | `NOT_FOUND` |
+| `takePlace` | what the file is: `kind` (`MOVIE`, `SERIES`, `EPISODE`, `TRACK`), or `itemId` for a file of a title the catalog holds; `use` (`NEW`, `REPLACE`, `EXTRA`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its `id`, its `storage`, and `folder`, where the file goes; or `waits`, `NO_ROOM` or `STORAGE_AWAY`, and no folder. Without a promise it has no id. With one storage, the `folder` alone | `NOT_FOUND`, `BAD_INPUT` |
+| `giveUpStorage` | `name`, and `titles`, how many lose their files, as `storages` said it | how many titles lost their files, once L.C30 is built | `NOT_FOUND`, `STORAGE_CONNECTED`, `TITLES_CHANGED`, `UNAVAILABLE` |
 | `moveTitle` | `itemId`, `storage` | the move, once L.C27 is built | `NOT_FOUND`, `STORAGE_AWAY`, `STORAGE_FULL`, `CATALOG_BUSY` |
 | `Item.storage` | | the name of the title's storage; none with one storage | |
 
 `takePlace` is for admins and for the service accounts that may hand files
 over; the others are for admins alone. `POST /api/ingest`, `replaceSource` and
 `addExtra` take a path in the folder of its kind on any storage, and refuse one
-on another storage than the title's with `STORAGE_OTHER`.
+on another storage than the title's with `STORAGE_OTHER`. What changes or checks a
+title's files, `attachSubtitle`, `removeSubtitle` and `validateItem` too, answers
+`STORAGE_AWAY` while its storage is away.
 
 ### Scans
 
@@ -1562,13 +1610,14 @@ other choice last.
 | L.C20 | Storages for titles | Server | with `v2` every title's folder, the arrivals and the work folder are worked out from one root; a further volume can hold a library's folder with `legacy` alone; what is away is judged by whether a folder holds anything | section Storages, What a storage is: a mounted volume can be made a storage, with a mark, folders and an arrivals folder of its own; a title has its storage, empty for the first; one function gives a title's folders from it, and nothing else works one out; `storages`, `addStorage`, `updateStorage`, `removeStorage` and `Item.storage`. The migration adds, and rewrites no path. A test holds an installation with one storage to what it does today, file for file (ADR-0028) | approved |
 | L.C21 | Where a new title is kept | Server, Docs | an addon and a person put a file into the one arrivals folder | Recommended: section Where a title is kept: `takePlace` names the folder; a new film, a new series and every new episode go to the storage for new titles, what belongs to a title to the title's own; an episode's folder may lie on another storage than its series'. Hand-overs and scans take files from every storage's arrivals. `docs/extending/ingest.md` says how an addon asks. The other choice is that an episode always follows its series, so that a running series goes on filling its storage | approved |
 | L.C22 | Room before a job starts | Server | nothing in the catalog or its workers compares what a title will need with what is free before it starts; the packager waits once a volume has run full under it | Recommended: section Room: each storage leaves some of it free; a place, a new title's first step and an encode again are given only where the room is there with what is promised counted; else they wait with `no-room`, and no attempt is counted; `whenFull` is `wait` until an admin names another storage. The other choice is that new titles go to the next storage by default | approved |
-| L.C23 | A storage that is away | Server | a mount that is empty or missing is told by its folder; one that hangs can hold what asks it; a deletion asks after the files of the whole catalog; the workers' clean-ups know one work folder | section A storage that is away: one place asks each storage; every row of its table holds, each with a test in which a storage is missing, empty, another one's, or does not answer; in katalog-manager, the analyzer, the transcoder and the packager. Released before a second storage can be made | approved |
+| L.C23 | A storage that is away | Server, Operator | a mount that is empty or missing is told by its folder; one that hangs can hold what asks it; a deletion asks after the files of the whole catalog; the workers' clean-ups know one work folder | section A storage that is away: one place asks each storage; every row of its table holds, each with a test in which a storage is missing, empty, another one's, or does not answer; in katalog-manager, the analyzer, the transcoder and the packager; the operator updates katalog-manager by stopping the old instance before the new one starts. Released before a second storage can be made | approved |
 | L.C24 | Playback with a storage away | Server | chino-stream answers 502 for a read that fails and has no limit for one that hangs; the live worker does not start while one of its roots is missing | section A storage that is away, Playback: a limit on the reads that hang for each root, 503 with `storage-away`; the live worker starts with the roots that are there and looks for the others. Released before a second storage can be made | approved |
 | L.C25 | Further volumes measured and checked | Operator, Portal, Server | the hourly measuring knows the claims of the media, the databases, the backups and the event broker, and no further volume; a claim that one machine attaches is mounted like any other, and pods on other machines then do not start | section What is checked: the operator measures each volume of `spec.storage.libraryVolumes` into `status.storage.volumes[]`, by its name; the storage page and the alert A volume is almost full have each of them; the condition `LibraryVolumes` leaves out, with the reason `NotShared`, a claim that is `ReadWriteOnce` alone where the cluster has more than one machine for these workloads, and names a mounted claim that keeps a pod from starting; katalog-manager declares the three checks | proposed |
 | L.C26 | Retiring originals on named storages | Server | `library.originals` holds for every title; the retire job knows the folders of one root | Recommended: section What a storage keeps: the field `originals` of a storage, `keep` for a further one until an admin says `as-set`; the job, the list, the replaced originals and the trash work on each storage by itself. Until this is built no original on a further storage is retired. The other choice is one setting for all, by which a small storage has its room back only if every storage's originals go | proposed |
 | L.C27 | A title moved to another storage | Server, Catalog console, CLI | none | section Moving a title: `moveTitle`, a button beside the storage on the title's tab details, and `zae catalog storages move <id> <storage>`; tests hold a move broken off at each step, and a title that plays through one | proposed |
 | L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | approved |
 | L.C29 | The format and the documentation with several storages | Docs, Server | the record's documentation and the tools that check and rebuild a library take one root, and an episode's folder for a part of its series' | `docs/library/record.md` and `docs/self-hosting.md` describe the mark, several roots, and a series' folder that holds episodes only; the tools of the schemas repository take several roots; `docs/operator.md` says what a claim has to offer, how a storage is replaced, and what to do while its server does not answer | proposed |
+| L.C30 | A storage that is lost for good | Server, Catalog console, CLI | a title on a storage that is away can't be removed, not from the catalog alone either; a storage is taken out only when no title lies on it | Recommended: section A storage that is lost: `giveUpStorage`, `zae catalog storages give-up <name>` and a button on the view storages while it is away; its titles stay in the catalog as titles whose file is gone, with what people watched, and a new file is theirs anew. The other choice is that they are removed from the catalog, and with them what people watched of them | proposed |
 
 ## States
 
@@ -1688,6 +1737,8 @@ inside one is filled in.
 | passed over | `picture-unreadable` | “The picture is not a JPEG or a PNG of 25 MiB or less.” |
 | passed over | `folder-unavailable` | “The folder can't be reached. Nothing in it was marked as gone.” |
 | passed over | `other-storage` | “The link leads to another storage.” |
+| passed over | `wrong-storage` | “This title is kept on the storage “fast”. Put the file into its folder “{folder}”.” · “The storage “fast” is away. Nothing was changed.” |
+| passed over | `replacing` | “This file waits to replace the file of a title.” |
 
 ### Why a library is not watched
 
@@ -1741,7 +1792,7 @@ inside one is filled in.
 | `STORAGE_MARKED` | “The volume is a storage of another platform.” |
 | `STORAGE_UNFIT` | “The volume can't be a storage: it can't be written to.” · “The volume can't be a storage: a file can't be renamed on it.” · “The volume can't be a storage: it doesn't tell capitals from small letters.” |
 | `STORAGE_HOLDS_TITLES` | “12 titles lie on this storage.” · “1 title lies on this storage.” |
-| `STORAGE_AWAY` | “The storage “fast” is away. Nothing was changed.” |
+| `STORAGE_AWAY` | “The storage “fast” is away. Nothing was changed.” · “The storage “fast” is away. The title keeps its file. The new file may lie at “{path}” too.” · “The storage of this title is away.” |
 | `STORAGE_FULL` | “The storage “fast” has no room for this title.” |
 | `STORAGE_OTHER` | “This title is kept on the storage “fast”. Put the file into its folder “{folder}”.” |
 | `COLLECTION_NAME` | “Give the collection a name of 1 to 120 characters.” |

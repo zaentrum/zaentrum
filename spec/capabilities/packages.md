@@ -233,7 +233,7 @@ flowchart LR
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 38 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 6 | 0 | 0 |
-| 39 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 4 | 4 | 0 | 0 | 0 |
+| 39 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
 | 40 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 41 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 42 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
@@ -1009,7 +1009,7 @@ A second storage takes the new titles, the old ones stay and play, room is count
 | [L.C20](../catalog/library.md#changes) | Storages for titles | Server | approved |
 | [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
 | [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | approved |
-| [L.C23](../catalog/library.md#changes) | A storage that is away | Server | approved |
+| [L.C23](../catalog/library.md#changes) | A storage that is away | Server, Operator | approved |
 | [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | approved |
 | [L.C28](../catalog/library.md#changes) | Storages from the CLI | CLI, Server | approved |
 
@@ -1023,6 +1023,7 @@ Proposed: further volumes measured and checked, originals retired on named stora
 | [L.C25](../catalog/library.md#changes) | Further volumes measured and checked | Operator, Portal, Server | proposed |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C29](../catalog/library.md#changes) | The format and the documentation with several storages | Docs, Server | proposed |
+| [L.C30](../catalog/library.md#changes) | A storage that is lost for good | Server, Catalog console, CLI | proposed |
 
 ## Titles moved between storages
 

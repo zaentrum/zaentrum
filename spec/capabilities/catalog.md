@@ -138,7 +138,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `retire-originals` | K.C13, S.C3 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
-| `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, K.C37 | build | — | — |
+| `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, L.C30, K.C37 | build | — | — |
 | `move-title-storage` | L.C27 | build | — | — |
 | `verify-versions` | K.C12, K.C13, S.C3 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |
