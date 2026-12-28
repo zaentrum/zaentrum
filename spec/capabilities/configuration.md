@@ -31,7 +31,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | catalog | 46 | 0 | 46 | 0 | 0 | 3 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 11 | 0 | 0 | 11 | 0 | 0 |
-| code | 131 | 0 | 0 | 0 | 131 | 9 |
+| code | 132 | 0 | 0 | 0 | 132 | 9 |
 <!-- end: summary -->
 
 ## The proposals
@@ -43,7 +43,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
-| constant | 33 |
+| constant | 34 |
 <!-- end: proposals -->
 
 ## Choices: chino
@@ -431,6 +431,7 @@ apps fix the same thing, the default names each app's value.
 | How long zae waits for an addon's plan, and with --wait for it to be ready `addon-wait-timeout`, for `install-addon-chart`, `upgrade-addon` | zae 5 min (duration) | keep |
 | How long zae waits for a rollout or a verification `platform-wait-timeout`, for `update-platform`, `pin-version`, `scale-part`, `restart-part`, `verify-platform` | zae 10 min (duration) | keep |
 | How long a support bundle may take `bundle-timeout`, for `download-support-bundle` | zae waits 2 min; portal-api assembles in at most 60 s (duration) | keep |
+| How often a series' list of episodes is read again `episode-list-refresh`, for `find-missing-episodes` | a running series daily; an ended one every 30 days (durations) | constant |
 | The bit rate of the stereo audio the live worker encodes, where a request names none `live-audio-bitrate`, for `encode-while-playing` | 160 kbit/s (a bit rate) | — |
 | How many files of a package a verification reads at once `verify-reads`, for `verify-versions`, `retire-originals` | 4 (a number) | constant |
 | How long a version that did not verify waits before it is verified again `verify-retry`, for `verify-versions` | 6 h, doubled each time, 7 d at most (durations) | — |
@@ -542,6 +543,7 @@ apps fix the same thing, the default names each app's value.
 - `discovery-cache-age`: an addon added or removed clears it
 - `addon-wait-timeout`: --timeout changes it for one command
 - `platform-wait-timeout`: --timeout changes it for one command
+- `episode-list-refresh`: Comes with K.C40; where the change lists are off, a list is read only as its series is
 - `live-audio-bitrate`: The package's own stereo is AAC at 192 kbit/s
 - `verify-reads`: On a network share the wait for each file, not its bytes, is the cost
 - `extra-step-timeouts`: Not among the steps' KATALOG_STEP_TIMEOUTS

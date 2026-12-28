@@ -8,9 +8,10 @@ It is for the goal [Keep the library](../goals/README.md#keep-the-library).
 Each page has the form of the [chino chapters](../chino/README.md): first what
 is built today, from the code, then the target, then every difference between
 the two as a numbered change. Only a change the owner has approved is built,
-one change at a time; anything no change names stays as it is built. These
-pages draw no figures yet: a screen is described by the design system's page
-layouts and components, and by its exact words.
+one change at a time; anything no change names stays as it is built. A screen
+is described by the design system's page layouts and components, and by its
+exact words; the figures these pages have so far are those of the missing
+episodes in the console's page.
 
 The catalog console's screens follow the
 [nalet design system](https://nalet.github.io/design-system/), and this part

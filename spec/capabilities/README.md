@@ -151,25 +151,25 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 23 |
 | [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 17 |
-| [the catalog and the pipeline](./catalog.md) | 59 | 41 | 10 | 8 | 38 | 13 |
+| [the catalog and the pipeline](./catalog.md) | 60 | 42 | 10 | 8 | 39 | 13 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 331 | 264 | 35 | 32 | 271 | 61 |
+| all | 332 | 265 | 35 | 32 | 272 | 61 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 89 | 19 | 36 | 186 | 1 |
-| Phone | 78 | 42 | 37 | 173 | 1 |
-| Android TV | 84 | 24 | 34 | 188 | 1 |
-| Samsung TV | 53 | 26 | 62 | 189 | 1 |
-| Portal | 53 | 16 | 29 | 233 | 0 |
-| Catalog console | 16 | 14 | 27 | 274 | 0 |
-| CLI | 56 | 12 | 42 | 221 | 0 |
-| Resource | 34 | 5 | 8 | 284 | 0 |
+| Web | 89 | 19 | 36 | 187 | 1 |
+| Phone | 78 | 42 | 37 | 174 | 1 |
+| Android TV | 84 | 24 | 34 | 189 | 1 |
+| Samsung TV | 53 | 26 | 62 | 190 | 1 |
+| Portal | 53 | 16 | 29 | 234 | 0 |
+| Catalog console | 16 | 14 | 28 | 274 | 0 |
+| CLI | 56 | 12 | 43 | 221 | 0 |
+| Resource | 34 | 5 | 8 | 285 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 592 | 543 | 49 | 28 | 400 | 160 | 0 |
+| 595 | 546 | 49 | 28 | 403 | 160 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 31 | 18 | 1 | 1 |
 
-Nothing serves 61 of the 331 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 61 of the 332 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

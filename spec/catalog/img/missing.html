@@ -1,0 +1,175 @@
+<!doctype html>
+<!--
+  The missing episodes: the target figures of spec/catalog/console.md (changes
+  K.C41). Each <figure class="shot" id="…"> becomes spec/catalog/img/<id>.png:
+    node scripts/render-mockups.mjs catalog [id …]
+  The design system is the package's own styles (ds/), the console's own rules
+  are console.css, and console.js writes the markup from the data below. The
+  titles, the dates and the numbers are made up.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>catalog · missing episodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds/nalet-0.11.8.css">
+<link rel="stylesheet" href="console.css">
+<link rel="stylesheet" href="frame.css">
+<script src="icons.js"></script>
+<script src="console.js"></script>
+</head>
+<body>
+
+<!-- the view series, with the column and the filter missing -->
+<figure class="shot" id="series-missing-computer"><div class="computer"></div></figure>
+
+<!-- the view series as posters, on a phone -->
+<figure class="shot" id="series-missing-posters-phone"><div class="phone"></div></figure>
+
+<!-- a series' page, the whole of it -->
+<figure class="shot" id="series-page-missing-computer"><div class="computer tall"></div></figure>
+
+<!-- the same on a phone; and a series whose number isn't known -->
+<figure class="shot" id="series-page-missing-phones"><div class="phone tall"></div><div class="phone tall"></div></figure>
+
+<!-- the view missing -->
+<figure class="shot" id="missing-computer"><div class="computer"></div></figure>
+
+<script>
+const d = window.draw;
+const frames = (id) => [...document.querySelectorAll(`#${id} > div`)];
+
+// ---- the series of the library ----
+// title, year, seasons, episodes, missing, ready, files gone, size, match, status, added, how long ago
+const SERIES = [
+  ['Pellam Bay', 2019, 2, 12, 12, 12, 0, '61.8 GB', 'matched', 'done', '21 Dec 2026', '7d ago'],
+  ['Halvord', 2021, 3, 30, 0, 30, 0, '118.2 GB', 'matched', 'done', '14 Dec 2026', '2w ago'],
+  ['The Ressel Line', 2017, 1, 10, 3, 9, 1, '44.1 GB', 'matched', 'files gone', '30 Nov 2026', '4w ago'],
+  ['Galdmere', 2023, 2, 16, 2, 14, 0, '72.5 GB', 'matched', 'running', '8 Nov 2026', '7w ago'],
+  ['Ostrow Harbour', 2015, 5, 44, 14, 44, 0, '96.4 GB', 'matched', 'done', '19 Oct 2026', '2mo ago'],
+  ['Quillfeather', 2012, 2, 20, '—', 20, 0, '38.9 GB', 'not matched', 'done', '2 Sep 2026', '4mo ago'],
+  ['Marrow Creek', 2020, 1, 26, 0, 26, 0, '57.3 GB', 'matched', 'done', '15 Jul 2026', '5mo ago'],
+  ['Tin Orchard', 2022, 1, 6, '—', 6, 0, '19.7 GB', 'matched', 'done', '6 May 2026', '8mo ago'],
+];
+const FACETS = [['genre', 'all'], ['year', 'any'], ['library', 'all'], ['match', 'all'], ['missing', 'all'], ['file', 'all']];
+
+{
+  const [frame] = frames('series-missing-computer');
+  const columns = [['title', false, true], ['year', true, true], ['seasons', true, true], ['episodes', true, true], ['missing', true, true],
+    ['ready', true, true], ['files gone', true, true, true], ['size', true, true], ['match'], ['status'], ['added', false, 'desc']];
+  const rows = SERIES.map(([title, year, seasons, episodes, missing, ready, gone, size, match, status, added, ago]) =>
+    [d.poster(title), year, d.num(seasons), d.num(episodes), d.num(missing), d.num(ready), d.num(gone), d.num(size),
+      `<span class="kat__nowrap">${match}</span>`, d.status(status), d.date(added, ago)]);
+  d.shell(frame, 'series', d.view(d.heading('series') + d.filterbar(false, 'search series', FACETS, '8') +
+    d.toolbar(false, 'table') + `<div class="kat__wholewords">${d.table(columns, rows)}</div>`));
+}
+
+{
+  const [frame] = frames('series-missing-posters-phone');
+  // a status that is to be seen to is the poster's mark; else the missing
+  const cards = SERIES.map(([title, year, , , missing, , , , , status]) =>
+    ({ title, year, mark: status !== 'done' ? status : missing > 0 ? `missing ${missing}` : null }));
+  d.shell(frame, 'series', d.view(d.heading('series') + d.filterbar(true, 'search series', [], '8') +
+    d.toolbar(true, 'posters', 'added') + d.posters(cards)));
+}
+
+// ---- one series ----
+const pellam = {
+  title: 'Pellam Bay', year: 2019, state: 'done',
+  pairs: [['seasons', 2], ['episodes', 12], ['missing', 12], ['ready', 12], ['files gone', 0], ['size', '61.8 GB'],
+    ['genres', 'Drama, Mystery'], ['age', 12], ['episode list', '27 Dec 2026']],
+};
+const counts = (episodes, ready, gone = 0) => [['episodes', episodes], ['ready', ready], ['failed', 0], ['files gone', gone]];
+const here = (n, title, min) => ({ n, title, min });
+const lacks = (n, title, day) => ({ n, title, day, absent: 'missing' });
+const later = (n, title, day) => ({ n, title, day, absent: 'not aired' });
+
+const season1 = [
+  here(1, 'Low Water', 52), here(2, 'The Harbour Book', 49), here(3, 'Salt Ledger', 51), lacks(4, 'The Weir', '24 Feb 2019'),
+  here(5, 'Night Ferry', 48), here(6, 'The Second Bell', 50), lacks(7, 'Grey Morning', '17 Mar 2019'), here(8, 'Breakwater', 47),
+  here(9, 'What the Gulls Saw', 53), here(10, 'Spring Tide', 58),
+];
+const season3 = [
+  here(1, 'Return Crossing', 55), here(2, 'The Pilot’s House', 50), lacks(3, 'The Chart Room', '6 Dec 2026'),
+  here(4, 'Fog Signal', 49), here(5, 'Under the Pier', 51), lacks(6, 'The Sluice Gate', '27 Dec 2026'),
+  later(7, 'Slack Water', '3 Jan 2027'), later(8, 'The Last Boat', ''),
+];
+const TABS = [['overview'], ['steps', 0], ['assets', 0], ['segments', 0], ['chapters', 0], ['trailers', 0], ['cast', 4], ['diagnostics']];
+const OVERVIEW = [['description', 'A made-up series.'], ['runtime', '—'], ['steps done', '3 of 5'], ['tags', '—'], ['external ids', '—']];
+
+{
+  const [frame] = frames('series-page-missing-computer');
+  d.shell(frame, 'series', d.head(pellam) + d.seasons([
+    { name: 'season 1', pairs: counts('8 of 10', 8), episodes: season1 },
+    { name: 'season 2', pairs: [['episodes', '0 of 8']] },
+    { name: 'season 3', pairs: counts('4 of 6', 4), episodes: season3 },
+  ]) + d.tabs(TABS, OVERVIEW), { heading: false });
+}
+
+{
+  const [gap, unknown] = frames('series-page-missing-phones');
+  d.shell(gap, 'series', d.head(pellam) + d.seasons([
+    { name: 'season 1', pairs: counts('8 of 10', 8) },
+    { name: 'season 2', pairs: [['episodes', '0 of 8']] },
+    { name: 'season 3', pairs: counts('4 of 6', 4), episodes: season3 },
+  ]), { heading: false });
+  // the list doesn't have the sixth episode the library has: nothing is counted
+  d.shell(unknown, 'series', d.head({
+    title: 'Tin Orchard', year: 2022, state: 'done',
+    pairs: [['seasons', 1], ['episodes', 6], ['missing', '—'], ['ready', 6], ['files gone', 0], ['size', '19.7 GB'],
+      ['genres', 'Drama'], ['age', 12], ['episode list', 'numbers differ']],
+  }) + d.seasons([{
+    name: 'season 1', pairs: counts(6, 6), episodes: [
+      here(1, 'Grafting', 44), here(2, 'The Frost Line', 43), here(3, 'Windfall', 45), here(4, 'Cider House', 42),
+      here(5, 'Canker', 46), { ...here(6, 'Harvest Home', 61), badge: 'not listed' },
+    ],
+  }]), { heading: false });
+}
+
+// ---- the view missing ----
+{
+  const [frame] = frames('missing-computer');
+  const ROWS = [
+    ['Pellam Bay', 'S03E06', 'The Sluice Gate', '27 Dec 2026', '1d ago'],
+    ['Ostrow Harbour', 'S05E12', 'Lantern Tide', '20 Dec 2026', '1w ago'],
+    ['Galdmere', 'S02E10', 'Thaw', '14 Dec 2026', '2w ago'],
+    ['Ostrow Harbour', 'S05E11', 'Cold Store', '13 Dec 2026', '2w ago'],
+    ['Galdmere', 'S02E09', 'The Long Road Down', '7 Dec 2026', '3w ago'],
+    ['Pellam Bay', 'S03E03', 'The Chart Room', '6 Dec 2026', '3w ago'],
+    ['Ostrow Harbour', 'S05E10', 'Dry Dock', '6 Dec 2026', '3w ago'],
+    ['Pellam Bay', 'S02E08', 'Ebb', '20 Jun 2021', '5y ago'],
+    ['Pellam Bay', 'S02E07', 'The Lock Keeper', '13 Jun 2021', '5y ago'],
+    ['Pellam Bay', 'S02E06', 'Driftwood', '6 Jun 2021', '5y ago'],
+    ['Pellam Bay', 'S02E05', 'Lamps Out', '30 May 2021', '5y ago'],
+    ['Pellam Bay', 'S02E04', 'The Customs Seal', '23 May 2021', '5y ago'],
+    ['Pellam Bay', 'S02E03', 'Ledger of Tides', '16 May 2021', '5y ago'],
+    ['Pellam Bay', 'S02E02', 'The Spare Key', '9 May 2021', '5y ago'],
+    ['Pellam Bay', 'S02E01', 'After the Flood', '2 May 2021', '5y ago'],
+    ['Pellam Bay', 'S01E07', 'Grey Morning', '17 Mar 2019', '7y ago'],
+    ['Pellam Bay', 'S01E04', 'The Weir', '24 Feb 2019', '7y ago'],
+    ['Ostrow Harbour', 'S04E09', 'Ballast', '2 Dec 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E08', 'The Night Shift', '25 Nov 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E07', 'Short Weight', '18 Nov 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E06', 'Red Buoy', '11 Nov 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E05', 'The Tally', '4 Nov 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E04', 'Undertow', '28 Oct 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E03', 'Bonded Goods', '21 Oct 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E02', 'The Second Manifest', '14 Oct 2018', '8y ago'],
+    ['Ostrow Harbour', 'S04E01', 'Back Ashore', '7 Oct 2018', '8y ago'],
+    ['The Ressel Line', 'S01E12', 'End of the Line', '21 Nov 2017', '9y ago'],
+    ['The Ressel Line', 'S01E11', 'The Signal Box', '14 Nov 2017', '9y ago'],
+    ['The Ressel Line', 'S01E04', 'Points', '26 Sep 2017', '9y ago'],
+    ['Ostrow Harbour', 'S01E08', 'Low Season', '22 Mar 2015', '11y ago'],
+    ['Ostrow Harbour', 'S01E07', 'Harbour Dues', '15 Mar 2015', '11y ago'],
+  ];
+  const rows = ROWS.map(([series, place, title, day, ago]) =>
+    [`<a class="kat__break" href="#">${series}</a>`, `<span class="kat__nowrap">${place}</span>`, `<span class="kat__break">${title}</span>`, d.date(day, ago)]);
+  const unknown = '<div><span class="nc-text nc-text--dim">series unknown</span> <a class="nc-link" href="#">2</a></div>';
+  d.shell(frame, 'missing', d.view(d.heading('missing') + d.filterbar(false, 'search missing episodes', [['library', 'all']], '31') +
+    unknown + d.toolbar(false) + d.table([['series', false, true], ['episode'], ['title'], ['aired', false, 'desc']], rows)));
+}
+</script>
+</body>
+</html>

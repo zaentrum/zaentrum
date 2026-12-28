@@ -1,0 +1,32 @@
+/* What the drawings of the catalog console need beside the design system (ds/)
+   and the console's own rules (console.css): the figure, the two frames, and
+   the parts the chapter's changes add. */
+body { margin: 0; padding: 24px; background: #05070C; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+figure { margin: 0; }
+.shot { background: #05070C; padding: 28px; display: inline-flex; align-items: flex-start; gap: 28px; }
+
+/* a frame is a window of one size; .tall shows the whole of a page that scrolls */
+.computer, .phone { position: relative; flex: none; overflow: hidden; border: 1px solid var(--border); background: var(--bg); }
+.computer { width: 1280px; height: 800px; }
+.phone { width: 360px; height: 780px; }
+.computer .sh, .phone .sh { height: 100%; }
+.tall { height: auto; }
+.tall .sh { height: auto; overflow: visible; }
+.tall .nc-applayout, .tall .nc-applayout__content { height: auto; overflow: visible; }
+
+/* what the console's rules give a narrow window, which a frame inside a wide
+   page does not get from them */
+.phone .kat { padding: var(--s-4) var(--s-3) var(--s-6); }
+.phone .kat__tools { align-items: flex-start; column-gap: var(--s-2); padding-inline: var(--s-2); }
+.phone .kat__tools .nc-toolbar { flex-basis: 11rem; }
+
+/* ── new: the series table with its twelfth column ──────────────────── */
+/* a title breaks between words, never inside one */
+.kat__wholewords .kat__break { overflow-wrap: break-word; }
+
+/* ── new: an episode the library doesn't have ───────────────────────── */
+/* a row like any other, with nothing to open: no link and no hover, its title
+   dim, and the frame of its picture drawn as an empty outline */
+.kat__episode.kat__episode--absent:hover { background: none; }
+.kat__episode--absent .kat__episode-title { color: var(--fg-dim); }
+.kat__episode--absent .kat__episode-picture { background: none; border: 1px dashed var(--border-2); }

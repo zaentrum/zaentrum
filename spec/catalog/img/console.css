@@ -1,0 +1,426 @@
+/* The catalog console's own rules that these figures use, as katalog-manager-ui has them
+   (src/katalog/katalog.css, src/shell.css). The design system's are in ds/. */
+
+.kat {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100rem;
+  padding: var(--s-5) var(--s-5) var(--s-7);
+}
+@media (max-width: 45rem) {
+  .kat {
+      padding: var(--s-4) var(--s-3) var(--s-6);
+  }
+}
+.kat__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.kat__titlewithposter {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.kat__head + .kat__body {
+  margin-top: var(--s-5);
+}
+.kat__tabs {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.kat__tabs .nc-tabs__list {
+  min-width: max-content;
+}
+.kat__poster {
+  width: 2rem;
+  height: 3rem;
+  flex: none;
+  object-fit: cover;
+  background: var(--surface);
+  display: block;
+}
+.kat__muted {
+  color: var(--fg-dim);
+}
+.kat__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.kat__obj-head {
+  display: flex;
+  gap: var(--s-5);
+  margin-bottom: var(--s-5);
+}
+.kat__obj-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.kat__obj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 var(--s-1);
+}
+.kat__facet {
+  margin-top: var(--s-4);
+}
+.kat__facts-row .nc-facts__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+}
+.kat__facts-row .nc-facts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+.kat__facts-row .nc-facts__name {
+  flex: none;
+}
+.kat__tablabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  white-space: nowrap;
+}
+.kat__tabcount {
+  color: var(--fg-dim);
+  font-variant-numeric: tabular-nums;
+}
+.kat__nowrap {
+  contain-intrinsic-inline-size: 15rem;
+}
+.kat__nowrap .nc-facts__list {
+  grid-template-columns: max-content max-content;
+}
+.kat__nowrap .nc-facts__name,
+.kat__nowrap .nc-facts__value {
+  white-space: nowrap;
+}
+.kat__num,
+.kat__nowrap {
+  white-space: nowrap;
+}
+.kat__break {
+  overflow-wrap: anywhere;
+}
+.kat__num {
+  font-variant-numeric: tabular-nums;
+}
+.kat__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  font-variant-numeric: tabular-nums;
+}
+.kat__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.kat__tools .nc-toolbar {
+  
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.kat__tools .nc-toolbar__actions:empty {
+  display: none;
+}
+.kat__sort {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  min-width: 0;
+}
+.kat__sort .nc-select {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.kat__sort .nc-select__control {
+  field-sizing: content;
+}
+@media (max-width: 36rem) {
+  .kat__tools {
+      
+      align-items: flex-start;
+      column-gap: var(--s-2);
+      padding-inline: var(--s-2);
+  }
+  .kat__tools .nc-toolbar {
+      flex-basis: 11rem;
+  }
+}
+.nc-btn.kat__switch--on,
+.nc-btn.kat__switch--on:hover:not(:disabled) {
+  border-color: var(--cloud-blue);
+  color: var(--cloud-blue);
+}
+.kat__download {
+  margin-left: auto;
+}
+.kat__listbox {
+  container-type: inline-size;
+}
+.kat__posters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (max-width: 62rem) {
+  .kat__posters {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@container (max-width: 50rem) {
+  .kat__posters {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width: 36rem) {
+  .kat__posters {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-4) var(--s-3);
+  }
+}
+@container (max-width: 16rem) {
+  .kat__posters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kat__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  color: var(--fg);
+  text-decoration: none;
+}
+.kat__card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.kat__card-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  background: var(--surface);
+}
+.kat__card-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kat__card-mark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  max-width: 100%;
+  background: var(--bg);
+}
+.kat__card-mark > * {
+  white-space: normal;
+  min-width: 0;
+  height: auto;
+  line-height: 1.3;
+  padding-block: var(--s-1);
+}
+.kat__card-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.kat__card:hover .kat__card-title {
+  text-decoration: underline;
+}
+.kat__card-year {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+.kat__seasons-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+.kat__seasons {
+  border-top: 1px solid var(--border);
+  container-type: inline-size;
+}
+.kat__season {
+  border-bottom: 1px solid var(--border);
+}
+.kat__season-head {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.kat__season-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  width: 100%;
+  padding: var(--s-3);
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-family: var(--ff-mono);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+.kat__season-button:hover {
+  background: var(--surface);
+}
+.kat__season-button:focus-visible,
+.kat__episode:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.kat__season-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 6.5rem;
+  font-weight: 600;
+}
+.kat__season-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+  min-width: 0;
+}
+.kat__season-fact {
+  white-space: nowrap;
+}
+.kat__episodes {
+  margin: 0;
+  padding: 0 0 var(--s-2);
+  list-style: none;
+}
+.kat__episodes > li {
+  border-top: 1px solid var(--border);
+}
+.kat__episode {
+  display: grid;
+  grid-template-columns: 2.5rem 7rem minmax(0, 1fr) auto 8rem;
+  grid-template-areas: 'number picture title length status';
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  color: var(--fg);
+  text-decoration: none;
+}
+.kat__episode:hover {
+  background: var(--surface);
+}
+.kat__episode-number {
+  grid-area: number;
+  text-align: right;
+  font-family: var(--ff-mono);
+  color: var(--fg-dim);
+  font-variant-numeric: tabular-nums;
+}
+.kat__episode-picture {
+  grid-area: picture;
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+}
+.kat__episode-picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kat__episode-title {
+  grid-area: title;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.kat__episode-length {
+  grid-area: length;
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.kat__episode-status {
+  grid-area: status;
+  justify-self: start;
+}
+@container (max-width: 36rem) {
+  .kat__episode {
+      grid-template-columns: 1.5rem 6rem minmax(0, 1fr);
+      grid-template-areas:
+        'number picture title'
+        'number picture length'
+        'number picture status';
+      padding-inline: var(--s-1);
+      row-gap: 0;
+  }
+  .kat__season-button {
+      padding-inline: var(--s-1);
+  }
+  .kat__season-facts {
+      column-gap: var(--s-3);
+  }
+}
+@container (max-width: 18rem) {
+  .kat__episode {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      grid-template-areas:
+        'number picture'
+        'number title'
+        'number length'
+        'number status';
+  }
+}
+.kat__series-own {
+  margin: var(--s-6) 0 var(--s-2);
+}
+.sh {
+  
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+}
+.sh__top {
+  flex: none;
+}
