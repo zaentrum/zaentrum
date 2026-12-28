@@ -737,10 +737,13 @@ it, never the path inside a service's container.
   folders write it. With one storage it is `media`. A storage that is away is
   still named: the name is read off the path, and no disk is asked for it.
 - **path** is the path within the storage, without a leading slash:
-  `movies/a3/film/original.mkv`. On a narrow screen it breaks over several
-  lines; it is never cut.
+  `movies/3f/3f0c…/versions/91ab…/original.mkv`, as
+  [What files and folders are called](../../docs/library/record.md#what-files-and-folders-are-called)
+  lays the library out. On a narrow screen it breaks over several lines; it is
+  never cut.
 - **Where one text has to do for both**, a list, a sentence or a fact, the two
-  are written as a library's folder is: `media:/movies/a3/film/original.mkv`.
+  are written as a library's folder is:
+  `media:/movies/3f/3f0c…/versions/91ab…/original.mkv`.
 - **A path that lies on no storage** is shown whole, as the catalog has it, with
   “—” for the storage. It is a fault, and is meant to be seen.
 
@@ -749,7 +752,7 @@ The kind of a title's file is one of these words:
 | Kind | Is |
 |---|---|
 | original | the file the title was given, as the title has it now |
-| package | the title's package |
+| package | the title's package, a folder without a file name of its own |
 | trailer | a trailer's file |
 | deleted original | what the catalog keeps of an original that is deleted: its path is that of its record in the library, not of a video file |
 
