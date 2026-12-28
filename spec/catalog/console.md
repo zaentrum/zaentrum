@@ -755,6 +755,7 @@ The kind of a title's file is one of these words:
 | package | the title's package, a folder without a file name of its own |
 | trailer | a trailer's file |
 | deleted original | what the catalog keeps of an original that is deleted: its path is that of its record in the library, not of a video file |
+| other | a file of a kind the console does not know |
 
 A title has an **original** and a **deleted original** at once where it was
 given a new file after its old one was deleted.
@@ -762,6 +763,12 @@ given a new file after its old one was deleted.
 The table files on disk, the question before a title is removed, the fact
 **source path** on the tab diagnostics, with **source storage** before it, and
 the view leftovers, with a column **storage** before **folder**, name files so.
+The check of a title (`zae catalog check`) says them as **source storage** and
+**source path**, **package storage** and **package path**.
+
+The paths of `zae catalog scans files` and of its CSV stay relative to the
+library's folder ([How a file is named](./library.md#how-a-file-is-named) in
+the library, what stays as it is).
 
 ### subtitles
 
@@ -2223,7 +2230,7 @@ built keeps its words.
 | artwork, the toasts and banners | “Poster changed” · “Backdrop changed” · “Poster uploaded” · “Backdrop uploaded” · “Couldn't change the picture.” · “Couldn't ask TMDB for pictures.” · “This file is not a JPEG or PNG picture.” · “The picture is larger than 25 MB.” · “The picture can't be read. Save it again as JPEG or PNG.” |
 | artwork, no other choice | “no other pictures” · “Enrichment and the title's folder have no other picture of this kind.” |
 | files | “export as one file” · “Hold the original” · “While it is on, the catalog never deletes this title's original by itself, whatever the settings say.” · “While it is on, the catalog never deletes the originals of this series' episodes by itself, whatever the settings say.” · “Original held” · “Original not held” · “Couldn't change the hold.” · “originals” · “versions” · “files on disk” · “gone since 12 Nov 2026” · “beside the title” · the columns “file” · “gives” · “read” · “details” · “poster” · “backdrop” · “logo” · “The library keeps no record of this title's versions.” · “A series has no file of its own. Its episodes have theirs.” |
-| A file's storage and path (K.C39) | the columns “kind” · “storage” · “path” · the kinds “original” · “package” · “trailer” · “deleted original” · on diagnostics “source storage” · “source path” · on leftovers “storage” · “folder” · on no storage “—” |
+| A file's storage and path (K.C39) | the columns “kind” · “storage” · “path” · the kinds “original” · “package” · “trailer” · “deleted original” · “other” · on diagnostics “source storage” · “source path” · on a title's check also “package storage” · “package path” · on leftovers “storage” · “folder” · on no storage “—” |
 | files, the export | the dialog's title “export as one file” · “From” · “its package” · “its original” · “about 5.3 GB” · “1920 × 800 HEVC HDR10 · 2 audio tracks · 3 subtitles · 12 chapters” · “Not in this file: surround, lossless audio.” · “cancel” · “export” · “Couldn't export the title.” |
 | files, the originals | the columns “file” · “size” · “state” · the states “kept” · “held” · “couldn't be deleted” · “replaced” · “waits for an admin” · “being deleted” · “deleted” · “removed” · the lines “Not deleted while the hold is on.” · “Another file took its place on 12 Nov 2026.” · “12 Nov 2026 · not in the package: surround, lossless audio” |
 | files, the versions | the columns “made” · “state” · “id” · the states “being made” · “original only” · “not verified yet” · “verification failed” · “verified” · “replaced” · “removed” · the lines “No package. It plays from the original.” · “again in 6 h” · “12 Nov 2026 · every file” · “12 Nov 2026 · the records only” |
