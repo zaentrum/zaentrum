@@ -2346,7 +2346,9 @@ no file. It has
 | remarks | what an admin wrote beside an entry (section The flow as code) |
 
 Each field with its form is in the section [Every field](#every-field). A
-definition has 200 steps at most, frames four deep, and 256 KiB as code. Its
+definition has 200 steps at most, frames four deep, and 256 KiB as code. One
+past any of these has the one problem `too-large`, found before anything else in
+it is looked at, and portal-api takes no request of more than 1 MiB for one. Its
 form is published in zaentrum/schemas as a JSON Schema, as the facts are.
 
 **What ships with the platform or an addon arrives with its release.** The
@@ -2492,8 +2494,8 @@ that stands alone keeps its type; with text around it, it becomes text. `{{` and
 - **What is a value's own service.** A command says which kinds of data its answer
   holds (`commands[].data`). A value of a command that says nothing, and one of
   the kind `person`, goes into no command of another service than the one it came
-  from. A flow that does so can't be published, and the runner refuses the call,
-  `not declared`.
+  from, and into no other automation through `with`. A flow that does so can't be
+  published, and the runner refuses the call or the step, `not declared`.
 - **A secret** a command declares in its answer is not kept, and no later step can
   use it.
 
@@ -2731,9 +2733,11 @@ start of the kind `point` like the second, answered with `take` or `hold`.
   compare line by line, and a step that was moved changes one line of `layout`.
 - **Text the reader takes** is YAML without anchors, tags, a second document,
   braces or folded text. A list or a text with several lines is written one
-  way each: `[a, b]`, or a `-` for each value, and `|`. Nor is a control
-  character or another that can't be printed, but for the tab: in quotes it is
-  written as an escape. What isn't taken is refused with its line.
+  way each: `[a, b]`, or a `-` for each value, and `|`. Nor is a sign that is
+  not seen, as a control character, a sign of direction or a space of no width,
+  but for the tab: in quotes it is written as an escape, and a remark can't hold
+  one. Which signs these are is a list in zaentrum/schemas. A script that holds
+  one is a problem, `hidden-sign`. What isn't taken is refused with its line.
 - **What some YAML reader takes for something else.** Only `true`, `false`,
   `null` and numbers as they are usually written are no text. `yes`, `22:00` and
   `2026-12-28` typed without quotes are read as the text they are, and written
@@ -3516,7 +3520,8 @@ command no service offers or one that isn't open, a point nobody has, an outcome
 the point doesn't have, an automation nobody has, an exit to a step of another
 level, a start that leads nowhere, a value that may not go to this service, a
 text a model wrote that goes into an action or an answer, a command that lets
-something go beside a model step. Two are a **hint**, and keep nothing from being
+something go beside a model step, a script with a sign that is not seen, a flow
+past its size. Two are a **hint**, and keep nothing from being
 published: a step nothing leads to, and a `limit` shorter than the first pause
 between two tries.
 
@@ -3815,7 +3820,7 @@ changes.
 | `changed` | a path both have, and its two values |
 | `new` | a path the older lacks; no `old` |
 | `gone` | a path the newer lacks; no `new` |
-| `order` | a list in which the entries both have stand in another order, and their names in the two orders |
+| `order` | a list in which an entry stands elsewhere among the others, a new one anywhere but at the end, and all its names in the older and in the newer order |
 | `script` | a step's `code` that both have, and its lines, each with whether it went, came or stayed |
 | `command` | a command by its name, and what it declared as it was approved and declares now. It is the one kind that is no path of the definition |
 
@@ -4444,7 +4449,7 @@ are written as they come there.
 | `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved |
 | `automations.edit.fault` | fault |
 | `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed |
-| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
+| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
 | `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
 | `automations.edit.field.*` | `id`: id · `title`: title · `remark`: remark · `command`: command · `service`: service · `changes`: changes · `inputs`: inputs · `until-done`: until done · `value`: value · `cases`: cases · `name`: name · `in`: list · `at-once`: at once · `most`: most · `on-failure`: after a failure · `stop`: stop · `go-on`: go on · `gives`: keeps · `for`: after · `until`: time of day · `fact`: fact · `where`: where · `show`: shows · `calls`: commands · `code`: code · `question`: question · `answer`: answer · `adapter`: adapter · `outcome`: outcome · `reason`: reason · `progress`: progress · `done`: done · `of`: of · `retry`: try again · `times`: times · `wait`: first pause · `longest`: longest pause · `limit`: limit · `first`: first step · `branches`: branches · `flow`: automation · `point`: decision point · `automations`: automations · `takes`: takes · `page`: page · `paged`: {n} of {total} · `campaign`: campaign · `fills`: fills the library · `runs`: runs at once · `parameters`: parameters |
 | `automations.edit.case.*` | `is`: is · `not`: is not · `least`: at least · `most`: at most · `set`: is there · `unset`: is missing |
