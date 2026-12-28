@@ -112,6 +112,7 @@ them unset.
 | `spec.version` | string | `latest` | Image tag applied to **every** `ghcr.io/zaentrum/*` image. |
 | `spec.channel` | enum `stable` \| `edge` | `stable` | Release train: `stable` serves the newest release, `edge` serves `latest` ([releases](./releases.md#the-channels)). |
 | `spec.hostname` | string | `zaentrum.localhost` | The single public host: OIDC issuer host + ingress/route host + Keycloak `KC_HOSTNAME`. |
+| `spec.timeZone` | string | `UTC` | The platform's time zone, a name of the time zone database, such as `Europe/Zurich`: a schedule and a time of day of the automations are read in it. A name the database doesn't hold is not used. The backups' zone is `backup.timeZone`. Not in v0.7.0. |
 | `spec.partOf` | string | the namespace | `app.kubernetes.io/part-of` label value on all workloads. |
 | `spec.imagePullSecrets` | []string | `[]` | Pull secret names added to every workload (private registries; empty for public ghcr). |
 | `spec.replicas` | map[string]int32 | `{}` | Per-Deployment replica overrides by name, e.g. `{"chino-api": 2, "katalog-api": 3}`. Unlisted app services stay at 1. Stateful backers (postgres/valkey/kafka/keycloak) are **not** scalable this way. Set from the portal operator console; the operator reconciles it so the change persists. |
@@ -285,8 +286,8 @@ The mail server ([mail and alerts](./mail-and-alerts.md)).
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `automations.enabled` | \*bool | `false` | Whether the runner of automations is on. A new install's resource says `true`; an update neither adds nor removes the field. |
-| `automations.runsKeptDays` | int, 7–365 | `90` | How many days the runs of automations are kept. |
+| `automations.enabled` | \*bool | `false` | Whether the runner of automations is on. A new install's resource says `true`; an update neither adds nor removes the field. Not in v0.7.0. |
+| `automations.runsKeptDays` | int, 7–365 | `90` | How many days the runs of automations are kept. Not in v0.7.0. |
 
 ### `spec.network`
 
