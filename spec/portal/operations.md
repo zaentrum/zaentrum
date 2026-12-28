@@ -2377,7 +2377,7 @@ automation may have several; each may begin at a step of its own.
 | Kind | Starts a run |
 |---|---|
 | `hand` | at an admin's **run now** |
-| `schedule` | at the times of `cron`, in the platform's time zone |
+| `schedule` | at the times of `cron`, in [the platform's time zone](#the-switch-in-the-resource) |
 | `fact` | when a fact of this name comes, `where` its fields hold the values named |
 | `measured` | each time the volumes were measured |
 | `point` | when a decision point asks (section Handing a decision point over): `catalog.before-encode`; or `*.<name>`, the point of that name of whichever addon has one, as the platform's automations name no addon |
@@ -2862,7 +2862,8 @@ differs, nothing is signed and nothing is called: the step fails with the reason
 question show the command, with what it declared then and what it declares now.
 An admin approves the same version again with it, one made on the installation as
 much as a loaded one.
-A command that is gone fails its step as `refused`.
+A command that is gone fails its step as `refused`. A command declared again as
+it was approved ends the waiting by itself.
 
 ### What an automation acts as
 
@@ -3376,6 +3377,9 @@ title. A row opens the automation's page. Under a title stands the full name,
 `<addon>.<key>`, here and wherever an automation is named, chosen or asked
 about, as a title is whatever its maker wrote.
 
+The page also shows **time zone**, the one schedules are read in; where the
+resource names one that isn't known, that name with `refused`.
+
 Figure 2 shows the same page on a phone while it loads, with nothing in it, and
 where it could not be read. On a phone the columns after the first two stand
 under the title, as the design system's table has it.
@@ -3652,9 +3656,10 @@ moment one of the two is on, and never both. Without it both are.
   default while it is paused. The question lists it under **decision points**, and
   an admin hands it over.
 - **The question isn't asked** where an admin paused the original already, where it
-  is removed, or where it waits for approval. Paused by the free-space floor, by
-  another automation or by a restore, it is asked, and with the tick the original
-  has an admin's pause too, which only an admin lifts.
+  is removed, or where it has no approval. One of which a command changed still
+  has one, and is asked about. Paused by the free-space floor, by another
+  automation or by a restore, it is asked, and with the tick the original has an
+  admin's pause too, which only an admin lifts.
 
 - No update of the platform or an addon changes a copy. Where the original has a
   new version, the copy's page says so, and **compare** shows the two versions
@@ -3789,22 +3794,28 @@ Figure 21: the storage page, the library's disk below the first mark
 |---|---|---|
 | `spec.automations.enabled` | `true`, `false` | `false`: the runner is off |
 | `spec.automations.runsKeptDays` | 7 to 365 | 90 |
+| `spec.timeZone` | a name of the time zone database, such as `Europe/Zurich` | `UTC` |
 | `spec.automations.floor.pauseBelowPercent` | 1 to 50, per cent free | 10 |
 | `spec.automations.floor.resumeAbovePercent` | 2 to 60, per cent free | 15 |
+
+`spec.timeZone` is the platform's time zone: a `schedule` and a value of the
+form time are read in it. A name the time zone database doesn't hold is not
+used: the times are read in `UTC`, and the automations page says so. The backups
+keep a zone of their own, `spec.backup.timeZone`.
 
 The chart's values have the same names, and refuse what the resource refuses:
 a value outside its range, and a second mark that is not above the first. A
 platform updated from a version without the field has none, so its runner stays
 off until an admin switches it on. A new install writes `enabled: true` into
 its resource; every automation still waits for its approval. The operator gives
-the four to portal-api as environment variables and starts it again when one
+the five to portal-api as environment variables and starts it again when one
 changes.
 
 ### The automations' interface
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `draft`, `state`, `fills`, `pausedBy`, each who paused it, `approvedBy`, `approvedOn`, `lastRun`, `nextRun`; `pausedByRestore`, how many a restore's pause stands on; and those left out, with why |
+| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `draft`, `state`, `fills`, `pausedBy`, each who paused it, `approvedBy`, `approvedOn`, `lastRun`, `nextRun`; `pausedByRestore`, how many a restore's pause stands on; and those left out, with why; `timeZone`, and `timeZoneRefused`, the name that isn't used, where there is one |
 | `POST /api/portal/automations` | makes one: takes `title`, `key`, and `code` where it is imported; answers it with its draft |
 | `PATCH /api/portal/automations/settings` | takes `enabled`, `runsKeptDays` and `floor` with its two marks; writes `spec.automations` |
 | `GET /api/portal/automations/{name}` | the automation: the version that runs with its hash and what it may do, who approved it and when, the parameters, the versions, and what is new since the approval |
@@ -3813,7 +3824,7 @@ changes.
 | `GET /api/portal/automations/{name}/versions`, `/versions/{number}` | the versions; one with its `definition` and its `code` |
 | `GET /api/portal/automations/{name}/changes` | what **publish** and **approve** ask about: takes `version`, or none for the draft; answers what it may do, its `hash`, `declared`, the hash of what its commands declare, and `changes[]`, one for each path the hash covers that differs, with `path`, `kind`, `old` and `new`. `kind` is one of the table below |
 | `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves any version that waits for an approval, a loaded one, or one of the installation's own of which a command changed: takes `version`, `hash`, `declared`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the flow sends data about a person; withdraws the approval |
-| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it; resumes it, the first time on a copy with `pauseOriginal`, `true` or `false`, and refused as `copy-asks` without it, with what the question lists, unless an admin paused the original already, or it is removed or waits for approval; starts a run with `input` where its start takes one |
+| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it; resumes it, the first time on a copy with `pauseOriginal`, `true` or `false`, and refused as `copy-asks` without it, with what the question lists, unless an admin paused the original already, or it is removed or has no approval; starts a run with `input` where its start takes one, and takes `start`, the start's `id`, where more than one starts by hand |
 | `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation |
 | `PATCH /api/portal/automations/{name}/settings` | takes the parameters to change |
 | `POST /api/portal/automations/{name}/copy` | takes `title` and `key`; answers the copy |
@@ -3950,7 +3961,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page but for the editor, publishing, comparing and the run's drawing (R.C46, R.C52, R.C53): the tile and `/portal/automations`, an automation's page, a run's page with its steps, the questions for approving, withdrawing, copying, resuming a copy and connecting, the full name beside every title, what an automation told in the bell under **notices**, figures 1, 2, 4, 5, 13 to 20, and on the backups page what a restore paused, each with its approval, and **resume automations**, with the states and the words of the sections States and Words. A tab and a dialog come with the change that gives them something to show: the decision points with R.C34, the script's dialog with R.C35, the model adapters with R.C37 (ADR-0027, point 7) | approved |
 | R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | approved |
 | R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2, export, import and publish among them; each that changes something shows its plan and asks; `zae backup restore --wait` says how many automations the restore paused (ADR-0025; ADR-0027, point 7; ADR-0031) | approved |
-| R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | approved |
+| R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, and `spec.timeZone`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | approved |
 | R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 21, after the commands its flow calls, `portal storage` (R.C18) and those of R.C40: the start `measured`; `floor.state` with `not-measured`; the automation `zaentrum.free-space-floor` ships with the platform, ends as failed and answers nothing where the disk was not measured for more than 3 hours, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | approved |
 | R.C43 | The documentation of automations | Docs | nothing describes an automation to an admin | pages in `docs/`: what an automation is, drawing one from nothing, the code, publishing, pausing and copying one, testing it, reading a run and running it again, writing a script step, what a model step sends and where, connecting an adapter, the floor, handing a decision point over and back, and beside the backups what a restore of the database's files as they were needs first: automations switched off | approved |
 | R.C44 | A viewer's bug report is a fact | Server | chino-api files a viewer's report itself, in one of two issue trackers compiled into it | waits for zaentrum/chino-api#34, whose own chapter says what a report holds and how admins see it: chino-api keeps the report and publishes it as a fact, of the kind `person`; where it is filed is an automation's or an addon's choice, and the two trackers go (ADR-0027, point 2) | proposed |
@@ -4444,7 +4455,7 @@ are written as they come there.
 | `automations.tab.*` | `automations`: automations · `points`: decision points · `adapters`: model adapters |
 | `automations.switch` | automations |
 | `automations.off`, `.switch-on` | automations off · switch on |
-| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `draft`: draft · `release`: release · `name`: name · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore |
+| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `draft`: draft · `release`: release · `name`: name · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore · `time-zone`: time zone · `refused`: refused |
 | `automations.from.*` | `platform`: platform · `own`: own · an addon: its title |
 | `automations.state.*` | `draft`: draft · `on`: on · `paused`: paused · `waiting`: waits for approval · `left-out`: left out · `removed`: removed |
 | `automations.start.*` | `fact`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand · `flow`: an automation · `failed`: a failed run |
