@@ -686,10 +686,11 @@ The tab says what the library holds of the title. From the top it has:
 4. **versions**, a table of the title's versions, the newest first: **made**,
    when; **state**; **id**, the version's id as the design system's identifier
    cell.
-5. **files on disk**, today's table of the title's files, with **kind**,
-   **storage** and **path** as its first columns, as the section How a file is
-   named sets them out. A file the last full scan did not find says so in its
-   row, in a line under its path: “gone since 12 Nov 2026”.
+5. **files on disk**, a table of the title's files that says what is in each,
+   as the section What is in a file sets it out; **kind**, **storage** and
+   **path**, its first columns, as the section How a file is named does. A file
+   the last full scan did not find says so in its row, in a line under its
+   path: “gone since 12 Nov 2026”.
 6. **beside the title**, a table of the files beside the title that the
    catalog read: **file**, its path; **gives**, “details”, “poster”,
    “backdrop” or “logo”; **read**, when; and, for one that could not be read,
@@ -769,6 +770,61 @@ The check of a title (`zae catalog check`) says them as **source storage** and
 The paths of `zae catalog scans files` and of its CSV stay relative to the
 library's folder ([How a file is named](./library.md#how-a-file-is-named) in
 the library, what stays as it is).
+
+### What is in a file
+
+With K.C43. The table files on disk says of each file what is in it, from the
+title's record in the library and from the catalog. No video or audio file is
+read for it. Figure 1 shows a title with its original and its package.
+
+![Figure 1: the table files on disk, with a title's original and its package](./img/files-contents.png)
+
+Figure 1: files on disk. The original has one sound track and no subtitle; its
+package has two sound tracks and, of its three subtitles, one added later.
+
+| Column | Shows | From |
+|---|---|---|
+| **kind** | section How a file is named | the catalog |
+| **storage** | section How a file is named | the catalog |
+| **path** | section How a file is named; of a package, its folder | the catalog |
+| **video** | the codec with its bit depth, the picture's size, its range, and its own bit rate or “copied” | the record |
+| **audio** | every sound track, one under another: language, codec, channels, and its purpose where it is not the main one | the record |
+| **subtitles** | every subtitle, one under another: language, its kind unless it is a full one, in the words of the section subtitles (“CC”, “foreign-language parts”), and “added” for one added later; “none” where there is none | the record; an added one the catalog |
+| **size** | GB, decimal, with one digit; MB below 1 GB | the catalog |
+| **checked** | of a package: how it was verified last, in the words of the table versions, “12 Nov 2026 · every file” or “12 Nov 2026 · the records only”; “not verified yet” for one never verified | the catalog |
+
+- **The record** of a package is its `package.json`, of an original its
+  `source.json`, also of an original that is deleted: the table still says what
+  it had.
+- **A subtitle file that came with an original** is one of the original's
+  subtitles, behind those inside its file.
+- **“—”** stands where nothing says it: a file without a record, a record that
+  can't be read, a storage that is away, which is then not asked, and
+  **checked** of every file but a package, which the catalog keeps and so says
+  while its storage is away, too.
+- **A fact the record doesn't have is left out** of its line: a bit rate the
+  file never said, the range of a picture, the channels of a track.
+- **A subtitle added later** stands with the title's package, and with its
+  original while it has no package.
+- **Several tracks** stand one under another, four at most; under them “+8”, a
+  button that shows the others. It stays under the open list as “−8” and folds
+  it again.
+- **Codecs are named**, never written as the players' codes: HEVC, H.264, AV1,
+  VP9, MPEG-2, VC-1, MPEG-4; AAC, E-AC-3, AC-3, DTS, DTS-HD MA, TrueHD, FLAC,
+  Opus, MP3, PCM; “Atmos” after one where the record says so; subtitles
+  WebVTT, PGS, VobSub, SRT, ASS. A codec the list does not have is written as
+  the record has it.
+- **Channels** are written as their layout, “2.0”, “5.1”, “7.1”.
+- **Ranges** are “SDR”, “HDR10”, “HDR10+”, “HLG” and “Dolby Vision”; “HDR”
+  where an older record says no more.
+- **A language** is written by its name, with the script or the region its
+  code names and the variant its record names, “Chinese (Simplified)”;
+  “Unknown” for none.
+- **On a narrow screen** the table folds as before: video, audio, subtitles,
+  size and checked drop under the path.
+
+The table is read after the page: the page opens as fast as without it, and
+the columns the record fills follow.
 
 ### subtitles
 
@@ -1881,6 +1937,24 @@ others read them, and are marked deprecated; `kind` stays as it is. A sentence
 the catalog answers that names such a path writes it as a library's folder is
 written.
 
+### What a title's files hold
+
+With K.C43 `item`, asked for one title by its id, answers on each of the
+title's files (`PlaybackAsset`) what is in it: `video` (codec by its name, bit
+depth, width, height, range, bit rate, copied), `audio` (language, variant,
+codec by its name, channels, default, purpose), `subtitles` (language,
+variant, kind, format, `from`: “file” or “added”) and, of a package,
+`checked`, how it was verified last in the words of the table versions.
+`video`, `audio` and `subtitles` are null where no record says them, and every
+one of the four is null in a list. `Item.fileTracks` answers the same tracks
+as lines of words, for a terminal. `storagePath` of a package is its folder.
+
+The records are read as the question is answered, and kept nowhere else: one
+record a file, at most 1 MiB each, a title's records at the same time and
+within 3 seconds together, and none of a storage that is away. The subtitle
+files that came with an original are read from its record, and are `from`
+“file” too.
+
 ### Settings, named
 
 - `knownSettings` answers every setting of the table in the section Settings,
@@ -1988,7 +2062,7 @@ of this chapter is built, or today where the operation is there already:
 | `zae catalog artwork use <id> <kind> <choice>` | once K.C10 is built: makes a choice the title's poster or backdrop, kept by hand | `setPicture` |
 | `zae catalog artwork upload <id> <kind> <file>` | once K.C10 is built: a JPEG or a PNG of 25 MB or less becomes the title's poster or backdrop, kept by hand | `POST /api/manage/artwork/{itemId}/{kind}` |
 | `zae catalog artwork reset <id> <kind>` | once K.C10 is built: the picture is again the one the title's sources give; asks first | `clearPicture` |
-| `zae catalog files <id>` | what the library holds of the title, as the tab files has it: whether it is held, its originals and its versions with their states, and once K.C12 is built a verification that failed | `item`, its `library` |
+| `zae catalog files <id>` | what the library holds of the title, as the tab files has it: whether it is held, its originals and its versions with their states, and once K.C12 is built a verification that failed; with K.C43 also the table files on disk, kind, storage, path, size and how a package was checked, then every track of every file, one a line: file, track, language, format and a note, its purpose or kind (“commentary”, “CC”, “foreign-language parts”) and “added” for one added later | `item`, its `library`, `assets` and `fileTracks` |
 | `zae catalog hold <id>` | holds the title's originals, so that the catalog never deletes them by itself | `holdOriginal`, `hold` true |
 | `zae catalog unhold <id>` | lets the title's originals go as the settings say; asks first | `holdOriginal`, `hold` false |
 | `zae catalog subtitles <id>` | once K.C15 is built: the title's subtitles, its own first: id, language, kind, format, from, added | `GET /api/manage/library/items/{itemId}/subtitles` |
@@ -2149,6 +2223,7 @@ that is the owner's, or takes away something the console has today.
 | K.C40 | The episodes a series lacks | Server | a series is read without the lists of its seasons, and nothing says which episodes the library lacks | katalog-manager reads each matched series' episode list, keeps it in a table of its own and reads it again as the section Missing episodes sets out; it answers `gapCount`, `episodeList`, `episodeGaps`, `titles` by gaps, `gaps.csv` and the column in `titles.csv` (section The episode lists) | approved |
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | approved |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | approved |
+| K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | approved |
 
 ## States
 
@@ -2232,6 +2307,7 @@ built keeps its words.
 | artwork, no other choice | “no other pictures” · “Enrichment and the title's folder have no other picture of this kind.” |
 | files | “export as one file” · “Hold the original” · “While it is on, the catalog never deletes this title's original by itself, whatever the settings say.” · “While it is on, the catalog never deletes the originals of this series' episodes by itself, whatever the settings say.” · “Original held” · “Original not held” · “Couldn't change the hold.” · “originals” · “versions” · “files on disk” · “gone since 12 Nov 2026” · “beside the title” · the columns “file” · “gives” · “read” · “details” · “poster” · “backdrop” · “logo” · “The library keeps no record of this title's versions.” · “A series has no file of its own. Its episodes have theirs.” |
 | A file's storage and path (K.C39) | the columns “kind” · “storage” · “path” · the kinds “original” · “package” · “trailer” · “deleted original” · “other” · on diagnostics “source storage” · “source path” · on a title's check also “package storage” · “package path” · on leftovers “storage” · “folder” · on no storage “—” |
+| What is in a file (K.C43) | the columns “video” · “audio” · “subtitles” · “size” · “checked” · where they don't all fit, “file” for kind, storage and path · “copied” · “added” · the purposes “commentary” · “audio description” · the kinds of a subtitle “CC” · “foreign-language parts” · “signs and songs” · “lyrics” · “commentary” · “none” · “—” · “+8” · “−8” · checked “29 Oct 2026 · every file” · “29 Oct 2026 · the records only” · “not verified yet” |
 | files, the export | the dialog's title “export as one file” · “From” · “its package” · “its original” · “about 5.3 GB” · “1920 × 800 HEVC HDR10 · 2 audio tracks · 3 subtitles · 12 chapters” · “Not in this file: surround, lossless audio.” · “cancel” · “export” · “Couldn't export the title.” |
 | files, the originals | the columns “file” · “size” · “state” · the states “kept” · “held” · “couldn't be deleted” · “replaced” · “waits for an admin” · “being deleted” · “deleted” · “removed” · the lines “Not deleted while the hold is on.” · “Another file took its place on 12 Nov 2026.” · “12 Nov 2026 · not in the package: surround, lossless audio” |
 | files, the versions | the columns “made” · “state” · “id” · the states “being made” · “original only” · “not verified yet” · “verification failed” · “verified” · “replaced” · “removed” · the lines “No package. It plays from the original.” · “again in 6 h” · “12 Nov 2026 · every file” · “12 Nov 2026 · the records only” |

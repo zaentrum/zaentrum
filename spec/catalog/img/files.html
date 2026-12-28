@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The catalog console: a title's files</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px; background: #0b0d10; color: #e8eaed; font: 13px/1.45 Inter, sans-serif; }
+  figure.shot { width: 1232px; margin: 0; padding: 20px 24px; background: #111418; border: 1px solid #262b31; border-radius: 10px; }
+  h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: #9aa3ad; border-bottom: 1px solid #262b31; padding: 6px 10px 6px 0; }
+  td { vertical-align: top; border-bottom: 1px solid #1d2126; padding: 9px 10px 9px 0; }
+  .num { text-align: right; white-space: nowrap; }
+  .path { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #9aa3ad; max-width: 190px; overflow-wrap: anywhere; }
+  .nowrap { white-space: nowrap; }
+  .muted { color: #9aa3ad; }
+  .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #1f3550; color: #9cc7ff; font-size: 11px; }
+</style>
+</head>
+<body>
+<figure class="shot" id="files-contents">
+  <h2>files on disk</h2>
+  <table>
+    <thead>
+      <tr><th>kind</th><th>storage</th><th>path</th><th>video</th><th>audio</th><th>subtitles</th><th class="num">size</th><th>checked</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nowrap">original</td>
+        <td>media</td>
+        <td class="path">movies/5b/5b0e…/versions/9a2e…/original.mkv</td>
+        <td>HEVC 10 bit · 1920 × 804 · SDR · 2.0 Mbit/s</td>
+        <td class="nowrap">English AAC 5.1</td>
+        <td class="muted">none</td>
+        <td class="num">2.6 GB</td>
+        <td class="muted">—</td>
+      </tr>
+      <tr>
+        <td class="nowrap">package</td>
+        <td>media</td>
+        <td class="path">movies/5b/5b0e…/versions/9a2e…</td>
+        <td>HEVC 10 bit · 1920 × 804 · SDR · copied</td>
+        <td class="nowrap">English AAC 2.0<br>English E-AC-3 5.1</td>
+        <td class="nowrap">German<span class="badge">added</span><br>English CC<br>Chinese (Simplified)</td>
+        <td class="num">3.1 GB</td>
+        <td class="nowrap">29 Oct 2026 · every file</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+</body>
+</html>
