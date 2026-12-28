@@ -262,7 +262,7 @@ flowchart LR
 | 53 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
 | 54 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
 | 55 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 56 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 3 | 0 | 0 | 0 |
+| 56 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
 | 57 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
 | 58 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
 | 59 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
@@ -1239,9 +1239,9 @@ Proposed: with several storages an automation says on which one a new title is k
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C17](../catalog/pipeline.md#changes) | An addon tells the catalog what a new file is before it has a place | Server, Docs | proposed |
-| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | proposed |
-| [S.C19](../catalog/pipeline.md#changes) | A title says what chose its storage | Server, Catalog console, CLI | proposed |
+| [S.C17](../catalog/pipeline.md#changes) | An addon tells the catalog what a new file is before it has a place | Server, Docs | approved |
+| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | approved |
+| [S.C19](../catalog/pipeline.md#changes) | A title says what chose its storage | Server, Catalog console, CLI | approved |
 
 ## Automations: steps that ask a model, and the adapters
 

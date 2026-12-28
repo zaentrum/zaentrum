@@ -53,8 +53,8 @@ the targets, and the decision records the changes rest on.
 | Of the changes |  |
 |---|---|
 | Numbered changes | 592 |
-| proposed | 31 |
-| approved | 397 |
+| proposed | 28 |
+| approved | 400 |
 | built | 160 |
 | verified | 0 |
 | withdrawn | 4 |
@@ -160,7 +160,7 @@ Approving the change takes the recommendation.
 | [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | approved |
 | [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | approved |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
-| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | proposed |
+| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | approved |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 <!-- end: choices -->
 
