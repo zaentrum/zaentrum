@@ -2348,8 +2348,10 @@ no file. It has
 Each field with its form is in the section [Every field](#every-field). A
 definition has 200 steps at most, frames four deep, and 256 KiB as code. One
 past any of these has the one problem `too-large`, found before anything else in
-it is looked at, and portal-api takes no request of more than 1 MiB for one. Its
-form is published in zaentrum/schemas as a JSON Schema, as the facts are.
+it is looked at, and portal-api takes no request of more than 1 MiB for one.
+Code of more than 256 KiB is not read at all, and a name in it of more than 200
+characters is not taken: each is a fault. Its form is published in
+zaentrum/schemas as a JSON Schema, as the facts are.
 
 **What ships with the platform or an addon arrives with its release.** The
 platform's own come in portal-api's image as code. An addon names its own in its
@@ -2464,6 +2466,12 @@ A value is written in braces: `"{start.<path>}"`, of what started the run;
 that stands alone keeps its type; with text around it, it becomes text. `{{` and
 `}}` stand for the braces themselves.
 
+- **A step's `reason` is the runner's own word**, one of the codes of [the run
+  log](#the-run-log), also in `results`, and nothing stands under it. No later
+  step reads an answer's own field of that name, which the run log keeps, and no
+  part of a model's answer is named `reason`.
+- **A `flow` step's answer** holds `run`, the inner run's id, and `state`, and
+  nothing from inside the inner run.
 - **A step that came before.** A value may name a step that is before this one on
   some path of the same level, or before the frame this one is in; not one on
   the level beside it. So a step after a choice may read either side's answer.
@@ -2494,8 +2502,11 @@ that stands alone keeps its type; with text around it, it becomes text. `{{` and
 - **What is a value's own service.** A command says which kinds of data its answer
   holds (`commands[].data`). A value of a command that says nothing, and one of
   the kind `person`, goes into no command of another service than the one it came
-  from, and into no other automation through `with`. A flow that does so can't be
-  published, and the runner refuses the call or the step, `not declared`.
+  from, and into no other automation through `with`. A script holds what it is
+  handed and what its calls answer, and neither goes to a call of another
+  service. An answer's `reason` takes it to no decision point of another
+  service. A flow that does so can't be published, and the runner refuses the
+  call or the step, `not declared`.
 - **A secret** a command declares in its answer is not kept, and no later step can
   use it.
 
@@ -2566,9 +2577,9 @@ use for is a problem, and one the form doesn't have a fault.
 | | `code` | text of several lines, 64 KiB | `script` |
 | | `question` | value, of several lines | `model` |
 | | `answer` | list | `model` |
-| | `adapter` | text 40 or a value, for `model`; the default one without it | |
+| | `adapter` | text 40, or a parameter `"{setting.<name>}"` alone, for `model`; the default one without it | |
 | | `outcome` | of the point, or `done`, `failed` | `answer`, `end` |
-| | `reason` | for `answer`, text 80; for an `end` that failed, a reason of [the run log](#the-run-log) by its code, needed there | |
+| | `reason` | for `answer`, a value, text 80, what gets longer through a value being cut there; for an `end` that failed, a reason of [the run log](#the-run-log) by its code, never a value, needed there | |
 | | `progress` | `done` and `of`, both a value and needed, for `action`, `each` and `flow` | |
 | | `retry` | `times`, 1 to 10, needed; `wait`, duration, `1m` without it; `longest`, duration, `1h` without it; for `action` and `flow` | |
 | | `limit` | duration or a value, for `action`, `ask`, `flow` and a wait for a fact, 30 days at most, and for `model`, 60 seconds at most | |
@@ -3286,8 +3297,10 @@ its answer. It calls nothing itself.
   from any other, with the plan before each call. No flow with a model step can
   retire, remove or lift a hold (section What an automation acts as).
 - **The kinds a question sends** are read from its values, not typed in the step.
-- **A `text` answer goes into no action's input** and into no answer to a
-  decision point, its reason included, nor does what a script made of one.
+- **A `text` answer goes into no action's input**, into no answer to a decision
+  point, its reason included, into no other automation, no script that calls a
+  command and nothing a `tell` or an `ask` shows, nor does what a script made of
+  one.
 - **The run log keeps** the question, the answer, the adapter, the model and
   its version. A run read again, and a script tried again, use the answer the
   log holds.
@@ -3521,9 +3534,10 @@ for, a value of a step that doesn't come before or from inside an `each`, a
 command no service offers or one that isn't open, a point nobody has, an outcome
 the point doesn't have, an automation nobody has, an exit to a step of another
 level, a start that leads nowhere, a value that may not go to this service, a
-text a model wrote that goes into an action or an answer, a command that lets
-something go beside a model step, a script with a sign that is not seen, a flow
-past its size. Two are a **hint**, and keep nothing from being
+text a model wrote that goes into an action, an answer, another automation, a
+tell or an ask, or a script that calls a command, a command that lets something
+go beside a model step, a script with a sign that is not seen, a flow past its
+size. Two are a **hint**, and keep nothing from being
 published: a step nothing leads to, and a `limit` shorter than the first pause
 between two tries.
 
@@ -4450,7 +4464,7 @@ are written as they come there.
 | `automations.edit.view.*` | `drawing`: drawing · `list`: list · `code`: code · `both`: both |
 | `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved |
 | `automations.edit.fault` | fault |
-| `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed |
+| `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed · `too-large`: flow: too large |
 | `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
 | `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
 | `automations.edit.field.*` | `id`: id · `title`: title · `remark`: remark · `command`: command · `service`: service · `changes`: changes · `inputs`: inputs · `until-done`: until done · `value`: value · `cases`: cases · `name`: name · `in`: list · `at-once`: at once · `most`: most · `on-failure`: after a failure · `stop`: stop · `go-on`: go on · `gives`: keeps · `for`: after · `until`: time of day · `fact`: fact · `where`: where · `show`: shows · `calls`: commands · `code`: code · `question`: question · `answer`: answer · `adapter`: adapter · `outcome`: outcome · `reason`: reason · `progress`: progress · `done`: done · `of`: of · `retry`: try again · `times`: times · `wait`: first pause · `longest`: longest pause · `limit`: limit · `first`: first step · `branches`: branches · `flow`: automation · `point`: decision point · `automations`: automations · `takes`: takes · `page`: page · `paged`: {n} of {total} · `campaign`: campaign · `fills`: fills the library · `runs`: runs at once · `parameters`: parameters |
