@@ -189,10 +189,35 @@ zaentrum:
 | `events.brokers` | The Kafka bootstrap address the platform uses — the bundled broker or the shared cluster |
 | `events.topicPrefix` | The tenant prefix every topic carries ([events](./events.md)) |
 | `events.tlsSecret` | The Secret with `user.crt`, `user.key` and `ca.crt` for mutual TLS to the brokers; empty for plaintext. Pods may mount it without the chart rendering it |
-| `media.claimName` | The platform's media PersistentVolumeClaim, for an addon that writes files for [ingest](./ingest.md) |
+| `media.claimName` | The platform's media PersistentVolumeClaim, the volume `media`, for an addon that writes files for [ingest](./ingest.md): [the media claim](#the-media-claim) |
 
 **Precedence**, lowest first: the chart's `values.yaml`, generated values,
 `spec.values`, each `spec.valuesFrom` entry in order, and `zaentrum`.
+
+### The media claim
+
+An addon that hands files over mounts the claim `zaentrum.media.claimName` and
+says where, in a table of its own that the chart writes from the mounts it
+renders. No platform value holds the table.
+
+```yaml
+          env:
+            - name: MEDIA_VOLUMES
+              value: media=/media
+          volumeMounts:
+            - { name: media, mountPath: /media }
+```
+
+With the table the addon [asks where a file goes](./ingest.md#where-the-file-goes-ask-first)
+and [hands it over by its name](./ingest.md#naming-the-file), so it may mount
+the claim anywhere. An addon that gives full paths mounts it at
+`/var/lib/katalog`, where katalog-manager has it. Names are not in v0.7.0;
+builds of `main` have them.
+
+The claim of a further storage is not given to an addon chart yet: the
+[guardrails](#3-guardrails) refuse every claim but this one and the chart's own.
+Until then an addon writes to the volume `media`, and a file whose title is kept
+on another storage waits.
 
 ### Templates
 
@@ -235,6 +260,8 @@ spec:
               value: {{ .Values.zaentrum.events.topicPrefix | quote }}
             - name: LOG_LEVEL
               value: {{ .Values.worker.logLevel | quote }}
+            - name: MEDIA_VOLUMES          # where this chart mounts the media claim
+              value: media=/media
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef: { name: example-env, key: database-url }
