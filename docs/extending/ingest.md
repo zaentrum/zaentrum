@@ -65,6 +65,9 @@ answer carries the same header. A `200` answer without it is of a catalog
 without names: give that one full paths. No other answer says so: a `401` or a
 `403` never carries the header.
 
+The refusals of GraphQL, those of `takePlace`, `replaceSource` and `addExtra`
+among them, say folders by their names with the header or without it.
+
 ## Where the file goes: ask first
 
 With more than one storage a title's files belong on its storage, and the first
