@@ -3506,6 +3506,11 @@ each under its own word, and **exits**:
 | `model` | **question**, **adapter**, **answer**: a line for each part with **name**, **type**, **values**, **least**, **most** |
 | `answer`, `end` | **outcome**, **reason** |
 
+**The flow's own form** opens at a press on the title in the header: **title**,
+**fills the library**, **runs at once**, **parameters**, a line for each with
+**label**, **type**, **default**, **least**, **most** and **values**, and
+**remark**.
+
 A press beside the step, or Escape, closes the form.
 
 **The code**, figure 8, is a text field with numbered lines and the language's
@@ -3819,7 +3824,7 @@ changes.
 | `POST /api/portal/automations` | makes one: takes `title`, `key`, and `code` where it is imported; answers it with its draft |
 | `PATCH /api/portal/automations/settings` | takes `enabled`, `runsKeptDays` and `floor` with its two marks; writes `spec.automations` |
 | `GET /api/portal/automations/{name}` | the automation: the version that runs with its hash and what it may do, who approved it and when, the parameters, the versions, and what is new since the approval |
-| `GET`, `PUT` and `DELETE /api/portal/automations/{name}/draft` | the draft with its `revision`, who saved it and when, and its problems; takes `revision` and `definition` or `code`, answers the same, and refuses an older revision as `changed-meanwhile`; drops it |
+| `GET`, `PUT` and `DELETE /api/portal/automations/{name}/draft` | the draft with its `revision`, who saved it and when, its problems, and `next`, the next three times of each start by a schedule, by the start's `id`; takes `revision` and `definition` or `code`, answers the same, and refuses an older revision as `changed-meanwhile`; drops it |
 | `POST /api/portal/automations/{name}/publish` | makes the draft a version and approves it: takes `revision`, `hash`, `declared`, `note`, and `outside` and `person` as **approve** does; refuses one with a fault or a problem |
 | `GET /api/portal/automations/{name}/versions`, `/versions/{number}` | the versions; one with its `definition` and its `code` |
 | `GET /api/portal/automations/{name}/changes` | what **publish** and **approve** ask about: takes `version`, or none for the draft; answers what it may do, its `hash`, `declared`, the hash of what its commands declare, and `changes[]`, one for each path the hash covers that differs, with `path`, `kind`, `old` and `new`. `kind` is one of the table below |
