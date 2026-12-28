@@ -1506,7 +1506,7 @@ The platform's automation `zaentrum.free-space-floor` does the pausing. It
 runs after each measuring and at each question it is asked, and reads that
 state:
 
-- **Below** it pauses every approved automation whose manifest says `fills`, but
+- **Below** it pauses every approved automation that says `fills`, but
   one an admin paused. Where an admin lifts its pause, the next measuring below
   sets it again.
 - **Above** it lifts the pauses it set itself.
@@ -1526,7 +1526,7 @@ state:
   changes nothing, gives no answer at a point, and its run fails with
   `no answer`.
 
-The storage page has a part **free-space floor** under the volumes (figure 14,
+The storage page has a part **free-space floor** under the volumes (figure 21,
 in the section [Automations](#the-floor-on-the-storage-page)). `PATCH
 /api/portal/automations/settings` writes the two marks.
 
@@ -2295,15 +2295,17 @@ the catalog's in [the catalog console](../catalog/console.md#from-a-terminal).
 
 ## Automations
 
-An automation is what happens between the platform's steps, as files an
-admin can read, approve, pause and copy: which titles are encoded again and in
-which order, which of the due originals go first, what waits while a volume is
-almost full. The steps themselves stay the platform's code. A step says what it
-did on the event bus; an automation reads it, and calls the commands the
-services declare ([commands from a terminal](#commands-from-a-terminal)). The
-reasons are in
-[ADR-0027](../../docs/adr/0027-automations-between-the-steps.md). What the
-steps publish, where they can ask and what is never handed over is in
+An automation is what happens between the platform's steps, where an admin can
+draw it, read it, change it, approve it and pause it: which titles are encoded
+again and in which order, which of the due originals go first, what waits while
+a volume is almost full. The steps themselves stay the platform's code. A step
+says what it did on the event bus; an automation reads it, and calls the
+commands the services declare ([commands from a terminal](#commands-from-a-terminal)).
+The reasons are in
+[ADR-0027](../../docs/adr/0027-automations-between-the-steps.md), and those for
+the drawing, the code and the engine in
+[ADR-0031](../../docs/adr/0031-an-automations-flow-is-drawn-and-is-code.md). What
+the steps publish, where they can ask and what is never handed over is in
 [the pipeline](../catalog/pipeline.md).
 
 The platform runs with no automation at all: every decision point has a default
@@ -2311,95 +2313,302 @@ in the service that keeps it, and every page and command works as before.
 
 ### What an automation is
 
-An automation is a manifest and the files it names. An addon declares its own
-in its descriptor of version 2, under `extends.automations`; the platform's
-own come in portal-api's image, with the release; a copy is kept in the
-portal's database (section Copying one). The manifest is JSON:
+An automation is an object of the platform, kept in the portal's database. It is
+no file. It has
 
-| Field | Says |
+- **a name**, its owner's word and one of its own, at most 32 lowercase letters,
+  digits and hyphens: `zaentrum.free-space-floor` for one of the platform's,
+  `<addon>.<key>` for an addon's, `own.<key>` for one made on the installation;
+- **a definition**, which says all it is: the table below;
+- **a draft**, at most one: the definition as an admin changes it. Only what is
+  the installation's own has one;
+- **versions**, numbered from 1. A version is a definition that was published or
+  loaded, with who and when, and never changes. One of them is the version that
+  runs;
+- **a state**, its pauses, the values of its parameters, and its runs.
+
+| In the definition | Says |
 |---|---|
-| `schema` | `1` |
-| `key` | one word of lowercase letters, digits and hyphens, at most 32 characters. The automation's full name puts whose it is in front: `zaentrum.free-space-floor` for one of the platform's, `<addon>.<key>` for an addon's, `own.<key>` for a copy. Whose it is follows from where its files come from, portal-api's image, an addon or an admin's copy, never from a name |
-| `version` | its version, three numbers with dots |
+| `flow` | `1`, the number of this form |
 | `title` | its name on the pages, at most 40 characters; `titles`, the same in other languages, by the language's code |
-| `starts[]` | what starts a run, each one of: `event`, a fact on the bus, with the `step`, the `outcome` and the `reason` it has to have; `schedule`, a cron schedule in the platform's time zone; `point`, a question of a decision point (section Handing a decision point over); `measured`, each time the volumes were measured; `hand`, an admin's **run now** |
-| `actions[]` | the commands it calls, each as `zae` names it: `catalog rework matching` |
-| `points[]` | the decision points it can answer, each as its service and its name: `catalog.before-encode`; or `*.<name>`, the point of that name of whichever addon has one, as the platform's automations name no addon |
-| `asks[]` | the steps that ask a model, each with its `step` and `sends`, the kinds of data it sends (section A step that asks a model) |
-| `settings[]` | its parameters, each with `name`, `label`, `labels` in other languages, `type` (`int`, `percent`, `duration`, `time`, `bool`, `choice`, `text`), `default`, and `least` and `most`, or `values`, where only some are taken |
 | `fills` | `true` where what it does adds to the library, so that the free-space floor pauses it |
-| `files[]` | each file with its name, one word with an ending, and its SHA-256: the flow, `flow.json`, and each script, `<name>.star` |
+| `campaign` | `true` where it works through a stock: a run then ends as done only where its progress is whole, or where nothing was left to do |
+| `runs` | `at-once`, how many of its runs go on at once, 1 to 10, 1 where it says nothing |
+| `parameters[]` | what an admin may set without changing the flow, each with `name`, `label`, `labels` in other languages, `type` (`int`, `percent`, `duration`, `time`, `bool`, `choice`, `text`), `default`, and `least` and `most`, or `values`, where only some are taken |
+| `starts[]` | what starts a run (section What starts a run) |
+| `steps[]` | the flow (section The flow) |
+| `layout` | where each start and step stands on the drawing; for a frame its size too |
+| remarks | what an admin wrote beside an entry (section The flow as code) |
 
-The manifest holds each file's checksum, so the manifest's own hash covers
-them all. A manifest with a field portal-api doesn't know, a file whose
-checksum differs, a command no service declares or that isn't open to
-automations (section What an automation acts as), a flow with a step the
-manifest doesn't cover, or two automations of one name is left out, and the
-page says why. A manifest and its files are 256 KiB at most.
+A definition has 200 steps at most, frames four deep, and 256 KiB as code. Its
+form is published in zaentrum/schemas as a JSON Schema, as the facts are.
 
-The free-space floor's, its checksums cut short:
+**What ships with the platform or an addon arrives with its release.** The
+platform's own come in portal-api's image as code. An addon names its own in its
+descriptor of version 2, under `extends.automations`, each with `key`, `path`,
+where the addon answers the code, and `sha256`, its checksum. portal-api reads
+them when it starts and when it reads the descriptors, and one that differs from
+the last it loaded becomes that automation's next version, with the `release` it
+came with. One whose checksum differs, that can't be read, that has a problem
+which keeps it from being published, or that names a command that is never open
+to automations is left out, and the page says why. Nobody edits what was loaded;
+an admin copies it (section Copying one).
 
-```json
-{
-  "schema": 1,
-  "key": "free-space-floor",
-  "version": "1.0.0",
-  "title": "free-space floor",
-  "starts": [{ "measured": true }, { "point": "catalog.before-encode" }, { "point": "*.before-take" }],
-  "actions": ["portal storage", "portal automations", "portal automations pause", "portal automations resume"],
-  "points": ["catalog.before-encode", "*.before-take"],
-  "files": [
-    { "name": "flow.json", "sha256": "9f2c…" },
-    { "name": "floor.star", "sha256": "41ab…" }
-  ]
-}
-```
+**What it may do is read from its steps**: the commands its steps and scripts
+call, whether each changes anything, the decision points it answers, the facts
+it reads, the automations it runs, and the kinds of data it sends to a model.
+Nothing of it is typed a second time, and the approval shows it.
+
+### What starts a run
+
+A start has an `id`, a `kind` and `next`, the step a run begins with. An
+automation may have several; each may begin at a step of its own.
+
+| Kind | Starts a run |
+|---|---|
+| `hand` | at an admin's **run now** |
+| `schedule` | at the times of `cron`, in the platform's time zone |
+| `fact` | when a fact of this name comes, `where` its fields hold the values named |
+| `measured` | each time the volumes were measured |
+| `point` | when a decision point asks (section Handing a decision point over): `catalog.before-encode`; or `*.<name>`, the point of that name of whichever addon has one, as the platform's automations name no addon |
+| `flow` | when another automation runs this one |
+| `failed` | when a run of another automation failed, of those in `of`, or of any |
+
+`hand` and `flow` may say with `takes[]` what has to be given, in the form of
+parameters. **run now** then asks for it. A run that a `failed` start began
+starts none itself where it fails, so that no failure calls itself.
 
 ### The flow
 
-`flow.json` is a list of steps. Each has an `id`, a `kind`, `next`, the step
-after it, and `otherwise`, the step that follows where it has no answer. A
-step without `otherwise` that has no answer ends the run as failed.
+A flow is steps and the connections between them. A step has an `id`, a `kind`,
+its settings and its **exits**. An exit names the step that follows; it may be
+an earlier one, as a campaign goes back for its next batch. An exit that names
+none ends the path: a run is `done` there, and `failed` where the exit was
+`failed`.
 
-| Kind | Does |
-|---|---|
-| `action` | calls one command of `actions[]`: `command`, and `params`, its inputs. A command that declares a plan is asked for its plan first, and called with the same inputs and what the plan read |
-| `script` | runs a script (section A script step) |
-| `model` | asks a model (section A step that asks a model) |
-| `choose` | goes to one of several steps by a value, with the `when` of [How an answer is shown](#how-an-answer-is-shown) |
-| `wait` | waits for a fact, a time, or the end of what an action started, as the command's `wait` declares it; always with a `limit`, 30 days at most |
-| `answer` | gives a decision point one of its outcomes, and ends the run |
-| `end` | ends the run as done, or as failed with a reason |
+| Kind | Does | Exits |
+|---|---|---|
+| `action` | calls one `command` with the inputs of `with`. One that declares a plan is asked for its plan first, and called with the same inputs and what the plan read. With `until-done` it waits for the end of what it began, as the command's `wait` declares it | `next` `late` `failed` |
+| `choose` | takes the first of its `cases[]` that holds for `value`: `is` or `not` one of some values, at `least` or at `most` a number, `set` or not | each case, `otherwise` |
+| `each` | a frame: does its steps for every item of the list `in`, `at-once` 1 to 20 of them, `most` of them, 10,000 at the most. `on-failure` says whether one that fails stops the rest, `go-on` or `stop`; `gives`, what is kept of each | `next` `failed` |
+| `parallel` | a frame: does its 2 to 10 `branches[]` side by side, and goes on when all have ended | `next` `failed` |
+| `wait` | waits `for` a time, `until` a time of day, or for a `fact` `where` its fields hold; for a fact with a `limit`, 30 days at most | `next` `late` `failed` |
+| `ask` | asks the admins for a yes, with what `show` holds; with a `limit`, 30 days at most | `yes` `no` `late` |
+| `tell` | tells the admins, in their bell, what `show` holds | `next` `failed` |
+| `script` | runs `code` (section A script step) | `next` `failed` |
+| `flow` | runs another automation with the inputs of `with`, and waits for its end | `next` `late` `failed` |
+| `model` | asks a model (section A step that asks a model) | `next` `failed` |
+| `answer` | gives a decision point one of its outcomes, and ends the run | none |
+| `end` | ends the run as `done`, or as `failed` with a `reason` | none |
 
-A value in a step comes from what started the run, the parameters or the
-answer of an earlier step, as `"{start.<path>}"`, `"{setting.<name>}"` and
-`"{<step>.<path>}"`. A flow may go back to an earlier step, as a campaign does
-after each batch; 1,000 steps without a wait end it as failed. A step may
-carry `progress`, the paths of how many are done and of how many: the run's
-page shows it. A campaign's flow says so with `campaign`, `true`: it then ends
-as done only where its progress is whole, or where nothing was left to do.
+- **A frame holds steps** and says with `first` which begins. Connections stay
+  inside it: none leads into a frame or out of it, and it ends when each path in
+  it has ended. In an `each`, `{item}` is the item and `{index}` its number from
+  1. The frame's answer holds `done`, `failed`, `left` and `results`. It takes
+  its exit `failed` where one of its items failed and `on-failure` is `stop`, or
+  a branch failed; what runs beside it then ends before its next step.
+- **Every step may have** a `title`; a `limit`, how long it may take; and
+  `progress`, the paths of how many are done and `of` how many, which the run's
+  page shows.
+- **Trying again.** `action` and `flow` may have `retry`: `times`, 1 to 10, the
+  first `wait`, doubled each time, and the `longest`. The step takes its exit
+  `failed` after the last. A plan is made anew for each try.
+- **A value** comes from what started the run, a parameter, or the answer of a
+  step that came before: `"{start.<path>}"`, `"{setting.<name>}"`,
+  `"{<step>.<path>}"`, `"{run.id}"`. After a `failed` exit `"{<step>.reason}"`
+  says why. A value that isn't there is empty. A command, a fact and an
+  automation are named as they are, never by a value, so that the approval can
+  show them.
+- **1,000 steps without a wait** end a run as failed, and 100,000 in all.
+
+A `tell` and an `ask` show names and values, never a sentence, and nothing a
+model wrote. The bell names the automation, and leads to the run.
+
+### The flow as code
+
+The code is the whole definition as text, in a strict part of YAML. The drawing,
+the list and the code show the same definition, and a change in one is there in
+the other two at once. The free-space floor:
+
+```yaml
+# Keeps room on the library's disk.
+flow: 1
+title: free-space floor
+
+starts:
+  - id: measured
+    kind: measured
+    next: read-floor
+  - id: before-encode
+    kind: point
+    point: catalog.before-encode
+    next: read-room
+
+steps:
+  - id: read-floor
+    kind: action
+    command: portal storage
+    retry:
+      times: 3
+      wait: 1m
+      longest: 10m
+    next: read-automations
+    failed: not-measured
+
+  - id: read-automations
+    kind: action
+    command: portal automations
+    next: which-side
+
+  - id: which-side
+    kind: choose
+    value: "{read-floor.floor.state}"
+    cases:
+      - name: below
+        is: [below]
+        next: hold-back
+      - name: above
+        is: [above]
+        next: let-go
+
+  - id: hold-back
+    kind: each
+    in: "{read-automations.automations}"
+    first: fills
+    steps:
+      - id: fills
+        kind: choose
+        value: "{item.fills}"
+        cases:
+          - name: fills the library
+            is: [true]
+            next: pause
+      - id: pause # one an admin paused stays the admin's
+        kind: action
+        command: portal automations pause
+        with:
+          name: "{item.name}"
+
+  - id: let-go
+    kind: each
+    in: "{read-automations.automations}"
+    first: fills-too
+    steps:
+      - id: fills-too
+        kind: choose
+        value: "{item.fills}"
+        cases:
+          - name: fills the library
+            is: [true]
+            next: resume
+      - id: resume
+        kind: action
+        command: portal automations resume
+        with:
+          name: "{item.name}"
+
+  - id: not-measured
+    kind: end
+    outcome: failed
+    reason: no answer
+
+  # A question is answered from the same figure.
+  - id: read-room
+    kind: action
+    command: portal storage
+    next: room
+
+  - id: room
+    kind: choose
+    value: "{read-room.floor.state}"
+    cases:
+      - name: below
+        is: [below]
+        next: later
+    otherwise: now
+
+  - id: later
+    kind: answer
+    outcome: later
+    reason: below-floor
+
+  - id: now
+    kind: answer
+    outcome: now
+
+layout:
+  measured: [0, 60]
+  before-encode: [0, 440]
+  read-floor: [200, 60]
+  read-automations: [400, 60]
+  which-side: [600, 60]
+  hold-back: [810, 0, 400, 150]
+  fills: [16, 48]
+  pause: [216, 48]
+  let-go: [810, 180, 400, 150]
+  fills-too: [16, 48]
+  resume: [216, 48]
+  not-measured: [400, 200]
+  read-room: [200, 440]
+  room: [400, 440]
+  later: [600, 390]
+  now: [600, 500]
+```
+
+Its third start, before an addon takes a release, is left out here: it is a
+start of the kind `point` like the second, answered with `take` or `hold`.
+
+- **One definition has one text.** The writer has one order for the fields, one
+  way to write each value, and a blank line between two steps. So two versions
+  compare line by line, and a step that was moved changes one line of `layout`.
+- **Text the reader takes** is YAML without anchors, tags, a second document,
+  braces or folded text. A list or a text with several lines is written one
+  way each: `[a, b]`, or a `-` for each value, and `|`. A text that YAML takes
+  for a number, a time or a yes stands in quotes. What isn't taken is refused
+  with its line.
+- **A remark is kept.** One above an entry, or at the end of its line, belongs
+  to that entry, moves with it and goes with it; one after the last entry
+  belongs to the whole. One on a single value of a list goes above the list.
+  Blank lines are the writer's.
+- **`layout` stands last**, a line for each step: how far right and how far down,
+  in a frame from the frame's corner; for a frame its width and height after
+  them. A line whose step is gone is dropped. A step without a line is placed by
+  the editor. A comparison leaves `layout` out.
+- **What stands in the code as typed** is written anew, in the one form, with the
+  next change on the drawing or in the list, and at **publish**.
+- **No secret.** A definition holds no password and no key, as an automation has
+  none.
+
+The reader and the writer are in portal-api and in the portal, and both hold to
+one set of texts in zaentrum/schemas: what each reads, writes and refuses, and
+with which code at which line.
 
 ### Approving one
 
 Nothing an automation brings runs before an admin has approved it.
 
 - **An approval holds for what was shown, and for nothing else**: the starts,
-  the commands, the decision points, the kinds of data sent to a model and
-  where they go, whether it fills the library, the parameters with their
-  defaults, the flow and the scripts. **approve** names the manifest's hash and
-  where the data goes, as the admin was shown them; where either changed
-  since, it is refused and nothing is approved.
+  the commands, the decision points, the facts and the automations it runs, the
+  kinds of data sent to a model and where they go, whether it fills the library,
+  the parameters with their defaults, the flow and its scripts. It is kept by
+  the **hash of the meaning**: the SHA-256 of the definition as canonical JSON
+  ([RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)) without `layout`, the
+  remarks, the titles and the labels, which change nothing a run does. **approve**
+  and **publish** name that hash and where the data goes, as the admin was
+  shown them; where either changed since, it is refused and nothing is approved.
+- **What is made on the installation is approved as it is published**, by the
+  admin who publishes (section Publishing).
 - **An addon's** is approved in the addon's own install, whose check lists it
   beside what the addon adds to the apps
   ([chino, chapter 19](../chino/addons.md#1943-approval)). **The platform's**
   wait, on a new platform and after the update that first brings them, until an
   admin approves each on the page.
-- **A new version waits for approval**, and the approved one goes on until
-  then: portal-api keeps its files. Two go on without one: an addon's in which
-  nothing but the version, the title and the labels changed; and one of the
-  platform's own that was approved, after an update of the platform, unless it
-  asks for a command, a point, a start or a kind of data the approved one
-  lacked, or no longer says `fills`.
+- **A new version that was loaded waits for approval**, and the approved one
+  goes on until then. Two go on without one: one whose meaning is the approved
+  one's; and one of the platform's own that was approved, after an update of the
+  platform, unless it asks for a command, a point, a start, a fact, an
+  automation or a kind of data the approved one lacked, or no longer says
+  `fills`.
 - **Data about a person** is approved apart, with a tick of its own that is
   never set beforehand, and never by a scripted install.
 - **An admin can withdraw an approval** on the automation's page. It then waits
@@ -2414,8 +2623,9 @@ Nothing an automation brings runs before an admin has approved it.
   The approval guards against mistakes and against what the addon's automations
   do later, not against a hostile console.
 
-An automation is in one of three states: `on`, `paused`, `waits for approval`.
-One whose approved version goes on while a newer one waits is `on` or `paused`.
+An automation is in one of four states: `draft`, never published; `on`;
+`paused`; `waits for approval`. One whose approved version goes on while a newer
+one waits is `on` or `paused`.
 
 ### What an automation acts as
 
@@ -2431,6 +2641,7 @@ reaches the runner. For each call portal-api signs a pass with the key of
 | `sub` | the automation's full name |
 | `run`, `step`, `call` | the run, the step, and the call's number, counted over the whole run |
 | `command` | the one command it is for; for a question to a model adapter, `model` |
+| `test` | `true` in a test (section Testing a flow), and nothing otherwise |
 | `request` | the SHA-256 of the one request it is for: its method, its path with the query as the service receives it, and its body, with a line break between them |
 
 It names no `role`, so that a route that takes the addons' pass refuses it.
@@ -2438,7 +2649,7 @@ It names no `role`, so that a route that takes the addons' pass refuses it.
 - **Before each pass and each question** portal-api checks, at that moment,
   that the runner is on and the automation approved, installed and not paused.
   Otherwise it signs nothing: a paused run waits, any other ends as `stopped`.
-- **It signs a pass only for a command the approved manifest lists**, and for
+- **It signs a pass only for a command the approved version names**, and for
   the service's `points.answer` where the question was asked of this
   automation.
 - **The service checks** the signature, the type, that the pass is for it and
@@ -2508,18 +2719,19 @@ source, and nothing here needs an engine from outside.
   of the same automation; a schedule or a measuring that comes while the run
   the last one started goes on starts none either. A question always starts
   its own.
-- **10 runs go on at once**, the others wait in the order they came; a wait
-  holds no place. Runs that a question or a measuring started take none of the
+- **10 runs go on at once**, of one automation as many as its `at-once` says; the
+  others wait in the order they came; a wait holds no place. Runs that a question or a measuring started take none of the
   10: each begins at once. Of one point the runner takes 10 questions at a time
   and leaves any other unanswered, whatever the asking service does.
 - **An action is called once.** The command's key is the run's id, the step's
   and the call's number, so that a step that comes again and a script's second
   call each have one of their own. A service that doesn't answer is asked again
-  after 1 and after 5 minutes with the same key; the service answers a key it
+  after 1 and after 5 minutes, or as the step's `retry` says, with the same key; the service answers a key it
   has seen with the first call's answer and starts nothing (`commands[].key`).
 - **A changed selection is refused.** A command whose plan answered a count
   and a fingerprint gets them back, and refuses where the titles changed
-  since. The step then has no answer.
+  since. The step then takes its exit `failed`, or its next try, with a plan made
+  anew.
 - **It goes on after a restart.** What a run did and what it waits for is
   written before the next step begins. Where portal-api runs more than once,
   one of them holds a run and says so every 20 seconds; a run nobody has held
@@ -2542,12 +2754,60 @@ source, and nothing here needs an engine from outside.
 - **Off** (section The switch, in the resource), the runner reads nothing and
   answers nothing, and every run ends as `stopped`. Each decision point takes
   its default.
+- **A run goes on by its log.** The runner keeps no other record of where a run
+  stands. Taken up again, it goes through the flow from the start with the
+  answers the log holds, and calls nothing twice. A run ends with the version
+  and the parameters it began with, though a newer version was published
+  meanwhile.
+- **More starts than `at-once` allows** wait their turn, 10,000 of one automation
+  at most; one past that is written into the log as a run that failed,
+  `over its limit`.
+- **A wait for a fact misses none**: it is met by one that came since the step
+  before it began, too. The runner keeps the facts that a version which runs
+  starts on or waits for, for 7 days.
+- **A question to the admins** (`ask`) stands in their bell and on the run's page
+  until one of them answers, whoever is first; the log keeps who and when. Past
+  its `limit` it takes `late`.
+
+### Running it again from a step
+
+A run that failed can be run again from the step that failed, or from one before
+it: **run again from here**, on the run's page. It is a new run, which names the
+old one. The steps before keep the answers of the old run, written into its log
+as `kept`; the step and what follows are done anew, each plan too.
+
+- **version**: the one the old run had, or the one that runs now, where that
+  still has the step on the same level. The admin chooses; the second is set
+  where it differs, as one mostly mends the flow first.
+- **A call that had no answer** is made again with the key it had, so that a
+  service that did it after all does nothing twice, as long as it keeps the key
+  (7 days) and the inputs are the same.
+- **Inside an `each`** the items that ended well are kept, and those that failed
+  are done again.
+
+### Testing a flow
+
+**test** runs the draft, or a version, and changes nothing. It needs no approval.
+
+- **The input** is a past run's, whichever start it had, or typed: the form of
+  the start's fact, filled with the example its schema brings.
+- **What only reads is called**; for what changes something the plan alone is
+  asked for. The call itself is not made: its answer is the past run's of the
+  same step, or one the admin types, and without either the path ends there as
+  `not called`. The pass for a test says so (`test`, `true`), and a service
+  refuses it for every command that changes something.
+- **Waits are not waited for, nobody is told or asked, and no model is asked**:
+  each step has the past run's answer or one that is typed. A script runs as it
+  would.
+- **The result is drawn on the flow** as a run is, marked `test`. It is kept for
+  a day, and counts as no run.
 
 ### The run log
 
 Every run is kept for 90 days after it ended, as long as the setting says, and
 one that goes on is always kept. It holds what started it, with the fact; each
-step with when it began, its kind, what it was given and what it answered; a
+step with when it began, where in the flow and which item of a frame it was, its
+kind, what it was given and what it answered; a
 plan and the call after it; what it waited for; what it changed, as the
 services answered it; and its end. An input or an answer past 64 KiB is cut
 and says so. A value a command declares `secret` is written as “set”.
@@ -2555,14 +2815,14 @@ and says so. A value a command declares `secret` is written as “set”.
 | State of a run | Is |
 |---|---|
 | `running` | a step goes on |
-| `waiting` | for a fact, a time, the end of an action or, before its first step, a place among the 10 |
+| `waiting` | for a fact, a time, a person's answer, another automation, the end of an action or, before its first step, a place among the 10 |
 | `paused` | with the automation |
 | `done` | it came to its end |
 | `stopped` | it ended from outside, for one of these reasons: `by an admin`, `restored`, `switched off`, `approval withdrawn`, `removed`, `paused`, the last only for one a question started |
 | `failed` | it ended any other way, a campaign that ended before its end among them |
 
 A run that failed has one of these reasons: `refused` (a service said no),
-`no answer` (a service, a model or a wait past its limit), `no adapter` (a
+`no answer` (a service, a model, a person or a wait past its limit), `no adapter` (a
 model step with none connected), `not approved` (a question that would send a
 kind of data, or go to a place, the approval doesn't name),
 `selection changed`, `script error`, `over its limit`, `not declared` (an
@@ -2585,12 +2845,12 @@ reached, under `points`:
 | `points.read` | the declared command that answers its points, each with `name`, `label` with `labels` in other languages, `outcomes[]` with the same two, `default`, `deadline` in seconds, `automation`, the one it is handed to, and `waiting`, how many titles wait there |
 | `points.hand` | the declared command that hands one to an automation, or to none |
 | `points.ask` | the topic a point asks on, with the question's id, the point, the automation it is asked of, the outcomes offered, until when, and its input |
-| `points.answer` | the declared command that takes an answer: the question's id, an outcome, and a reason, 80 characters at most. No manifest lists it |
+| `points.answer` | the declared command that takes an answer: the question's id, an outcome, and a reason, 80 characters at most. No flow names it |
 
 - **The setting is the service's.** The page reads who a point is handed to
   from the service and has it changed there; the portal keeps no copy.
-- **One automation at a time**, one that is approved and whose manifest lists
-  the point.
+- **One automation at a time**, one that is approved and has a start
+  for the point.
 - **The service holds the deadline.** An answer after it, an outcome the point
   doesn't have, no answer, an automation that is paused, not approved, fails or
   is gone, the runner switched off: the point takes its default, or holds where
@@ -2610,13 +2870,14 @@ reached, under `points`:
 
 ### A script step
 
-A script is a file in Starlark, a language made to be embedded, that reads as
-Python does. It defines `run(input)` and returns the step's answer.
+A script stands in its step, as `code`, in Starlark, a language made to be
+embedded, that reads as Python does. The step's `calls[]` names the commands it
+calls. It defines `run(input)` and returns the step's answer.
 
 - **Given:** what started the run, the parameters, the answers of the steps
   before, and `now`, the time the run began. Nothing else.
 - **Two functions beside the language's own:** `plan(command, params)` and
-  `call(command, params)`, for the commands of `actions[]` alone. A command
+  `call(command, params)`, for the commands of `calls[]` alone. A command
   that declares a plan is refused where its plan was not asked for before, in
   the same run and with the same inputs; one plan is good for one call. The
   runner writes each into the run log as a step's.
@@ -2631,7 +2892,7 @@ Python does. It defines `run(input)` and returns the step's answer.
   returned. portal-api holds the time and the memory from outside the process,
   and ends it past either.
 - **An error, a limit reached, or an answer that was not declared** is no
-  answer: `otherwise` follows, or the run fails.
+  answer: the exit `failed` follows.
 
 **try** runs a script again with what a past run gave it. The answers of its
 actions come from that run's log and nothing is called; an action the past run
@@ -2648,7 +2909,7 @@ its answer. It calls nothing itself.
 |---|---|
 | `question` | the text, with the values the flow fills in, 16 KiB at most once filled |
 | `answer` | the shape of the answer: `choice` with its `values`; `number` with `least` and `most`; `text` with `most`, its length; or an object of these. 4 KiB at most |
-| `sends` | the kinds of data in the question, as the manifest's `asks[]` declares them |
+| `sends` | the kinds of data in the question, as the approval shows them |
 | `limit` | how long it waits, 60 seconds at most |
 
 | Kind of data | Is |
@@ -2660,7 +2921,7 @@ its answer. It calls nothing itself.
 
 - **What is not declared is not sent.** A command declares the kinds its answer
   and its plan hold, `commands[].data`; a fact or a question of the catalog is
-  `title` and `file`; the manifest's own text and the parameters are of none
+  `title` and `file`; the flow's own text and the parameters are of none
   of the four. Every other value is undeclared and is never sent. What a script
   made of values is of every kind they were, and an answer of every kind its
   question held. A question that holds an undeclared value, or a kind the
@@ -2735,20 +2996,22 @@ Figure 1 shows the tab automations on a computer.
 
 ![Figure 1: the automations tab on a computer, at 1280 × 800](./img/automations-computer.png)
 
-Figure 1: the automations tab, six automations.
+Figure 1: the automations tab, seven automations.
 
 1. The switch **automations**: `spec.automations.enabled`.
-2. The three tabs. The number beside one is what waits for an admin there; none
+2. **new**: a title and a name; then the editor, empty. Its menu has
+   **import**, which takes a file with the code.
+3. The three tabs. The number beside one is what waits for an admin there; none
    where nothing does.
-3. **from**: `platform`, the addon's name, or `own`.
-4. **version**: the one that runs. Under it `new` with the newer one that waits
-   for approval, where there is one.
-5. **state**: `on`, `paused`, `waits for approval`. Under `paused`, each who
-   paused it: `admin`, `restore` or an automation's title.
-6. **last run**: its state, and how long ago it began.
+4. **from**: `platform`, the addon's name, or `own`.
+5. **version**: the one that runs. Under it `new` with the newer one that waits
+   for approval, or `draft` where one differs from it.
+6. **state**: `draft`, `on`, `paused`, `waits for approval`. Under `paused`, each
+   who paused it: `admin`, `restore` or an automation's title.
+7. **last run**: its state, and how long ago it began.
 
-The rows are in the order: something to approve, paused, on; then by title. A row
-opens the automation's page.
+The rows are in the order: something to approve, paused, on, draft; then by
+title. A row opens the automation's page.
 
 Figure 2 shows the same page on a phone while it loads, with nothing in it, and
 where it could not be read. On a phone the columns after the first two stand
@@ -2758,42 +3021,175 @@ under the title, as the design system's table has it.
 
 Figure 2: loading; no automations; couldn't load.
 
+Figure 3 shows what an admin does with a phone: the list, a flow read as a list,
+a run, and a question to answer.
+
+![Figure 3: automations on a phone: the list, a flow, a run that failed and a question](./img/flow-phones.png)
+
+Figure 3: the automations; the flow as a list; a run on it; a run that asks.
+
 ### An automation's page
 
-`/portal/automations/<name>`, figure 3. Its header has the actions its state
-allows: **approve** where it or its newer version waits, or where its questions
-to a model would now go outside and were not approved so; **run now** where
-`starts[]` holds `hand`; **pause** until an admin has paused it, and **resume**
-while any pause stands; and under the menu **copy**,
-**withdraw approval**, which asks first, and for a copy **remove**.
+`/portal/automations/<name>`, figure 4. Its header has the actions its state
+allows: **edit** for one of the installation's own; **approve** where it or its
+newer version waits, or where its questions to a model would now go outside and
+were not approved so; **run now** where `starts[]` holds `hand`; **pause** until
+an admin has paused it, and **resume** while any pause stands; and under the
+menu **copy**, **export**, **withdraw approval**, which asks first, and for one of
+the installation's own **remove**.
 
-![Figure 3: an automation's page on a computer, at 1280 × 1100](./img/automation-computer.png)
+![Figure 4: an automation's page on a computer, at 1280 × 1100](./img/automation-computer.png)
 
-Figure 3: the page of the platform's free-space floor.
+Figure 4: the page of the platform's free-space floor.
 
 1. The state, and the actions it allows.
-2. What it is: from, version, starts, with a schedule its next run, approved
-   by, approved on. For a copy also **copied from** with that version, and
-   **original now** where the original is newer.
+2. What it is: from, version, with the `release` it came with, starts, with a
+   schedule its next run, approved by, approved on. For a copy also **copied
+   from** with that version, and **original now** where the original is newer.
 3. **parameters**, each with its value; **change** opens them
    ([Settings and setup](./settings.md#an-automations-parameters)).
 4. **may do**: each command it calls, with its service and whether it changes
    anything; the decision points it can answer; what it sends to a model.
-5. **files**: the flow and its scripts. One opens in a dialog, a script with
-   **try**.
+5. **flow**: how many steps, and **open**: the drawing, the list and the code, to
+   read alone where it is not the installation's own. **versions**: the last
+   ones, with who and when; **compare** (section Versions and comparing).
 6. **runs**, the newest first: started, started by, state, took, and for a
    campaign its progress. **show more** adds 50.
 
-![Figure 4: an automation's page on a phone, loading, without runs and failed](./img/automation-phones.png)
+![Figure 5: an automation's page on a phone, loading, without runs and failed](./img/automation-phones.png)
 
-Figure 4: loading; an automation that has not run; couldn't load.
+Figure 5: loading; an automation that has not run; couldn't load.
 
-**approve** opens the question of figure 5, which holds everything the approval
-holds for. What differs from the version approved before has `new` beside it.
+### The editor
 
-![Figure 5: approving an automation, on a computer at 1280 × 1160](./img/automation-approve-computer.png)
+`/portal/automations/<name>/edit`, figure 6. It shows the draft, in one of three
+views: **drawing**, **list**, **code**. What is selected stays selected from view
+to view.
 
-Figure 5: approving a new version of an addon's automation.
+![Figure 6: the editor with the free-space floor drawn, on a computer at 1280 × 860](./img/flow-editor-computer.png)
+
+Figure 6: a copy of the free-space floor in the editor, drawn.
+
+1. The title, and the state of the draft: `saved` with the time, `not saved`, or
+   `problems` with their number, which opens the list of them.
+2. The three views, and **both**: code beside the drawing.
+3. **undo**, **redo**, **test** and **publish**.
+4. **steps**, the palette: a search, then the flow's own kinds, then what each
+   service and addon declares. One is dragged onto the drawing, or added after
+   the selected step by a press or Enter.
+5. A start.
+6. A step: its kind, its title or else its id, what it calls or asks, a mark for
+   a remark. Its exits stand on its right side, each with its name but `next`.
+7. A frame, with its steps in it. It grows with them.
+8. A connection. It is drawn from an exit to a step; dropped where nothing is, it
+   opens the palette, and the step chosen is put there and connected.
+9. **zoom**, **all in view**, **tidy**, which places every step anew, and the
+   overview.
+
+**The palette** is made from the declarations: a step for each command open to
+automations, with its `summary`; a start and a wait for each fact a service
+declares; a start and an answer for each decision point; the automations that
+start by `flow`, as steps; and a `model` step where an adapter is connected. A
+command an automation may not call is not on it.
+
+**A step's form** opens beside the drawing when it is selected, figure 7.
+
+![Figure 7: a step's form open in the editor, on a computer at 1280 × 860](./img/flow-step-computer.png)
+
+Figure 7: the form of a step that calls a command.
+
+1. **id** and **title**. Another id is written into every connection, value and
+   remark that names the step.
+2. The command, its service, and whether it changes anything; its summary shows
+   over its name.
+3. **inputs**, each by its declared type: a text, a number, a switch, a choice, a
+   list. A required one is marked.
+4. A value from before: the button in the field lists what the start, the
+   parameters and the earlier steps give, by the paths their declarations and
+   the last run name; the value stands in the field with its name.
+5. **after it**: a select for each exit, with the steps of the same level, `—` and
+   **new step**.
+6. **try again** and **limit**.
+7. **remark**.
+
+The form of `choose` has a line for each case, and that of `script` its commands
+and the code. A press beside the step, or Escape, closes the form.
+
+**The code**, figure 8, is a text field with numbered lines and the language's
+colours; `layout` is folded. What is typed is read 0.3 seconds after the last
+key.
+
+![Figure 8: the same flow as code, on a computer at 1280 × 860](./img/flow-code-computer.png)
+
+Figure 8: the same flow, the view code, with a problem in line 85.
+
+1. A step's lines. The line the cursor stands in selects its step.
+2. A remark.
+3. **layout**, folded.
+4. **problems**: each with its line; a press goes there.
+
+**A new flow** is empty, figure 9: it asks for its start first.
+
+![Figure 9: a new flow, on a computer at 1280 × 860](./img/flow-empty-computer.png)
+
+Figure 9: a new flow, with nothing in it.
+
+1. **start**: the kinds of start.
+2. **publish** is off until there is a start and a step.
+
+**A fault and a problem.** A fault is code that can't be read. A problem is a
+flow that can be read and can't run: a required input without a value, a value of
+a step that doesn't come before, a command no service offers or one that isn't
+open, a point nobody has, an exit to a step of another level, an `each` without a
+list, a start that leads nowhere. A step nothing leads to is a **hint**, and
+keeps nothing from being published.
+
+![Figure 10: a fault in the code, on a computer at 1280 × 860](./img/flow-fault-computer.png)
+
+Figure 10: the code with a fault in line 28, and the drawing beside it.
+
+1. The line, with what is wrong with it.
+2. The drawing stays as the code last could be read, grey, and takes no change.
+3. **test** and **publish** are off.
+
+From 1,200 pixels on **code** may stand beside the drawing (**both**), as in figure
+10. A problem is marked on its step, in the list and at its line; a fault at its
+line, and as **code: fault** where the draft's state stands, which opens that
+line.
+
+- **The draft saves itself** a second after each change, with the revision it
+  began from. A code with a fault is saved as it was typed.
+- **Two admins.** Another's save shows within 5 seconds where nothing of one's
+  own is unsaved. Otherwise the save is refused, and a banner says **changed
+  by**, with the name and the time, and offers **compare**, **take theirs** and
+  **keep mine**, which saves over theirs. Nothing is merged.
+- **undo** and **redo** go back and forth over every change since the page was
+  opened, whichever view made it.
+- **Leaving** asks nothing, as the draft is saved. **drop draft**, in the menu,
+  asks first, and goes back to the version that runs.
+
+**From the keyboard.** Tab goes through the header, the palette, the drawing and
+the form. In the drawing Tab goes from step to step in the order of the flow,
+the arrows move the selected one, Enter opens its form, Delete takes it out, and
+**A** adds a step after it: the palette's search takes the name, Enter adds it.
+Its exits are set in the form. Ctrl or ⌘ with Z undoes. The list has the same
+keys and is what a screen reader reads best: each step with its number, its
+kind, its title and where each exit leads.
+
+**On a phone**, and on every screen narrower than 768 pixels, the editor doesn't
+open: **flow** shows the list, to read.
+
+### Publishing
+
+**publish** opens a question, figure 11, that holds everything the approval holds
+for. What differs from the version approved before has `new` beside it. The
+admin publishes and approves in one: the draft becomes the next version, and it
+runs from the next start on. **approve** on a loaded version opens the same
+question.
+
+![Figure 11: approving an automation, on a computer at 1280 × 1160](./img/automation-approve-computer.png)
+
+Figure 11: approving a new version of an addon's automation.
 
 1. The version asked for, the one approved before, its starts, and whether it
    **fills the library**.
@@ -2801,80 +3197,121 @@ Figure 5: approving a new version of an addon's automation.
 3. **decision points**.
 4. **sent to a model** by kind of data, with where it goes:
    `on the installation` or `outside`, as the adapter it would ask is counted.
-5. **parameters** with their defaults, and **files**.
-6. The tick for data about a person, there only where the manifest sends it;
-   **approve** is off until it is set.
+5. **parameters** with their defaults, and the **flow**, with how many steps are
+   new, changed and gone, and **compare**.
+6. The tick for data about a person, there only where the flow sends it;
+   the button is off until it is set.
+
+- **note**, a line of 120 characters at most, stands beside the version. It is
+  optional.
+- **A first version starts paused** where the automation is a copy, and on
+  otherwise.
+- **A new version keeps** the pauses, the parameters' values whose parameter is
+  still there with the same type and range, and the decision points it was
+  handed and still answers. A point it no longer answers takes its default.
+
+### Versions and comparing
+
+Every version is kept as long as the automation is. **compare** puts two of
+them side by side, or the draft and a version, as code without `layout`: the
+lines that differ are marked, and lines that are the same are folded. On the
+drawing the steps are marked `new`, `changed` and `gone`.
+
+- **An older version comes back** with **take as draft**, and then **publish**.
+- **export** writes a version's or the draft's code to a file,
+  `<name>.yaml`. **import** takes one, as the draft of an automation of the
+  installation's own or as a new one; it is checked as a draft is, and approved
+  as it is published.
 
 ### Copying one
 
-**copy** makes an automation of the installation's own: the manifest, its files
-and its parameters as they are, under a title the admin types and the name
-`own.<key>`. It is paused, and decides nothing yet; the original stays as it
-is. A copy of one that is not approved waits for approval itself.
+**copy** makes an automation of the installation's own: the definition and the
+parameters' values as they are, under a title the admin types and the name
+`own.<key>`, as a draft. The original stays as it is; **pause original** in the
+question pauses it when the copy is first published, so that the two don't do
+the same.
 
-- A copy's files are changed in the portal, as text, or with
-  `zae portal automations save`. Saving checks the manifest and the flow as an
-  install does, and shows what is wrong with its line.
-- **Saving approves it**, by the admin who saves, where it asks for no more than
-  was approved. Where it does, saving opens the approval's question.
 - No update of the platform or an addon changes a copy. Where the original has a
   new version, the copy's page says so, and **compare** shows the two versions
   of the original side by side; the platform's release notes name what changed
   in its own.
-- **remove** deletes the copy and its parameters; its runs stay until their time
-  is over. A decision point it was handed takes its default from then on.
+- **remove** deletes an automation of the installation's own with its versions,
+  its draft and its parameters; its runs stay until their time is over. A
+  decision point it was handed takes its default from then on.
 
 ### A run's page
 
-`/portal/automations/<name>/runs/<id>`, figure 6.
+`/portal/automations/<name>/runs/<id>`, figure 12. It draws the run on the flow
+of the version it had.
 
-![Figure 6: a campaign's run on a computer, at 1280 × 960](./img/automation-run-computer.png)
+![Figure 12: a run that failed, drawn on the flow, on a computer at 1280 × 960](./img/flow-run-computer.png)
 
-Figure 6: a campaign that waits for a batch.
+Figure 12: a campaign's run, one step failed.
 
-1. The state, and **stop** while it goes on. Stopping asks first.
+1. The state and the **reason**, one of the list in section The run log; **stop**
+   while it goes on, which asks first.
+2. The two views: **drawing** and **steps**.
+3. A step that ended well, with how long it took. A step the run didn't come to
+   is grey, a connection it took is bright.
+4. An `each`, with how many items are done and failed. Its number field goes from
+   item to item; the failed one is shown first.
+5. The step that failed.
+6. What it was given and what it answered, with the service's own sentence under
+   **details**, and **run again from here**.
+
+A row of **steps**, figure 13, is one step at one time: the newest first.
+
+![Figure 13: a campaign's run on a computer, at 1280 × 960](./img/automation-run-computer.png)
+
+Figure 13: a campaign that waits for a batch, the view steps.
+
+1. The state, and **stop**.
 2. What it is: automation, version, started, started by, waits for, until.
 3. **progress**, where the flow gives it.
-4. **steps**, the newest first: time, step, kind, state and answer. A row opens
-   what the step was given and what it answered.
+4. **steps**: time, step, kind, state and answer. A row opens what the step was
+   given and what it answered.
 5. A plan and its call are two rows, the plan first: here of
    `catalog retire due`, the one command that lets an automation retire.
 
-Figure 7 is a run that failed, with a step that asked a model and a script
+Figure 14 is a run that failed, with a step that asked a model and a script
 opened.
 
-![Figure 7: a failed run on a computer, at 1280 × 1100](./img/automation-run-failed-computer.png)
+![Figure 14: a failed run on a computer, at 1280 × 1100](./img/automation-run-failed-computer.png)
 
-Figure 7: a run that failed at a script.
+Figure 14: a run that failed at a script.
 
-1. **reason**, one of the list in section The run log.
+1. **reason**.
 2. The step that failed, with the script's own message under **details**.
 3. **try** opens the script with this run's input.
 4. A step that asked a model: the adapter, the model and its version, the
    question and the answer, each as the log keeps it.
 
-![Figure 8: a run's page on a phone, loading, before its first step and failed to load](./img/automation-run-phones.png)
+![Figure 15: a run's page on a phone, loading, before its first step and failed to load](./img/automation-run-phones.png)
 
-Figure 8: loading; a run that waits for its place, without a step yet; couldn't
+Figure 15: loading; a run that waits for its place, without a step yet; couldn't
 load.
 
-Figure 9 is a script after **try**.
+A run that waits for a yes has what the step shows and the buttons **yes** and
+**no** above everything else, as on the phone in figure 3.
 
-![Figure 9: trying a script, on a computer at 1280 × 800](./img/automation-script-computer.png)
+Figure 16 is a script after **try**.
 
-Figure 9: a script of a copy, tried with a past run's input.
+![Figure 16: trying a script, on a computer at 1280 × 800](./img/automation-script-computer.png)
 
-1. The script, as text; it is read only where the automation is no copy.
+Figure 16: a script of a copy, tried with a past run's input.
+
+1. The script, as text; it is read only where the automation is not the
+   installation's own.
 2. **run**, whose input it is tried with.
 3. What the past run answered and what it answers now, with `same` or
    `different`; the language's steps it took.
-4. **save**, for a copy alone.
+4. **take**, for one of the installation's own: writes it into the draft.
 
 ### The decision points' page
 
-![Figure 10: the decision points tab on a computer, at 1280 × 800](./img/automation-points-computer.png)
+![Figure 17: the decision points tab on a computer, at 1280 × 800](./img/automation-points-computer.png)
 
-Figure 10: the decision points of the catalog and of an addon.
+Figure 17: the decision points of the catalog and of an addon.
 
 1. **point**, with its service under it.
 2. **handed to**: an automation's title, or “—” for none.
@@ -2882,18 +3319,18 @@ Figure 10: the decision points of the catalog and of an addon.
 4. **outcomes**: all it takes.
 5. **deadline**, and **waiting**: how many titles wait there.
 6. **change** opens the choice of who it is handed to: “—”, and each approved
-   automation whose manifest lists the point.
+   automation with a start for the point.
 
-![Figure 11: the decision points tab on a phone, loading, empty and with a service missing](./img/automation-points-phones.png)
+![Figure 18: the decision points tab on a phone, loading, empty and with a service missing](./img/automation-points-phones.png)
 
-Figure 11: loading; no decision points; one service that didn't answer, the
+Figure 18: loading; no decision points; one service that didn't answer, the
 others shown.
 
 ### The model adapters' page
 
-![Figure 12: the model adapters tab on a computer, at 1280 × 800](./img/automation-adapters-computer.png)
+![Figure 19: the model adapters tab on a computer, at 1280 × 800](./img/automation-adapters-computer.png)
 
-Figure 12: two adapters, one on the installation and one that leaves it.
+Figure 19: two adapters, one on the installation and one that leaves it.
 
 1. **adapter**, by the addon's title, with what it connects to under it.
 2. **questions go**: `on the installation` or `outside`, as portal-api counts it.
@@ -2902,15 +3339,15 @@ Figure 12: two adapters, one on the installation and one that leaves it.
 5. **default**, on one of them.
 6. **setup** opens the addon's own setup.
 
-![Figure 13: the model adapters tab on a phone, loading, empty and failed](./img/automation-adapters-phones.png)
+![Figure 20: the model adapters tab on a phone, loading, empty and failed](./img/automation-adapters-phones.png)
 
-Figure 13: loading; no model adapters; couldn't load.
+Figure 20: loading; no model adapters; couldn't load.
 
 ### The floor on the storage page
 
-![Figure 14: the storage page with the free-space floor, on a computer at 1280 × 800](./img/storage-floor-computer.png)
+![Figure 21: the storage page with the free-space floor, on a computer at 1280 × 800](./img/storage-floor-computer.png)
 
-Figure 14: the storage page, the library's disk below the first mark
+Figure 21: the storage page, the library's disk below the first mark
 ([the free-space floor](#the-free-space-floor)).
 
 1. **state**: `above`, `below`, or `off` where the automation is not on.
@@ -2940,18 +3377,26 @@ changes.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `state`, `pausedBy`, each who paused it, `lastRun`; `pausedByRestore`, how many a restore's pause stands on; and those left out, with why |
+| `GET /api/portal/automations` | `enabled`; every automation with `name`, `title`, `from`, `version`, `draft`, `state`, `fills`, `pausedBy`, each who paused it, `lastRun`; `pausedByRestore`, how many a restore's pause stands on; and those left out, with why |
+| `POST /api/portal/automations` | makes one: takes `title`, `key`, and `code` where it is imported; answers it with its draft |
 | `PATCH /api/portal/automations/settings` | takes `enabled`, `runsKeptDays` and `floor` with its two marks; writes `spec.automations` |
-| `GET /api/portal/automations/{name}` | the manifest with its hash, the version approved, by whom and when, the parameters, the files, and what is new since the approval |
-| `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves it: takes `hash`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the manifest sends data about a person; withdraws the approval |
-| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it, resumes it, starts a run |
+| `GET /api/portal/automations/{name}` | the automation: the version that runs with its hash and what it may do, who approved it and when, the parameters, the versions, and what is new since the approval |
+| `GET`, `PUT` and `DELETE /api/portal/automations/{name}/draft` | the draft with its `revision`, who saved it and when, and its problems; takes `revision` and `definition` or `code`, answers the same, and refuses an older revision as `changed-meanwhile`; drops it |
+| `POST /api/portal/automations/{name}/publish` | makes the draft a version and approves it: takes `revision`, `hash`, `note`, and `outside` and `person` as **approve** does; refuses one with a fault or a problem |
+| `GET /api/portal/automations/{name}/versions`, `/versions/{number}` | the versions; one with its `definition` and its `code` |
+| `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves a loaded version: takes `hash`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the flow sends data about a person; withdraws the approval |
+| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it, resumes it, starts a run with `input` where its start takes one |
 | `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation |
 | `PATCH /api/portal/automations/{name}/settings` | takes the parameters to change |
-| `POST /api/portal/automations/{name}/copy` | takes `title` and `key`; answers the copy |
-| `PUT /api/portal/automations/{name}/files/{file}`, `DELETE /api/portal/automations/{name}` | changes a copy's file; removes a copy. Refused for any other |
-| `POST /api/portal/automations/{name}/try` | takes `file`, `run`, and `text` where the script changed; calls nothing |
+| `POST /api/portal/automations/{name}/copy` | takes `title`, `key` and `pauseOriginal`; answers the copy |
+| `DELETE /api/portal/automations/{name}` | removes one of the installation's own. Refused for any other |
+| `POST /api/portal/automations/{name}/test` | takes `version`, or none for the draft, `start`, `input` or `run`, and `answers` by step; answers the test, which is read as a run is |
+| `POST /api/portal/automations/{name}/try` | takes `step`, `run`, and `text` where the script changed; calls nothing |
+| `GET /api/portal/automation-steps` | the palette: every start, step and value the installation offers, with its form, by service |
 | `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit` and `offset` |
-| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its steps; stops it |
+| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, each with where in the flow it is; stops it |
+| `POST /api/portal/automation-runs/{id}/again` | takes `step` and `version`, `its-own` or `now`; answers the new run |
+| `POST /api/portal/automation-runs/{id}/answer` | takes `step` and `yes`, `true` or `false`; refused where another answered first |
 | `GET /api/portal/automation-runs/{id}/goes-on` | `true` or `false`: what katalog-manager asks before each original of a batch, with the platform's service account |
 | `GET /api/portal/automations/{name}/decides` | `true` while it is approved and installed and the runner is on, paused or not: what a service with points asks while something is held there, with its service account |
 | `GET /api/portal/automation-points`, `PUT /api/portal/automation-points/{service}/{point}` | every service's points, as `points.read` answers them; takes `automation`, or `null` for none, and has the service set it |
@@ -2961,7 +3406,8 @@ All but `goes-on` and `decides` are for admins. A refusal is a code with its val
 page writes the sentence
 ([ADR-0023](../../docs/adr/0023-languages-and-accessibility.md)). `pause`,
 `resume` and the reads whose commands are open take an automation's pass too,
-every other route an admin's bearer alone.
+every other route an admin's bearer alone. A fault is answered as `line` and
+`code`, a problem as `step`, `field`, `line` and `code`.
 
 ### Automations from a terminal
 
@@ -2972,32 +3418,41 @@ portal-api declares, as `portal`:
 | `zae portal automations` | what the automations tab shows | `GET /api/portal/automations` |
 | `zae portal automations switch <on\|off>` | the runner's switch; asks first | `PATCH /api/portal/automations/settings` |
 | `zae portal automations show <name>` | what an automation's page shows | `GET /api/portal/automations/{name}` |
-| `zae portal automations approve <name>` | shows what it asks for, with what is new, then asks; `--person` where it sends data about a person | `POST …/approve`, with the plan's `hash` and `outside` |
+| `zae portal automations export <name>` | writes its code to a file, `--output`; `--version` an older one, `--draft` the draft | `GET …/versions/{number}`, `…/draft` |
+| `zae portal automations import <name> <path>` | makes the file's code the draft of one of the installation's own, `own.<key>`, or a new one with `--title`; says its faults and problems; asks first | `POST /api/portal/automations`, `PUT …/draft` |
+| `zae portal automations publish <name>` | shows what the draft may do, with what is new, then asks; `--note`; `--person` where it sends data about a person | `POST …/publish`, with the plan's `revision`, `hash` and `outside` |
+| `zae portal automations versions <name>` | its versions | `GET …/versions` |
+| `zae portal automations approve <name>` | shows what a loaded version asks for, with what is new, then asks; `--person` as with `publish` | `POST …/approve`, with the plan's `hash` and `outside` |
 | `zae portal automations withdraw <name>` | withdraws its approval; asks first | `POST …/withdraw` |
-| `zae portal automations pause <name>`, `resume`, `start` | pauses, resumes, starts a run; asks first | `POST …/pause`, `/resume`, `/start` |
+| `zae portal automations pause <name>`, `resume`, `start` | pauses, resumes, starts a run, `--set name=value` for each input; asks first | `POST …/pause`, `/resume`, `/start` |
 | `zae portal automations resume-restored` | lifts the pause a restore set, on every automation; asks first | `POST /api/portal/automations/resume-restored` |
 | `zae portal automations set <name>` | changes its parameters, `--set name=value` once for each; shows them before and after, and asks | `PATCH …/settings` |
-| `zae portal automations copy <name>` | `--title`, `--key`; asks first | `POST …/copy` |
-| `zae portal automations file <name> <file>`, `save <name> <file> <path>` | writes one of its files to the disk; saves one of a copy's from it, after a question | `GET …`, `PUT …/files/{file}` |
-| `zae portal automations remove <name>` | removes a copy; its name is typed | `DELETE …` |
+| `zae portal automations copy <name>` | `--title`, `--key`, `--pause-original`; asks first | `POST …/copy` |
+| `zae portal automations remove <name>` | removes one of the installation's own; its name is typed | `DELETE …` |
+| `zae portal automations test <name>` | tests the draft, `--version` a version, with a past run's input, `--run`; prints each step | `POST …/test` |
 | `zae portal automations runs <name>` | its runs | `GET …/runs` |
 | `zae portal automations run <id>` | one run with its steps; `--follow` prints each step as it ends | `GET /api/portal/automation-runs/{id}` |
-| `zae portal automations stop <id>` | stops a run; asks first | `POST …/stop` |
+| `zae portal automations stop <id>`, `again <id>` | stops a run; runs it again from the step that failed, or from `--step`, with `--version`; asks first | `POST …/stop`, `/again` |
+| `zae portal automations answer <id> <yes\|no>` | answers the run that asks | `POST …/answer` |
 | `zae portal points`, `points hand <service> <point> <name>` | what the decision points' tab shows, every service's; hands one to an automation, or with `none` to none; asks first | `GET` and `PUT /api/portal/automation-points` |
 | `zae portal model-adapters`, `model-adapters set <app>` | what the model adapters' tab shows; `--connected`, `--questions-an-hour`, `--default`; asks first | `GET` and `PATCH /api/portal/automation-adapters` |
 
-A command's declaration gains three fields for this, which `zae` and the runner
-both read:
+Two versions are compared with the terminal's own tools, on two exported files:
+the code is written for it.
+
+A descriptor gains four fields for all this, which `zae` and the runner both
+read where they concern them:
 
 | Field | Says |
 |---|---|
 | `commands[].key` | `true` where a second call with the same key is harmless. The caller sends the key in the header `Idempotency-Key`; the service keeps it for 7 days, answers it again with the first call's answer and starts nothing, and refuses it with other inputs, as `key-used`. `zae` makes a key for each command it runs and sends it again only where it repeats that call |
 | `commands[].automation` | `true` where an automation may call it. Without it, or on a command that changes something and doesn't say `key` `true`, the service refuses every pass (section What an automation acts as) |
 | `commands[].data` | the kinds of data its answer and its plan hold, a list of `title`, `file`, `log` and `person`, empty where they hold none. What a command without the field answers is never sent to a model (section A step that asks a model) |
+| `facts[]` | the facts the service publishes, each with `name`, its topic after the prefix, `label`, with `labels` in other languages, and `schema`, a path at the service that answers its JSON Schema with an example ([the pipeline's facts](../catalog/pipeline.md#facts)) |
 
-The count and the fingerprint a plan read go back as version 2 has it today, in
-the body as `"{plan.<path>}"`. A command that refuses them answers
-`selection-changed`, and `zae` prints its sentence.
+The step's form writes an input's name in words, `questionsAnHour` as “questions
+an hour”, and its `summary` as the help of the field. The paths a step's answer
+offers are those its command's `output` names, and those of the last run.
 
 ## Changes
 
@@ -3038,21 +3493,30 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C27 | The database page reads the catalog through katalog-manager | Server | portal-api's database browser reads four of the catalog's tables, its items, the pipeline's status, the steps and the playback assets, from the catalog's database itself, on the login the chart gives it, which [ADR-0003](../../docs/adr/0003-catalog-cqrs-sole-writer.md) rules out (story [zaentrum-portal#19](https://github.com/zaentrum/zaentrum-portal/issues/19)) | section The database page: katalog-manager offers admins `debugTables` and `debugRows`, the four tables with the columns, the order, the labels, the masking, the cut and the page sizes the page reads today, each read in a read-only transaction of 6 seconds at most; portal-api lists and reads the catalog's tables through them with the admin's bearer, and its own three from its database as today, answering both routes in the shape it answers today, and 502 with its sentence where katalog-manager doesn't answer; it opens no connection to the catalog's database any more; the page stays as it is built. Only after it does a command of `zae` for the database page follow, declared by portal-api (R.C23) in a change of its own; until then the page alone has it (ADR-0003, ADR-0025; the owner 2026-12-05) | approved |
 | R.C28 | A platform service that doesn't answer is named so | CLI, Server | discovery lists the platform services whose descriptors portal-api could read; one that doesn't answer is left out, as one that declares nothing is, so `zae` answers its commands as not offered, and `zae doctor --sign-in`, and with it the platform's verification after an update, passes without its checks (story [zaentrum#653](https://github.com/zaentrum/zaentrum/issues/653)) | sections Whose descriptor it is and Declared checks: the document of version 2 names each platform service portal-api knows, one it could not read with `answered` `false` and `why` `no answer`, one the rules leave out with `why` `left out`, neither with a command, a check or a topic; `zae` answers a command of it, and `zae require`, with its line and exit code 4, sending nothing; `zae doctor --sign-in` fails the run for it with its line, and plain `zae doctor` prints the line; the document of version 1 stays as it is; tests in portal-api and `zae` that fail before (the owner 2026-12-07) | built |
 | R.C29 | Discovery keeps its last reading, and holds an app's key to a path | Server | a reading of the descriptors that fails answers 503, though a complete one is kept; a fault in one descriptor's read isn't caught; the registry takes any key that isn't empty and a setup path with a `.` segment, and an install reads the origin's descriptor of version 1 where discovery reads none (story [zaentrum-portal#21](https://github.com/zaentrum/zaentrum-portal/issues/21)) | sections Which version a zae is given and Whose descriptor it is: a reading that fails answers the last complete one, with `readAt` in the document of version 2, and 503 only where none is kept; a fault in one descriptor's read counts as that descriptor unread, and is logged; an app's key is one segment of a path, and the registry refuses another key and a setup path that breaks the rule of a path; discovery reads no descriptor of an app that breaks either; an install reads the places discovery reads, and none it leaves out; tests in portal-api that fail before (the owner 2026-12-07) | built |
-| R.C30 | An automation is a manifest and its files | Server, Docs | nothing declares an automation; the descriptor of version 2 has no `extends.automations` | section Automations, What an automation is and The flow: portal-api reads the manifests of the addons and of its own image, holds each to the shape, the checksums and the 256 KiB, leaves out one that breaks a rule and says why; the full names `zaentrum.<key>`, `<addon>.<key>` and `own.<key>`, by where the files come from; `zaentrum`, `own`, `portal` and `catalog` refused as an addon's service name and app key ([whose descriptor it is](#whose-descriptor-it-is)); the seven kinds of step; the extending documentation describes both for an addon's author; tests that fail before (ADR-0027, point 7) | proposed |
-| R.C31 | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | a command's declaration has no key; a call made twice runs twice, but where the service notices by itself | section Automations, Automations from a terminal: `commands[].key`, `.automation` and `.data`; one that changes something is open to automations only with a key; a service keeps a key for 7 days and answers it again with the first answer; `zae` sends a key with each command that declares one; a command whose plan answered a count and a fingerprint refuses a changed selection as `selection-changed`; additions to version 2, which an older `zae` ignores. portal-api and katalog-manager keep the keys, each in a table of its own, katalog-manager's commands being those of K.C28 to K.C32 of [the catalog console](../catalog/console.md#changes); chino-api with the first command it declares (ADR-0027, point 3) | proposed |
-| R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | a person's bearer calls a service's admin commands; at katalog-manager the platform's service account may start a scan too, and an addon's replace a source; no service takes a pass | Recommended: section Automations, Approving one and What an automation acts as: an admin approves what the question showed, and can withdraw it; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, good for that one request by its hash, after it has checked the switch, the approval, the install and the pauses, each kept with who set it; `catalog hold` and `catalog unhold` open once a hold says who set it; a batch that retires holds 50 originals at most, keeps to one rate for all callers, and ends before its next original at a stop, a pause, a withdrawal or the switch; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list, and that a pass is refused for another request, `unhold` with the pass of `hold` among them. The extending documentation describes the pass for an addon's author. The other choice for the identity is an account for each automation at the identity provider, which an external provider's admin would have to make by hand; the other choice for a new version is that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7) | proposed |
-| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | Recommended: section Automations, The runner and The run log, after the pipeline's facts, S.C2 and S.C3: a part of portal-api that starts an automation on a fact, a schedule, a decision point's question, a measuring or an admin's word, with one consumer group of its own and its runs, steps and waits in the portal's database; one run for one start, places apart for questions and measurings, 10 questions of a point at a time, the plan before the call, a key for each call, one that a loop or a script makes again too, a run that goes on after a restart and after a pause, every automation paused after a restore until an admin resumes them; tests hold each; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The other choice is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10) | proposed |
-| R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline; a point has 10 open questions at most, and the runner takes no more; what is held there is freed at a withdrawal, a removal or the switch. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | proposed |
-| R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: Starlark, `plan` and `call` for the declared actions alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | proposed |
-| R.C36 | Steps that ask a model | Server | nothing asks a model | section Automations, A step that asks a model: the question and the answer within their limits, the answer checked against its shape, the four kinds of data as the commands declare them, nothing sent that isn't declared and approved, data about a person only where an admin approved exactly that, a text answer in no action's input, the question and the answer kept in the run log and shown there alone; no answer without an adapter (ADR-0027, point 9) | proposed |
-| R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, and counted so where its address can be set and may lie off the installation, disconnected where `outside`, `address` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | proposed |
-| R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page: the tile and `/portal/automations` with its three tabs, an automation's page, a run's page, the questions for approving, withdrawing, copying and connecting, and the script's dialog, figures 1 to 13, and on the backups page what a restore paused with **resume automations**, with the states and the words of the sections States and Words (ADR-0027, point 7) | proposed |
-| R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | proposed |
-| R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2; each that changes something shows its plan and asks; `zae backup restore --wait` says how many automations the restore paused (ADR-0025; ADR-0027, point 7) | proposed |
-| R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | proposed |
-| R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 14, after the commands its manifest lists, `portal storage` (R.C18) and those of R.C40: the automation `zaentrum.free-space-floor` ships with the platform, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | proposed |
-| R.C43 | The documentation of automations | Docs | nothing describes an automation to an admin | pages in `docs/`: what an automation is, approving, pausing and copying one, reading a run, writing a script step, what a model step sends and where, connecting an adapter, the floor, and handing a decision point over and back | proposed |
+| R.C30 | An automation is an object of the platform | Server, Docs | nothing on the installation is an automation; the descriptor of version 2 has no `extends.automations` | section Automations, What an automation is, What starts a run and The flow: portal-api keeps automations in its database, each with its definition, one draft with a revision, numbered versions that never change, its state, its pauses and its parameters' values; loads the platform's own from its image and an addon's from its descriptor as the next version where one differs, and leaves out one that breaks a rule and says why; reads what an automation may do from its steps; the full names `zaentrum.<key>`, `<addon>.<key>` and `own.<key>`; `zaentrum`, `own`, `portal` and `catalog` refused as an addon's service name and app key ([whose descriptor it is](#whose-descriptor-it-is)); the routes of the definition, the draft, the versions, publishing, copying and removing; the extending documentation describes it for an addon's author; tests that fail before (ADR-0027, point 7; ADR-0031, points 1 to 3) | approved |
+| R.C31 | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | a command's declaration has no key; a call made twice runs twice, but where the service notices by itself | section Automations, Automations from a terminal: `commands[].key`, `.automation` and `.data`; one that changes something is open to automations only with a key; a service keeps a key for 7 days and answers it again with the first answer; `zae` sends a key with each command that declares one; a command whose plan answered a count and a fingerprint refuses a changed selection as `selection-changed`; additions to version 2, which an older `zae` ignores. portal-api and katalog-manager keep the keys, each in a table of its own, katalog-manager's commands being those of K.C28 to K.C32 of [the catalog console](../catalog/console.md#changes); chino-api with the first command it declares (ADR-0027, point 3) | approved |
+| R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | a person's bearer calls a service's admin commands; at katalog-manager the platform's service account may start a scan too, and an addon's replace a source; no service takes a pass | section Automations, Approving one and What an automation acts as: an admin approves what the question showed, kept by the hash of the meaning, and can withdraw it; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, good for that one request by its hash, after it has checked the switch, the approval, the install and the pauses, each kept with who set it; a pass for a test is refused for every command that changes something; `catalog hold` and `catalog unhold` open once a hold says who set it; a batch that retires holds 50 originals at most, keeps to one rate for all callers, and ends before its next original at a stop, a pause, a withdrawal or the switch; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list, and that a pass is refused for another request, `unhold` with the pass of `hold` among them. The extending documentation describes the pass for an addon's author. The choices not taken: an account for each automation at the identity provider, which an external provider's admin would have to make by hand; and that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7; ADR-0031, point 2) | approved |
+| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | section Automations, The runner and The run log: a part of portal-api that runs the version that is approved, with its runs, steps and waits in the portal's database, a run's state being its log; first the starts `hand` and `schedule` and the kinds `action`, `choose`, `wait` for a time, `tell` and `end`, with an exit for failure, `retry` and `limit`; one run for one start, `at-once` and the 10 places, the plan before the call, a key for each call, one that a loop makes again too, a run that goes on after a restart and after a pause, every automation paused after a restore until an admin resumes them; tests hold each; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The starts and kinds that need more come with R.C34, R.C35, R.C36, R.C42, R.C48, R.C49 and R.C50, and until then a definition that names one can't be published. The choice not taken is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10; ADR-0031, point 6) | approved |
+| R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: the start `point` and the kind `answer`; a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline, in places apart from the 10; a point has 10 open questions at most, and the runner takes no more; what is held there is freed at a withdrawal, a removal or the switch. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | approved |
+| R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: the kind `script` in Starlark, `plan` and `call` for the commands the step names alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | approved |
+| R.C36 | Steps that ask a model | Server | nothing asks a model | section Automations, A step that asks a model: the question and the answer within their limits, the answer checked against its shape, the four kinds of data as the commands declare them, nothing sent that isn't declared and approved, data about a person only where an admin approved exactly that, a text answer in no action's input, the question and the answer kept in the run log and shown there alone; no answer without an adapter (ADR-0027, point 9) | approved |
+| R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, and counted so where its address can be set and may lie off the installation, disconnected where `outside`, `address` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | approved |
+| R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page but for the editor, publishing, comparing and the run's drawing (R.C46, R.C52, R.C53): the tile and `/portal/automations`, an automation's page, a run's page with its steps, the questions for approving, withdrawing, copying and connecting, figures 1, 2, 4, 5, 13 to 20, and on the backups page what a restore paused with **resume automations**, with the states and the words of the sections States and Words. A tab and a dialog come with the change that gives them something to show: the decision points with R.C34, the script's dialog with R.C35, the model adapters with R.C37 (ADR-0027, point 7) | approved |
+| R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | approved |
+| R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2, export, import and publish among them; each that changes something shows its plan and asks; `zae backup restore --wait` says how many automations the restore paused (ADR-0025; ADR-0027, point 7; ADR-0031) | approved |
+| R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | approved |
+| R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 21, after the commands its flow calls, `portal storage` (R.C18) and those of R.C40: the start `measured`; the automation `zaentrum.free-space-floor` ships with the platform, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | approved |
+| R.C43 | The documentation of automations | Docs | nothing describes an automation to an admin | pages in `docs/`: what an automation is, drawing one from nothing, the code, publishing, pausing and copying one, testing it, reading a run and running it again, writing a script step, what a model step sends and where, connecting an adapter, the floor, and handing a decision point over and back | approved |
 | R.C44 | A viewer's bug report is a fact | Server | chino-api files a viewer's report itself, in one of two issue trackers compiled into it | waits for zaentrum/chino-api#34, whose own chapter says what a report holds and how admins see it: chino-api keeps the report and publishes it as a fact, of the kind `person`; where it is filed is an automation's or an addon's choice, and the two trackers go (ADR-0027, point 2) | proposed |
+| R.C45 | The flow as code | Server, Portal | a flow has no form as text | section Automations, The flow as code: a reader and a writer in portal-api and one in the portal's code, the platform's own, which read, write and refuse the same texts, each refusal with its line and its code; zaentrum/schemas holds these texts and the definition's JSON Schema, with a check that a change to the form only adds; every text that is written is YAML to a YAML reader, and a test in each language holds it; remarks and `layout` as the section has them; no other library reads the code (ADR-0031, point 4) | approved |
+| R.C46 | The editor | Portal | no page shows or changes a flow | section Automations, The editor and Publishing, figures 6 to 11: the drawing, the list and the code of one draft; the palette, the forms and the exits as fields; undo and redo; faults, problems and hints; the draft that saves itself and the refusal of a second admin's; the question of **publish**; all of it from the keyboard and read by a screen reader; on a phone the list, to read. The drawing's canvas is a generic part of the design system, with a graph library under an open-source licence inside and an entry of its own in the package; the steps' cards, the forms, the palette and the code view are the portal's, and load with this page alone. The frames come with R.C48 (ADR-0031, points 5, 8 and 9) | approved |
+| R.C47 | The palette is made from the declarations | Server, Docs | a descriptor says what a person may call and nothing an editor could show as a step; no service says which facts it publishes | section Automations, The editor and Automations from a terminal: `GET /api/portal/automation-steps` answers every start, step and value the installation offers, from the commands that say `automation` `true` with their inputs, the points, the automations with a start `flow`, the connected adapters, and `facts[]`, new in the descriptor; nothing of it is a list kept by hand, and a test holds that a command added to a descriptor is a step without a change to portal-api; a command that goes is a problem in each draft and version that names it; the extending documentation describes the fields for an addon's author (ADR-0031, point 7) | approved |
+| R.C48 | Frames and flows in flows | Server, Portal | the runner of R.C33 does one step after another | section Automations, The flow: the kinds `each` and `parallel` as frames, in the runner, in the editor and in the list, with `at-once`, `most`, `on-failure`, `gives` and the branches; the kind `flow` and the start `flow`, the inner run a run of its own with its own approval, named in the log of the outer one and stopped with it, five deep at most and never itself; tests that a frame ends when all in it has ended, that a stop, a pause and a restart inside one lose and repeat nothing (ADR-0031, points 3 and 6) | approved |
+| R.C49 | Facts and people's answers in a flow | Server, Portal | the runner of R.C33 starts by hand and by a schedule and waits for a time alone | after the pipeline's facts, S.C2 and S.C3: section Automations, What starts a run, The flow and The runner: the start `fact` and the wait for one, with a consumer group of the runner's own, a fact read twice starting one run and one that came just before the wait not missed; the kind `ask`, with the question in the admins' bell and **yes** and **no** on the run's page, on a phone too; tests hold each (ADR-0031, point 6) | approved |
+| R.C50 | A run that failed | Server, Portal | a failed run could only be started anew | section Automations, Running it again from a step, and the start `failed`: a new run that keeps the answers of the steps before, with the version it had or the one that runs now, a call without an answer made again with its key; another automation started by a failure, and none by such a run's own; tests hold each (ADR-0031, point 6) | approved |
+| R.C51 | A flow is tested without changing anything | Server, Portal | nothing could be tried before it runs | section Automations, Testing a flow: **test** in the editor, with a past run's input or a typed one, reads called, plans asked for, nothing changed, nobody told and no model asked; a pass that says `test`, which each service refuses for a command that changes something, and its tests hold it (ADR-0031, point 6) | approved |
+| R.C52 | A run drawn on the flow | Portal, Server | a run is a table of its steps | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
+| R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | approved |
 
 ## States
 
@@ -3174,15 +3638,16 @@ for, with the same **details**.
 
 | State | What is shown |
 |---|---|
-| Automations, none | the empty state of its nothing-yet kind: no automations |
+| Automations, none | the empty state of its nothing-yet kind: no automations, with **new** |
 | The runner is off | an information banner, `automations off`, with **switch on**; the table stays, the states as they are |
+| A draft that was never published | **state** `draft`; it opens in the editor |
 | One waits for approval | its row first; the tab's number; **approve** on its page |
 | A newer version waits | its row first; the tab's number; **state** as it is, `new` with the version; **approve** on its page |
 | One is left out | a row with the state `left out` and the reason under **details**; it opens nothing |
 | Paused | the state with each who paused it; **resume**, and **pause** where no admin did |
 | Automation's page, no runs | **runs** with the empty state in its small size: no runs yet |
 | An automation whose addon is gone | its page and its runs, until their time is over; state `removed`; no action |
-| Approving, the manifest changed meanwhile | the question again, with what it asks for now; **approve** off until it is read again |
+| Approving or publishing, it changed meanwhile | the question again, with what it asks for now; **approve** off until it is read again |
 | Approving, a person's data | the tick, empty; **approve** off until it is set |
 | A run that goes on | read again every 5 seconds while the page is seen; **stop** |
 | A run that waits | **waits for** and **until** |
@@ -3194,7 +3659,25 @@ for, with the same **details**.
 | **try**, the same answer | `same` |
 | **try**, another answer | `different`, both answers |
 | **try**, an action the past run didn't call | `no answer`, with the command's name |
-| A copy saved with a fault | the field's error with the line; nothing is saved |
+| The editor, loading | grey blocks in the shape of the palette and the drawing |
+| The editor, couldn't load | the empty state of its error kind, couldn't load the automation, with **try again** |
+| The editor, a new flow | the kinds of start, on the drawing; **test** and **publish** off |
+| The editor, a step without a place | placed by the editor, right of the step that leads to it |
+| The editor, a change not saved yet | `not saved`; past 10 seconds an error banner, couldn't save the draft, with **try again**; what was changed stays |
+| The editor, problems | `problems` with the number; a mark on each step, in the list and at each line; **publish** off, **test** on |
+| The editor, a hint | a mark in the colour of a hint; **publish** on |
+| The editor, a fault in the code | **code: fault**, the line with what is wrong; the drawing and the list grey, taking no change; **test** and **publish** off |
+| The editor, another admin saved | the banner **changed by**, with **compare**, **take theirs** and **keep mine** |
+| The editor, a command that is gone | the step with the problem `not offered`, its settings kept |
+| The editor, the palette couldn't be read whole | the services that answered; the others by name with `no answer` and **try again** |
+| The editor, below 768 pixels | the list, to read |
+| Nothing differs from the version that runs | **publish** off |
+| A test | the drawing of a run, marked `test`; a call that wasn't made `not called` |
+| A run on the drawing, going on | the step it is at marked `running` or `waiting`; read again every 5 seconds |
+| A run that asks | what the step shows, **yes** and **no**; after an answer who gave it and when |
+| A run that asks, another answered first | the answer given, by whom and when |
+| A run again from a step | the steps before `kept`; **run** with the old run, which it leads to |
+| **compare**, nothing differs | `same` |
 | Decision points, none | the empty state of its nothing-yet kind: no decision points |
 | Decision points, a service that didn't answer | an error banner with the service's name and **try again**; the others' rows |
 | The automation a point is handed to is paused, not approved or gone | **handed to** its title, with its state under it |
@@ -3494,7 +3977,7 @@ resource is shown.
 
 Each text has its key in the portal's word list
 ([ADR-0023](../../docs/adr/0023-languages-and-accessibility.md)). A title, a
-parameter's label and an outcome's come from the manifest or the descriptor and
+parameter's label and an outcome's come from the definition or the descriptor and
 are written as they come there.
 
 | Key | Text |
@@ -3503,29 +3986,42 @@ are written as they come there.
 | `automations.tab.*` | `automations`: automations · `points`: decision points · `adapters`: model adapters |
 | `automations.switch` | automations |
 | `automations.off`, `.switch-on` | automations off · switch on |
-| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore |
+| `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `draft`: draft · `release`: release · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore |
 | `automations.from.*` | `platform`: platform · `own`: own · an addon: its title |
-| `automations.state.*` | `on`: on · `paused`: paused · `waiting`: waits for approval · `left-out`: left out · `removed`: removed |
-| `automations.start.*` | `event`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand |
-| `automations.part.*` | `parameters`: parameters · `may-do`: may do · `files`: files · `runs`: runs |
-| `automations.action.*` | `approve`: approve · `run`: run now · `pause`: pause · `resume`: resume · `copy`: copy · `compare`: compare · `remove`: remove · `withdraw`: withdraw approval · `change`: change · `open`: open · `save`: save · `cancel`: cancel · `more`: show more |
+| `automations.state.*` | `draft`: draft · `on`: on · `paused`: paused · `waiting`: waits for approval · `left-out`: left out · `removed`: removed |
+| `automations.start.*` | `fact`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand · `flow`: an automation · `failed`: a failed run |
+| `automations.part.*` | `parameters`: parameters · `may-do`: may do · `flow`: flow · `steps`: steps · `versions`: versions · `runs`: runs |
+| `automations.action.*` | `approve`: approve · `run`: run now · `pause`: pause · `resume`: resume · `copy`: copy · `compare`: compare · `remove`: remove · `new`: new · `edit`: edit · `import`: import · `export`: export · `withdraw`: withdraw approval · `change`: change · `open`: open · `save`: save · `cancel`: cancel · `more`: show more |
 | `automations.none`, `.no-runs` | no automations · no runs yet |
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
-| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `defaults`: default · `changes`: changes · `yes`: yes · `no`: no · `new`: new · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `yes`: yes · `no`: no · `new`: new · `changed`: changed · `gone`: gone · `none`: none · `inside`: on the installation · `outside`: outside |
 | `automations.approve.person` | send data about a person |
 | `automations.approve.changed` | what it asks for: changed |
 | `automations.withdraw.*` | `title`: withdraw approval of {title} · `runs`: runs: stopped · `questions`: open questions: default or hold · `holds`: holds: stay · `begun`: actions begun: go on · `retiring`: retiring: stops |
-| `automations.copy.*` | `title`: copy {title} · `name`: title · `key`: name |
-| `automations.remove.*` | `title`: remove {title} · `text`: deleted: files, parameters |
+| `automations.copy.*` | `title`: copy {title} · `name`: title · `key`: name · `pause`: pause original |
+| `automations.new.*` | `title`: new automation · `name`: title · `key`: name · `file`: file · `taken`: name: taken |
+| `automations.publish.*` | `title`: publish {title} · `publish`: publish · `note`: note · `version`: version · `same`: no change |
+| `automations.edit.view.*` | `drawing`: drawing · `list`: list · `code`: code · `both`: both |
+| `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `start`: start · `after`: after it · `new-step`: new step · `again`: try again · `times`: times · `pause`: first pause · `longest`: longest pause · `limit`: limit · `remark`: remark · `inputs`: inputs · `value`: value from · `required`: required · `case`: case · `calls`: commands · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: couldn't save the draft |
+| `automations.edit.fault` | code: fault |
+| `automations.edit.fault.*` | `tab`: tab · `open-quote`: quote not closed · `text`: text not readable · `number`: number not readable · `quote`: quotes missing · `not-taken`: not taken here · `list`: list not readable · `indent`: indent · `key`: name of a field missing · `unknown-key`: unknown field · `twice`: twice · `no-value`: value missing · `one-value`: one value only · `name-first`: id or name first · `name`: name not allowed · `position`: place not readable |
+| `automations.edit.problem.*` | `missing`: value missing · `later`: value of a later step · `not-offered`: not offered · `not-open`: not open to automations · `no-point`: no such decision point · `no-step`: no such step · `level`: step of another frame · `no-start`: start missing · `no-steps`: steps missing · `too-large`: too large · `not-yet`: not available yet · `not-reached`: not reached |
+| `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
+| `automations.flow.kind.*` | `action`: action · `choose`: choice · `each`: for each · `parallel`: side by side · `wait`: wait · `ask`: question · `tell`: notice · `script`: script · `flow`: automation · `model`: model · `answer`: answer · `end`: end |
+| `automations.flow.exit.*` | `next`: next · `failed`: failed · `late`: late · `yes`: yes · `no`: no · `otherwise`: otherwise |
+| `automations.versions.*` | `take`: take as draft · `without`: without places |
+| `automations.remove.*` | `title`: remove {title} · `text`: deleted: versions, draft, parameters |
 | `automations.kind.*` | `title`: title facts · `file`: file facts · `log`: step log · `person`: data about a person |
-| `automations.run.*` | `run`: run · `started`: started · `ended`: ended · `started-by`: started by · `took`: took · `progress`: progress · `progress-value`: {n} of {total} · `reason`: reason · `waits-for`: waits for · `until`: until · `fact`: a fact · `clock`: the time · `action`: the end of an action · `place`: a place · `steps`: steps · `time`: time · `step`: step · `kind`: kind · `answer`: answer · `given`: given · `question`: question · `adapter`: adapter · `model`: model · `details`: details |
-| `automations.run.state.*` | `running`: running · `waiting`: waiting · `paused`: paused · `done`: done · `stopped`: stopped · `failed`: failed |
+| `automations.run.*` | `run`: run · `started`: started · `ended`: ended · `started-by`: started by · `took`: took · `progress`: progress · `progress-value`: {n} of {total} · `reason`: reason · `waits-for`: waits for · `until`: until · `fact`: a fact · `clock`: the time · `action`: the end of an action · `person`: an answer · `flow`: an automation · `place`: a place · `steps`: steps · `time`: time · `step`: step · `kind`: kind · `answer`: answer · `given`: given · `question`: question · `adapter`: adapter · `model`: model · `details`: details |
+| `automations.run.state.*` | `running`: running · `waiting`: waiting · `paused`: paused · `done`: done · `stopped`: stopped · `failed`: failed · `kept`: kept · `test`: test · `not-called`: not called |
+| `automations.run.again.*` | `again`: run again from here · `version`: version · `its-own`: of the run · `now`: that runs now · `of`: run |
+| `automations.run.item` | item {n} of {total} |
 | `automations.run.reason.*` | `refused`: refused · `no-answer`: no answer · `selection-changed`: selection changed · `script-error`: script error · `over-limit`: over its limit · `not-declared`: not declared · `ended-early`: ended early · `runner-stopped`: runner stopped · `no-adapter`: no adapter · `not-approved`: not approved · `by-admin`: by an admin · `restored`: restored · `switched-off`: switched off · `withdrawn`: approval withdrawn · `removed`: removed · `paused`: paused |
-| `automations.run.step.*` | `plan`: plan · `action`: action · `script`: script · `model`: model · `choose`: choice · `wait`: wait · `answer`: answer · `end`: end |
+| `automations.run.step.*` | `plan`: plan · the others as in `automations.flow.kind.*` |
 | `automations.run.stop`, `.stop-title`, `.stop-begun`, `.stop-retiring` | stop · stop this run · actions begun: go on · retiring: stops |
 | `automations.run.none`, `.failed`, `.gone` | no steps yet · couldn't load the run · no such run |
-| `automations.script.*` | `try`: try · `run`: run · `then`: past answer · `now`: answer now · `same`: same · `different`: different · `steps`: steps of the script |
+| `automations.script.*` | `try`: try · `run`: run · `then`: past answer · `now`: answer now · `same`: same · `different`: different · `steps`: steps of the script · `take`: take |
 | `automations.points.*` | `point`: point · `handed-to`: handed to · `default`: default · `outcomes`: outcomes · `deadline`: deadline · `waiting`: waiting · `none`: no decision points · `failed`: couldn't load the decision points · `service`: service: {service}, no answer |
 | `automations.adapters.*` | `adapter`: adapter · `questions`: questions go · `hour`: questions an hour · `last-hour`: last hour · `default`: default · `setup`: setup · `connect`: connect · `disconnect`: disconnect · `none`: no model adapters · `failed`: couldn't load the model adapters |
 | `automations.adapters.state.*` | `connected`: connected · `waiting`: waits for approval · `setup`: needs setup · `unreachable`: unreachable |
@@ -3547,6 +4043,9 @@ are written as they come there.
 | `zae machine backup` | “a backup was made: {name}, {size}” · “copied {n} backups to {folder}” · “nothing new to copy” · “{folder} is not a folder this command can write” |
 | `zae machine restore` | “copied {n} backups from {folder}” · “no backup in {folder}” · the question of `zae backup restore` · “restored from {name}” · “the platform answers at {address}” · “The platform did not come back in 30 minutes. Run zae machine status.” |
 | `zae portal automations` | “automations: {on or off}” · the columns “NAME”, “TITLE”, “FROM”, “VERSION”, “STATE”, “LAST RUN” · with none, “no automations” |
+| `zae portal automations import` | “{path}: line {line}: {fault}” · “{n} problems” · the columns “STEP”, “FIELD”, “LINE”, “PROBLEM” · “draft of {name}: saved” |
+| `zae portal automations publish` | what **publish** shows, a line for each · “{name}: version {n}” · with a problem, “{n} problems: nothing published” |
+| `zae portal automations versions` | the columns “VERSION”, “BY”, “ON”, “RELEASE”, “NOTE”, “RUNS” |
 | `zae portal automations runs` | the columns “ID”, “STARTED”, “STARTED BY”, “STATE”, “REASON”, “PROGRESS” · with none, “no runs yet” |
 | `zae portal automations run` | a line for each fact of the run's page, then the columns “TIME”, “STEP”, “KIND”, “STATE”, “ANSWER” |
 | `zae portal points` | the columns “SERVICE”, “POINT”, “HANDED TO”, “DEFAULT”, “OUTCOMES”, “DEADLINE”, “WAITING” · a point handed to none: “—” |

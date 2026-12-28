@@ -10,19 +10,20 @@ pattern: every setting has exactly one place where it is changed.
 | The platform: apps, spaces, tiles, people | Settings: **registry** and **people** | Admins |
 | How an addon is installed | Settings → registry → **addons**: the values of its chart. The operator applies them and may restart the addon ([ADR-0011](../../docs/adr/0011-addon-charts-installed-by-the-operator.md)) | Admins |
 | An addon's own setup | Inside the addon, reached from its setup checklist ([ADR-0010](../../docs/adr/0010-addon-component-groups-and-setup.md)) | Admins |
-| Whether automations run, and how long a run is kept (proposed, R.C41) | Settings → **automations**: the switch in the header. The resource holds both ([the switch](./operations.md#the-switch-in-the-resource)) | Admins |
-| An automation's parameters (proposed, R.C38) | Settings → **automations** → the automation, **parameters** | Admins |
-| Which automation a decision point is handed to (proposed, R.C34) | Settings → **automations** → **decision points**. The service that has the point holds the setting ([handing a decision point over](./operations.md#handing-a-decision-point-over)) | Admins |
-| How many questions an hour a model adapter takes, and which is the default (proposed, R.C37) | Settings → **automations** → **model adapters** | Admins |
-| The free-space floor (proposed, R.C42) | Settings → **storage** → **free-space floor** ([the floor](./operations.md#the-free-space-floor)) | Admins |
+| Whether automations run, and how long a run is kept (approved, R.C41) | Settings → **automations**: the switch in the header. The resource holds both ([the switch](./operations.md#the-switch-in-the-resource)) | Admins |
+| What an automation does, its flow (approved, R.C46) | Settings → **automations** → the automation, **edit** ([the editor](./operations.md#the-editor)) | Admins |
+| An automation's parameters (approved, R.C38) | Settings → **automations** → the automation, **parameters** | Admins |
+| Which automation a decision point is handed to (approved, R.C34) | Settings → **automations** → **decision points**. The service that has the point holds the setting ([handing a decision point over](./operations.md#handing-a-decision-point-over)) | Admins |
+| How many questions an hour a model adapter takes, and which is the default (approved, R.C37) | Settings → **automations** → **model adapters** | Admins |
+| The free-space floor (approved, R.C42) | Settings → **storage** → **free-space floor** ([the floor](./operations.md#the-free-space-floor)) | Admins |
 
-The proposed rows are the changes of
+The rows with a number are the changes of
 [Running the platform](./operations.md#changes) with those numbers; nothing of
 them is built.
 
 ## An automation's parameters
 
-An automation's manifest names its parameters, each with a type, a default and
+An automation's definition names its parameters, each with a type, a default and
 the values it takes ([what an automation is](./operations.md#what-an-automation-is)).
 The portal draws them; an automation has no screen of its own. **change** on
 the automation's page opens them, figure 1.
@@ -31,7 +32,7 @@ the automation's page opens them, figure 1.
 
 Figure 1: the parameters of the re-encode automation.
 
-1. The label, as the manifest has it, over the design system's control for its
+1. The label, as the definition has it, over the design system's control for its
    type.
 2. The unit stands in the field; the range under it where a value is outside.
 3. A parameter that differs from its default has **default** beside it, with
@@ -88,7 +89,7 @@ a second place in the portal.
 
 ## What an automation may send to a model
 
-It is no setting. The automation's manifest declares the kinds of data each step
+It is no setting. The automation's flow says the kinds of data each step
 sends, and an admin approves them, and whether they leave the installation, with
 the automation ([approving one](./operations.md#approving-one)). To send less,
 an admin copies the automation and takes the step out; to send nothing, no
