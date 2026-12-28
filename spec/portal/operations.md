@@ -2733,11 +2733,13 @@ start of the kind `point` like the second, answered with `take` or `hold`.
   compare line by line, and a step that was moved changes one line of `layout`.
 - **Text the reader takes** is YAML without anchors, tags, a second document,
   braces or folded text. A list or a text with several lines is written one
-  way each: `[a, b]`, or a `-` for each value, and `|`. Nor is a sign that is
-  not seen, as a control character, a sign of direction or a space of no width,
-  but for the tab: in quotes it is written as an escape, and a remark can't hold
-  one. Which signs these are is a list in zaentrum/schemas. A script that holds
-  one is a problem, `hidden-sign`. What isn't taken is refused with its line.
+  way each: `[a, b]`, or a `-` for each value, and `|`. Nor is a control
+  character, but for the tab: in quotes it is written as an escape. What isn't
+  taken is refused with its line.
+- **A sign that is not seen**, as a sign of direction or a space of no width, is
+  written as an escape, in quotes. A remark can't hold one, and a script that
+  holds one is a problem, `hidden-sign`. Which signs these are is a list in
+  zaentrum/schemas.
 - **What some YAML reader takes for something else.** Only `true`, `false`,
   `null` and numbers as they are usually written are no text. `yes`, `22:00` and
   `2026-12-28` typed without quotes are read as the text they are, and written
