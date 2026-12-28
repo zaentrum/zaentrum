@@ -136,13 +136,13 @@
       <op-actions><ds-switch checked>automations</ds-switch></op-actions>
       <op-tabs on="1" one="1"></op-tabs>
       <op-table cols="automation|state|from|last run" pop="2" count="7 of 7">
-        <op-r><op-c>requests at night</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>an addon</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>re-encode</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
-        <op-r><op-c>failed steps</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>free-space floor</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 min ago</op-d></op-c></op-r>
-        <op-r><op-c>retire originals</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>first encode by day</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>own</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
-        <op-r><op-c>nightly retry</op-c><op-c><ds-status state="neutral">draft</ds-status></op-c><op-c>own</op-c><op-c>—</op-c></op-r>
+        <op-r><op-c sub2="an-addon.requests-at-night">requests at night</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>an addon</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.re-encode">re-encode</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.failed-steps">failed steps</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.free-space-floor">free-space floor</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 min ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.retire-originals">retire originals</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="own.first-encode-by-day">first encode by day</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>own</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="own.nightly-retry">nightly retry</op-c><op-c><ds-status state="neutral">draft</ds-status></op-c><op-c>own</op-c><op-c>—</op-c></op-r>
       </op-table>
     </op-page>
   </div>
@@ -153,8 +153,8 @@
   </div>
   <div class="phone" data-frame="portal">
     <op-page title="re-encode" status="error:failed">
-      <op-facts><op-f label="reason">refused</op-f><op-f label="started by">schedule</op-f><op-f label="took">3 h 12 min</op-f></op-facts>
-      <op-list data="campaign" only="nightly,look,read-disk,read-titles,enough-room,batch,encode,packaged" states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:14 of 20,encode:failed:1 s"></op-list>
+      <op-facts><op-f label="automation">zaentrum.re-encode</op-f><op-f label="reason">refused</op-f><op-f label="started by">schedule</op-f><op-f label="took">3 h 12 min</op-f></op-facts>
+      <op-list data="campaign" only="nightly,look,read-disk,read-titles,enough-room,batch,encode,packaged" states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:19 of 20,encode:failed:1 s"></op-list>
     </op-page>
   </div>
   <div class="phone" data-frame="portal">
@@ -165,7 +165,7 @@
           <div class="two" style="gap:8px"><ds-button block>no</ds-button><ds-button variant="primary" block>yes</ds-button></div>
         </div>
       </ds-card>
-      <ds-card title="run"><op-facts><op-f label="started">22 December, 11:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">an answer</op-f></op-facts></ds-card>
+      <ds-card title="run"><op-facts><op-f label="automation">zaentrum.retire-originals</op-f><op-f label="started">22 December, 11:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">an answer</op-f></op-facts></ds-card>
     </op-page>
   </div>
 </figure>
@@ -202,11 +202,11 @@
         </div>
         <div class="part">
           <h2 data-co="3" data-co-side="right">inputs</h2>
-          <ds-field label="name" required><div class="from" data-co="4" data-co-side="right"><span class="chip">item · name</span><ds-iconbutton icon="link" label="value from" variant="ghost" size="sm"></ds-iconbutton></div></ds-field>
+          <ds-field label="name" required><div class="from" data-co="4" data-co-side="right"><span class="chip">item · name</span><ds-iconbutton icon="link" label="value" variant="ghost" size="sm"></ds-iconbutton></div></ds-field>
         </div>
         <div class="part" data-co="5" data-co-side="right">
-          <h2>after it</h2>
-          <div class="pair"><ds-field label="next"><ds-select size="sm" value="—"></ds-select></ds-field><ds-field label="failed"><ds-select size="sm" value="—"></ds-select></ds-field></div>
+          <h2>exits</h2>
+          <div class="trio"><ds-field label="next"><ds-select size="sm" value="—"></ds-select></ds-field><ds-field label="late"><ds-select size="sm" value="—"></ds-select></ds-field><ds-field label="failed"><ds-select size="sm" value="—"></ds-select></ds-field></div>
         </div>
         <div class="part" data-co="6" data-co-side="right">
           <h2>try again</h2>
@@ -227,13 +227,11 @@
     <op-editor title="free-space floor, copy" state="error:problems 1" view="code" off="publish">
       <op-palette></op-palette>
       <div class="code">
-        <op-lines from="75" on="85" cos="82:2:right,86:1:right,106:3:right" marks="85:not offered">
-          name: "{item.name}"
-
+        <op-lines from="80" on="88" cos="85:2:right,89:1:right,112:3:right" marks="88:not offered">
   - id: not-measured
     kind: end
     outcome: failed
-    reason: no answer
+    reason: no-answer
 
   # A question is answered from the same figure.
   - id: read-room
@@ -248,7 +246,10 @@
       - name: below
         is: [below]
         next: later
-    otherwise: now
+      - name: above
+        is: [above]
+        next: now
+    otherwise: not-measured
 
   - id: later
     kind: answer
@@ -261,7 +262,7 @@
 
 ~17~layout:
 </op-lines>
-        <div class="probs" data-co="4" data-co-side="right"><h2>problems</h2><span>line 85</span><span>read-room</span><span>not offered</span></div>
+        <div class="probs" data-co="4" data-co-side="right"><h2>problems</h2><span>line 88</span><span>read-room</span><span>not offered</span></div>
       </div>
     </op-editor>
   </div>
@@ -293,9 +294,9 @@
 <!-- Figure 10 · a fault in the code, the drawing beside it -->
 <figure class="shot" id="flow-fault-computer">
   <div class="computer" data-frame="portal" style="height:860px">
-    <op-editor title="free-space floor, copy" state="error:code: fault" view="both" off="publish,test" marks="publish:3">
+    <op-editor title="free-space floor, copy" state="error:fault" view="both" off="publish,test" marks="publish:3">
       <div class="code" style="flex:none;width:560px;border-right:1px solid var(--border)">
-        <op-lines from="1" bad="28" cos="28:1" marks="28:name of a field missing">
+        <op-lines from="1" bad="27" cos="27:1" marks="27:name of a field missing">
 # Keeps room on the library's disk.
 flow: 1
 title: free-space floor
@@ -318,7 +319,6 @@ steps:
       wait: 1m
       longest: 10m
     next: read-automations
-    failed: not-measured
 
   - id: read-automations
     kind: action
@@ -331,6 +331,7 @@ steps:
     cases:
       - name: below
         is: [below]
+        next: hold-back
 </op-lines>
       </div>
       <div class="stage">
@@ -344,15 +345,15 @@ steps:
 <figure class="shot" id="flow-run-computer">
   <div class="computer" data-frame="portal" style="height:960px">
     <op-page title="re-encode" status="error:failed">
-      <div class="line-facts" data-co="1"><div><b>reason</b>refused</div><div><b>version</b>1</div><div><b>started</b>21 December 2026, 22:00</div><div><b>started by</b>schedule</div><div><b>took</b>3 h 12 min</div></div>
+      <div class="line-facts" data-co="1"><div><b>automation</b>zaentrum.re-encode</div><div><b>reason</b>refused</div><div><b>version</b>1</div><div><b>started</b>21 December 2026, 22:00</div><div><b>started by</b>schedule</div><div><b>took</b>3 h 12 min</div></div>
       <div class="nc-worklist__tabs" data-co="2"><ds-tabs><ds-tab selected>drawing</ds-tab><ds-tab>steps</ds-tab></ds-tabs></div>
       <div class="stage" style="flex:none;height:430px;border:1px solid var(--border)">
         <op-flow data="campaign" zoom="0.78" at="16,60" selected="encode" item="batch:15 of 20" cos="enough-room:3:bottom,batch:4:top,encode:5:bottom"
-          states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:14 done · 1 failed,encode:failed:1 s,tell-failed:done:0 s,stop:done:0 s"></op-flow>
+          states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:19 done · 1 failed,encode:failed:1 s,tell-failed:done:0 s,stop:done:0 s"></op-flow>
         <op-over z="78" read></op-over>
       </div>
       <ds-card title="encode" data-co="6" data-co-side="right">
-        <ds-aside><ds-status state="error">failed</ds-status><ds-button size="sm">run again from here</ds-button></ds-aside>
+        <ds-aside><ds-status state="error">failed</ds-status><ds-button size="sm">run again</ds-button></ds-aside>
         <div class="two">
           <div class="col">
             <op-facts><op-f label="command">catalog reencode</op-f><op-f label="reason">refused</op-f><op-f label="started">22 December 2026, 01:11</op-f></op-facts>

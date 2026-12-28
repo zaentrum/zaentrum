@@ -17,6 +17,8 @@ const KIND = {
   answer: ['check', 'answer'], end: ['square', 'end'],
 };
 const STARTS = ['hand', 'schedule', 'measured', 'point', 'fact'];
+// these have no exit at their head: each of their exits is a row with its name
+const BARE = ['choose', 'ask', 'answer', 'end'];
 const W = 168;
 // a step: id: [kind, title, what it calls or asks, x, y, exits by name, in which frame, width and height of a frame, remark, branch]
 const FLOWS = {
@@ -25,43 +27,43 @@ const FLOWS = {
     steps: {
       'measured': ['measured', 'measured', '', 0, 60],
       'before-encode': ['point', 'before-encode', 'before the first encode', 0, 420],
-      'read-floor': ['action', 'read-floor', 'portal storage', 216, 60, 'failed'],
-      'read-automations': ['action', 'read-automations', 'portal automations', 432, 60, 'failed'],
+      'read-floor': ['action', 'read-floor', 'portal storage', 216, 60, 'late|failed'],
+      'read-automations': ['action', 'read-automations', 'portal automations', 432, 60, 'late|failed'],
       'which-side': ['choose', 'which-side', 'read-floor · floor.state', 648, 60, 'below|above|otherwise'],
       'hold-back': ['each', 'hold-back', 'read-automations', 864, -20, 'failed', '', 408, 172],
       'fills': ['choose', 'fills', 'item · fills', 16, 44, 'fills the library|otherwise', 'hold-back'],
-      'pause': ['action', 'pause', 'portal automations pause', 224, 44, 'failed', 'hold-back', 0, 0, 1],
+      'pause': ['action', 'pause', 'portal automations pause', 224, 44, 'late|failed', 'hold-back', 0, 0, 1],
       'let-go': ['each', 'let-go', 'read-automations', 864, 182, 'failed', '', 408, 172],
       'fills-too': ['choose', 'fills-too', 'item · fills', 16, 44, 'fills the library|otherwise', 'let-go'],
-      'resume': ['action', 'resume', 'portal automations resume', 224, 44, 'failed', 'let-go'],
-      'not-measured': ['end', 'not-measured', 'failed · no answer', 432, 220],
-      'read-room': ['action', 'read-room', 'portal storage', 216, 420, 'failed', '', 0, 0, 1],
-      'room': ['choose', 'room', 'read-room · floor.state', 432, 420, 'below|otherwise'],
-      'later': ['answer', 'later', 'later · below-floor', 648, 402],
-      'now': ['answer', 'now', 'now', 648, 490],
+      'resume': ['action', 'resume', 'portal automations resume', 224, 44, 'late|failed', 'let-go'],
+      'not-measured': ['end', 'not-measured', 'failed · no answer', 864, 500, '', '', 0, 0, 1],
+      'read-room': ['action', 'read-room', 'portal storage', 216, 420, 'late|failed', '', 0, 0, 1],
+      'room': ['choose', 'room', 'read-room · floor.state', 432, 420, 'below|above|otherwise'],
+      'later': ['answer', 'later', 'later · below-floor', 648, 340],
+      'now': ['answer', 'now', 'now', 648, 430],
     },
-    wires: ['measured:next:read-floor', 'before-encode:next:read-room', 'read-floor:next:read-automations', 'read-floor:failed:not-measured', 'read-automations:next:which-side',
-      'which-side:below:hold-back', 'which-side:above:let-go', 'fills:fills the library:pause', 'fills-too:fills the library:resume', 'read-room:next:room', 'room:below:later', 'room:otherwise:now'],
+    wires: ['measured:next:read-floor', 'before-encode:next:read-room', 'read-floor:next:read-automations', 'read-automations:next:which-side',
+      'which-side:below:hold-back', 'which-side:above:let-go', 'which-side:otherwise:not-measured', 'fills:fills the library:pause', 'fills-too:fills the library:resume', 'read-room:next:room', 'room:below:later', 'room:above:now', 'room:otherwise:not-measured'],
   },
   campaign: {
     wire: '',
     steps: {
       'nightly': ['schedule', 'nightly', '22:00 every day', 0, 0],
       'by-hand': ['hand', 'by-hand', '', 0, 100],
-      'look': ['parallel', 'look', '', 216, 0, 'failed', '', 200, 280],
-      'read-disk': ['action', 'read-disk', 'portal storage', 16, 58, 'failed', 'look', 0, 0, 0, 'disk'],
-      'read-titles': ['action', 'read-titles', 'catalog rules', 16, 168, 'failed', 'look', 0, 0, 1, 'titles'],
+      'look': ['parallel', 'look', '', 216, 0, 'failed', '', 200, 316],
+      'read-disk': ['action', 'read-disk', 'portal storage', 16, 58, 'late|failed', 'look', 0, 0, 0, 'disk'],
+      'read-titles': ['action', 'read-titles', 'catalog rules', 16, 186, 'late|failed', 'look', 0, 0, 1, 'titles'],
       'enough-room': ['choose', 'enough-room', 'read-disk · floor.state', 464, 0, 'below the floor|otherwise'],
       'batch': ['each', 'batch', 'read-titles · items', 680, 0, 'failed', '', 632, 180],
-      'encode': ['action', 'encode', 'catalog reencode', 16, 48, 'failed', 'batch'],
-      'packaged': ['wait', 'packaged', 'step ended · package', 232, 48, 'late|failed', 'batch'],
+      'encode': ['action', 'encode', 'catalog reencode', 16, 48, 'late|failed', 'batch'],
+      'packaged': ['wait', 'packaged', 'step ended · package', 232, 48, 'late|failed', 'batch', 0, 0, 1],
       'hold-back': ['script', 'hold-back', 'catalog titles', 448, 48, 'failed', 'batch'],
       'more-tonight': ['choose', 'more-tonight', 'batch · left', 1360, 0, 'more titles|otherwise'],
-      'tell-full': ['tell', 'tell-full', 'free · state', 680, 250],
-      'tell-failed': ['tell', 'tell-failed', 'reason', 1000, 250],
+      'tell-full': ['tell', 'tell-full', 'free · state', 680, 250, 'failed'],
+      'tell-failed': ['tell', 'tell-failed', 'reason', 1000, 250, 'failed'],
       'stop': ['end', 'stop', 'failed · refused', 1216, 250],
     },
-    wires: ['nightly:next:look', 'by-hand:next:look', 'look:next:enough-room', 'look:failed:tell-failed:332', 'enough-room:below the floor:tell-full', 'enough-room:otherwise:batch', 'encode:next:packaged', 'packaged:late:hold-back',
+    wires: ['nightly:next:look', 'by-hand:next:look', 'look:next:enough-room', 'look:failed:tell-failed:356', 'enough-room:below the floor:tell-full', 'enough-room:otherwise:batch', 'encode:next:packaged', 'packaged:late:hold-back',
       'batch:next:more-tonight', 'batch:failed:tell-failed:222', 'more-tonight:more titles:look:-26', 'tell-failed:next:stop'],
   },
 };
@@ -101,7 +103,7 @@ all('op-flow', (el, at) => {
     const mark = st ? `<span class="ran"><ds-status state="${MARK[st.state]}" appearance="text">${st.took || st.state}</ds-status></span>` : (remark ? `<span class="rem"><i data-i="message-square" class="s14"></i></span>` : '');
     const rows = s.rows.map((r) => `<div class="ex${r === 'failed' ? ' bad' : ''}">${r}<i class="port"></i></div>`).join('');
     if (branch) cards += `<span class="lane" style="left:${s.x}px;top:${s.y - 17}px">${branch}</span>`;
-    cards += `<div class="${cls}"${co(cos[id])} style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px">${start ? '' : '<i class="port in"></i>'}${kind === 'end' || kind === 'answer' ? '' : '<i class="port out"></i>'}`
+    cards += `<div class="${cls}"${co(cos[id])} style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px">${start ? '' : '<i class="port in"></i>'}${BARE.includes(kind) ? '' : '<i class="port out"></i>'}`
       + `<div class="k"><i data-i="${KIND[kind][0]}" class="s14"></i>${KIND[kind][1]}${s.frame ? `<b>${title}</b>${what ? `<span class="w">${what}</span>` : ''}` : ''}${mark}</div>`
       + (s.frame ? `<div class="foot">${rows}</div>` : `<div class="n">${title}</div>${what ? `<div class="w">${what}</div>` : ''}${rows}`) + `</div>`;
     if (s.frame && at('item') && at('item').startsWith(`${id}:`)) cards += `<div class="item" style="left:${s.x + 300}px;top:${s.y + 9}px;width:150px"><i data-i="chevron-left" class="s14"></i>item ${at('item').slice(id.length + 1)}<i data-i="chevron-right" class="s14"></i></div>`;

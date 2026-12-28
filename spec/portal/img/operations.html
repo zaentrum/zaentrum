@@ -39,13 +39,13 @@
       <op-actions><span class="row" style="gap:16px"><span data-co="1" data-co-side="top"><ds-switch checked>automations</ds-switch></span><span class="row" data-co="2" data-co-side="right"><ds-button variant="primary" icon="plus">new</ds-button><ds-menubutton label="more" size="md"></ds-menubutton></span></span></op-actions>
       <op-tabs on="1" one="1" co="3"></op-tabs>
       <op-table cols="automation|from|version|state|last run" count="7 of 7">
-        <op-r><op-c>requests at night</op-c><op-c>an addon</op-c><op-c sub="new 4">3</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>first encode by day</op-c><op-c>own</op-c><op-c sub="draft">2</op-c><op-c sub="admin"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
-        <op-r><op-c>re-encode</op-c><op-c>platform</op-c><op-c>1</op-c><op-c sub="free-space floor"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
-        <op-r><op-c>failed steps</op-c><op-c>platform</op-c><op-c>2</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>free-space floor</op-c><op-c>platform</op-c><op-c>1</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 minutes ago</op-d></op-c></op-r>
-        <op-r><op-c>retire originals</op-c><op-c>platform</op-c><op-c>1</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
-        <op-r><op-c>nightly retry</op-c><op-c dco="4:bottom">own</op-c><op-c dco="5:bottom">—</op-c><op-c dco="6:bottom"><ds-status state="neutral">draft</ds-status></op-c><op-c dco="7:bottom">—</op-c></op-r>
+        <op-r><op-c sub2="an-addon.requests-at-night">requests at night</op-c><op-c>an addon</op-c><op-c sub="new 4">3</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="own.first-encode-by-day">first encode by day</op-c><op-c>own</op-c><op-c sub="draft">2</op-c><op-c sub="admin"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.re-encode">re-encode</op-c><op-c>platform</op-c><op-c>1</op-c><op-c sub="free-space floor"><ds-status state="neutral">paused</ds-status></op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.failed-steps">failed steps</op-c><op-c>platform</op-c><op-c>2</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.free-space-floor">free-space floor</op-c><op-c>platform</op-c><op-c>1</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 minutes ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="zaentrum.retire-originals">retire originals</op-c><op-c>platform</op-c><op-c>1</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
+        <op-r><op-c sub2="own.nightly-retry">nightly retry</op-c><op-c dco="4:bottom">own</op-c><op-c dco="5:bottom">—</op-c><op-c dco="6:bottom"><ds-status state="neutral">draft</ds-status></op-c><op-c dco="7:bottom">—</op-c></op-r>
       </op-table>
     </op-page>
   </div>
@@ -67,10 +67,12 @@
         <div class="col">
           <ds-card title="automation" data-co="2">
             <op-facts>
+              <op-f label="name">zaentrum.free-space-floor</op-f>
               <op-f label="from">platform</op-f>
               <op-f label="version">1</op-f>
               <op-f label="release">0.8.0</op-f>
               <op-f label="starts"><div>each measuring</div><div>before the first encode</div><div>before a release is taken</div></op-f>
+              <op-f label="last run">22 December 2026, 14:05</op-f>
               <op-f label="approved by">au</op-f>
               <op-f label="approved on">15 December 2026, 19:20</op-f>
             </op-facts>
@@ -131,7 +133,7 @@
   <div class="phone" data-frame="portal">
     <op-page title="re-encode" status="success:on">
       <op-actions><ds-button>run now</ds-button><ds-button>pause</ds-button><ds-menubutton label="more" size="md"></ds-menubutton></op-actions>
-      <ds-card title="automation"><op-facts><op-f label="from">platform</op-f><op-f label="version">1</op-f><op-f label="starts">schedule</op-f><op-f label="next run">in 9 hours</op-f><op-f label="approved by">au</op-f></op-facts></ds-card>
+      <ds-card title="automation"><op-facts><op-f label="name">zaentrum.re-encode</op-f><op-f label="from">platform</op-f><op-f label="version">1</op-f><op-f label="starts">every day, 22:00</op-f><op-f label="last run">—</op-f><op-f label="next run">in 9 hours</op-f><op-f label="approved by">au</op-f></op-facts></ds-card>
       <ds-card title="runs"><div style="display:flex;justify-content:center"><ds-empty illustration="empty" size="sm" title="no runs yet"></ds-empty></div></ds-card>
     </op-page>
   </div>
@@ -140,31 +142,46 @@
 
 <!-- Figure 11 · approving a new version that asks for more -->
 <figure class="shot" id="automation-approve-computer">
-  <div class="computer" data-frame="portal" style="height:1160px">
+  <div class="computer" data-frame="portal" style="height:1440px">
     <op-page title="requests at night" status="success:on"><op-actions><ds-button variant="primary">approve</ds-button></op-actions></op-page>
-    <ds-modal title="approve requests at night" width="680">
+    <ds-modal title="approve requests at night" width="760">
       <ds-body>
         <div class="col">
-          <op-facts co="1"><op-f label="version">4</op-f><op-f label="approved version">3</op-f><op-f label="starts"><div>schedule</div><div>before a release is taken</div></op-f><op-f label="fills the library">yes</op-f></op-facts>
-          <op-table cols="actions|service|changes|" dco="2">
-            <op-r><op-c>requests</op-c><op-c>an addon</op-c><op-c>no</op-c><op-c></op-c></op-r>
-            <op-r><op-c>requests take</op-c><op-c>an addon</op-c><op-c>yes</op-c><op-c></op-c></op-r>
-            <op-r><op-c>rework matching</op-c><op-c>catalog</op-c><op-c>yes</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
+          <op-facts co="1"><op-f label="name">an-addon.requests-at-night</op-f><op-f label="version">4</op-f><op-f label="approved version">3</op-f><op-f label="fills the library">yes</op-f></op-facts>
+          <op-table cols="starts||written form" dco="2">
+            <op-r><op-c>schedule</op-c><op-c>every day, 01:00</op-c><op-c><span class="mono">0 1 * * *</span></op-c></op-r>
+            <op-r><op-c>decision point</op-c><op-c>before a release is taken</op-c><op-c>—</op-c></op-r>
           </op-table>
-          <op-table cols="decision points|service|" dco="3">
+          <op-table cols="actions|service|changes|lets go|" dco="3">
+            <op-r><op-c>requests</op-c><op-c>an addon</op-c><op-c>no</op-c><op-c>no</op-c><op-c></op-c></op-r>
+            <op-r><op-c>requests take</op-c><op-c>an addon</op-c><op-c>yes</op-c><op-c>no</op-c><op-c></op-c></op-r>
+            <op-r><op-c>rework matching</op-c><op-c>catalog</op-c><op-c>yes</op-c><op-c>no</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
+          </op-table>
+          <op-table cols="decision points|service|" dco="4">
             <op-r><op-c>before a release is taken</op-c><op-c>an addon</op-c><op-c></op-c></op-r>
           </op-table>
-          <op-table cols="sent to a model|where|" dco="4">
+          <op-table cols="sent to a model|where|">
             <op-r><op-c>title facts</op-c><op-c>on the installation</op-c><op-c></op-c></op-r>
             <op-r><op-c>data about a person</op-c><op-c>on the installation</op-c><op-c><ds-badge tone="amber">new</ds-badge></op-c></op-r>
           </op-table>
-          <op-table cols="parameters|default|" dco="5">
-            <op-r><op-c>titles a night</op-c><op-c>5</op-c><op-c></op-c></op-r>
+          <op-table cols="changed||old|new" dco="5">
+            <op-r><op-c>titles a night</op-c><op-c>default</op-c><op-c>5</op-c><op-c>10</op-c></op-r>
+            <op-r><op-c>nightly</op-c><op-c>at</op-c><op-c>23:00</op-c><op-c>01:00</op-c></op-r>
+            <op-r><op-c>read-requests</op-c><op-c>limit</op-c><op-c>20</op-c><op-c>50</op-c></op-r>
+            <op-r><op-c>not-matched</op-c><op-c>command</op-c><op-c>—</op-c><op-c>rework matching</op-c></op-r>
           </op-table>
-          <op-table cols="flow|new|changed|gone|">
-            <op-r><op-c>9 steps</op-c><op-c>1</op-c><op-c>2</op-c><op-c>0</op-c><op-c><ds-button size="sm" variant="ghost">compare</ds-button></op-c></op-r>
-          </op-table>
-          <span data-co="6"><ds-checkbox>send data about a person</ds-checkbox></span>
+          <div class="col" style="gap:8px" data-co="6">
+            <span class="row" style="justify-content:space-between"><span class="mono">script · choose-releases</span><ds-button size="sm" variant="ghost">compare</ds-button></span>
+            <div class="two" style="gap:8px">
+              <op-code>7  left = input["setting"]
+<span class="went">8  if len(taken) &gt; 5:</span>
+9      return taken</op-code>
+              <op-code>7  left = input["setting"]
+<span class="came">8  if len(taken) &gt; left["most"]:</span>
+9      return taken</op-code>
+            </div>
+          </div>
+          <span data-co="7"><ds-checkbox>data about a person: send</ds-checkbox></span>
         </div>
       </ds-body>
       <ds-footer><ds-button variant="ghost">cancel</ds-button><ds-button variant="primary" disabled>approve</ds-button></ds-footer>
@@ -181,6 +198,7 @@
       <div class="two">
         <ds-card title="run" data-co="2">
           <op-facts>
+            <op-f label="automation">zaentrum.retire-originals</op-f>
             <op-f label="version">1</op-f>
             <op-f label="started">22 December 2026, 11:00</op-f>
             <op-f label="started by">schedule</op-f>
@@ -206,12 +224,13 @@
 
 <!-- Figure 14 · a run that failed: a step that asked a model, and a script -->
 <figure class="shot" id="automation-run-failed-computer">
-  <div class="computer" data-frame="portal" style="height:1100px">
+  <div class="computer" data-frame="portal" style="height:1140px">
     <op-page title="failed steps" status="error:failed">
       <div class="nc-worklist__tabs"><ds-tabs><ds-tab>drawing</ds-tab><ds-tab selected>steps</ds-tab></ds-tabs></div>
       <ds-card title="run">
         <op-facts>
           <op-f label="reason" co="1">script error</op-f>
+          <op-f label="automation">zaentrum.failed-steps</op-f>
           <op-f label="version">2</op-f>
           <op-f label="started">22 December 2026, 12:14</op-f>
           <op-f label="started by">a fact</op-f>
@@ -223,7 +242,7 @@
         <div class="col">
           <op-facts><op-f label="kind">script</op-f></op-facts>
           <span class="mono">details</span>
-          <op-code>what-to-do:14: key "cause" not in dict</op-code>
+          <op-code>what-to-do:14: key "tries" not in dict</op-code>
         </div>
       </ds-card>
       <ds-card title="read the log" data-co="4">
@@ -242,7 +261,7 @@
 decode: 212 frames without a reference, 00:41:07
 encode: device lost</op-code>
           <span class="mono">answer</span>
-          <op-code>"card"</op-code>
+          <op-code>cause: card</op-code>
         </div>
       </ds-card>
     </op-page>
@@ -255,7 +274,7 @@ encode: device lost</op-code>
   <div class="phone" data-frame="portal">
     <op-page title="re-encode" status="information:waiting">
       <op-actions><ds-button>stop</ds-button></op-actions>
-      <ds-card title="run"><op-facts><op-f label="version">1</op-f><op-f label="started">22 December, 23:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">a place</op-f></op-facts></ds-card>
+      <ds-card title="run"><op-facts><op-f label="automation">zaentrum.re-encode</op-f><op-f label="version">1</op-f><op-f label="started">22 December, 22:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">a place</op-f></op-facts></ds-card>
       <ds-card title="steps"><div style="display:flex;justify-content:center"><ds-empty illustration="empty" size="sm" title="no steps yet"></ds-empty></div></ds-card>
     </op-page>
   </div>
@@ -272,7 +291,7 @@ encode: device lost</op-code>
           <div class="col" data-co="1">
             <op-code>def run(input):
     ask = input["start"]
-    hour = input["now"]["hour"]
+    hour = int(input["run"]["began"][11:13])
     first = input["setting"]["from"]
     last = input["setting"]["until"]
 
@@ -306,9 +325,9 @@ encode: device lost</op-code>
       <op-tabs on="2" one="1"></op-tabs>
       <op-table cols="point|handed to|default|outcomes|deadline|waiting|" count="4 of 4">
         <op-r><op-c sub2="catalog" dco="1">after enrichment</op-c><op-c>—</op-c><op-c>go on</op-c><op-c list="go on|hold until matched"></op-c><op-c>5 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
-        <op-r><op-c sub2="catalog">before the first encode</op-c><op-c>free-space floor</op-c><op-c>now</op-c><op-c list="now|later|with priority"></op-c><op-c>1 min</op-c><op-c>7</op-c><op-c><span data-co="6" data-co-side="right"><ds-button size="sm">change</ds-button></span></op-c></op-r>
-        <op-r><op-c sub2="catalog">after a failure</op-c><op-c>failed steps</op-c><op-c>wait</op-c><op-c list="try again|try on the processor|wait|tell the admins"></op-c><op-c>10 min</op-c><op-c>1</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
-        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c dco="2:bottom">free-space floor</op-c><op-c dco="3:bottom">take</op-c><op-c list="take|hold" dco="4:bottom"></op-c><op-c dco="5:bottom">1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+        <op-r><op-c sub2="catalog">before the first encode</op-c><op-c sub2="zaentrum.free-space-floor">free-space floor</op-c><op-c>now</op-c><op-c list="now|later|with priority"></op-c><op-c>1 min</op-c><op-c>7</op-c><op-c><span data-co="6" data-co-side="right"><ds-button size="sm">change</ds-button></span></op-c></op-r>
+        <op-r><op-c sub2="catalog">after a failure</op-c><op-c sub2="zaentrum.failed-steps">failed steps</op-c><op-c>wait</op-c><op-c list="try again|try on the processor|wait|tell the admins"></op-c><op-c>10 min</op-c><op-c>1</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c dco="2:bottom" sub2="zaentrum.free-space-floor">free-space floor</op-c><op-c dco="3:bottom">take</op-c><op-c list="take|hold" dco="4:bottom"></op-c><op-c dco="5:bottom">1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
       </op-table>
     </op-page>
   </div>
@@ -323,7 +342,7 @@ encode: device lost</op-code>
       <op-tabs on="2"></op-tabs>
       <ds-banner state="error" action="try again" details="no answer within 6 seconds">service: catalog, no answer</ds-banner>
       <op-table pop="1" cols="point|handed to|default|outcomes|deadline|waiting|" count="1 of 1">
-        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c>free-space floor</op-c><op-c>take</op-c><op-c list="take|hold"></op-c><op-c>1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
+        <op-r><op-c sub2="an addon">before a release is taken</op-c><op-c sub2="zaentrum.free-space-floor">free-space floor</op-c><op-c>take</op-c><op-c list="take|hold"></op-c><op-c>1 min</op-c><op-c>0</op-c><op-c><ds-button size="sm">change</ds-button></op-c></op-r>
       </op-table>
     </op-page>
   </div>
@@ -367,8 +386,8 @@ encode: device lost</op-code>
             <op-f label="state" co="1"><ds-status state="warning">below</ds-status></op-f>
             <op-f label="free" co="2">8 %</op-f>
             <op-f label="paused" co="4">2</op-f>
-            <op-f label="">re-encode</op-f>
-            <op-f label="">requests at night</op-f>
+            <op-f label="">re-encode · zaentrum.re-encode</op-f>
+            <op-f label="">requests at night · an-addon.requests-at-night</op-f>
           </op-facts>
           <div class="fields">
             <div class="field-row"><ds-field label="pause below, % free"><ds-input value="10"></ds-input></ds-field><ds-field label="resume above, % free"><ds-input value="15"></ds-input></ds-field></div>

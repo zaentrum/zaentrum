@@ -14,6 +14,12 @@
 .card-flush .nc-card__body { padding: 0; }
 .card-flush .nc-dt { border: 0; }
 .mono { font: 500 12px/1.5 var(--ff-mono); color: var(--fg-2); }
+/* drawn whole; in the portal its middle scrolls */
+#automation-approve-computer .nc-modal__dialog { max-height: none; }
+/* a line that went, and one that came */
+.nc-code .went, .nc-code .came { display: inline-block; min-width: 100%; }
+.nc-code .went { background: var(--state-error-bg); }
+.nc-code .came { background: var(--state-success-bg); }
 .fields { display: grid; gap: 16px; }
 .field-row { display: flex; align-items: flex-end; gap: 12px; }
 .field-row > .nc-field { flex: 1; }
