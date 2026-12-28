@@ -288,21 +288,29 @@ The envelope is the item events' envelope. New fields are marked:
 | `step` | the step that ended, by its name in the catalog. In the item events `step` stays the step that comes next | |
 | `outcome` | `done`, `skipped`, `failed` | yes |
 | `reason` | a code of the table [Reasons](#reasons), always there | yes |
-| `attempt` | how many runs the step had, from 1 | yes |
+| `attempt` | how many runs the step had. 0 where it ended without one, as the package step does that waited for a disc image | yes |
 | `runId` | the automation's run that asked for the step; absent otherwise | yes |
 | `profile` | the profile's version, of a transcode and a package | yes |
 | `versionId` | the version a package made | yes |
 | `extraId`, `parentId` | of an extra, in place of `itemId` | |
 
+**A reader refuses no message** for a value or a field it doesn't know, as both
+come with a newer platform. An outcome it doesn't know is neither done nor
+failed, and a reason it doesn't know is `other`.
+
 ### The other facts
 
 | Topic after the prefix | Published when | `outcome` | Beside the envelope |
 |---|---|---|---|
-| `catalog.original.settled` | an original was deleted; an admin or an automation holds it, or lets go of its hold; the gate keeps it, once for each change of why | `retired`, `held`, `released`, `kept` | `sourceId`, `versionId`; `reasons`, the gate's own codes; `by`: `policy`, `admin`, `automation` |
+| `catalog.original.settled` | an original of a title or of an extra was deleted; an admin or an automation holds it, or lets go of its hold; the gate keeps it, once for each change of why | `retired`, `held`, `released`, `kept` | `sourceId`, `versionId`; `reasons`, the gate's own codes, always there with `kept`; `by`: `policy`, `admin`, `automation` |
 | `catalog.version.verified` | the full check of a version ended | `whole`, `broken` | `versionId` |
 | `catalog.scan.finished` | a scan ended | `done`, `failed` | `scanId`; `added`, `known`; no `itemId` |
 | `catalog.campaign.changed` | a campaign changed its state | `started`, `paused`, `resumed`, `done`, `stopped` | `campaign`, `reason`; `left`, the titles still to do; no `itemId` |
 | `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `automation`, the one it is asked of, `outcomes`, `answerBy`, `input` |
+
+An extra's original is told with `extraId` and `parentId` and never as its
+title's. A hold is one on a title or on a series, and may have no source: then
+`sourceId` is absent.
 
 The six item topics stay, with the fields they have. They are the title's
 milestones, `item.packaged` for “it plays from its package” among them. A title
