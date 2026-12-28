@@ -470,8 +470,9 @@ release yet:
   addon asks.
 - **Proposed and not built:** what is checked (L.C25), the field `originals`
   (L.C26), moving a title (L.C27), the format's tools and the documentation
-  (L.C29), giving up a storage that is lost (L.C30), and the console's view
-  (K.C37).
+  (L.C29), giving up a storage that is lost (L.C30), the console's view
+  (K.C37), and files named by volume and path (L.C37 to L.C44). Of these L.C37 to
+  L.C42 come before a second storage is added to an installation.
 
 Until a second storage is made, every title of the layout `v2` lies on the first
 volume. The section holds for `v2` alone: with `legacy` a file stays where it is
@@ -518,6 +519,128 @@ system. The first storage is the volume `media`; it also has `people/`.
    the default folder: a scan goes through all of them.
 7. **With several storages the layout stays `v2`.** A change back to `legacy` is
    not begun, and no migration of the library runs.
+
+### How a file is named
+
+Proposed, with L.C37 to L.C44
+([ADR-0032](../../docs/adr/0032-a-file-is-named-by-its-storage-and-a-path.md)).
+Today katalog-manager and katalog-api give other services a file's full path in
+katalog-manager's container, which is right elsewhere only where the volume is
+mounted at the same place.
+
+A file is named by its volume and the path from the volume's top:
+
+> `media:/movies/3f/3f0c…/versions/91ab…` · `fast:/.work/incoming/Sintel (2010).mkv`
+
+It holds for every mounted volume, a storage or not, with both layouts and with
+one storage. The first is `media`.
+
+**The mount table.** Each service that opens files has its own:
+
+`MEDIA_VOLUMES=media=/var/lib/katalog,fast=/var/lib/katalog-volumes/fast`
+
+- Without it a service has today's places: `media` at `/var/lib/katalog`, and
+  what `LIBRARY_VOLUMES` names in katalog-manager; in every other service each
+  further volume at `/var/lib/katalog-volumes/<name>`.
+- A service does not start with a volume named twice, a place that is not a full
+  path, or one place inside another.
+- The roots a service may read stay as they are: by default the places of its
+  table.
+- Where katalog-manager's environment sets a root outside every place of its
+  table, its files have no name. It says so at its start, keeps to full paths
+  with everybody, and writes no places for katalog-api, until the table is set.
+
+**From a name to a path**, the same in every service:
+
+| Step | Refused as |
+|---|---|
+| The text up to the first `:` is a volume's name by its rule (section Volumes), or `media`. What follows begins with `/` | `malformed` |
+| The path has no `.`, no `..`, no empty part, no zero byte and no `/` at its end. `fast:/` alone is the volume's top. Nothing is cleaned up: what is not exact is refused | `malformed` |
+| Names are compared byte by byte: capitals and accents are not made equal. `Fast:/a` is malformed; `fast:/A` and `fast:/a` are two files | |
+| The volume is in this service's table | `not-mounted`, with the volume's name |
+| The storage's own mark can be read at this service's own place (section A storage that is away), where the volume is a storage and there are several | `storage-away` |
+| Links are followed as today, and what they lead to lies in a root this service may read. A link that holds a full path is followed in this container, so it may lead out here and not elsewhere | `outside` |
+| The file is there | “not there”, the one answer that says something about the file |
+
+**From a path to a name**: the volume is the one with the longest place that
+holds the path, compared by whole parts, so that `/var/lib/katalog-volumes/fast`
+is never taken for a folder of `/var/lib/katalog`. A path on no volume has no
+name.
+
+**The examples** both implementations are held to lie in the schemas repository
+as `files/v1/names.json`: each with a mount table, a name or a path, and what
+comes of it. A service's own tests read that file.
+
+**Who asks for names gets them.** A request with the header
+`Zaentrum-File-Names: 1` is answered with names in the fields that hold full
+paths otherwise, and with the same header. A path on no volume is then answered
+as an error, `NO_VOLUME`, never as a path. In a report either form is taken.
+
+A worker's record, `GET /api/analyze/items/{id}`, in part:
+
+```json
+{
+  "path": "fast:/.work/incoming/Sintel (2010).mkv",
+  "library": {
+    "root": "fast:/",
+    "storage": {"id": "5d2e…", "name": "fast", "platform": "b71c…", "root": "fast:/"},
+    "itemDir": "fast:/movies/3f/3f0c…",
+    "build": {
+      "stagingDir": "fast:/.work/staging/91ab…",
+      "versionDir": "fast:/movies/3f/3f0c…/versions/91ab…"
+    }
+  }
+}
+```
+
+The worker looks for the mark at its own place for `fast`, writes there, and
+reports in the form it was given:
+
+```json
+{"versionDir": "fast:/movies/3f/3f0c…/versions/91ab…",
+ "original": {"path": "fast:/movies/3f/3f0c…/sources/77d0…/original.mkv"}}
+```
+
+| Between | How names are agreed on |
+|---|---|
+| a worker, or chino-stream, and the catalog | the header. A service that asks an older catalog gets a text that begins with `/`, and uses it as today |
+| chino-stream and the live worker | the live worker says `"fileNames": 1` in `GET /v1/status`, which chino-stream reads already. It is sent names from then on, and full paths while it says nothing |
+| an addon, and the catalog | `takePlace` answers `folderName` beside `folder`. `POST /api/ingest`, `POST /api/extras`, `replaceSource` and `addExtra` take a name or a full path. A full path is one in katalog-manager's container, as today, and that has no end |
+| a person, and the catalog | the same. What a command or the console showed can be typed again |
+
+**A volume a service does not have.** The worker reports the step as `pending`
+with the details `waits_for=not-mounted:<name>`; no attempt is counted, and it is
+sent again as one that waits for room is. chino-stream answers 503 with the
+reason `storage-away`, as an app has nothing else to say, and its log names the
+volume. A hand-over is refused with `VOLUME_UNKNOWN`. Nothing is marked as gone.
+
+**What the catalog keeps** stays the full path in katalog-manager's container.
+The table `com_nalet_katalog_volumes` says where that is for each volume;
+katalog-manager writes it at its start, from its own mount table. katalog-api,
+which mounts nothing, reads the place and the path in one statement and answers
+the name. A volume that is no longer mounted keeps its line, as titles may lie
+there. Where a line names another place than katalog-manager has now,
+katalog-manager does not start and names both, until L.C44 is built: its records
+would lead nowhere.
+
+**With L.C44** katalog-manager's own places can change. `zae catalog volumes
+relocate <name> <place>` says how many records name the old place, asks first,
+and notes the new one. The next start that finds the volume there rewrites the
+beginning of each path and the line, in one transaction:
+
+- all 17 columns that hold a full path, in the 12 tables. A test reads the
+  catalog's schema and fails where a column that holds paths is not on the list;
+- a file's `filemodifiedat` and `missingsince` stay as they were. Today a trigger
+  empties both whenever a file's path is set. The same holds for moving a title;
+- titles play meanwhile: a read sees all of the old paths or all of the new. What
+  writes waits;
+- the way back is the same step with the two places exchanged.
+
+**What stays as it is:** the messages of the event bus, which name no file; a
+title's record on disk; the fields of the resource; the places the chart mounts
+at; the paths of the scans' lists, which are relative to their folder; what a
+viewer sees. How the console shows a file's storage and path is
+zaentrum/zaentrum#945.
 
 ### Where a title is kept
 
@@ -1402,6 +1525,7 @@ proposal.
 | `com_nalet_katalog_storages` | empty while there is one storage: `id`, `name`, `newtitles`, `leavefree`, `whenfull`, once L.C26 is built `originals`, who made it and when, its last known state, size and free space, and since when |
 | `com_nalet_katalog_items` | `storage_id`, for a movie, a series and an episode; empty for the first storage |
 | `com_nalet_katalog_storageplaces` | the room promised: `id`, `storage_id`, `item_id` or what was asked for, `bytes`, `askedby`, `renewedat` |
+| `com_nalet_katalog_volumes` | once L.C38 is built, where katalog-manager has each volume: `name`, `place`, and since when. With one volume, one line |
 
 katalog-api reads the new tables; where an install gives it a database role of
 its own, that role is granted them.
@@ -1467,9 +1591,10 @@ built.
 | `addStorage` | `volume`; optional `leaveFree` | the storage, made and marked; it takes no new titles yet | `VOLUME_UNKNOWN`, `LAYOUT_LEGACY`, `STORAGE_IN_USE`, `STORAGE_MARKED`, `STORAGE_UNFIT`, `STORAGE_AWAY` where the first storage is away, `UNAVAILABLE` |
 | `updateStorage` | `name`, and any of `newTitles` (true), `leaveFree`, `whenFull`, and once L.C26 is built `originals` | the storage | `NOT_FOUND`, `STORAGE_AWAY`, `UNAVAILABLE` |
 | `removeStorage` | `name` | true | `NOT_FOUND`, `STORAGE_HOLDS_TITLES`, `STORAGE_AWAY`, `UNAVAILABLE` |
-| `takePlace` | what the file is: `kind` (`MOVIE`, `SERIES`, `EPISODE`, `TRACK`), or `itemId` for a file of a title the catalog holds; `use` (`NEW`, `REPLACE`, `EXTRA`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its `id`, its `storage`, and `folder`, where the file goes; or `waits`, `NO_ROOM` or `STORAGE_AWAY`, and no folder. Without a promise it has no id. With one storage, the `folder` alone | `NOT_FOUND`, `BAD_INPUT` |
+| `takePlace` | what the file is: `kind` (`MOVIE`, `SERIES`, `EPISODE`, `TRACK`), or `itemId` for a file of a title the catalog holds; `use` (`NEW`, `REPLACE`, `EXTRA`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its `id`, its `storage`, and `folder`, where the file goes, and once L.C41 is built `folderName`, the same as a name; or `waits`, `NO_ROOM` or `STORAGE_AWAY`, and no folder. Without a promise it has no id. With one storage, the `folder` alone | `NOT_FOUND`, `BAD_INPUT` |
 | `giveUpStorage` | `name`, and `titles`, how many lose their files, as `storages` said it | how many titles lost their files, once L.C30 is built | `NOT_FOUND`, `STORAGE_CONNECTED`, `TITLES_CHANGED`, `UNAVAILABLE` |
 | `moveTitle` | `itemId`, `storage` | the move, once L.C27 is built | `NOT_FOUND`, `STORAGE_AWAY`, `STORAGE_FULL`, `CATALOG_BUSY` |
+| `relocateVolume` | `name`, `place` | how many records will be rewritten at the next start, once L.C44 is built | `VOLUME_UNKNOWN`, `BAD_INPUT` |
 | `Item.storage` | | the name of the title's storage; none with one storage | |
 
 `takePlace` is for admins and for the service accounts that may hand files
@@ -1609,6 +1734,7 @@ declares, in the words of the section Words.
 | `zae catalog storages add <volume>` | once L.C28 is built: makes a mounted volume a storage; asks first | `addStorage` |
 | `zae catalog storages set <name>` | once L.C28 is built: changes what it is given of `--new-titles`, `--leave-free`, `--when-full` and, once L.C26 is built, `--originals`; asks first, with the storage as it is | `updateStorage` |
 | `zae catalog storages remove <name>` | once L.C28 is built: takes a storage out that no title lies on; asks first | `removeStorage` |
+| `zae catalog volumes relocate <name> <place>` | once L.C44 is built: notes that katalog-manager will have the volume at another place from its next start; asks first, with the number of records | `relocateVolume` |
 
 `zae catalog export` is declared, as every other command, and not compiled
 in: one call takes a whole show, as katalog-manager walks its episodes
@@ -1663,6 +1789,14 @@ other choice last.
 | L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | built |
 | L.C29 | The format and the documentation with several storages | Docs, Server | the record's documentation and the tools that check and rebuild a library take one root, and an episode's folder for a part of its series' | `docs/library/record.md` and `docs/self-hosting.md` describe the mark, several roots, and a series' folder that holds episodes only; the tools of the schemas repository take several roots; `docs/operator.md` says what a claim has to offer, how a storage is replaced, and what to do while its server does not answer | proposed |
 | L.C30 | A storage that is lost for good | Server, Catalog console, CLI | a title on a storage that is away can't be removed, not from the catalog alone either; a storage is taken out only when no title lies on it | Recommended: section A storage that is lost: `giveUpStorage`, `zae catalog storages give-up <name>` and a button on the view storages while it is away; its titles stay in the catalog as titles whose file is gone, with what people watched, and a new file is theirs anew. The other choice is that they are removed from the catalog, and with them what people watched of them | proposed |
+| L.C37 | One rule for a file's name | Server, Docs | a file is named between services by a full path in katalog-manager's container; the longest root that holds a path is worked out in each service by itself | section How a file is named: the form, the mount table `MEDIA_VOLUMES`, from a name to a path and back. zaentrum/schemas: `files/v1/names.json`, the examples, with `..`, a link that leads out, a volume that isn't mounted, a storage that is away, a file that is not there, other capitals, and a place that begins as another does. One small part in Go and one in Python, each held to every example. First of its package | proposed |
+| L.C38 | The catalog names files by volume and path | Server | the workers' routes answer full paths and take them in reports; katalog-api reads full paths from the database and has no volume mounted | Recommended: the same section, after L.C37: katalog-manager and katalog-api answer names to who sends `Zaentrum-File-Names: 1`, and full paths otherwise; every report and every field that takes a path takes either form; the table `com_nalet_katalog_volumes`. Tests: each route with and without the header; with one storage and no header every answer is as before, byte for byte; a start with another place in the table is refused. The other choice is names in the catalog's records too: 17 columns are rewritten, and every query that compares paths with them, those that guard a deletion among them (ADR-0032) | proposed |
+| L.C39 | The workers open files by their own mounts | Server | the analyzer, the transcoder and the packager use the path they are given, and look for the mark at the place katalog-manager named | the same section, after L.C37: each asks for names, turns them into paths by its own table, reads the mark at its own place, and reports in the form it was given. A volume it lacks: `waits_for=not-mounted:<name>`, without an attempt. Tests: each worker with the storage at another place than the catalog's; with an older catalog; with a volume left out | proposed |
+| L.C40 | Playback opens files by its own mounts | Server | chino-stream opens the path katalog-api answers and passes it to the live worker, which refuses a request with a field it does not know | the same section, after L.C37: chino-stream asks for names, for packages, originals, subtitles, fonts and extras, and keeps what it keeps by file by the name with the volume; the live worker says `fileNames` in its status and is then sent names. Tests: both at places of their own; each with an older other side; two storages with the same path in them | proposed |
+| L.C41 | A file is handed over by its name | Server, Docs | an addon and a person give the file's full path in katalog-manager's container, and `takePlace` answers the folder as one | the same section, after L.C38: `folderName` of `takePlace`; ingest, extras, `replaceSource` and `addExtra` take names, and full paths as today without an end. `docs/extending/ingest.md` and `extras.md` say how, with the table an addon needs. The sample addon hands over by name. Tests: an addon with the storage at another place; one that knows full paths alone | proposed |
+| L.C42 | The chart sets each mount table, and a test mounts at different places | Operator | the chart mounts every volume at the same place in every workload; an addon's chart is given the first claim alone | the same section, after L.C38 to L.C41: the chart sets `MEDIA_VOLUMES` in each workload from the values it mounts by; an addon's chart is given the further claims with their names. One test starts the platform with two storages, each service with both at places of its own, and takes a title on each from its arrival, by a hand-over, a scan and a replacement, to its first played segment, live and packaged, and to its removal. A second storage is not added to an installation before this has passed | proposed |
+| L.C43 | Full paths between services end | Server | none | after L.C42 has been in a release, and no service of the platform has asked without the header for one release: a worker or chino-stream that does is answered 426 with the reason. Addons and people keep both forms | proposed |
+| L.C44 | The catalog's own mount places can change | Server, CLI | the database holds full paths in katalog-manager's container, so its mounts can't change, nor a backup be restored where they differ | the same section, With L.C44, after L.C38: `zae catalog volumes relocate`, and the paths and the place rewritten in one transaction. Tests: the list of columns against the schema; the times of the files kept; a start broken off; there and back | proposed |
 
 ## States
 
@@ -1685,6 +1819,7 @@ chapter adds, as the server answers them, and of the commands.
 | a title's file | gone | a full scan did not meet it | `missingSince`; the title stays |
 | a storage, once L.C20 is built | connected, nearly full, full, away | as the section A storage that is away says | `connected`, `nearly-full`, `full`, `away`, and since when |
 | a title's step or a place, once L.C22 is built | waiting | its storage has no room, or is away | `no-room`, `storage-away`; no attempt is counted |
+| a title's step, once L.C39 is built | waiting | its worker does not have the volume mounted | `not-mounted` and the volume's name; no attempt is counted |
 
 ### A scan
 
@@ -1838,6 +1973,8 @@ inside one is filled in.
 | `STORAGE_UNFIT` | “The volume can't be a storage: it can't be written to.” · “The volume can't be a storage: a file can't be renamed on it.” · “The volume can't be a storage: it doesn't tell capitals from small letters.” |
 | `STORAGE_HOLDS_TITLES` | “12 titles lie on this storage.” · “1 title lies on this storage.” |
 | `STORAGE_AWAY` | “The storage “fast” is away. Nothing was changed.” · “The storage “fast” is away. The title keeps its file. The new file may lie at “{path}” too.” · “The storage of this title is away.” |
+| `FILE_NAME`, once L.C38 is built | “A file is named by its volume and a path: “media:/.work/incoming/film.mkv”.” |
+| `NO_VOLUME`, once L.C38 is built | “This file lies on no volume the catalog has mounted.” |
 | `STORAGE_FULL` | “The storage “fast” has no room for this title.” |
 | `STORAGE_OTHER` | “This title is kept on the storage “fast”. Put the file into its folder “{folder}”.” |
 | `COLLECTION_NAME` | “Give the collection a name of 1 to 120 characters.” |

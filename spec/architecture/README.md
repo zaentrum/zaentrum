@@ -192,7 +192,7 @@ commits already name or whose tests already mention, so they are marked built or
 
 | Decision records | Accepted | Proposed |
 |---|---|---|
-| 29 | 27 | 2 |
+| 30 | 27 | 3 |
 <!-- end: state -->
 
 ## What the model finds

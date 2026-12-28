@@ -101,6 +101,7 @@ The packages the apps play, and the originals they were made from: verified, the
 |---|---|---|---|---|---|---|
 | Retire an original once its package is verified and lacks nothing the spec keeps | system | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md), [versions](../../docs/library/versions.md), [migrating](../../docs/library/migrating.md), [record](../../docs/library/record.md), [What is never handed over](../catalog/pipeline.md#what-is-never-handed-over) |
 | Keep titles on more than one storage, and choose which takes the new ones | admin | — | no | built | — | [Storages](../catalog/library.md#storages) |
+| Mount a storage at another place in each service | operator | — | — | no | no | [How a file is named](../catalog/library.md#how-a-file-is-named), [0032 a file is named by its storage and a path](../../docs/adr/0032-a-file-is-named-by-its-storage-and-a-path.md) |
 | Move a title from one storage to another while it may be playing | admin | — | no | no | — | [Moving a title](../catalog/library.md#moving-a-title) |
 | Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md), [The other facts](../catalog/pipeline.md#the-other-facts) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
@@ -120,6 +121,7 @@ The packages the apps play, and the originals they were made from: verified, the
 
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
 - Keep titles on more than one storage, and choose which takes the new ones: added with zae catalog storages add, no view in the console (K.C37); built, in no release: L.C20 to L.C24, L.C28, L.C21 not documented
+- Mount a storage at another place in each service: Proposed. Today every workload has to mount a volume at the same place, and nothing checks it
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again
 - Hold a title's originals so that none is retired: API only; a show's hold is its episodes'. The retire job then leaves them, whatever library.originals says
@@ -139,6 +141,7 @@ The packages the apps play, and the originals they were made from: verified, the
 |---|---|---|---|---|
 | `retire-originals` | K.C13, S.C3 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
 | `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, L.C30, K.C37 | build | — | — |
+| `mount-storage-anywhere` | L.C37, L.C38, L.C39, L.C40, L.C41, L.C42, L.C43, L.C44 | build | — | — |
 | `move-title-storage` | L.C27 | build | — | — |
 | `verify-versions` | K.C12, K.C13, S.C3 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |
