@@ -580,8 +580,10 @@ A title is let in when
 - **When the storage for new titles is full**, `whenFull` decides: `wait`, or the
   storage named, asked by the same rule. A title that has a storage never goes to
   another for want of room.
-- **A write that fails for want of room or by a quota** counts as full: what was
-  written of it is taken away, and the step waits.
+- **A write that fails for want of room** counts as full where the storage's own
+  figures show it: what was written of it is taken away, and the step waits.
+  Where they show room, as with a full temporary folder or a quota they leave
+  out, the step fails.
 - **Two storages on one disk** share its free space, which the catalog cannot
   always tell. They are not for that.
 
@@ -630,7 +632,10 @@ These are the rules for every job that deletes or marks something:
    also when it answers before.
 6. **One instance changes files.** An instance knows of the changes it gave up on
    itself, and of no other's. With more than one storage katalog-manager runs as
-   one instance, and an update stops the old one before the new one starts.
+   one instance, and an update stops the old one before the new one starts. The
+   update that takes the last further volume out runs the two side by side: the
+   new one has no access to that storage, and an old one that hangs on it would
+   never end.
 
 | Job | Today | With a storage away |
 |---|---|---|
@@ -656,16 +661,45 @@ has no room for the step: it answers 503 with `error` and `reason`, which is
 `library.storage`, the storage's `id`, `name`, `platform` and `root`; with one
 storage there is none. The worker reads the mark itself before its first write, as
 its own mount may be another. A storage that goes away under a run: the worker
-waits 2 minutes, reports the step as `pending` with the details
-`waits_for=storage-away`, without an attempt, and takes the next title. It keeps
-no more than one blocked run for each storage. A step reported as failed while its
-storage is away, or within an hour after it was, costs no attempt either.
+waits 2 minutes, counted from the last right answer of the mark, reports the step
+as `pending` with the details `waits_for=storage-away`, without an attempt, and
+takes the next title. It keeps no more than one blocked run for each storage. A
+step reported as failed while its storage is away, or within an hour after it was,
+costs no attempt either.
 
-**Playback.** chino-stream asks the root a file lies under, and no other, and
-holds at most 16 reads that do not come back for each root; beyond that, and when
-a read takes longer than 10 seconds, it answers 503 with the reason
-`storage-away`. The app says that the title can't be played now. The live worker
-starts with the roots that are there, and looks for the others every minute.
+**Slow is not away.** A right answer of the mark counts, however late it comes,
+and no run is ended for its pace. What could not be read is never taken for what
+is not there: a title gets no lesser package, and no “no subtitles”, because its
+storage did not answer.
+
+**The episodes of a season are compared whatever storage they lie on**, to find
+its intro. One on a storage that is away is left out. Where fewer than two others
+are left for that reason, the step fails and is tried again.
+
+**Playback with one media root** is as it was: the same calls on the storage, and
+no limit on any of them. With several, chino-stream asks the root a file lies
+under, and no other:
+
+| Case | Answer |
+|---|---|
+| a read takes longer than 10 seconds | 503 with the reason `storage-away`; the read goes on |
+| the same is asked for meanwhile | waits for that read, and makes none of its own |
+| the read comes back late | what it brought is kept for a minute, so the player's next try gets it |
+| 16 reads of one root are over the 10 seconds | 503 at once, for that root's titles |
+| a file is missing, and so is the mark of its further root | 503, never “not found” |
+| a file is missing on a storage that is there | “not found” |
+
+- **A late answer never chooses a lesser way**: no older version, no other package,
+  no encode in place of a package.
+- **A running encode is ended** when three looks in a row at its root got no answer,
+  about 30 seconds, and never for being slow.
+- **No storage takes all the places.** Every limit of runs at the same time gets one
+  place more for each further root, and the titles of one root hold at most as many
+  as an installation with one root has.
+- **The app** says that the title can't be played now.
+- **The live worker** starts with the roots that are there, and looks for the others
+  every minute and when one is asked for. It asks a root whether it is there only
+  after a run failed, and answers `storage-away` then.
 
 **A volume's claim whose server does not answer** keeps every new pod that
 mounts it from starting, those of the other storage's work too. That is the
