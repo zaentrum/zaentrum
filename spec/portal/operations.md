@@ -2731,8 +2731,9 @@ start of the kind `point` like the second, answered with `take` or `hold`.
   compare line by line, and a step that was moved changes one line of `layout`.
 - **Text the reader takes** is YAML without anchors, tags, a second document,
   braces or folded text. A list or a text with several lines is written one
-  way each: `[a, b]`, or a `-` for each value, and `|`. What isn't taken is
-  refused with its line.
+  way each: `[a, b]`, or a `-` for each value, and `|`. Nor is a control
+  character or another that can't be printed, but for the tab: in quotes it is
+  written as an escape. What isn't taken is refused with its line.
 - **What some YAML reader takes for something else.** Only `true`, `false`,
   `null` and numbers as they are usually written are no text. `yes`, `22:00` and
   `2026-12-28` typed without quotes are read as the text they are, and written
@@ -2741,7 +2742,8 @@ start of the kind `point` like the second, answered with `take` or `hold`.
 - **A remark is kept.** One above an entry, or at the end of its line, belongs
   to that entry, moves with it and goes with it; one after the last entry
   belongs to the whole. One on a single value of a list goes above the list.
-  Blank lines are the writer's.
+  Blank lines are the writer's. In the definition as JSON the remarks are the
+  field `notes`.
 - **`layout` stands last**, a line for each step: how far right and how far down,
   in a frame from the frame's corner; for a frame its width and height after
   them. A line whose step is gone is dropped. A step without a line is placed by
@@ -3510,11 +3512,13 @@ flow that can be read and can't run: a needed field or a required input without 
 value, an input the command doesn't declare, one of a command that is written
 empty, a value of another form or past its range, a field the kind has no use
 for, a value of a step that doesn't come before or from inside an `each`, a
-command no service offers or one that isn't open, a point nobody has, an exit to
-a step of another level, a start that leads nowhere, a value that may not go to
-this service, a command that lets something go beside a model step. Two are a
-**hint**, and keep nothing from being published: a step nothing leads to, and a
-`limit` shorter than the first pause between two tries.
+command no service offers or one that isn't open, a point nobody has, an outcome
+the point doesn't have, an automation nobody has, an exit to a step of another
+level, a start that leads nowhere, a value that may not go to this service, a
+text a model wrote that goes into an action or an answer, a command that lets
+something go beside a model step. Two are a **hint**, and keep nothing from being
+published: a step nothing leads to, and a `limit` shorter than the first pause
+between two tries.
 
 ![Figure 10: a fault in the code, on a computer at 1280 × 860](./img/flow-fault-computer.png)
 
@@ -4440,7 +4444,7 @@ are written as they come there.
 | `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved |
 | `automations.edit.fault` | fault |
 | `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed |
-| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
+| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
 | `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
 | `automations.edit.field.*` | `id`: id · `title`: title · `remark`: remark · `command`: command · `service`: service · `changes`: changes · `inputs`: inputs · `until-done`: until done · `value`: value · `cases`: cases · `name`: name · `in`: list · `at-once`: at once · `most`: most · `on-failure`: after a failure · `stop`: stop · `go-on`: go on · `gives`: keeps · `for`: after · `until`: time of day · `fact`: fact · `where`: where · `show`: shows · `calls`: commands · `code`: code · `question`: question · `answer`: answer · `adapter`: adapter · `outcome`: outcome · `reason`: reason · `progress`: progress · `done`: done · `of`: of · `retry`: try again · `times`: times · `wait`: first pause · `longest`: longest pause · `limit`: limit · `first`: first step · `branches`: branches · `flow`: automation · `point`: decision point · `automations`: automations · `takes`: takes · `page`: page · `paged`: {n} of {total} · `campaign`: campaign · `fills`: fills the library · `runs`: runs at once · `parameters`: parameters |
 | `automations.edit.case.*` | `is`: is · `not`: is not · `least`: at least · `most`: at most · `set`: is there · `unset`: is missing |
