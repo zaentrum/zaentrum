@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 207 |
-| a numbered change builds them | 175 |
+| Capabilities that are not built | 208 |
+| a numbered change builds them | 176 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -52,8 +52,8 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 589 |
-| proposed | 28 |
+| Numbered changes | 592 |
+| proposed | 31 |
 | approved | 397 |
 | built | 160 |
 | verified | 0 |
@@ -160,6 +160,7 @@ Approving the change takes the recommendation.
 | [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | approved |
 | [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | approved |
 | [S.C16](../catalog/pipeline.md#changes) | A title goes on without a key for the reference database | Server, Docs | proposed |
+| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | proposed |
 | [T.C6](../platform/trust.md#changes) | The addon interfaces, each with a version | Docs | approved |
 <!-- end: choices -->
 

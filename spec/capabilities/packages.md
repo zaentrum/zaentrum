@@ -88,6 +88,7 @@ flowchart LR
   p_automation_pages["Automations drawn and as code, in the portal"]
   p_automation_engine["Automations: the whole engine"]
   p_automation_points["Decisions handed to an automation"]
+  p_storage_by_automation["A new title's storage chosen by an automation"]
   p_automation_models["Automations: steps that ask a model, and the adapters"]
   p_automation_commands["Automations, also from a terminal"]
   p_free_space_floor["The free-space floor"]
@@ -192,6 +193,8 @@ flowchart LR
   p_step_facts --> p_automation_engine
   p_automation_engine --> p_automation_points
   p_decision_points --> p_automation_points
+  p_several_storages --> p_storage_by_automation
+  p_automation_points --> p_storage_by_automation
   p_automation_engine --> p_automation_models
   p_automation_pages --> p_automation_commands
   p_automation_commands --> p_free_space_floor
@@ -259,10 +262,11 @@ flowchart LR
 | 53 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
 | 54 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
 | 55 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 56 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
-| 57 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
-| 58 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
-| 59 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
+| 56 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 3 | 0 | 0 | 0 |
+| 57 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 58 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 59 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 60 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1228,6 +1232,16 @@ A service's decision points in the portal, handed to an automation that answers 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C34](../portal/operations.md#changes) | A decision point is handed to an automation | Server | approved |
+
+## A new title's storage chosen by an automation
+
+Proposed: with several storages an automation says on which one a new title is kept; without its answer the storages' own setting holds (ADR-0027, ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [Decisions handed to an automation](#decisions-handed-to-an-automation).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [S.C17](../catalog/pipeline.md#changes) | An addon tells the catalog what a new file is before it has a place | Server, Docs | proposed |
+| [S.C18](../catalog/pipeline.md#changes) | The point before a title gets its storage | Server | proposed |
+| [S.C19](../catalog/pipeline.md#changes) | A title says what chose its storage | Server, Catalog console, CLI | proposed |
 
 ## Automations: steps that ask a model, and the adapters
 

@@ -383,7 +383,7 @@ flowchart TD
   question is asked, so no title takes the default because of the queue.
 - **No answer takes the default.** So does an outcome the point does not
   declare, an answer after the deadline, and an automation that is paused, not
-  approved, switched off, removed or fails. None of the three defaults destroys
+  approved, switched off, removed or fails. None of the defaults destroys
   anything, so none of these points holds a title for want of an answer.
 - **A point whose default destroys something holds instead.** The chapter has
   none, and a later one is held to this rule.
@@ -398,6 +398,7 @@ flowchart TD
 
 | Point | Asked when | Outcomes | Default | Deadline |
 |---|---|---|---|---|
+| `before-storage`, with several storages alone | an addon asks where the file of a new title goes | the storages, by name | today's rule: the storage for new titles, and its `whenFull` | 30 s |
 | `after-enrichment` | enrichment ended without a match, for a title with a file | `go-on` · `hold-until-matched` | `go-on` | 5 min |
 | `before-encode` | the first encode of a new title is due | `now` · `later` · `with-priority` | `now` | 1 min |
 | `after-failure` | a step of a title failed with no attempt left | `try-again` · `try-on-processor` · `wait` · `tell-admins` | `wait` | 10 min |
@@ -461,6 +462,158 @@ the same way; a retry of all that failed passes over such a title.
 
 The input: the title's id, type and name, the step, the reason as its code, the
 attempts, and the outcomes offered. The last error is not in it.
+
+### The storage of a new title
+
+Proposed, with S.C17 to S.C19. A title lies whole on one of the installation's
+[storages](./library.md#storages) and gets it before its file is there: an addon
+asks `takePlace` for a folder and for room, and puts the file into that folder.
+The point `before-storage` is in that first request, and nowhere else.
+
+| What arrives | Asked |
+|---|---|
+| a file of a new movie or episode, for which an addon asks for a place and tells the catalog about it (`about`) | yes, once |
+| the same, from an addon that sends no `about` | no: it does not know that an answer can take a while. Today's rule |
+| a new series | not by itself. Its texts and pictures lie where the file of its first episode went |
+| a further episode of a series | yes, as a new title; it is told where the series lies |
+| a file someone copied into a storage's arrivals folder | no: the folder is the choice |
+| a better file, a further version, an extra, an encode again | no: a title stays on its storage. Moving it is an action of its own (L.C27) |
+| a place asked for with `promise` false, music | no |
+
+With one storage the point is not in `decisionPoints` and can't be handed over.
+Where the last further storage is taken out, who it was handed to is kept, and
+nobody is asked.
+
+**What it is told.** The file is not there yet, so nothing has been measured.
+
+| Input | From | Known |
+|---|---|---|
+| `kind` | the addon | always: `movie`, `episode` |
+| `sizeBytes` | the addon | always, as the addon gives it |
+| `title`, `year`, `season`, `episode` | the addon | where it says so |
+| `height`, `codec` | the addon | where it says so; what the file's source names, not what is in the file |
+| `library` | the catalog | of an episode whose series the catalog holds, by the ids given: the series' library. Else not: the folder and the identity decide it at the hand-over |
+| `seriesStorage` | the catalog | the same: the storage the series began on |
+| `storages.<name>` | the catalog | always, for each: `state`, `freeBytes`, `promisedBytes`, `sizeBytes`, `newTitles` |
+
+Not known, and not in it: HDR, the languages, the running time, whether the
+title will be copied or encoded, and who asked for it. What isn't known is left
+out, so a flow asks with `set`.
+
+**An outcome is a storage's name.** A flow writes it fixed, as every outcome.
+
+| What happens to a storage | What follows |
+|---|---|
+| one is added | it is an outcome from then on. No flow changes by itself |
+| one is renamed | can't happen: a storage keeps its name while a title lies on it. A volume under another name is another storage |
+| one is taken out | it is no outcome any more. An answer that names it counts as none. The editor marks it in the flow as an outcome the point doesn't have; the published version goes on, and its other answers count |
+
+A flow the platform or an addon ships knows no installation's storages. So this
+point is for an admin's own flows.
+
+**What follows an answer:**
+
+| Answer | What follows |
+|---|---|
+| a storage that is there and has the room | the place is on it, and the room is promised at once |
+| a storage that is away, or full by the rule of [Room](./library.md#room) | today's rule, with the reason `storage-away` or `no-room` |
+| a name that is no storage | today's rule, with the reason `not-offered` |
+| none before the deadline: paused, late, failed, switched off | today's rule, with the reason `no-answer` |
+
+- **Today's rule may say wait.** Where the storage for new titles is full and its
+  `whenFull` is `wait`, the file waits with the addon as it does today. That is
+  the storage's rule and not the point's.
+- **The deadline counts from when the place was asked for**, not from when the
+  question goes out. This point differs there from the others: with 10 questions
+  open, the eleventh file is still held no longer than the deadline.
+- **Once for a title.** The question belongs to the place. Asking again for the
+  same place, by its id or with the same kind, size and `about`, asks nobody; the
+  answer given stays tried first, as today a place asked for again stays on its
+  storage. It is forgotten 6 hours after the place was last asked for.
+- **The folder has the last word.** Where the file is handed over from another
+  storage's folder, the title is kept there, with the reason `other-folder`.
+- **The title says it.** Its tab steps shows the storage and what chose it: today's
+  rule, the automation by its name, or the folder; and the reason, where an
+  answer was not followed.
+
+**The addon's side.** `takePlace` takes `about`, with any of `title`, `year`,
+`season`, `episode`, `series` and `identity` (ids, as
+[a hand-over](../../docs/extending/ingest.md) gives them), `height` and `codec`.
+While the point is asked, it answers `waits` `DECISION`, the place's `id`, and
+`askAgain` in seconds, and no folder:
+
+```graphql
+mutation {
+  takePlace(kind: MOVIE, use: NEW, bytes: 31400000000,
+            about: {title: "Tears of Steel", year: 2012, height: 2160, codec: "hevc"}) {
+    id storage folder waits askAgain
+  }
+}
+```
+
+```json
+{"id": "8b1e…", "storage": null, "folder": null, "waits": "DECISION", "askAgain": 5}
+```
+
+The addon asks again with `renew`, and has the folder at the deadline at the
+latest, or what today's rule waits for. The hand-over names the place's id as
+`place`, so that the choice is written to the right title. With nobody the point
+is handed to, the first answer has the folder.
+
+**An example.** Movies of 20 GB and more go to `fast`, everything else to
+`media`. A path that ends without an answer holds its title until the deadline,
+so the flow answers on every path:
+
+```yaml
+# Large movies on the fast storage.
+flow: 1
+title: storage by size
+
+starts:
+  - id: new-title
+    kind: point
+    point: catalog.before-storage
+    next: what
+
+steps:
+  - id: what
+    kind: choose
+    value: "{start.kind}"
+    cases:
+      - name: movie
+        is: [movie]
+        next: size
+    otherwise: on-media
+
+  - id: size
+    kind: choose
+    value: "{start.sizeBytes}"
+    cases:
+      - name: large
+        least: 20000000000
+        next: on-fast
+    otherwise: on-media
+
+  - id: on-fast
+    kind: answer
+    outcome: fast
+    reason: large movie
+
+  - id: on-media
+    kind: answer
+    outcome: media
+
+layout:
+  new-title: [0, 60]
+  what: [200, 60]
+  size: [400, 60]
+  on-fast: [600, 0]
+  on-media: [600, 120]
+```
+
+Where `fast` is full, its movies go by today's rule, without a line for it in the
+flow. A flow that wants them elsewhere asks before it answers, with
+`{start.storages.fast.state}`.
 
 ### The free-space floor on the first encode
 
@@ -612,6 +765,7 @@ change this table does not name touches no worker.
 | S.C7 | the analyzer and the packager | as S.C6. The analyzer's report is refused, and it goes on | as S.C6 |
 | S.C8 | the schemas, then katalog-manager with the gate's reader, then the packager | the gate does not know the field and keeps the original: hence the order | the package names no profile: “not recorded” |
 | S.C14 | the transcoder | it is never asked for the processor | it would encode on the graphics card again: hence the order |
+| S.C17 | katalog-manager | no worker takes part. A new addon with an old server: `about` is refused as unknown, and it asks without | an old addon sends no `about` and is never told to wait |
 
 ## Changes
 
@@ -641,6 +795,9 @@ other choice last. A change that brings a topic names it in
 | S.C14 | The point after a step failed for good | Server, Portal | the step waits for an admin, and nobody is told; an admin's retry does not look for a take-in | Recommended: section The points, After a step failed for good: the point `after-failure` with `try-again`, `try-on-processor`, `wait` and `tell-admins` and their limits, `wait` by default; the point asks after a take-in, and katalog-manager refuses another try, an admin's own retry too, while one waits or runs; the transcode trigger can ask for the processor for one run, which the transcoder has to know first; for `tell-admins` portal-api puts a notice into the admins' bell, one an hour at most, with the count. The other choice is `tell-admins` as the default, so that a failure is said without an automation | approved |
 | S.C15 | Titles that wait, in the console and from the CLI | Catalog console, CLI, Server | a title that waits between two steps looks like one that is pending | sections What the server offers and Words: the view processing lists the titles that wait at a point and lets one go on; the tab steps says where and why a title waits; katalog-manager declares `zae catalog waiting` and `waiting let-go` | approved |
 | S.C16 | A title goes on without a key for the reference database | Server, Docs | without a key in its environment katalog-manager does not read `item.discovered`: a new title stops after the scan and never plays from a package. A key saved in the settings starts it only after a restart with a key in the environment, while `docs/self-hosting.md` says that no restart is needed | Recommended: enrichment always runs. Without a key it ends skipped, with the reason `no-key`, and the title goes on as one without a match does, by the point `after-enrichment` once it is there; a key saved in the settings is used from the next title on. `docs/self-hosting.md` says so. The other choice is that a title waits until there is a key, and the console and the first-run checklist say that it does | proposed |
+| S.C17 | An addon tells the catalog what a new file is before it has a place | Server, Docs | `takePlace` is told a new title's kind and size alone, and always answers at once; which place a handed-over file had is found by its size | section The storage of a new title, The addon's side, after L.C21: `about`, the answer `DECISION` with `askAgain`, and `place` in `POST /api/ingest`. `docs/extending/ingest.md` says how an addon asks, and asks again. While the point isn't there or isn't handed over, `about` changes no answer; a request without it is answered as today | proposed |
+| S.C18 | The point before a title gets its storage | Server | a setting of the storages alone says where a new title goes | Recommended: section The storage of a new title, after S.C10, S.C17 and zaentrum/zaentrum#946: the point `before-storage`, offered with several storages alone, the storages' names as its outcomes, today's rule by default, 30 seconds. A storage that is away or full is no answer, and today's rule follows. Tests: with nobody it is handed to every place is as before; each row of the section's tables; an automation that is paused, late or wrong, and the eleventh file, hold no file longer than the deadline; two files of one size asked for at once. The other choice is that a title waits for the storage the automation named until that has room, which can hold it for good | proposed |
+| S.C19 | A title says what chose its storage | Server, Catalog console, CLI | a title says which storage it is on, and not why | the same section, after S.C18, and Words: `Item.storageChoice` with the storage, what chose it and the reason; the tab steps shows them, and so does what `zae` prints of a title. A title from before says nothing | proposed |
 
 ## States
 
@@ -679,6 +836,15 @@ The catalog's own statuses stay. What is new is where a step waits:
 | refused | the answer names an outcome the point does not offer, or another try while a take-in waits or runs | the default |
 | dropped | the title was removed, or an admin let it go on | nothing |
 
+### A place at the point `before-storage`
+
+| State | When | What the addon is answered |
+|---|---|---|
+| asking | the question is open, or waits for its turn | `DECISION`, and when to ask again |
+| given | an answer, or today's rule, named a storage with room | the storage and the folder |
+| waiting | today's rule found no room, or the storage away | `NO_ROOM`, `STORAGE_AWAY` |
+| over | nobody asked for 6 hours | asked for again, it is a new place, and a new question |
+
 ## Words
 
 Every text this chapter adds. A face shows an attribute and its value, in
@@ -714,6 +880,7 @@ A reader treats a code it does not know as `other`.
 
 | Name | Text |
 |---|---|
+| `before-storage` | “before the storage”; its outcomes are the storages' names, as they are |
 | `after-enrichment` | “after enrichment” |
 | `go-on` · `hold-until-matched` | “go on” · “hold until matched” |
 | `before-encode` | “before the first encode” |
@@ -729,6 +896,7 @@ A reader treats a code it does not know as `other`.
 | processing, the profile's options | “detectors” · “keyframe picture” · “encoder” · “decoder” · “quality” · “caps” · “ladder” · “extras' ladder” · “language order” · “attempts” · “first wait” · “longest wait” · “timeouts” |
 | processing, titles that wait | the heading “waiting” · the columns “title” · “point” · “status” · “reason” · “since” · “next check” · the statuses “asking” · “held” · “later” · “let go on” · with none: “waiting” “0” |
 | a title, steps | “status” “later” · “point” “before the first encode” · “reason” “below the floor” · “since” · “next check” |
+| a title, steps, its storage | “storage” “fast” · “chosen by” “default” · “automation” and its name · “folder” · “answer” “fast” · “reason” “storage away” · “no room” · “not offered” · “no answer” · “other folder” |
 | a title, files | “profile” “12” · “profile” “not recorded” |
 | reasons an automation gives | `below-floor`: “below the floor” · any other as the automation wrote it, 80 characters at most |
 | the admins' bell | “failed steps” “3” |

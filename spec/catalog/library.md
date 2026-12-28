@@ -661,6 +661,9 @@ into. From there on every step is a rename on that storage.
 - **An addon asks first.** `takePlace` says which folder a file goes to, and
   promises the room (section Room). An addon that does not ask puts its files
   where it does today, on the first storage.
+- **An automation can choose for a new title**, once S.C18 is built:
+  [The storage of a new title](./pipeline.md#the-storage-of-a-new-title). With
+  none, or without its answer, the table above holds.
 - **A file for a title on another storage is refused** with `STORAGE_OTHER`,
   which names the folder it has to be in. The catalog copies no title's file
   from one storage to another.
