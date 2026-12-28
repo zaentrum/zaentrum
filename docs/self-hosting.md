@@ -269,6 +269,8 @@ spec:
     audience: chino
   storage:
     mediaSize: 500Gi       # size the media PVC to your library
+  automations:
+    enabled: true          # a new install has automations on; left out, they are off
 ```
 
 **https is required** on any hostname but a `localhost` name: Keycloak marks its login cookies

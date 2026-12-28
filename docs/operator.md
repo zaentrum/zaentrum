@@ -281,6 +281,13 @@ The mail server ([mail and alerts](./mail-and-alerts.md)).
 | `alerts.backupAgeDays` | int, 1–30 | `2` | How old the newest good backup may be. A failed backup starts the alert at once. |
 | `alerts.mail` | \*bool | `true` | Whether alerts are mailed, where mail is set up. |
 
+### `spec.automations`
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `automations.enabled` | \*bool | `false` | Whether the runner of automations is on. A new install's resource says `true`; an update neither adds nor removes the field. |
+| `automations.runsKeptDays` | int, 7–365 | `90` | How many days the runs of automations are kept. |
+
 ### `spec.network`
 
 | Field | Type | Default | Meaning |
@@ -430,6 +437,8 @@ spec:
     kafkaPvc: kafka-log             # optional: durable topics (pre-create the PVC)
   routing:
     provisionIngress: true
+  automations:
+    enabled: true                   # a new install has automations on; left out, they are off
   update:
     mode: manual
 ```
