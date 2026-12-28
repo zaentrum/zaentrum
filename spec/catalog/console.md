@@ -820,8 +820,11 @@ package has two sound tracks and, of its three subtitles, one added later.
 - **A language** is written by its name, with the script or the region its
   code names and the variant its record names, “Chinese (Simplified)”;
   “Unknown” for none.
-- **On a narrow screen** the table folds as before: video, audio, subtitles,
-  size and checked drop under the path.
+- **Where the columns don't all fit**, as in a window 1280 pixels wide, kind
+  and storage stand above the path in one column, “file”, and video, audio,
+  subtitles, size and checked stay beside it.
+- **On a narrower screen** video, audio, subtitles, size and checked drop
+  under the row first, and on a phone storage and path too.
 
 The table is read after the page: the page opens as fast as without it, and
 the columns the record fills follow.
