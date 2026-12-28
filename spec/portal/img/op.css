@@ -1,0 +1,20 @@
+/* The portal's pages for running the platform, in operations.html and flows.html: what they lay out themselves. */
+.ppage, .phone[data-frame="portal"] > .scroll { display: flex; flex-direction: column; }
+.pg.op { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.phone .pg.op { padding: 16px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.row { display: flex; align-items: center; gap: 8px; }
+.row.end { justify-content: flex-end; }
+/* an attribute and its value, one to a line */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 0; align-items: center; }
+.facts dt { font: 500 12px/1.5 var(--ff-mono); color: var(--fg-muted); }
+.facts dd { margin: 0; font: 400 13px/1.5 var(--ff-ui); color: var(--fg); }
+.state { display: flex; justify-content: center; margin-top: 96px; }
+.card-flush .nc-card__body { padding: 0; }
+.card-flush .nc-dt { border: 0; }
+.mono { font: 500 12px/1.5 var(--ff-mono); color: var(--fg-2); }
+.fields { display: grid; gap: 16px; }
+.field-row { display: flex; align-items: flex-end; gap: 12px; }
+.field-row > .nc-field { flex: 1; }
+.nc-worklist__title .nc-status { margin-left: 12px; vertical-align: 4px; }

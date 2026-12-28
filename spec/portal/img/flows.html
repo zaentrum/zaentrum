@@ -1,0 +1,377 @@
+<!doctype html>
+<!--
+  The editor of an automation, and a run drawn on its flow: target figures of
+  spec/portal/operations.md. Each <figure class="shot" id="…"> becomes
+  spec/portal/img/<id>.png:
+    node scripts/render-mockups.mjs portal [id …]
+  Drawn as operations.html is, on the chino kit and the tags of op.js. The
+  drawing itself, the overview, the numbered code and the flow as a list are the
+  tags of flow.js; the two flows they draw are in that file. The film titles are
+  the public demo's. Pink numbers mark the parts the page explains.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>portal · an automation's flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../chino/img/screens.css">
+<link rel="stylesheet" href="op.css">
+<script src="../../chino/img/icons.js"></script>
+<style>
+  /* the editor: its header, then the palette, the drawing or the code, and a step's form */
+  .ed { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .ed-head { flex: none; height: 57px; display: flex; align-items: center; gap: 16px; padding: 0 16px 0 24px; border-bottom: 1px solid var(--border); }
+  .ed-head h1 { margin: 0; font: 600 16px/1 var(--ff-mono); white-space: nowrap; }
+  .ed-head .name { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .ed-head .acts { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; }
+  .ed-body { flex: 1; min-height: 0; display: flex; }
+  .pal { flex: none; width: 216px; border-right: 1px solid var(--border); background: var(--bg-2); padding: 12px; overflow: hidden; }
+  .pal h2 { margin: 14px 0 4px; font: 500 11px/1.4 var(--ff-mono); color: var(--fg-dim); }
+  .pal .p { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; font: 500 12px/1 var(--ff-mono); color: var(--fg-2); }
+  .pal .p svg { color: var(--fg-dim); }
+  .form { flex: none; width: 344px; border-left: 1px solid var(--border); background: var(--bg-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 13px; overflow: hidden; }
+  .form .hd { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--ff-mono); }
+  .form .hd .nc-iconbtn { margin-left: auto; }
+  .form h2 { margin: 0; font: 500 11px/1 var(--ff-mono); color: var(--fg-dim); }
+  .form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .form .part { border-top: 1px solid var(--border); padding-top: 13px; display: flex; flex-direction: column; gap: 10px; }
+  .form .facts { gap: 5px 16px; }
+  .from { height: 32px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-2); background: var(--surface); padding: 0 4px 0 8px; }
+  .from .chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; background: var(--state-information-bg); border: 1px solid var(--state-information-border); font: 500 12px/1 var(--ff-mono); color: var(--fg); }
+  .from .nc-iconbtn { margin-left: auto; }
+
+  /* the drawing */
+  .flow { position: relative; flex: 1; min-width: 0; overflow: hidden; background-color: var(--bg); background-image: radial-gradient(var(--border-2) 1px, transparent 1px); background-size: 18px 18px; }
+  .flow .plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .flow .wires { position: absolute; left: 0; top: 0; overflow: visible; }
+  .flow .wires path { fill: none; stroke: #5B6880; stroke-width: 1.6; }
+  .flow .wires .bad { stroke: var(--state-error-border); }
+  .flow .wires .picked { stroke: var(--cloud-blue); stroke-width: 2.2; }
+  .flow .wires .taken { stroke: var(--fg-2); stroke-width: 2.2; }
+  .flow .wires .bad.taken { stroke: var(--state-error); }
+  .flow .wires .dim { stroke: var(--border-2); }
+  .fc { position: absolute; background: var(--surface-2); border: 1px solid #3A4459; padding: 8px 10px 0; }
+  .fc.start { border-left: 3px solid var(--cloud-blue); padding-left: 8px; }
+  .fc.sel { border-color: var(--cloud-blue); box-shadow: 0 0 0 1px var(--cloud-blue); }
+  .fc.err { border-color: var(--state-error); box-shadow: 0 0 0 1px var(--state-error); }
+  .fc.off { border-color: var(--border-2); background: var(--surface); }
+  .fc.off > * { opacity: .5; }
+  .fc.frame { background: rgba(88,166,255,.035); border-style: dashed; border-color: #4A5670; padding-top: 9px; }
+  .fc.frame.err { border-color: var(--state-error); }
+  .fc .k { display: flex; align-items: center; gap: 6px; font: 500 10.5px/14px var(--ff-mono); color: var(--fg-muted); white-space: nowrap; }
+  .fc .k svg.i { width: 12px; height: 12px; }
+  .fc .k b { font: 600 12.5px/14px var(--ff-mono); color: var(--fg); }
+  .fc .n { font: 600 12.5px/17px var(--ff-mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc .w { font: 500 10.5px/15px var(--ff-mono); color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc .rem, .fc .ran { margin-left: auto; display: inline-flex; color: var(--fg-dim); }
+  .fc .ran .nc-status { font-size: 10.5px; }
+  .fc .ex { position: relative; height: 18px; font: 500 10.5px/18px var(--ff-mono); color: var(--fg-2); text-align: right; margin-right: 2px; }
+  .fc .ex.bad { color: var(--fg-dim); }
+  .fc .foot { position: absolute; right: 10px; bottom: 4px; }
+  .port { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1.6px solid #7B8CA8; }
+  .port.out { right: -5px; top: 18px; } .port.in { left: -5px; top: 18px; }
+  .fc.start .port.out { top: 18px; }
+  .fc .ex .port { right: -17px; top: 5px; }
+  .fc .ex.bad .port { border-color: var(--state-error-border); }
+  .fc .foot .ex .port { right: -17px; }
+  .lane { position: absolute; font: 500 10.5px/14px var(--ff-mono); color: var(--fg-dim); }
+  .hit { position: absolute; width: 12px; height: 12px; }
+  .item { position: absolute; display: flex; align-items: center; gap: 6px; justify-content: flex-end; font: 500 10.5px/14px var(--ff-mono); color: var(--fg); }
+  .item svg.i { width: 12px; height: 12px; }
+  .redo { display: inline-flex; transform: scaleX(-1); }
+  .flow.still .plane { filter: grayscale(1); opacity: .45; }
+  .over { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 4px; background: var(--surface-2); border: 1px solid var(--border-2); padding: 3px; align-items: center; }
+  .over .z { font: 500 12px/1 var(--ff-mono); color: var(--fg-2); padding: 0 6px; }
+  .map { position: absolute; right: 12px; bottom: 12px; width: 190px; height: 84px; background: var(--surface-2); border: 1px solid var(--border-2); }
+  .map rect { fill: #4A5670; } .map .fr { fill: #232C3D; } .map .view { fill: none; stroke: var(--cloud-blue); stroke-width: 8; }
+  .stage { position: relative; flex: 1; min-width: 0; display: flex; }
+
+  /* the code */
+  .lines { flex: 1; min-width: 0; overflow: hidden; padding: 10px 0; background: var(--bg); }
+  .ln { display: flex; font: 500 13px/20px var(--ff-mono); white-space: pre; color: var(--fg-2); }
+  .ln .nr { width: 48px; flex: none; text-align: right; padding-right: 14px; color: #5B6880; }
+  .ln .tx { white-space: pre; }
+  .ln .tx svg.i { vertical-align: -2px; margin-left: -18px; margin-right: 4px; }
+  .ln.on { background: var(--surface-2); } .ln.on .nr { color: var(--fg); }
+  .ln.wrong { background: var(--state-error-bg); box-shadow: inset 3px 0 0 var(--state-error); }
+  .ln .nt { margin-left: 24px; font: 500 12px/20px var(--ff-mono); color: var(--state-error); }
+  .ln i { font-style: normal; } .ln .ky { color: #7FB6F5; } .ln .st { color: #E3B873; } .ln .vl { color: var(--fg); } .ln .rm { color: #7FA88C; }
+  .ln .folded { border: 1px solid var(--border-2); padding: 0 6px; margin-left: 8px; line-height: 16px; color: var(--fg-dim); }
+  .code { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .probs { flex: none; border-top: 1px solid var(--border); background: var(--bg-2); padding: 10px 16px 12px; display: grid; grid-template-columns: max-content max-content max-content 1fr; gap: 6px 20px; align-items: center; font: 500 12px/1.5 var(--ff-mono); color: var(--fg-2); }
+  .probs h2 { grid-column: 1 / -1; margin: 0; font: 500 12px/1.4 var(--ff-mono); color: var(--fg-muted); }
+
+  /* a new flow's first question */
+  .first { position: absolute; left: 50%; top: 150px; width: 340px; margin-left: -170px; background: var(--surface-2); border: 1px solid #3A4459; border-left: 3px solid var(--cloud-blue); padding: 12px 14px 14px; }
+  .first h2 { margin: 0 0 8px; font: 600 14px/1.4 var(--ff-mono); }
+  .first .p { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-top: 1px solid var(--border-2); font: 500 13px/1 var(--ff-mono); color: var(--fg); }
+
+  /* a run's page, and a flow as a list */
+  .line-facts { display: flex; gap: 32px; flex-wrap: wrap; }
+  .line-facts div { display: flex; flex-direction: column; gap: 3px; font: 400 13px/1.4 var(--ff-ui); }
+  .line-facts b { font: 500 12px/1.4 var(--ff-mono); color: var(--fg-muted); }
+  .steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); background: var(--surface); }
+  .steps li { display: flex; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--border); }
+  .steps li:first-child { border-top: 0; }
+  .steps li > div { flex: 1; min-width: 0; }
+  .steps .in { padding-left: 34px; } .steps .off { opacity: .45; }
+  .steps .no { width: 16px; font: 500 12px/18px var(--ff-mono); color: var(--fg-dim); text-align: right; }
+  .steps .k { display: flex; align-items: center; gap: 6px; font: 500 11px/16px var(--ff-mono); color: var(--fg-muted); }
+  .steps .ran { margin-left: auto; }
+  .steps .n { font: 600 14px/20px var(--ff-mono); color: var(--fg); }
+  .steps .w, .steps .to { font: 500 12px/18px var(--ff-mono); color: var(--fg-muted); }
+  .steps .to { display: flex; align-items: center; gap: 6px; }
+  .phone .nc-worklist__header { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<!-- Figure 3 · what an admin does with a phone: the list, a flow, a run, a question -->
+<figure class="shot" id="flow-phones">
+  <div class="phone" data-frame="portal">
+    <op-page title="automations">
+      <op-actions><ds-switch checked>automations</ds-switch></op-actions>
+      <op-tabs on="1" one="1"></op-tabs>
+      <op-table cols="automation|state|from|last run" pop="2" count="7 of 7">
+        <op-r><op-c>requests at night</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>an addon</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>9 hours ago</op-d></op-c></op-r>
+        <op-r><op-c>re-encode</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="neutral" appearance="text">paused</ds-status> <op-d>2 days ago</op-d></op-c></op-r>
+        <op-r><op-c>failed steps</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="error" appearance="text">failed</ds-status> <op-d>2 hours ago</op-d></op-c></op-r>
+        <op-r><op-c>free-space floor</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>12 min ago</op-d></op-c></op-r>
+        <op-r><op-c>retire originals</op-c><op-c><ds-status state="success">on</ds-status></op-c><op-c>platform</op-c><op-c><ds-status state="information" appearance="text">waiting</ds-status> <op-d>3 hours ago</op-d></op-c></op-r>
+        <op-r><op-c>first encode by day</op-c><op-c><ds-status state="neutral">paused</ds-status></op-c><op-c>own</op-c><op-c><ds-status state="success" appearance="text">done</ds-status> <op-d>3 days ago</op-d></op-c></op-r>
+        <op-r><op-c>nightly retry</op-c><op-c><ds-status state="neutral">draft</ds-status></op-c><op-c>own</op-c><op-c>—</op-c></op-r>
+      </op-table>
+    </op-page>
+  </div>
+  <div class="phone" data-frame="portal">
+    <op-page title="free-space floor">
+      <op-list data="floor" only="measured,before-encode,read-floor,read-automations,which-side,hold-back,fills,pause"></op-list>
+    </op-page>
+  </div>
+  <div class="phone" data-frame="portal">
+    <op-page title="re-encode" status="error:failed">
+      <op-facts><op-f label="reason">refused</op-f><op-f label="started by">schedule</op-f><op-f label="took">3 h 12 min</op-f></op-facts>
+      <op-list data="campaign" only="nightly,look,read-disk,read-titles,enough-room,batch,encode,packaged" states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:14 of 20,encode:failed:1 s"></op-list>
+    </op-page>
+  </div>
+  <div class="phone" data-frame="portal">
+    <op-page title="retire originals" status="information:waiting">
+      <ds-card title="first batch">
+        <div class="col">
+          <op-facts><op-f label="titles">20</op-f><op-f label="frees">412 GB</op-f><op-f label="kept">0</op-f><op-f label="until">23 December, 11:00</op-f></op-facts>
+          <div class="two" style="gap:8px"><ds-button block>no</ds-button><ds-button variant="primary" block>yes</ds-button></div>
+        </div>
+      </ds-card>
+      <ds-card title="run"><op-facts><op-f label="started">22 December, 11:00</op-f><op-f label="started by">schedule</op-f><op-f label="waits for">an answer</op-f></op-facts></ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<!-- Figure 6 · the editor, the drawing -->
+<figure class="shot" id="flow-editor-computer">
+  <div class="computer" data-frame="portal" style="height:860px">
+    <op-editor title="free-space floor, copy" state="success:saved 14:05" view="drawing" marks>
+      <op-palette co="4"></op-palette>
+      <div class="stage">
+        <op-flow data="floor" zoom="0.8" at="22,96" cos="before-encode:5,which-side:6:top,let-go:7:right,wire:8:top"></op-flow>
+        <op-over co="9:bottom" z="80"></op-over>
+        <op-map data="floor" box="-120 -140 1500 760" view="-28,-120,1330,720"></op-map>
+      </div>
+    </op-editor>
+  </div>
+</figure>
+
+<!-- Figure 7 · a step's form -->
+<figure class="shot" id="flow-step-computer">
+  <div class="computer" data-frame="portal" style="height:860px">
+    <op-editor title="free-space floor, copy" state="success:saved 14:05" view="drawing">
+      <op-palette></op-palette>
+      <div class="stage">
+        <op-flow data="floor" zoom="0.9" at="-505,130" selected="pause"></op-flow>
+        <op-over z="90"></op-over>
+        <op-map data="floor" box="-120 -140 1500 760" view="560,-130,800,700"></op-map>
+      </div>
+      <div class="form">
+        <div class="hd"><i data-i="send" class="s16"></i>action<ds-iconbutton icon="x" label="close" variant="ghost" size="sm"></ds-iconbutton></div>
+        <div class="pair" data-co="1" data-co-side="right"><ds-field label="id"><ds-input size="sm" value="pause"></ds-input></ds-field><ds-field label="title"><ds-input size="sm" value=""></ds-input></ds-field></div>
+        <div class="part" data-co="2" data-co-side="right">
+          <op-facts><op-f label="command">portal automations pause</op-f><op-f label="service">portal</op-f><op-f label="changes">yes</op-f></op-facts>
+        </div>
+        <div class="part">
+          <h2 data-co="3" data-co-side="right">inputs</h2>
+          <ds-field label="name" required><div class="from" data-co="4" data-co-side="right"><span class="chip">item · name</span><ds-iconbutton icon="link" label="value from" variant="ghost" size="sm"></ds-iconbutton></div></ds-field>
+        </div>
+        <div class="part" data-co="5" data-co-side="right">
+          <h2>after it</h2>
+          <div class="pair"><ds-field label="next"><ds-select size="sm" value="—"></ds-select></ds-field><ds-field label="failed"><ds-select size="sm" value="—"></ds-select></ds-field></div>
+        </div>
+        <div class="part" data-co="6" data-co-side="right">
+          <h2>try again</h2>
+          <div class="trio"><ds-field label="times"><ds-input size="sm" value="3"></ds-input></ds-field><ds-field label="first pause"><ds-input size="sm" value="1 min"></ds-input></ds-field><ds-field label="longest pause"><ds-input size="sm" value="10 min"></ds-input></ds-field></div>
+          <div class="trio"><ds-field label="limit"><ds-input size="sm" value="10 min"></ds-input></ds-field></div>
+        </div>
+        <div class="part" data-co="7" data-co-side="right">
+          <ds-field label="remark"><ds-textarea rows="2">one an admin paused stays the admin's</ds-textarea></ds-field>
+        </div>
+      </div>
+    </op-editor>
+  </div>
+</figure>
+
+<!-- Figure 8 · the same flow as code -->
+<figure class="shot" id="flow-code-computer">
+  <div class="computer" data-frame="portal" style="height:860px">
+    <op-editor title="free-space floor, copy" state="error:problems 1" view="code" off="publish">
+      <op-palette></op-palette>
+      <div class="code">
+        <op-lines from="75" on="85" cos="82:2:right,86:1:right,106:3:right" marks="85:not offered">
+          name: "{item.name}"
+
+  - id: not-measured
+    kind: end
+    outcome: failed
+    reason: no answer
+
+  # A question is answered from the same figure.
+  - id: read-room
+    kind: action
+    command: portal storages
+    next: room
+
+  - id: room
+    kind: choose
+    value: "{read-room.floor.state}"
+    cases:
+      - name: below
+        is: [below]
+        next: later
+    otherwise: now
+
+  - id: later
+    kind: answer
+    outcome: later
+    reason: below-floor
+
+  - id: now
+    kind: answer
+    outcome: now
+
+~17~layout:
+</op-lines>
+        <div class="probs" data-co="4" data-co-side="right"><h2>problems</h2><span>line 85</span><span>read-room</span><span>not offered</span></div>
+      </div>
+    </op-editor>
+  </div>
+</figure>
+
+<!-- Figure 9 · a new flow -->
+<figure class="shot" id="flow-empty-computer">
+  <div class="computer" data-frame="portal" style="height:860px">
+    <op-editor title="nightly retry" state="success:saved 14:02" view="drawing" off="publish,test" marks="publish:2">
+      <op-palette></op-palette>
+      <div class="stage">
+        <div class="flow"></div>
+        <div class="first" data-co="1" data-co-side="bottom">
+          <h2>start</h2>
+          <div class="p"><i data-i="play" class="s16"></i>by hand</div>
+          <div class="p"><i data-i="calendar-clock" class="s16"></i>schedule</div>
+          <div class="p"><i data-i="radio" class="s16"></i>a fact</div>
+          <div class="p"><i data-i="gauge" class="s16"></i>each measuring</div>
+          <div class="p"><i data-i="circle-help" class="s16"></i>decision point</div>
+          <div class="p"><i data-i="boxes" class="s16"></i>an automation</div>
+          <div class="p"><i data-i="circle-alert" class="s16"></i>a failed run</div>
+        </div>
+        <op-over z="100"></op-over>
+      </div>
+    </op-editor>
+  </div>
+</figure>
+
+<!-- Figure 10 · a fault in the code, the drawing beside it -->
+<figure class="shot" id="flow-fault-computer">
+  <div class="computer" data-frame="portal" style="height:860px">
+    <op-editor title="free-space floor, copy" state="error:code: fault" view="both" off="publish,test" marks="publish:3">
+      <div class="code" style="flex:none;width:560px;border-right:1px solid var(--border)">
+        <op-lines from="1" bad="28" cos="28:1" marks="28:name of a field missing">
+# Keeps room on the library's disk.
+flow: 1
+title: free-space floor
+
+starts:
+  - id: measured
+    kind: measured
+    next: read-floor
+  - id: before-encode
+    kind: point
+    point: catalog.before-encode
+    next: read-room
+
+steps:
+  - id: read-floor
+    kind: action
+    command: portal storage
+    retry:
+      times: 3
+      wait: 1m
+      longest: 10m
+    next: read-automations
+    failed: not-measured
+
+  - id: read-automations
+    kind: action
+    command: portal automations
+    next which-side
+
+  - id: which-side
+    kind: choose
+    value: "{read-floor.floor.state}"
+    cases:
+      - name: below
+        is: [below]
+</op-lines>
+      </div>
+      <div class="stage">
+        <op-flow data="floor" zoom="0.8" at="24,80" still cos="before-encode:2:bottom"></op-flow>
+      </div>
+    </op-editor>
+  </div>
+</figure>
+
+<!-- Figure 12 · a run that failed, on its flow -->
+<figure class="shot" id="flow-run-computer">
+  <div class="computer" data-frame="portal" style="height:960px">
+    <op-page title="re-encode" status="error:failed">
+      <div class="line-facts" data-co="1"><div><b>reason</b>refused</div><div><b>version</b>1</div><div><b>started</b>21 December 2026, 22:00</div><div><b>started by</b>schedule</div><div><b>took</b>3 h 12 min</div></div>
+      <div class="nc-worklist__tabs" data-co="2"><ds-tabs><ds-tab selected>drawing</ds-tab><ds-tab>steps</ds-tab></ds-tabs></div>
+      <div class="stage" style="flex:none;height:430px;border:1px solid var(--border)">
+        <op-flow data="campaign" zoom="0.78" at="16,60" selected="encode" item="batch:15 of 20" cos="enough-room:3:bottom,batch:4:top,encode:5:bottom"
+          states="nightly:done:22:00,look:done:2 s,read-disk:done:1 s,read-titles:done:2 s,enough-room:done:0 s,batch:failed:14 done · 1 failed,encode:failed:1 s,tell-failed:done:0 s,stop:done:0 s"></op-flow>
+        <op-over z="78" read></op-over>
+      </div>
+      <ds-card title="encode" data-co="6" data-co-side="right">
+        <ds-aside><ds-status state="error">failed</ds-status><ds-button size="sm">run again from here</ds-button></ds-aside>
+        <div class="two">
+          <div class="col">
+            <op-facts><op-f label="command">catalog reencode</op-f><op-f label="reason">refused</op-f><op-f label="started">22 December 2026, 01:11</op-f></op-facts>
+          </div>
+          <div class="col">
+            <span class="mono">given</span>
+            <op-code>id: 4f0c1d</op-code>
+            <span class="mono">details</span>
+            <op-code>no original: Sintel</op-code>
+          </div>
+        </div>
+      </ds-card>
+    </op-page>
+  </div>
+</figure>
+
+<script src="op.js"></script>
+<script src="flow.js"></script>
+<script src="../../chino/img/ds.js"></script>
+<script src="../../chino/img/frame.js"></script>
+</body>
+</html>
