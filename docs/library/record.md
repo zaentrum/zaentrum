@@ -29,7 +29,7 @@
 - **Originals never enter the library.** An original waits outside the record
   until a version made from it is packaged, verified and recorded, and is
   deleted then. The record keeps what describes it — its source record, the
-  probe, copies of the files beside it — and an event that says it was deleted
+  probe, copies of the subtitle files beside it — and an event that says it was deleted
   and what the package does not carry of it. The package is the record of the
   title from the start.
 - **The catalog remembers what it deleted.** A deletion log in the database
@@ -80,7 +80,7 @@ movies/<aa>/<itemId>/
   sources/<sourceId>/
     source.json                   one original as it was found, written once
     ffprobe.json                  the raw probe, written once
-    <sidecar files>               copied from beside the original, written once
+    subtitle-<n>.<lang>.<ext>     copies of the subtitle files beside the original, written once
     checksums.sha256              covers the files above, written with them
   versions/<versionId>/
     version.json                  what this version is, written once
@@ -125,6 +125,32 @@ that keeps no original (`originalFiles` is empty), its package canonical; the
 original stays in the version that holds it, and a version folder that still
 holds an original is never removed. An extra the platform takes in keeps only
 its package and says, in `packagedFrom`, what it was made from.
+
+### What files and folders are called
+
+The library gives every file its name and keeps none that a file arrived with:
+
+| | Is called |
+|---|---|
+| an original | `original.<ext>`; the parts of a version split into several `original-1.<ext>`, `original-2.<ext>` |
+| a package | nothing of its own: it is its version's folder, made of the pieces of the streams, which `package.json` lists. It has no file name |
+| a subtitle file that came with an original | `subtitle-<n>.<lang>.<ext>`, with `.forced` and `.sdh` before the extension where they hold |
+| the folder of a title, an episode, a version, a source | its id |
+
+Why it is so:
+
+- **Nothing in the library says where a file came from**: no name of a file or
+  a folder, and no record. The name a file arrived with, the title inside it
+  and the texts beside it are not kept. What a name claimed, such as an edition
+  or an episode's number, is kept as a value.
+- **No path holds a special character**, so it reads the same on every file
+  system, in an address and in an object storage.
+- **No file moves for a new title, a new number or another order.**
+
+A file has the name it arrived with only while it waits in `.work/incoming/`:
+the scan reads from it which title it is. No later step brings that name back,
+and none gives a file another name: a title that is moved to another storage
+has the same path there.
 
 These changes against v1 carry the model:
 
@@ -180,12 +206,13 @@ actor plays, the billing order within the role and, for a series, how many
 episodes credit the person. A rebuild restores these as they were at the last
 projection.
 
-**`sources/<id>/source.json`** — an original file as it was found: name, size,
-hashes, where it came from in the old library, its container, every stream it
-contained, what that means in terms of fidelity, and what it holds that a package
-cannot (the essence used for the deletion gate). The raw probe and the copied
-sidecars sit in the same folder, so they survive the original's deletion, and the
-folder's checksums cover all of them.
+**`sources/<id>/source.json`** — an original file as it was found: size, hashes,
+its container, every stream it contained, what that means in terms of fidelity,
+and what it holds that a package cannot (the essence used for the deletion
+gate). Its name there is the one the library gives it. The probe, without the
+file's name and title, and the copied subtitle files sit in the same folder, so
+they survive the original's deletion, and the folder's checksums cover all of
+them.
 
 **`versions/<id>/version.json`** — what this version is: edition and
 presentation, runtime, chapters and segments, and which sources it was made from.

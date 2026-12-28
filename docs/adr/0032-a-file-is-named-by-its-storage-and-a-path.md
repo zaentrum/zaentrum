@@ -68,6 +68,7 @@ In the first package L.C37 is first. L.C38 to L.C41 can be built side by side an
 
 - A storage may be mounted anywhere, in each service at another place. A service that lacks one says which, by name, and no file is taken for missing.
 - An installation with one storage behaves as before.
+- Nothing on the disk is renamed or moved: an original stays `original.<ext>` in its version's folder, and a package that folder, without a file name of its own. What a viewer's app is answered names no file, no path and no storage, as before.
 - When a title is moved, or lies on two storages for a time, its path within each is the same and its two names differ. What a service keeps by file, a cache or a lock, is kept by the name with the volume.
 - A storage that no service can mount, as an object storage would be (proposed separately), can be named the same way: `cold:/movies/…`. What it needs besides is another way to open a file in the one place of each service that turns a name into one. A service without it answers that the volume is not mounted there.
 

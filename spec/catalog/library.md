@@ -530,10 +530,16 @@ mounted at the same place.
 
 A file is named by its volume and the path from the volume's top:
 
-> `media:/movies/3f/3f0c…/versions/91ab…` · `fast:/.work/incoming/Sintel (2010).mkv`
+| Name | Is |
+|---|---|
+| `media:/movies/3f/3f0c…/versions/91ab…/original.mkv` | a title's original |
+| `media:/movies/3f/3f0c…/versions/91ab…` | its package: a folder, which has no file name |
+| `fast:/.work/incoming/Sintel (2010).mkv` | a file that arrived and is not taken in yet |
 
 It holds for every mounted volume, a storage or not, with both layouts and with
-one storage. The first is `media`.
+one storage. The first is `media`. On the disk nothing changes: files and folders
+are called what [the record](../../docs/library/record.md#what-files-and-folders-are-called)
+calls them, and none is renamed or moved.
 
 **The mount table.** Each service that opens files has its own:
 
@@ -598,7 +604,7 @@ reports in the form it was given:
 
 ```json
 {"versionDir": "fast:/movies/3f/3f0c…/versions/91ab…",
- "original": {"path": "fast:/movies/3f/3f0c…/sources/77d0…/original.mkv"}}
+ "original": {"path": "fast:/movies/3f/3f0c…/versions/91ab…/original.mkv", "name": "original.mkv"}}
 ```
 
 | Between | How names are agreed on |
