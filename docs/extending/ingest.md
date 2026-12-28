@@ -317,7 +317,7 @@ file for a 409 without an `itemId`:** a title of the library plays it, or may. A
 | 409 | none | With the v2 layout, the file is the old original of a title that plays another file now, kept at its place. |
 | 409 | the item | The library holds the title already as another item: an episode of that series, season and number with a file of its own (or one another file covers), or a movie of that identity with a file; and no title plays the file you sent, else no item is named. Replacing a held title's file is another decision, never an ingest's. |
 | 409 | the item | With the v2 layout, the file is a copy of an original the library holds, retired or replaced; and no title plays the file you sent, else no item is named. |
-| 409 `STORAGE_OTHER` | none | The title is kept on another storage than the file lies on: the sentence names the storage and the folder. Put the file there, and hand it over from there. |
+| 409 `STORAGE_OTHER` | none | The title is kept on another storage than the file lies on: the sentence names the storage and the folder, and says the folder's [name](#naming-the-file) after its path. Put the file there, and hand it over from there. |
 | 400 | none | The body is malformed, as above, or names an episode's series both ways; `FILE_NAME` and `VOLUME_UNKNOWN` say that the file's [name](#naming-the-file) is not taken. |
 | 503 | none | The title at the path is being changed, or was removed, at this moment; or its storage does not answer (`STORAGE_AWAY`). Send the same ingest again a little later. |
 
