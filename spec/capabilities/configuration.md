@@ -543,7 +543,7 @@ apps fix the same thing, the default names each app's value.
 - `discovery-cache-age`: an addon added or removed clears it
 - `addon-wait-timeout`: --timeout changes it for one command
 - `platform-wait-timeout`: --timeout changes it for one command
-- `episode-list-refresh`: Comes with K.C40; where the change lists are off, a list is read only as its series is
+- `episode-list-refresh`: Where the change lists are off, a list is read only as its series is
 - `live-audio-bitrate`: The package's own stereo is AAC at 192 kbit/s
 - `verify-reads`: On a network share the wait for each file, not its bytes, is the cost
 - `extra-step-timeouts`: Not among the steps' KATALOG_STEP_TIMEOUTS

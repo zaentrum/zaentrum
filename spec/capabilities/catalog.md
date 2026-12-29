@@ -40,7 +40,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Put titles into a collection everyone sees | admin | — | no | built | [catalog library](../catalog/library.md) |
 | Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
 | List the titles enrichment could not match, and describe one by hand | admin | — | partial | partial | [catalog console](../catalog/console.md) |
-| See which episodes of a series the library lacks, and list every one of them | admin | — | no | no | [Missing episodes](../catalog/console.md#missing-episodes) |
+| See which episodes of a series the library lacks, and list every one of them | admin | — | no | built | [Missing episodes](../catalog/console.md#missing-episodes) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: The console scans one library or every one and lists every scan, not the files passed over; the CLI lists scans and their files
@@ -65,7 +65,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which episodes of a series the library lacks, and list every one of them: Not built: the catalog shows the episodes it has and no others
+- See which episodes of a series the library lacks, and list every one of them: From a terminal, in no release; not built: in the console, which shows the episodes the library has and no others (K.C41)
 - Move a title into another library: API only
 
 | Key | Changes | Next | Served by | Settings |
@@ -125,7 +125,7 @@ The packages the apps play, and the originals they were made from: verified, the
 
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
 - Keep titles on more than one storage, and choose which takes the new ones: added with zae catalog storages add, no view in the console (K.C37); built, in no release: L.C20 to L.C24, L.C28, L.C21 not documented
-- Mount a storage at another place in each service: Today every workload has to mount a volume at the same place, and nothing checks it
+- Mount a storage at another place in each service: In no release; test with different places not in (L.C42); katalog-api: full path if no name (L.C38); catalog's places fixed (L.C44)
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again
 - Hold a title's originals so that none is retired: API only; a show's hold is its episodes'. The retire job then leaves them, whatever library.originals says

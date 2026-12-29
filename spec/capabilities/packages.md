@@ -240,16 +240,16 @@ flowchart LR
 | 28 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 29 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 30 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
-| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 22 | 8 | 0 |
+| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 20 | 10 | 0 |
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
 | 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 3 | 0 | 0 |
+| 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 1 | 2 | 0 |
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 1 | 5 | 0 |
-| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 6 | 0 | 0 |
+| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 2 | 4 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
 | 43 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
@@ -942,8 +942,8 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 | [K.C33](../catalog/console.md#changes) | Views of the list, a title's status and a series' numbers | Server | built |
 | [K.C34](../catalog/console.md#changes) | movies, series and other, as a table or as posters | Catalog console | built |
 | [K.C35](../catalog/console.md#changes) | A series on one page, and an episode with its way back and on | Catalog console | built |
-| [K.C39](../catalog/console.md#changes) | A title's files: original, storage and the path within it | Catalog console, CLI, Server | approved |
-| [K.C43](../catalog/console.md#changes) | files: what is in each file | Catalog console, CLI, Server | approved |
+| [K.C39](../catalog/console.md#changes) | A title's files: original, storage and the path within it | Catalog console, CLI, Server | built |
+| [K.C43](../catalog/console.md#changes) | files: what is in each file | Catalog console, CLI, Server | built |
 
 ## Details and artwork beside the files
 
@@ -1029,9 +1029,9 @@ The catalog keeps each matched series' list of episodes and says which the libra
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C40](../catalog/console.md#changes) | The episodes a series lacks | Server | approved |
+| [K.C40](../catalog/console.md#changes) | The episodes a series lacks | Server | built |
 | [K.C41](../catalog/console.md#changes) | Missing episodes in the catalog | Catalog console | approved |
-| [K.C42](../catalog/console.md#changes) | Missing episodes from the CLI | CLI, Server | approved |
+| [K.C42](../catalog/console.md#changes) | Missing episodes from the CLI | CLI, Server | built |
 
 ## New titles on another storage
 
@@ -1052,11 +1052,11 @@ Proposed, before a second storage is added to an installation: services name a f
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C37](../catalog/library.md#changes) | One rule for a file's name | Server, Docs | approved |
+| [L.C37](../catalog/library.md#changes) | One rule for a file's name | Server, Docs | built |
 | [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | approved |
-| [L.C39](../catalog/library.md#changes) | The workers open files by their own mounts | Server | approved |
-| [L.C40](../catalog/library.md#changes) | Playback opens files by its own mounts | Server | approved |
-| [L.C41](../catalog/library.md#changes) | A file is handed over by its name | Server, Docs | approved |
+| [L.C39](../catalog/library.md#changes) | The workers open files by their own mounts | Server | built |
+| [L.C40](../catalog/library.md#changes) | Playback opens files by its own mounts | Server | built |
+| [L.C41](../catalog/library.md#changes) | A file is handed over by its name | Server, Docs | built |
 | [L.C42](../catalog/library.md#changes) | The chart sets each mount table, and a test mounts at different places | Operator | approved |
 
 ## Full paths between services end
