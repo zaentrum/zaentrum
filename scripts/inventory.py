@@ -85,7 +85,7 @@ REPOS = [
     'zaentrum-portal', 'zaentrum-operator', 'zae',
     'chino-api', 'chino-stream', 'chino-web', 'chino-mobile', 'chino-androidtv', 'chino-tizen',
     'katalog-manager', 'katalog-manager-ui', 'katalog-api', 'katalog-ingest',
-    'analyzer', 'transcoder', 'packager', 'subtitler', 'live-worker',
+    'analyzer', 'transcoder', 'packager', 'subtitler', 'live-worker', 'adapters',
 ]
 
 SCREEN_FILE = re.compile(r'(?:^|/)((?:[A-Z]\w*?)?(?:Page|Screen|Section|Console|View|Panel|Wizard|Card|Bell|Launchpad|Shell|Host))(?:\.(?:android|ios))?\.(?:tsx|kt)$')
