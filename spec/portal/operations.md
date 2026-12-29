@@ -2478,8 +2478,8 @@ that stands alone keeps its type; with text around it, it becomes text. `{{` and
 - **Out of an `each`** a value comes only through `results`, and through `done`,
   `failed` and `left`. **Out of a `parallel`** a step after it reads each step
   of its branches by its id, once the frame has ended.
-- **A step done more than once** gives its last answer; in an `each`, the one of
-  the same item.
+- **A step done more than once** gives its last answer, and none where it failed
+  the last time; in an `each`, the one of the same item.
 - **A value that isn't there**, `null` among them, fails the step before anything
   is called, with the reason `value missing`: in an input of a command, of an
   automation or of a question, and wherever a step needs it to go on, as `in`,
@@ -2952,6 +2952,9 @@ that a pass is refused for every other one. Never open are:
   log has no entry of a change for either.
 - **The free-space floor is paused by an admin alone.** The two commands refuse a
   pass for `zaentrum.free-space-floor`, `refused`.
+- **`storage` answers an automation** the volumes and the databases, without the
+  library's figures and the largest titles, which portal-api asks the catalog for
+  with an admin's sign-in.
 - **Holds.** `catalog hold` and `catalog unhold` are open to automations only
   once a hold says who set it. An automation then releases only a hold it set
   itself. Holding an original that is held already changes nothing, and makes
@@ -3025,6 +3028,13 @@ source, and nothing here needs an engine from outside.
 - **An answer that says failed** is any other: a refusal, `selection-changed`.
   Nothing was done. With `retry` the step tries again as something new: a number
   of its own, and a plan made anew. Without it the exit `failed` follows.
+- **A refusal after no answer** says nothing of the call nobody knows about: a
+  service may refuse before it looks for the key. So the step ends as
+  `no answer` at once, with no new number, whatever `retry` says, and the log
+  keeps the refusal beside it. A call that was sent by a portal-api that stopped
+  before it had the answer is one nobody knows about too. `selection-changed`
+  alone goes on as said above, as a service says it only of a call it has not
+  begun.
 - **After 6 days** from the first time it was sent a call without an answer is
   never sent again, as a service keeps a key for 7: the step ends as
   `no answer`, whatever `retry` says, and the same holds for a run taken up
@@ -3077,8 +3087,8 @@ source, and nothing here needs an engine from outside.
   call. What a service has already begun, it ends, but for a batch that retires
   (section What an automation acts as).
 - **Off** (section The switch, in the resource), the runner reads nothing and
-  answers nothing, and every run ends as `stopped`. Each decision point takes
-  its default.
+  answers nothing, and every run ends as `stopped`, one too that an older
+  portal-api still began. Each decision point takes its default.
 - **A wait for a fact misses none**: it is met by one that came since the step
   before it began, too. The runner keeps the facts that a version which runs
   starts on or waits for, for 7 days.
@@ -3923,7 +3933,7 @@ read where they concern them:
 
 | Field | Says |
 |---|---|
-| `commands[].key` | `true` where a second call with the same key is harmless. The caller sends the key in the header `Idempotency-Key`; the service writes it down before it begins, keeps it for 7 days, answers it again with the first call's answer and starts nothing, and refuses it with other inputs, as `key-used`. While the first call with this key still runs, it starts nothing and answers 409 with `key-running`, a GraphQL service with an error of that code; where that call broke off without an end, it goes on or says so as a refusal, and never starts a second one beside it. `zae` makes a key for each command it runs and sends it again only where it repeats that call |
+| `commands[].key` | `true` where a second call with the same key is harmless. The caller sends the key in the header `Idempotency-Key`; the service writes it down before it begins, keeps it for 7 days, answers it again with the first call's answer and starts nothing, and refuses it with other inputs, as `key-used`. While the first call with this key still runs, it starts nothing and answers 409 with `key-running`, a GraphQL service with an error of that code; where that call broke off without an end, it goes on or answers 500 with `key-broken-off`, and never starts a second one beside it. `zae` makes a key for each command it runs and sends it again only where it repeats that call |
 | `commands[].automation` | `true` where an automation may call it. Without it, or on a command that changes something and doesn't say `key` `true`, the service refuses every pass (section What an automation acts as). Whether a command changes something is not declared: a GET and a GraphQL `query` read, every other call changes |
 | `commands[].letsGo` | `true` where the command lets something go for good or takes away what keeps it: retiring, removing, lifting a hold. No flow with a `model` step may name it |
 | `commands[].data` | the kinds of data its answer and its plan hold, a list of `title`, `file`, `log` and `person`, empty where they hold none. What a command without the field answers is never sent to a model, and goes into no command of another service (section Where a value comes from) |
