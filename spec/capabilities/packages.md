@@ -74,8 +74,12 @@ flowchart LR
   p_several_storages["New titles on another storage"]
   p_files_by_name["Files named by storage and path"]
   p_full_paths_end["Full paths between services end"]
+  p_storages_in_console["Storages in the console"]
   p_storages_looked_after["Storages looked after"]
   p_move_titles["Titles moved between storages"]
+  p_moves_in_console["Moves between storages in the console"]
+  p_titles_checked_again["The titles' files checked again"]
+  p_titles_by_storage["Titles found by storage, age and size"]
   p_admin_commands["Everything an admin does, also from a terminal"]
   p_running_commands["Backups, storage and alerts, also from a terminal"]
   p_step_facts["The pipeline's facts and triggers"]
@@ -171,9 +175,14 @@ flowchart LR
   p_descriptor_v2 --> p_several_storages
   p_several_storages --> p_files_by_name
   p_files_by_name --> p_full_paths_end
-  p_several_storages --> p_storages_looked_after
-  p_catalog_console --> p_storages_looked_after
-  p_storages_looked_after --> p_move_titles
+  p_several_storages --> p_storages_in_console
+  p_catalog_console --> p_storages_in_console
+  p_storages_in_console --> p_storages_looked_after
+  p_files_by_name --> p_move_titles
+  p_move_titles --> p_moves_in_console
+  p_storages_in_console --> p_moves_in_console
+  p_moves_in_console --> p_titles_checked_again
+  p_move_titles --> p_titles_by_storage
   p_descriptor_v2 --> p_admin_commands
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
@@ -251,26 +260,30 @@ flowchart LR
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
 | 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
-| 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 4 | 1 | 0 | 0 |
-| 43 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
-| 44 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
-| 45 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 46 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
-| 47 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 48 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
-| 49 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 50 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 51 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 52 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 53 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 7 | 0 | 0 |
-| 54 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
-| 55 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
-| 56 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 57 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
-| 58 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
-| 59 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
-| 60 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
-| 61 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
+| 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 1 | 0 | 0 |
+| 43 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
+| 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 3 | 0 | 0 |
+| 45 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 46 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 47 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
+| 48 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
+| 49 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
+| 50 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
+| 51 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 52 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
+| 53 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 54 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 55 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 56 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 57 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 7 | 0 | 0 |
+| 58 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
+| 59 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
+| 60 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
+| 61 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
+| 62 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 63 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 64 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 65 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1068,13 +1081,20 @@ Proposed, and later, nothing waits for it: the platform's services get names alo
 | [L.C43](../catalog/library.md#changes) | Full paths between services end | Server | approved |
 | [L.C44](../catalog/library.md#changes) | The catalog's own mount places can change | Server, CLI | approved |
 
-## Storages looked after
+## Storages in the console
 
-Proposed: further volumes measured and checked, originals retired on named storages, and the format's tools and the documentation with several storages (ADR-0028). K.C37, the console's view, is approved and comes first. After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
+Approved: the view storages, a title's storage, and what a title waits for (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [K.C37](../catalog/console.md#changes) | storages | Catalog console | approved |
+
+## Storages looked after
+
+Proposed: further volumes measured and checked, originals retired on named storages, and the format's tools and the documentation with several storages (ADR-0028). After: [Storages in the console](#storages-in-the-console).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
 | [L.C25](../catalog/library.md#changes) | Further volumes measured and checked | Operator, Portal, Server | proposed |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C29](../catalog/library.md#changes) | The format and the documentation with several storages | Docs, Server | proposed |
@@ -1082,11 +1102,37 @@ Proposed: further volumes measured and checked, originals retired on named stora
 
 ## Titles moved between storages
 
-Proposed: an admin moves a title to another storage while it may be playing (ADR-0028). After: [Storages looked after](#storages-looked-after).
+Approved: an admin moves a title while it may be playing, finished titles move by themselves to the storage named for them, and a storage is emptied and replaced the same way (ADR-0029). L.C27 first, then L.C31, then L.C32. After: [Files named by storage and path](#files-named-by-storage-and-path).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, Catalog console, CLI | proposed |
+| [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, CLI | approved |
+| [L.C31](../catalog/library.md#changes) | Finished titles that move by themselves | Server, CLI | approved |
+| [L.C32](../catalog/library.md#changes) | A storage emptied and replaced while titles play | Server, CLI, Docs | approved |
+
+## Moves between storages in the console
+
+Approved: where finished titles go, the moves and the button on a title, in the view storages (ADR-0029). After: [Titles moved between storages](#titles-moved-between-storages), [Storages in the console](#storages-in-the-console).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [K.C38](../catalog/console.md#changes) | Moves between storages | Catalog console | approved |
+
+## The titles' files checked again
+
+Approved, the last of ADR-0029: each title's files are read again after a number of days and compared with their record. After: [Moves between storages in the console](#moves-between-storages-in-the-console).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [L.C33](../catalog/library.md#changes) | The titles' files checked again | Server | approved |
+
+## Titles found by storage, age and size
+
+Proposed: three more inputs of the list of titles, so that an automation finds what it moves (ADR-0029). After: [Titles moved between storages](#titles-moved-between-storages).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [L.C45](../catalog/library.md#changes) | Titles found by storage, age and size | Server, CLI | proposed |
 
 ## Everything an admin does, also from a terminal
 

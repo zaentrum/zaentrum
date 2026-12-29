@@ -1364,6 +1364,33 @@ written as `waits_for=no-room`; or “fast: not mounted”, with the storage's n
 written as `waits_for=not-mounted:fast`, where the step's worker has no such
 volume.
 
+### Moves between storages
+
+Approved, with K.C38. What a move is, and when a title goes by itself, is in
+[the library](./library.md#moving-a-title).
+
+- **The table of storages** gets the columns **finished titles**, “stay” or a storage's
+  name; **to go**, how many titles still have to move, “—” with stay; and **not
+  moved**, how many can't, in the warning colour above 0. The dialog **edit** gets **finished
+  titles**, a select of stay and the storages whose own titles stay.
+- **Under it stands the table moves,** once there is one: a row for each move that runs,
+  waits or stays, and for each title whose old folder is still there.
+
+| Column | Shows |
+|---|---|
+| **title** | the title, a link to its page |
+| **from**, **to** | the storages' names |
+| **state** | “copying”, “checking”, “waiting”, “moved”; “stays”, warning |
+| **waits for** | “work”, “original”, “room”, “storage”, “large: not mounted”, “hours”, “turn”; for one that stays, “damaged” or “file gone” |
+| **size** | what its folder holds |
+| **done** | “40 %” |
+
+A row's menu holds **end move** until the switch. A title's tab details has, beside
+**storage**, the quiet button **move**, which opens a dialog with **storage**, a select
+of the other storages, **size**, of a series **episodes**, how many move with it,
+**cancel** and **move title**. While the title moves, its head says **moves to** and
+the storage's name, and the button is closed.
+
 ## Scans
 
 The view **scans** of catalog admin lists the scans, the newest first. What a
@@ -1562,7 +1589,9 @@ The catalog and the packager read 43 settings today. “Stored” is the value
 the form writes for a choice. [The library](./library.md) adds three to the
 group scanning, `scan.settle`, `scan.nightly` and `scan.sidecars`, with their
 names, controls and sentences; the form shows them with the others once
-katalog-manager lists them.
+katalog-manager lists them. Approved there with L.C27 and L.C33 are three more, in a
+group storages: `library.move.rate`, `library.move.window` and
+`library.verify.again`.
 
 | Key | Name | Group | Control | Values | Default | The sentence under the name |
 |---|---|---|---|---|---|---|
@@ -2225,6 +2254,7 @@ that is the owner's, or takes away something the console has today.
 | K.C35 | A series on one page, and an episode with its way back and on | Catalog console | a series' page has ten tabs, its episodes in a tree on the second, each season with episodes, done, failed, in progress and other; an episode's page leads back to the series or to titles, and to no other episode | the sections A series' page and An episode's page: the head with seasons, episodes, ready, files gone, size, genres and age; every season, which opens and closes, with its episodes, each with number, picture, title, length and status; expand all and collapse all; one season open at first; the series' own tabs below; on an episode the way back to series and season and the episodes before and after; the tab episodes and its button refresh go | built |
 | K.C36 | Series and episodes from the CLI | CLI, Server | `zae catalog titles` lists every item with the pipeline's status, and `title` shows a series as any other title | section From a terminal, The titles: katalog-manager declares `zae catalog series`, `series csv` and `episodes`, `titles` takes `--view`, and `titles` and `title` say the title's status, `title` a series' numbers and an episode's neighbours, in its capability descriptor (ADR-0025) | built |
 | K.C37 | storages | Catalog console | none | the view storages, the storage on a title's tab details, and room or a volume that is not mounted as what a title waits for, as the section Storages sets them out, on the operations of L.C20 to L.C22 and L.C26 ([the library](./library.md)) (ADR-0028) | approved |
+| K.C38 | Moves between storages | Catalog console | none | where finished titles go and how many are still to go in the view storages, the table moves, and the button move on a title's tab details, as the section Moves between storages sets them out, on the operations of L.C27, L.C31 and L.C32 ([the library](./library.md)); after K.C37 and L.C32 (ADR-0029) | approved |
 | K.C39 | A title's files: original, storage and the path within it | Catalog console, CLI, Server | the console and `zae` show the path inside the catalog's container, and as a file's kind the catalog's own word, `primary` | section How a file is named: kind, storage and path everywhere the console, its CSV files and `zae` show where a file lies, on the fields of the section A file's storage and path | built |
 | K.C40 | The episodes a series lacks | Server | a series is read without the lists of its seasons, and nothing says which episodes the library lacks | katalog-manager reads each matched series' episode list, keeps it in a table of its own and reads it again as the section Missing episodes sets out; it answers `gapCount`, `episodeList`, `episodeGaps`, `titles` by gaps, `gaps.csv` and the column in `titles.csv` (section The episode lists) | built |
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
@@ -2338,6 +2368,7 @@ built keeps its words.
 | libraries, the mistakes | the server's sentences for a name and an interval ([the library](./library.md), section Words): “Give the library a name of 1 to 60 characters.” · “A library with this name already exists. Choose another name.” · “Use an interval from 1 minute to 7 days.” |
 | libraries, nothing yet | “no libraries yet” · “A library is a set of folders that hold movies or shows. Add one to take its files in.” · “add library” |
 | storages, once K.C37 is built | “storages” · the columns “name” · “state” · “new titles” · “size” · “free” · “promised” · “leaves free” · “when full” · “originals” · “titles” · the states “connected” · “nearly full” · “full” · “away” · “yes” · “no” · “wait” · “kept” · “as set” · “edit” · “remove” · “remove storage” · “add storage” · “volume” · “cancel” · “save changes” · the toasts “Storage added” · “Storage saved” · “Storage removed” · on a title “storage” · “waits for” · “room” · “{storage}: not mounted” |
+| moves between storages, once K.C38 is built | “finished titles” · “stay” · “to go” · “not moved” · “moves” · the columns “title” · “from” · “to” · “state” · “waits for” · “size” · “done” · the states “copying” · “checking” · “waiting” · “moved” · “stays” · “work” · “original” · “room” · “storage” · “{storage}: not mounted” · “hours” · “turn” · “damaged” · “file gone” · “end move” · on a title “move” · “move title” · “moves to” · “episodes” · “cancel” · the toasts “Move added” · “Move ended” |
 | scans, the view | “scans” · the filters “library” · “started by” · “all” · “an admin” · “the schedule” · “a file change” · “state” · “running” · “done” · “failed” · “changes” · “with changes” · the columns “when” · “library” · “started by” · “state” · “added” · “changed” · “gone” · “passed over” · “took” · what started a scan, in the server's words · “42 s” · “3 min” · “scan now” · “every library” · “scan started” · “3 scans started” · “couldn’t start the scan” |
 | scans, a library by itself | “scans” · “next scan” · “watching” · “on” · “unavailable” · “when files change” · “every 30 minutes” · “every hour” · “every 6 hours” · “every day” · “every 2 days” · “only by hand” · under what started a scan, “the changed files” |
 | scans, the toolbar on a narrow screen | “sort” · “when” · “added” · “changed” · “gone” · “passed over” · “took” |

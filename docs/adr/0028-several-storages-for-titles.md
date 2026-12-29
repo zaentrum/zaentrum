@@ -1,6 +1,6 @@
 # ADR-0028: Titles are kept on several storages; the catalog chooses one when a title arrives, and a title stays whole on it
 
-**Status:** Accepted · 2026-12-27, by the owner, with the recommendations of points 3, 5 and 7: new episodes go to the storage for new titles, a full storage has new titles wait, and originals are kept · amends [ADR-0021](./0021-libraries-folders-and-scans.md) (with `v2` a further volume can keep titles, with an arrivals folder of its own: decision 3 and “What it rules out”) · As of 28 December 2026, by the rows of [The library](../../spec/catalog/library.md) and [The catalog console](../../spec/catalog/console.md): built are L.C20 to L.C24 and L.C28; proposed and not built are L.C25, L.C26, L.C27, L.C29, L.C30 and K.C37. None of it is in a release yet. What the section To prove first names is shown before a second storage is offered.
+**Status:** Accepted · 2026-12-27, by the owner, with the recommendations of points 3, 5 and 7: new episodes go to the storage for new titles, a full storage has new titles wait, and originals are kept · amends [ADR-0021](./0021-libraries-folders-and-scans.md) (with `v2` a further volume can keep titles, with an arrivals folder of its own: decision 3 and “What it rules out”) · amended by [ADR-0029](./0029-finished-titles-move-by-themselves.md) (titles may move by themselves, and how a move runs: decision 8 and “What it rules out”) · As of 29 December 2026, by the rows of [The library](../../spec/catalog/library.md) and [The catalog console](../../spec/catalog/console.md): built are L.C20 to L.C24 and L.C28; approved and not built are L.C27 and K.C37; proposed are L.C25, L.C26, L.C29 and L.C30. None of it is in a release yet. What the section To prove first names is shown before a second storage is offered.
 
 ## Context
 
@@ -83,7 +83,7 @@ flowchart LR
 
 ## In which order
 
-Package 1 is approved; packages 2 and 3 are proposed.
+Package 1, K.C37 and package 3 are approved; the rest of package 2 is proposed.
 
 | Package | Holds | Repositories | Size |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Package 1 is approved; packages 2 and 3 are proposed.
 | | K.C37: the console's view | `katalog-manager-ui` | small |
 | | L.C29: the format's tools read several storages; the documentation | `schemas`, `zaentrum` | medium |
 | | L.C30: giving up a storage that is lost | `katalog-manager`, `katalog-manager-ui` | small |
-| 3. Moving titles | L.C27 | `katalog-manager`, `katalog-manager-ui` | large |
+| 3. Moving titles | L.C27, as [ADR-0029](./0029-finished-titles-move-by-themselves.md) sets it out | `katalog-manager` | large |
 
 Package 1 needs one change of the operator, which mounts further volumes and names them to every service today: `katalog-manager` is updated by stopping the old instance before the new one starts, as neither knows of a deletion the other gave up on and a share still carries out. Within it, what is away (L.C23) and playback (L.C24) are released before a title can be put on a second storage.
 
