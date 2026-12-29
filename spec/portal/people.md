@@ -993,11 +993,24 @@ sends them with it.
 | `play`, `pause`, `back`, `forward`, `next`, `previous`, `stop` | nothing; back and forward are 10 seconds |
 | `seek` | `positionSec` |
 | `skip` | `part`, so that a late press skips nothing else |
-| `audio`, `subtitles` | `track`, as the title's tracks are named to the players; null for no subtitles |
+| `audio`, `subtitles` | `track`, by its name (below); null for no subtitles |
 | `volume` | `level` from 0 to 100, or `muted` |
 | `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `from`, a session to take over |
 
 `from` is not taken before 14.C13: it answers `ask_unknown`.
+
+**A track's name** is the same in a beat and in an ask, whichever app says it:
+
+| Track | Name | As |
+|---|---|---|
+| audio | the folder of its playlist beside the master playlist, as the master addresses it | `a0`, on the fly `audio/1` |
+| subtitles | the `id` in `GET /api/v1/items/{id}/subtitles` | as it is answered |
+| subtitles, a stream of the file itself | `emb:` and the `index` in `subtitle_tracks` of `/play/info` | `emb:4` |
+| subtitles that are in the master alone | the folder of their playlist | `s0` |
+
+A name has letters, digits and `.`, `_`, `:`, `/`, `-`, 64 at most: a beat with
+another one is refused whole, so an app leaves such a track out. An ask for a
+track the player doesn't have is refused with `cannot_play`.
 
 ```
 POST /api/v1/me/devices/d_x81…/ask

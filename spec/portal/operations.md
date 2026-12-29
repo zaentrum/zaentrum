@@ -3796,8 +3796,8 @@ moment one of the two is on, and never both. Without it both are.
 - No update of the platform or an addon changes a copy. Where the original has a
   new version, the copy's page says so, and **compare** shows the two versions
   of the original side by side; the platform's release notes name what changed
-  in its own. Built of it: the copy's page shows **original now**; comparing
-  the original's two versions is not.
+  in its own. **compare** stands beside **original now** and shows the version
+  the copy was made from and the original's newest.
 - **remove** deletes an automation of the installation's own with its versions,
   its draft and its parameters; its runs stay until their time is over. A
   decision point it was handed takes its default from then on.
@@ -3809,10 +3809,12 @@ of the version it had.
 
 Built, in no release yet: the two views and **stop**; the drawing with each
 step's state, the connections taken and the step that failed, read again every
-5 seconds while the run goes on. Below 768 pixels there is no drawing. Not built
-(R.C52): there the list of the flow with the same marks, where the steps alone
-are shown; an `each`'s items, as no run has a frame before R.C48. **try**,
-**yes** and **no**, and **run again** come with R.C35, R.C49 and R.C50.
+5 seconds while the run goes on. Below 768 pixels the views are **list** and
+**steps**: the list of the flow has the same marks, of each step's exits those
+the run took, and, where a step began more than once, **times** and how often. A
+step the run came to opens under its row; the one that failed is open at first.
+Not built (R.C52): an `each`'s items, as no run has a frame before R.C48.
+**try**, **yes** and **no**, and **run again** come with R.C35, R.C49 and R.C50.
 
 ![Figure 12: a run that failed, drawn on the flow, on a computer at 1280 × 960](./img/flow-run-computer.png)
 
@@ -3822,7 +3824,7 @@ Figure 12: a campaign's run, one step failed.
    while it goes on, which asks first.
 2. The two views: **drawing** and **steps**.
 3. A step that ended well, with how long it took. A step the run didn't come to
-   is grey, a connection it took is bright.
+   is grey, in the list also “not reached”; a connection it took is bright.
 4. An `each`, with how many items are done and failed. Its number field goes from
    item to item; the failed one is shown first.
 5. The step that failed.
@@ -4126,7 +4128,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C49 | Facts and people's answers in a flow | Server, Portal | the runner of R.C33 starts by hand and by a schedule and waits for a time alone | after the pipeline's facts, S.C2 and S.C3: section Automations, What starts a run, The flow and The runner: the start `fact` and the wait for one, with a consumer group of the runner's own, a fact read twice starting one run and one that came just before the wait not missed; the kind `ask`, with the question in the admins' bell and **yes** and **no** on the run's page, on a phone too; tests hold each (ADR-0031, point 6) | approved |
 | R.C50 | A run that failed | Server, Portal | a failed run could only be started anew | section Automations, Running it again from a step, and the start `failed`: a new run that keeps the answers of the steps before, with the version it had, where that is still approved, or the one that runs now, for 7 days, a call without an answer made again with its key up to 6 days after it was sent, its pass naming the old run and beside it the new one; another automation started by a failure, and none by such a run's own; tests hold each (ADR-0031, point 6) | approved |
 | R.C51 | A flow is tested without changing anything | Server, Portal | built in part: portal-api and katalog-manager refuse a pass that says `test` for whatever changes something; not built: **test** itself, its route and its pass | section Automations, Testing a flow: **test** in the editor, with a past run's input or a typed one, reads called, plans asked for, nothing changed, nobody told, no model asked and no other automation started; a pass that says `test`, signed for the draft's own text on an admin's word, for plans and reads alone, which each service refuses for whatever changes something by its own judgement, and its tests hold it (ADR-0031, point 6) | approved |
-| R.C52 | A run drawn on the flow | Portal, Server | built in part: the run on its flow with each step's state, the connections taken and the step that failed; not built: on a phone the list with the same marks, a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
+| R.C52 | A run drawn on the flow | Portal, Server | built in part: the run on its flow with each step's state, the connections taken and the step that failed, on a phone the list with the same marks; not built: a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
 | R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | built |
 
 ## States

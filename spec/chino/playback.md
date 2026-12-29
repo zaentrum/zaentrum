@@ -585,6 +585,10 @@ started playing on the device less than 6 hours before.
   and **watch the intro**, or “Skipping the recap in 3 seconds.” with **skip
   now** and **watch the recap**. It counts down from the **Countdown** setting,
   3 seconds unless it was changed, so the person can keep what is about to go.
+  While the title is paused, by whichever device, the countdown stands and the
+  buttons work; while it only waits for its stream, it goes on. A jump out of the
+  part takes the card away; a jump back brings it again, from the full number of
+  seconds, unless the person had sent it away.
   At zero the player jumps to the part's end, and where a recap and an intro
   follow each other within 2 seconds, past both in one jump. **watch the
   intro** or **watch the recap** takes the card away and lets the part play.
@@ -614,8 +618,9 @@ Figure 11.8: Up next, in the credits of an episode, on a computer.
 1. **The next episode**, by its code and its name, under the card's heading
    **up next**. With **Auto-play next episode** on, a line counts down,
    “Starts in 3 seconds.”, from the **Countdown** setting (3 seconds unless it
-   was changed), and the next episode starts at its end. With the setting off,
-   the card has no line and waits.
+   was changed), and the next episode starts at its end. The countdown stands
+   while the title is paused, and a jump out of the credits takes the card away,
+   as in section 11.8.2. With the setting off, the card has no line and waits.
 2. **play now**, the design system's emphasized button, starts the next
    episode at once; **cancel**, its quiet button, lets the credits play on and
    takes the card away. On a TV the card's buttons are focus stops like the

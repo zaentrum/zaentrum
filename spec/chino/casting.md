@@ -554,8 +554,9 @@ Figure 14.9: The bar while the TV plays, on a phone held upright, at
 
 1. **The title**, with its poster, and what it does under it: “playing on
    Living Room TV”, “paused on”, “loading on”, “no connection to”. A name that
-   is too long ends in “…”. A tap anywhere but on the two buttons opens the
-   full controls.
+   is too long ends in “…”. A title without a poster has its initials, as large
+   as fits the small poster, an episode those of its show. A tap anywhere but on
+   the two buttons opens the full controls.
 2. **devices** opens the list; its icon is blue while something plays on
    another device. Beside it, at the bar's end, **play or pause**.
 
@@ -587,8 +588,8 @@ on a TV. A device that comes or leaves does so while the list is open.
 Figure 14.12: The list of devices, on a phone held upright, at 360 × 780 dp.
 
 1. **This device** is first: “this phone”, “this tablet”, “this browser”, “this
-   TV”. The others follow by name, each with the icon of its kind: a TV, a
-   phone, a tablet, a computer.
+   TV”. The device the bar is about is the second. The others follow by name.
+   Each has the icon of its kind: a TV, a phone, a tablet, a computer.
 2. **The device the bar is about**, in blue, with the mark at its edge: its
    name, its title, and at the right what it does.
 3. **Another device that plays** has its own title and state. A device that
@@ -705,8 +706,9 @@ closes the controls. The remote's volume keys stay the TV's own.
 ### 14.7.6 A TV that is controlled
 
 When another device pauses, moves or changes what a TV plays, the TV shows its
-controls for 3 seconds as for its own remote, longer while it is paused, so
-that whoever sits in front of it sees what happened. Figure 14.20 shows it.
+controls for as long as after a press on its own remote, longer while it is
+paused, so that whoever sits in front of it sees what happened. Figure 14.20
+shows it.
 
 ![Figure 14.20: A TV that was paused from a phone, at 960 × 540 dp](./img/devices-controlled-tv.png)
 
@@ -813,6 +815,10 @@ Figure 14.22: A device that doesn't answer, on a phone held upright, at
    next report.
 2. **The bar** keeps saying what the device last reported. The press is not
    kept: nothing happens on the TV minutes later.
+
+A device that can't do what is asked says so in the same place (section 14.10).
+One that can't just now, as its player is covered, and a press the server takes
+as one too many say nothing: the bar shows what is so.
 
 A device that vanishes while it plays, as when the TV is switched off at the
 wall, reads “no connection to Living Room TV”, its buttons off but **devices**,
