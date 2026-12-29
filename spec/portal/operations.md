@@ -1808,8 +1808,10 @@ or a `secret`, else into the query.
   value the route itself reads as empty, such as an empty `--email`, is sent
   as it is given.
 - **A path's placeholder `{name}`** is filled with the value, escaped as one
-  segment of a path; a value that is empty, `.` or `..` is refused, as the
-  rule of a path has it.
+  segment of a path, a letter outside ASCII too, `Zürich` as `Z%C3%BCrich`; a
+  value that is empty, `.` or `..` is refused, as the rule of a path has it. In
+  an automation's call so is one that holds `/`, `\`, `%`, `..` or a control
+  character.
 - **A `secret` input goes into a body, never into an address**, as a path
   and a query are written into every log on their way. A descriptor whose
   secret input is declared `in` `path` or `query`, whose secret a path of
@@ -2854,6 +2856,12 @@ approval keeps, for each command the version names:
 | the kinds of data it answers | held | held |
 | whether it lets something go | held | held |
 | its method, its path and its document | may change with a release, which answers for them | held |
+| where it lets something go: its inputs, without the line that explains each, and its plan with what stops it and what it binds | may change with a release | held |
+
+What stands in no row may change without a new approval: an input's default of a
+command that lets nothing go, or what a command calls a secret. An addon's
+changes with an update of the addon, which an admin makes, and its call goes to
+the addon alone.
 
 portal-api compares them at each call, before it signs anything. Where one
 differs, nothing is signed and nothing is called: the step fails with the reason
@@ -2891,7 +2899,13 @@ It names no `role`, so that a route that takes the addons' pass refuses it.
   that the command is declared as it was approved (section When a command
   changes); and that it still holds the run. Otherwise it signs nothing: a paused
   run waits, a changed command fails it, and any other ends as `stopped`. A
-  newer version does not end a run of an older one.
+  newer version does not end a run of an older one. One made again under the
+  name of a removed one is another automation, and no run of the first goes on
+  as one of it.
+- **What is declared is read no longer than 30 seconds before.** Where it can't
+  be read anew, as when a service doesn't answer, nothing is signed, and the
+  runner asks again after a pause: no pass goes by an older reading, and no
+  command counts as gone because nobody answered for it.
 - **It signs a pass only for a command that version names**, and for the
   service's `points.answer` where the question was asked of this automation.
 - **A test is the one exception** to both, and only for a plan and for a command
@@ -3020,13 +3034,15 @@ source, and nothing here needs an engine from outside.
 - **Written first.** The number, what the plan answered and the exact request
   are in the log before the request is sent.
 - **No answer.** Nothing came back within the command's `timeout`, the connection
-  broke, the service answered with a 5xx or that the first call still runs
-  (`key-running`). Nobody knows then whether it was done. The same request is
+  broke, the service answered with a 5xx, with something under `data` beside a
+  GraphQL error, or that the first call still runs (`key-running`). Nobody knows
+  then whether it was done. The same request is
   sent again with the same key and no new plan, after 1 and after 5 minutes, or as `retry` says; then the step ends,
   `no answer`, and earlier where its `limit` is over. A service that has seen the
   key answers with the first call's answer and starts nothing.
-- **An answer that says failed** is any other: a refusal, `selection-changed`.
-  Nothing was done. With `retry` the step tries again as something new: a number
+- **An answer that says failed** is any other: a refusal, `selection-changed`, or
+  a plan that holds nothing to go by, as for a title that is gone. Nothing was
+  done. With `retry` the step tries again as something new: a number
   of its own, and a plan made anew. Without it the exit `failed` follows.
 - **A refusal after no answer** says nothing of the call nobody knows about: a
   service may refuse before it looks for the key. So the step ends as
@@ -3167,7 +3183,8 @@ waited for; what it changed, as the services answered it; and its end.
 - **What is shown is cut** at 64 KiB, with `cut` and its size beside it, and so is
   what is kept after that time.
 - **A value a command declares `secret`** is never written: it stands there as
-  “set”, and no later step can use it.
+  “set”, and no later step can use it. Of a command that has one, a refusal is
+  kept by its code alone, as the service's sentence might quote the value.
 
 | State of a run | Is |
 |---|---|
@@ -3196,7 +3213,8 @@ A run that failed has one of these reasons:
 | ended early | `ended-early` | a campaign before its end |
 | runner stopped | `runner-stopped` | nobody could take the run up again |
 
-The service's own sentence stands under **details**.
+The service's own sentence stands under **details**, but for a command with a
+secret.
 
 ### Handing a decision point over
 
@@ -4499,7 +4517,7 @@ are written as they come there.
 | `automations.none`, `.no-runs` | no automations · no runs yet |
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
-| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `inputs`: inputs · `plan`: plan · `none`: none · `inside`: on the installation · `outside`: outside |
 | `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
 | `automations.approve.person` | data about a person: send |
 | `automations.approve.outdated` | question: outdated |
