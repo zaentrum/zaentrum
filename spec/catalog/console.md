@@ -1393,7 +1393,7 @@ Approved, with K.C38. What a move is, and when a title goes by itself, is in
 | **title** | the title, a link to its page |
 | **from**, **to** | the storages' names |
 | **state** | “copying”, “checking”, “waiting”, “moved”; “stays”, warning |
-| **waits for** | “work”, “original”, “room”, “storage”, “large: not mounted”, “hours”, “turn”; for one that stays, “damaged” or “file gone” |
+| **waits for** | “work”, “original”, “room”, “storage”, “large: not mounted”, “hours”, “turn”, “another try”; for one that stays, “damaged”, “file gone”, “not a file” or “failed”, and under it the file, where it is one |
 | **size** | what its folder holds |
 | **done** | “40 %” |
 
@@ -1601,9 +1601,10 @@ The catalog and the packager read 43 settings today. “Stored” is the value
 the form writes for a choice. [The library](./library.md) adds three to the
 group scanning, `scan.settle`, `scan.nightly` and `scan.sidecars`, with their
 names, controls and sentences; the form shows them with the others once
-katalog-manager lists them. Approved there with L.C27 and L.C33 are three more, in a
-group storages: `library.move.rate`, `library.move.window` and
-`library.verify.again`.
+katalog-manager lists them. Three more get a group storages with K.C38:
+`library.move.rate` and `library.move.window`, which the catalog reads since L.C27, and
+`library.verify.again`, which comes with L.C33. Until then `zae catalog settings add`
+stores the first two.
 
 | Key | Name | Group | Control | Values | Default | The sentence under the name |
 |---|---|---|---|---|---|---|
@@ -2380,7 +2381,7 @@ built keeps its words.
 | libraries, the mistakes | the server's sentences for a name and an interval ([the library](./library.md), section Words): “Give the library a name of 1 to 60 characters.” · “A library with this name already exists. Choose another name.” · “Use an interval from 1 minute to 7 days.” |
 | libraries, nothing yet | “no libraries yet” · “A library is a set of folders that hold movies or shows. Add one to take its files in.” · “add library” |
 | storages | “storages” · the columns “name” · “state” · “new titles” · “size” · “free” · “promised” · “leaves free” · “when full” · “originals” · “titles” · the states “connected” · “nearly full” · “full” · “away” · “yes” · “no” · “wait” · “none” · with L.C26 “kept” · “as set” · “edit” · “remove” · “remove storage” · “add storage” · “volume” · “a whole number from 1 to 50” · “cancel” · “save changes” · the toasts “Storage added” · “Storage saved” · “Storage removed” · “no changes” · in a dialog “couldn't add the storage” · “couldn't save the storage” · “couldn't remove the storage” · over the table “couldn't refresh the storages” · on a title “storage” · “waits for” · “room” · “{storage}: not mounted” |
-| moves between storages, once K.C38 is built | “finished titles” · “stay” · “to go” · “not moved” · “moves” · the columns “title” · “from” · “to” · “state” · “waits for” · “size” · “done” · the states “copying” · “checking” · “waiting” · “moved” · “stays” · “work” · “original” · “room” · “storage” · “{storage}: not mounted” · “hours” · “turn” · “damaged” · “file gone” · “end move” · on a title “move” · “move title” · “moves to” · “episodes” · “cancel” · the toasts “Move added” · “Move ended” |
+| moves between storages, once K.C38 is built | “finished titles” · “stay” · “to go” · “not moved” · “moves” · the columns “title” · “from” · “to” · “state” · “waits for” · “size” · “done” · the states “copying” · “checking” · “waiting” · “moved” · “stays” · “work” · “original” · “room” · “storage” · “{storage}: not mounted” · “hours” · “turn” · “another try” · “damaged” · “file gone” · “not a file” · “failed” · “end move” · on a title “move” · “move title” · “moves to” · “episodes” · “cancel” · the toasts “Move added” · “Move ended” |
 | scans, the view | “scans” · the filters “library” · “started by” · “all” · “an admin” · “the schedule” · “a file change” · “state” · “running” · “done” · “failed” · “changes” · “with changes” · the columns “when” · “library” · “started by” · “state” · “added” · “changed” · “gone” · “passed over” · “took” · what started a scan, in the server's words · “42 s” · “3 min” · “scan now” · “every library” · “scan started” · “3 scans started” · “couldn’t start the scan” |
 | scans, a library by itself | “scans” · “next scan” · “watching” · “on” · “unavailable” · “when files change” · “every 30 minutes” · “every hour” · “every 6 hours” · “every day” · “every 2 days” · “only by hand” · under what started a scan, “the changed files” |
 | scans, the toolbar on a narrow screen | “sort” · “when” · “added” · “changed” · “gone” · “passed over” · “took” |

@@ -262,7 +262,7 @@ flowchart LR
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
 | 43 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
-| 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 3 | 0 | 0 |
+| 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 2 | 1 | 0 |
 | 45 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
 | 46 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
 | 47 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
@@ -1103,11 +1103,11 @@ Proposed: further volumes measured and checked, originals retired on named stora
 
 ## Titles moved between storages
 
-Approved: an admin moves a title while it may be playing, finished titles move by themselves to the storage named for them, and a storage is emptied and replaced the same way (ADR-0029). L.C27 first, then L.C31, then L.C32. After: [Files named by storage and path](#files-named-by-storage-and-path).
+Built: an admin moves a title while it may be playing. Approved: finished titles move by themselves to the storage named for them (L.C31), and then a storage is emptied and replaced the same way (L.C32; ADR-0029). After: [Files named by storage and path](#files-named-by-storage-and-path).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, CLI | approved |
+| [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, CLI | built |
 | [L.C31](../catalog/library.md#changes) | Finished titles that move by themselves | Server, CLI | approved |
 | [L.C32](../catalog/library.md#changes) | A storage emptied and replaced while titles play | Server, CLI, Docs | approved |
 

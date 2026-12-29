@@ -467,10 +467,11 @@ release yet:
   (L.C24), the commands (L.C28), the rule for a file's name (L.C37), the
   catalog's answers by name (L.C38), the workers and playback with mounts of
   their own (L.C39, L.C40), the hand-over by name (L.C41), the chart's mount
-  tables with their test (L.C42), and the console's view (K.C37).
-- **Approved and not built:** moving a title (L.C27), finished titles that move by
-  themselves (L.C31), a storage that is emptied (L.C32), the same in the console
-  (K.C38) and the titles' files checked again (L.C33), built in this order
+  tables with their test (L.C42), the console's view (K.C37), and moving a title
+  (L.C27).
+- **Approved and not built:** finished titles that move by themselves (L.C31), a
+  storage that is emptied (L.C32), the same in the console (K.C38) and the titles'
+  files checked again (L.C33), built in this order
   ([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)); the
   end of full paths between services (L.C43) and a change of the catalog's own
   mount places (L.C44). L.C37 to L.C42 come before a second storage is added to
@@ -518,9 +519,8 @@ system. The first storage is the volume `media`; it also has `people/`.
    on it, while the catalog knows a file on it, and where it bears the mark of
    another platform. A volume that bears a mark of this platform under its own
    name is taken up as the storage it was.
-5. **A storage is taken out only when no title lies on it,** and once L.C27 is
-   built only when no move leads there or left a folder there. Its mark goes with
-   it. The first storage stays.
+5. **A storage is taken out only when no title lies on it,** no move leads there
+   and none left a folder there. Its mark goes with it. The first storage stays.
 6. **With `v2`, a folder of a library lies inside the arrivals folder of a
    storage** (Folders, rule 6), and every storage's arrivals folder is part of
    the default folder: a scan goes through all of them.
@@ -880,11 +880,16 @@ it up:
 
 ### Moving a title
 
-Approved, with L.C27
-([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)). An admin
-moves a movie, an episode or a series to another storage while it may be playing.
-A series moves with its episodes, one after the other. A title that is not
-finished (the next section) waits until it is.
+Built with L.C27
+([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)), and in no
+release yet. An admin moves a movie, an episode or a series to another storage while
+it may be playing. A series moves with its episodes, one after the other; episodes
+that one file covers go together. A title that is not finished (the next section)
+waits until it is.
+
+The catalog keeps an order until the title's old folder is gone, and carries it out
+across restarts. Given again it is the same order. One to another storage takes its
+place, and one to where the title lies ends it.
 
 A move changes the storage's name and nothing after the colon:
 `fast:/movies/3f/3f0c…/versions/91ab…` becomes
@@ -892,31 +897,36 @@ A move changes the storage's name and nothing after the colon:
 and every id stays.
 
 1. **Room** is asked for on the target: what the title's folder holds. A move gets
-   it only when no step waits for room there.
+   it only when no step waits for room there. A title that fits goes before one that
+   doesn't.
 2. **Copied:** the folder goes into the target's `.work/moving/<itemId>/`, with the
-   files' times, and is written to the disk in portions of 64 MiB at most. Each
-   file's hash is worked out while it is read, and compared with the one on record.
-   Where it differs, the title stays, as `damaged`; where none does, the version
-   counts as checked in full. Every file of a package has a hash on record, but
-   for a package whose checksums are pending. An original has one only where its
-   record holds a `sha256`; elsewhere its size and its quick hash, over its first
-   and last 64 KiB, are compared.
+   files' times, and is written to the disk in portions of what the disk takes in about
+   a second, 8 MiB at most. Each file's hash is worked out while it is read, and
+   compared with the one on record. Where it differs twice, the title stays, as
+   `damaged`; where none does, the version counts as checked in full. Every file of a
+   package has a hash on record, but for a package whose checksums are pending. An
+   original has one only where its record holds a `sha256`; elsewhere its size and its
+   quick hash, over its first and last 64 KiB, are compared.
 3. **Read back:** every file is read again from the target, past the machine's own
    memory of it, and compared with what was read in step 2. This finds a bad copy
-   of any file, with a hash on record or without.
+   of any file, with a hash on record or without. Such a file is copied again, three
+   times in all, before the move waits for another try.
 4. **Switched:** under the title's lock the old folder is compared with what was
    copied. What is new beside the package, a description, a picture, an event, an
    attached subtitle, is copied and read back too; where a file of the package or the
-   original is another, the move begins again. The copy is renamed into its place;
-   where a folder of a movie or an episode lies there already, left by the restore of
-   an older backup, that one goes to the trash of its storage first. Then one
-   transaction gives the title its new storage and its paths their new beginning
-   (What the switch writes, below).
-5. **The old folder stays 24 hours,** so that whoever is watching goes on. Where a
-   step waits for room on its storage it goes sooner, four hours after the switch at
-   the least. It goes only while both storages are connected, while no export reads it,
-   and once every file of it is at its new place with its size, but for those the
-   catalog removed since. It is deleted, not put into the trash.
+   original is another, the move begins again. One transaction gives the title its new
+   storage and its paths their new beginning (What the switch writes, below), and before
+   it ends the copy is renamed into its place: broken off earlier, the title lies where
+   it lay, whole. What lies at that place already, left by the restore of an older
+   backup, goes to the trash of its storage first.
+5. **The old folder stays 24 hours,** so that whoever is watching goes on, and goes
+   then in the hours titles move in. Where a step waits for room on its storage it goes
+   sooner, at any hour, four hours after the switch at the least. It goes only while
+   both storages are connected, while no export reads it, and once every file of it is
+   at its new place with its size, but for those the catalog wrote anew or removed
+   since. Else all of it stays, the log names a file, and it is looked at again after an
+   hour. It leaves its place in one step, into the trash of its storage, and is deleted
+   there at once: `library.trash.grace` doesn't hold its room.
 
 **A series' own folder** is its texts, pictures and extras. `episodes/` in it is
 never copied, renamed or deleted with it: each episode there is a title of its own.
@@ -926,11 +936,24 @@ the old storage the series' files go, and the folder itself once it is empty.
 
 | Meanwhile | What becomes of the move |
 |---|---|
-| a step of the title is asked for, a file for it is handed over or its place asked for, it is to be encoded or packaged again | before the switch it ends, and its copy is deleted; that work waits for nothing but a switch under way |
+| a step of the title is asked for, a file for it is handed over or its place asked for, it is to be encoded or packaged again | before the switch its copy is deleted, and it waits as `work` until the title is finished again; that work waits for nothing but a switch under way |
 | the title is removed | it ends; the copy goes, and after the switch the old folder too, owed where its storage is away |
 | either storage goes away | it waits as `storage-away`, and goes on |
 | the target has no room | its copy is deleted; it waits as `no-room` |
-| katalog-manager starts again | it goes on, with the files that were read back already |
+| the target refuses what is written although it says that it has room, as a share with a limit may | the same. For 1, 5, 15 and then 60 minutes only titles that need no more than it took go there; after that one title is tried, 27 times a day at most |
+| the hours are over | it waits as `hours` with what is copied, and goes on there |
+| a file can't be read, or its copy doesn't read back as it was written | it waits as `retry`, and is tried again after 1, 5, 15 and 60 minutes; then the title stays, as `failed` |
+| an admin ends it | before the switch its copy is deleted. What a switch that broke off has put at the title's new place goes to the trash there, once the title is whole on the storage the catalog names |
+| katalog-manager starts again | it goes on. A file that was copied is read again there and kept where its hash is the one on record; every other one is copied anew |
+
+A move is listed with its state, and with why it waits or stays:
+
+| State | With |
+|---|---|
+| `waiting` | what it waits for: `work`, `original`, `no-room`, `storage-away`, `not-mounted` with the storage's name, `hours`, `turn`, `retry` |
+| `copying`, `checking` | how much is done |
+| `moved` | until when the old folder is still there |
+| `stays`, until it is ordered again | `damaged`, `file-gone`, `not-a-file`, `failed`, and which file it is, where it is one |
 
 **What the switch writes.** The catalog keeps full paths (What the catalog keeps,
 above), so the switch rewrites them, in one transaction with the title's storage.
@@ -992,15 +1015,29 @@ installation that was changed by hand, or a pod that is older than the volume.
   | `library.move.rate` | Move at most (MiB a second) | 0 or more; 0 for no limit | 40 | The most that is read or written in a second while a title moves to another storage. |
   | `library.move.window` | Hours | “any time”, stored empty; “between” two times of day, in the server's local time, stored as `23:00-07:00` | any time | When titles move to another storage. |
   | `library.verify.again` | Check again after (days) | 0 or more; 0 for never | 0 | Each title's files are read again and compared with their record when the last check is older than this. |
-- **A title whose file lies outside its folder,** or is gone, stays, as `file-gone`.
+- **A title whose file lies outside its folder,** or is gone, stays, as `file-gone`; one
+  whose folder holds a link, or another thing that is no file, as `not-a-file`. The file
+  is named by its path in the title's folder: `versions/91ab…/original.mkv`.
 - **A move to a storage that passes its finished titles on** is refused with
-  `STORAGE_PASSES_ON`: the title would go back.
-- **After an older backup of the catalog is restored,** a title may have moved since. A
-  title that is not on its storage, while that is connected, is looked for at the same
-  path on the other connected ones. Where its folder is whole there, the title gets
-  that storage. It is not called gone before each of them was looked at.
-- **A rebuild from the files** that meets a title on two storages takes the one the
-  catalog names, and without a catalog the one whose record was written last.
+  `STORAGE_PASSES_ON` once L.C31 is built: the title would go back.
+- **After an older backup of the catalog is restored,** a title may have moved since. So
+  the catalog looks for its titles when katalog-manager starts, when a storage is there
+  that wasn't, and once a day in the hours titles move in. It lists the folders titles
+  lie in on each connected storage, 256 of movies, 256 of series and one of each series'
+  episodes, however many titles there are. A title that lies on another storage than its
+  own, and is not on its own while that is connected, gets the storage where it is whole:
+  the record is the title's, each package has its files with the sizes on record, each
+  original that is there has the size and the quick hash on record, and a title without a
+  package has its original. Where it is whole on several, the one whose record was
+  written last counts. What the catalog still names and is not there, an attached
+  subtitle, a trailer, an original that was retired since, is named in the log and holds
+  nothing up. No file is touched. A title that changed meanwhile is looked at again after
+  an hour. Its moves to that storage end, and so does one it stayed for as `file-gone`; a
+  move to a third storage goes on. No scan calls such a title gone, as a scan goes
+  through the arrivals alone (Folders, rule 6).
+- **A rebuild from the files,** once L.C29 is built, that meets a title on two storages
+  takes the one the catalog names, and without a catalog the one whose record was written
+  last.
 
 **From a flow.** `moveTitle` is open to automations ([Running the
 platform](../portal/operations.md#automations)): `automation` and `key` are `true`,
@@ -1010,11 +1047,13 @@ to a model holds it. An automation can't set a storage's fields.
 
 - **Its plan** is `movePlan`: the title, from, to, the size, and of a series how many
   episodes.
-- **Its `wait`** reads `storageMoves` for the title every 5 seconds, until the state
-  is `moved`; `stays` is a failure; 60 minutes at most, which is the longest a wait
+- **Its `wait`** reads `storageMoves` for the title and the storage every 5 seconds,
+  until the page's `state` is `MOVED`: all of the title lies there, of a series each
+  episode. `STAYS` is a failure: a title stays, the move was ended (`ended`), or the
+  title was removed (`removed`). It lasts 60 minutes at most, which is the longest a wait
   can be. A title is read twice, once to copy it and once to check it. At 40 MiB a
-  second 25 GB take about 20 minutes, and 75 GB about an hour. A move that ended for
-  other work leaves by `late`.
+  second 25 GB take about 20 minutes, and 75 GB about an hour. A move that still waits
+  then, for other work, for room or for the hours, leaves by `late` and stays ordered.
 - **A flow need not wait.** The order is kept by the catalog and carried out in turn,
   across restarts. A flow that orders several titles, a series, or one that may wait
   for room or for the hours goes on without `until-done`.
@@ -1029,7 +1068,7 @@ the inputs `storage`, `addedDaysAgo` and `leastBytes`. When a title was last pla
 is not kept by the catalog, so no list can be asked for it.
 
 Movies that were added to `fast` more than 30 days ago go to `media`, ten a night,
-once L.C27 and L.C45 are built:
+once L.C45 is built:
 
 ```yaml
 # Movies leave the fast storage after a month.
@@ -1088,15 +1127,17 @@ whose `finishedTo` names another one passes each title on to it once the title i
 finished: the one that is finished longest goes first. With `stay`, and with one
 storage, nothing of this runs.
 
-**A title is finished** when all of this holds:
+**A title is finished** when all of this holds. The question is built with L.C27, as a
+move an admin orders waits for it too:
 
 1. No step of it waits, runs or will be tried again; a step that failed for good
    holds nothing up. A read of its chapters, its picture area or its captions that
-   was handed out has reported, or its time is over: a late report would write the
-   old path anew.
-2. Its newest version is whole. A title with an original alone is taken in.
-3. No version of it is under construction, none that was replaced has time left, no
-   encode again is queued, no extra is being made, no place is promised for it.
+   was handed out has reported, or was handed out more than a day ago: a late report
+   would write the old path anew.
+2. It has a whole version. A title with an original alone is taken in.
+3. No version of it is under construction, but for one whose step failed for good; none
+   that was replaced has time left, no encode again is queued, no extra is being made,
+   no place is promised for it.
 4. Its original is deleted, or is kept: by the settings, by a hold, or because the
    deletion gate does not let it go. One that is due to be deleted holds the title up,
    and so does one that still lies in the trash (`library.trash.grace`, 24 hours by
@@ -1109,14 +1150,8 @@ Each episode is a title of its own here, together with those its file covers. A
 series' own folder moves with the first of its episodes that does, and by itself
 where it has none.
 
-A title that stays although it should go is listed with why:
-
-| State | When |
-|---|---|
-| `waiting` | with what it waits for: `work`, `original`, `no-room`, `storage-away`, `not-mounted` with the storage's name, `hours`, `turn` |
-| `copying`, `checking` | the move runs, with how much is done |
-| `moved` | the old folder is still there, with until when |
-| `stays` | `damaged`, `file-gone` |
+A title that stays although it should go is listed with why, in the states a move an
+admin ordered has (Moving a title).
 
 `finishedTo` is refused with `STORAGE_PASSES_ON` where the storage it names passes
 its own on, and where another storage already names this one. When the storage it
@@ -1815,7 +1850,7 @@ proposal.
 | `com_nalet_katalog_storageplaces` | the room promised: `id`, `storage_id`, `item_id` or what was asked for, `bytes`, `askedby`, `renewedat` |
 | `com_nalet_katalog_volumes` | where katalog-manager has each volume: `name`, `place`, and since when. With one volume, one line |
 | `com_nalet_katalog_storages` | once L.C31 is built: `finishedto` |
-| `com_nalet_katalog_storagemoves` | once L.C27 is built, a move, kept until its old folder is gone: `id`, `item_id`, which outlives the title, the storages `from` and `to`, `state`, `reason`, `askedby`, empty for one that began by itself, `bytes`, `copied`, `readback`, `since`, `switchedat` |
+| `com_nalet_katalog_storagemoves` | a move, kept until its old folder is gone: `id`, `item_id`, which outlives the title, the storages `from` and `to`, `state`, `reason`, `file`, `askedby`, empty for one that began by itself, `bytes`, `copied`, `readback`, `since`, `switchedat`, `createdat`, `folders`, the title's folders below the top of either storage, and `placed`, that its copy was to get the title's place |
 
 katalog-api reads the new tables; where an install gives it a database role of
 its own, that role is granted them.
@@ -1871,9 +1906,8 @@ then.
 
 ### Storages for titles
 
-Built with L.C20 to L.C22, and in no release yet. Approved and not built are
-`moveTitle`, `movePlan`, `endMove` and `storageMoves` (L.C27) and the field
-`finishedTo` (L.C31); proposed are `giveUpStorage` (L.C30) and the field
+Built with L.C20 to L.C22 and L.C27, and in no release yet. Approved and not built is
+the field `finishedTo` (L.C31); proposed are `giveUpStorage` (L.C30) and the field
 `originals` (L.C26).
 
 | Operation | Takes | Answers | Refuses with |
@@ -1884,10 +1918,10 @@ Built with L.C20 to L.C22, and in no release yet. Approved and not built are
 | `removeStorage` | `name` | true | `NOT_FOUND`, `STORAGE_HOLDS_TITLES`, `STORAGE_AWAY`, `UNAVAILABLE` |
 | `takePlace` | what the file is: `kind` (`MOVIE`, `SERIES`, `EPISODE`, `TRACK`), or `itemId` for a file of a title the catalog holds; `use` (`NEW`, `REPLACE`, `EXTRA`) and `bytes`; optional `promise`, false to ask alone, and `renew`, a place's id | the place: its `id`, its `storage`, and `folder`, where the file goes, and `folderName`, the same as a name; or `waits`, `NO_ROOM` or `STORAGE_AWAY`, and no folder. Without a promise it has no id. With one storage, `folder` and `folderName` alone | `NOT_FOUND`, `BAD_INPUT` |
 | `giveUpStorage` | `name`, and `titles`, how many lose their files, as `storages` said it | how many titles lost their files, once L.C30 is built | `NOT_FOUND`, `STORAGE_CONNECTED`, `TITLES_CHANGED`, `UNAVAILABLE` |
-| `moveTitle` | `itemId`, `storage` | once L.C27 is built, the move, or a series' moves; a title that is on its way there already has that move, and for one that lies there nothing changes | `NOT_FOUND`, `STORAGE_AWAY`, `CATALOG_BUSY`, `STORAGE_FULL` where the title could not lie there were the storage empty, and once L.C31 is built `STORAGE_PASSES_ON` |
-| `movePlan` | `itemId`, `storage` | once L.C27 is built, what `moveTitle` would do, and it changes nothing: the title, from, to, the size, and of a series how many episodes | as `moveTitle` |
-| `endMove` | `itemId` | true, once L.C27 is built: a move that was not switched yet ends, and its copy is deleted | `NOT_FOUND` |
-| `storageMoves` | optional `itemId`, `storage`, `state`; a page | once L.C27 is built, the moves: title, from, to, state, what it waits for or why it stays, since when, size, how much is copied and read back; once L.C31 is built with the titles still to go | |
+| `moveTitle` | `itemId`, `storage` | the moves, of a series with its episodes'; a title that is on its way there already has the move it had, and one that lies there has none | `NOT_FOUND`, `STORAGE_AWAY`, `CATALOG_BUSY`, `UNAVAILABLE`, `STORAGE_FULL` where the title could not lie there were the storage empty, and once L.C31 is built `STORAGE_PASSES_ON` |
+| `movePlan` | `itemId`, `storage` | what `moveTitle` would do, and it changes nothing: the title, `from`, none where what would move lies on more than one storage, `to`, the size on record, and how many episodes would move | as `moveTitle` |
+| `endMove` | `itemId` | true: the title's moves that were not switched yet end, a series' with its episodes', and their copies are deleted | `NOT_FOUND` where there is none, `CATALOG_BUSY`, `UNAVAILABLE` |
+| `storageMoves` | optional `itemId`, `storage`, `state`; `first`, 50 and at most 200, and `after` | the moves, the one ordered first first, with their `total`: title, `from`, `to`, `state`, `reason` and the same in words as `waitsFor`, `file`, since when, size, how much is copied and read back and in words as `done`, who ordered it, and until when the old folder stays. Asked with `itemId` and `storage` also `state`, where the title's way to that storage stands, of a series with its episodes, and `over`, why none goes on: `ended`, `removed`. Once L.C31 is built with the titles still to go | `NOT_FOUND`, `BAD_CURSOR` |
 | `relocateVolume` | `name`, `place` | how many records will be rewritten at the next start, once L.C44 is built | `VOLUME_UNKNOWN`, `BAD_INPUT` |
 | `Item.storage` | | the name of the title's storage; none with one storage | |
 
@@ -2024,13 +2058,13 @@ declares, in the words of the section Words.
 | `zae catalog libraries add-folder <library> <volume> <path>` | once L.C5 is built: adds the folder to the library, named by its id; `--move-titles` moves the titles already taken in from it, out of the library each is in. Asks first, with the library its plan reads, and sends that library's `fingerprint` back | `addLibraryFolder`; the plan `library` |
 | `zae catalog export options <id>` | once L.C17 is built: what can be had of a movie or an episode, as the console's dialog says it: from its package and from its original, whether each can be had, why not, and its size; the file's name; what goes into the file, and what the package lacks against the original. Of a season or a series: the archive's name, how many episodes go in from each and their size in all, and each episode with its path in the archive, and why one is left out | `exportOptions` |
 | `zae catalog export <id>` | once L.C17 is built: writes a movie or an episode as one file, and a season or a series as one archive of its episodes' files (section A show as one archive); `--source original` takes the originals, `package` being the default. The file goes to `--output`: a file, or a folder where it takes the name the catalog gives it; on a terminal without `--output`, into the current folder under that name. It is written to a name ending `.part`, renamed once the answer ended whole, and never over a file that is there unless `--force` says so, as every file a declared command writes is ([how zae runs a declared command](../portal/operations.md#how-zae-runs-a-declared-command)) | `GET /api/manage/export/{itemId}`, with the admin's bearer |
-| `zae catalog storages` | once L.C28 is built: lists the storages: name, new titles, state, size, free, promised, leaves free, when full, once L.C26 is built originals, titles | `storages` |
-| `zae catalog storages add <volume>` | once L.C28 is built: makes a mounted volume a storage; asks first | `addStorage` |
-| `zae catalog storages set <name>` | once L.C28 is built: changes what it is given of `--new-titles`, `--leave-free`, `--when-full` and, once L.C26 is built, `--originals`, and once L.C31 is built `--finished-to`; asks first, with the storage as it is | `updateStorage` |
-| `zae catalog storages remove <name>` | once L.C28 is built: takes a storage out that no title lies on; asks first | `removeStorage` |
-| `zae catalog storages move <id> <storage>` | once L.C27 is built: moves a movie, an episode or a series; asks first, with the title, its size and where it lies; `--wait` follows it until it is switched. Open to automations | `moveTitle`; the plan `movePlan` |
-| `zae catalog storages end-move <id>` | once L.C27 is built: ends a move that was not switched yet; asks first | `endMove` |
-| `zae catalog storages moves` | once L.C27 is built: lists the moves: title, id, from, to, state, waits for, size, done; `--item`, `--storage`, `--state`. Open to automations | `storageMoves` |
+| `zae catalog storages` | lists the storages: name, new titles, state, size, free, promised, leaves free, when full, once L.C26 is built originals, titles | `storages` |
+| `zae catalog storages add <volume>` | makes a mounted volume a storage; asks first | `addStorage` |
+| `zae catalog storages set <name>` | changes what it is given of `--new-titles`, `--leave-free`, `--when-full` and, once L.C26 is built, `--originals`, and once L.C31 is built `--finished-to`; asks first, with the storage as it is | `updateStorage` |
+| `zae catalog storages remove <name>` | takes a storage out that no title lies on; asks first | `removeStorage` |
+| `zae catalog storages move <id> <storage>` | moves a movie, an episode or a series; asks first, with the title, its size and where it lies; `--wait` follows it until all of it lies there, and ends with exit code 1 where it stays, was ended or was removed. Open to automations | `moveTitle`; the plan `movePlan`; `--wait` reads `storageMoves` |
+| `zae catalog storages end-move <id>` | ends a move that was not switched yet, of a series its episodes' with it; asks first | `endMove` |
+| `zae catalog storages moves` | lists the moves: title, id, from, to, state, waits for, size, done, file; `--item`, `--storage`, `--state`. Open to automations | `storageMoves` |
 | `zae catalog volumes relocate <name> <place>` | once L.C44 is built: notes that katalog-manager will have the volume at another place from its next start; asks first, with the number of records | `relocateVolume` |
 
 `zae catalog export` is declared, as every other command, and not compiled
@@ -2082,7 +2116,7 @@ other choice last.
 | L.C24 | Playback with a storage away | Server | chino-stream answers 502 for a read that fails and has no limit for one that hangs; the live worker does not start while one of its roots is missing | section A storage that is away, Playback: a limit on the reads that hang for each root, 503 with `storage-away`; the live worker starts with the roots that are there and looks for the others. Released before a second storage can be made | built |
 | L.C25 | Further volumes measured and checked | Operator, Portal, Server | the hourly measuring knows the claims of the media, the databases, the backups and the event broker, and no further volume; a claim that one machine attaches is mounted like any other, and pods on other machines then do not start | section What is checked: the operator measures each volume of `spec.storage.libraryVolumes` into `status.storage.volumes[]`, by its name; the storage page and the alert A volume is almost full have each of them; the condition `LibraryVolumes` leaves out, with the reason `NotShared`, a claim that is `ReadWriteOnce` alone where the cluster has more than one machine for these workloads, and names a mounted claim that keeps a pod from starting; katalog-manager declares the three checks | proposed |
 | L.C26 | Retiring originals on named storages | Server | `library.originals` holds for every title; the retire job knows the folders of one root | Recommended: section What a storage keeps: the field `originals` of a storage, `keep` for a further one until an admin says `as-set`; the job, the list, the replaced originals and the trash work on each storage by itself. Until this is built no original on a further storage is retired. The other choice is one setting for all, by which a small storage has its room back only if every storage's originals go | proposed |
-| L.C27 | A title moved to another storage | Server, CLI | none | section Moving a title: `moveTitle`, `movePlan`, `endMove`, `storageMoves` and their commands, `storages move` and `storages moves` open to automations; copied, read back, switched in one transaction, the old folder deleted later; a title found on another storage after a restore. Tests hold a move broken off at each step and with either storage away; a title that plays through one; a title changed under one; a series whose episodes went first; and the switch against the catalog's schema: each column with a path is on the list, a path outside the title's folder stays, `filemodifiedat` and `missingsince` stay. First of the moves; the button is K.C38 (ADR-0029) | approved |
+| L.C27 | A title moved to another storage | Server, CLI | none | section Moving a title: `moveTitle`, `movePlan`, `endMove`, `storageMoves` and their commands, `storages move` and `storages moves` open to automations; copied, read back, switched in one transaction, the old folder deleted later; a title found on another storage after a restore. Tests hold a move broken off at each step and with either storage away; a title that plays through one; a title changed under one; a series whose episodes went first; and the switch against the catalog's schema: each column with a path is on the list, a path outside the title's folder stays, `filemodifiedat` and `missingsince` stay. First of the moves; the button is K.C38 (ADR-0029) | built |
 | L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | built |
 | L.C29 | The format and the documentation with several storages | Docs, Server | the record's documentation and the tools that check and rebuild a library take one root, and an episode's folder for a part of its series' | `docs/library/record.md` and `docs/self-hosting.md` describe the mark, several roots, and a series' folder that holds episodes only; the tools of the schemas repository take several roots; `docs/operator.md` says what a claim has to offer, how a storage is replaced, and what to do while its server does not answer | proposed |
 | L.C30 | A storage that is lost for good | Server, Catalog console, CLI | a title on a storage that is away can't be removed, not from the catalog alone either; a storage is taken out only when no title lies on it | Recommended: section A storage that is lost: `giveUpStorage`, `zae catalog storages give-up <name>` and a button on the view storages while it is away; its titles stay in the catalog as titles whose file is gone, with what people watched, and a new file is theirs anew. The other choice is that they are removed from the catalog, and with them what people watched of them | proposed |
@@ -2118,10 +2152,10 @@ chapter adds, as the server answers them, and of the commands.
 | a folder | unavailable | the last scan could not reach it, or its volume is not mounted | since when, and why; nothing in it is marked gone |
 | a title's file | there | the last full scan met it | |
 | a title's file | gone | a full scan did not meet it | `missingSince`; the title stays |
-| a storage, once L.C20 is built | connected, nearly full, full, away | as the section A storage that is away says | `connected`, `nearly-full`, `full`, `away`, and since when |
-| a title's step or a place, once L.C22 is built | waiting | its storage has no room, or is away | `no-room`, `storage-away`; no attempt is counted |
+| a storage | connected, nearly full, full, away | as the section A storage that is away says | `connected`, `nearly-full`, `full`, `away`, and since when |
+| a title's step or a place | waiting | its storage has no room, or is away | `no-room`, `storage-away`; no attempt is counted |
 | a title's step | waiting | its worker does not have the volume mounted | `not-mounted` and the volume's name; no attempt is counted |
-| a title's move, once L.C27 is built | waiting, copying, checking, moved, stays | as the section Finished titles that move by themselves says | `waiting`, `copying`, `checking`, `moved`, `stays`, with what for or why, and since when |
+| a title's move | waiting, copying, checking, moved, stays | as the section Moving a title says | `waiting`, `copying`, `checking`, `moved`, `stays`, with what for or why, and since when |
 
 ### A scan
 
@@ -2323,7 +2357,7 @@ as every declared command's is, with the lines
 | `zae catalog export options` | the fields “file”, “Big Buck Bunny (2008).mkv” · “from its package”, its size, “about 3.4 GB”, or the refusal's sentence · “from its original”, the same · “holds”, “1920 × 1080 HEVC · 2 audio tracks · 3 subtitles · 8 chapters · the cover” · “lacks”, “surround, lossless audio”, or “—” where the library keeps no record of the title · for a season or a series “Pioneer One.zip” · “from their packages: 6 episodes, about 21.4 GB” · “from their originals: 4 episodes, about 30.2 GB” · then the columns “EPISODE”, “TITLE”, “IN THE ARCHIVE”, “PACKAGE”, “ORIGINAL”, a source its size, or “no” and the refusal's sentence |
 | `zae catalog export` | the lines of a file a declared command writes: while it writes, on a terminal, “written 3.1 GB” · “wrote ./Big Buck Bunny (2008).mkv, 3.4 GB” · “wrote ./Pioneer One.zip, 21.4 GB” · “zae: ./Big Buck Bunny (2008).mkv is there already; --force writes over it” · “zae: the download broke off after 1.2 GB; nothing was kept. Run the command again.” · in the archive, `not exported.txt`: a line for each episode left out, “S01E03 Alone in the Night: This title has no package yet. Take its original instead.” |
 | `zae catalog storages` | the columns “NAME”, “NEW TITLES”, “STATE”, “SIZE”, “FREE”, “PROMISED”, “LEAVES FREE”, “WHEN FULL”, once L.C26 is built “ORIGINALS”, once L.C31 is built “FINISHED TITLES”, “TO GO” and “NOT MOVED”, “TITLES” · “yes” · “no” · “connected” · “nearly full” · “full” · “away” · “wait” or a storage's name · “kept” · “as set” · “stay” or a storage's name |
-| `zae catalog storages moves` | once L.C27 is built: the columns “TITLE”, “ID”, “FROM”, “TO”, “STATE”, “WAITS FOR”, “SIZE”, “DONE” · “waiting” · “copying” · “checking” · “moved” · “stays” · “work” · “original” · “room” · “storage” · “large: not mounted” · “hours” · “turn” · “damaged” · “file gone” · “40 %” |
-| `zae catalog storages move`, `end-move` | the plan's fields “title”, “size”, “from”, “to”, and of a series “episodes” · then “Move added” · “Move ended” · “nothing to change” |
+| `zae catalog storages moves` | “moves” with how many match · the columns “TITLE”, “ID”, “FROM”, “TO”, “STATE”, “WAITS FOR”, “SIZE”, “DONE”, “FILE” · “waiting” · “copying” · “checking” · “moved” · “stays” · “work” · “original” · “room” · “storage” · “large: not mounted” · “hours” · “turn” · “another try” · “damaged” · “file gone” · “not a file” · “failed” · “40 %” |
+| `zae catalog storages move`, `end-move` | the plan's fields “title”, “size”, “from”, “to”, and of a series “episodes” · then “Move added” · “Move ended” · “nothing to change” · with `--wait` the moves in the columns above, and where none goes on “state” with “ended” or “removed” |
 | `zae catalog storages add`, `set`, `remove` | the plan's fields as those columns, in lowercase · then “Storage added” · “Storage saved” · “Storage removed” · “nothing to change” |
 | every command | the catalog's sentence where it refuses, as every declared command prints a service's refusal · where the instance doesn't declare the command, `zae`'s line for a command not offered |
