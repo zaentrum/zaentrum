@@ -1,6 +1,6 @@
 # Privacy policy for the chino apps
 
-This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 28 December 2026.
+This page covers the chino apps: the phone app for Android and iPhone, the Android TV app, the Samsung TV app, and chino on the web. Last changed: 30 December 2026.
 
 ## Who holds your data
 
@@ -18,6 +18,7 @@ Chino is an app for a media server that you, or someone else, runs. You type the
 - Android TV: a cache of short previews and of subtitles.
 - Web: your settings, the series you were watching, and a cache of pictures, in the browser.
 - Phone (Android), Android TV and Samsung TV: a crash record, until it is sent with the next start.
+- An id the app makes for itself when you first play something. It tells your server which of your devices plays, and is sent nowhere else.
 - The Android apps turn device backup off.
 
 ## What the app sends, and to whom
@@ -25,6 +26,7 @@ Chino is an app for a media server that you, or someone else, runs. You type the
 | To | What | Which apps |
 |---|---|---|
 | Your server | Sign-in checks, what you browse and search for, your watch progress, watched marks, likes, lists, settings, and the request to delete your account | all |
+| Your server's list of what plays | For each title you play and each visit to Zap: the title, this device's name and kind, the app and its id from the list above, the quality, the position, and when it began and ended. The server keeps it while the title plays and for 24 hours after. Its administrators can read it | all, in versions released after 29 December 2026; downloads are not in it |
 | The sign-in service your server names | Sign-in and renewal of your sign-in | all |
 | Your server's event log | Events about what you do: screens opened, playback start, stop and errors, Zap use. Each carries your account's id. The phone and Android TV apps add the device's model, maker, system version and app version | phone, Android TV, web (playback events only); the Samsung TV app sends none |
 
@@ -54,7 +56,7 @@ The apps do not ask your age and have no content of their own. What an account c
 
 ## Delete your data
 
-- **Delete account.** Every app has Delete Account, in its settings or on the page of your account. It asks your server to delete the account and what the server keeps of it: progress, lists, likes, history and sign-in. When the server confirms, the app removes the account from the device. The server can refuse, for example for its last administrator, or can offer no deletion. Then ask its operator.
+- **Delete account.** Every app has Delete Account, in its settings or on the page of your account. It asks your server to delete the account and what the server keeps of it: progress, lists, likes, history, its list of what plays and sign-in. When the server confirms, the app removes the account from the device. The server can refuse, for example for its last administrator, or can offer no deletion. Then ask its operator.
 - **Sign out or remove the account.** This removes the sign-in from this device. On the phone it also deletes that account's downloads. It does not delete anything on the server.
 - **Clear the app's data** in your device's settings, or uninstall the app, to remove everything the app keeps on the device. On the web, clear the site's data in the browser.
 - Everything on the server is the operator's to delete.
