@@ -3501,7 +3501,18 @@ Figure 5: loading; an automation that has not run; couldn't load.
 
 `/portal/automations/<name>/edit`, figure 6. It shows the draft, in one of three
 views: **drawing**, **list**, **code**. What is selected stays selected from view
-to view.
+to view. An automation that isn't the installation's own is read alone, in the
+same views: no palette, no undo, no publishing, and nothing saved.
+
+The editor is built, in no release yet. Not built of it (R.C46): **page**
+beside a command with pages; the paths the last run names among the values from
+before, where those of the declarations are listed; **next run** in a
+schedule's form. A kind the platform doesn't run yet is not on the palette and
+has no form: it is read, with its **id**, **title**, **exits** and **remark**,
+and the rest as the code has it. Its form comes with the change that brings the
+kind: `measured` (R.C42), `point` and `answer` (R.C34), `script` (R.C35),
+`model` (R.C36), `each`, `parallel` and `flow` (R.C48), `ask` and `fact`
+(R.C49), `failed` (R.C50). **test** comes with R.C51.
 
 ![Figure 6: the editor with the free-space floor drawn, on a computer at 1280 × 860](./img/flow-editor-computer.png)
 
@@ -3511,8 +3522,8 @@ Figure 6: a copy of the free-space floor in the editor, drawn.
    `problems` with their number, which opens the list of them.
 2. The three views, and **both**: code beside the drawing.
 3. **undo**, **redo**, **test** and **publish**.
-4. **steps**, the palette: a search, then the flow's own kinds, then what each
-   service and addon declares. One is dragged onto the drawing, or added after
+4. **steps**, the palette: a search, the starts, then the flow's own kinds,
+   then what each service and addon declares. One is dragged onto the drawing, or added after
    the selected step by a press or Enter.
 5. A start.
 6. A step: its kind, its title or else its id, what it calls or asks, a mark for
@@ -3534,6 +3545,13 @@ command an automation may not call is not on it, and neither is a kind of start
 or step the platform doesn't run yet: **test** and these kinds appear with the
 change that brings them. Code that names one is read, and has the problem `not
 available yet`.
+
+Built: the starts by hand and by a schedule; the flow's kinds choice, wait,
+notice and end; a step for each command open to automations. A wait for a fact
+is not available yet. Not built (R.C47): what the facts, the decision points,
+the automations that start by `flow` and the model adapters add, as
+`GET /api/portal/automation-steps` answers none of the four; `facts[]` in the
+descriptor.
 
 **A step's form** opens beside the drawing when it is selected, figure 7.
 
@@ -3657,7 +3675,7 @@ the form. In the drawing Tab goes from step to step in the order of the flow,
 the arrows move the selected one, Enter opens its form, Delete takes it out, and
 **A** adds a step after it: the palette's search takes the name, Enter adds it.
 Its exits are set in the form. Ctrl or ⌘ with Z undoes. The list has the same
-keys and is what a screen reader reads best: each step with its number, its
+keys, but for the arrows, and is what a screen reader reads best: each step with its number, its
 kind, its title and where each exit and each case leads, by number and title, or
 `—` where it leads nowhere. A step that several branches lead to is numbered
 after the last of them.
@@ -3743,6 +3761,12 @@ drawing the steps are marked `new`, `changed` and `gone`.
   installation's own or as a new one; it is checked as a draft is, and approved
   as it is published.
 
+Built, in no release yet. The two stand side by side where the window has room,
+else in one column, and below 768 pixels as code alone. There **take as draft**
+and **import** into a draft are not offered, as the editor doesn't open.
+**compare** also stands at a changed script in the question of **publish** and
+**approve**, and in the banner **changed by**.
+
 ### Copying one
 
 **copy** makes an automation of the installation's own: the definition and the
@@ -3771,7 +3795,8 @@ moment one of the two is on, and never both. Without it both are.
 - No update of the platform or an addon changes a copy. Where the original has a
   new version, the copy's page says so, and **compare** shows the two versions
   of the original side by side; the platform's release notes name what changed
-  in its own.
+  in its own. Built of it: the copy's page shows **original now**; comparing
+  the original's two versions is not.
 - **remove** deletes an automation of the installation's own with its versions,
   its draft and its parameters; its runs stay until their time is over. A
   decision point it was handed takes its default from then on.
@@ -3780,6 +3805,13 @@ moment one of the two is on, and never both. Without it both are.
 
 `/portal/automations/<name>/runs/<id>`, figure 12. It draws the run on the flow
 of the version it had.
+
+Built, in no release yet: the two views and **stop**; the drawing with each
+step's state, the connections taken and the step that failed, read again every
+5 seconds while the run goes on. Below 768 pixels there is no drawing. Not built
+(R.C52): there the list of the flow with the same marks, where the steps alone
+are shown; an `each`'s items, as no run has a frame before R.C48. **try**,
+**yes** and **no**, and **run again** come with R.C35, R.C49 and R.C50.
 
 ![Figure 12: a run that failed, drawn on the flow, on a computer at 1280 × 960](./img/flow-run-computer.png)
 
@@ -4078,15 +4110,15 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 21, after the commands its flow calls, `portal storage` (R.C18) and those of R.C40: the start `measured`; `floor.state` with `not-measured`; the automation `zaentrum.free-space-floor` ships with the platform, ends as failed and answers nothing where the disk was not measured for more than 3 hours, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | approved |
 | R.C43 | The documentation of automations | Docs | nothing describes an automation to an admin | pages in `docs/`: what an automation is, drawing one from nothing, the code, publishing, pausing and copying one, testing it, reading a run and running it again, writing a script step, what a model step sends and where, connecting an adapter, the floor, handing a decision point over and back, and beside the backups what a restore of the database's files as they were needs first: automations switched off | approved |
 | R.C44 | A viewer's bug report is a fact | Server | chino-api files a viewer's report itself, in one of two issue trackers compiled into it | waits for zaentrum/chino-api#34, whose own chapter says what a report holds and how admins see it: chino-api keeps the report and publishes it as a fact, of the kind `person`; where it is filed is an automation's or an addon's choice, and the two trackers go (ADR-0027, point 2) | proposed |
-| R.C45 | The flow as code | Server, Portal | a flow has no form as text | section Automations, The flow as code: a reader and a writer in portal-api and one in the portal's code, the platform's own, which read, write and refuse the same texts, each refusal with its line and its code, and find the same problems in the same order, each field held to the table Every field and each value to Where a value comes from; zaentrum/schemas holds these texts, that table as data and the definition's JSON Schema, with a check that a change to the form only adds; every text that is written is YAML to a YAML reader, and a test in each language holds it; remarks and `layout` as the section has them; no other library reads the code (ADR-0031, point 4) | approved |
-| R.C46 | The editor | Portal | no page shows or changes a flow | section Automations, The editor and Publishing, figures 6 to 11: the drawing, the list and the code of one draft; the palette without the kinds that can't be published yet, the forms with every field of a kind, a schedule chosen by day, week or month, the exits as fields; **test** once R.C51 brings it; undo and redo; faults, problems and hints; the draft that saves itself and the refusal of a second admin's; the question of **publish**; all of it from the keyboard and read by a screen reader; on a phone the list, to read. The drawing's canvas is a generic part of the design system, with a graph library under an open-source licence inside and an entry of its own in the package; the steps' cards, the forms, the palette and the code view are the portal's, and load with this page alone. The frames come with R.C48 (ADR-0031, points 5, 8 and 9) | approved |
-| R.C47 | The palette is made from the declarations | Server, Docs | a descriptor says what a person may call and nothing an editor could show as a step; no service says which facts it publishes | section Automations, The editor and Automations from a terminal: `GET /api/portal/automation-steps` answers every start, step and value the installation offers, from the commands that say `automation` `true` with their inputs, the points, the automations with a start `flow`, the connected adapters, and `facts[]`, new in the descriptor; nothing of it is a list kept by hand, and a test holds that a command added to a descriptor is a step without a change to portal-api; a command that goes is a problem in each draft and version that names it; the extending documentation describes the fields for an addon's author (ADR-0031, point 7) | approved |
+| R.C45 | The flow as code | Server, Portal | a flow has no form as text | section Automations, The flow as code: a reader and a writer in portal-api and one in the portal's code, the platform's own, which read, write and refuse the same texts, each refusal with its line and its code, and find the same problems in the same order, each field held to the table Every field and each value to Where a value comes from; zaentrum/schemas holds these texts, that table as data and the definition's JSON Schema, with a check that a change to the form only adds; every text that is written is YAML to a YAML reader, and a test in each language holds it; remarks and `layout` as the section has them; no other library reads the code (ADR-0031, point 4) | built |
+| R.C46 | The editor | Portal | built in part: the editor with its drawing, list and code, the forms of the kinds the platform runs, undo and redo, the draft and **publish**; not built: **page** beside a command with pages, the paths of the last run among the values from before, **next run** of a schedule | section Automations, The editor and Publishing, figures 6 to 11: the drawing, the list and the code of one draft; the palette without the kinds that can't be published yet, the forms with every field of a kind, a schedule chosen by day, week or month, the exits as fields; **test** once R.C51 brings it; undo and redo; faults, problems and hints; the draft that saves itself and the refusal of a second admin's; the question of **publish**; all of it from the keyboard and read by a screen reader; on a phone the list, to read. The drawing's canvas is a generic part of the design system, with a graph library under an open-source licence inside and an entry of its own in the package; the steps' cards, the forms, the palette and the code view are the portal's, and load with this page alone. The frames come with R.C48 (ADR-0031, points 5, 8 and 9) | approved |
+| R.C47 | The palette is made from the declarations | Server, Docs | built in part: the palette answers the kinds of start and step that run and each open command with its inputs, a command added to a descriptor is a step, and the five fields of a command are described; not built: the points, the automations that start by `flow`, the adapters and `facts[]` | section Automations, The editor and Automations from a terminal: `GET /api/portal/automation-steps` answers every start, step and value the installation offers, from the commands that say `automation` `true` with their inputs, the points, the automations with a start `flow`, the connected adapters, and `facts[]`, new in the descriptor; nothing of it is a list kept by hand, and a test holds that a command added to a descriptor is a step without a change to portal-api; a command that goes is a problem in each draft and version that names it; the extending documentation describes the fields for an addon's author (ADR-0031, point 7) | approved |
 | R.C48 | Frames and flows in flows | Server, Portal | the runner of R.C33 does one step after another | section Automations, The flow: the kinds `each` and `parallel` as frames, in the runner, in the editor and in the list, with `at-once`, `most`, `on-failure`, which stops where it says nothing, `gives`, `results` and the branches, an `end` inside that ends the item or the branch; the kind `flow` and the start `flow`, the inner run a run of its own with its own approval, named in the log of the outer one and stopped with it, five deep at most and never itself; tests that a frame ends when all in it has ended, that a stop, a pause and a restart inside one lose and repeat nothing (ADR-0031, points 3 and 6) | approved |
 | R.C49 | Facts and people's answers in a flow | Server, Portal | the runner of R.C33 starts by hand and by a schedule and waits for a time alone | after the pipeline's facts, S.C2 and S.C3: section Automations, What starts a run, The flow and The runner: the start `fact` and the wait for one, with a consumer group of the runner's own, a fact read twice starting one run and one that came just before the wait not missed; the kind `ask`, with the question in the admins' bell and **yes** and **no** on the run's page, on a phone too; tests hold each (ADR-0031, point 6) | approved |
 | R.C50 | A run that failed | Server, Portal | a failed run could only be started anew | section Automations, Running it again from a step, and the start `failed`: a new run that keeps the answers of the steps before, with the version it had, where that is still approved, or the one that runs now, for 7 days, a call without an answer made again with its key up to 6 days after it was sent, its pass naming the old run and beside it the new one; another automation started by a failure, and none by such a run's own; tests hold each (ADR-0031, point 6) | approved |
 | R.C51 | A flow is tested without changing anything | Server, Portal | nothing could be tried before it runs | section Automations, Testing a flow: **test** in the editor, with a past run's input or a typed one, reads called, plans asked for, nothing changed, nobody told, no model asked and no other automation started; a pass that says `test`, signed for the draft's own text on an admin's word, for plans and reads alone, which each service refuses for whatever changes something by its own judgement, and its tests hold it (ADR-0031, point 6) | approved |
-| R.C52 | A run drawn on the flow | Portal, Server | a run is a table of its steps | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
-| R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | approved |
+| R.C52 | A run drawn on the flow | Portal, Server | built in part: the run on its flow with each step's state, the connections taken and the step that failed; not built: on a phone the list with the same marks, a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
+| R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | built |
 
 ## States
 
@@ -4591,7 +4623,7 @@ are written as they come there.
 | `automations.none`, `.no-runs` | no automations · no runs yet |
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
-| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `inputs`: inputs · `plan`: plan · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `action`: action · `service`: service · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `inputs`: inputs · `plan`: plan · `none`: none · `inside`: on the installation · `outside`: outside |
 | `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
 | `automations.approve.person` | data about a person: send |
 | `automations.approve.outdated` | question: outdated |
@@ -4604,7 +4636,7 @@ are written as they come there.
 | `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `start`: start · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `run`: run · `began`: began · `left`: left · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved · `changed`: draft: changed · `close`: close |
 | `automations.edit.fault` | fault |
 | `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed · `too-large`: flow: too large |
-| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
+| `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause · `no-answer`: no answer |
 | `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
 | `automations.edit.field.*` | `id`: id · `title`: title · `remark`: remark · `command`: command · `service`: service · `changes`: changes · `inputs`: inputs · `until-done`: until done · `value`: value · `cases`: cases · `name`: name · `in`: list · `at-once`: at once · `most`: most · `on-failure`: after a failure · `stop`: stop · `go-on`: go on · `gives`: keeps · `waits`: until · `for`: after · `until`: time of day · `fact`: fact · `where`: where · `show`: shows · `calls`: commands · `code`: code · `question`: question · `answer`: answer · `adapter`: adapter · `outcome`: outcome · `reason`: reason · `progress`: progress · `done`: done · `of`: of · `retry`: try again · `times`: times · `wait`: first pause · `longest`: longest pause · `limit`: limit · `first`: first step · `branches`: branches · `flow`: automation · `point`: decision point · `automations`: automations · `takes`: takes · `page`: page · `paged`: {n} of {total} · `campaign`: campaign · `fills`: fills the library · `runs`: runs at once · `parameters`: parameters · `titles`: titles · `labels`: labels |
 | `automations.edit.case.*` | `is`: is · `not`: is not · `least`: at least · `most`: at most · `set`: is there · `unset`: is missing |
@@ -4615,7 +4647,7 @@ are written as they come there.
 | `automations.told.*` | `more`: further notices · `from`: automation |
 | `automations.flow.kind.*` | `action`: action · `choose`: choice · `each`: for each · `parallel`: side by side · `wait`: wait · `ask`: question · `tell`: notice · `script`: script · `flow`: automation · `model`: model · `answer`: answer · `end`: end |
 | `automations.flow.exit.*` | `next`: next · `failed`: failed · `late`: late · `yes`: yes · `no`: no · `otherwise`: otherwise |
-| `automations.versions.*` | `take`: take as draft · `without`: places: left out |
+| `automations.versions.*` | `take`: take as draft · `without`: places: left out · `same`: same |
 | `automations.remove.*` | `title`: remove {title} · `text`: deleted: versions, draft, parameters |
 | `automations.kind.*` | `title`: title facts · `file`: file facts · `log`: step log · `person`: data about a person |
 | `automations.run.*` | `run`: run · `started`: started · `ended`: ended · `started-by`: started by · `took`: took · `progress`: progress · `progress-value`: {n} of {total} · `reason`: reason · `waits-for`: waits for · `until`: until · `fact`: a fact · `clock`: the time · `action`: the end of an action · `person`: an answer · `flow`: an automation · `place`: a place · `steps`: steps · `time`: time · `step`: step · `kind`: kind · `answer`: answer · `given`: given · `question`: question · `adapter`: adapter · `model`: model · `tries`: tries · `until-done`: until done · `details`: details |

@@ -34,7 +34,7 @@ chino-api,katalog-api,calls,,wire:zaentrum-operator:chino-api KATALOG_BASE_URL;e
 chino-api,katalog-manager,calls,"admin actions, pictures",wire:zaentrum-operator:chino-api KATALOG_MANAGER_URL;wire:zaentrum-operator:chino-api ARTWORK_BASE_URL;env:chino-api:KATALOG_MANAGER_URL;env:chino-api:ARTWORK_BASE_URL;env:chino-api:ANALYZER_BASE_URL,ANALYZER_BASE_URL is an older name of KATALOG_MANAGER_URL
 chino-api,chino-stream,calls,,wire:zaentrum-operator:chino-api STREAM_BASE_URL;env:chino-api:STREAM_BASE_URL,
 chino-api,portal-api,calls,"slots, notices, account deletion",wire:zaentrum-operator:chino-api PORTAL_BASE_URL;env:chino-api:PORTAL_BASE_URL,"Notices: the apps' /api/v1/notices, forwarded with the viewer's bearer to /api/portal/me/notices"
-chino-api,postgres,writes,chino,wire:zaentrum-operator:chino-api PG_URL;env:chino-api:PG_URL,"Watch state, lists, settings"
+chino-api,postgres,writes,chino,wire:zaentrum-operator:chino-api PG_URL;env:chino-api:PG_URL;env:chino-api:PG_LISTEN_URL,"Watch state, lists, settings"
 chino-api,kafka,consumes,catalog.item.*;catalog.extra.packaged,wire:zaentrum-operator:chino-api KAFKA_BROKERS;env:chino-api:KAFKA_BROKERS,The apps' live refresh
 chino-api,keycloak,signs in,,wire:zaentrum-operator:chino-api OIDC_ISSUER;env:chino-api:OIDC_ISSUER,
 chino-api,issue-tracker,calls,bug reports,wire:zaentrum-operator:chino-api OPENPROJECT_URL;env:chino-api:OPENPROJECT_URL,When the secret zaentrum-feedback names one

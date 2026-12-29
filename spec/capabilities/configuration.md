@@ -27,7 +27,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
 | resource | 77 | 64 | 12 | 0 | 1 | 21 |
-| env | 75 | 68 | 0 | 2 | 5 | 17 |
+| env | 76 | 69 | 0 | 2 | 5 | 18 |
 | catalog | 53 | 0 | 52 | 0 | 1 | 4 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 11 | 0 | 0 | 11 | 0 | 0 |
@@ -636,6 +636,7 @@ apps fix the same thing, the default names each app's value.
 | Where the services find the library, the packages and their caches `media-paths` | code | `MEDIA_ROOT`, `HLS_CACHE_DIR`, `NFS_ROOT`, `SCANNER_NFS_ROOT` and 11 more |
 | Where each service has each volume a file's name can name `volume-mounts` | env | `MEDIA_VOLUMES`, `MEDIA_VOLUMES`, `MEDIA_VOLUMES`, `MEDIA_VOLUMES` and 2 more |
 | The database host, names, TLS mode and credentials each service connects with `database-connection` | resource | `Zaentrum.spec.databases.chino`, `Zaentrum.spec.databases.katalog`, `Zaentrum.spec.databases.keycloak`, `Zaentrum.spec.databases.portal` and 18 more |
+| The database address chino-api listens on for what a person's devices tell each other `devices-listen-database` | env | `PG_LISTEN_URL` |
 | The brokers every service connects to `kafka-brokers` | resource | `Zaentrum.spec.eventStreaming.bootstrap`, `KAFKA_BROKERS`, `KAFKA_BROKERS`, `KAFKA_BROKERS` and 4 more |
 | The client certificate the services reach an external broker with `kafka-tls` | resource | `Zaentrum.spec.eventStreaming.certSecret`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR` and 7 more |
 | The topic prefix, and the topics and step the pipeline hands titles on with `event-topics` | resource | `Zaentrum.spec.eventStreaming.topicPrefix`, `KAFKA_TOPIC_PREFIX`, `KAFKA_TOPIC_PREFIX`, `KAFKA_TOPIC_PREFIX` and 9 more |

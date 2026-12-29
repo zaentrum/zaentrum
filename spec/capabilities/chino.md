@@ -552,8 +552,8 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 - Say when the TV can't play a title, after one more try where that can help: the Android app only; a warning in the bar's place, with details; casting stops, the title stays paused on the phone
 - Stop casting when the account signs out or changes, keeping its place: the Android app only; the questions before signing out say casting stops; a switch says so after, in a toast
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
-- See on each of one's devices what plays on the others: approved, not built; the server knows what plays, and tells an admin alone
-- Control what plays on another of one's devices: approved, not built; a cast is controlled from the phone that sent it
+- See on each of one's devices what plays on the others: built on the server (14.C11), in no release yet; no app shows it
+- Control what plays on another of one's devices: the server carries an ask (14.C12), in no release yet; no app sends one; a cast is controlled from the phone that sent it
 - Move what plays to another of one's devices, or start a title there: approved, not built; both devices have chino open
 - Leave a device out of what one's other devices show: approved, not built; a switch in the device's settings
 
@@ -565,8 +565,8 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | `report-cast-failure` | 14.C3 | build | — | — |
 | `stop-cast-on-account-change` | 13.C5, 16.C14 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
 | `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | `chino-api POST /api/v1/me/items/{id}/cast-pass`, `chino-api DELETE /api/v1/me/cast-sessions`, `chino-api DELETE /cast/session` and 22 more | — |
-| `see-playing-devices` | 14.C11, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C22, 14.C23, 14.C28 | build | — | — |
-| `control-own-devices` | 14.C12, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C20, 14.C21, 14.C22, 14.C23, 14.C29 | build | — | — |
+| `see-playing-devices` | 14.C11, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C22, 14.C23, 14.C28 | build | `chino-api POST /api/v1/me/devices/connect` | `devices-listen-database` |
+| `control-own-devices` | 14.C12, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C20, 14.C21, 14.C22, 14.C23, 14.C29 | build | `chino-api POST /api/v1/me/devices/{ref}/ask`, `chino-api POST /api/v1/me/devices/asks/{askId}` | — |
 | `move-between-devices` | 14.C13, 14.C24, 14.C25, 14.C26, 14.C27 | build | — | — |
 | `leave-device-out` | 14.C14, 14.C15, 14.C16, 14.C17 | build | — | — |
 

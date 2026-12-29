@@ -45,7 +45,8 @@ A command says `automation` and stays closed all the same where:
 - its call sends back a value of its plan's answer that `secrets` names;
 - one of the five fields is not what the table says.
 
-The editor's list of steps names each such command with why.
+Such a command is not on the editor's palette; a step that names it has the
+problem `automations: not open`, or `not a read`.
 
 An admin approves an automation with what its commands declared. An addon's
 command is not called, and the automation waits for approval again, where

@@ -255,7 +255,7 @@ flowchart LR
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 19 | 0 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 17 | 2 | 0 |
 | 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -278,8 +278,8 @@ flowchart LR
 | 55 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
 | 56 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 57 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 6 | 1 | 0 |
-| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 3 | 2 | 0 |
+| 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
+| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 2 | 3 | 0 |
 | 60 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
 | 61 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 62 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
@@ -1016,12 +1016,12 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 
 ## A person's own devices
 
-What plays on one of a person's devices shows on all of them, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. The server's 14.C11 and 14.C12 first. After: [People and what they may do](#people-and-what-they-may-do).
+What plays on one of a person's devices shows on all of them, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. The server's 14.C11 and 14.C12 come first and are built, in no release yet. After: [People and what they may do](#people-and-what-they-may-do).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [14.C11](../chino/casting.md#148-changes) | A person's devices, and what each plays | Server | approved |
-| [14.C12](../chino/casting.md#148-changes) | Asking another device | Server | approved |
+| [14.C11](../chino/casting.md#148-changes) | A person's devices, and what each plays | Server | built |
+| [14.C12](../chino/casting.md#148-changes) | Asking another device | Server | built |
 | [14.C13](../chino/casting.md#148-changes) | Moving a stream | Server | approved |
 | [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | approved |
 | [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | approved |
@@ -1092,7 +1092,7 @@ A second storage takes the new titles, the old ones stay and play, room is count
 
 ## Files named by storage and path
 
-Proposed, before a second storage is added to an installation: services name a file by its storage and a path, each opens it by its own mounts, and a test mounts two storages at different places in each (ADR-0032). L.C37 first, L.C42 last. After: [New titles on another storage](#new-titles-on-another-storage).
+Built, before a second storage is added to an installation: services name a file by its storage and a path, each opens it by its own mounts, and a test mounts two storages at different places in each (ADR-0032). L.C37 first, L.C42 last. After: [New titles on another storage](#new-titles-on-another-storage).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1105,7 +1105,7 @@ Proposed, before a second storage is added to an installation: services name a f
 
 ## Full paths between services end
 
-Proposed, and later, nothing waits for it: the platform's services get names alone, and the catalog's own mount places can change (ADR-0032). After: [Files named by storage and path](#files-named-by-storage-and-path).
+Approved, and later, nothing waits for it: the platform's services get names alone, and the catalog's own mount places can change (ADR-0032). After: [Files named by storage and path](#files-named-by-storage-and-path).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1290,12 +1290,12 @@ An automation in the database with its draft, its versions and its code, the ste
 | [R.C32](../portal/operations.md#changes) | An automation acts as itself, on an admin's approval | Server, Docs | approved |
 | [R.C33](../portal/operations.md#changes) | The runner and its log | Server | built |
 | [R.C41](../portal/operations.md#changes) | The switch and the floor in the platform's resource | Operator | approved |
-| [R.C45](../portal/operations.md#changes) | The flow as code | Server, Portal | approved |
+| [R.C45](../portal/operations.md#changes) | The flow as code | Server, Portal | built |
 | [R.C47](../portal/operations.md#changes) | The palette is made from the declarations | Server, Docs | approved |
 
 ## Automations drawn and as code, in the portal
 
-The list, an automation's page, the editor with its drawing, its list and its code, publishing, comparing, a run drawn on the flow, and the alert when one stops (ADR-0027, ADR-0031). With it an admin makes an automation from nothing and watches it run. After: [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The design system's missing parts](#the-design-systems-missing-parts).
+The list, an automation's page, the editor with its drawing, its list and its code, publishing, comparing, a run drawn on the flow, and the alert when one stops (ADR-0027, ADR-0031). R.C53 is built, R.C46 and R.C52 in part, in no release yet. After: [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The design system's missing parts](#the-design-systems-missing-parts).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1303,7 +1303,7 @@ The list, an automation's page, the editor with its drawing, its list and its co
 | [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | built |
 | [R.C46](../portal/operations.md#changes) | The editor | Portal | approved |
 | [R.C52](../portal/operations.md#changes) | A run drawn on the flow | Portal, Server | approved |
-| [R.C53](../portal/operations.md#changes) | Versions compared, exported and brought back | Portal, Server | approved |
+| [R.C53](../portal/operations.md#changes) | Versions compared, exported and brought back | Portal, Server | built |
 
 ## Automations: the whole engine
 

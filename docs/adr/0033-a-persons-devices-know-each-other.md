@@ -1,6 +1,6 @@
 # ADR-0033: What plays on one of a person's devices shows on all of them, and the server carries it between those on which chino is open
 
-**Status:** Accepted · 2026-12-29, by the owner, with the recommendations: only the devices of one's own account, several may play at once, and the bar stays with the title watched last where nothing plays · builds on the play sessions of [ADR-0018](./0018-people-rights-and-safety.md) and leaves [ADR-0022](./0022-casting-starts-the-tv-app.md) as it is · nothing built: changes 14.C11 to 14.C29 of [chapter 14](../../spec/chino/casting.md#148-changes).
+**Status:** Accepted · 2026-12-29, by the owner, with the recommendations: only the devices of one's own account, several may play at once, and the bar stays with the title watched last where nothing plays · builds on the play sessions of [ADR-0018](./0018-people-rights-and-safety.md) and leaves [ADR-0022](./0022-casting-starts-the-tv-app.md) as it is · of changes 14.C11 to 14.C29 of [chapter 14](../../spec/chino/casting.md#148-changes), the server's 14.C11 and 14.C12 are built, in no release yet; the others aren't.
 
 ## Context
 

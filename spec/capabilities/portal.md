@@ -275,14 +275,14 @@ What happens between the platform's steps, where an admin can change it: drawing
 
 | Capability | Who | Portal | CLI | Spec |
 |---|---|---|---|---|
-| Keep automations, each with a draft and numbered versions | admin | partial | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface) |
-| Approve what an automation may do, withdraw it, pause it and resume it | admin | partial | no | [Approving one](../portal/operations.md#approving-one) |
-| Run an approved automation by hand or on a schedule, and read each run | admin | partial | no | [The runner](../portal/operations.md#the-runner), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
+| Keep automations, each with a draft and numbered versions | admin | built | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface), [The editor](../portal/operations.md#the-editor), [Versions and comparing](../portal/operations.md#versions-and-comparing) |
+| Approve what an automation may do, withdraw it, pause it and resume it | admin | built | no | [Approving one](../portal/operations.md#approving-one) |
+| Run an approved automation by hand or on a schedule, and read each run | admin | built | no | [The runner](../portal/operations.md#the-runner), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
 | Read what an automation told the admins | admin | built | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page), [Automations from a terminal](../portal/operations.md#automations-from-a-terminal) |
 
-- Keep automations, each with a draft and numbered versions: the pages list, show, copy, remove and set them; the editor draws a draft and lists it, its code and publishing go through the API
-- Approve what an automation may do, withdraw it, pause it and resume it: the pages approve, withdraw and pause, and resume, the backups page after a restore; publishing goes through the API
-- Run an approved automation by hand or on a schedule, and read each run: the pages set the switch and start, list, show and stop runs; a run is not drawn on its flow yet
+- Keep automations, each with a draft and numbered versions: the pages list, draft, compare, publish, export, import, copy and remove them; the editor doesn't open on a phone
+- Approve what an automation may do, withdraw it, pause it and resume it: the pages publish, approve, withdraw and pause, and resume, the backups page after a restore
+- Run an approved automation by hand or on a schedule, and read each run: the pages set the switch, start, list, show and stop runs, and draw a run on its flow, but not on a phone
 - Read what an automation told the admins: for 90 days, in the portal's bell under notices
 
 | Key | Changes | Next | Served by | Settings |
