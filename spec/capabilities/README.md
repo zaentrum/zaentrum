@@ -150,26 +150,26 @@ capability, the face that has it and the face that lacks it.
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 14 |
-| [the portal](./portal.md) | 73 | 54 | 9 | 10 | 52 | 15 |
+| [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 14 |
 | [the catalog and the pipeline](./catalog.md) | 61 | 43 | 10 | 8 | 40 | 11 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 336 | 269 | 35 | 32 | 276 | 48 |
+| all | 337 | 270 | 35 | 32 | 277 | 47 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 95 | 19 | 30 | 191 | 1 |
-| Phone | 85 | 42 | 30 | 178 | 1 |
-| Android TV | 91 | 23 | 28 | 193 | 1 |
-| Samsung TV | 60 | 25 | 56 | 194 | 1 |
-| Portal | 53 | 18 | 30 | 235 | 0 |
-| Catalog console | 18 | 14 | 27 | 277 | 0 |
-| CLI | 57 | 12 | 46 | 221 | 0 |
-| Resource | 34 | 5 | 8 | 289 | 0 |
+| Web | 95 | 19 | 30 | 192 | 1 |
+| Phone | 85 | 42 | 30 | 179 | 1 |
+| Android TV | 91 | 23 | 28 | 194 | 1 |
+| Samsung TV | 60 | 25 | 56 | 195 | 1 |
+| Portal | 53 | 19 | 30 | 235 | 0 |
+| Catalog console | 18 | 14 | 27 | 278 | 0 |
+| CLI | 57 | 12 | 47 | 221 | 0 |
+| Resource | 34 | 5 | 8 | 290 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 602 | 563 | 39 | 27 | 396 | 175 | 0 |
+| 602 | 564 | 38 | 27 | 394 | 177 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 48 of the 336 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 47 of the 337 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -202,15 +202,15 @@ Nothing serves 48 of the 336 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 418 | a capability |  |
+| HTTP routes | 427 | a capability |  |
 | GraphQL operations | 115 | a capability |  |
-| screens | 112 | a capability |  |
+| screens | 114 | a capability |  |
 | tabs | 21 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
-| environment variables | 323 | a setting |  |
+| environment variables | 324 | a setting |  |
 | the catalog's settings | 52 | a setting |  |
-| constants in the code | 1778 | listed | 290 in a setting |
+| constants in the code | 1799 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

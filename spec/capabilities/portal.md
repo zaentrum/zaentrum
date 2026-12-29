@@ -228,7 +228,7 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 - Set up a fresh platform through a first-run checklist, and mark it done: metadata key, library and a scan, media pipeline, https for devices, people; shown to admins until marked done; settings reopens it
 - Sign in with the CLI by a code in any browser, see who one is, sign out: device grant with PKCE; a session per instance, renewed by itself; logout revokes it at the issuer; ZAE_TOKEN for scripts
 - Report each service's liveness, readiness and metrics, and the API's description: for probes and for what collects the metrics; portal-api's own /healthz and /actuator/health/* are not in the inventory
-- Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the five alerts and mails them to the admins; the portal's bell shows them
+- Tell the admins when a part fails, a volume fills or a certificate nears its end: portal-api raises the six alerts and mails them to the admins; the portal's bell shows them
 - See how much room the library, its packages and the databases take, and what is free: status.storage holds claim and database sizes, the catalog adds up what the library takes; the storage page and zae portal storage show both
 - Choose the first administrator's name and password in the browser: the first sign-in is admin, with a one-time password read from a secret of the cluster
 - Update the operator itself, and the one-container install, from the portal or the CLI: a cluster admin applies each release's manifest; the one-container install is replaced
@@ -255,14 +255,14 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
 | `sign-in-cli` | — | — | `login`, `logout`, `whoami` and 2 more | `cli-config-folder` |
 | `report-health` | — | — | `* GET /healthz`, `* GET /readyz`, `* GET /metrics` and 4 more | — |
-| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | — | `zaentrum-portal GET /api/portal/alerts` | — |
+| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22, R.C39 | — | `zaentrum-portal GET /api/portal/alerts` | — |
 | `see-storage-use` | R.C7, R.C18, R.C20, R.C21 | build | `zaentrum-portal GET /api/portal/storage` | — |
 | `create-first-admin` | I.C9, I.C12, I.C13, I.C14 | build, the rest ruled out | — | — |
 | `update-operator` | I.C15, I.C16, I.C17, I.C18, I.C19 | build, the rest ruled out | — | — |
 | `use-personal-token` | — | later | — | — |
 | `send-webhooks` | — | an addon's | — | — |
 | `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 9 more | — |
-| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 6 more | — |
+| `review-alerts` | R.C6, R.C8, R.C9, R.C25, R.C39 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 6 more | — |
 | `measure-volumes` | R.C7 | — | `zaentrum-portal POST /api/portal/storage/measure` | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |
@@ -275,15 +275,18 @@ What happens between the platform's steps, where an admin can change it: drawing
 |---|---|---|---|---|
 | Keep automations, each with a draft and numbered versions | admin | partial | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface) |
 | Approve what an automation may do, withdraw it, pause it and resume it | admin | partial | no | [Approving one](../portal/operations.md#approving-one) |
-| Run an approved automation by hand or on a schedule, and read each run | admin | no | no | [The runner](../portal/operations.md#the-runner), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
+| Run an approved automation by hand or on a schedule, and read each run | admin | partial | no | [The runner](../portal/operations.md#the-runner), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
+| Read what an automation told the admins | admin | no | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page) |
 
 - Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; the editor has a draft's list, without the forms and the drawing
-- Approve what an automation may do, withdraw it, pause it and resume it: approving, withdrawing and pausing on the pages, publishing through the API; no service takes a pass of it yet
-- Run an approved automation by hand or on a schedule, and read each run: a schedule starts an approved one where the switch is on; none by hand yet, and no page shows a run
+- Approve what an automation may do, withdraw it, pause it and resume it: the pages approve, withdraw and pause; publishing, and resuming what a restore paused, go through the API
+- Run an approved automation by hand or on a schedule, and read each run: the pages start, list, show and stop runs, not drawn on the flow yet; the switch is set in the resource or through the API
+- Read what an automation told the admins: portal-api keeps each for 90 days and answers them; the bell doesn't show them yet
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automation-steps`, `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations` and 10 more | — |
-| `approve-automation` | R.C32, R.C38, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 2 more | — |
-| `run-automation` | R.C33, R.C38, R.C40, R.C41, R.C52 | build | — | — |
+| `approve-automation` | R.C32, R.C38, R.C39, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 3 more | — |
+| `run-automation` | R.C33, R.C38, R.C40, R.C41, R.C52 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs`, `zaentrum-portal GET /automation-runs/{id:[a-z0-9-]+}` and 2 more | — |
+| `read-automation-notices` | R.C33, R.C38 | build | `zaentrum-portal GET /automation-notices`, `zaentrum-portal POST /automation-notices/read-all`, `zaentrum-portal POST /automation-notices/{id}/read` | — |
 <!-- end: areas -->
