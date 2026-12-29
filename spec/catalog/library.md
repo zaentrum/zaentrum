@@ -470,8 +470,8 @@ release yet:
   tables with their test (L.C42).
 - **Proposed and not built:** what is checked (L.C25), the field `originals`
   (L.C26), moving a title (L.C27), the format's tools and the documentation
-  (L.C29), giving up a storage that is lost (L.C30), the console's view
-  (K.C37).
+  (L.C29), giving up a storage that is lost (L.C30), an object storage for
+  finished titles (L.C34 to L.C36), the console's view (K.C37).
 - **Approved and not built:** the end of full paths between services (L.C43)
   and a change of the catalog's own mount places (L.C44). L.C37 to L.C42 come
   before a second storage is added to an installation.
@@ -910,6 +910,40 @@ Locks are used where the file system has them and not relied on. Links that give
 one file two names are not needed. A shared file system fits. A block volume,
 which one machine attaches at a time (`ReadWriteOnce`), does not, but on an
 installation of one machine.
+
+### An object storage for finished titles
+
+Proposed, with L.C34 to L.C36, and not to be built before an installation needs it
+([ADR-0030](../../docs/adr/0030-finished-titles-in-an-object-storage.md)). An
+object storage below a file system that offers what the section before asks for is a
+storage as any other, today.
+
+- **It is named in another storage's `finishedTo`,** the field zaentrum/zaentrum#939
+  brings, and takes finished titles alone. It has no arrivals folder and no work folder, and is never the first storage or the
+  one for new titles. A title without a package does not go there: it could not be
+  played.
+- **A title lies there whole, under the names it has on a volume,** below the prefix:
+  `movies/<aa>/<id>/…`. The mark is the object `.storage.json`.
+- **A move puts each object, reads it back and compares it.** `package.json` and then
+  `.complete` come last in each version. What a broken-off move left is found by its
+  row and by listing the title's names, uploads in parts that never ended too.
+- **No original is retired there.** One that is kept goes along and stays.
+- **chino-stream reads the segments and serves them** as it does today. The live worker
+  fetches the segments a job needs into its temporary folder. No player is given an
+  address of the storage.
+- **A title that is worked on again** is moved to the storage for new titles first, and
+  back when it is finished.
+- **Full** is what the storage itself says when it refuses a write, or what an admin
+  stated as its size, as such a storage does not say what is free.
+
+| It has to offer | For |
+|---|---|
+| put, get, get of a range, head, delete, list by prefix | everything |
+| uploads in parts, their list, and ending one | large files, broken-off moves |
+| what was put is read and listed by the next request | reading back, switching |
+
+Conditional puts, versions, computed checksums, rules for deletion and allowed
+origins are neither asked for nor used.
 
 ### Backup and restore of storages
 
@@ -1806,6 +1840,9 @@ other choice last.
 | L.C28 | Storages from the CLI | CLI, Server | none | section The CLI: katalog-manager declares `zae catalog storages`, `storages add`, `storages set` and `storages remove`, after L.C20 to L.C24 (ADR-0025) | built |
 | L.C29 | The format and the documentation with several storages | Docs, Server | the record's documentation and the tools that check and rebuild a library take one root, and an episode's folder for a part of its series' | `docs/library/record.md` and `docs/self-hosting.md` describe the mark, several roots, and a series' folder that holds episodes only; the tools of the schemas repository take several roots; `docs/operator.md` says what a claim has to offer, how a storage is replaced, and what to do while its server does not answer | proposed |
 | L.C30 | A storage that is lost for good | Server, Catalog console, CLI | a title on a storage that is away can't be removed, not from the catalog alone either; a storage is taken out only when no title lies on it | Recommended: section A storage that is lost: `giveUpStorage`, `zae catalog storages give-up <name>` and a button on the view storages while it is away; its titles stay in the catalog as titles whose file is gone, with what people watched, and a new file is theirs anew. The other choice is that they are removed from the catalog, and with them what people watched of them | proposed |
+| L.C34 | Finished titles kept in an object storage | Server, Operator | a storage is a mounted volume | Recommended: build nothing until an installation needs it; then section An object storage for finished titles, after the moves of zaentrum/zaentrum#939: `spec.storage.objectStorages`, with the keys in a Secret; its mark, tried when it is added; moves there and back, checks and removals. The other choice is to build it right after those moves (ADR-0030) | proposed |
+| L.C35 | Playback from an object storage | Server | chino-stream and the live worker read files of mounted roots alone | with L.C34, section An object storage for finished titles: chino-stream reads the segments and serves them; the live worker fetches those a job needs first; released together with L.C34 (ADR-0030) | proposed |
+| L.C36 | A title in an object storage worked on again | Server | none | with L.C34, or after it: an encode again, a new package, a better file and a further version bring the title to the storage for new titles first; captions and pictures are read from the objects (ADR-0030) | proposed |
 | L.C37 | One rule for a file's name | Server, Docs | a file is named between services by a full path in katalog-manager's container; the longest root that holds a path is worked out in each service by itself | section How a file is named: the form, the mount table `MEDIA_VOLUMES`, from a name to a path and back. zaentrum/schemas: `files/v1/names.json`, the examples, with `..`, a link that leads out, a volume that isn't mounted, a storage that is away, a file that is not there, other capitals, and a place that begins as another does. One small part in Go and one in Python, each held to every example. First of its package | built |
 | L.C38 | The catalog names files by volume and path | Server | the workers' routes answer full paths and take them in reports; katalog-api reads full paths from the database and has no volume mounted | Recommended: the same section, after L.C37: katalog-manager and katalog-api answer names to who sends `Zaentrum-File-Names: 1`, and full paths otherwise; every report and every field that takes a path takes either form; the table `com_nalet_katalog_volumes`. Tests: each route with and without the header; with one storage and no header every answer is as before, byte for byte; a start with another place in the table is refused while records lie under the old one, and puts the line right where none does. The other choice is names in the catalog's records too: 17 columns are rewritten, and every query that compares paths with them, those that guard a deletion among them (ADR-0032) | built |
 | L.C39 | The workers open files by their own mounts | Server | the analyzer, the transcoder and the packager use the path they are given, and look for the mark at the place katalog-manager named | the same section, after L.C37: each asks for names, turns them into paths by its own table, reads the mark at its own place, and reports in the form it was given. A volume it lacks: `waits_for=not-mounted:<name>`, without an attempt. Tests: each worker with the storage at another place than the catalog's; with an older catalog; with a volume left out | built |
