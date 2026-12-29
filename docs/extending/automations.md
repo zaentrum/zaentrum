@@ -65,7 +65,7 @@ character is not sent. It sends:
 
 | Header | Holds |
 |---|---|
-| `Authorization` | `Bearer` and the pass |
+| `Authorization` | `Bearer` and the pass, nothing else. Refuse a request with a second one, or with more in it |
 | `Idempotency-Key` | the call's key, for a command that changes something |
 | `Content-Type` | `application/json`, where there is a body |
 

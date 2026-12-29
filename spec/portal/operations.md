@@ -2913,10 +2913,12 @@ It names no `role`, so that a route that takes the addons' pass refuses it.
   approved, on the word of the admin who pressed **test**, and says `test`,
   `true`. A service refuses such a pass for whatever changes something, by its
   own judgement of the request and not by the pass.
-- **The service checks** the signature, the type, that the pass is for it and
-  still holds, that `request` is the hash of the request it got, that this is
-  the command the pass names, its inputs read, that the call's key is the pass's
-  run, step and call, and that the command is open to automations. So
+- **The service checks** that the pass stands alone, one `Authorization` header
+  with `Bearer`, the pass and nothing else in it; then the signature, the type,
+  that the pass is for it and still holds, that `request` is the hash of the
+  request it got, that this is the command the pass names, its inputs read, that
+  the call's key is the pass's run, step and call, and that the command is open
+  to automations. So
   `catalog hold` and `catalog unhold`, one call with another input, are told
   apart. It writes the automation's name and the run where it writes an admin's
   name today, and `again` beside them where the pass has it.
@@ -2968,7 +2970,7 @@ that a pass is refused for every other one. Never open are:
   pass for `zaentrum.free-space-floor`, `refused`.
 - **`storage` answers an automation** the volumes and the databases, without the
   library's figures and the largest titles, which portal-api asks the catalog for
-  with an admin's sign-in.
+  with an admin's sign-in. The palette offers no more of it than that.
 - **Holds.** `catalog hold` and `catalog unhold` are open to automations only
   once a hold says who set it. An automation then releases only a hold it set
   itself. Holding an original that is held already changes nothing, and makes
