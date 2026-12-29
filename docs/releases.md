@@ -263,6 +263,10 @@ To try a release on an install of its own before production runs it:
    ```sh
    scripts/release.py tag vX.Y.Z-rc.1 --hold <repository>=vX.Y.W --push
    ```
+
+   The same for the next pre-release: `--hold <repository>=vX.Y.Z-rc.1` keeps
+   a repository where the first pre-release had it, so that `-rc.2` brings the
+   fix and nothing else that has reached a `main` since.
 4. **Pin production to the release**: `spec.version: vX.Y.Z`. It rolls once,
    to the code you tried. Moving the trial install to the release as well keeps
    the two alike until the next pre-release.

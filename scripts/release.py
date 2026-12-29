@@ -18,6 +18,11 @@ images are that release's code under the new version:
 
     scripts/release.py tag    v0.6.2-rc.1 --hold analyzer=v0.6.1 --push
 
+The next pre-release can keep a component where the one before it had it, when
+its main has moved on with work this release is not for:
+
+    scripts/release.py tag    v0.6.2-rc.2 --hold zaentrum-portal=v0.6.2-rc.1 --push
+
 Each step checks before it acts and prints exactly what it will push. Nothing
 leaves this machine without --push. --dry-run runs every check, prints every
 step and changes nothing: no tag, no commit, no push (it fetches main, unless
@@ -1121,8 +1126,9 @@ def main(argv=None):
                    help="check, tag: tag the release where this pre-release of it is (vX.Y.Z-rc.N), "
                         "so it holds exactly the commits that were tried")
     p.add_argument("--hold", metavar="REPO=TAG[,REPO=TAG]",
-                   help="check, tag: tag these repositories where an earlier release of theirs is (TAG, vX.Y.Z) "
-                        "instead of at main, so the release leaves them as that release had them")
+                   help="check, tag: tag these repositories where an earlier release of theirs is (TAG, vX.Y.Z; for "
+                        "vX.Y.Z-rc.N also an earlier pre-release of vX.Y.Z) instead of at main, so the release "
+                        "leaves them as that release had them")
     p.add_argument("--no-wait", action="store_true", help="finish: do not wait for the builds, only check them")
     p.add_argument("--timeout", type=int, default=150, help="finish: minutes to wait for the builds (default 150)")
     p.add_argument("--notes-dir", help="finish: where to draft the notes (default: a new temporary directory)")
@@ -1151,8 +1157,10 @@ def main(argv=None):
                 p.error(f"--hold names no such repository: {repo}")
             if repo in args.holds:
                 p.error(f"--hold names {repo} twice")
-            if not (SEMVER.match(tag) and not is_prerelease(tag)):
-                p.error(f"--hold takes repository=vX.Y.Z, an earlier release, not {item.strip()}")
+            if not SEMVER.match(tag) or is_prerelease(tag) and not (
+                    is_prerelease(args.version) and tag.split("-")[0] == args.version.split("-")[0]):
+                p.error(f"--hold takes repository=vX.Y.Z, an earlier release, or for a pre-release an earlier one "
+                        f"of the same release, not {item.strip()}")
             if version_key(tag) >= version_key(args.version):
                 p.error(f"--hold keeps {repo} at an earlier release; {tag} is not older than {args.version}")
             args.holds[repo] = tag

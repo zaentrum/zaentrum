@@ -271,9 +271,18 @@ class TestAReleaseThatHoldsAComponent(unittest.TestCase):
         args = self.parsed("check", "v0.7.0", "--hold", "analyzer=v0.6.1, packager=v0.6.0")
         self.assertEqual({"analyzer": "v0.6.1", "packager": "v0.6.0"}, args.holds)
 
+    def test_the_next_pre_release_keeps_a_repository_where_the_one_before_had_it(self):
+        args = self.parsed("tag", "v0.6.2-rc.2", "--hold", "analyzer=v0.6.2-rc.1,packager=v0.6.1")
+        self.assertEqual({"analyzer": "v0.6.2-rc.1", "packager": "v0.6.1"}, args.holds)
+        self.assertIn("an earlier one of the same release",
+                      self.refused("tag", "v0.6.2-rc.2", "--hold", "analyzer=v0.6.1-rc.1"))
+        self.assertIn("not older", self.refused("tag", "v0.6.2-rc.2", "--hold", "analyzer=v0.6.2-rc.2"))
+        self.assertIn("not older", self.refused("tag", "v0.6.2-rc.2", "--hold", "analyzer=v0.6.2-rc.10"))
+
     def test_what_a_hold_refuses(self):
         self.assertIn("no such repository", self.refused("tag", "v0.6.2", "--hold", "nothing=v0.6.1"))
         self.assertIn("an earlier release", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.1-rc.1"))
+        self.assertIn("an earlier release", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.2-rc.1"))
         self.assertIn("not older", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.2"))
         self.assertIn("twice", self.refused("tag", "v0.6.2", "--hold", "analyzer=v0.6.1,analyzer=v0.6.0"))
         self.assertIn("finish follows", self.refused("finish", "v0.6.2", "--hold", "analyzer=v0.6.1"))
