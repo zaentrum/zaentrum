@@ -2399,7 +2399,7 @@ none ends the path: a run is `done` there, and `failed` where the exit was
 
 | Kind | Does | Exits |
 |---|---|---|
-| `action` | calls one `command` with the inputs of `with`. One that declares a plan is asked for its plan first, and called with the same inputs and what the plan read. With `until-done` it waits for the end of what it began, as the command's `wait` declares it | `next` `late` `failed` |
+| `action` | calls one `command` with the inputs of `with`. One that declares a plan is asked for its plan first, and called with the same inputs and what the plan read. With `until-done` it waits for the end of what it began, as the command's `wait` declares it; a later step reads the call's own answer, and what the wait read last stands in the run log alone | `next` `late` `failed` |
 | `choose` | takes the first of its `cases[]` that holds for `value` | each case by its name, `otherwise` |
 | `each` | a frame: does its steps for every item of the list `in`, `at-once` 1 to 20 of them, `most` of them | `next` `failed` |
 | `parallel` | a frame: does its 2 to 10 `branches[]` side by side, and goes on when all have ended | `next` `failed` |
@@ -2562,7 +2562,7 @@ use for is a problem, and one the form doesn't have a fault.
 | | `command` | command | `action` |
 | | `flow` | an automation's full name | `flow` |
 | | `with` | input: value, or a list of them, for `action` and `flow`; for `action` neither empty | |
-| | `until-done` | `true`, `false`, for `action` | |
+| | `until-done` | `true`, `false`, for `action`; `true` only where the command declares a `wait` | |
 | | `value` | value | `choose` |
 | | `cases` | list | `choose` |
 | | `in` | value, a list | `each` |
@@ -3608,15 +3608,21 @@ Figure 11: approving a new version of an addon's automation.
    counted.
 5. **changed**: a line for each path the hash covers that differs (section
    Approving one), by its step and its field, with **old** and **new**; `—` where
-   one side has none. All are listed, in the order of the flow, and a value is
-   shown whole. A step that is new has a line for each of its fields, and a list
-   whose entries stand in another order has one with both orders.
+   one side has none. A step and a start stand by their id, as their title is no
+   part of what is approved, and a parameter by its label; where two lines would
+   read the same, the path stands under each. All are listed, in the order of the
+   flow, and a value is shown whole. A step that is new has a line for each of its
+   fields, and a list whose entries stand in another order has one with both
+   orders.
 6. **script**: for each script that changed its lines side by side with the old
    ones, those that went and those that came marked. **compare** opens the whole
    flow so.
 7. The tick for data about a person, there only where the flow sends it;
    the button is off until it is set.
 
+- **parameters**, each with its value and its default, stand under **starts**;
+  **facts** and **automations run**, where the flow has any, under **decision
+  points**.
 - **note**, a line of 120 characters at most, stands beside the version. It is
   optional.
 - **A first version** has nothing before it: every path is shown, as new.
@@ -4110,7 +4116,7 @@ for, with the same **details**.
 | A copy, resumed the first time | the question with **original**, **copy** and the tick **pause original**, set; none where an admin paused the original already |
 | Automation's page, no runs | **runs** with the empty state in its small size: no runs yet |
 | An automation whose addon is gone | its page and its runs, until their time is over; state `removed`; no action |
-| Approving or publishing, it changed meanwhile | the question again, with what it asks for now; **approve** off until it is read again |
+| Approving or publishing, it changed meanwhile | the banner `question: outdated`, and under it the question again, with what it asks for now; **approve** off while it is read, and the tick for a person's data empty |
 | A command is declared otherwise than it was approved | **state** `waits for approval`; the command under **changed**, with `old` and `new` |
 | Approving, a person's data | the tick, empty; **approve** off until it is set |
 | A run that goes on | read again every 5 seconds while the page is seen; **stop** |
@@ -4469,7 +4475,8 @@ are written as they come there.
 | `automations.none`, `.no-runs` | no automations · no runs yet |
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
-| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
 | `automations.approve.person` | data about a person: send |
 | `automations.approve.outdated` | question: outdated |
 | `automations.withdraw.*` | `title`: withdraw approval of {title} · `runs`: runs: stopped · `questions`: open questions: default or hold · `holds`: holds: stay · `begun`: begun actions: continue · `retiring`: retiring: stops |
