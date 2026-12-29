@@ -247,7 +247,7 @@ flowchart LR
 | 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 1 | 2 | 0 |
+| 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 0 | 3 | 0 |
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
 | 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
@@ -1030,7 +1030,7 @@ The catalog keeps each matched series' list of episodes and says which the libra
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [K.C40](../catalog/console.md#changes) | The episodes a series lacks | Server | built |
-| [K.C41](../catalog/console.md#changes) | Missing episodes in the catalog | Catalog console | approved |
+| [K.C41](../catalog/console.md#changes) | Missing episodes in the catalog | Catalog console | built |
 | [K.C42](../catalog/console.md#changes) | Missing episodes from the CLI | CLI, Server | built |
 
 ## New titles on another storage

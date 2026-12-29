@@ -172,7 +172,7 @@ page.
 |---|---|---|---|---|
 | catalog | **movies** | `film` | `movies`; the app's own address leads to it | every movie, as the section Movies, series and other sets it out |
 | catalog | **series** | `tv` | `series` | every series, as the same section sets it out |
-| catalog | **missing** | `circle-dashed` | `missing` | once K.C41 is built: the episodes the library lacks, as the section Missing episodes sets it out |
+| catalog | **missing** | `circle-dashed` | `missing` | the episodes the library lacks, as the section Missing episodes sets it out |
 | catalog | **collections** | `layers` | `collections` | new |
 | catalog | **other** | `shapes` | `other` | what is neither a movie nor a series, nor part of one: albums, tracks and episodes without a series. In the navigation only while the catalog holds such a thing |
 | catalog admin | **needs attention** | `triangle-alert` | `attention` | new: the failed processing steps and the titles that break a rule, as the section What needs attention sets it out |
@@ -194,7 +194,7 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
 
 - **The order** is the table's, in the groups of the design system's
   [app navigation](https://nalet.github.io/design-system/patterns/app-navigation/):
-  catalog's movies, series, missing once K.C41 is built, collections and other
+  catalog's movies, series, missing, collections and other
   in the group work; catalog admin's needs attention, scans, activity,
   processing, rules and leftovers in work, the exceptions first, and the two an
   admin sets up once, libraries and settings, in setup.
@@ -390,7 +390,7 @@ column has moved), the switch and **download CSV**.
 | **year** | the year | newest first | second |
 | **seasons** | how many seasons it has, specials not counted | most first | first |
 | **episodes** | how many episodes it has, specials counted | most first | first |
-| **missing** | once K.C41 is built: how many aired episodes the library lacks, “—” where unknown (section Missing episodes) | most first | first |
+| **missing** | how many aired episodes the library lacks, “—” where unknown (section Missing episodes) | most first | first |
 | **ready** | how many of its episodes are ready | most first | first |
 | **files gone** | how many of its episodes have a file that is gone | most first | first |
 | **size** | what its episodes take on disk, originals and packages together | largest first | first |
@@ -431,7 +431,7 @@ A poster carries a mark only where something is to be seen to, its status in
 the design system's status, on the poster's lower left corner: “failed”,
 “partly failed”, “running”, “waiting”, “file gone”, and on a series “files
 gone”. A title that is done, or to which the pipeline does not apply, has no
-mark, but for a series that is missing episodes, once K.C41 is built (section
+mark, but for a series that is missing episodes (section
 Missing episodes). A screen reader hears the title, the year and the mark.
 
 ### Search, filters and sort
@@ -445,7 +445,7 @@ Missing episodes). A screen reader hears the title, the year and the mark.
 | **library** | all, then the libraries by name | all three | `library`, the library's id |
 | **match** | all, matched, not matched, by hand | movies, series | `match`: `matched`, `not-matched`, `by-hand` |
 | **has original** | all, yes, no | movies, other | `original`: `yes`, `no` |
-| **missing** | all, yes, no, unknown: the series with a missing episode, those with none, and those whose number is unknown; once K.C41 is built | series | `gaps`: `some`, `none`, `unknown`; sorted by the column, `sort`: `gaps` |
+| **missing** | all, yes, no, unknown: the series with a missing episode, those with none, and those whose number is unknown | series | `gaps`: `some`, `none`, `unknown`; sorted by the column, `sort`: `gaps` |
 | **file** | all, gone: the titles whose file the last full scan of their library did not find; on series, the series with such an episode | all three | `file`: `gone` |
 | the sort | a column that sorts, and its direction | all three | `sort`: `added`, `title`, `year`; on movies and other also `original`, `package`; on series also `seasons`, `episodes`, `ready`, `gone`, `size`. `dir`: `asc`, `desc` |
 
@@ -913,13 +913,13 @@ facts, each a name and its value:
 |---|---|
 | **seasons** | as in the series table |
 | **episodes** | as in the series table |
-| **missing** | once K.C41 is built: as in the series table |
+| **missing** | as in the series table |
 | **ready** | as in the series table |
 | **files gone** | as in the series table |
 | **size** | as in the series table; left out where nothing is recorded |
 | **genres** | the series' genres; left out without one |
 | **age** | the age from which the series may be seen, “12”; left out where none is known |
-| **episode list** | once K.C41 is built: the day the series' list was last read, or why there is no number (section Missing episodes) |
+| **episode list** | the day the series' list was last read, or why there is no number (section Missing episodes) |
 
 Then the buttons: **details**, a quiet button that moves to the series' tabs
 below and puts the focus there, and the buttons a title's page has, as they do
@@ -936,7 +936,7 @@ the season, “season 2”, and says of it:
 
 | Name | Value |
 |---|---|
-| **episodes** | how many the season has; once K.C41 is built, “8 of 10” where it lacks some (section Missing episodes) |
+| **episodes** | how many the season has; “8 of 10” where it lacks some (section Missing episodes) |
 | **ready** | how many of them are ready |
 | **failed** | how many have the status failed or partly failed |
 | **files gone** | how many have a file that is gone, whatever their status says |
@@ -998,8 +998,7 @@ no buttons before and after.
 
 ## Missing episodes
 
-Once changes K.C40 to K.C42 are built, the catalog says of a series which of
-its episodes the library lacks. katalog-manager reads the list of the series'
+The catalog says of a series which of its episodes the library lacks. katalog-manager reads the list of the series'
 episodes from the reference database the series is matched to, TMDB, and
 compares it with the episodes it has. No addon is needed for it. Fetching what
 is missing is an addon's, and no view names one.
@@ -2226,7 +2225,7 @@ that is the owner's, or takes away something the console has today.
 | K.C37 | storages | Catalog console | none | the view storages, the storage on a title's tab details, and room as what a title waits for, as the section Storages sets them out, on the operations of L.C20 to L.C22 and L.C26 ([the library](./library.md)) (ADR-0028) | proposed |
 | K.C39 | A title's files: original, storage and the path within it | Catalog console, CLI, Server | the console and `zae` show the path inside the catalog's container, and as a file's kind the catalog's own word, `primary` | section How a file is named: kind, storage and path everywhere the console, its CSV files and `zae` show where a file lies, on the fields of the section A file's storage and path | built |
 | K.C40 | The episodes a series lacks | Server | a series is read without the lists of its seasons, and nothing says which episodes the library lacks | katalog-manager reads each matched series' episode list, keeps it in a table of its own and reads it again as the section Missing episodes sets out; it answers `gapCount`, `episodeList`, `episodeGaps`, `titles` by gaps, `gaps.csv` and the column in `titles.csv` (section The episode lists) | built |
-| K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | approved |
+| K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | built |
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
 
@@ -2295,7 +2294,7 @@ built keeps its words.
 | movies, series, other: nothing yet | “no movies yet” · “no series yet” · “no other titles” · “open scans” |
 | A series' page | “series” · “details” · “seasons” · “episodes” · “ready” · “files gone” · “size” · “genres” · “age” · “expand all” · “collapse all” · “season 1” · “no season” · “specials” · “failed” · “54 min” · “no episodes” · “loading episodes…” · “couldn’t load the episodes” |
 | An episode's page | “season 2” · “specials” · “S02E02” · “previous” · “next” |
-| Missing episodes, once K.C41 is built | “missing” (the view, its navigation entry, the column, the filter, the fact and the status) · “yes” · “no” · “unknown” · “missing 12” · “8 of 10” · “not aired” · “not listed” · “episode list” · “not matched” · “matched twice” · “not read” · “no list” · “numbers differ” · “search missing episodes” · “series unknown” · the columns “series” · “episode” · “title” · “aired” · “no missing episodes” · “couldn’t load the missing episodes” · “Loading the missing episodes” · the window's title “missing · catalog · zaentrum” |
+| Missing episodes | “missing” (the view, its navigation entry, the column, the filter, the fact and the status) · “yes” · “no” · “unknown” · “missing 12” · “8 of 10” · “not aired” · “not listed” · “episode list” · “not matched” · “matched twice” · “not read” · “no list” · “numbers differ” · “search missing episodes” · “series unknown” · the columns “series” · “episode” · “title” · “aired” · “no missing episodes” · “couldn’t load the missing episodes” · “Loading the missing episodes” · the window's title “missing · catalog · zaentrum” |
 | A title's page, the head | “enrich” · “match by hand” · “package” · “Re-encode” · “validate” · “delete” |
 | A title's page, the tabs | “details” · “episodes” · “artwork” · “files” · “subtitles” · “extras” · “trailers (2)” · “cast (14)” · “chapters (12)” · “tracks” · “segments (3)” · “steps (9)” · “diagnostics” |
 | A title that waits | “waits for” · “storage” · “permission” · “subtitle file” · “record” |

@@ -40,7 +40,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | Put titles into a collection everyone sees | admin | — | no | built | [catalog library](../catalog/library.md) |
 | Add a subtitle file to a title from the console | admin | — | no | no | [catalog console](../catalog/console.md) |
 | List the titles enrichment could not match, and describe one by hand | admin | — | partial | partial | [catalog console](../catalog/console.md) |
-| See which episodes of a series the library lacks, and list every one of them | admin | — | no | built | [Missing episodes](../catalog/console.md#missing-episodes) |
+| See which episodes of a series the library lacks, and list every one of them | admin | — | built | built | [Missing episodes](../catalog/console.md#missing-episodes) |
 | Move a title into another library | admin | — | no | no | [catalog library](../catalog/library.md) |
 
 - Scan the library for new, moved and missing files: The console scans one library or every one and lists every scan, not the files passed over; the CLI lists scans and their files
@@ -65,7 +65,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which episodes of a series the library lacks, and list every one of them: From a terminal, in no release; not built: in the console, which shows the episodes the library has and no others (K.C41)
+- See which episodes of a series the library lacks, and list every one of them: In no release yet
 - Move a title into another library: API only
 
 | Key | Changes | Next | Served by | Settings |
@@ -93,7 +93,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | — | — |
 | `add-own-subtitle` | K.C15, K.C16, K.C31 | build | — | — |
 | `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | — | — |
-| `find-missing-episodes` | K.C40, K.C41, K.C42 | build | — | `episode-list-refresh` |
+| `find-missing-episodes` | K.C40, K.C41, K.C42 | — | — | `episode-list-refresh` |
 | `move-title-library` | L.C3, K.C7, K.C32 | build | — | — |
 
 ## The library and its originals
