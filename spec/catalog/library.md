@@ -466,12 +466,11 @@ release yet:
   room (L.C22), a storage that is away (L.C23), playback with a storage away
   (L.C24), the commands (L.C28), the rule for a file's name (L.C37), the
   catalog's answers by name (L.C38), the workers and playback with mounts of
-  their own (L.C39, L.C40), the hand-over by name (L.C41), and the chart's mount
-  tables with their test (L.C42).
-- **Approved and not built:** the console's view (K.C37); moving a title (L.C27),
-  finished titles that move by themselves (L.C31), a storage that is emptied
-  (L.C32), the same in the console (K.C38) and the titles' files checked again
-  (L.C33), built in this order
+  their own (L.C39, L.C40), the hand-over by name (L.C41), the chart's mount
+  tables with their test (L.C42), and the console's view (K.C37).
+- **Approved and not built:** moving a title (L.C27), finished titles that move by
+  themselves (L.C31), a storage that is emptied (L.C32), the same in the console
+  (K.C38) and the titles' files checked again (L.C33), built in this order
   ([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)); the
   end of full paths between services (L.C43) and a change of the catalog's own
   mount places (L.C44). L.C37 to L.C42 come before a second storage is added to

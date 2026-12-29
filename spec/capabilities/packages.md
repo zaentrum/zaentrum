@@ -260,7 +260,7 @@ flowchart LR
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
 | 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
-| 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 1 | 0 | 0 |
+| 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
 | 43 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
 | 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 3 | 0 | 0 |
 | 45 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
@@ -1083,11 +1083,11 @@ Proposed, and later, nothing waits for it: the platform's services get names alo
 
 ## Storages in the console
 
-Approved: the view storages, a title's storage, and what a title waits for (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
+The view storages, a title's storage, and what a title waits for (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C37](../catalog/console.md#changes) | storages | Catalog console | approved |
+| [K.C37](../catalog/console.md#changes) | storages | Catalog console | built |
 
 ## Storages looked after
 

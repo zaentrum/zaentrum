@@ -163,13 +163,13 @@ capability, the face that has it and the face that lacks it.
 | Android TV | 90 | 24 | 28 | 193 | 1 |
 | Samsung TV | 59 | 26 | 56 | 194 | 1 |
 | Portal | 53 | 18 | 30 | 235 | 0 |
-| Catalog console | 17 | 14 | 28 | 277 | 0 |
+| Catalog console | 18 | 14 | 27 | 277 | 0 |
 | CLI | 57 | 12 | 46 | 221 | 0 |
 | Resource | 34 | 5 | 8 | 289 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 602 | 563 | 39 | 27 | 399 | 172 | 0 |
+| 602 | 563 | 39 | 27 | 398 | 173 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -202,15 +202,15 @@ Nothing serves 48 of the 336 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 417 | a capability |  |
+| HTTP routes | 418 | a capability |  |
 | GraphQL operations | 115 | a capability |  |
-| screens | 110 | a capability |  |
+| screens | 112 | a capability |  |
 | tabs | 21 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
 | environment variables | 322 | a setting |  |
 | the catalog's settings | 52 | a setting |  |
-| constants in the code | 1748 | listed | 290 in a setting |
+| constants in the code | 1771 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

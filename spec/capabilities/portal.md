@@ -277,13 +277,13 @@ What happens between the platform's steps, where an admin can change it: drawing
 | Approve what an automation may do, withdraw it, pause it and resume it | admin | partial | no | [Approving one](../portal/operations.md#approving-one) |
 | Run an approved automation by hand or on a schedule, and read each run | admin | no | no | [The runner](../portal/operations.md#the-runner), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
 
-- Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; no editor yet: a draft is written through the API alone
+- Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; the editor has a draft's list, without the forms and the drawing
 - Approve what an automation may do, withdraw it, pause it and resume it: approving, withdrawing and pausing on the pages, publishing through the API; no service takes a pass of it yet
 - Run an approved automation by hand or on a schedule, and read each run: no runner yet: the switch is read and shown, and nothing runs
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}` and 9 more | — |
+| `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automation-steps`, `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations` and 10 more | — |
 | `approve-automation` | R.C32, R.C38, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 2 more | — |
 | `run-automation` | R.C33, R.C38, R.C40, R.C41, R.C52 | build | — | — |
 <!-- end: areas -->

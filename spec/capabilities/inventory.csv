@@ -249,8 +249,8 @@ constant:chino-androidtv:ContributionProgress.TEXT,constant,chino-androidtv,Cont
 constant:chino-androidtv:Contributions.CONTRIBUTIONS_SCHEMA,constant,chino-androidtv,Contributions.CONTRIBUTIONS_SCHEMA,1,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/Contributions.kt:26
 constant:chino-androidtv:Contributions.LIST_TITLE_LIMIT,constant,chino-androidtv,Contributions.LIST_TITLE_LIMIT,40,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/Contributions.kt:103
 constant:chino-androidtv:ContributionsHttp.CONTRIBUTION_CALL_MS,constant,chino-androidtv,ContributionsHttp.CONTRIBUTION_CALL_MS,15_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/ContributionsHttp.kt:110
-constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1482
-constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1486
+constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1485
+constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1489
 constant:chino-androidtv:DetailViewModel.VIEWINGS_WAIT_MS,constant,chino-androidtv,DetailViewModel.VIEWINGS_WAIT_MS,2_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailViewModel.kt:809
 constant:chino-androidtv:EventQueue.QUEUE_FLUSH_MS,constant,chino-androidtv,EventQueue.QUEUE_FLUSH_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/telemetry/EventQueue.kt:7
 constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:477
@@ -803,13 +803,13 @@ constant:chino-tizen:HomeScreen.GENRE_RAIL_SIZE,constant,chino-tizen,HomeScreen.
 constant:chino-tizen:HomeScreen.HERO_POOL_SIZE,constant,chino-tizen,HomeScreen.HERO_POOL_SIZE,8,,src/screens/HomeScreen.tsx:53
 constant:chino-tizen:HomeScreen.HERO_ROTATE_MS,constant,chino-tizen,HomeScreen.HERO_ROTATE_MS,12_000,,src/screens/HomeScreen.tsx:54
 constant:chino-tizen:HomeScreen.HOME_RAIL_SIZE,constant,chino-tizen,HomeScreen.HOME_RAIL_SIZE,20,,src/screens/HomeScreen.tsx:50
-constant:chino-tizen:PlayerScreen.CHROME_HIDE_MS,constant,chino-tizen,PlayerScreen.CHROME_HIDE_MS,3_500,,src/screens/PlayerScreen.tsx:110
-constant:chino-tizen:PlayerScreen.FF_STEP_SEC,constant,chino-tizen,PlayerScreen.FF_STEP_SEC,30,,src/screens/PlayerScreen.tsx:117
-constant:chino-tizen:PlayerScreen.MASTER_CHECK_MS,constant,chino-tizen,PlayerScreen.MASTER_CHECK_MS,5_000,,src/screens/PlayerScreen.tsx:308
-constant:chino-tizen:PlayerScreen.NETWORK_STALL_MS,constant,chino-tizen,PlayerScreen.NETWORK_STALL_MS,6_000,,src/screens/PlayerScreen.tsx:138
-constant:chino-tizen:PlayerScreen.PROGRESS_INTERVAL_MS,constant,chino-tizen,PlayerScreen.PROGRESS_INTERVAL_MS,10_000,,src/screens/PlayerScreen.tsx:121
-constant:chino-tizen:PlayerScreen.SEEK_STEP_SEC,constant,chino-tizen,PlayerScreen.SEEK_STEP_SEC,10,,src/screens/PlayerScreen.tsx:113
-constant:chino-tizen:PlayerScreen.WATCHED_THRESHOLD,constant,chino-tizen,PlayerScreen.WATCHED_THRESHOLD,0.95,,src/screens/PlayerScreen.tsx:125
+constant:chino-tizen:PlayerScreen.CHROME_HIDE_MS,constant,chino-tizen,PlayerScreen.CHROME_HIDE_MS,3_500,,src/screens/PlayerScreen.tsx:113
+constant:chino-tizen:PlayerScreen.FF_STEP_SEC,constant,chino-tizen,PlayerScreen.FF_STEP_SEC,30,,src/screens/PlayerScreen.tsx:120
+constant:chino-tizen:PlayerScreen.MASTER_CHECK_MS,constant,chino-tizen,PlayerScreen.MASTER_CHECK_MS,5_000,,src/screens/PlayerScreen.tsx:311
+constant:chino-tizen:PlayerScreen.NETWORK_STALL_MS,constant,chino-tizen,PlayerScreen.NETWORK_STALL_MS,6_000,,src/screens/PlayerScreen.tsx:141
+constant:chino-tizen:PlayerScreen.PROGRESS_INTERVAL_MS,constant,chino-tizen,PlayerScreen.PROGRESS_INTERVAL_MS,10_000,,src/screens/PlayerScreen.tsx:124
+constant:chino-tizen:PlayerScreen.SEEK_STEP_SEC,constant,chino-tizen,PlayerScreen.SEEK_STEP_SEC,10,,src/screens/PlayerScreen.tsx:116
+constant:chino-tizen:PlayerScreen.WATCHED_THRESHOLD,constant,chino-tizen,PlayerScreen.WATCHED_THRESHOLD,0.95,,src/screens/PlayerScreen.tsx:128
 constant:chino-tizen:PrivacyScreen.STEP,constant,chino-tizen,PrivacyScreen.STEP,0.6,,src/screens/PrivacyScreen.tsx:21
 constant:chino-tizen:ReportDialog.CATEGORY_AFTER_MS,constant,chino-tizen,ReportDialog.CATEGORY_AFTER_MS,400,,src/components/settings/ReportDialog.tsx:23
 constant:chino-tizen:SearchScreen.DEBOUNCE_MS,constant,chino-tizen,SearchScreen.DEBOUNCE_MS,250,,src/screens/SearchScreen.tsx:66
@@ -884,7 +884,7 @@ constant:chino-web:HeroSection.ROTATE_MS,constant,chino-web,HeroSection.ROTATE_M
 constant:chino-web:HeroSection.SETTLE_MS,constant,chino-web,HeroSection.SETTLE_MS,320,,src/components/HeroSection.tsx:42
 constant:chino-web:HeroSection.TRAILERS_ON_HERO,constant,chino-web,HeroSection.TRAILERS_ON_HERO,false,,src/components/HeroSection.tsx:39
 constant:chino-web:MoviesSection.PAGE_SIZE,constant,chino-web,MoviesSection.PAGE_SIZE,48,,src/components/sections/MoviesSection.tsx:13
-constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:338
+constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:341
 constant:chino-web:SeriesSection.PAGE_SIZE,constant,chino-web,SeriesSection.PAGE_SIZE,48,,src/components/sections/SeriesSection.tsx:13
 constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:59
 constant:chino-web:ZapCard.DWELL_NOISE_FLOOR_MS,constant,chino-web,ZapCard.DWELL_NOISE_FLOOR_MS,100,,src/components/zap/ZapCard.tsx:65
@@ -1270,6 +1270,7 @@ constant:katalog-manager-ui:ProcessingView.LIMIT,constant,katalog-manager-ui,Pro
 constant:katalog-manager-ui:ProcessingView.POLL_MS,constant,katalog-manager-ui,ProcessingView.POLL_MS,30_000,,src/katalog/ProcessingView.tsx:61
 constant:katalog-manager-ui:RulesView.PAGE,constant,katalog-manager-ui,RulesView.PAGE,100,,src/katalog/RulesView.tsx:138
 constant:katalog-manager-ui:ScanView.SCAN_REREAD_MS,constant,katalog-manager-ui,ScanView.SCAN_REREAD_MS,10_000,,src/katalog/ScanView.tsx:49
+constant:katalog-manager-ui:StoragesView.STORAGES_REREAD_MS,constant,katalog-manager-ui,StoragesView.STORAGES_REREAD_MS,30_000,,src/katalog/StoragesView.tsx:41
 constant:katalog-manager-ui:ViewStates.LOADING_AFTER_MS,constant,katalog-manager-ui,ViewStates.LOADING_AFTER_MS,400,,src/katalog/ViewStates.tsx:11
 constant:katalog-manager-ui:attention.COUNT_EVERY_MS,constant,katalog-manager-ui,attention.COUNT_EVERY_MS,60_000,,src/katalog/attention.ts:13
 constant:katalog-manager-ui:attention.FAILED_SHOWN,constant,katalog-manager-ui,attention.FAILED_SHOWN,10,,src/katalog/attention.ts:9
@@ -1283,10 +1284,11 @@ constant:katalog-manager-ui:outcome.SEND_LIMIT_MS,constant,katalog-manager-ui,ou
 constant:katalog-manager-ui:paged.PAGE_MOST,constant,katalog-manager-ui,paged.PAGE_MOST,200,,src/katalog/paged.ts:19
 constant:katalog-manager-ui:paged.PAGE_ROWS,constant,katalog-manager-ui,paged.PAGE_ROWS,50,,src/katalog/paged.ts:17
 constant:katalog-manager-ui:series.EPISODE_PAGE,constant,katalog-manager-ui,series.EPISODE_PAGE,200,,src/katalog/series.ts:12
-constant:katalog-manager-ui:tables.ASSETS_ONE_FILE_FROM,constant,katalog-manager-ui,tables.ASSETS_ONE_FILE_FROM,958,,src/katalog/tables.ts:90
-constant:katalog-manager-ui:tables.SCANS_NARROW_REM,constant,katalog-manager-ui,tables.SCANS_NARROW_REM,17,,src/katalog/tables.ts:38
-constant:katalog-manager-ui:tables.TITLES_NARROW_REM,constant,katalog-manager-ui,tables.TITLES_NARROW_REM,16,,src/katalog/tables.ts:67
-constant:katalog-manager-ui:tables.TITLES_POSTER_REM,constant,katalog-manager-ui,tables.TITLES_POSTER_REM,20,,src/katalog/tables.ts:66
+constant:katalog-manager-ui:steady.READ_LIMIT_MS,constant,katalog-manager-ui,steady.READ_LIMIT_MS,30_000,,src/katalog/steady.ts:7
+constant:katalog-manager-ui:tables.ASSETS_ONE_FILE_FROM,constant,katalog-manager-ui,tables.ASSETS_ONE_FILE_FROM,958,,src/katalog/tables.ts:97
+constant:katalog-manager-ui:tables.SCANS_NARROW_REM,constant,katalog-manager-ui,tables.SCANS_NARROW_REM,17,,src/katalog/tables.ts:45
+constant:katalog-manager-ui:tables.TITLES_NARROW_REM,constant,katalog-manager-ui,tables.TITLES_NARROW_REM,16,,src/katalog/tables.ts:74
+constant:katalog-manager-ui:tables.TITLES_POSTER_REM,constant,katalog-manager-ui,tables.TITLES_POSTER_REM,20,,src/katalog/tables.ts:73
 constant:katalog-manager-ui:titles.LONGEST_WHOLE_WORD,constant,katalog-manager-ui,titles.LONGEST_WHOLE_WORD,20,,src/katalog/titles.ts:153
 constant:katalog-manager-ui:useRereadWhileWaiting.WAIT_REREAD_MS,constant,katalog-manager-ui,useRereadWhileWaiting.WAIT_REREAD_MS,10_000,,src/katalog/useRereadWhileWaiting.ts:6
 constant:live-worker:api.DefaultAudioKbps,constant,live-worker,api.DefaultAudioKbps,160,,api/api.go:54
@@ -1564,6 +1566,7 @@ constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,Backu
 constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:47
 constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:48
 constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:73
+constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:29
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
 constant:zaentrum-portal:Loading.QUIET_MS,constant,zaentrum-portal,Loading.QUIET_MS,400,,src/home/Loading.tsx:7
 constant:zaentrum-portal:LogsConsole.LIVE_MS,constant,zaentrum-portal,LogsConsole.LIVE_MS,4000,,src/debug/LogsConsole.tsx:8
@@ -1603,8 +1606,8 @@ constant:zaentrum-portal:alerts.alertsInBell,constant,zaentrum-portal,alerts.ale
 constant:zaentrum-portal:alerts.alertsLearned,constant,zaentrum-portal,alerts.alertsLearned,10 * time.Minute,,server/internal/api/alerts.go:69
 constant:zaentrum-portal:alerts.alertsListed,constant,zaentrum-portal,alerts.alertsListed,500,,server/internal/api/alerts.go:61
 constant:zaentrum-portal:api.ME_AGAIN_MS,constant,zaentrum-portal,api.ME_AGAIN_MS,10_000,,src/lib/api.ts:575
-constant:zaentrum-portal:api.maxAudience,constant,zaentrum-portal,api.maxAudience,32,,server/internal/api/api.go:1244
-constant:zaentrum-portal:api.maxAudienceRole,constant,zaentrum-portal,api.maxAudienceRole,255,,server/internal/api/api.go:1245
+constant:zaentrum-portal:api.maxAudience,constant,zaentrum-portal,api.maxAudience,32,,server/internal/api/api.go:1253
+constant:zaentrum-portal:api.maxAudienceRole,constant,zaentrum-portal,api.maxAudienceRole,255,,server/internal/api/api.go:1254
 constant:zaentrum-portal:appproxy.proxyTimeout,constant,zaentrum-portal,appproxy.proxyTimeout,60 * time.Second,,server/internal/api/appproxy.go:63
 constant:zaentrum-portal:appscall.actionBound,constant,zaentrum-portal,appscall.actionBound,10 * time.Second,,server/internal/api/appscall.go:34
 constant:zaentrum-portal:appscall.actionsAMinute,constant,zaentrum-portal,appscall.actionsAMinute,10,,server/internal/api/appscall.go:37
@@ -1623,13 +1626,18 @@ constant:zaentrum-portal:appscall.readsAMinute,constant,zaentrum-portal,appscall
 constant:zaentrum-portal:appscall.searchReadBound,constant,zaentrum-portal,appscall.searchReadBound,3 * time.Second,,server/internal/api/appscall.go:33
 constant:zaentrum-portal:appsshow.maxCards,constant,zaentrum-portal,appsshow.maxCards,20,,server/internal/api/appsshow.go:27
 constant:zaentrum-portal:appsshow.maxListRows,constant,zaentrum-portal,appsshow.maxListRows,50,,server/internal/api/appsshow.go:28
+constant:zaentrum-portal:automation.automationLeeway,constant,zaentrum-portal,automation.automationLeeway,5 * time.Second,,server/internal/pass/automation.go:29
 constant:zaentrum-portal:automationapprove.mostNote,constant,zaentrum-portal,automationapprove.mostNote,120,,server/internal/api/automationapprove.go:21
+constant:zaentrum-portal:automationbody.pageSize,constant,zaentrum-portal,automationbody.pageSize,50,,server/internal/api/automationbody.go:90
+constant:zaentrum-portal:automationcall.defaultCallTimeout,constant,zaentrum-portal,automationcall.defaultCallTimeout,time.Minute,,server/internal/api/automationcall.go:348
+constant:zaentrum-portal:automationcall.mostCallTimeout,constant,zaentrum-portal,automationcall.mostCallTimeout,10 * time.Minute,,server/internal/api/automationcall.go:349
 constant:zaentrum-portal:automationload.automationLoadTimeout,constant,zaentrum-portal,automationload.automationLoadTimeout,30 * time.Second,,server/internal/api/automationload.go:48
 constant:zaentrum-portal:automationload.mostLeftProblems,constant,zaentrum-portal,automationload.mostLeftProblems,20,,server/internal/api/automationload.go:49
 constant:zaentrum-portal:automationloader.automationAddons,constant,zaentrum-portal,automationloader.automationAddons,4,,server/internal/api/automationloader.go:23
 constant:zaentrum-portal:automationrun.mostText,constant,zaentrum-portal,automationrun.mostText,200,,server/internal/api/automationrun.go:22
-constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:274
-constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:273
+constant:zaentrum-portal:automationruns.Places,constant,zaentrum-portal,automationruns.Places,10,,server/internal/store/automationruns.go:22
+constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:278
+constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:277
 constant:zaentrum-portal:automations.versionsShown,constant,zaentrum-portal,automations.versionsShown,50,,server/internal/api/automations.go:35
 constant:zaentrum-portal:backups.DAY_MS,constant,zaentrum-portal,backups.DAY_MS,24 * 60 * 60 * 1000,,src/lib/backups.ts:327
 constant:zaentrum-portal:backups.backupsKeptLeast,constant,zaentrum-portal,backups.backupsKeptLeast,1,,server/internal/api/backups.go:75
@@ -1654,8 +1662,15 @@ constant:zaentrum-portal:client.otherWordsKept,constant,zaentrum-portal,client.o
 constant:zaentrum-portal:client.otherWordsLength,constant,zaentrum-portal,client.otherWordsLength,200,,server/internal/keycloak/client.go:384
 constant:zaentrum-portal:client.pageSize,constant,zaentrum-portal,client.pageSize,100,,server/internal/keycloak/client.go:36
 constant:zaentrum-portal:codes.codeClaim,constant,zaentrum-portal,codes.codeClaim,45 * time.Second,,server/internal/store/codes.go:17
+constant:zaentrum-portal:commandkeys.commandKeySweepEvery,constant,zaentrum-portal,commandkeys.commandKeySweepEvery,time.Hour,,server/internal/api/commandkeys.go:41
+constant:zaentrum-portal:commandkeys.keyBeatEach,constant,zaentrum-portal,commandkeys.keyBeatEach,10 * time.Second,,server/internal/api/commandkeys.go:37
+constant:zaentrum-portal:commandkeys.mostKey,constant,zaentrum-portal,commandkeys.mostKey,600,,server/internal/api/commandkeys.go:35
+constant:zaentrum-portal:commandkeys.mostKeyed,constant,zaentrum-portal,commandkeys.mostKeyed,time.Minute,,server/internal/api/commandkeys.go:36
 constant:zaentrum-portal:confirm.MAX_REPLICAS,constant,zaentrum-portal,confirm.MAX_REPLICAS,20,,src/lib/confirm.ts:37
 constant:zaentrum-portal:decode.mostNested,constant,zaentrum-portal,decode.mostNested,64,,server/internal/flow/decode.go:20
+constant:zaentrum-portal:draft.GIVE_UP_MS,constant,zaentrum-portal,draft.GIVE_UP_MS,30_000,,src/lib/draft.ts:72
+constant:zaentrum-portal:draft.LATE_MS,constant,zaentrum-portal,draft.LATE_MS,10_000,,src/lib/draft.ts:70
+constant:zaentrum-portal:draft.SAVE_AFTER_MS,constant,zaentrum-portal,draft.SAVE_AFTER_MS,1000,,src/lib/draft.ts:69
 constant:zaentrum-portal:drawing.CARD_HEIGHT,constant,zaentrum-portal,drawing.CARD_HEIGHT,62,,src/lib/flow/drawing.ts:37
 constant:zaentrum-portal:drawing.CARD_WIDTH,constant,zaentrum-portal,drawing.CARD_WIDTH,168,,src/lib/flow/drawing.ts:36
 constant:zaentrum-portal:drawing.EXIT_LINE,constant,zaentrum-portal,drawing.EXIT_LINE,18,,src/lib/flow/drawing.ts:38
@@ -1663,6 +1678,11 @@ constant:zaentrum-portal:drawing.FRAME_HEAD,constant,zaentrum-portal,drawing.FRA
 constant:zaentrum-portal:drawing.FRAME_PAD,constant,zaentrum-portal,drawing.FRAME_PAD,24,,src/lib/flow/drawing.ts:39
 constant:zaentrum-portal:drawing.GAP_X,constant,zaentrum-portal,drawing.GAP_X,72,,src/lib/flow/drawing.ts:42
 constant:zaentrum-portal:drawing.GAP_Y,constant,zaentrum-portal,drawing.GAP_Y,24,,src/lib/flow/drawing.ts:43
+constant:zaentrum-portal:editing.PAUSE_MS,constant,zaentrum-portal,editing.PAUSE_MS,1000,,src/lib/editing.ts:13
+constant:zaentrum-portal:engine.mostLimit,constant,zaentrum-portal,engine.mostLimit,30 * 24 * time.Hour,,server/internal/runner/engine.go:25
+constant:zaentrum-portal:engine.mostSending,constant,zaentrum-portal,engine.mostSending,6 * 24 * time.Hour,,server/internal/runner/engine.go:28
+constant:zaentrum-portal:engine.mostSteps,constant,zaentrum-portal,engine.mostSteps,100_000,,server/internal/runner/engine.go:23
+constant:zaentrum-portal:engine.mostStraight,constant,zaentrum-portal,engine.mostStraight,1_000,,server/internal/runner/engine.go:24
 constant:zaentrum-portal:extends.appsSchema,constant,zaentrum-portal,extends.appsSchema,1,,server/internal/api/extends.go:36
 constant:zaentrum-portal:extends.maxActionAsk,constant,zaentrum-portal,extends.maxActionAsk,200,,server/internal/api/extends.go:326
 constant:zaentrum-portal:extends.maxActionLabel,constant,zaentrum-portal,extends.maxActionLabel,24,,server/internal/api/extends.go:325
@@ -1752,6 +1772,9 @@ constant:zaentrum-portal:peoplecodes.codesTimeout,constant,zaentrum-portal,peopl
 constant:zaentrum-portal:peoplecodes.deletionEnds,constant,zaentrum-portal,peoplecodes.deletionEnds,10 * time.Minute,,server/internal/api/peoplecodes.go:52
 constant:zaentrum-portal:ratelimit.maxKeys,constant,zaentrum-portal,ratelimit.maxKeys,100_000,,server/internal/ratelimit/ratelimit.go:16
 constant:zaentrum-portal:rights.MaxStreams,constant,zaentrum-portal,rights.MaxStreams,10,,server/internal/people/rights.go:34
+constant:zaentrum-portal:run.longest,constant,zaentrum-portal,run.longest,36500 * 24 * time.Hour,,server/internal/flow/run.go:58
+constant:zaentrum-portal:run.mostNotBegun,constant,zaentrum-portal,run.mostNotBegun,10_000,,server/internal/runner/run.go:19
+constant:zaentrum-portal:schedule.mostDaysAhead,constant,zaentrum-portal,schedule.mostDaysAhead,8*366 + 2,,server/internal/runner/schedule.go:93
 constant:zaentrum-portal:seal.SealLifetime,constant,zaentrum-portal,seal.SealLifetime,24 * time.Hour,,server/internal/pass/seal.go:36
 constant:zaentrum-portal:setup.STALE_SCAN_MS,constant,zaentrum-portal,setup.STALE_SCAN_MS,30 * 60 * 1000,,src/lib/setup.ts:239
 constant:zaentrum-portal:setup.maxTMDBKey,constant,zaentrum-portal,setup.maxTMDBKey,4096,,server/internal/api/setup.go:55
@@ -2669,63 +2692,64 @@ route:live-worker:GET /v1/status,route,live-worker,GET /v1/status,,,internal/sup
 route:live-worker:POST /v1/init,route,live-worker,POST /v1/init,,,internal/supervisor/http.go:39
 route:live-worker:POST /v1/segment,route,live-worker,POST /v1/segment,,,internal/supervisor/http.go:38
 route:live-worker:POST /v1/subtitle,route,live-worker,POST /v1/subtitle,,,internal/supervisor/http.go:40
-route:zaentrum-portal:ANY /api/portal/apps/{key}/*,route,zaentrum-portal,ANY /api/portal/apps/{key}/*,,,server/internal/api/api.go:208
-route:zaentrum-portal:DELETE /api/portal/addon-charts/{name},route,zaentrum-portal,DELETE /api/portal/addon-charts/{name},,,server/internal/api/api.go:301
-route:zaentrum-portal:DELETE /api/portal/addons/{key},route,zaentrum-portal,DELETE /api/portal/addons/{key},,,server/internal/api/api.go:284
-route:zaentrum-portal:DELETE /api/portal/apps/{key},route,zaentrum-portal,DELETE /api/portal/apps/{key},,,server/internal/api/api.go:307
-route:zaentrum-portal:DELETE /api/portal/extensions/{key},route,zaentrum-portal,DELETE /api/portal/extensions/{key},,,server/internal/api/api.go:418
-route:zaentrum-portal:DELETE /api/portal/mail,route,zaentrum-portal,DELETE /api/portal/mail,,,server/internal/api/api.go:382
-route:zaentrum-portal:DELETE /api/portal/me,route,zaentrum-portal,DELETE /api/portal/me,,,server/internal/api/api.go:249
-route:zaentrum-portal:DELETE /api/portal/me/notices/{id},route,zaentrum-portal,DELETE /api/portal/me/notices/{id},,,server/internal/api/api.go:269
-route:zaentrum-portal:DELETE /api/portal/people/{id},route,zaentrum-portal,DELETE /api/portal/people/{id},,,server/internal/api/api.go:363
-route:zaentrum-portal:DELETE /api/portal/people/{id}/lock,route,zaentrum-portal,DELETE /api/portal/people/{id}/lock,,,server/internal/api/api.go:369
-route:zaentrum-portal:DELETE /api/portal/people/{id}/second-factor,route,zaentrum-portal,DELETE /api/portal/people/{id}/second-factor,,,server/internal/api/api.go:370
-route:zaentrum-portal:DELETE /api/portal/setup/complete,route,zaentrum-portal,DELETE /api/portal/setup/complete,,,server/internal/api/api.go:350
-route:zaentrum-portal:DELETE /api/portal/spaces/{key},route,zaentrum-portal,DELETE /api/portal/spaces/{key},,,server/internal/api/api.go:312
-route:zaentrum-portal:DELETE /api/portal/tiles/{key},route,zaentrum-portal,DELETE /api/portal/tiles/{key},,,server/internal/api/api.go:317
+route:zaentrum-portal:ANY /api/portal/apps/{key}/*,route,zaentrum-portal,ANY /api/portal/apps/{key}/*,,,server/internal/api/api.go:217
+route:zaentrum-portal:DELETE /api/portal/addon-charts/{name},route,zaentrum-portal,DELETE /api/portal/addon-charts/{name},,,server/internal/api/api.go:310
+route:zaentrum-portal:DELETE /api/portal/addons/{key},route,zaentrum-portal,DELETE /api/portal/addons/{key},,,server/internal/api/api.go:293
+route:zaentrum-portal:DELETE /api/portal/apps/{key},route,zaentrum-portal,DELETE /api/portal/apps/{key},,,server/internal/api/api.go:316
+route:zaentrum-portal:DELETE /api/portal/extensions/{key},route,zaentrum-portal,DELETE /api/portal/extensions/{key},,,server/internal/api/api.go:427
+route:zaentrum-portal:DELETE /api/portal/mail,route,zaentrum-portal,DELETE /api/portal/mail,,,server/internal/api/api.go:391
+route:zaentrum-portal:DELETE /api/portal/me,route,zaentrum-portal,DELETE /api/portal/me,,,server/internal/api/api.go:258
+route:zaentrum-portal:DELETE /api/portal/me/notices/{id},route,zaentrum-portal,DELETE /api/portal/me/notices/{id},,,server/internal/api/api.go:278
+route:zaentrum-portal:DELETE /api/portal/people/{id},route,zaentrum-portal,DELETE /api/portal/people/{id},,,server/internal/api/api.go:372
+route:zaentrum-portal:DELETE /api/portal/people/{id}/lock,route,zaentrum-portal,DELETE /api/portal/people/{id}/lock,,,server/internal/api/api.go:378
+route:zaentrum-portal:DELETE /api/portal/people/{id}/second-factor,route,zaentrum-portal,DELETE /api/portal/people/{id}/second-factor,,,server/internal/api/api.go:379
+route:zaentrum-portal:DELETE /api/portal/setup/complete,route,zaentrum-portal,DELETE /api/portal/setup/complete,,,server/internal/api/api.go:359
+route:zaentrum-portal:DELETE /api/portal/spaces/{key},route,zaentrum-portal,DELETE /api/portal/spaces/{key},,,server/internal/api/api.go:321
+route:zaentrum-portal:DELETE /api/portal/tiles/{key},route,zaentrum-portal,DELETE /api/portal/tiles/{key},,,server/internal/api/api.go:326
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},,,server/internal/api/automations.go:43
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,,,server/internal/api/automations.go:46
 route:zaentrum-portal:GET /actuator/health/liveness,route,zaentrum-portal,GET /actuator/health/liveness,,,server/cmd/server/main.go:128
 route:zaentrum-portal:GET /actuator/health/readiness,route,zaentrum-portal,GET /actuator/health/readiness,,,server/cmd/server/main.go:129
-route:zaentrum-portal:GET /api/portal/accounts/{sub},route,zaentrum-portal,GET /api/portal/accounts/{sub},,,server/internal/api/api.go:237
-route:zaentrum-portal:GET /api/portal/addon-charts,route,zaentrum-portal,GET /api/portal/addon-charts,,,server/internal/api/api.go:297
-route:zaentrum-portal:GET /api/portal/addon-charts/{name},route,zaentrum-portal,GET /api/portal/addon-charts/{name},,,server/internal/api/api.go:299
-route:zaentrum-portal:GET /api/portal/addons,route,zaentrum-portal,GET /api/portal/addons,,,server/internal/api/api.go:281
-route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions,route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions,,,server/internal/api/api.go:289
-route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:290
-route:zaentrum-portal:GET /api/portal/addons/{key},route,zaentrum-portal,GET /api/portal/addons/{key},,,server/internal/api/api.go:283
-route:zaentrum-portal:GET /api/portal/alerts,route,zaentrum-portal,GET /api/portal/alerts,,,server/internal/api/api.go:388
-route:zaentrum-portal:GET /api/portal/apps,route,zaentrum-portal,GET /api/portal/apps,,,server/internal/api/api.go:304
-route:zaentrum-portal:GET /api/portal/backups,route,zaentrum-portal,GET /api/portal/backups,,,server/internal/api/api.go:395
-route:zaentrum-portal:GET /api/portal/cli/discovery,route,zaentrum-portal,GET /api/portal/cli/discovery,,,server/internal/api/api.go:215
-route:zaentrum-portal:GET /api/portal/contributions,route,zaentrum-portal,GET /api/portal/contributions,,,server/internal/api/api.go:288
-route:zaentrum-portal:GET /api/portal/contributions/chino,route,zaentrum-portal,GET /api/portal/contributions/chino,,,server/internal/api/api.go:257
-route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/pictures/{seal},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/pictures/{seal},,,server/internal/api/api.go:233
-route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/{key},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/{key},,,server/internal/api/api.go:258
-route:zaentrum-portal:GET /api/portal/debug/db/rows,route,zaentrum-portal,GET /api/portal/debug/db/rows,,,server/internal/api/api.go:340
-route:zaentrum-portal:GET /api/portal/debug/db/tables,route,zaentrum-portal,GET /api/portal/debug/db/tables,,,server/internal/api/api.go:339
-route:zaentrum-portal:GET /api/portal/debug/kafka/events,route,zaentrum-portal,GET /api/portal/debug/kafka/events,,,server/internal/api/api.go:336
-route:zaentrum-portal:GET /api/portal/debug/kafka/topology,route,zaentrum-portal,GET /api/portal/debug/kafka/topology,,,server/internal/api/api.go:335
-route:zaentrum-portal:GET /api/portal/debug/logs,route,zaentrum-portal,GET /api/portal/debug/logs,,,server/internal/api/api.go:332
-route:zaentrum-portal:GET /api/portal/debug/pods,route,zaentrum-portal,GET /api/portal/debug/pods,,,server/internal/api/api.go:331
-route:zaentrum-portal:GET /api/portal/debug/support-bundle,route,zaentrum-portal,GET /api/portal/debug/support-bundle,,,server/internal/api/api.go:343
-route:zaentrum-portal:GET /api/portal/extensions,route,zaentrum-portal,GET /api/portal/extensions,,,server/internal/api/api.go:415
-route:zaentrum-portal:GET /api/portal/invites/{token},route,zaentrum-portal,GET /api/portal/invites/{token},,,server/internal/api/api.go:221
-route:zaentrum-portal:GET /api/portal/launchpad,route,zaentrum-portal,GET /api/portal/launchpad,,,server/internal/api/api.go:244
-route:zaentrum-portal:GET /api/portal/mail,route,zaentrum-portal,GET /api/portal/mail,,,server/internal/api/api.go:379
-route:zaentrum-portal:GET /api/portal/me,route,zaentrum-portal,GET /api/portal/me,,,server/internal/api/api.go:245
-route:zaentrum-portal:GET /api/portal/me/notices,route,zaentrum-portal,GET /api/portal/me/notices,,,server/internal/api/api.go:265
-route:zaentrum-portal:GET /api/portal/notices,route,zaentrum-portal,GET /api/portal/notices,,,server/internal/api/api.go:375
-route:zaentrum-portal:GET /api/portal/operator,route,zaentrum-portal,GET /api/portal/operator,,,server/internal/api/api.go:321
-route:zaentrum-portal:GET /api/portal/pass/keys,route,zaentrum-portal,GET /api/portal/pass/keys,,,server/internal/api/api.go:227
-route:zaentrum-portal:GET /api/portal/people,route,zaentrum-portal,GET /api/portal/people,,,server/internal/api/api.go:360
-route:zaentrum-portal:GET /api/portal/people/{id},route,zaentrum-portal,GET /api/portal/people/{id},,,server/internal/api/api.go:368
-route:zaentrum-portal:GET /api/portal/setup,route,zaentrum-portal,GET /api/portal/setup,,,server/internal/api/api.go:347
-route:zaentrum-portal:GET /api/portal/setup/complete,route,zaentrum-portal,GET /api/portal/setup/complete,,,server/internal/api/api.go:348
-route:zaentrum-portal:GET /api/portal/slots/{slot},route,zaentrum-portal,GET /api/portal/slots/{slot},,,server/internal/api/api.go:252
-route:zaentrum-portal:GET /api/portal/spaces,route,zaentrum-portal,GET /api/portal/spaces,,,server/internal/api/api.go:309
-route:zaentrum-portal:GET /api/portal/storage,route,zaentrum-portal,GET /api/portal/storage,,,server/internal/api/api.go:403
-route:zaentrum-portal:GET /api/portal/tiles,route,zaentrum-portal,GET /api/portal/tiles,,,server/internal/api/api.go:314
+route:zaentrum-portal:GET /api/portal/accounts/{sub},route,zaentrum-portal,GET /api/portal/accounts/{sub},,,server/internal/api/api.go:246
+route:zaentrum-portal:GET /api/portal/addon-charts,route,zaentrum-portal,GET /api/portal/addon-charts,,,server/internal/api/api.go:306
+route:zaentrum-portal:GET /api/portal/addon-charts/{name},route,zaentrum-portal,GET /api/portal/addon-charts/{name},,,server/internal/api/api.go:308
+route:zaentrum-portal:GET /api/portal/addons,route,zaentrum-portal,GET /api/portal/addons,,,server/internal/api/api.go:290
+route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions,route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions,,,server/internal/api/api.go:298
+route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:299
+route:zaentrum-portal:GET /api/portal/addons/{key},route,zaentrum-portal,GET /api/portal/addons/{key},,,server/internal/api/api.go:292
+route:zaentrum-portal:GET /api/portal/alerts,route,zaentrum-portal,GET /api/portal/alerts,,,server/internal/api/api.go:397
+route:zaentrum-portal:GET /api/portal/apps,route,zaentrum-portal,GET /api/portal/apps,,,server/internal/api/api.go:313
+route:zaentrum-portal:GET /api/portal/backups,route,zaentrum-portal,GET /api/portal/backups,,,server/internal/api/api.go:404
+route:zaentrum-portal:GET /api/portal/cli/discovery,route,zaentrum-portal,GET /api/portal/cli/discovery,,,server/internal/api/api.go:224
+route:zaentrum-portal:GET /api/portal/contributions,route,zaentrum-portal,GET /api/portal/contributions,,,server/internal/api/api.go:297
+route:zaentrum-portal:GET /api/portal/contributions/chino,route,zaentrum-portal,GET /api/portal/contributions/chino,,,server/internal/api/api.go:266
+route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/pictures/{seal},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/pictures/{seal},,,server/internal/api/api.go:242
+route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/{key},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/{key},,,server/internal/api/api.go:267
+route:zaentrum-portal:GET /api/portal/debug/db/rows,route,zaentrum-portal,GET /api/portal/debug/db/rows,,,server/internal/api/api.go:349
+route:zaentrum-portal:GET /api/portal/debug/db/tables,route,zaentrum-portal,GET /api/portal/debug/db/tables,,,server/internal/api/api.go:348
+route:zaentrum-portal:GET /api/portal/debug/kafka/events,route,zaentrum-portal,GET /api/portal/debug/kafka/events,,,server/internal/api/api.go:345
+route:zaentrum-portal:GET /api/portal/debug/kafka/topology,route,zaentrum-portal,GET /api/portal/debug/kafka/topology,,,server/internal/api/api.go:344
+route:zaentrum-portal:GET /api/portal/debug/logs,route,zaentrum-portal,GET /api/portal/debug/logs,,,server/internal/api/api.go:341
+route:zaentrum-portal:GET /api/portal/debug/pods,route,zaentrum-portal,GET /api/portal/debug/pods,,,server/internal/api/api.go:340
+route:zaentrum-portal:GET /api/portal/debug/support-bundle,route,zaentrum-portal,GET /api/portal/debug/support-bundle,,,server/internal/api/api.go:352
+route:zaentrum-portal:GET /api/portal/extensions,route,zaentrum-portal,GET /api/portal/extensions,,,server/internal/api/api.go:424
+route:zaentrum-portal:GET /api/portal/invites/{token},route,zaentrum-portal,GET /api/portal/invites/{token},,,server/internal/api/api.go:230
+route:zaentrum-portal:GET /api/portal/launchpad,route,zaentrum-portal,GET /api/portal/launchpad,,,server/internal/api/api.go:253
+route:zaentrum-portal:GET /api/portal/mail,route,zaentrum-portal,GET /api/portal/mail,,,server/internal/api/api.go:388
+route:zaentrum-portal:GET /api/portal/me,route,zaentrum-portal,GET /api/portal/me,,,server/internal/api/api.go:254
+route:zaentrum-portal:GET /api/portal/me/notices,route,zaentrum-portal,GET /api/portal/me/notices,,,server/internal/api/api.go:274
+route:zaentrum-portal:GET /api/portal/notices,route,zaentrum-portal,GET /api/portal/notices,,,server/internal/api/api.go:384
+route:zaentrum-portal:GET /api/portal/operator,route,zaentrum-portal,GET /api/portal/operator,,,server/internal/api/api.go:330
+route:zaentrum-portal:GET /api/portal/pass/keys,route,zaentrum-portal,GET /api/portal/pass/keys,,,server/internal/api/api.go:236
+route:zaentrum-portal:GET /api/portal/people,route,zaentrum-portal,GET /api/portal/people,,,server/internal/api/api.go:369
+route:zaentrum-portal:GET /api/portal/people/{id},route,zaentrum-portal,GET /api/portal/people/{id},,,server/internal/api/api.go:377
+route:zaentrum-portal:GET /api/portal/setup,route,zaentrum-portal,GET /api/portal/setup,,,server/internal/api/api.go:356
+route:zaentrum-portal:GET /api/portal/setup/complete,route,zaentrum-portal,GET /api/portal/setup/complete,,,server/internal/api/api.go:357
+route:zaentrum-portal:GET /api/portal/slots/{slot},route,zaentrum-portal,GET /api/portal/slots/{slot},,,server/internal/api/api.go:261
+route:zaentrum-portal:GET /api/portal/spaces,route,zaentrum-portal,GET /api/portal/spaces,,,server/internal/api/api.go:318
+route:zaentrum-portal:GET /api/portal/storage,route,zaentrum-portal,GET /api/portal/storage,,,server/internal/api/api.go:412
+route:zaentrum-portal:GET /api/portal/tiles,route,zaentrum-portal,GET /api/portal/tiles,,,server/internal/api/api.go:323
+route:zaentrum-portal:GET /automation-steps,route,zaentrum-portal,GET /automation-steps,,,server/internal/api/automations.go:57
 route:zaentrum-portal:GET /automations,route,zaentrum-portal,GET /automations,,,server/internal/api/automations.go:39
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},,,server/internal/api/automations.go:42
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/changes,route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/changes,,,server/internal/api/automations.go:49
@@ -2733,48 +2757,48 @@ route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,,,server/internal/api/automations.go:47
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},,,server/internal/api/automations.go:48
 route:zaentrum-portal:GET /healthz,route,zaentrum-portal,GET /healthz,,,server/cmd/server/main.go:127
-route:zaentrum-portal:PATCH /api/portal/addon-charts/{name},route,zaentrum-portal,PATCH /api/portal/addon-charts/{name},,,server/internal/api/api.go:300
-route:zaentrum-portal:PATCH /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,PATCH /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:291
-route:zaentrum-portal:PATCH /api/portal/alerts/settings,route,zaentrum-portal,PATCH /api/portal/alerts/settings,,,server/internal/api/api.go:389
-route:zaentrum-portal:PATCH /api/portal/apps/{key},route,zaentrum-portal,PATCH /api/portal/apps/{key},,,server/internal/api/api.go:306
-route:zaentrum-portal:PATCH /api/portal/backups,route,zaentrum-portal,PATCH /api/portal/backups,,,server/internal/api/api.go:396
-route:zaentrum-portal:PATCH /api/portal/extensions/{key},route,zaentrum-portal,PATCH /api/portal/extensions/{key},,,server/internal/api/api.go:417
-route:zaentrum-portal:PATCH /api/portal/mail,route,zaentrum-portal,PATCH /api/portal/mail,,,server/internal/api/api.go:381
-route:zaentrum-portal:PATCH /api/portal/operator,route,zaentrum-portal,PATCH /api/portal/operator,,,server/internal/api/api.go:322
-route:zaentrum-portal:PATCH /api/portal/people/{id},route,zaentrum-portal,PATCH /api/portal/people/{id},,,server/internal/api/api.go:362
-route:zaentrum-portal:PATCH /api/portal/spaces/{key},route,zaentrum-portal,PATCH /api/portal/spaces/{key},,,server/internal/api/api.go:311
-route:zaentrum-portal:PATCH /api/portal/tiles/{key},route,zaentrum-portal,PATCH /api/portal/tiles/{key},,,server/internal/api/api.go:316
+route:zaentrum-portal:PATCH /api/portal/addon-charts/{name},route,zaentrum-portal,PATCH /api/portal/addon-charts/{name},,,server/internal/api/api.go:309
+route:zaentrum-portal:PATCH /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,PATCH /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:300
+route:zaentrum-portal:PATCH /api/portal/alerts/settings,route,zaentrum-portal,PATCH /api/portal/alerts/settings,,,server/internal/api/api.go:398
+route:zaentrum-portal:PATCH /api/portal/apps/{key},route,zaentrum-portal,PATCH /api/portal/apps/{key},,,server/internal/api/api.go:315
+route:zaentrum-portal:PATCH /api/portal/backups,route,zaentrum-portal,PATCH /api/portal/backups,,,server/internal/api/api.go:405
+route:zaentrum-portal:PATCH /api/portal/extensions/{key},route,zaentrum-portal,PATCH /api/portal/extensions/{key},,,server/internal/api/api.go:426
+route:zaentrum-portal:PATCH /api/portal/mail,route,zaentrum-portal,PATCH /api/portal/mail,,,server/internal/api/api.go:390
+route:zaentrum-portal:PATCH /api/portal/operator,route,zaentrum-portal,PATCH /api/portal/operator,,,server/internal/api/api.go:331
+route:zaentrum-portal:PATCH /api/portal/people/{id},route,zaentrum-portal,PATCH /api/portal/people/{id},,,server/internal/api/api.go:371
+route:zaentrum-portal:PATCH /api/portal/spaces/{key},route,zaentrum-portal,PATCH /api/portal/spaces/{key},,,server/internal/api/api.go:320
+route:zaentrum-portal:PATCH /api/portal/tiles/{key},route,zaentrum-portal,PATCH /api/portal/tiles/{key},,,server/internal/api/api.go:325
 route:zaentrum-portal:PATCH /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/settings,route,zaentrum-portal,PATCH /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/settings,,,server/internal/api/automations.go:55
-route:zaentrum-portal:POST /api/portal/addon-charts,route,zaentrum-portal,POST /api/portal/addon-charts,,,server/internal/api/api.go:298
-route:zaentrum-portal:POST /api/portal/addon-charts/{name}/install,route,zaentrum-portal,POST /api/portal/addon-charts/{name}/install,,,server/internal/api/api.go:302
-route:zaentrum-portal:POST /api/portal/addons,route,zaentrum-portal,POST /api/portal/addons,,,server/internal/api/api.go:282
-route:zaentrum-portal:POST /api/portal/addons/{addon}/contributions/approve,route,zaentrum-portal,POST /api/portal/addons/{addon}/contributions/approve,,,server/internal/api/api.go:292
-route:zaentrum-portal:POST /api/portal/alerts/read-all,route,zaentrum-portal,POST /api/portal/alerts/read-all,,,server/internal/api/api.go:390
-route:zaentrum-portal:POST /api/portal/alerts/{id}/read,route,zaentrum-portal,POST /api/portal/alerts/{id}/read,,,server/internal/api/api.go:391
-route:zaentrum-portal:POST /api/portal/apps,route,zaentrum-portal,POST /api/portal/apps,,,server/internal/api/api.go:305
-route:zaentrum-portal:POST /api/portal/backups,route,zaentrum-portal,POST /api/portal/backups,,,server/internal/api/api.go:397
-route:zaentrum-portal:POST /api/portal/backups/look,route,zaentrum-portal,POST /api/portal/backups/look,,,server/internal/api/api.go:398
-route:zaentrum-portal:POST /api/portal/backups/{name}/restore,route,zaentrum-portal,POST /api/portal/backups/{name}/restore,,,server/internal/api/api.go:399
-route:zaentrum-portal:POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},route,zaentrum-portal,POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},,,server/internal/api/api.go:259
-route:zaentrum-portal:POST /api/portal/extensions,route,zaentrum-portal,POST /api/portal/extensions,,,server/internal/api/api.go:416
-route:zaentrum-portal:POST /api/portal/invites/{token},route,zaentrum-portal,POST /api/portal/invites/{token},,,server/internal/api/api.go:222
-route:zaentrum-portal:POST /api/portal/mail/test,route,zaentrum-portal,POST /api/portal/mail/test,,,server/internal/api/api.go:383
-route:zaentrum-portal:POST /api/portal/me/notices,route,zaentrum-portal,POST /api/portal/me/notices,,,server/internal/api/api.go:266
-route:zaentrum-portal:POST /api/portal/me/notices/read-all,route,zaentrum-portal,POST /api/portal/me/notices/read-all,,,server/internal/api/api.go:267
-route:zaentrum-portal:POST /api/portal/me/notices/{id}/read,route,zaentrum-portal,POST /api/portal/me/notices/{id}/read,,,server/internal/api/api.go:268
-route:zaentrum-portal:POST /api/portal/notices,route,zaentrum-portal,POST /api/portal/notices,,,server/internal/api/api.go:272
-route:zaentrum-portal:POST /api/portal/operator/apply-update,route,zaentrum-portal,POST /api/portal/operator/apply-update,,,server/internal/api/api.go:323
-route:zaentrum-portal:POST /api/portal/operator/instances/{name}/restart,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/restart,,,server/internal/api/api.go:328
-route:zaentrum-portal:POST /api/portal/operator/instances/{name}/scale,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/scale,,,server/internal/api/api.go:327
-route:zaentrum-portal:POST /api/portal/operator/verify,route,zaentrum-portal,POST /api/portal/operator/verify,,,server/internal/api/api.go:326
-route:zaentrum-portal:POST /api/portal/people,route,zaentrum-portal,POST /api/portal/people,,,server/internal/api/api.go:361
-route:zaentrum-portal:POST /api/portal/people/{id}/invite,route,zaentrum-portal,POST /api/portal/people/{id}/invite,,,server/internal/api/api.go:364
-route:zaentrum-portal:POST /api/portal/setup/complete,route,zaentrum-portal,POST /api/portal/setup/complete,,,server/internal/api/api.go:349
-route:zaentrum-portal:POST /api/portal/setup/library/scan,route,zaentrum-portal,POST /api/portal/setup/library/scan,,,server/internal/api/api.go:352
-route:zaentrum-portal:POST /api/portal/setup/metadata,route,zaentrum-portal,POST /api/portal/setup/metadata,,,server/internal/api/api.go:351
-route:zaentrum-portal:POST /api/portal/spaces,route,zaentrum-portal,POST /api/portal/spaces,,,server/internal/api/api.go:310
-route:zaentrum-portal:POST /api/portal/storage/measure,route,zaentrum-portal,POST /api/portal/storage/measure,,,server/internal/api/api.go:404
-route:zaentrum-portal:POST /api/portal/tiles,route,zaentrum-portal,POST /api/portal/tiles,,,server/internal/api/api.go:315
+route:zaentrum-portal:POST /api/portal/addon-charts,route,zaentrum-portal,POST /api/portal/addon-charts,,,server/internal/api/api.go:307
+route:zaentrum-portal:POST /api/portal/addon-charts/{name}/install,route,zaentrum-portal,POST /api/portal/addon-charts/{name}/install,,,server/internal/api/api.go:311
+route:zaentrum-portal:POST /api/portal/addons,route,zaentrum-portal,POST /api/portal/addons,,,server/internal/api/api.go:291
+route:zaentrum-portal:POST /api/portal/addons/{addon}/contributions/approve,route,zaentrum-portal,POST /api/portal/addons/{addon}/contributions/approve,,,server/internal/api/api.go:301
+route:zaentrum-portal:POST /api/portal/alerts/read-all,route,zaentrum-portal,POST /api/portal/alerts/read-all,,,server/internal/api/api.go:399
+route:zaentrum-portal:POST /api/portal/alerts/{id}/read,route,zaentrum-portal,POST /api/portal/alerts/{id}/read,,,server/internal/api/api.go:400
+route:zaentrum-portal:POST /api/portal/apps,route,zaentrum-portal,POST /api/portal/apps,,,server/internal/api/api.go:314
+route:zaentrum-portal:POST /api/portal/backups,route,zaentrum-portal,POST /api/portal/backups,,,server/internal/api/api.go:406
+route:zaentrum-portal:POST /api/portal/backups/look,route,zaentrum-portal,POST /api/portal/backups/look,,,server/internal/api/api.go:407
+route:zaentrum-portal:POST /api/portal/backups/{name}/restore,route,zaentrum-portal,POST /api/portal/backups/{name}/restore,,,server/internal/api/api.go:408
+route:zaentrum-portal:POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},route,zaentrum-portal,POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},,,server/internal/api/api.go:268
+route:zaentrum-portal:POST /api/portal/extensions,route,zaentrum-portal,POST /api/portal/extensions,,,server/internal/api/api.go:425
+route:zaentrum-portal:POST /api/portal/invites/{token},route,zaentrum-portal,POST /api/portal/invites/{token},,,server/internal/api/api.go:231
+route:zaentrum-portal:POST /api/portal/mail/test,route,zaentrum-portal,POST /api/portal/mail/test,,,server/internal/api/api.go:392
+route:zaentrum-portal:POST /api/portal/me/notices,route,zaentrum-portal,POST /api/portal/me/notices,,,server/internal/api/api.go:275
+route:zaentrum-portal:POST /api/portal/me/notices/read-all,route,zaentrum-portal,POST /api/portal/me/notices/read-all,,,server/internal/api/api.go:276
+route:zaentrum-portal:POST /api/portal/me/notices/{id}/read,route,zaentrum-portal,POST /api/portal/me/notices/{id}/read,,,server/internal/api/api.go:277
+route:zaentrum-portal:POST /api/portal/notices,route,zaentrum-portal,POST /api/portal/notices,,,server/internal/api/api.go:281
+route:zaentrum-portal:POST /api/portal/operator/apply-update,route,zaentrum-portal,POST /api/portal/operator/apply-update,,,server/internal/api/api.go:332
+route:zaentrum-portal:POST /api/portal/operator/instances/{name}/restart,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/restart,,,server/internal/api/api.go:337
+route:zaentrum-portal:POST /api/portal/operator/instances/{name}/scale,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/scale,,,server/internal/api/api.go:336
+route:zaentrum-portal:POST /api/portal/operator/verify,route,zaentrum-portal,POST /api/portal/operator/verify,,,server/internal/api/api.go:335
+route:zaentrum-portal:POST /api/portal/people,route,zaentrum-portal,POST /api/portal/people,,,server/internal/api/api.go:370
+route:zaentrum-portal:POST /api/portal/people/{id}/invite,route,zaentrum-portal,POST /api/portal/people/{id}/invite,,,server/internal/api/api.go:373
+route:zaentrum-portal:POST /api/portal/setup/complete,route,zaentrum-portal,POST /api/portal/setup/complete,,,server/internal/api/api.go:358
+route:zaentrum-portal:POST /api/portal/setup/library/scan,route,zaentrum-portal,POST /api/portal/setup/library/scan,,,server/internal/api/api.go:361
+route:zaentrum-portal:POST /api/portal/setup/metadata,route,zaentrum-portal,POST /api/portal/setup/metadata,,,server/internal/api/api.go:360
+route:zaentrum-portal:POST /api/portal/spaces,route,zaentrum-portal,POST /api/portal/spaces,,,server/internal/api/api.go:319
+route:zaentrum-portal:POST /api/portal/storage/measure,route,zaentrum-portal,POST /api/portal/storage/measure,,,server/internal/api/api.go:413
+route:zaentrum-portal:POST /api/portal/tiles,route,zaentrum-portal,POST /api/portal/tiles,,,server/internal/api/api.go:324
 route:zaentrum-portal:POST /automations,route,zaentrum-portal,POST /automations,,,server/internal/api/automations.go:40
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve,,,server/internal/api/automations.go:51
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/copy,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/copy,,,server/internal/api/automations.go:56
@@ -2782,7 +2806,7 @@ route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/pause,rout
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish,,,server/internal/api/automations.go:50
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/resume,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/resume,,,server/internal/api/automations.go:54
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw,,,server/internal/api/automations.go:52
-route:zaentrum-portal:PUT /api/portal/mail,route,zaentrum-portal,PUT /api/portal/mail,,,server/internal/api/api.go:380
+route:zaentrum-portal:PUT /api/portal/mail,route,zaentrum-portal,PUT /api/portal/mail,,,server/internal/api/api.go:389
 route:zaentrum-portal:PUT /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route,zaentrum-portal,PUT /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,,,server/internal/api/automations.go:45
 screen:chino-androidtv:AccountPickerScreen,screen,chino-androidtv,AccountPickerScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/auth/AccountPickerScreen.kt:1
 screen:chino-androidtv:AddonPageScreen,screen,chino-androidtv,AddonPageScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonPageScreen.kt:1
@@ -2872,6 +2896,7 @@ screen:katalog-manager-ui:ProcessingView,screen,katalog-manager-ui,ProcessingVie
 screen:katalog-manager-ui:RulesView,screen,katalog-manager-ui,RulesView,,,src/katalog/RulesView.tsx:1
 screen:katalog-manager-ui:ScanView,screen,katalog-manager-ui,ScanView,,,src/katalog/ScanView.tsx:1
 screen:katalog-manager-ui:SettingsView,screen,katalog-manager-ui,SettingsView,,,src/katalog/SettingsView.tsx:1
+screen:katalog-manager-ui:StoragesView,screen,katalog-manager-ui,StoragesView,,,src/katalog/StoragesView.tsx:1
 screen:zaentrum-portal:AddonChartWizard,screen,zaentrum-portal,AddonChartWizard,,,src/settings/AddonChartWizard.tsx:1
 screen:zaentrum-portal:AddonsPanel,screen,zaentrum-portal,AddonsPanel,,,src/settings/AddonsPanel.tsx:1
 screen:zaentrum-portal:AlertsPage,screen,zaentrum-portal,AlertsPage,,,src/alerts/AlertsPage.tsx:1
@@ -2879,6 +2904,7 @@ screen:zaentrum-portal:AppHost,screen,zaentrum-portal,AppHost,,,src/apps/AppHost
 screen:zaentrum-portal:AutomationPage,screen,zaentrum-portal,AutomationPage,,,src/automations/AutomationPage.tsx:1
 screen:zaentrum-portal:BackupsPage,screen,zaentrum-portal,BackupsPage,,,src/backups/BackupsPage.tsx:1
 screen:zaentrum-portal:DbConsole,screen,zaentrum-portal,DbConsole,,,src/debug/DbConsole.tsx:1
+screen:zaentrum-portal:EditorPage,screen,zaentrum-portal,EditorPage,,,src/automations/editor/EditorPage.tsx:1
 screen:zaentrum-portal:ExportConsole,screen,zaentrum-portal,ExportConsole,,,src/debug/ExportConsole.tsx:1
 screen:zaentrum-portal:InvitePage,screen,zaentrum-portal,InvitePage,,,src/invite/InvitePage.tsx:1
 screen:zaentrum-portal:KafkaConsole,screen,zaentrum-portal,KafkaConsole,,,src/debug/KafkaConsole.tsx:1
@@ -2907,7 +2933,7 @@ service:zaentrum-operator:katalog-manager-ui,service,zaentrum-operator,katalog-m
 service:zaentrum-operator:keycloak,service,zaentrum-operator,keycloak,keycloak,80→http,operator/platform/chart/templates/keycloak.yaml:273
 service:zaentrum-operator:live-worker,service,zaentrum-operator,live-worker,live-worker,80→http,operator/platform/chart/templates/live-worker.yaml:160
 service:zaentrum-operator:packager,service,zaentrum-operator,packager,packager,80→8080,operator/platform/chart/templates/pipeline.yaml:173
-service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:261
+service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:267
 service:zaentrum-operator:postgres,service,zaentrum-operator,postgres,postgres,5432→pg,operator/platform/chart/templates/data.yaml:80
 service:zaentrum-operator:transcoder,service,zaentrum-operator,transcoder,transcoder,80→8080,operator/platform/chart/templates/pipeline.yaml:331
 service:zaentrum-operator:valkey,service,zaentrum-operator,valkey,valkey,6379→valkey,operator/platform/chart/templates/data.yaml:107
@@ -2966,15 +2992,15 @@ setting:katalog-manager:subtitles.languages,setting,katalog-manager,subtitles.la
 setting:katalog-manager:tmdb.api_key,setting,katalog-manager,tmdb.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
 tab:katalog-manager-ui:ActivityView friendly,tab,katalog-manager-ui,ActivityView friendly,,,src/katalog/ActivityView.tsx:91
 tab:katalog-manager-ui:ActivityView technical,tab,katalog-manager-ui,ActivityView technical,,,src/katalog/ActivityView.tsx:92
-tab:katalog-manager-ui:ItemDetail assets,tab,katalog-manager-ui,ItemDetail assets,,,src/katalog/ItemDetail.tsx:584
-tab:katalog-manager-ui:ItemDetail cast,tab,katalog-manager-ui,ItemDetail cast,,,src/katalog/ItemDetail.tsx:589
-tab:katalog-manager-ui:ItemDetail chapters,tab,katalog-manager-ui,ItemDetail chapters,,,src/katalog/ItemDetail.tsx:587
-tab:katalog-manager-ui:ItemDetail diagnostics,tab,katalog-manager-ui,ItemDetail diagnostics,,,src/katalog/ItemDetail.tsx:590
-tab:katalog-manager-ui:ItemDetail media,tab,katalog-manager-ui,ItemDetail media,,,src/katalog/ItemDetail.tsx:586
-tab:katalog-manager-ui:ItemDetail overview,tab,katalog-manager-ui,ItemDetail overview,,,src/katalog/ItemDetail.tsx:582
-tab:katalog-manager-ui:ItemDetail steps,tab,katalog-manager-ui,ItemDetail steps,,,src/katalog/ItemDetail.tsx:583
-tab:katalog-manager-ui:ItemDetail tracks,tab,katalog-manager-ui,ItemDetail tracks,,,src/katalog/ItemDetail.tsx:585
-tab:katalog-manager-ui:ItemDetail trailers,tab,katalog-manager-ui,ItemDetail trailers,,,src/katalog/ItemDetail.tsx:588
+tab:katalog-manager-ui:ItemDetail assets,tab,katalog-manager-ui,ItemDetail assets,,,src/katalog/ItemDetail.tsx:585
+tab:katalog-manager-ui:ItemDetail cast,tab,katalog-manager-ui,ItemDetail cast,,,src/katalog/ItemDetail.tsx:590
+tab:katalog-manager-ui:ItemDetail chapters,tab,katalog-manager-ui,ItemDetail chapters,,,src/katalog/ItemDetail.tsx:588
+tab:katalog-manager-ui:ItemDetail diagnostics,tab,katalog-manager-ui,ItemDetail diagnostics,,,src/katalog/ItemDetail.tsx:591
+tab:katalog-manager-ui:ItemDetail media,tab,katalog-manager-ui,ItemDetail media,,,src/katalog/ItemDetail.tsx:587
+tab:katalog-manager-ui:ItemDetail overview,tab,katalog-manager-ui,ItemDetail overview,,,src/katalog/ItemDetail.tsx:583
+tab:katalog-manager-ui:ItemDetail steps,tab,katalog-manager-ui,ItemDetail steps,,,src/katalog/ItemDetail.tsx:584
+tab:katalog-manager-ui:ItemDetail tracks,tab,katalog-manager-ui,ItemDetail tracks,,,src/katalog/ItemDetail.tsx:586
+tab:katalog-manager-ui:ItemDetail trailers,tab,katalog-manager-ui,ItemDetail trailers,,,src/katalog/ItemDetail.tsx:589
 tab:katalog-manager-ui:PersonDetail credits,tab,katalog-manager-ui,PersonDetail credits,,,src/katalog/PersonDetail.tsx:147
 tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail overview,,,src/katalog/PersonDetail.tsx:146
 tab:zaentrum-portal:PersonPage account,tab,zaentrum-portal,PersonPage account,,,src/people/PersonPage.tsx:59
@@ -3160,32 +3186,33 @@ wire:zaentrum-operator:packager OIDC_CLIENT_SECRET,wire,zaentrum-operator,packag
 wire:zaentrum-operator:packager OIDC_TOKEN_URL,wire,zaentrum-operator,packager OIDC_TOKEN_URL,http://keycloak/auth/realms/zaentrum/protocol/openid-connect/token,,operator/platform/chart/templates/pipeline.yaml:218
 wire:zaentrum-operator:packager volume media,wire,zaentrum-operator,packager volume media,/var/lib/katalog,,operator/platform/chart/templates/pipeline.yaml:173
 wire:zaentrum-operator:portal-api DATABASE,wire,zaentrum-operator,portal-api DATABASE,portal,,operator/platform/chart/templates/portal-api.yaml:65
-wire:zaentrum-operator:portal-api DB_PASSWORD,wire,zaentrum-operator,portal-api DB_PASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/portal-api.yaml:135
-wire:zaentrum-operator:portal-api DB_USER,wire,zaentrum-operator,portal-api DB_USER,secret zaentrum-db user,,operator/platform/chart/templates/portal-api.yaml:130
+wire:zaentrum-operator:portal-api DB_PASSWORD,wire,zaentrum-operator,portal-api DB_PASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/portal-api.yaml:139
+wire:zaentrum-operator:portal-api DB_USER,wire,zaentrum-operator,portal-api DB_USER,secret zaentrum-db user,,operator/platform/chart/templates/portal-api.yaml:134
+wire:zaentrum-operator:portal-api GOMEMLIMIT,wire,zaentrum-operator,portal-api GOMEMLIMIT,230MiB,,operator/platform/chart/templates/portal-api.yaml:88
 wire:zaentrum-operator:portal-api KAFKA_BROKERS,wire,zaentrum-operator,portal-api KAFKA_BROKERS,kafka:9092,,operator/platform/chart/templates/portal-api.yaml:4
 wire:zaentrum-operator:portal-api KAFKA_TOPIC_PREFIX,wire,zaentrum-operator,portal-api KAFKA_TOPIC_PREFIX,stube.,,operator/platform/chart/templates/portal-api.yaml:4
-wire:zaentrum-operator:portal-api OIDC_AUDIENCE,wire,zaentrum-operator,portal-api OIDC_AUDIENCE,chino,,operator/platform/chart/templates/portal-api.yaml:88
-wire:zaentrum-operator:portal-api OIDC_ISSUER,wire,zaentrum-operator,portal-api OIDC_ISSUER,http://zaentrum.localhost/auth/realms/zaentrum,,operator/platform/chart/templates/portal-api.yaml:86
+wire:zaentrum-operator:portal-api OIDC_AUDIENCE,wire,zaentrum-operator,portal-api OIDC_AUDIENCE,chino,,operator/platform/chart/templates/portal-api.yaml:92
+wire:zaentrum-operator:portal-api OIDC_ISSUER,wire,zaentrum-operator,portal-api OIDC_ISSUER,http://zaentrum.localhost/auth/realms/zaentrum,,operator/platform/chart/templates/portal-api.yaml:90
 wire:zaentrum-operator:portal-api PGPASSWORD,wire,zaentrum-operator,portal-api PGPASSWORD,secret zaentrum-db password,,operator/platform/chart/templates/portal-api.yaml:69
 wire:zaentrum-operator:portal-api PGUSER,wire,zaentrum-operator,portal-api PGUSER,secret zaentrum-db user,,operator/platform/chart/templates/portal-api.yaml:67
-wire:zaentrum-operator:portal-api PG_URL,wire,zaentrum-operator,portal-api PG_URL,postgres://$(DB_USER):$(DB_PASSWORD)@postgres:5432/portal?sslmode=disable,,operator/platform/chart/templates/portal-api.yaml:140
-wire:zaentrum-operator:portal-api PORTAL_ACCOUNT_DELETION_TOKEN,wire,zaentrum-operator,portal-api PORTAL_ACCOUNT_DELETION_TOKEN,secret zaentrum-people deletion-token,,operator/platform/chart/templates/portal-api.yaml:125
-wire:zaentrum-operator:portal-api PORTAL_ADMIN_ROLE,wire,zaentrum-operator,portal-api PORTAL_ADMIN_ROLE,zaentrum-admin,,operator/platform/chart/templates/portal-api.yaml:90
-wire:zaentrum-operator:portal-api PORTAL_CHINO_API_URL,wire,zaentrum-operator,portal-api PORTAL_CHINO_API_URL,http://chino-api,,operator/platform/chart/templates/portal-api.yaml:127
-wire:zaentrum-operator:portal-api PORTAL_MAIL_ALERTS_TO,wire,zaentrum-operator,portal-api PORTAL_MAIL_ALERTS_TO,,,operator/platform/chart/templates/portal-api.yaml:167
-wire:zaentrum-operator:portal-api PORTAL_MAIL_ENCRYPTION,wire,zaentrum-operator,portal-api PORTAL_MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/portal-api.yaml:160
-wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/portal-api.yaml:162
-wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM_NAME,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/portal-api.yaml:164
-wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST,wire,zaentrum-operator,portal-api PORTAL_MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/portal-api.yaml:156
-wire:zaentrum-operator:portal-api PORTAL_MAIL_PORT,wire,zaentrum-operator,portal-api PORTAL_MAIL_PORT,587,,operator/platform/chart/templates/portal-api.yaml:158
-wire:zaentrum-operator:portal-api PORTAL_PASSWORD_POLICY,wire,zaentrum-operator,portal-api PORTAL_PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/portal-api.yaml:119
-wire:zaentrum-operator:portal-api PORTAL_PASS_KEY_FILE,wire,zaentrum-operator,portal-api PORTAL_PASS_KEY_FILE,/var/run/secrets/zaentrum/pass/key,,operator/platform/chart/templates/portal-api.yaml:221
-wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_ID,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_ID,zaentrum-people,,operator/platform/chart/templates/portal-api.yaml:113
-wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/portal-api.yaml:115
-wire:zaentrum-operator:portal-api PORTAL_PEOPLE_KEYCLOAK_URL,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_KEYCLOAK_URL,http://keycloak:80/auth,,operator/platform/chart/templates/portal-api.yaml:109
-wire:zaentrum-operator:portal-api PORTAL_PEOPLE_REALM,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_REALM,zaentrum,,operator/platform/chart/templates/portal-api.yaml:111
-wire:zaentrum-operator:portal-api PORTAL_PUBLIC_URL,wire,zaentrum-operator,portal-api PORTAL_PUBLIC_URL,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:214
-wire:zaentrum-operator:portal-api PUBLIC_ORIGIN,wire,zaentrum-operator,portal-api PUBLIC_ORIGIN,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:217
+wire:zaentrum-operator:portal-api PG_URL,wire,zaentrum-operator,portal-api PG_URL,postgres://$(DB_USER):$(DB_PASSWORD)@postgres:5432/portal?sslmode=disable,,operator/platform/chart/templates/portal-api.yaml:144
+wire:zaentrum-operator:portal-api PORTAL_ACCOUNT_DELETION_TOKEN,wire,zaentrum-operator,portal-api PORTAL_ACCOUNT_DELETION_TOKEN,secret zaentrum-people deletion-token,,operator/platform/chart/templates/portal-api.yaml:129
+wire:zaentrum-operator:portal-api PORTAL_ADMIN_ROLE,wire,zaentrum-operator,portal-api PORTAL_ADMIN_ROLE,zaentrum-admin,,operator/platform/chart/templates/portal-api.yaml:94
+wire:zaentrum-operator:portal-api PORTAL_CHINO_API_URL,wire,zaentrum-operator,portal-api PORTAL_CHINO_API_URL,http://chino-api,,operator/platform/chart/templates/portal-api.yaml:131
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ALERTS_TO,wire,zaentrum-operator,portal-api PORTAL_MAIL_ALERTS_TO,,,operator/platform/chart/templates/portal-api.yaml:171
+wire:zaentrum-operator:portal-api PORTAL_MAIL_ENCRYPTION,wire,zaentrum-operator,portal-api PORTAL_MAIL_ENCRYPTION,starttls,,operator/platform/chart/templates/portal-api.yaml:164
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM,zaentrum@example.org,,operator/platform/chart/templates/portal-api.yaml:166
+wire:zaentrum-operator:portal-api PORTAL_MAIL_FROM_NAME,wire,zaentrum-operator,portal-api PORTAL_MAIL_FROM_NAME,zaentrum,,operator/platform/chart/templates/portal-api.yaml:168
+wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST,wire,zaentrum-operator,portal-api PORTAL_MAIL_HOST,smtp.example.org,,operator/platform/chart/templates/portal-api.yaml:160
+wire:zaentrum-operator:portal-api PORTAL_MAIL_PORT,wire,zaentrum-operator,portal-api PORTAL_MAIL_PORT,587,,operator/platform/chart/templates/portal-api.yaml:162
+wire:zaentrum-operator:portal-api PORTAL_PASSWORD_POLICY,wire,zaentrum-operator,portal-api PORTAL_PASSWORD_POLICY,length(8) and notUsername and notEmail,,operator/platform/chart/templates/portal-api.yaml:123
+wire:zaentrum-operator:portal-api PORTAL_PASS_KEY_FILE,wire,zaentrum-operator,portal-api PORTAL_PASS_KEY_FILE,/var/run/secrets/zaentrum/pass/key,,operator/platform/chart/templates/portal-api.yaml:225
+wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_ID,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_ID,zaentrum-people,,operator/platform/chart/templates/portal-api.yaml:117
+wire:zaentrum-operator:portal-api PORTAL_PEOPLE_CLIENT_SECRET,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_CLIENT_SECRET,secret zaentrum-people client-secret,,operator/platform/chart/templates/portal-api.yaml:119
+wire:zaentrum-operator:portal-api PORTAL_PEOPLE_KEYCLOAK_URL,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_KEYCLOAK_URL,http://keycloak:80/auth,,operator/platform/chart/templates/portal-api.yaml:113
+wire:zaentrum-operator:portal-api PORTAL_PEOPLE_REALM,wire,zaentrum-operator,portal-api PORTAL_PEOPLE_REALM,zaentrum,,operator/platform/chart/templates/portal-api.yaml:115
+wire:zaentrum-operator:portal-api PORTAL_PUBLIC_URL,wire,zaentrum-operator,portal-api PORTAL_PUBLIC_URL,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:218
+wire:zaentrum-operator:portal-api PUBLIC_ORIGIN,wire,zaentrum-operator,portal-api PUBLIC_ORIGIN,https://zaentrum.localhost,,operator/platform/chart/templates/portal-api.yaml:221
 wire:zaentrum-operator:portal-api SERVER_PORT,wire,zaentrum-operator,portal-api SERVER_PORT,8080,,operator/platform/chart/templates/portal-api.yaml:84
 wire:zaentrum-operator:postgres PGDATA,wire,zaentrum-operator,postgres PGDATA,/var/lib/postgresql/data/pgdata,,operator/platform/chart/templates/data.yaml:58
 wire:zaentrum-operator:postgres POSTGRES_DB,wire,zaentrum-operator,postgres POSTGRES_DB,zaentrum,,operator/platform/chart/templates/data.yaml:55
