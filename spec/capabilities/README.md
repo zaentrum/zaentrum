@@ -149,27 +149,27 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 23 |
-| [the portal](./portal.md) | 70 | 51 | 9 | 10 | 49 | 17 |
-| [the catalog and the pipeline](./catalog.md) | 60 | 42 | 10 | 8 | 39 | 13 |
+| [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 14 |
+| [the portal](./portal.md) | 73 | 54 | 9 | 10 | 52 | 15 |
+| [the catalog and the pipeline](./catalog.md) | 60 | 42 | 10 | 8 | 39 | 10 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 332 | 265 | 35 | 32 | 272 | 61 |
+| all | 335 | 268 | 35 | 32 | 275 | 47 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 89 | 19 | 36 | 187 | 1 |
-| Phone | 78 | 42 | 37 | 174 | 1 |
-| Android TV | 84 | 24 | 34 | 189 | 1 |
-| Samsung TV | 53 | 26 | 62 | 190 | 1 |
-| Portal | 53 | 16 | 29 | 234 | 0 |
-| Catalog console | 17 | 14 | 27 | 274 | 0 |
-| CLI | 57 | 12 | 42 | 221 | 0 |
-| Resource | 34 | 5 | 8 | 285 | 0 |
+| Web | 95 | 19 | 30 | 190 | 1 |
+| Phone | 85 | 42 | 30 | 177 | 1 |
+| Android TV | 90 | 24 | 28 | 192 | 1 |
+| Samsung TV | 59 | 26 | 56 | 193 | 1 |
+| Portal | 53 | 18 | 30 | 234 | 0 |
+| Catalog console | 17 | 14 | 27 | 277 | 0 |
+| CLI | 57 | 12 | 45 | 221 | 0 |
+| Resource | 34 | 5 | 8 | 288 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 597 | 548 | 49 | 28 | 393 | 172 | 0 |
+| 597 | 558 | 39 | 28 | 393 | 172 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -187,14 +187,14 @@ a decision record rules it out.
 | [Watch films and shows](./expectations.md#watch-films-and-shows) | 14 | 0 | 10 | 3 | 1 | 0 |
 | [Listen to music, audiobooks and podcasts](./expectations.md#listen-to-music-audiobooks-and-podcasts) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [Watch live channels](./expectations.md#watch-live-channels) | 1 | 0 | 0 | 1 | 0 | 0 |
-| [Keep the library](./expectations.md#keep-the-library) | 12 | 1 | 8 | 2 | 0 | 1 |
-| [Share it with a household](./expectations.md#share-it-with-a-household) | 11 | 2 | 5 | 4 | 0 | 0 |
+| [Keep the library](./expectations.md#keep-the-library) | 12 | 1 | 9 | 1 | 0 | 1 |
+| [Share it with a household](./expectations.md#share-it-with-a-household) | 11 | 2 | 7 | 2 | 0 | 0 |
 | [Run it oneself](./expectations.md#run-it-oneself) | 12 | 2 | 7 | 3 | 0 | 0 |
-| [Make it one's own](./expectations.md#make-it-ones-own) | 6 | 2 | 1 | 3 | 0 | 0 |
+| [Make it one's own](./expectations.md#make-it-ones-own) | 6 | 2 | 2 | 2 | 0 | 0 |
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
-| all | 62 | 11 | 31 | 18 | 1 | 1 |
+| all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 61 of the 332 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 47 of the 335 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -202,15 +202,15 @@ Nothing serves 61 of the 332 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 322 | a capability |  |
-| GraphQL operations | 72 | a capability |  |
-| screens | 90 | a capability |  |
-| tabs | 24 | a capability |  |
-| CLI commands | 30 | a capability |  |
-| fields of the operator's resources | 100 | a setting |  |
-| environment variables | 294 | a setting |  |
-| the catalog's settings | 46 | a setting |  |
-| constants in the code | 989 | listed | 286 in a setting |
+| HTTP routes | 417 | a capability |  |
+| GraphQL operations | 115 | a capability |  |
+| screens | 110 | a capability |  |
+| tabs | 21 | a capability |  |
+| CLI commands | 32 | a capability |  |
+| fields of the operator's resources | 107 | a setting |  |
+| environment variables | 322 | a setting |  |
+| the catalog's settings | 52 | a setting |  |
+| constants in the code | 1748 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

@@ -26,6 +26,8 @@ portal-api,kafka,consumes,*,wire:zaentrum-operator:portal-api KAFKA_BROKERS;env:
 portal-api,kubernetes,manages,the platform's parts,env:zaentrum-portal:KUBERNETES_SERVICE_HOST,"Its parts, the Zaentrum resource, addons"
 portal-api,chino-web,links,/chino,env:zaentrum-portal:CHINO_PUBLIC_URL,The launchpad's tile for chino
 portal-api,katalog-manager,calls,setting up,env:zaentrum-portal:PORTAL_KATALOG_MANAGER_URL,"The library's volume and its scan, while the platform is set up"
+portal-api,katalog-api,calls,the libraries' names,env:zaentrum-portal:PORTAL_KATALOG_API_URL,The libraries a person's rights can name
+katalog-manager,portal-api,calls,keys of passes,env:katalog-manager:PORTAL_API_URL,The keys the pass of an automation's call is checked against
 portal-api,keycloak,links,where people are managed,env:zaentrum-portal:PORTAL_PEOPLE_MANAGE_URL,"The identity provider's own console, when people aren't the portal's to manage"
 portal-api,mail-server,calls,"invites, the test mail",wire:zaentrum-operator:portal-api PORTAL_MAIL_HOST;env:zaentrum-portal:PORTAL_MAIL_HOST,Only where mail is set up
 chino-api,katalog-api,calls,,wire:zaentrum-operator:chino-api KATALOG_BASE_URL;env:chino-api:KATALOG_BASE_URL,With the viewer's bearer and their max_rating

@@ -50,6 +50,8 @@ flowchart LR
   portal_api --> keycloak
   portal_api -.-> kafka
   portal_api --> katalog_manager
+  portal_api --> katalog_api
+  katalog_manager --> portal_api
   chino_api --> katalog_api
   chino_api --> katalog_manager
   chino_api --> chino_stream

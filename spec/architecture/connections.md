@@ -25,6 +25,7 @@ events on the bus, and the stores. Each is a row of
 | `katalog-manager-ui` | calls | `katalog-manager` | /api/manage | GraphQL, and the streams of its previews |
 | `katalog-manager-ui` | signs in | `keycloak` | — | — |
 | `portal-api` | calls | `chino-api` | a person's data | Deletes the data of someone an admin deletes |
+| `portal-api` | calls | `katalog-api` | the libraries' names | The libraries a person's rights can name |
 | `portal-api` | calls | `katalog-manager` | setting up | The library's volume and its scan, while the platform is set up |
 | `portal-api` | calls | `mail-server` | invites, the test mail | Only where mail is set up |
 | `portal-api` | signs in | `keycloak` | — | — |
@@ -52,6 +53,7 @@ events on the bus, and the stores. Each is a row of
 | `katalog-manager` | calls | `chapters-service` | chapter names | Off in the chart |
 | `katalog-manager` | calls | `fallback-metadata` | details and matches TMDB lacks | Only with a key |
 | `katalog-manager` | calls | `metadata-service` | metadata | With a key |
+| `katalog-manager` | calls | `portal-api` | keys of passes | The keys the pass of an automation's call is checked against |
 | `katalog-manager` | signs in | `keycloak` | — | — |
 | `analyzer` | calls | `intro-service` | intro and credits times | On by default; a key is optional |
 | `analyzer` | calls | `katalog-manager` | claims and results | — |

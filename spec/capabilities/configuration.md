@@ -26,9 +26,9 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: summary -->
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
-| resource | 72 | 59 | 12 | 0 | 1 | 21 |
-| env | 68 | 66 | 0 | 0 | 2 | 14 |
-| catalog | 46 | 0 | 46 | 0 | 0 | 3 |
+| resource | 77 | 64 | 12 | 0 | 1 | 21 |
+| env | 75 | 68 | 0 | 2 | 5 | 17 |
+| catalog | 51 | 0 | 50 | 0 | 1 | 4 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 11 | 0 | 0 | 11 | 0 | 0 |
 | code | 132 | 0 | 0 | 0 | 132 | 9 |
@@ -39,11 +39,11 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 226 |
+| keep | 239 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
-| constant | 34 |
+| constant | 38 |
 <!-- end: proposals -->
 
 ## Choices: chino
@@ -63,6 +63,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Whether downloads wait for Wi-Fi `download-wifi-only`, for `download-titles` | person | app | phone on (on, off) | keep |
 | Whether the server offers downloads to the phone app `downloads-switch`, for `download-titles`, `manage-downloads`, `play-downloads-offline` | operator | env | on (on, off) | setting |
 | How many warm-ups chino-stream runs at once for zap and the next episode `zap-warm-slots`, for `zap-through-titles`, `play-next-episode` | operator | env | 2 (a number) | keep |
+| Whether chino-api tells the apps that the server serves what addons add to them `addon-content-switch`, for `see-what-server-adds` | operator | env | on (on, off) | keep |
 | Whether a person with an age cap sees titles that have no age rating `unrated-for-capped`, for `limit-to-age-cap`, `cap-person-rating` | admin | catalog | hide (show, hide (any other value hides)) | keep |
 | Which rows of home are switched off `home-rows-hidden`, for `continue-watching`, `see-next-up`, `see-new-titles`, `see-top-rated` | person | app | none, every row shows (each of continue watching, next up, recently added movies, recently added shows, top rated: on, off) | keep |
 
@@ -78,6 +79,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `download-wifi-only`: the Android app only; downloads never wait for a charger
 - `downloads-switch`: told to the apps as features.downloads; the operator's resource doesn't set it
 - `zap-warm-slots`: a pool apart from the titles playing, so a warm-up never takes their slot; the operator's resource doesn't set it
+- `addon-content-switch`: Not set by the chart
 - `unrated-for-capped`: katalog-api and katalog-manager read it at most every 30 s; unset or unreadable, unrated titles stay hidden from a capped person
 - `home-rows-hidden`: Kept by the account (change 16.C28), the same on every device; a device sends only the rows it changed
 <!-- end: choices-chino -->
@@ -100,6 +102,11 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | A tile: its app, space, words, icon, target, order, badges, how it opens and who sees it `tile-entry`, for `place-tiles`, `limit-tile-audience`, `open-app-from-tile`, `search-tiles` | admin | registry | opens inline; audience everyone signed in; on (title; description; icon; target; order; badge and tone; status; open inline or newtab; external; audience; on, off) | keep |
 | An extension's slot row: its slot, kind, label, icon, address, order, addon, on or off `slot-row`, for `edit-slot-rows`, `add-slot-buttons` | admin | registry | kind link; method POST; on (slot such as search.empty; kind link or action; url a path on this instance or its own origin; order) | keep |
 | The entries a fresh registry starts with `registry-seed`, for `open-app-from-tile`, `register-app`, `arrange-spaces`, `place-tiles`, `watch-live-channels`, `play-music` | admin | registry | apps chino, tv, musig, catalog and catalog admin with a tile each; spaces apps and manage (edited in the registry) | keep |
+| A bearer the CLI uses instead of its own sign-in `cli-token`, for `sign-in-cli` | person | env | none (a token) | keep |
+| The account zae doctor signs in with for its signed-in checks `doctor-sign-in`, for `check-instance-outside` | person | env | none (a user name and a password) | keep |
+| Whether the runner of automations is on `automations-switch`, for `run-automation` | operator | resource | off; a new install writes it on (on, off) | keep |
+| How many days the runs of automations are kept `automations-runs-kept`, for `run-automation` | operator | resource | 90 (7 to 365) | keep |
+| The time zone a schedule and a time of day are read in `platform-time-zone`, for `run-automation` | operator | resource | UTC (a name of the time zone database) | keep |
 | Whether the checks run after every update `verification-switch`, for `verify-platform` | operator | resource | on (on, off) | keep |
 | The chart an addon installs: its reference, version and digest `addon-chart`, for `install-addon-chart` | admin | resource | none (an oci:// or https:// reference; a version; a sha256 digest) | keep |
 | The values an addon's chart is rendered with `addon-values`, for `install-addon-chart` | admin | resource | none (JSON; Secrets or ConfigMaps, by key or path) | keep |
@@ -123,6 +130,11 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `tile-entry`: an audience names at most 32 roles
 - `slot-row`: an addon's service account writes only its own rows, keyed <addon>.<name>
 - `registry-seed`: core: chino, apps, manage, never deleted; tv and musig off; a deleted seed row comes back at the next start; none shows a badge or status
+- `cli-token`: Wins over a kept sign-in; for scripts
+- `doctor-sign-in`: Without both, the checks use the token or the kept sign-in
+- `automations-switch`: An updated platform keeps it off; nothing runs yet, and the automations' page says which it is
+- `automations-runs-kept`: The chart hands it to portal-api, which does not read it yet
+- `platform-time-zone`: The chart hands it to portal-api, which does not read it yet; the backups have their own
 - `verification-switch`: Also on each new zaentrum.io/verify-request
 - `addon-chart`: A fetched archive that does not match the digest is refused
 - `addon-values`: Applied in order: chart defaults, generated, values, valuesFrom, then the operator's zaentrum block
@@ -178,6 +190,10 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How long an original handed out to be read is the worker's before it counts as lost `captions-backfill-lease`, for `read-closed-captions` | admin | catalog | 10 min (a duration) | keep |
 | Whether an analyzer asks the catalog for originals to read for closed captions (the catalog still decides whether it hands any out) `captions-backfill-reader`, for `read-closed-captions` | operator | env | true (true, false) | keep |
 | How long the read of one original may take as a whole before it counts as not answering `captions-read-timeout`, for `read-closed-captions` | operator | env | 1800 s (seconds, 5 to 3600) | keep |
+| Whether originals are handed out to be read packet by packet for captions, and how many a day `captions-scan`, for `read-closed-captions` | admin | catalog | off; 24 in 24 hours (on, off; a number, 0 for none) | keep |
+| When a library that is scanned as its files change is scanned in full each night `scan-nightly`, for `scan-by-itself` | admin | catalog | 03:00 (HH:MM, in the server's time zone) | keep |
+| How long a new file has to stay as it is before a scan takes it in `scan-settle`, for `scan-by-itself` | admin | catalog | 60 s (0 to 1 h) | keep |
+| Whether a scan reads the files beside a title `scan-sidecars`, for `read-local-metadata` | admin | catalog | on; off where the catalog held titles already (on, off) | keep |
 | The countries whose certifications rate a title by age, in the order asked `ratings-countries`, for `enrich-titles`, `edit-title` | admin | catalog | CH, DE, US (country codes, ISO 3166-1) | keep |
 | The languages whose audio and subtitle tracks the apps list; others are packaged hidden `shown-languages`, for `package-title`, `check-compliance`, `make-subtitles` | admin | catalog | none: every track listed (a list of language codes) | keep |
 | Whether a title whose every track is in a hidden language lists them all `keep-single-language`, for `package-title` | admin | catalog | on (on, off) | keep |
@@ -213,7 +229,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | The master's video caps: Mbit/s by kind and height, and the largest movie file copied `video-caps`, for `transcode-title`, `check-compliance` | operator | env | movies 8 and 14 Mbit/s (1080p, 2160p); episodes 6 and 8; a movie file 15 GiB (numbers; 0 switches a rule off) | — |
 | Whether the catalog sends the item events that start enrichment and the pipeline `catalog-events`, for `scan-library`, `enrich-titles` | operator | env | on wherever KAFKA_BROKERS is set (true, false) | keep |
 | How many playhead jobs may wait for a slot, and how many idle slots a prefetch leaves `live-queue`, for `encode-while-playing` | operator | env | 16 a lane; 1 (numbers) | keep |
-| A segment's deadline where a request names none, the longest it may ask, a subtitle's `live-deadlines`, for `encode-while-playing` | operator | env | 12 s; 120 s; 120 s (durations) | keep |
+| A segment's deadline where a request names none and the longest it may ask, and the same of a subtitle `live-deadlines`, for `encode-while-playing` | operator | env | 12 s; 120 s; 120 s; 30 min (durations) | keep |
 | How many workers a job is tried on, how long one attempt runs, when a slow one is doubled `live-attempts`, for `encode-while-playing` | operator | env | 3; 8 s; never (a number; durations) | keep |
 | When a worker is given up on: no progress, no letting go of a job, or too much memory `live-watchdog`, for `encode-while-playing` | operator | env | 5 s; 3 s; no memory limit (durations; MB) | keep |
 | How many failures of a source open its circuit, within what time, and for how long `live-circuit-breaker`, for `encode-while-playing` | operator | env | 3 within 1 min; open 30 s (a number; durations) | keep |
@@ -223,6 +239,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How long running jobs may finish on shutdown, and a worker may take to start `live-process-timeouts`, for `encode-while-playing` | operator | env | 10 s; 60 s (durations) | keep |
 | The languages the subtitler makes subtitles in when a run names none `subtitler-languages`, for `make-subtitles` | operator | env | en, de, zh-Hans (a list of language tags) | shared |
 | How many CPU threads speech recognition uses where it runs on the CPU `asr-threads`, for `make-subtitles` | operator | env | 0, the library's own choice (a number) | keep |
+| Whether an encode's whole title is read through for interlaced frames first `read-through`, for `transcode-title` | operator | env | on (on, off) | keep |
 | The live worker's diagnostics: its filter chains logged, the media libraries' log level, faults for tests `live-diagnostics`, for `encode-while-playing` | operator | env | off; error; none (on, off; a log level; a list of faults) | keep |
 
 - `extras-scan`: Typed into the settings table by hand; applies from the next scan
@@ -262,6 +279,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `catalog-events`: Off, a scanned title is never enriched or processed
 - `live-tonemap`: auto keeps the frames in GPU memory where it can, and falls back to the CPU
 - `subtitler-languages`: A second list beside the catalog's subtitles.languages, which ADR-0014 makes the one setting
+- `read-through`: Off, what a sample said is not borne out
 <!-- end: choices-catalog -->
 
 ## Choices: the platform
@@ -272,6 +290,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How many replicas each app service runs `replica-counts`, for `install-platform` | admin | resource | 1 each; packager 2 (a Deployment name and a count) | keep |
 | Whether the platform ships its own identity provider or uses an external one `identity-mode`, for `choose-identity` | operator | resource | bundled (bundled, external) | keep |
 | Whether the derived issuer and Keycloak's hostname use http or https `issuer-scheme`, for `choose-identity`, `provide-certificates` | operator | resource | http (http, https) | keep |
+| Further addresses a phone app may return to after sign-in `mobile-redirect-uris`, for `choose-identity`, `sign-in` | operator | resource | none beside the published app's own two (up to 8 of <app id>:/oauth/callback) | keep |
 | The image of the bundled identity provider `keycloak-image`, for `choose-identity` | operator | resource | quay.io/keycloak/keycloak:26.0.7 (an image reference) | keep |
 | Whether the bundled provider's admin console is on the public host `identity-console`, for `expose-identity-console` | operator | resource | off (on, off) | keep |
 | Whether chino has a host of its own beside the path-routed one `chino-host`, for `set-public-host` | operator | resource | pathRouted: chino at /chino/ (pathRouted; subdomains and a host) | keep |
@@ -284,6 +303,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | The size of the bundled database's claim `database-volume-size`, for `configure-storage` | operator | resource | 10Gi (a quantity) | keep |
 | The storage class of the bundled database's claim `database-volume-class`, for `configure-storage` | operator | resource | storage.className (a class name) | keep |
 | Whether a database on a temporary volume is copied onto its claim `database-migrate`, for `configure-storage` | operator | resource | off (on, off) | keep |
+| Further volumes for the libraries' folders, each a claim that exists `library-volumes`, for `mount-library-volumes` | operator | resource | none (up to 8: a name and a claim) | keep |
 | Whether the services use the bundled Postgres or an external one `database-mode`, for `choose-databases` | operator | resource | perApp (perApp, single, external) | — |
 | Whether the platform uses its bundled broker or an external one `event-broker-mode`, for `configure-event-streaming` | operator | resource | bundled (bundled, external) | keep |
 | Whether the bundled single-node broker runs `bundled-broker`, for `configure-event-streaming` | operator | resource | on (on, off) | keep |
@@ -297,7 +317,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | The order of languages that picks a package's default audio `default-audio-language`, for `configure-pipeline` | operator | resource | the catalog's language order (a list of language codes) | keep |
 | Whether the live worker runs, and chino-stream is told where `live-worker-switch`, for `enable-live-worker` | operator | resource | off (on, off) | keep |
 | How far chino-stream uses the live worker `live-worker-mode`, for `enable-live-worker` | operator | resource | off (off, shadow, on) | keep |
-| How many encodes the live worker runs at once, on the GPU and the CPU `live-worker-slots`, for `enable-live-worker` | operator | resource | GPU 4; CPU 2 (0 to 32 each) | keep |
+| How many encodes the live worker runs at once on the GPU and the CPU, and how many subtitle jobs `live-worker-slots`, for `enable-live-worker` | operator | resource | GPU 4; CPU 2; subtitles 2 (0 to 32 each) | keep |
 | Whether the live worker asks for an NVIDIA GPU `live-worker-gpu`, for `enable-live-worker` | operator | resource | on (on, off) | keep |
 | The nodes the live worker runs on, and the taints it tolerates `live-worker-placement`, for `enable-live-worker` | operator | resource | the transcoder's GPU placement (node labels; tolerations) | keep |
 | The live worker container's CPU, memory and GPU `live-worker-resources`, for `enable-live-worker` | operator | resource | GPU: 1 CPU, 2Gi to 4 CPUs, 8Gi and one GPU; CPU: 500m, 1Gi (resource requests and limits) | keep |
@@ -316,6 +336,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `replica-counts`: The console's and zae's scale write it; stateful services are not scaled this way
 - `identity-mode`: external renders no Keycloak; the broker mode of ADR-0007 is not built
 - `issuer-scheme`: https whatever it says with spec.tls; over plain http only a localhost name can sign in
+- `mobile-redirect-uris`: For a fork's app; with bundled identity the operator registers them
 - `keycloak-image`: The realm, verification and account Jobs run it too
 - `identity-console`: Off: a port-forward reaches it at localhost:8080/auth/admin/
 - `chino-host`: subdomains is additive: the path-routed surfaces stay, and the portal's chino tile opens the new host
@@ -323,6 +344,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `media-access-mode`: ReadWriteMany for storage that shares one volume across nodes
 - `storage-class`: The database's and the backups' claims fall back to it
 - `database-migrate`: Writes made during the copy are not carried over; the DatabasePersistent condition reports it
+- `library-volumes`: The chart mounts each and names it to the catalog; the operator leaves out a claim that is not there
 - `database-mode`: single renders exactly as perApp: no template reads it
 - `bundled-broker`: Ignored with an external broker
 - `pipeline-switch`: Admins switch it in the setup checklist and with zae setup pipeline
@@ -334,7 +356,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `live-worker-slots`: The pods sharing a GPU, the transcoder's included, stay within its encode-session limit
 - `live-worker-gpu`: Off: video is encoded with libx264 on the CPU, slowly
 - `stream-gpu`: Read by no template, so it changes nothing; the setup checklist reports it as the GPU asked for
-- `backup-schedule`: In the time zone of the cluster's controller manager
+- `backup-schedule`: Read in spec.backup.timeZone, else in the time zone of the cluster's controller manager
 - `platform-version`: zae platform update --version pins any tag; the console pins only the update on offer
 - `update-mode`: A channel on latest, edge, is followed in both
 - `external-secrets`: Off: zaentrum-db, -stream-signing, -keycloak, -keycloak-admin, -demo-user and the rest are made once, never rotated
@@ -366,7 +388,7 @@ apps fix the same thing, the default names each app's value.
 | How many titles a list's row shows on the watchlist `watchlist-shelf-size`, for `see-lists` | web 12; phone 12; androidtv 12; samsung 12 (a number of titles) | shared |
 | How long a list's name may be `list-name-length`, for `create-list`, `create-list-from-title`, `rename-list` | 1 to 60 bytes (a number of characters) | keep |
 | How many lists an account may have `lists-per-account`, for `create-list`, `create-list-from-title` | 50, the Watchlist among them (a number of lists) | keep |
-| How many titles the watch history shows `watch-history-size`, for `see-watch-history` | web 60; phone 60; androidtv 60; samsung none (a number of titles) | shared |
+| How many titles of the watch history an app reads at a time `watch-history-size`, for `see-watch-history` | a month: web 100, phone 50, androidtv 60; the list without months: phone, androidtv and samsung 60 (a number of titles) | shared |
 | How many titles and people a search shows `search-result-limits`, for `search-titles`, `search-people` | web 60 titles, 12 people, 8 titles under the field; phone 40, 12; androidtv 60, 12; samsung 60, 12; server 30, 12 when not asked, at most 100, 50 (a number of titles; a number of people) | shared |
 | How long after the last key a search runs `search-debounce`, for `search-as-you-type` | web 0.2 s, from the second letter; phone 0.25 s; androidtv 0.25 s; samsung 0.25 s (duration) | constant |
 | How close a misspelled word must be to still match `search-spelling-tolerance`, for `search-titles`, `search-people` | a word of 4 letters or more, at a similarity of 0.5 (a number of letters; a share) | keep |
@@ -449,7 +471,7 @@ apps fix the same thing, the default names each app's value.
 | How many cast and crew a title keeps from TMDB, by role `credit-caps`, for `enrich-titles` | a movie's cast 12; a show's cast and directors 20; any other role 10 (numbers) | — |
 | How long saving a TMDB key waits for TMDB's check before it stores it unchecked `key-check-timeout`, for `set-metadata-key` | 4 s (a duration) | — |
 | How many failed steps the console's processing view lists `failed-steps-shown`, for `retry-steps` | 100 (a number) | — |
-| How many episodes the console's episodes tab reads at a time `series-episodes-page`, for `browse-catalog` | 200 (a number) | — |
+| How many episodes the console's page of a series reads at a time `series-episodes-page`, for `browse-catalog` | 200 (a number) | — |
 | How long a worker may spend on one title before the event bus takes it for gone `worker-poll-interval`, for `find-intro-credits`, `transcode-title`, `package-title` | analyzer 24 h; transcoder 24 h; packager 24 h (a duration) | — |
 | How long an encode may make no progress before it is stopped `encode-stall-timeout`, for `transcode-title` | 600 s (seconds) | — |
 | The loudness a quiet stereo track is lifted to `stereo-loudness`, for `package-title` | -20 LUFS, lifted 14 dB at most (a loudness) | — |
@@ -464,8 +486,8 @@ apps fix the same thing, the default names each app's value.
 | The in-cluster addresses the services call each other at `service-addresses`, for `install-platform` | http://<service> in the namespace (URLs) | constant |
 | The port each service listens on `listen-ports`, for `install-platform` | :8080 (a port) | constant |
 | The paths the web consoles are served under and call their APIs at `web-app-paths`, for `install-platform` | /katalog/, /katalog-manage/; /api/manage/query; /api/portal (paths) | constant |
-| Where the images keep the tools the services run `tool-paths`, for `install-platform` | ffmpeg and ffprobe on the path; the image's OCR data (paths) | constant |
-| The version a worker records on what it makes `image-version-stamp`, for `install-platform` | baked in by the image build (a commit or a release tag) | constant |
+| Where the images keep the tools they run and the files they write for them `tool-paths`, for `install-platform` | ffmpeg and ffprobe on the path; the image's OCR data; /tmp/portal-origin.conf (paths) | constant |
+| The version a worker records on what it makes, and the one the web app shows `image-version-stamp`, for `install-platform`, `see-app-version` | baked in by the image build; the web app's dev without one (a commit or a release tag) | constant |
 | How the portal's People page reaches the realm's accounts `people-admin-client`, for `choose-identity` | keycloak, realm zaentrum, client zaentrum-people (a URL, a realm, a client) | keep |
 | Whether each service checks sign-in tokens, and their audience `token-checks`, for `choose-identity` | tokens checked; audience not required by katalog-manager and portal-api (on, off) | constant |
 | The theme of the bundled provider's sign-in pages `login-theme`, for `choose-identity` | zaentrum (a theme name) | — |
@@ -498,7 +520,6 @@ apps fix the same thing, the default names each app's value.
 - `person-titles-limit`: 7.6.4 says every title of theirs; written inline in chino-api and the apps
 - `watchlist-shelf-size`: the 12 added last; see all opens the rest
 - `list-name-length`: 8.C17 counts characters instead of bytes
-- `watch-history-size`: web and phone write 60 inline
 - `search-result-limits`: 9.C4: 60 titles and 12 people in every app; the web writes its numbers inline
 - `search-debounce`: 9.6.1: a quarter of a second, from the first letter; the others write it inline
 - `server-check-timeout`: Android TV's are written inline in its check
@@ -540,7 +561,7 @@ apps fix the same thing, the default names each app's value.
 - `addon-name-length`: it is the release name and the registry key
 - `values-path-length`: the resource's limit on valuesFrom targetPath
 - `app-proxy-timeout`: event streams are exempt
-- `discovery-cache-age`: an addon added or removed clears it
+- `discovery-cache-age`: an addon added or removed clears it; a variable, so that tests can shorten it
 - `addon-wait-timeout`: --timeout changes it for one command
 - `platform-wait-timeout`: --timeout changes it for one command
 - `episode-list-refresh`: Where the change lists are off, a list is read only as its series is
@@ -552,7 +573,7 @@ apps fix the same thing, the default names each app's value.
 - `credit-caps`: A movie keeps every director, a show every creator
 - `failed-steps-shown`: The API gives at most 200 a page
 - `stereo-loudness`: Louder tracks, 5.1 companions and copied tracks are left as they are
-- `service-addresses`: Fixed in the operator's chart; not set there: ANALYZER_BASE_URL (an old alias), PORTAL_KATALOG_MANAGER_URL, the subtitler's
+- `service-addresses`: Fixed in the operator's chart; not set there: ANALYZER_BASE_URL, both PORTAL_KATALOG ones, PORTAL_API_URL, the subtitler's
 - `listen-ports`: Fixed in the operator's chart; PORT is portal-api's alias, not set
 - `web-app-paths`: VITE_* fixed at build; BASE_URL rewritten at start from the chart's BASE_PATH. VITE_MANAGE_API_BASE: the older admin app
 - `tool-paths`: Set by the images, not the chart
@@ -578,22 +599,24 @@ apps fix the same thing, the default names each app's value.
 <!-- generated: wiring -->
 | Wiring | Where | Is |
 |---|---|---|
-| The ffprobe the captions read runs: the pipeline's 7.1 build, never the one on the PATH; a read refuses any other release `captions-ffprobe` | env | `CAPTIONS_FFPROBE` |
+| The ffprobe the captions read runs and the ffmpeg a scan runs: the pipeline's 7.1 build, never the PATH's `captions-ffprobe` | env | `CAPTIONS_FFPROBE`, `CAPTIONS_FFMPEG` |
+| The id the marks of this catalog's storages name `storages-platform-id` | catalog | `storages.platform` |
 | The TMDB key titles are looked up with `metadata-key` | catalog | `tmdb.api_key` |
 | The key of a second metadata source, asked where TMDB has nothing `fallback-metadata-key` | catalog | `omdb.api_key` |
 | The project and personal keys of an artwork source, asked where TMDB has no image `artwork-source-keys` | catalog | `fanart.api_key`, `fanart.client_key` |
 | The part-of label every workload of the platform carries `part-of-label` | resource | `Zaentrum.spec.partOf` |
 | Pull secrets added to every workload, for a private registry `image-pull-secrets` | resource | `Zaentrum.spec.imagePullSecrets` |
-| The in-cluster addresses the services call each other at `service-addresses` | code | `ANALYZER_BASE_URL`, `ARTWORK_BASE_URL`, `KATALOG_BASE_URL`, `KATALOG_MANAGER_URL` and 12 more |
+| The in-cluster addresses the services call each other at `service-addresses` | code | `ANALYZER_BASE_URL`, `ARTWORK_BASE_URL`, `KATALOG_BASE_URL`, `KATALOG_MANAGER_URL` and 14 more |
 | The port each service listens on `listen-ports` | code | `ADDR`, `LISTEN_ADDR`, `KATALOG_API_ADDR`, `KATALOG_INGEST_ADDR` and 3 more |
 | The paths the web consoles are served under and call their APIs at `web-app-paths` | code | `BASE_URL`, `VITE_KATALOG_GQL`, `VITE_KATALOG_STREAM`, `VITE_PORTAL_API` and 2 more |
 | The cluster's API server, which portal-api calls and the chart fetcher refuses to dial `kubernetes-api` | env | `KUBERNETES_SERVICE_HOST`, `KUBERNETES_SERVICE_PORT`, `KUBERNETES_SERVICE_HOST` |
 | The namespace and the workloads the portal's consoles act on `portal-cluster-scope` | env | `PORTAL_NAMESPACE` |
 | The operator's API group, version and plurals portal-api reads and writes `operator-api-names` | env | `PORTAL_OPERATOR_GROUP`, `PORTAL_OPERATOR_VERSION`, `PORTAL_OPERATOR_PLURAL`, `PORTAL_ADDON_PLURAL` |
+| What the operator is told of itself: its pod, its namespace and how it was installed `operator-self` | env | `POD_NAME`, `POD_NAMESPACE`, `ZAENTRUM_INSTALL_SOURCE` |
 | The keys of the outside metadata services the catalog and the analyzer call `outside-service-keys` | env | `TMDB_API_KEY`, `FANART_API_KEY`, `FANART_CLIENT_KEY`, `OMDB_API_KEY` and 1 more |
-| Where chino files the problems people report: the address, token, project and type of report `bug-report-target` | env | `OPENPROJECT_URL`, `OPENPROJECT_TOKEN`, `OPENPROJECT_PROJECT_ID`, `OPENPROJECT_BUG_TYPE_ID` |
-| Where the images keep the tools the services run `tool-paths` | code | `FFMPEG_BIN`, `FFPROBE_BIN`, `TESSDATA_PREFIX` |
-| The version a worker records on what it makes `image-version-stamp` | code | `IMAGE_VERSION`, `IMAGE_VERSION` |
+| Where chino files the problems people report: the tracker, its address, token, project and type of report `bug-report-target` | env | `OPENPROJECT_URL`, `OPENPROJECT_TOKEN`, `OPENPROJECT_PROJECT_ID`, `OPENPROJECT_BUG_TYPE_ID` and 2 more |
+| Where the images keep the tools they run and the files they write for them `tool-paths` | code | `FFMPEG_BIN`, `FFPROBE_BIN`, `TESSDATA_PREFIX`, `PORTAL_ORIGIN_CONF` |
+| The version a worker records on what it makes, and the one the web app shows `image-version-stamp` | code | `IMAGE_VERSION`, `IMAGE_VERSION`, `VITE_APP_VERSION` |
 | The issuer every service takes sign-in tokens from `oidc-issuer` | resource | `Zaentrum.spec.identity.issuer`, `OIDC_ISSUER`, `OIDC_ISSUER`, `KATALOG_API_OIDC_ISSUER` and 5 more |
 | The token audience the services accept `token-audience` | resource | `Zaentrum.spec.identity.audience`, `OIDC_AUDIENCE`, `OIDC_AUDIENCE`, `KATALOG_API_OIDC_AUDIENCE` and 2 more |
 | The client ids the web, TV, phone, portal and CLI sign in through `sign-in-clients` | resource | `Zaentrum.spec.identity.clientId`, `Zaentrum.spec.identity.tvClientId`, `Zaentrum.spec.identity.mobileClientId`, `OIDC_CLIENT_ID_WEB` and 5 more |
@@ -609,6 +632,7 @@ apps fix the same thing, the default names each app's value.
 | A claim you made for the bundled broker to keep its topics on `broker-claim` | resource | `Zaentrum.spec.storage.kafkaPvc` |
 | The node the bundled broker is pinned to `broker-node` | resource | `Zaentrum.spec.storage.kafkaNode` |
 | Where the services find the library, the packages and their caches `media-paths` | code | `MEDIA_ROOT`, `HLS_CACHE_DIR`, `NFS_ROOT`, `SCANNER_NFS_ROOT` and 11 more |
+| Where each service has each volume a file's name can name `volume-mounts` | env | `MEDIA_VOLUMES`, `MEDIA_VOLUMES`, `MEDIA_VOLUMES`, `MEDIA_VOLUMES` and 2 more |
 | The database host, names, TLS mode and credentials each service connects with `database-connection` | resource | `Zaentrum.spec.databases.chino`, `Zaentrum.spec.databases.katalog`, `Zaentrum.spec.databases.keycloak`, `Zaentrum.spec.databases.portal` and 18 more |
 | The brokers every service connects to `kafka-brokers` | resource | `Zaentrum.spec.eventStreaming.bootstrap`, `KAFKA_BROKERS`, `KAFKA_BROKERS`, `KAFKA_BROKERS` and 4 more |
 | The client certificate the services reach an external broker with `kafka-tls` | resource | `Zaentrum.spec.eventStreaming.certSecret`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR`, `KAFKA_CERT_DIR` and 7 more |
@@ -624,5 +648,6 @@ apps fix the same thing, the default names each app's value.
 | Accounts chino-api's admin routes accept by their subject, besides the admin role `admin-subjects` | env | `ADMIN_SUBJECTS` |
 | The folder the CLI keeps its sign-ins in `cli-config-folder` | env | `XDG_CONFIG_HOME` |
 | The name and the password the platform signs in to the mail server with `mail-sign-in` | resource | `Zaentrum.spec.mail.user`, `Zaentrum.spec.mail.secretName`, `PORTAL_MAIL_USERNAME`, `PORTAL_MAIL_PASSWORD` and 1 more |
-| The portal's own address, in the links a mail carries `portal-public-address` | env | `PORTAL_PUBLIC_URL` |
+| The portal's own address, in the links a mail carries `portal-public-address` | env | `PORTAL_PUBLIC_URL`, `PUBLIC_ORIGIN` |
+| The key portal-api signs an addon's passes with `pass-key-file` | env | `PORTAL_PASS_KEY_FILE` |
 <!-- end: wiring -->

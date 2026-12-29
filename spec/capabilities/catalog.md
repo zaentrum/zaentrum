@@ -70,31 +70,31 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `scan-library` | L.C6, K.C21, K.C22 | build | `katalog-manager mutation triggerScan`, `katalog-manager query scanJobs`, `katalog-manager query scanJob` and 2 more | `extras-scan`, `step-timeouts`, `scan-report-limit`, `episodes-per-file`, `catalog-events` |
+| `scan-library` | L.C6, K.C21, K.C22 | build | `katalog-manager mutation triggerScan`, `katalog-manager query scanJobs`, `katalog-manager query scanJob` and 8 more | `extras-scan`, `step-timeouts`, `scan-report-limit`, `episodes-per-file`, `catalog-events` |
 | `hand-over-file` | — | — | `katalog-manager POST /api/ingest` | `episodes-per-file` |
-| `manage-extras` | K.C17, K.C18, K.C31 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 2 more | `removed-extra-grace`, `extras-scan` |
+| `manage-extras` | K.C17, K.C18, K.C31 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 3 more | `removed-extra-grace`, `extras-scan` |
 | `set-metadata-key` | — | — | `katalog-manager mutation setSecretSetting`, `katalog-manager mutation clearSecretSetting`, `zaentrum-portal POST /api/portal/setup/metadata` and 1 more | `metadata-key`, `key-check-timeout` |
 | `enrich-titles` | 12.C10, K.C28, S.C10, S.C11, S.C16 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
 | `match-title` | K.C8, K.C9, K.C28 | build | `katalog-manager mutation identify` | — |
-| `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 2 more | `ratings-countries` |
-| `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems` | — |
+| `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 3 more | `ratings-countries` |
+| `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems`, `katalog-manager mutation removeLeftovers` and 2 more | — |
 | `set-track-language` | K.C28 | — | `katalog-manager mutation setTrackLanguage` | — |
-| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28, K.C33, K.C34, K.C35, K.C36, K.C39, K.C43 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 14 more | `series-episodes-page` |
-| `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 2 more | — |
+| `browse-catalog` | K.C2, K.C3, K.C4, K.C5, K.C25, K.C28, K.C33, K.C34, K.C35, K.C36, K.C39, K.C43 | build | `katalog-manager query items`, `katalog-manager query movies`, `katalog-manager query series` and 17 more | `series-episodes-page` |
+| `change-catalog-settings` | K.C23, K.C24, K.C30 | build | `katalog-manager query settings`, `katalog-manager mutation createSetting`, `katalog-manager mutation updateSetting` and 3 more | — |
 | `check-compliance` | K.C29 | — | `katalog-manager query pipelineRules`, `katalog-manager query libraryCompliance`, `katalog-manager mutation refreshCompliance` and 3 more | `compliance-pass`, `compliance-readers`, `compliance-nightly`, `compliance-tolerance`, `rules-report-interval`, `compliance-report-page`, `shown-languages`, `video-caps` |
 | `read-library-holdings` | — | — | `katalog-api ANY /api/v1`, `katalog-api GET /api/v1/holdings` | `holdings-page-size` |
 | `read-originals-directly` | — | — | `katalog-manager GET /api/play/{itemId}`, `katalog-manager GET /api/subtitles/items/{itemId}`, `katalog-manager GET /api/subtitles/{subId}` | — |
-| `add-library-folder` | L.C4, L.C5, L.C18, L.C19, K.C20 | build | — | — |
-| `keep-several-libraries` | L.C1, L.C2, L.C3, K.C3, K.C4, K.C20, K.C21, P.C5, L.C18, K.C32 | build | — | — |
+| `add-library-folder` | L.C4, L.C5, L.C18, L.C19, K.C20 | build | `katalog-manager mutation addLibraryFolder`, `katalog-manager mutation removeLibraryFolder`, `katalog-manager query folderChoices` and 1 more | — |
+| `keep-several-libraries` | L.C1, L.C2, L.C3, K.C3, K.C4, K.C20, K.C21, P.C5, L.C18, K.C32 | build | `katalog-manager mutation createLibrary`, `katalog-manager mutation updateLibrary`, `katalog-manager mutation deleteLibrary` and 3 more | — |
 | `scan-by-itself` | L.C7, L.C8, K.C20, K.C21 | build | — | — |
 | `read-local-metadata` | L.C9, L.C10, L.C11 | build | — | — |
 | `enrich-without-own-key` | — | later | — | — |
 | `choose-artwork` | K.C10, K.C11, K.C31 | build | — | — |
-| `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | — | — |
+| `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | `katalog-manager mutation createCollection`, `katalog-manager mutation updateCollection`, `katalog-manager mutation deleteCollection` and 8 more | — |
 | `add-own-subtitle` | K.C15, K.C16, K.C31 | build | — | — |
 | `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | — | — |
-| `find-missing-episodes` | K.C40, K.C41, K.C42 | — | — | `episode-list-refresh` |
-| `move-title-library` | L.C3, K.C7, K.C32 | build | — | — |
+| `find-missing-episodes` | K.C40, K.C41, K.C42 | — | `katalog-manager query episodeGaps`, `katalog-manager GET /api/manage/gaps.csv`, `katalog-manager GET /gaps.csv` | `episode-list-refresh` |
+| `move-title-library` | L.C3, K.C7, K.C32 | build | `katalog-manager mutation moveTitles`, `katalog-manager query titlesFingerprint` | — |
 
 ## The library and its originals
 
@@ -144,7 +144,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `retire-originals` | K.C13, S.C3 | build | — | `originals-policy`, `retire-delay`, `retire-rate`, `trash-grace`, `verify-mode`, `verify-max-age`, `verify-reads`, `library-layout` |
-| `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, L.C30, K.C37 | build | — | — |
+| `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, L.C30, K.C37 | build | `katalog-manager mutation addStorage`, `katalog-manager mutation updateStorage`, `katalog-manager mutation removeStorage` and 4 more | — |
 | `mount-storage-anywhere` | L.C37, L.C38, L.C39, L.C40, L.C41, L.C42, L.C43, L.C44 | build | — | — |
 | `choose-storage-by-automation` | S.C17, S.C18, S.C19 | build | — | — |
 | `move-title-storage` | L.C27 | build | — | — |
@@ -159,7 +159,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `move-to-library` | — | — | `katalog-manager POST /api/library/migrations/{run}/adopt`, `katalog-manager POST /api/library/migrations/{run}/revert`, `katalog-manager POST /api/library/migrations/{run}/names` and 4 more | `library-layout` |
 | `check-title-files` | K.C28 | — | `katalog-manager mutation validateItem` | `small-file-threshold` |
 | `backfill-source-facts` | — | later | `katalog-manager mutation backfillSourceProbes`, `katalog-manager mutation backfillSourceSizes`, `katalog-manager mutation backfillSourceTracks` | — |
-| `export-title` | L.C16, L.C17, L.C18, K.C14 | build | — | — |
+| `export-title` | L.C16, L.C17, L.C18, K.C14 | build | `katalog-manager mutation requestExport`, `katalog-manager query exportOptions` | — |
 | `back-up-library` | — | ruled out | — | — |
 | `rebuild-catalog-from-library` | — | later | — | — |
 | `match-catalog-to-library` | — | later | — | — |
@@ -208,7 +208,7 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 | `read-chapters` | — | later | `katalog-manager PUT /api/chapters/items/{itemId}`, `katalog-manager GET /api/chapters/items/{itemId}`, `katalog-manager DELETE /api/chapters/items/{itemId}` and 2 more | `chapters-backfill`, `chapters-backfill-window`, `chapters-backfill-inflight`, `chapters-backfill-rate`, `chapters-backfill-records`, `chapters-backfill-lease`, `chapter-backfill-claims`, `chapter-read-timeout`, `chapter-read-failures` |
 | `settle-chapter-reads` | — | later | `katalog-manager mutation acceptChapterReads`, `katalog-manager mutation revertChapterReplacement` | `chapter-read-failures` |
 | `measure-picture-area` | — | later | `katalog-manager GET /api/picture/items/{id}`, `katalog-manager PUT /api/picture/items/{id}`, `katalog-manager GET /api/picture/extras/{id}` and 3 more | `picture-backfill`, `picture-backfill-window`, `picture-backfill-inflight`, `picture-backfill-rate`, `picture-backfill-lease`, `picture-on-arrival`, `picture-backfill-claims`, `picture-nice`, `picture-threads`, `picture-pass-deadline`, `picture-measure-again` |
-| `read-closed-captions` | — | later | `katalog-manager POST /api/captions/claim`, `katalog-manager PUT /api/captions/sources/{sourceId}`, `katalog-manager query captionReads` | `captions-backfill`, `captions-backfill-window`, `captions-backfill-inflight`, `captions-backfill-rate`, `captions-backfill-lease` |
+| `read-closed-captions` | — | later | `katalog-manager POST /api/captions/claim`, `katalog-manager PUT /api/captions/sources/{sourceId}`, `katalog-manager query captionReads` and 1 more | `captions-backfill`, `captions-backfill-window`, `captions-backfill-inflight`, `captions-backfill-rate`, `captions-backfill-lease` |
 | `transcode-title` | S.C4, S.C6, S.C10, S.C12, S.C13 | — | `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` | `video-caps`, `decoder`, `x264-preset`, `x264-crf`, `x265-preset`, `x265-crf`, `encode-stall-timeout`, `worker-poll-interval`, `rules-report-interval` |
 | `package-title` | S.C4, S.C7, S.C8 | — | `katalog-manager POST /api/items/{id}/packaging-complete`, `katalog-manager GET /api/analyze/items/{id}`, `katalog-manager PUT /api/analyze/items/{id}/steps/{step}` and 1 more | `shown-languages`, `keep-single-language`, `surround-bitrate`, `old-package-grace`, `packager-error-wait`, `stereo-loudness`, `trickplay-interval`, `trickplay-size`, `superseded-grace`, `worker-poll-interval`, `rules-report-interval` |
 | `package-extras` | — | later | `katalog-manager GET /api/analyze/extras/{id}`, `katalog-manager PUT /api/analyze/extras/{id}/steps/{step}`, `katalog-manager POST /api/extras/{id}/packaging-complete` | `extra-step-timeouts` |

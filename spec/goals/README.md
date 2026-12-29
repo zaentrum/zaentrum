@@ -93,13 +93,13 @@ flowchart TD
 <!-- generated: goals -->
 | Goal | Is | Needs | Expected of it | Capabilities | Qualities |
 |---|---|---|---|---|---|
-| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 10 partly, 3 not there, 1 not checked | 154 in 15 areas, 15 served by nothing | 6, 6 with a target, 6 approved |
+| [Watch films and shows](#watch-films-and-shows) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 14: 10 partly, 3 not there, 1 not checked | 154 in 15 areas, 12 served by nothing | 6, 6 with a target, 6 approved |
 | [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 2: 2 not there | 2 in 1 area, 1 served by nothing | — |
 | [Watch live channels](#watch-live-channels) | what people want | [Keep the library](#keep-the-library), [Share it with a household](#share-it-with-a-household), [Run it oneself](#run-it-oneself) | 1: 1 not there | 1 in 1 area | — |
-| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 8 partly, 2 not there, 1 decided otherwise | 60 in 3 areas, 13 served by nothing | 5, 5 with a target, 4 approved |
-| [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 2 there, 5 partly, 4 not there | 17 in 1 area, 5 served by nothing | 2, 2 with a target, 2 approved |
+| [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 9 partly, 1 not there, 1 decided otherwise | 60 in 3 areas, 10 served by nothing | 5, 5 with a target, 4 approved |
+| [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 2 there, 7 partly, 2 not there | 17 in 1 area, 3 served by nothing | 2, 2 with a target, 2 approved |
 | [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 7 partly, 3 not there | 67 in 5 areas, 13 served by nothing | 8, 8 with a target, 6 approved |
-| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 1 partly, 3 not there | 26 in 3 areas, 14 served by nothing | 2, 2 with a target, 1 approved |
+| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 2 partly, 2 not there | 29 in 3 areas, 8 served by nothing | 2, 2 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 4 there | 5 in 1 area | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
 
@@ -145,7 +145,7 @@ No quality is stated for it yet.
 
 To watch or listen, the platform has to know what the household owns: take it in, describe it, make it ready to play on every device; and keep it within its storage: encode it again, retire originals the check lets go. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
 
-- **Expected of it:** [12 expectations](../capabilities/expectations.md#keep-the-library): 1 there, 8 partly, 2 not there, 1 decided otherwise.
+- **Expected of it:** [12 expectations](../capabilities/expectations.md#keep-the-library): 1 there, 9 partly, 1 not there, 1 decided otherwise.
 - **Capabilities:** [The catalog](../capabilities/catalog.md#the-catalog) (25), [The library and its originals](../capabilities/catalog.md#the-library-and-its-originals) (20), [Preparing titles to play](../capabilities/catalog.md#preparing-titles-to-play) (15).
 - **Served by:** `zaentrum-portal`, `portal-api`, `katalog-manager-ui`, `chino-api`, `live-worker`, `katalog-api`, `katalog-manager`, `zae`.
 
@@ -161,7 +161,7 @@ To watch or listen, the platform has to know what the household owns: take it in
 
 A household is several people: each signs in, sees what they may, and keeps a place, lists and a history of their own. It needs: [Run it oneself](#run-it-oneself). Needed by: [Watch films and shows](#watch-films-and-shows), [Listen to music, audiobooks and podcasts](#listen-to-music-audiobooks-and-podcasts), [Watch live channels](#watch-live-channels).
 
-- **Expected of it:** [11 expectations](../capabilities/expectations.md#share-it-with-a-household): 2 there, 5 partly, 4 not there.
+- **Expected of it:** [11 expectations](../capabilities/expectations.md#share-it-with-a-household): 2 there, 7 partly, 2 not there.
 - **Capabilities:** [People and roles](../capabilities/portal.md#people-and-roles) (17).
 - **Served by:** `zaentrum-portal`, `portal-api`, `chino-api`.
 
@@ -193,8 +193,8 @@ Somebody runs it: installs it, moves in with the library they have, makes it rea
 
 The platform leaves things out on purpose; anyone adds them as an addon, and changes how it acts between its steps with an automation on the installation, without changing the platform. It needs: [Run it oneself](#run-it-oneself).
 
-- **Expected of it:** [6 expectations](../capabilities/expectations.md#make-it-ones-own): 2 there, 1 partly, 3 not there.
-- **Capabilities:** [Addons in the apps](../capabilities/chino.md#addons-in-the-apps) (8), [Addons](../capabilities/portal.md#addons) (18), [Automations](../capabilities/portal.md#automations) (0).
+- **Expected of it:** [6 expectations](../capabilities/expectations.md#make-it-ones-own): 2 there, 2 partly, 2 not there.
+- **Capabilities:** [Addons in the apps](../capabilities/chino.md#addons-in-the-apps) (8), [Addons](../capabilities/portal.md#addons) (18), [Automations](../capabilities/portal.md#automations) (3).
 - **Served by:** `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `zaentrum-portal`, `portal-api`, `chino-api`, `zaentrum-operator`, `zae`.
 
 | It has to | Quality | Measured by | Today | Target | Says so |

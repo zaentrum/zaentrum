@@ -86,7 +86,7 @@ For the goal [Keep the library](../goals/README.md#keep-the-library).
 
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
-| Use the folders that already hold the library | partly | build; later: `configure-storage` | [`add-library-folder`](./catalog.md#the-catalog) no, [`configure-storage`](./platform.md#installing-and-configuring) partial, [`scan-library`](./catalog.md#the-catalog) partial | Files stay where they are unless an admin moves the platform to the library layout |
+| Use the folders that already hold the library | partly | build; later: `configure-storage` | [`add-library-folder`](./catalog.md#the-catalog) partial, [`configure-storage`](./platform.md#installing-and-configuring) partial, [`scan-library`](./catalog.md#the-catalog) partial | Files stay where they are unless an admin moves the platform to the library layout |
 | Keep several libraries, each with its folders and its audience | partly | build | [`keep-several-libraries`](./catalog.md#the-catalog) partial | — |
 | New files appear by themselves | partly | build | [`scan-by-itself`](./catalog.md#the-catalog) partial, [`scan-library`](./catalog.md#the-catalog) partial | — |
 | Titles get their details with no account elsewhere | partly | build; later: `enrich-without-own-key` | [`enrich-without-own-key`](./catalog.md#the-catalog) no, [`enrich-titles`](./catalog.md#the-catalog) partial, [`set-metadata-key`](./catalog.md#the-catalog) built | — |
@@ -94,7 +94,7 @@ For the goal [Keep the library](../goals/README.md#keep-the-library).
 | Correct a title's match, details and artwork by hand | partly | build | [`match-title`](./catalog.md#the-catalog) partial, [`edit-title`](./catalog.md#the-catalog) partial, [`choose-artwork`](./catalog.md#the-catalog) no | — |
 | Collections everyone sees: a film series, a theme | partly | build | [`see-collections`](./chino.md#movies-and-shows) no, [`curate-collections`](./catalog.md#the-catalog) partial | — |
 | Any file plays right away, whatever its format | there | — | [`play-title`](./chino.md#the-player) built, [`encode-while-playing`](./catalog.md#preparing-titles-to-play) built | — |
-| Get a title back as an ordinary file once its original is gone | not there | build | [`export-title`](./catalog.md#the-library-and-its-originals) no | Originals are kept unless an admin sets them to go once packaged |
+| Get a title back as an ordinary file once its original is gone | partly | build | [`export-title`](./catalog.md#the-library-and-its-originals) partial | Originals are kept unless an admin sets them to go once packaged |
 | See how much room the library takes and what is free | partly | build | [`see-storage-use`](./portal.md#running-the-platform) partial | — |
 | A title that lacks subtitles gets them | partly | build | [`make-subtitles`](./catalog.md#preparing-titles-to-play) partial, [`attach-subtitle`](./catalog.md#preparing-titles-to-play) built, [`add-own-subtitle`](./catalog.md#the-catalog) no | — |
 | Lossless sound and Dolby Vision as the original has them | decided otherwise | ruled out | [ADR-0015](../../docs/adr/0015-the-package-is-the-master.md) | The master is stereo, 5.1 where turned on, and HDR10; an instance may keep its originals |
@@ -107,12 +107,12 @@ For the goal [Share it with a household](../goals/README.md#share-it-with-a-hous
 |---|---|---|---|---|
 | Invite people | there | — | [`invite-person`](./portal.md#people-and-roles) built, [`accept-invite`](./portal.md#people-and-roles) built | — |
 | Rights for each person: which libraries, downloads, quality | partly | build | [`set-person-rights`](./portal.md#people-and-roles) partial, [`cap-person-rating`](./portal.md#people-and-roles) built, [`limit-to-age-cap`](./chino.md#the-title-page) built | — |
-| Lock a profile on a shared TV | not there | build | [`lock-account`](./chino.md#connecting-and-signing-in) no | — |
+| Lock a profile on a shared TV | partly | build | [`lock-account`](./chino.md#connecting-and-signing-in) partial | — |
 | Reset a forgotten password by oneself | partly | build | [`reset-own-password`](./chino.md#connecting-and-signing-in) partial | — |
 | A second factor at sign-in | not there | build | [`use-second-factor`](./chino.md#connecting-and-signing-in) no | — |
 | See one's devices and sign one out | not there | build | [`see-own-devices`](./chino.md#settings-and-account) no | — |
-| Limit streams or bandwidth for a person | not there | build | [`limit-streams`](./portal.md#people-and-roles) no | — |
-| See who is watching now, and what was watched over time | partly | build; later: `see-watch-statistics` | [`see-who-is-watching`](./portal.md#people-and-roles) no, [`see-watch-statistics`](./portal.md#people-and-roles) no, [`report-playback-quality`](./chino.md#the-player) partial | — |
+| Limit streams or bandwidth for a person | partly | build | [`limit-streams`](./portal.md#people-and-roles) partial | — |
+| See who is watching now, and what was watched over time | partly | build; later: `see-watch-statistics` | [`see-who-is-watching`](./portal.md#people-and-roles) partial, [`see-watch-statistics`](./portal.md#people-and-roles) no, [`report-playback-quality`](./chino.md#the-player) partial | — |
 | Sign in with an identity provider one already runs | partly | build | [`choose-identity`](./platform.md#installing-and-configuring) partial | — |
 | Delete one's account and what the server keeps of it | there | — | [`delete-account`](./chino.md#settings-and-account) built | — |
 | Reach people outside the app: a push, a mail | partly | build; later: `get-push-notification`, `notifications` | [`get-push-notification`](./chino.md#notifications) no, [`mail-person`](./portal.md#people-and-roles) partial, [`notify-person`](./portal.md#addons) built, [`notifications`](../architecture/components.md#chinos-services) idle | — |
@@ -143,7 +143,7 @@ For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
 | Expected | State | Next | Met by | Note |
 |---|---|---|---|---|
 | Extend it with addons | there | — | [`install-addon-chart`](./portal.md#addons) built, [`add-slot-buttons`](./portal.md#addons) built, [`notify-person`](./portal.md#addons) built | — |
-| Addons that add to the apps too, with no new release of the apps | not there | build; ruled out: `run-addon-code-in-apps`, `show-addon-page-in-app` | [`declare-app-contributions`](./portal.md#addons) no, [`see-addon-search-group`](./chino.md#addons-in-the-apps) no, [`see-addon-title-sections`](./chino.md#addons-in-the-apps) no, [`open-addon-page`](./chino.md#addons-in-the-apps) no, [`act-on-addon-content`](./chino.md#addons-in-the-apps) no, [`run-addon-code-in-apps`](./portal.md#addons) no, [`show-addon-page-in-app`](./portal.md#addons) no | Data the server prepares and each app draws (ADR-0026); code or a web page of an addon's inside an app is ruled out |
+| Addons that add to the apps too, with no new release of the apps | partly | build; ruled out: `run-addon-code-in-apps`, `show-addon-page-in-app` | [`declare-app-contributions`](./portal.md#addons) no, [`see-addon-search-group`](./chino.md#addons-in-the-apps) built, [`see-addon-title-sections`](./chino.md#addons-in-the-apps) built, [`open-addon-page`](./chino.md#addons-in-the-apps) built, [`act-on-addon-content`](./chino.md#addons-in-the-apps) built, [`run-addon-code-in-apps`](./portal.md#addons) no, [`show-addon-page-in-app`](./portal.md#addons) no | Data the server prepares and each app draws (ADR-0026); code or a web page of an addon's inside an app is ruled out |
 | Browse the addons there are | not there | later | [`browse-addons`](./portal.md#addons) no | — |
 | Scripts and other tools: a token, a webhook | partly | later; an addon's: `send-webhooks` | [`sign-in-cli`](./portal.md#running-the-platform) built, [`run-declared-commands`](./portal.md#addons) built, [`use-personal-token`](./portal.md#running-the-platform) no, [`send-webhooks`](./portal.md#running-the-platform) no | — |
 | Ask for a title the library lacks | there | — | [`act-on-empty-search`](./chino.md#search) built | The asking is an addon's |

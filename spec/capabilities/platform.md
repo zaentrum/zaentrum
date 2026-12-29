@@ -91,8 +91,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `choose-encoder` | I.C4, I.C7, I.C8 | build | `Zaentrum.spec.pipeline.encoder` | `encoder`, `nvenc-quality` |
 | `configure-pipeline` | I.C22, S.C6, S.C7, S.C9 | build | `Zaentrum.spec.pipeline.ladder`, `Zaentrum.spec.pipeline.extraLadder`, `Zaentrum.spec.pipeline.segmentSeconds` and 3 more | `rendition-ladder`, `extras-ladder`, `segment-length`, `surround-audio`, `playlist-subtitles`, `default-audio-language`, `speech-recognition`, `chapters-lookup` |
 | `enable-live-worker` | I.C4, I.C6 | build, the rest later | `Zaentrum.spec.liveWorker.*` | `nvenc-quality`, `live-worker-switch`, `live-worker-mode`, `live-worker-slots`, `live-worker-gpu`, `live-worker-placement`, `live-worker-resources`, `stream-encoder`, `stream-gpu`, `service-tokens`, `live-worker-wiring` |
-| `schedule-backups` | R.C10, R.C11, R.C12, R.C14, R.C15, R.C18, R.C19 | — | `Zaentrum.spec.backup.*` | `backup-switch`, `backup-schedule`, `backup-retention`, `backup-volume-size`, `backup-volume-class`, `backup-claim` |
-| `restore-backup` | R.C10, R.C13, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.claimName` | `backup-claim` |
+| `schedule-backups` | R.C10, R.C11, R.C12, R.C14, R.C15, R.C18, R.C19 | — | `Zaentrum.spec.backup.*`, `zaentrum-portal PATCH /api/portal/backups` | `backup-switch`, `backup-schedule`, `backup-retention`, `backup-volume-size`, `backup-volume-class`, `backup-claim` |
+| `restore-backup` | R.C10, R.C13, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.claimName`, `zaentrum-portal POST /api/portal/backups/{name}/restore`, `backup` and 1 more | `backup-claim` |
 | `choose-update-channel` | — | — | `Zaentrum.spec.channel`, `Zaentrum.spec.update.mode`, `zaentrum-portal PATCH /api/portal/operator` and 1 more | `release-channel`, `update-mode`, `releases-url`, `digest-pinning` |
 | `connect-vpn` | — | later | `Zaentrum.spec.vpn.proxy`, `Zaentrum.spec.vpn.clusterCIDRs` | `vpn-proxy`, `vpn-cluster-networks` |
 | `bring-own-secrets` | — | later | `Zaentrum.spec.secrets.external` | `external-secrets`, `service-tokens` |
@@ -106,8 +106,8 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 | `mount-library-volumes` | L.C4 | — | — | — |
 | `check-machine-before-install` | I.C9, I.C11 | build | — | — |
 | `see-encoder-in-use` | I.C4, I.C8 | build | — | — |
-| `see-backups` | R.C10, R.C14, R.C15, R.C18 | — | — | — |
-| `back-up-now` | R.C11, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.enabled` | `backup-switch` |
+| `see-backups` | R.C10, R.C14, R.C15, R.C18 | — | `zaentrum-portal GET /api/portal/backups`, `zaentrum-portal POST /api/portal/backups/look` | — |
+| `back-up-now` | R.C11, R.C14, R.C15, R.C18 | — | `Zaentrum.spec.backup.enabled`, `zaentrum-portal POST /api/portal/backups` | `backup-switch` |
 | `back-up-before-update` | R.C12 | — | `Zaentrum.spec.backup.enabled` | `backup-switch` |
 | `copy-backups-off-machine` | R.C19 | build | — | — |
 

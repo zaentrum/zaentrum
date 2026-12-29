@@ -115,15 +115,15 @@ Adding, installing, setting up and removing addons, and what an addon may add to
 | `see-addon-state` | — | — | `zaentrum-portal GET /api/portal/addons`, `zaentrum-portal GET /api/portal/addons/{key}`, `zaentrum-portal GET /api/portal/addon-charts/{name}` and 3 more | `parts-selector`, `operator-console-refresh` |
 | `check-addon-setup` | H.C17, H.C22 | — | `zaentrum-portal ANY /api/portal/apps/{key}/*`, `addon status` | `app-proxy-timeout` |
 | `add-slot-buttons` | 9.C7 | — | `zaentrum-portal GET /api/portal/slots/{slot}`, `chino-api GET /api/v1/extensions`, `zaentrum-portal POST /api/portal/addons` and 5 more | `slot-row`, `addon-role` |
-| `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 1 more | `discovery-cache-age`, `parts-selector` |
+| `run-declared-commands` | R.C23 | — | `zaentrum-portal GET /api/portal/cli/discovery`, `discover`, `require` and 2 more | `discovery-cache-age`, `parts-selector` |
 | `notify-person` | — | — | `zaentrum-portal POST /api/portal/notices`, `zaentrum-portal POST /api/portal/me/notices` | `notification-title-length`, `notification-body-length`, `notification-post-rate`, `notification-retention`, `notifications-kept`, `addon-role` |
 | `count-addon-notifications` | H.C20 | build, the rest later | `zaentrum-portal GET /api/portal/notices` | `notification-retention`, `notifications-kept` |
 | `browse-addons` | — | later | — | — |
 | `rely-on-addon-interfaces` | T.C6 | build | — | — |
 | `declare-app-contributions` | 19.C1, 19.C4, 19.C8, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `approve-app-contributions` | 19.C2 | — | — | — |
-| `switch-app-contribution` | 19.C3 | — | — | — |
-| `check-contribution-pass` | 19.C5 | build | — | — |
+| `approve-app-contributions` | 19.C2 | — | `zaentrum-portal GET /api/portal/contributions`, `zaentrum-portal GET /api/portal/addons/{addon}/contributions`, `zaentrum-portal GET /api/portal/addons/{addon}/contributions/{key}` and 1 more | — |
+| `switch-app-contribution` | 19.C3 | — | `zaentrum-portal PATCH /api/portal/addons/{addon}/contributions/{key}` | — |
+| `check-contribution-pass` | 19.C5 | — | `zaentrum-portal GET /api/portal/pass/keys` | — |
 | `run-addon-code-in-apps` | — | ruled out | — | — |
 | `show-addon-page-in-app` | — | ruled out | — | — |
 
@@ -159,14 +159,14 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
 - Delete a person's account, with their data in the apps: their app data first, then the account, its invites and notifications; without the deletion token the app data stays
 - Say what each person may do: which libraries, downloads and the highest quality: zae portal people set saves them; libraries are held to, the highest quality not yet
-- Limit how many streams a person plays at once: zae portal people set saves the number; nothing holds a person to it yet
+- Limit how many streams a person plays at once: the person's page and zae save the number; chino holds a player that opens a session to it, and none does yet
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
 - Send a person a mail: an invite, a reset link, a notice: the identity provider mails the reset link, portal-api the invite (from the page in no release yet); no notice goes by mail
 - Give a person an e-mail address, for their invite and a forgotten password: one address for one account, on add person and the account tab (in no release yet) or zae portal people
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-people` | P.C3, P.C17 | — | `zaentrum-portal GET /api/portal/people` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
+| `see-people` | P.C3, P.C17 | — | `zaentrum-portal GET /api/portal/people`, `zaentrum-portal GET /api/portal/people/{id}` | `hidden-accounts`, `people-list-limit`, `invite-record-kept` |
 | `add-person` | P.C3, R.C4, P.C17 | — | `zaentrum-portal POST /api/portal/people` | `user-role`, `username-length`, `person-name-length` |
 | `invite-person` | P.C3, P.C14, R.C4, P.C17 | — | `zaentrum-portal POST /api/portal/people/{id}/invite`, `zaentrum-portal POST /api/portal/people` | `invite-lifetime`, `invite-record-kept` |
 | `accept-invite` | — | — | `zaentrum-portal GET /api/portal/invites/{token}`, `zaentrum-portal POST /api/portal/invites/{token}` | `invite-lifetime` |
@@ -175,13 +175,13 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `delete-person` | P.C17 | — | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` and 2 more | `admin-subjects` |
 | `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16, P.C17 | build | — | — |
 | `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16, P.C17 | build | — | — |
-| `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12, P.C18 | build | — | — |
+| `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12, P.C18 | build | `chino-api GET /api/v1/admin/play/sessions`, `chino-api DELETE /api/v1/admin/play/sessions/{sessionId}` | — |
 | `see-watch-statistics` | — | later | — | — |
 | `mail-person` | R.C1, R.C2, R.C3, R.C4, R.C5, R.C22 | build | — | — |
 | `import-people-and-history` | — | an addon's | — | — |
 | `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
-| `clear-account-code` | P.C14, P.C18 | build | — | — |
-| `remove-second-factor` | P.C14, P.C18 | build | — | — |
+| `clear-account-code` | P.C14, P.C18 | build | `chino-api GET /api/v1/admin/accounts/{sub}/lock`, `chino-api DELETE /api/v1/admin/accounts/{sub}/lock`, `zaentrum-portal DELETE /api/portal/people/{id}/lock` | — |
+| `remove-second-factor` | P.C14, P.C18 | build | `zaentrum-portal DELETE /api/portal/people/{id}/second-factor` | — |
 | `set-person-address` | R.C4, P.C17 | — | `zaentrum-portal PATCH /api/portal/people/{id}`, `zaentrum-portal POST /api/portal/people` | — |
 
 ## Running the platform
@@ -255,21 +255,35 @@ Keeping it running: its parts, updates, checks, logs, events, its database, a su
 | `set-up-platform` | I.C8, I.C14 | — | `zaentrum-portal GET /api/portal/setup`, `zaentrum-portal GET /api/portal/setup/complete`, `zaentrum-portal POST /api/portal/setup/complete` and 8 more | `stale-scan-age` |
 | `sign-in-cli` | — | — | `login`, `logout`, `whoami` and 2 more | `cli-config-folder` |
 | `report-health` | — | — | `* GET /healthz`, `* GET /readyz`, `* GET /metrics` and 4 more | — |
-| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | — | — | — |
-| `see-storage-use` | R.C7, R.C18, R.C20, R.C21 | build | — | — |
+| `alert-admins` | R.C6, R.C7, R.C8, R.C9, R.C22 | — | `zaentrum-portal GET /api/portal/alerts` | — |
+| `see-storage-use` | R.C7, R.C18, R.C20, R.C21 | build | `zaentrum-portal GET /api/portal/storage` | — |
 | `create-first-admin` | I.C9, I.C12, I.C13, I.C14 | build, the rest ruled out | — | — |
 | `update-operator` | I.C15, I.C16, I.C17, I.C18, I.C19 | build, the rest ruled out | — | — |
 | `use-personal-token` | — | later | — | — |
 | `send-webhooks` | — | an addon's | — | — |
-| `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 8 more | — |
-| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 2 more | — |
-| `measure-volumes` | R.C7 | — | — | — |
+| `set-up-mail` | R.C1, R.C2, R.C3, R.C24 | build | `Zaentrum.spec.mail.host`, `Zaentrum.spec.mail.port`, `Zaentrum.spec.mail.encryption` and 9 more | — |
+| `review-alerts` | R.C6, R.C8, R.C9, R.C25 | build | `Zaentrum.spec.alerts.partNotReadyMinutes`, `Zaentrum.spec.alerts.volumeFullPercent`, `Zaentrum.spec.alerts.certificateDays` and 6 more | — |
+| `measure-volumes` | R.C7 | — | `zaentrum-portal POST /api/portal/storage/measure` | — |
 | `undo-failed-update` | I.C16, I.C17, I.C18 | build | — | — |
 | `verify-update-image` | I.C16, T.C4 | build | — | — |
 
 ## Automations
 
-What happens between the platform's steps, where an admin can change it: drawing an automation or writing it as code, both one definition, publishing and approving it, its runs, the decisions given to it. Nothing of it is built. Specified in [portal operations](../portal/operations.md). Depth: deep. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
+What happens between the platform's steps, where an admin can change it: drawing an automation or writing it as code, both one definition, publishing and approving it, its runs, the decisions given to it. Automations are kept, shown and approved; nothing runs one yet. Specified in [portal operations](../portal/operations.md). Depth: deep. For the goal [Make it one's own](../goals/README.md#make-it-ones-own).
 
-No capability yet.
+| Capability | Who | Portal | CLI | Spec |
+|---|---|---|---|---|
+| Keep automations, each with a draft and numbered versions | admin | partial | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface) |
+| Approve what an automation may do, withdraw it, pause it and resume it | admin | partial | no | [Approving one](../portal/operations.md#approving-one) |
+| Run an approved automation by hand or on a schedule, and read each run | admin | no | no | [The runner](../portal/operations.md#the-runner), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
+
+- Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; no editor yet: a draft is written through the API alone
+- Approve what an automation may do, withdraw it, pause it and resume it: approving, withdrawing and pausing on the pages, publishing through the API; no service takes a pass of it yet
+- Run an approved automation by hand or on a schedule, and read each run: no runner yet: the switch is read and shown, and nothing runs
+
+| Key | Changes | Next | Served by | Settings |
+|---|---|---|---|---|
+| `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}` and 9 more | — |
+| `approve-automation` | R.C32, R.C38, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 2 more | — |
+| `run-automation` | R.C33, R.C38, R.C40, R.C41, R.C52 | build | — | — |
 <!-- end: areas -->

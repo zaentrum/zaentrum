@@ -29,7 +29,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | Get the app from the device's own store | person | — | partial | partial | no | — | — | [Publishing the apps](../../docs/releases.md#publishing-the-apps) |
 | Reset a forgotten password by oneself | person | partial | partial | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Sign in with a second factor | person | no | no | — | — | no | — | [First run](../../docs/self-hosting.md#first-run), [portal people](../portal/people.md) |
-| Lock an account on a shared device behind a code | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
+| Lock an account on a shared device behind a code | person | no | built | no | no | — | — | [portal people](../portal/people.md) |
 | Refuse a server over plain http unless its address is a home address | system | built | partial | partial | no | built | built | [platform home](../platform/home.md) |
 | Sign in on a page in one's own language | person | no | no | no | no | — | — | [platform home](../platform/home.md) |
 
@@ -50,7 +50,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 - Get the app from the device's own store: Android on Google Play for internal testing only; iOS, Samsung and a public listing not yet
 - Reset a forgotten password by oneself: offered on the sign-in page where mail is set up; the one sign-in entry is not built
 - Sign in with a second factor: no app or console offers or links to it; bundled identity's account page under /auth/realms lets one add an authenticator app, by default
-- Lock an account on a shared device behind a code: the server keeps codes (P.C13); in the apps switching accounts asks for nothing, so a rating cap ends at the chooser
+- Lock an account on a shared device behind a code: the server keeps codes and the phone app asks for one; the web and TV apps ask for none yet
 - Refuse a server over plain http unless its address is a home address: the Android apps refuse plain http altogether; the Samsung TV app tries it for any address; the phone and TV apps know no home address
 - Sign in on a page in one's own language: the sign-in pages are in English whatever the device or the app says
 
@@ -73,7 +73,7 @@ Reaching a server, signing in on each kind of device, keeping several accounts o
 | `get-app-from-store` | 3.C18 | build | — | — |
 | `reset-own-password` | R.C1, R.C5, P.C14, P.C15 | build | — | — |
 | `use-second-factor` | P.C14, P.C15, 16.C22 | build | — | — |
-| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20, P.C19 | build | — | — |
+| `lock-account` | P.C13, P.C14, 3.C16, 3.C17, 16.C21, 3.C19, 3.C20, P.C19 | build | `chino-api PUT /api/v1/me/lock`, `chino-api POST /api/v1/me/lock/check` | — |
 | `refuse-plain-http-elsewhere` | N.C3, N.C4, N.C5, N.C7, N.C8, N.C9, N.C10 | build | — | — |
 | `sign-in-in-own-language` | N.C15, 16.C23 | build | — | — |
 
@@ -296,7 +296,7 @@ What a person keeps to watch, in lists of their own, and what they watched. Spec
 - Delete a list of one's own: its titles stay in the library and the other lists; Samsung deletes at once, without asking
 - Mark a title or an episode as watched, or take the mark off: title page and episode rows, a card's menu; asks the day (watched_on), a marked one offers mark again; Samsung's is an eye
 - Count a title as watched once it is played into its credits or its end: each player marks it in the credits or past 95 %; the server also counts a place saved in the last 5 % or 2 min
-- See what was watched, newest first: on a page of its own
+- See what was watched, newest first: a page of its own, by year and month; a viewing can be moved or deleted (16.C31); from the avatar's menu, on a TV from settings
 - See on a poster whether a title is on the Watchlist, watched or begun: the bar shows only in continue watching; the phone's more like this has no marks; Samsung shows the watched check alone
 
 | Key | Changes | Next | Served by | Settings |
@@ -436,7 +436,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Control the player with the keyboard or the remote's keys: Samsung: fast forward and rewind 30 s, no subtitles or audio key, down with the controls hidden does nothing
 - Choose the audio track a title plays in: no app marks the original or a described track; the phone greys one it can't play
 - Hear a title in surround where the device and the room play it: a 5.1 track only where an instance turns it on; which apps play it is not checked
-- Keep a session for every stream: who plays what, on which device: no server keeps one: the streams playing now and a limit on them rest on it
+- Keep a session for every stream: who plays what, on which device: chino-api keeps them and holds a limit at each opening; no app opens one yet
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -458,12 +458,12 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 | `show-playback-info` | 11.C48 | build | `chino-api GET /api/v1/items/{id}/play/info` | — |
 | `explain-playback-failure` | 11.C44, 11.C45, 11.C47 | build | — | `startup-deadline` |
 | `report-playback-failure` | 11.C46 | build | `chino-api POST /api/v1/feedback` | `auto-report-limit`, `report-dedup-window`, `report-rate-limit` |
-| `report-playback-quality` | 11.C49, 11.C52 | build | `chino-api POST /api/v1/play/events` | — |
+| `report-playback-quality` | 11.C49, 11.C52 | build | `chino-api POST /api/v1/play/events`, `chino-api POST /cast/play/events` | — |
 | `use-player-keys` | 11.C12, 11.C13 | build | — | `seek-step` |
 | `choose-audio` | 11.C2, 11.C4, 11.C30, 12.C1, 12.C10 | — | `chino-api GET /api/v1/items/{id}/play/info`, `chino-api GET /api/v1/items/{id}/play/audio/*`, `chino-stream GET /audio/*` and 2 more | `audio-language` |
 | `watch-together` | — | later | — | — |
 | `play-surround` | 11.C50, 11.C51 | build | — | `surround-audio` |
-| `keep-play-sessions` | P.C7, P.C9, P.C12 | build | — | — |
+| `keep-play-sessions` | P.C7, P.C9, P.C12 | — | `chino-api POST /api/v1/play/sessions`, `chino-api POST /api/v1/play/sessions/{sessionId}/beat`, `chino-api DELETE /api/v1/play/sessions/{sessionId}` | — |
 
 ## Subtitles
 
@@ -493,7 +493,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `choose-subtitles` | 11.C2, 11.C4, 11.C41, 12.C1, 12.C2, 12.C3, 12.C5 | — | `chino-api GET /api/v1/items/{id}/subtitles`, `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /api/v1/items/{id}/play/subtitles/{streamIndex}.vtt` and 6 more | `subtitle-language` |
+| `choose-subtitles` | 11.C2, 11.C4, 11.C41, 12.C1, 12.C2, 12.C3, 12.C5 | — | `chino-api GET /api/v1/items/{id}/subtitles`, `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt` and 6 more | `subtitle-language` |
 | `switch-on-subtitles` | 12.C4 | — | `chino-api GET /api/v1/items/{id}/subtitles` | `subtitle-language` |
 | `show-pgs-subtitles` | 12.C7 | build | `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-stream GET /api/play/subs/{subID}.sup`, `katalog-api GET /api/v1/subtitles/{id}/asset` | — |
 | `show-vobsub-subtitles` | 12.C9 | build | `chino-api GET /api/v1/play/subs/{id}.sub`, `chino-stream GET /api/play/subs/{subID}.idx`, `chino-stream GET /api/play/subs/{subID}.sub` and 1 more | — |
@@ -553,10 +553,10 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 |---|---|---|---|---|
 | `cast-title` | 11.C10, 14.C1, 14.C8, 14.C9 | build | `chino-api POST /api/v1/me/stream-token`, `chino-api GET /api/v1/items/{id}/play/master.m3u8`, `chino-api GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/*` and 1 more | `stream-token-lifetime` |
 | `control-cast` | 14.C2, 14.C8 | build | `chino-api POST /api/v1/items/{id}/progress` | `progress-save-interval`, `seek-step` |
-| `show-cast-subtitles` | 14.C4 | build | `chino-api GET /api/v1/play/subs/{id}.vtt` | — |
+| `show-cast-subtitles` | 14.C4 | build | `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /cast/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt`, `chino-api GET /cast/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8` and 6 more | — |
 | `report-cast-failure` | 14.C3 | build | — | — |
 | `stop-cast-on-account-change` | 13.C5, 16.C14 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
-| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | — | — |
+| `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | `chino-api POST /api/v1/me/items/{id}/cast-pass`, `chino-api DELETE /api/v1/me/cast-sessions`, `chino-api DELETE /cast/session` and 22 more | — |
 
 ## Notifications
 
@@ -622,7 +622,7 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | `report-bug` | 16.C7, 16.C10, 16.C11, 17.C14 | — | `chino-api POST /api/v1/feedback`, `chino-api GET /api/config` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-playback-bug` | 11.C45, 16.C10 | build | `chino-api POST /api/v1/feedback` | `report-rate-limit`, `report-dedup-window`, `bug-report-target` |
 | `report-crash` | 16.C20 | build | `chino-api POST /api/v1/feedback` | `auto-report-limit`, `report-dedup-window`, `bug-report-target` |
-| `delete-account` | 16.C15, 16.C16, 16.C17 | — | `chino-api DELETE /api/v1/me`, `zaentrum-portal DELETE /api/portal/me` | — |
+| `delete-account` | 16.C15, 16.C16, 16.C17 | — | `chino-api DELETE /api/v1/me`, `zaentrum-portal DELETE /api/portal/me`, `zaentrum-portal GET /api/portal/accounts/{sub}` | — |
 | `choose-interface-language` | 2.C13, 16.C23, 16.C24, 17.C17, H.C18, K.C26, K.C27, N.C15 | build | — | — |
 | `see-own-devices` | P.C15, 16.C22 | build | — | — |
 | `see-own-limits` | P.C4, 17.C16 | build | — | — |
@@ -633,32 +633,32 @@ What the addons on a server add to the apps: a group in search, sections on a ti
 
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
 |---|---|---|---|---|---|---|
-| See what an addon finds for the words typed, under the library's results | person | no | no | no | no | [19.5.1](../chino/addons.md#1951-a-group-in-search) |
-| See what an addon knows of a title, on the title's page | person | no | no | no | no | [19.5.2](../chino/addons.md#1952-sections-on-a-titles-page) |
-| Open a page an addon adds, and a page for one thing it shows | person | no | no | no | no | [19.5.3](../chino/addons.md#1953-a-page-of-the-addons-own), [19.5.4](../chino/addons.md#1954-a-page-for-one-thing), [19.5.5](../chino/addons.md#1955-reaching-a-page) |
-| Use an action an addon offers on what it shows | person | no | no | no | no | [19.7](../chino/addons.md#197-actions) |
-| Open the page of an addon that a notification names | person | no | no | no | no | [19.5.6](../chino/addons.md#1956-a-notification-that-opens-a-page) |
-| See which addons add to the app, and what | person | no | no | no | no | [19.10](../chino/addons.md#1910-what-the-server-adds-in-settings) |
+| See what an addon finds for the words typed, under the library's results | person | built | built | built | built | [19.5.1](../chino/addons.md#1951-a-group-in-search) |
+| See what an addon knows of a title, on the title's page | person | built | built | built | built | [19.5.2](../chino/addons.md#1952-sections-on-a-titles-page) |
+| Open a page an addon adds, and a page for one thing it shows | person | built | built | built | built | [19.5.3](../chino/addons.md#1953-a-page-of-the-addons-own), [19.5.4](../chino/addons.md#1954-a-page-for-one-thing), [19.5.5](../chino/addons.md#1955-reaching-a-page) |
+| Use an action an addon offers on what it shows | person | built | built | built | built | [19.7](../chino/addons.md#197-actions) |
+| Open the page of an addon that a notification names | person | built | built | built | built | [19.5.6](../chino/addons.md#1956-a-notification-that-opens-a-page) |
+| See which addons add to the app, and what | person | built | built | built | built | [19.10](../chino/addons.md#1910-what-the-server-adds-in-settings) |
 | See a row an addon adds on home | person | no | no | no | no | [19.5.7](../chino/addons.md#1957-what-comes-later) |
 | See titles an addon suggests from what one watched | person | no | no | no | no | [19.5.7](../chino/addons.md#1957-what-comes-later) |
 
-- See what an addon finds for the words typed, under the library's results: a group of its own after the library's results; today an addon shows only under a search that found nothing
-- See what an addon knows of a title, on the title's page: facts or a row of cards after more like this; nothing of an addon is on a title's page today
-- Open a page an addon adds, and a page for one thing it shows: from the avatar's menu, on a TV from more; today a slot's link opens the addon's console in a browser
+- See what an addon finds for the words typed, under the library's results: a group of its own after the library's results, two at the most
+- See what an addon knows of a title, on the title's page: facts or a row of cards after more like this, three at the most
+- Open a page an addon adds, and a page for one thing it shows: from the avatar's menu, on a TV from more
 - Use an action an addon offers on what it shows: a declared POST to the addon's own API, with a question first where it declares one; no typed text
-- Open the page of an addon that a notification names: in the app, on a TV too; today a notification leads to a title or to a link
-- See which addons add to the app, and what: a group in settings; nothing names an addon there today
+- Open the page of an addon that a notification names: in the app, on a TV too
+- See which addons add to the app, and what: a group in settings, there while the server has something for the person
 - See a row an addon adds on home: the second round, proposed
 - See titles an addon suggests from what one watched: proposed: needs the person's recent viewing handed over, an admin's approval and a switch for each person
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
-| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17, 19.C20 | build | — | — |
-| `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17, 19.C21 | build | — | — |
-| `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `open-notification-page` | 19.C6, 19.C13, 19.C15, 19.C16, 19.C17 | build | — | — |
-| `see-what-server-adds` | 19.C14, 19.C15, 19.C16, 19.C17 | build | — | — |
+| `see-addon-search-group` | 19.C4, 19.C9, 19.C15, 19.C16, 19.C17, 19.C20 | — | `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/pictures/{seal}` | — |
+| `see-addon-title-sections` | 19.C4, 19.C10, 19.C15, 19.C16, 19.C17, 19.C20 | — | `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/pictures/{seal}` | — |
+| `open-addon-page` | 19.C4, 19.C11, 19.C15, 19.C16, 19.C17, 19.C21 | — | `zaentrum-portal GET /api/portal/contributions/chino/{addon}/{key}`, `zaentrum-portal GET /api/portal/contributions/chino/{addon}/pictures/{seal}` | — |
+| `act-on-addon-content` | 19.C4, 19.C12, 19.C15, 19.C16, 19.C17 | — | `zaentrum-portal POST /api/portal/contributions/chino/{addon}/{key}/actions/{action}` | — |
+| `open-notification-page` | 19.C6, 19.C13, 19.C15, 19.C16, 19.C17 | — | — | — |
+| `see-what-server-adds` | 19.C14, 19.C15, 19.C16, 19.C17 | — | `zaentrum-portal GET /api/portal/contributions/chino` | — |
 | `see-addon-home-row` | 19.C18 | build | — | — |
 | `see-addon-suggestions` | 19.C19 | build | — | — |
 <!-- end: areas -->
