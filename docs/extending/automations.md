@@ -1,8 +1,8 @@
 # Commands an automation may call
 
 > 🔶 **Not released yet.** No release of the platform signs or takes the pass
-> described here, and nothing runs an automation yet. An addon can declare its
-> commands and check the pass today; what is written here can still change
+> described here or runs an automation; builds of `main` do. An addon can declare
+> its commands and check the pass today; what is written here can still change
 > before the release.
 
 An automation is a flow of commands the platform runs on its own, on an
@@ -10,7 +10,8 @@ admin's approval ([automations](../../spec/portal/operations.md#automations)).
 It may call a command of your addon where your
 [descriptor of version 2](./cli.md#descriptor-schema-v2) says so. It acts as
 itself, never as a person: each call carries a pass portal-api signs for that
-one request.
+one request. What an admin does with automations is in
+[the admin's guide](../automations.md).
 
 ## What your descriptor says
 

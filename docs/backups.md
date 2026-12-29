@@ -384,6 +384,37 @@ first administrator and demo user while nobody has changed their password) this
 install's Secrets. Read the restore's message: it names every account that
 keeps the set's password.
 
+### Automations afterwards
+
+In no release yet. After the platform's own restore every
+[automation](./automations.md) is paused and every run that was under way is
+stopped, so nothing is done twice. On the backups page, under **the last
+restore**, **resume automations** lists them with who approved each and when, and
+lets them go on. An approval withdrawn after the set was made is back: withdraw
+it again on the automation's page first.
+
+### Files put back as they were
+
+In no release yet. The platform can't tell that the databases' files were put
+back from a volume snapshot, or from the database server's own base backup. A
+run would go on from its old log and call again what was done already. So switch
+automations off **before** you put the files back:
+
+```sh
+kubectl -n zaentrum patch zaentrum zaentrum --type merge \
+  -p '{"spec":{"automations":{"enabled":false}}}'
+```
+
+The resource is not in the database, so they stay off. While they are off, the
+runs in the restored database are stopped. No automation is paused for you: open
+`/portal/automations`, pause or withdraw what should not run, then switch on
+again.
+
+If you put back the data alone, into the tables as they stand, the same holds.
+Do one thing more before you switch on: run `DELETE FROM automation_home;` in
+the `portal` database. The platform then treats it as a restore and pauses every
+automation.
+
 ## Undo an update
 
 These steps are for a cluster, with an install that runs releases
