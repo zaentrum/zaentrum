@@ -124,7 +124,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Find titles whose files and catalog disagree after a restore, and put them in step | admin | — | no | no | — | — |
 
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
-- Keep titles on more than one storage, and choose which takes the new ones: added with zae catalog storages add, no view in the console (K.C37); built, in no release: L.C20 to L.C24, L.C28, L.C21 not documented
+- Keep titles on more than one storage, and choose which takes the new ones: added with zae catalog storages add, no view in the console (K.C37); built, in no release: L.C20 to L.C24, L.C28
 - Mount a storage at another place in each service: In no release; services that ask for no names still get full paths (L.C43); the catalog's own places can't change (L.C44)
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again

@@ -248,7 +248,7 @@ flowchart LR
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 1 | 2 | 0 |
-| 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 1 | 5 | 0 |
+| 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
 | 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
@@ -1040,7 +1040,7 @@ A second storage takes the new titles, the old ones stay and play, room is count
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [L.C20](../catalog/library.md#changes) | Storages for titles | Server | built |
-| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
+| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | built |
 | [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | built |
 | [L.C23](../catalog/library.md#changes) | A storage that is away | Server, Operator | built |
 | [L.C24](../catalog/library.md#changes) | Playback with a storage away | Server | built |

@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 597 |
 | proposed | 28 |
-| approved | 395 |
-| built | 170 |
+| approved | 394 |
+| built | 171 |
 | verified | 0 |
 | withdrawn | 4 |
 
@@ -145,7 +145,7 @@ Approving the change takes the recommendation.
 | [L.C7](../catalog/library.md#changes) | Scans on a schedule | Server | built |
 | [L.C9](../catalog/library.md#changes) | Details read from the files beside a title | Server | built |
 | [L.C17](../catalog/library.md#changes) | A title as one file | Server | built |
-| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | approved |
+| [L.C21](../catalog/library.md#changes) | Where a new title is kept | Server, Docs | built |
 | [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | built |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C30](../catalog/library.md#changes) | A storage that is lost for good | Server, Catalog console, CLI | proposed |
