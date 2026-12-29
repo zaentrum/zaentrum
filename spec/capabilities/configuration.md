@@ -28,7 +28,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 |---|---|---|---|---|---|---|
 | resource | 77 | 64 | 12 | 0 | 1 | 21 |
 | env | 75 | 68 | 0 | 2 | 5 | 17 |
-| catalog | 51 | 0 | 50 | 0 | 1 | 4 |
+| catalog | 53 | 0 | 52 | 0 | 1 | 4 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 11 | 0 | 0 | 11 | 0 | 0 |
 | code | 132 | 0 | 0 | 0 | 132 | 9 |
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 239 |
+| keep | 241 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -156,6 +156,8 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How long a version is complete before the original it was made from is retired `retire-delay`, for `retire-originals` | admin | catalog | 10 min (a duration) | keep |
 | How many originals the retire job retires a minute at most `retire-rate`, for `retire-originals`, `retire-list`, `decide-superseded` | admin | catalog | 30 a minute (a number) | keep |
 | How long a retired original stays in the trash, where a retirement can be undone `trash-grace`, for `retire-originals` | admin | catalog | 24 h (a duration; 0 deletes at once) | keep |
+| How fast a title is copied to another storage `move-rate`, for `move-title-storage` | admin | catalog | 40 MiB/s (a whole number of MiB a second; 0 sets no limit) | keep |
+| The hours in which a title may be copied to another storage `move-window`, for `move-title-storage` | admin | catalog | any time (any time, or two times of day as 23:00-07:00) | keep |
 | How a version is checked before its original goes: every file's hash, or the chain `verify-mode`, for `retire-originals`, `verify-versions` | admin | catalog | full (full, chain) | keep |
 | How recent a full verification must be for the chain alone to do `verify-max-age`, for `retire-originals`, `verify-versions` | admin | catalog | 30 d (a duration) | keep |
 | Whether each new version is verified in full once, ahead of its retirement `verify-new`, for `verify-versions` | admin | catalog | on (on, off) | keep |
@@ -245,6 +247,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `library-layout`: Switched once, by the migration; refused while a transcode waits for its packager
 - `originals-policy`: A list of originals to retire leaves it as it is
 - `trash-grace`: The space is freed only when it leaves the trash
+- `move-window`: In the server's local time. The old copy goes in these hours too, except where a step waits for room
 - `superseded-delay`: So that a wrong file given in its place can be taken back; the trash's grace follows
 - `superseded-accept`: The code's default. maxAudioChannels is given up only while the master keeps a stereo track, dolbyVision only while it keeps the HDR
 - `replace-clients`: An addon not named is refused, whatever its role

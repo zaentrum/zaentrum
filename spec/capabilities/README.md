@@ -151,10 +151,10 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 14 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 14 |
-| [the catalog and the pipeline](./catalog.md) | 61 | 43 | 10 | 8 | 40 | 11 |
+| [the catalog and the pipeline](./catalog.md) | 61 | 43 | 10 | 8 | 40 | 10 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 337 | 270 | 35 | 32 | 277 | 47 |
+| all | 337 | 270 | 35 | 32 | 277 | 46 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -164,12 +164,12 @@ capability, the face that has it and the face that lacks it.
 | Samsung TV | 60 | 25 | 56 | 195 | 1 |
 | Portal | 54 | 19 | 29 | 235 | 0 |
 | Catalog console | 18 | 14 | 27 | 278 | 0 |
-| CLI | 57 | 12 | 47 | 221 | 0 |
+| CLI | 58 | 12 | 46 | 221 | 0 |
 | Resource | 34 | 5 | 8 | 290 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 603 | 565 | 38 | 27 | 394 | 178 | 0 |
+| 603 | 565 | 38 | 27 | 393 | 179 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 47 of the 337 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 46 of the 337 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -203,14 +203,14 @@ Nothing serves 47 of the 337 capabilities yet: no app or face has them, and no s
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
 | HTTP routes | 427 | a capability |  |
-| GraphQL operations | 115 | a capability |  |
+| GraphQL operations | 119 | a capability |  |
 | screens | 114 | a capability |  |
 | tabs | 21 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
 | environment variables | 324 | a setting |  |
-| the catalog's settings | 52 | a setting |  |
-| constants in the code | 1806 | listed | 290 in a setting |
+| the catalog's settings | 54 | a setting |  |
+| constants in the code | 1817 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

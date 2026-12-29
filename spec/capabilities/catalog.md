@@ -106,7 +106,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Keep titles on more than one storage, and choose which takes the new ones | admin | — | built | built | — | [Storages](../catalog/library.md#storages) |
 | Mount a storage at another place in each service | operator | — | — | no | no | [How a file is named](../catalog/library.md#how-a-file-is-named), [0032 a file is named by its storage and a path](../../docs/adr/0032-a-file-is-named-by-its-storage-and-a-path.md) |
 | Have an automation choose the storage of each new title | admin | no | no | no | — | [The storage of a new title](../catalog/pipeline.md#the-storage-of-a-new-title) |
-| Move a title from one storage to another while it may be playing | admin | — | no | no | — | [Moving a title](../catalog/library.md#moving-a-title), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
+| Move a title from one storage to another while it may be playing | admin | — | no | built | — | [Moving a title](../catalog/library.md#moving-a-title), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
 | Move finished titles to another storage by itself, and empty a storage that way | admin | — | no | no | — | [Finished titles that move by themselves](../catalog/library.md#finished-titles-that-move-by-themselves), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
 | Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md), [The other facts](../catalog/pipeline.md#the-other-facts), [The titles' files checked again](../catalog/library.md#the-titles-files-checked-again) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
@@ -127,7 +127,7 @@ The packages the apps play, and the originals they were made from: verified, the
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
 - Keep titles on more than one storage, and choose which takes the new ones: In no release. The console has the view only with a further volume mounted or a second storage made. Not built: L.C25, L.C26, L.C29, L.C30
 - Mount a storage at another place in each service: In no release; services that ask for no names still get full paths (L.C43); the catalog's own places can't change (L.C44)
-- Move a title from one storage to another while it may be playing: Approved, not built; L.C45 is proposed
+- Move a title from one storage to another while it may be playing: In no release. The console's part, K.C38, is approved and not built; L.C45 is proposed
 - Move finished titles to another storage by itself, and empty a storage that way: Approved, not built
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again
@@ -150,7 +150,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `keep-several-storages` | L.C20, L.C21, L.C22, L.C23, L.C24, L.C25, L.C26, L.C28, L.C29, L.C30, K.C37 | — | `katalog-manager mutation addStorage`, `katalog-manager mutation updateStorage`, `katalog-manager mutation removeStorage` and 4 more | — |
 | `mount-storage-anywhere` | L.C37, L.C38, L.C39, L.C40, L.C41, L.C42, L.C43, L.C44 | build | — | — |
 | `choose-storage-by-automation` | S.C17, S.C18, S.C19 | build | — | — |
-| `move-title-storage` | L.C27, L.C45, K.C38 | build | — | — |
+| `move-title-storage` | L.C27, L.C45, K.C38 | build | `katalog-manager mutation moveTitle`, `katalog-manager mutation endMove`, `katalog-manager query movePlan` and 1 more | `move-rate`, `move-window` |
 | `pass-on-finished-titles` | L.C31, L.C32, K.C38 | build | — | — |
 | `verify-versions` | K.C12, K.C13, L.C33, S.C3 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |

@@ -1086,9 +1086,11 @@ constant:katalog-manager:contract_fields.proofWindowEdges,constant,katalog-manag
 constant:katalog-manager:contract_fields.proofWindowFrames,constant,katalog-manager,contract_fields.proofWindowFrames,200,,internal/library/contract_fields.go:26
 constant:katalog-manager:contract_fields.proofWindows,constant,katalog-manager,contract_fields.proofWindows,5,,internal/library/contract_fields.go:25
 constant:katalog-manager:contract_fields.rateSlack,constant,katalog-manager,contract_fields.rateSlack,1e-4,,internal/library/contract_fields.go:29
+constant:katalog-manager:copy.aim,constant,katalog-manager,copy.aim,time.Second,,internal/moves/copy.go:35
+constant:katalog-manager:copy.readBacks,constant,katalog-manager,copy.readBacks,3,,internal/moves/copy.go:42
 constant:katalog-manager:covers.MaxCovered,constant,katalog-manager,covers.MaxCovered,10,,internal/library/covers.go:35
-constant:katalog-manager:dblock.askTime,constant,katalog-manager,dblock.askTime,10 * time.Second,,internal/dblock/dblock.go:88
-constant:katalog-manager:dblock.closeTime,constant,katalog-manager,dblock.closeTime,5 * time.Second,,internal/dblock/dblock.go:89
+constant:katalog-manager:dblock.askTime,constant,katalog-manager,dblock.askTime,10 * time.Second,,internal/dblock/dblock.go:90
+constant:katalog-manager:dblock.closeTime,constant,katalog-manager,dblock.closeTime,5 * time.Second,,internal/dblock/dblock.go:91
 constant:katalog-manager:details.maxDepth,constant,katalog-manager,details.maxDepth,64,,internal/details/details.go:32
 constant:katalog-manager:details.maxDescription,constant,katalog-manager,details.maxDescription,10_000,,internal/details/details.go:44
 constant:katalog-manager:details.maxListings,constant,katalog-manager,details.maxListings,64,,internal/scanner/details.go:35
@@ -1103,11 +1105,11 @@ constant:katalog-manager:episodelists.episodeListFailures,constant,katalog-manag
 constant:katalog-manager:errors.MaxErrorLength,constant,katalog-manager,errors.MaxErrorLength,500,,internal/processing/errors.go:11
 constant:katalog-manager:evaluate.tolerance,constant,katalog-manager,evaluate.tolerance,0.03,,internal/compliance/evaluate.go:34
 constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:235
-constant:katalog-manager:export.Idle,constant,katalog-manager,export.Idle,5 * time.Minute,,internal/export/export.go:41
-constant:katalog-manager:export.Joins,constant,katalog-manager,export.Joins,2,,internal/export/export.go:40
-constant:katalog-manager:export.RetryAfter,constant,katalog-manager,export.RetryAfter,60,,internal/export/export.go:43
-constant:katalog-manager:export.TicketLife,constant,katalog-manager,export.TicketLife,60 * time.Second,,internal/export/export.go:42
-constant:katalog-manager:export.nameBytes,constant,katalog-manager,export.nameBytes,200,,internal/export/export.go:243
+constant:katalog-manager:export.Idle,constant,katalog-manager,export.Idle,5 * time.Minute,,internal/export/export.go:43
+constant:katalog-manager:export.Joins,constant,katalog-manager,export.Joins,2,,internal/export/export.go:42
+constant:katalog-manager:export.RetryAfter,constant,katalog-manager,export.RetryAfter,60,,internal/export/export.go:45
+constant:katalog-manager:export.TicketLife,constant,katalog-manager,export.TicketLife,60 * time.Second,,internal/export/export.go:44
+constant:katalog-manager:export.nameBytes,constant,katalog-manager,export.nameBytes,200,,internal/export/export.go:278
 constant:katalog-manager:extras.RemovedGrace,constant,katalog-manager,extras.RemovedGrace,24 * time.Hour,,internal/extras/extras.go:62
 constant:katalog-manager:extras.SilentTimeout,constant,katalog-manager,extras.SilentTimeout,2 * time.Hour,,internal/extras/extras.go:57
 constant:katalog-manager:extras.WaitTimeout,constant,katalog-manager,extras.WaitTimeout,24 * time.Hour,,internal/extras/extras.go:56
@@ -1118,6 +1120,7 @@ constant:katalog-manager:filmseries.filmSeriesBatch,constant,katalog-manager,fil
 constant:katalog-manager:filmseries.filmSeriesFailures,constant,katalog-manager,filmseries.filmSeriesFailures,3,,internal/tmdb/filmseries.go:42
 constant:katalog-manager:filmseries.filmSeriesInterval,constant,katalog-manager,filmseries.filmSeriesInterval,time.Minute,,internal/tmdb/filmseries.go:33
 constant:katalog-manager:filmseries.filmSeriesPause,constant,katalog-manager,filmseries.filmSeriesPause,5 * time.Minute,,internal/tmdb/filmseries.go:39
+constant:katalog-manager:finished.claimOver,constant,katalog-manager,finished.claimOver,24 * time.Hour,,internal/library/finished.go:18
 constant:katalog-manager:folderops.MaxLibraryFolders,constant,katalog-manager,folderops.MaxLibraryFolders,20,,internal/store/folderops.go:18
 constant:katalog-manager:folderrules.MaxFolderChoices,constant,katalog-manager,folderrules.MaxFolderChoices,500,,internal/library/folderrules.go:24
 constant:katalog-manager:folders.knownFoldersBatch,constant,katalog-manager,folders.knownFoldersBatch,1000,,internal/library/folders.go:274
@@ -1135,12 +1138,14 @@ constant:katalog-manager:library.recordContract,constant,katalog-manager,library
 constant:katalog-manager:libraryops.MaxLibraries,constant,katalog-manager,libraryops.MaxLibraries,50,,internal/store/libraryops.go:26
 constant:katalog-manager:libraryops.MaxMovedTitles,constant,katalog-manager,libraryops.MaxMovedTitles,500,,internal/store/libraryops.go:27
 constant:katalog-manager:look.atATime,constant,katalog-manager,look.atATime,200,,internal/library/look.go:371
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:758
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:768
 constant:katalog-manager:met.askedAtOnce,constant,katalog-manager,met.askedAtOnce,1000,,internal/scanner/met.go:36
 constant:katalog-manager:met.clockApart,constant,katalog-manager,met.clockApart,time.Minute,,internal/scanner/met.go:41
 constant:katalog-manager:met.marksAtOnce,constant,katalog-manager,met.marksAtOnce,500,,internal/scanner/met.go:35
 constant:katalog-manager:met.maxYoung,constant,katalog-manager,met.maxYoung,10000,,internal/scanner/met.go:30
 constant:katalog-manager:migration.mtimeTolerance,constant,katalog-manager,migration.mtimeTolerance,time.Millisecond,,internal/library/migration.go:271
+constant:katalog-manager:moves.Kept,constant,katalog-manager,moves.Kept,24 * time.Hour,,internal/moves/moves.go:39
+constant:katalog-manager:moves.KeptLeast,constant,katalog-manager,moves.KeptLeast,4 * time.Hour,,internal/moves/moves.go:40
 constant:katalog-manager:oidc.principalKey,constant,katalog-manager,oidc.principalKey,0,,internal/auth/oidc.go:53
 constant:katalog-manager:pass.keysAge,constant,katalog-manager,pass.keysAge,5 * time.Minute,,internal/automation/pass.go:213
 constant:katalog-manager:pass.keysRefetch,constant,katalog-manager,pass.keysRefetch,10 * time.Second,,internal/automation/pass.go:214
@@ -1161,10 +1166,10 @@ constant:katalog-manager:plays.playedAnswer,constant,katalog-manager,plays.playe
 constant:katalog-manager:plays.playedAtMost,constant,katalog-manager,plays.playedAtMost,5000,,internal/library/plays.go:33
 constant:katalog-manager:plays.playedWait,constant,katalog-manager,plays.playedWait,2 * time.Second,,internal/library/plays.go:28
 constant:katalog-manager:progress.maxScanProblems,constant,katalog-manager,progress.maxScanProblems,20,,internal/captions/progress.go:73
-constant:katalog-manager:project.ProjectorInterval,constant,katalog-manager,project.ProjectorInterval,15 * time.Second,,internal/library/project.go:44
-constant:katalog-manager:project.projectorBatch,constant,katalog-manager,project.projectorBatch,200,,internal/library/project.go:51
-constant:katalog-manager:project.projectorRetry,constant,katalog-manager,project.projectorRetry,time.Minute,,internal/library/project.go:48
-constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:825
+constant:katalog-manager:project.ProjectorInterval,constant,katalog-manager,project.ProjectorInterval,15 * time.Second,,internal/library/project.go:45
+constant:katalog-manager:project.projectorBatch,constant,katalog-manager,project.projectorBatch,200,,internal/library/project.go:52
+constant:katalog-manager:project.projectorRetry,constant,katalog-manager,project.projectorRetry,time.Minute,,internal/library/project.go:49
+constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:830
 constant:katalog-manager:querylimit.MaxErrors,constant,katalog-manager,querylimit.MaxErrors,100,,internal/querylimit/querylimit.go:130
 constant:katalog-manager:ratings.MaxAge,constant,katalog-manager,ratings.MaxAge,21,,internal/ratings/ratings.go:32
 constant:katalog-manager:ratings.releaseDigital,constant,katalog-manager,ratings.releaseDigital,4,,internal/tmdb/ratings.go:29
@@ -1175,6 +1180,7 @@ constant:katalog-manager:reach.lookWait,constant,katalog-manager,reach.lookWait,
 constant:katalog-manager:reach.looksAtOnce,constant,katalog-manager,reach.looksAtOnce,16,,internal/library/reach.go:38
 constant:katalog-manager:read.atOnce,constant,katalog-manager,read.atOnce,8,,internal/filecontents/read.go:22
 constant:katalog-manager:read.unended,constant,katalog-manager,read.unended,64,,internal/filecontents/read.go:25
+constant:katalog-manager:refused.mostRefused,constant,katalog-manager,refused.mostRefused,27,,internal/moves/refused.go:17
 constant:katalog-manager:removal.checkedAtOnce,constant,katalog-manager,removal.checkedAtOnce,100,,internal/itemactions/removal.go:43
 constant:katalog-manager:removal.namedAtMost,constant,katalog-manager,removal.namedAtMost,5,,internal/itemactions/removal.go:46
 constant:katalog-manager:removal_turn.turnTries,constant,katalog-manager,removal_turn.turnTries,6,,internal/itemactions/removal_turn.go:23
@@ -1205,6 +1211,7 @@ constant:katalog-manager:retry.batch,constant,katalog-manager,retry.batch,200,,i
 constant:katalog-manager:roles.movieCastCap,constant,katalog-manager,roles.movieCastCap,12,,internal/tmdb/roles.go:34
 constant:katalog-manager:roles.otherRoleCap,constant,katalog-manager,roles.otherRoleCap,10,,internal/tmdb/roles.go:36
 constant:katalog-manager:roles.seriesCreditCap,constant,katalog-manager,roles.seriesCreditCap,20,,internal/tmdb/roles.go:35
+constant:katalog-manager:run.most,constant,katalog-manager,run.most,20,,internal/moves/run.go:507
 constant:katalog-manager:scan.DefaultScansPerDay,constant,katalog-manager,scan.DefaultScansPerDay,24,,internal/captions/scan.go:46
 constant:katalog-manager:scan.MaxScanFailures,constant,katalog-manager,scan.MaxScanFailures,3,,internal/captions/scan.go:53
 constant:katalog-manager:scan.ScanLeaseLeast,constant,katalog-manager,scan.ScanLeaseLeast,5 * time.Minute,,internal/captions/scan.go:57
@@ -1228,24 +1235,28 @@ constant:katalog-manager:scantimes.unwatchedLeast,constant,katalog-manager,scant
 constant:katalog-manager:scantimes.unwatchedTimes,constant,katalog-manager,scantimes.unwatchedTimes,10,,internal/library/scantimes.go:151
 constant:katalog-manager:schedule.lockPatience,constant,katalog-manager,schedule.lockPatience,10 * time.Second,,internal/scanner/schedule.go:30
 constant:katalog-manager:schedule.scheduleEvery,constant,katalog-manager,schedule.scheduleEvery,15 * time.Second,,internal/scanner/schedule.go:29
+constant:katalog-manager:search.searchEvery,constant,katalog-manager,search.searchEvery,24 * time.Hour,,internal/moves/search.go:32
+constant:katalog-manager:search.searchLeast,constant,katalog-manager,search.searchLeast,time.Hour,,internal/moves/search.go:33
 constant:katalog-manager:service.leaveFree,constant,katalog-manager,service.leaveFree,5,,internal/storageops/service.go:33
 constant:katalog-manager:service.leaveFreeFirst,constant,katalog-manager,service.leaveFreeFirst,1,,internal/storageops/service.go:34
 constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:256
 constant:katalog-manager:service.rematch,constant,katalog-manager,service.rematch,true,,internal/tmdb/service.go:257
-constant:katalog-manager:settings.DefaultScanSettle,constant,katalog-manager,settings.DefaultScanSettle,60 * time.Second,,internal/library/settings.go:142
-constant:katalog-manager:settings.MaxScanSettle,constant,katalog-manager,settings.MaxScanSettle,time.Hour,,internal/library/settings.go:143
+constant:katalog-manager:settings.DefaultScanSettle,constant,katalog-manager,settings.DefaultScanSettle,60 * time.Second,,internal/library/settings.go:150
+constant:katalog-manager:settings.MaxScanSettle,constant,katalog-manager,settings.MaxScanSettle,time.Hour,,internal/library/settings.go:151
+constant:katalog-manager:settings.defaultMoveRate,constant,katalog-manager,settings.defaultMoveRate,40,,internal/library/settings.go:115
 constant:katalog-manager:settings.defaultNightly,constant,katalog-manager,settings.defaultNightly,3 * time.Hour,,internal/compliance/settings.go:38
 constant:katalog-manager:settings.defaultReaders,constant,katalog-manager,settings.defaultReaders,4,,internal/compliance/settings.go:33
-constant:katalog-manager:settings.defaultReencode,constant,katalog-manager,settings.defaultReencode,4,,internal/library/settings.go:108
-constant:katalog-manager:settings.defaultRetireNum,constant,katalog-manager,settings.defaultRetireNum,30,,internal/library/settings.go:107
+constant:katalog-manager:settings.defaultReencode,constant,katalog-manager,settings.defaultReencode,4,,internal/library/settings.go:114
+constant:katalog-manager:settings.defaultRetireNum,constant,katalog-manager,settings.defaultRetireNum,30,,internal/library/settings.go:113
 constant:katalog-manager:settings.maxReaders,constant,katalog-manager,settings.maxReaders,64,,internal/compliance/settings.go:34
 constant:katalog-manager:sourcetracks.maxErrors,constant,katalog-manager,sourcetracks.maxErrors,20,,internal/sourcetracks/sourcetracks.go:174
 constant:katalog-manager:storages.PlaceKept,constant,katalog-manager,storages.PlaceKept,6 * time.Hour,,internal/store/storages.go:30
-constant:katalog-manager:storages.lately,constant,katalog-manager,storages.lately,time.Hour,,internal/library/storages.go:113
+constant:katalog-manager:storages.lately,constant,katalog-manager,storages.lately,time.Hour,,internal/library/storages.go:124
 constant:katalog-manager:stream.clientBuffer,constant,katalog-manager,stream.clientBuffer,16,,internal/stream/stream.go:27
 constant:katalog-manager:stream.heartbeatEvery,constant,katalog-manager,stream.heartbeatEvery,20 * time.Second,,internal/stream/stream.go:26
 constant:katalog-manager:styled.pathWidth,constant,katalog-manager,styled.pathWidth,2048,,internal/library/styled.go:45
 constant:katalog-manager:subtitles.LabelWidth,constant,katalog-manager,subtitles.LabelWidth,120,,internal/library/subtitles.go:49
+constant:katalog-manager:switch.switches,constant,katalog-manager,switch.switches,10,,internal/moves/switch.go:30
 constant:katalog-manager:tag.TagWidth,constant,katalog-manager,tag.TagWidth,10,,internal/languages/tag.go:11
 constant:katalog-manager:takein.takeInBatch,constant,katalog-manager,takein.takeInBatch,50,,internal/retry/takein.go:44
 constant:katalog-manager:titles.titleCursorV,constant,katalog-manager,titles.titleCursorV,1,,internal/store/titles.go:431
@@ -1253,7 +1264,7 @@ constant:katalog-manager:titles.titlePageDefault,constant,katalog-manager,titles
 constant:katalog-manager:titles.titlePageMax,constant,katalog-manager,titles.titlePageMax,200,,internal/store/titles.go:48
 constant:katalog-manager:titles.titlesFlushEvery,constant,katalog-manager,titles.titlesFlushEvery,500,,internal/rest/titles.go:52
 constant:katalog-manager:unsent.unsentAfter,constant,katalog-manager,unsent.unsentAfter,6 * time.Hour,,internal/retry/unsent.go:19
-constant:katalog-manager:verify.verifyReads,constant,katalog-manager,verify.verifyReads,4,,internal/library/verify.go:292
+constant:katalog-manager:verify.verifyReads,constant,katalog-manager,verify.verifyReads,4,,internal/library/verify.go:304
 constant:katalog-manager:verify_new.VerifyNewBackoff,constant,katalog-manager,verify_new.VerifyNewBackoff,6 * time.Hour,,internal/library/verify_new.go:56
 constant:katalog-manager:verify_new.VerifyNewBackoffMax,constant,katalog-manager,verify_new.VerifyNewBackoffMax,7 * 24 * time.Hour,,internal/library/verify_new.go:57
 constant:katalog-manager:verify_new.VerifyNewInterval,constant,katalog-manager,verify_new.VerifyNewInterval,time.Minute,,internal/library/verify_new.go:51
@@ -2270,9 +2281,9 @@ field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].targetPath,field,zaentru
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].valuesKey,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].valuesKey,values,ValuesKey is the data key to read.,operator/api/v1alpha1/zaentrumaddon_types.go:62
 graphql:katalog-manager:mutation acceptChapterReads,graphql,katalog-manager,mutation acceptChapterReads,,,internal/graph/schema.graphql:2581
 graphql:katalog-manager:mutation addExtra,graphql,katalog-manager,mutation addExtra,,,internal/graph/schema.graphql:1942
-graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3305
+graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3442
 graphql:katalog-manager:mutation addStorage,graphql,katalog-manager,mutation addStorage,,,internal/graph/schema.graphql:3238
-graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3421
+graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3558
 graphql:katalog-manager:mutation backfillEpisodeBackdrops,graphql,katalog-manager,mutation backfillEpisodeBackdrops,,,internal/graph/schema.graphql:1706
 graphql:katalog-manager:mutation backfillRatings,graphql,katalog-manager,mutation backfillRatings,,,internal/graph/schema.graphql:1688
 graphql:katalog-manager:mutation backfillSourceProbes,graphql,katalog-manager,mutation backfillSourceProbes,,,internal/graph/schema.graphql:1713
@@ -2280,21 +2291,23 @@ graphql:katalog-manager:mutation backfillSourceSizes,graphql,katalog-manager,mut
 graphql:katalog-manager:mutation backfillSourceTracks,graphql,katalog-manager,mutation backfillSourceTracks,,,internal/graph/schema.graphql:1725
 graphql:katalog-manager:mutation clearReencodeQueue,graphql,katalog-manager,mutation clearReencodeQueue,,,internal/graph/schema.graphql:1755
 graphql:katalog-manager:mutation clearSecretSetting,graphql,katalog-manager,mutation clearSecretSetting,,,internal/graph/schema.graphql:1923
-graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3412
+graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3549
 graphql:katalog-manager:mutation createItem,graphql,katalog-manager,mutation createItem,,,internal/graph/schema.graphql:1845
-graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3294
+graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3431
 graphql:katalog-manager:mutation createSetting,graphql,katalog-manager,mutation createSetting,,,internal/graph/schema.graphql:1913
 graphql:katalog-manager:mutation decideSupersededOriginal,graphql,katalog-manager,mutation decideSupersededOriginal,,,internal/graph/schema.graphql:1656
-graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3434
+graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3571
 graphql:katalog-manager:mutation deleteItem,graphql,katalog-manager,mutation deleteItem,,,internal/graph/schema.graphql:1900
-graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3326
+graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3463
 graphql:katalog-manager:mutation deleteSetting,graphql,katalog-manager,mutation deleteSetting,,,internal/graph/schema.graphql:1915
+graphql:katalog-manager:mutation endMove,graphql,katalog-manager,mutation endMove,,,internal/graph/schema.graphql:3393
 graphql:katalog-manager:mutation enrichOne,graphql,katalog-manager,mutation enrichOne,,,internal/graph/schema.graphql:1665
 graphql:katalog-manager:mutation enrichPending,graphql,katalog-manager,mutation enrichPending,,,internal/graph/schema.graphql:1669
 graphql:katalog-manager:mutation holdOriginal,graphql,katalog-manager,mutation holdOriginal,,,internal/graph/schema.graphql:1652
 graphql:katalog-manager:mutation identify,graphql,katalog-manager,mutation identify,,,internal/graph/schema.graphql:1668
-graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3427
-graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3336
+graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3564
+graphql:katalog-manager:mutation moveTitle,graphql,katalog-manager,mutation moveTitle,,,internal/graph/schema.graphql:3389
+graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3473
 graphql:katalog-manager:mutation packageExtra,graphql,katalog-manager,mutation packageExtra,,,internal/graph/schema.graphql:1957
 graphql:katalog-manager:mutation packageExtras,graphql,katalog-manager,mutation packageExtras,,,internal/graph/schema.graphql:1959
 graphql:katalog-manager:mutation packageItem,graphql,katalog-manager,mutation packageItem,,,internal/graph/schema.graphql:1839
@@ -2303,14 +2316,14 @@ graphql:katalog-manager:mutation queueReworkMatching,graphql,katalog-manager,mut
 graphql:katalog-manager:mutation reencodeItem,graphql,katalog-manager,mutation reencodeItem,,,internal/graph/schema.graphql:1751
 graphql:katalog-manager:mutation refreshCompliance,graphql,katalog-manager,mutation refreshCompliance,,,internal/graph/schema.graphql:2292
 graphql:katalog-manager:mutation refreshPeople,graphql,katalog-manager,mutation refreshPeople,,,internal/graph/schema.graphql:1680
-graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3431
+graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3568
 graphql:katalog-manager:mutation removeExtra,graphql,katalog-manager,mutation removeExtra,,,internal/graph/schema.graphql:1949
-graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3424
+graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3561
 graphql:katalog-manager:mutation removeLeftovers,graphql,katalog-manager,mutation removeLeftovers,,,internal/graph/schema.graphql:1906
-graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3311
+graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3448
 graphql:katalog-manager:mutation removeStorage,graphql,katalog-manager,mutation removeStorage,,,internal/graph/schema.graphql:3246
 graphql:katalog-manager:mutation replaceSource,graphql,katalog-manager,mutation replaceSource,,,internal/graph/schema.graphql:1837
-graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3460
+graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3597
 graphql:katalog-manager:mutation retireOriginals,graphql,katalog-manager,mutation retireOriginals,,,internal/graph/schema.graphql:2410
 graphql:katalog-manager:mutation retryCaptionScans,graphql,katalog-manager,mutation retryCaptionScans,,,internal/graph/schema.graphql:2698
 graphql:katalog-manager:mutation retryFailed,graphql,katalog-manager,mutation retryFailed,,,internal/graph/schema.graphql:1737
@@ -2327,10 +2340,10 @@ graphql:katalog-manager:mutation setTrackLanguage,graphql,katalog-manager,mutati
 graphql:katalog-manager:mutation stopRetireRun,graphql,katalog-manager,mutation stopRetireRun,,,internal/graph/schema.graphql:2413
 graphql:katalog-manager:mutation takePlace,graphql,katalog-manager,mutation takePlace,,,internal/graph/schema.graphql:3256
 graphql:katalog-manager:mutation triggerScan,graphql,katalog-manager,mutation triggerScan,,,internal/graph/schema.graphql:1664
-graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3417
+graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3554
 graphql:katalog-manager:mutation updateItem,graphql,katalog-manager,mutation updateItem,,,internal/graph/schema.graphql:1850
 graphql:katalog-manager:mutation updateItemFields,graphql,katalog-manager,mutation updateItemFields,,,internal/graph/schema.graphql:1868
-graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3314
+graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3451
 graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation updateSetting,,,internal/graph/schema.graphql:1914
 graphql:katalog-manager:mutation updateStorage,graphql,katalog-manager,mutation updateStorage,,,internal/graph/schema.graphql:3242
 graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1840
@@ -2339,26 +2352,27 @@ graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,inte
 graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2674
 graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1524
 graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2572
-graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3395
-graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3394
-graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3265
+graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3532
+graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3531
+graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3402
 graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1548
 graphql:katalog-manager:query enrichStatus,graphql,katalog-manager,query enrichStatus,,,internal/graph/schema.graphql:1543
 graphql:katalog-manager:query enrichmentStatusCodes,graphql,katalog-manager,query enrichmentStatusCodes,,,internal/graph/schema.graphql:1544
 graphql:katalog-manager:query episodeGaps,graphql,katalog-manager,query episodeGaps,,,internal/graph/schema.graphql:1514
 graphql:katalog-manager:query episodes,graphql,katalog-manager,query episodes,,,internal/graph/schema.graphql:1518
-graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3452
+graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3589
 graphql:katalog-manager:query extra,graphql,katalog-manager,query extra,,,internal/graph/schema.graphql:1540
-graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3274
+graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3411
 graphql:katalog-manager:query genres,graphql,katalog-manager,query genres,,,internal/graph/schema.graphql:1538
 graphql:katalog-manager:query item,graphql,katalog-manager,query item,,,internal/graph/schema.graphql:1472
 graphql:katalog-manager:query items,graphql,katalog-manager,query items,,,internal/graph/schema.graphql:1480
 graphql:katalog-manager:query leftovers,graphql,katalog-manager,query leftovers,,,internal/graph/schema.graphql:1471
-graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3261
-graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3263
+graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3398
+graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3400
 graphql:katalog-manager:query libraryCompliance,graphql,katalog-manager,query libraryCompliance,,,internal/graph/schema.graphql:2264
-graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3262
+graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3399
 graphql:katalog-manager:query libraryStorage,graphql,katalog-manager,query libraryStorage,,,internal/graph/schema.graphql:1624
+graphql:katalog-manager:query movePlan,graphql,katalog-manager,query movePlan,,,internal/graph/schema.graphql:3374
 graphql:katalog-manager:query movies,graphql,katalog-manager,query movies,,,internal/graph/schema.graphql:1516
 graphql:katalog-manager:query people,graphql,katalog-manager,query people,,,internal/graph/schema.graphql:1541
 graphql:katalog-manager:query person,graphql,katalog-manager,query person,,,internal/graph/schema.graphql:1542
@@ -2379,10 +2393,11 @@ graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,inte
 graphql:katalog-manager:query setting,graphql,katalog-manager,query setting,,,internal/graph/schema.graphql:1537
 graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1535
 graphql:katalog-manager:query storage,graphql,katalog-manager,query storage,,,internal/graph/schema.graphql:3229
+graphql:katalog-manager:query storageMoves,graphql,katalog-manager,query storageMoves,,,internal/graph/schema.graphql:3379
 graphql:katalog-manager:query storages,graphql,katalog-manager,query storages,,,internal/graph/schema.graphql:3227
 graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1464
 graphql:katalog-manager:query titles,graphql,katalog-manager,query titles,,,internal/graph/schema.graphql:1502
-graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3268
+graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3405
 path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
@@ -2658,8 +2673,8 @@ route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/r
 route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,DELETE /api/chapters/items/{itemId},,,internal/rest/rest.go:151
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:249
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:145
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:599
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:600
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:606
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:607
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:159
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:132
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:137
@@ -2687,7 +2702,7 @@ route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GE
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:121
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:214
 route:katalog-manager:GET /gaps.csv,route,katalog-manager,GET /gaps.csv,,,internal/rest/rest.go:222
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:598
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:605
 route:katalog-manager:GET /scans/{id}/files.csv,route,katalog-manager,GET /scans/{id}/files.csv,,,internal/rest/rest.go:225
 route:katalog-manager:GET /titles.csv,route,katalog-manager,GET /titles.csv,,,internal/rest/rest.go:218
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:136
@@ -3006,6 +3021,8 @@ setting:katalog-manager:extras.scan,setting,katalog-manager,extras.scan,,"The se
 setting:katalog-manager:fanart.api_key,setting,katalog-manager,fanart.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
 setting:katalog-manager:fanart.client_key,setting,katalog-manager,fanart.client_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
 setting:katalog-manager:library.layout,setting,katalog-manager,library.layout,legacy,"Legacy (the default) or v2: with v2 the worker records hand the workers the library's paths, the scanner walks ARRIVALS_ROOT and the projector writes the rec…",internal/library/settings.go:25
+setting:katalog-manager:library.move.rate,setting,katalog-manager,library.move.rate,40,"The most that is read or written in a second while a title moves to another storage, in MiB (40); 0 is no limit.",internal/library/settings.go:94
+setting:katalog-manager:library.move.window,setting,katalog-manager,library.move.window,,"When titles move, ""HH:MM-HH:MM"" in the service's local time (""23:00-07:00"" crosses midnight); empty, any time.",internal/library/settings.go:97
 setting:katalog-manager:library.originals,setting,katalog-manager,library.originals,keep,Keep (the default) or delete-after-package: the retire job's policy.,internal/library/settings.go:28
 setting:katalog-manager:library.reencode.inflight,setting,katalog-manager,library.reencode.inflight,4,How many titles of the queue may be sent and not done at once (4): the sweep sends no more while they are encoded.,internal/library/settings.go:55
 setting:katalog-manager:library.reencode.rate,setting,katalog-manager,library.reencode.rate,4,How many titles of the re-encode queue the sweep sends a pass at most (4); 0 sends none.,internal/library/settings.go:52
@@ -3033,9 +3050,9 @@ setting:katalog-manager:picture.backfill.window,setting,katalog-manager,picture.
 setting:katalog-manager:ratings.countries,setting,katalog-manager,ratings.countries,,"Lists the countries whose certifications rate a title, in the order they are asked (Countries).",internal/ratings/ratings.go:23
 setting:katalog-manager:ratings.unrated_for_capped,setting,katalog-manager,ratings.unrated_for_capped,,"Says whether a viewer with a cap is served the titles nothing rates: show, or hide (the default, and anything else).",internal/ratings/ratings.go:28
 setting:katalog-manager:scan.nightly,setting,katalog-manager,scan.nightly,,,internal/library/scantimes.go:24
-setting:katalog-manager:scan.settle,setting,katalog-manager,scan.settle,,,internal/library/settings.go:141
-setting:katalog-manager:scan.sidecars,setting,katalog-manager,scan.sidecars,,"Whether a scan reads the files beside a title: on, the default, or off.",internal/library/settings.go:149
-setting:katalog-manager:storages.platform,setting,katalog-manager,storages.platform,,The setting that keeps PlatformID.,internal/store/storages.go:573
+setting:katalog-manager:scan.settle,setting,katalog-manager,scan.settle,,,internal/library/settings.go:149
+setting:katalog-manager:scan.sidecars,setting,katalog-manager,scan.sidecars,,"Whether a scan reads the files beside a title: on, the default, or off.",internal/library/settings.go:157
+setting:katalog-manager:storages.platform,setting,katalog-manager,storages.platform,,The setting that keeps PlatformID.,internal/store/storages.go:611
 setting:katalog-manager:subtitles.languages,setting,katalog-manager,subtitles.languages,,"The settings that name the instance's subtitle languages, the first one set deciding: its own (ADR-0014), else the languages its players show.",internal/rest/attached.go:339
 setting:katalog-manager:tmdb.api_key,setting,katalog-manager,tmdb.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
 tab:katalog-manager-ui:ActivityView friendly,tab,katalog-manager-ui,ActivityView friendly,,,src/katalog/ActivityView.tsx:91
