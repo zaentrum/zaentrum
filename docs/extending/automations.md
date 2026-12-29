@@ -42,6 +42,7 @@ A command says `automation` and stays closed all the same where:
 - it changes something and doesn't say `key` `true`;
 - its `confirm.plan` or its `wait.read` is no read;
 - an input of it is of type `file`, or is `secret`;
+- its call sends back a value of its plan's answer that `secrets` names;
 - one of the five fields is not what the table says.
 
 The editor's list of steps names each such command with why.
