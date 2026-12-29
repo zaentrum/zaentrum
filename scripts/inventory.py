@@ -188,23 +188,90 @@ def uncomment(line):
 
 
 # ---------------------------------------------------------------- Go routes
+GO_TERM = r'(?:"(?:\\.|[^"\\])*"|`[^`]*`|[A-Za-z_]\w*)'
+GO_EXPR = re.compile(rf'\s*({GO_TERM}(?:\s*\+\s*{GO_TERM})*)\s*(?=[,)]|$|//)')
+
+
+def go_strings(text):
+    """the strings a file names: (those of const declarations of the package,
+    those of the file's own local ones), name to the expression"""
+    package, local, block = {}, {}, False
+    for line in text.split('\n'):
+        if re.match(r'^const\s*\($', line):
+            block = True
+            continue
+        if block and line.startswith(')'):
+            block = False
+            continue
+        m = re.match(r'^const\s+(\w+)\s*=' if not block else r'^\t(\w+)\s*=', line)
+        into = package
+        if not m:
+            m = re.match(r'^\s+(?:const\s+(\w+)\s*=|(\w+)\s*:=)', line)
+            into = local
+        if not m:
+            continue
+        e = GO_EXPR.match(line, m.end())
+        if e and re.search(r'["`]', e.group(1)):
+            into[next(g for g in m.groups() if g)] = e.group(1)
+    return package, local
+
+
+def go_path(rest, names, seen=()):
+    """the path a call's first argument spells: literals and named strings put
+    together. A name nothing here gives a value is left off at the end, as a
+    loop's file extension, and written {name} before it; None where the argument
+    is no such expression"""
+    m = GO_EXPR.match(rest)
+    if not m:
+        lit = re.match(r'\s*"((?:\\.|[^"\\])*)"', rest)
+        return lit.group(1) if lit else None
+    parts = []
+    for term in re.findall(GO_TERM, m.group(1)):
+        if term[0] in '"`':
+            parts.append((term[1:-1], True))
+            continue
+        value = go_path(names[term], names, (*seen, term)) if term in names and term not in seen else None
+        parts.append((term, False) if value is None else (value, True))
+    while parts and not parts[-1][1]:
+        parts.pop()
+    if not parts:
+        return None
+    return ''.join(v if known else '{' + v + '}' for v, known in parts)
+
+
 def go_routes(repo):
-    for f in repo.code('.go'):
+    files = repo.code('.go')
+    strings = {f: go_strings(repo.text(f)) for f in files}
+    for f in files:
         text = repo.text(f)
         if not re.search(r'chi\.(?:New)?Router|chi\.Mux|http\.NewServeMux|\.HandleFunc\(|\.Handle\(', text):
             continue
+        names = {}
+        for other, (package, _) in strings.items():
+            if os.path.dirname(other) == os.path.dirname(f):
+                names.update(package)
+        names.update(strings[f][1])
+
+        def routed(pattern, line):
+            for mm in re.finditer(pattern, line):
+                path = go_path(line[mm.end():], names)
+                if path is not None:
+                    yield mm, path
         stack, depth = [], 0
         for i, line in enumerate(text.split('\n'), 1):
             m = re.search(r'\.Route\(\s*"([^"]*)"\s*,\s*func\(\s*\w+\s+chi\.Router\s*\)\s*\{', line)
             g = re.search(r'\.Group\(\s*func\(\s*\w+\s+chi\.Router\s*\)\s*\{', line)
             prefix = ''.join(p for p, _ in stack)
-            for mm in re.finditer(r'\.(Get|Post|Put|Patch|Delete|Head|Options)\(\s*"(/[^"]*)"', line):
-                add('route', repo, f'{mm.group(1).upper()} {prefix}{mm.group(2)}', f, i)
-            for mm in re.finditer(r'\.Method\(\s*(?:"(\w+)"|http\.Method(\w+))\s*,\s*"(/[^"]*)"', line):
-                method = (mm.group(1) or mm.group(2)).upper()
-                add('route', repo, f'{method} {prefix}{mm.group(3)}', f, i)
-            for mm in re.finditer(r'\.(?:Handle|HandleFunc|Mount)\(\s*"((?:[A-Z]+ )?/[^"]*)"', line):
-                pat = mm.group(1)
+            for mm, path in routed(r'\.(Get|Post|Put|Patch|Delete|Head|Options)\(', line):
+                if path.startswith('/'):
+                    add('route', repo, f'{mm.group(1).upper()} {prefix}{path}', f, i)
+            for mm, path in routed(r'\.Method\(\s*(?:"(\w+)"|http\.Method(\w+))\s*,', line):
+                if path.startswith('/'):
+                    method = (mm.group(1) or mm.group(2)).upper()
+                    add('route', repo, f'{method} {prefix}{path}', f, i)
+            for mm, pat in routed(r'\.(?:Handle|HandleFunc|Mount)\(', line):
+                if not re.match(r'(?:[A-Z]+ )?/', pat):
+                    continue
                 if ' ' in pat:
                     method, path = pat.split(' ', 1)
                     add('route', repo, f'{method.upper()} {prefix}{path}', f, i)
@@ -255,15 +322,42 @@ def screens(repo):
             add('screen', repo, m.group(1), f, 1)
 
 
+def bracketed(text, at):
+    """the end of the list that opens at text[at] == '['"""
+    depth = 0
+    for i in range(at, len(text)):
+        depth += {'[': 1, ']': -1}.get(text[i], 0)
+        if not depth:
+            return i + 1
+    return len(text)
+
+
+def tab_lists(text):
+    """(start, end) of each list a <Tabs> takes its items from: written there,
+    or a constant of the file it names (items={TABS}, items={TABS.map(…)})"""
+    for use in re.finditer(r'<Tabs\b', text):
+        m = re.compile(r'\bitems=\{\s*(?:(\[)|(\w+))').search(text, use.end())
+        if not m:
+            continue
+        if m.group(1):
+            yield m.start(1), bracketed(text, m.start(1))
+            continue
+        d = re.search(rf'\bconst\s+{m.group(2)}\b[^=\n]*=\s*\[', text)
+        if d:
+            yield d.end() - 1, bracketed(text, d.end() - 1)
+
+
 def tabs(repo):
     for f in repo.code('.tsx'):
         text = repo.text(f)
-        if '<Tabs' not in text:
-            continue
         comp = os.path.splitext(os.path.basename(f))[0]
-        for i, line in enumerate(text.split('\n'), 1):
-            for mm in re.finditer(r"\{\s*value:\s*'([a-z][\w-]*)'\s*,\s*label:", line):
-                add('tab', repo, f'{comp} {mm.group(1)}', f, i)
+        for start, end in tab_lists(text):
+            body = text[start:end]
+            found = list(re.finditer(r"\{\s*value:\s*'([a-z][\w-]*)'\s*,\s*label:", body))
+            if '{' not in body:  # a list of names, each mapped to an item
+                found = list(re.finditer(r"'([a-z][\w-]*)'", body))
+            for mm in found:
+                add('tab', repo, f'{comp} {mm.group(1)}', f, text.count('\n', 0, start + mm.start()) + 1)
 
 
 # ---------------------------------------------------------------- zae CLI
@@ -374,8 +468,21 @@ def operator_fields(repo):
 # ----------------------------------------------- environment variables
 def env_vars(repo):
     comment_default = re.compile(r'\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)\b[^()]*\(default ([^)]*)\)')
+    # a name kept in a constant: VARIABLE = "X" ... os.environ.get(VARIABLE), os.Getenv(instance.TokenEnv)
+    named = re.compile(r'\b([A-Za-z_]\w*)\s*(?::?=)\s*["\']([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)["\']')
+    everywhere = {}
+    for f in repo.code('.go', '.py'):
+        everywhere.update(named.findall(repo.text(f)))
     for f in repo.code('.go', '.py', '.ts', '.tsx', '.mjs'):
         text = repo.text(f)
+        own = dict(named.findall(text))
+        for mm in re.finditer(r'(?:os\.(?:Getenv|LookupEnv|getenv)\(|environ\.get\(|environ\[)\s*(?:\w+\.)?([A-Za-z_]\w*)\s*[,)\]]', text):
+            name = own.get(mm.group(1)) or everywhere.get(mm.group(1))
+            if name:
+                add('env', repo, name, f, text.count('\n', 0, mm.start()) + 1)
+        # an environment handed in as a function, so that a test can give its own: lookup("X")
+        for mm in re.finditer(r'\blookup\(\s*"([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)"', text):
+            add('env', repo, mm.group(1), f, text.count('\n', 0, mm.start()) + 1)
         is_config = 'config' in f.lower() or 'settings' in f.lower()
         lines = text.split('\n')
         for i, line in enumerate(lines, 1):
@@ -400,10 +507,15 @@ def env_vars(repo):
                     names = [first.group(1)] if first and UPPER.match(first.group(1)) else []
                 others = [x for x in lits if not UPPER.match(x)]
                 num = re.match(r'\s*["\'][A-Z][A-Z0-9_]+["\']\s*,\s*([-\d_.]+|True|False|true|false|None)\b', rest)
+                # a default put together under a place that is read at run time: envDefault(filepath.Join(share, "media"), "X")
+                under = re.match(r'\s*filepath\.Join\(\s*[A-Za-z_][\w.]*\s*,\s*"([^"]+)"\s*\)', rest)
                 for n in names:
-                    add('env', repo, n, f, i, value=others[0] if others else (num.group(1) if num else ''))
+                    value = '…/' + under.group(1) if under else others[0] if others else (num.group(1) if num else '')
+                    add('env', repo, n, f, i, value=value)
         # os.environ.get("X", "default") and os.Getenv("X"), also across lines
         for mm in re.finditer(r'(?:os\.(?:Getenv|LookupEnv|getenv)|os\.environ\.get|os\.environ\[|environ\.get)\(?\s*["\']([A-Z][A-Z0-9_]+)["\'](?:\s*,\s*["\']([^"\']*)["\'])?', text):
+            if re.match(r'\s*\]\s*=(?!=)', text[mm.end():]):  # a variable set for a child, not read
+                continue
             add('env', repo, mm.group(1), f, text.count('\n', 0, mm.start()) + 1, value=mm.group(2) or '')
     # a web image's entrypoint script: ${BASE_PATH:-/}
     for f in repo.files:

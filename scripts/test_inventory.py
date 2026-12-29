@@ -71,6 +71,82 @@ class ConstantNames(unittest.TestCase):
         self.assertEqual(capabilities.clashing([{'id': 'a'}, {'id': 'b'}]), [])
 
 
+def routes_of(repo):
+    inventory.rows.clear()
+    inventory.go_routes(repo)
+    return sorted(r['name'] for r in inventory.rows.values())
+
+
+class RoutePaths(unittest.TestCase):
+    def test_a_path_put_together_from_constants_and_literals_is_read_whole(self):
+        got = routes_of(FakeRepo('svc', {
+            'internal/http/shapes.go': 'package http\n\nconst rungs = "(high|low)"\n\nconst (\n\tdescriptorPath = "/.well-known/descriptor.json"\n)\n',
+            'internal/http/router.go': 'package http\n\nfunc routes(r chi.Router) {\n'
+                                       '\tr := chi.NewRouter()\n'
+                                       '\tconst one = "/things/" + named\n'
+                                       '\tr.Get(one, a)\n'
+                                       '\tr.Post(one+"/publish", a)\n'
+                                       '\tr.Get(descriptorPath, a)\n'
+                                       '\tq := "{quality:" + rungs + "}"\n'
+                                       '\tr.Method(http.MethodGet, "/play/"+q+"/init.mp4", a)\n'
+                                       '\tfor _, ext := range exts {\n'
+                                       '\t\tr.Get("/fonts/{id}."+ext, a)\n'
+                                       '\t}\n'
+                                       '\trow, err := tx.Get(name)\n'
+                                       '}\n',
+            'internal/http/names.go': 'package http\n\nconst named = `{name:[a-z]+\\.[a-z]+}`\n',
+        }))
+        self.assertEqual(got, [
+            'GET /.well-known/descriptor.json',
+            'GET /fonts/{id}.',
+            'GET /play/{quality:(high|low)}/init.mp4',
+            'GET /things/{name:[a-z]+\\.[a-z]+}',
+            'POST /things/{name:[a-z]+\\.[a-z]+}/publish',
+        ])
+
+
+class Tabs(unittest.TestCase):
+    def test_the_items_of_a_tabs_list_are_tabs_and_a_select_options_are_not(self):
+        inventory.rows.clear()
+        inventory.tabs(FakeRepo('console', {
+            'src/Person.tsx': "const TABS: Tab[] = ['account', 'rights'];\n"
+                              '<Tabs\n  items={TABS.map((t) => ({ value: t, label: words[t] }))}\n/>\n'
+                              '<Select\n  options={[\n    { value: \'user\', label: words.user },\n  ]}\n/>\n',
+            'src/Item.tsx': 'const sections = [\n'
+                            "  { value: 'overview', label: 'overview' },\n"
+                            "  ...(x ? [{ value: 'tracks', label: <L rows={item.tracks} /> }] : []),\n"
+                            '];\n<Tabs items={sections} value={tab} />\n',
+            'src/Settings.tsx': "<Tabs\n  items={[\n    { value: 'apps', label: 'apps' },\n  ]}\n  value={tab}\n/>\n",
+        }))
+        self.assertEqual({r['name']: r['where'] for r in inventory.rows.values()}, {
+            'Person account': 'src/Person.tsx:1', 'Person rights': 'src/Person.tsx:1',
+            'Item overview': 'src/Item.tsx:2', 'Item tracks': 'src/Item.tsx:3',
+            'Settings apps': 'src/Settings.tsx:3',
+        })
+
+
+class NamedVariables(unittest.TestCase):
+    def test_a_variable_named_by_a_constant_or_looked_up_is_read(self):
+        inventory.rows.clear()
+        inventory.env_vars(FakeRepo('worker', {
+            'src/worker/mounts.py': 'VARIABLE = "MEDIA_VOLUMES"\n\n\ndef volumes():\n    return os.environ.get(VARIABLE)\n',
+            'internal/names/roots.go': 'func volumes(lookup func(string) (string, bool)) {\n\tv, set := lookup("OTHER_VOLUMES")\n}\n',
+        }))
+        self.assertEqual(sorted(r['name'] for r in inventory.rows.values() if r['kind'] == 'env'),
+                         ['MEDIA_VOLUMES', 'OTHER_VOLUMES'])
+
+
+class VariableValues(unittest.TestCase):
+    def test_a_variable_set_is_not_read_and_a_default_under_a_place_says_so(self):
+        inventory.rows.clear()
+        inventory.env_vars(FakeRepo('worker', {
+            'src/worker/apart.py': 'os.environ["TMPDIR"] = tmp\nif os.environ["HELD_DIR"] == tmp:\n    pass\n',
+            'internal/config/config.go': 'c.Root = envDefault(filepath.Join(share, "media"), "MEDIA_DIR")\n',
+        }))
+        self.assertEqual({r['name']: r['value'] for r in inventory.rows.values() if r['kind'] == 'env'},
+                         {'HELD_DIR': '', 'MEDIA_DIR': '…/media'})
+
+
 class ApprovedReport(unittest.TestCase):
     """issue 629: approved changes that a main's commits or tests already name"""
 
