@@ -162,14 +162,14 @@ capability, the face that has it and the face that lacks it.
 | Phone | 85 | 42 | 30 | 179 | 1 |
 | Android TV | 91 | 23 | 28 | 194 | 1 |
 | Samsung TV | 60 | 25 | 56 | 195 | 1 |
-| Portal | 53 | 19 | 30 | 235 | 0 |
+| Portal | 54 | 19 | 29 | 235 | 0 |
 | Catalog console | 18 | 14 | 27 | 278 | 0 |
 | CLI | 57 | 12 | 47 | 221 | 0 |
 | Resource | 34 | 5 | 8 | 290 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 602 | 564 | 38 | 27 | 394 | 177 | 0 |
+| 602 | 564 | 38 | 27 | 393 | 178 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -210,7 +210,7 @@ Nothing serves 47 of the 337 capabilities yet: no app or face has them, and no s
 | fields of the operator's resources | 107 | a setting |  |
 | environment variables | 324 | a setting |  |
 | the catalog's settings | 52 | a setting |  |
-| constants in the code | 1803 | listed | 290 in a setting |
+| constants in the code | 1806 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

@@ -276,17 +276,17 @@ What happens between the platform's steps, where an admin can change it: drawing
 | Keep automations, each with a draft and numbered versions | admin | partial | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface) |
 | Approve what an automation may do, withdraw it, pause it and resume it | admin | partial | no | [Approving one](../portal/operations.md#approving-one) |
 | Run an approved automation by hand or on a schedule, and read each run | admin | partial | no | [The runner](../portal/operations.md#the-runner), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
-| Read what an automation told the admins | admin | no | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page) |
+| Read what an automation told the admins | admin | built | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page), [Automations from a terminal](../portal/operations.md#automations-from-a-terminal) |
 
 - Keep automations, each with a draft and numbered versions: the pages list, show, copy, remove and set them; the editor draws a draft and lists it, its code and publishing go through the API
-- Approve what an automation may do, withdraw it, pause it and resume it: the pages approve, withdraw and pause; publishing, and resuming what a restore paused, go through the API
-- Run an approved automation by hand or on a schedule, and read each run: the pages start, list, show and stop runs, not drawn on the flow yet; the switch is set in the resource or through the API
-- Read what an automation told the admins: portal-api keeps each for 90 days and answers them; the bell doesn't show them yet
+- Approve what an automation may do, withdraw it, pause it and resume it: the pages approve, withdraw and pause, and resume, the backups page after a restore; publishing goes through the API
+- Run an approved automation by hand or on a schedule, and read each run: the pages set the switch and start, list, show and stop runs; a run is not drawn on its flow yet
+- Read what an automation told the admins: for 90 days, in the portal's bell under notices
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automation-steps`, `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations` and 10 more | — |
 | `approve-automation` | R.C32, R.C38, R.C39, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 3 more | — |
 | `run-automation` | R.C33, R.C38, R.C40, R.C41, R.C52 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs`, `zaentrum-portal GET /automation-runs/{id:[a-z0-9-]+}` and 2 more | — |
-| `read-automation-notices` | R.C33, R.C38 | build | `zaentrum-portal GET /automation-notices`, `zaentrum-portal POST /automation-notices/read-all`, `zaentrum-portal POST /automation-notices/{id}/read` | — |
+| `read-automation-notices` | R.C33, R.C38, R.C40 | build | `zaentrum-portal GET /automation-notices`, `zaentrum-portal POST /automation-notices/read-all`, `zaentrum-portal POST /automation-notices/{id}/read` | — |
 <!-- end: areas -->

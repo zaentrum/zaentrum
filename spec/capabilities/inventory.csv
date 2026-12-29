@@ -828,8 +828,8 @@ constant:chino-tizen:accountSettings.COUNTDOWN_BEFORE,constant,chino-tizen,accou
 constant:chino-tizen:accountSettings.KEPT_VERSION,constant,chino-tizen,accountSettings.KEPT_VERSION,2,,src/lib/accountSettings.ts:55
 constant:chino-tizen:bootstrap.DISCOVERY_TIMEOUT_MS,constant,chino-tizen,bootstrap.DISCOVERY_TIMEOUT_MS,8000,,src/auth/bootstrap.ts:20
 constant:chino-tizen:bootstrap.PROBE_TIMEOUT_MS,constant,chino-tizen,bootstrap.PROBE_TIMEOUT_MS,6000,,src/auth/bootstrap.ts:19
-constant:chino-tizen:bugReporter.MAX_AUTO_PER_SESSION,constant,chino-tizen,bugReporter.MAX_AUTO_PER_SESSION,3,,src/feedback/bugReporter.ts:37
-constant:chino-tizen:bugReporter.MAX_PENDING,constant,chino-tizen,bugReporter.MAX_PENDING,10,,src/feedback/bugReporter.ts:45
+constant:chino-tizen:bugReporter.MAX_AUTO_PER_SESSION,constant,chino-tizen,bugReporter.MAX_AUTO_PER_SESSION,3,,src/feedback/bugReporter.ts:39
+constant:chino-tizen:bugReporter.MAX_PENDING,constant,chino-tizen,bugReporter.MAX_PENDING,10,,src/feedback/bugReporter.ts:47
 constant:chino-tizen:caps.AVC_MAX_HEIGHT,constant,chino-tizen,caps.AVC_MAX_HEIGHT,2160,,src/lib/caps.ts:78
 constant:chino-tizen:caps.UNKNOWN_PANEL_HEIGHT,constant,chino-tizen,caps.UNKNOWN_PANEL_HEIGHT,1080,,src/lib/caps.ts:81
 constant:chino-tizen:contributionActions.ACTION_TIMEOUT_MS,constant,chino-tizen,contributionActions.ACTION_TIMEOUT_MS,15000,,src/lib/contributionActions.ts:82
@@ -1559,13 +1559,13 @@ constant:zaentrum-operator:zaentrumaddon_controller.orphanValuesGrace,constant,z
 constant:zaentrum-operator:zaentrumaddon_controller.valuesSecretGrace,constant,zaentrum-operator,zaentrumaddon_controller.valuesSecretGrace,10 * time.Minute,,operator/internal/controller/zaentrumaddon_controller.go:48
 constant:zaentrum-operator:zaentrumaddon_controller.valuesSweepInterval,constant,zaentrum-operator,zaentrumaddon_controller.valuesSweepInterval,30 * time.Minute,,operator/internal/controller/zaentrumaddon_controller.go:53
 constant:zaentrum-portal:AlertsPage.POLL_MS,constant,zaentrum-portal,AlertsPage.POLL_MS,60_000,,src/alerts/AlertsPage.tsx:34
-constant:zaentrum-portal:BackupsPage.ASKED_POLL_MS,constant,zaentrum-portal,BackupsPage.ASKED_POLL_MS,5_000,,src/backups/BackupsPage.tsx:49
-constant:zaentrum-portal:BackupsPage.ASK_TIMEOUT_MS,constant,zaentrum-portal,BackupsPage.ASK_TIMEOUT_MS,8_000,,src/backups/BackupsPage.tsx:53
-constant:zaentrum-portal:BackupsPage.LOOK_MS,constant,zaentrum-portal,BackupsPage.LOOK_MS,120_000,,src/backups/BackupsPage.tsx:51
-constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,BackupsPage.LOOK_POLL_MS,3_000,,src/backups/BackupsPage.tsx:50
-constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:47
-constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:48
-constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:73
+constant:zaentrum-portal:BackupsPage.ASKED_POLL_MS,constant,zaentrum-portal,BackupsPage.ASKED_POLL_MS,5_000,,src/backups/BackupsPage.tsx:55
+constant:zaentrum-portal:BackupsPage.ASK_TIMEOUT_MS,constant,zaentrum-portal,BackupsPage.ASK_TIMEOUT_MS,8_000,,src/backups/BackupsPage.tsx:59
+constant:zaentrum-portal:BackupsPage.LOOK_MS,constant,zaentrum-portal,BackupsPage.LOOK_MS,120_000,,src/backups/BackupsPage.tsx:57
+constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,BackupsPage.LOOK_POLL_MS,3_000,,src/backups/BackupsPage.tsx:56
+constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:53
+constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:54
+constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:79
 constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:39
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
 constant:zaentrum-portal:Loading.QUIET_MS,constant,zaentrum-portal,Loading.QUIET_MS,400,,src/home/Loading.tsx:7
@@ -1633,6 +1633,7 @@ constant:zaentrum-portal:automationRuns.MOST_STEPS,constant,zaentrum-portal,auto
 constant:zaentrum-portal:automationRuns.PAGE,constant,zaentrum-portal,automationRuns.PAGE,50,,src/lib/automationRuns.ts:100
 constant:zaentrum-portal:automationRuns.RUNNING,constant,zaentrum-portal,automationRuns.RUNNING,5,,src/lib/automationRuns.ts:393
 constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,automationRuns.RUNNING_MS,2_000,,src/lib/automationRuns.ts:394
+constant:zaentrum-portal:automationSwitch.SWITCH_LIMIT_MS,constant,zaentrum-portal,automationSwitch.SWITCH_LIMIT_MS,120_000,,src/lib/automationSwitch.ts:10
 constant:zaentrum-portal:automationapprove.mostNote,constant,zaentrum-portal,automationapprove.mostNote,120,,server/internal/api/automationapprove.go:21
 constant:zaentrum-portal:automationbody.pageSize,constant,zaentrum-portal,automationbody.pageSize,50,,server/internal/api/automationbody.go:92
 constant:zaentrum-portal:automationcall.defaultCallTimeout,constant,zaentrum-portal,automationcall.defaultCallTimeout,time.Minute,,server/internal/api/automationcall.go:355
@@ -1651,8 +1652,8 @@ constant:zaentrum-portal:automationrunread.mostStepsShown,constant,zaentrum-port
 constant:zaentrum-portal:automationrunread.runsShown,constant,zaentrum-portal,automationrunread.runsShown,50,,server/internal/api/automationrunread.go:29
 constant:zaentrum-portal:automationrunread.stepsShown,constant,zaentrum-portal,automationrunread.stepsShown,50,,server/internal/api/automationrunread.go:31
 constant:zaentrum-portal:automationruns.Places,constant,zaentrum-portal,automationruns.Places,10,,server/internal/store/automationruns.go:23
-constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:300
-constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:299
+constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:310
+constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:309
 constant:zaentrum-portal:automations.Silent,constant,zaentrum-portal,automations.Silent,3 * time.Minute,,server/internal/alerts/automations.go:26
 constant:zaentrum-portal:automations.otherMost,constant,zaentrum-portal,automations.otherMost,100,,server/internal/alerts/automations.go:210
 constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:616
@@ -1742,6 +1743,7 @@ constant:zaentrum-portal:invites.inviteKept,constant,zaentrum-portal,invites.inv
 constant:zaentrum-portal:invites.useEndTimeout,constant,zaentrum-portal,invites.useEndTimeout,5 * time.Second,,server/internal/store/invites.go:108
 constant:zaentrum-portal:katalog/client.callTimeout,constant,zaentrum-portal,katalog/client.callTimeout,6 * time.Second,,server/internal/katalog/client.go:36
 constant:zaentrum-portal:keycloak/client.callTimeout,constant,zaentrum-portal,keycloak/client.callTimeout,10 * time.Second,,server/internal/keycloak/client.go:33
+constant:zaentrum-portal:loadedAnew.AGAIN_MS,constant,zaentrum-portal,loadedAnew.AGAIN_MS,60_000,,src/lib/loadedAnew.ts:4
 constant:zaentrum-portal:loop.longest,constant,zaentrum-portal,loop.longest,30 * time.Second,,server/internal/runner/loop.go:74
 constant:zaentrum-portal:loop.mostFaults,constant,zaentrum-portal,loop.mostFaults,3,,server/internal/runner/loop.go:130
 constant:zaentrum-portal:loop.mostLooks,constant,zaentrum-portal,loop.mostLooks,10,,server/internal/runner/loop.go:119
@@ -1775,7 +1777,7 @@ constant:zaentrum-portal:notices.noticePersonEvery,constant,zaentrum-portal,noti
 constant:zaentrum-portal:notices.noticeSweepEvery,constant,zaentrum-portal,notices.noticeSweepEvery,time.Hour,,server/internal/api/notices.go:109
 constant:zaentrum-portal:oidc.principalKey,constant,zaentrum-portal,oidc.principalKey,0,,server/internal/auth/oidc.go:78
 constant:zaentrum-portal:parts.QUIET_MS,constant,zaentrum-portal,parts.QUIET_MS,400,,src/people/parts.tsx:36
-constant:zaentrum-portal:parts.SEND_MS,constant,zaentrum-portal,parts.SEND_MS,30_000,,src/automations/parts.tsx:57
+constant:zaentrum-portal:parts.SEND_MS,constant,zaentrum-portal,parts.SEND_MS,30_000,,src/automations/parts.tsx:63
 constant:zaentrum-portal:pass.Kept,constant,zaentrum-portal,pass.Kept,10 * time.Minute,,server/internal/pass/pass.go:43
 constant:zaentrum-portal:pass.Lifetime,constant,zaentrum-portal,pass.Lifetime,60 * time.Second,,server/internal/pass/pass.go:36
 constant:zaentrum-portal:pass.passReread,constant,zaentrum-portal,pass.passReread,30 * time.Second,,server/internal/api/pass.go:33
@@ -1828,6 +1830,7 @@ constant:zaentrum-portal:tap.discoverEvery,constant,zaentrum-portal,tap.discover
 constant:zaentrum-portal:tap.payloadCap,constant,zaentrum-portal,tap.payloadCap,4000,,server/internal/eventtap/tap.go:30
 constant:zaentrum-portal:title.callTimeout,constant,zaentrum-portal,title.callTimeout,3 * time.Second,,server/internal/catalog/title.go:21
 constant:zaentrum-portal:useAddonChart.CHART_POLL_MS,constant,zaentrum-portal,useAddonChart.CHART_POLL_MS,1500,,src/settings/useAddonChart.ts:5
+constant:zaentrum-portal:useSwitch.SWITCH_READ_MS,constant,zaentrum-portal,useSwitch.SWITCH_READ_MS,5_000,,src/automations/useSwitch.ts:11
 constant:zaentrum-portal:verification.NOT_STARTED_AFTER_MS,constant,zaentrum-portal,verification.NOT_STARTED_AFTER_MS,10 * 60_000,,src/lib/verification.ts:54
 constant:zaentrum-portal:verification.verifyAttempts,constant,zaentrum-portal,verification.verifyAttempts,4,,server/internal/operator/verification.go:52
 constant:zaentrum-portal:words.MaxText,constant,zaentrum-portal,words.MaxText,280,,server/internal/alerts/words.go:21
