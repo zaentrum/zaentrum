@@ -265,13 +265,13 @@ flowchart LR
 | 42 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 43 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
 | 44 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
-| 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 2 | 1 | 0 |
+| 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 0 | 3 | 0 |
 | 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
 | 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
 | 48 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
+| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 4 | 1 | 0 |
 | 52 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 53 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 54 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -1133,13 +1133,13 @@ Proposed: further volumes measured and checked, originals retired on named stora
 
 ## Titles moved between storages
 
-Built: an admin moves a title while it may be playing. Approved: finished titles move by themselves to the storage named for them (L.C31), and then a storage is emptied and replaced the same way (L.C32; ADR-0029). After: [Files named by storage and path](#files-named-by-storage-and-path).
+An admin moves a title while it may be playing, finished titles move to the storage named for them, and a storage is emptied (ADR-0029). After: [Files named by storage and path](#files-named-by-storage-and-path).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [L.C27](../catalog/library.md#changes) | A title moved to another storage | Server, CLI | built |
-| [L.C31](../catalog/library.md#changes) | Finished titles that move by themselves | Server, CLI | approved |
-| [L.C32](../catalog/library.md#changes) | A storage emptied and replaced while titles play | Server, CLI, Docs | approved |
+| [L.C31](../catalog/library.md#changes) | Finished titles that move by themselves | Server, CLI | built |
+| [L.C32](../catalog/library.md#changes) | A storage emptied and replaced while titles play | Server, CLI, Docs | built |
 
 ## Moves between storages in the console
 
@@ -1198,7 +1198,7 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | approved |
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | built |
 | [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | approved |
 | [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | approved |
 | [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | approved |

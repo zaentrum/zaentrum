@@ -107,7 +107,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | Mount a storage at another place in each service | operator | — | — | no | no | [How a file is named](../catalog/library.md#how-a-file-is-named), [0032 a file is named by its storage and a path](../../docs/adr/0032-a-file-is-named-by-its-storage-and-a-path.md) |
 | Have an automation choose the storage of each new title | admin | no | no | no | — | [The storage of a new title](../catalog/pipeline.md#the-storage-of-a-new-title) |
 | Move a title from one storage to another while it may be playing | admin | — | no | built | — | [Moving a title](../catalog/library.md#moving-a-title), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
-| Move finished titles to another storage by itself, and empty a storage that way | admin | — | no | no | — | [Finished titles that move by themselves](../catalog/library.md#finished-titles-that-move-by-themselves), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
+| Move finished titles to another storage by itself, and empty a storage that way | admin | — | no | built | — | [Finished titles that move by themselves](../catalog/library.md#finished-titles-that-move-by-themselves), [0029 finished titles move by themselves](../../docs/adr/0029-finished-titles-move-by-themselves.md) |
 | Verify each new version against its own checksums, by a reader apart from the packager | system | — | no | — | — | [record](../../docs/library/record.md), [The other facts](../catalog/pipeline.md#the-other-facts), [The titles' files checked again](../catalog/library.md#the-titles-files-checked-again) |
 | Retire the originals of chosen titles: a dry run first, then a run of what it found | admin | — | no | — | — | [0015 the package is the master](../../docs/adr/0015-the-package-is-the-master.md) |
 | Hold a title's originals so that none is retired | admin | — | no | no | — | — |
@@ -128,7 +128,7 @@ The packages the apps play, and the originals they were made from: verified, the
 - Keep titles on more than one storage, and choose which takes the new ones: In no release. The console has the view only with a further volume mounted or a second storage made. Not built: L.C25, L.C26, L.C29, L.C30
 - Mount a storage at another place in each service: In no release; services that ask for no names still get full paths (L.C43); the catalog's own places can't change (L.C44)
 - Move a title from one storage to another while it may be playing: In no release. The console's part, K.C38, is approved and not built; L.C45 is proposed
-- Move finished titles to another storage by itself, and empty a storage that way: Approved, not built
+- Move finished titles to another storage by itself, and empty a storage that way: In no release. Set and followed with zae; the console's part, K.C38, is approved and not built
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console
 - Retire the originals of chosen titles: a dry run first, then a run of what it found: API only; v2 layout. Dry runs alone by default; a run takes what its dry run found, each title checked again
 - Hold a title's originals so that none is retired: API only; a show's hold is its episodes'. The retire job then leaves them, whatever library.originals says
@@ -151,7 +151,7 @@ The packages the apps play, and the originals they were made from: verified, the
 | `mount-storage-anywhere` | L.C37, L.C38, L.C39, L.C40, L.C41, L.C42, L.C43, L.C44 | build | — | — |
 | `choose-storage-by-automation` | S.C17, S.C18, S.C19 | build | — | — |
 | `move-title-storage` | L.C27, L.C45, K.C38 | build | `katalog-manager mutation moveTitle`, `katalog-manager mutation endMove`, `katalog-manager query movePlan` and 1 more | `move-rate`, `move-window` |
-| `pass-on-finished-titles` | L.C31, L.C32, K.C38 | build | — | — |
+| `pass-on-finished-titles` | L.C31, L.C32, K.C38 | build | `katalog-manager mutation updateStorage`, `katalog-manager query storages`, `katalog-manager query storageMoves` | `move-rate`, `move-window` |
 | `verify-versions` | K.C12, K.C13, L.C33, S.C3 | build | — | `verify-new`, `verify-mode`, `verify-max-age`, `verify-reads`, `verify-retry` |
 | `retire-list` | — | later | `katalog-manager mutation retireOriginals`, `katalog-manager mutation stopRetireRun`, `katalog-manager query retireRun` | `retire-list-mode`, `retire-list-max-age`, `retire-rate`, `retire-list-size`, `retire-list-tries`, `library-layout` |
 | `hold-originals` | K.C13, K.C31 | build | `katalog-manager mutation holdOriginal` | — |
@@ -208,7 +208,7 @@ What happens to a new title: analysed, encoded, packaged, given subtitles; and e
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
-| `find-intro-credits` | 11.C39, S.C4, S.C7 | — | `katalog-manager PUT /api/segments/items/{itemId}`, `katalog-manager DELETE /api/segments/items/{itemId}`, `katalog-manager GET /api/analyze/items/{id}` and 6 more | `intro-times-lookup`, `analyzer-error-wait`, `step-heartbeat`, `intro-search-window`, `credits-search-window`, `intro-sibling-agreement`, `segment-max-share`, `worker-poll-interval` |
+| `find-intro-credits` | 11.C39, S.C4, S.C7 | — | `katalog-manager PUT /api/segments/items/{itemId}`, `katalog-manager DELETE /api/segments/items/{itemId}`, `katalog-manager PUT /api/segments/items/{itemId}/byhand/{kind}` and 8 more | `intro-times-lookup`, `analyzer-error-wait`, `step-heartbeat`, `intro-search-window`, `credits-search-window`, `intro-sibling-agreement`, `segment-max-share`, `worker-poll-interval` |
 | `read-chapters` | — | later | `katalog-manager PUT /api/chapters/items/{itemId}`, `katalog-manager GET /api/chapters/items/{itemId}`, `katalog-manager DELETE /api/chapters/items/{itemId}` and 2 more | `chapters-backfill`, `chapters-backfill-window`, `chapters-backfill-inflight`, `chapters-backfill-rate`, `chapters-backfill-records`, `chapters-backfill-lease`, `chapter-backfill-claims`, `chapter-read-timeout`, `chapter-read-failures` |
 | `settle-chapter-reads` | — | later | `katalog-manager mutation acceptChapterReads`, `katalog-manager mutation revertChapterReplacement` | `chapter-read-failures` |
 | `measure-picture-area` | — | later | `katalog-manager GET /api/picture/items/{id}`, `katalog-manager PUT /api/picture/items/{id}`, `katalog-manager GET /api/picture/extras/{id}` and 3 more | `picture-backfill`, `picture-backfill-window`, `picture-backfill-inflight`, `picture-backfill-rate`, `picture-backfill-lease`, `picture-on-arrival`, `picture-backfill-claims`, `picture-nice`, `picture-threads`, `picture-pass-deadline`, `picture-measure-again` |

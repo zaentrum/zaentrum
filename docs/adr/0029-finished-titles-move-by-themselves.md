@@ -1,6 +1,6 @@
 # ADR-0029: A storage can pass its finished titles on to another one; the catalog moves them by itself, one at a time, and deletes the old copy only after the new one was read back
 
-**Status:** Accepted · 2026-12-29 · amends [ADR-0028](./0028-several-storages-for-titles.md) (titles may move by themselves, which it rules out; how a move runs: decision 8) · Its first step, L.C27, is built and in no release yet. It rests on the first package of ADR-0028, which is built and in no release yet either, and on the names of [ADR-0032](./0032-a-file-is-named-by-its-storage-and-a-path.md). Its changes are L.C27, L.C31, L.C32 and L.C33 of [The library](../../spec/catalog/library.md) and K.C38 of [The catalog console](../../spec/catalog/console.md), approved but for the first. L.C45, a list for the flows that move titles, is proposed.
+**Status:** Accepted · 2026-12-29 · amends [ADR-0028](./0028-several-storages-for-titles.md) (titles may move by themselves, which it rules out; how a move runs: decision 8) · Its first three steps, L.C27, L.C31 and L.C32, are built and in no release yet. It rests on the first package of ADR-0028, which is built and in no release yet either, and on the names of [ADR-0032](./0032-a-file-is-named-by-its-storage-and-a-path.md). Its changes are L.C27, L.C31, L.C32 and L.C33 of [The library](../../spec/catalog/library.md) and K.C38 of [The catalog console](../../spec/catalog/console.md): L.C33 and K.C38 are approved and not built. L.C45, a list for the flows that move titles, is proposed.
 
 ## Context
 
@@ -80,7 +80,7 @@ flowchart LR
 
 6. **Room is counted as for any other job, and moves come last.** The target is asked for what the folder holds; a move gets room only when no step waits for it there. When the target is full or away, moves wait and nothing is deleted. The quick storage then fills up, and new titles do what its `whenFull` says.
 
-   So the quick storage needs room for: what it leaves free, three times the originals being made at once, and what arrives in about two days, since a finished title waits for its turn and its old copy stays a day.
+   So the quick storage needs room for: what it leaves free, three times the originals being made at once, and what arrives in about 30 hours, since a title may go up to 6 hours after it is finished and its old copy stays a day.
 
 7. **A storage is emptied by the same field.** An admin gives the new titles to another storage, sets `finishedTo` of the old one, and waits. Titles play meanwhile. When no title lies on it any more it is taken out like any other. Where another storage passes its titles on to the old one, that one is pointed at the new storage first, as a chain is refused. What does not move is listed with the reason.
 
@@ -98,13 +98,13 @@ flowchart LR
 
 Each step is of use when it is released, and none needs the next. All of them need the first package of ADR-0028 and the names of ADR-0032 released.
 
-| Step | Change | Brings | Repositories | Size |
-|---|---|---|---|---|
-| 1 | L.C27 | an admin moves one title and has the room back | `katalog-manager` | large |
-| 2 | L.C31 | finished titles move by themselves | `katalog-manager` | medium |
-| 3 | L.C32 | a storage is emptied and replaced while titles play | `katalog-manager`, `zaentrum` | small |
-| 4 | K.C38 | the same in the console, after K.C37 | `katalog-manager-ui` | small |
-| 5 | L.C33 | damage is found before somebody watches | `katalog-manager` | small |
+| Step | Change | Brings | Repositories | Size | Stands |
+|---|---|---|---|---|---|
+| 1 | L.C27 | an admin moves one title and has the room back | `katalog-manager` | large | built |
+| 2 | L.C31 | finished titles move by themselves | `katalog-manager` | medium | built |
+| 3 | L.C32 | a storage is emptied and replaced while titles play | `katalog-manager`, `zaentrum` | small | built |
+| 4 | K.C38 | the same in the console, after K.C37 | `katalog-manager-ui` | small | approved |
+| 5 | L.C33 | damage is found before somebody watches | `katalog-manager` | small | approved |
 
 chino-stream, the live worker, the pipeline's workers and the operator need no change: each opens a file by its name and its own mounts.
 

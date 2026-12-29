@@ -73,6 +73,11 @@ free; a genuinely breaking change gets a new topic
 from the same sources, so producers and consumers in both languages break at
 build time, not at runtime.
 
+*Note:* the item events and the facts about the catalog are JSON, not Avro.
+[zaentrum/schemas](https://github.com/zaentrum/schemas) holds a JSON Schema
+for each of them in `facts/v1/`, with examples and a check that a change only
+adds ([S.C1](../../spec/catalog/pipeline.md#changes)).
+
 **The bus is the public integration surface.** Addons integrate by
 producing and consuming events under the same published contracts — nothing
 more. The example acquisition addon,

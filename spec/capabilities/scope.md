@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 623 |
 | proposed | 27 |
-| approved | 406 |
-| built | 186 |
+| approved | 403 |
+| built | 189 |
 | verified | 0 |
 | withdrawn | 4 |
 
@@ -157,7 +157,7 @@ Approving the change takes the recommendation.
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
 | [R.C12](../portal/operations.md#changes) | A backup before an update | Operator | built |
 | [R.C13](../portal/operations.md#changes) | A restore brings the identity provider in step | Operator | built |
-| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | approved |
+| [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | built |
 | [S.C6](../catalog/pipeline.md#changes) | One pipeline profile, for the transcode first | Server, Operator | proposed |
 | [S.C13](../catalog/pipeline.md#changes) | The free-space floor on the first encode of a new title | Server | approved |
 | [S.C14](../catalog/pipeline.md#changes) | The point after a step failed for good | Server, Portal | approved |

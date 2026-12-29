@@ -267,7 +267,13 @@ that is retried is no end and no fact.
   same `eventId`. A step run again later ends again, with a fact of its own.
 - **The workers publish no fact.** They report to katalog-manager as today, and
   add the reason as a code. Where a worker gives none, katalog-manager takes it
-  from the status and the error, or takes `other`.
+  from the status and the error, or takes `other`. The workers' reports name the
+  code in the field `reasonCode`. A code katalog-manager doesn't know, from a
+  newer worker, is `other` with `skipped` and `failed`, and `complete` with
+  `done`.
+- **A retry that could not be sent** leaves the step as it was, and is no end.
+- **An original the gate keeps** is no end of the step `retire`:
+  `catalog.original.settled` says it, with the gate's codes.
 - **What is no video ends too.** The transcoder reports it `skipped`, with the
   reason `not-video`, and its package step ends the same way. It is not taken
   in.
@@ -779,7 +785,7 @@ other choice last. A change that brings a topic names it in
 
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
-| S.C1 | The facts' schemas | Server | the item events have no published schema; the Avro records of the library in zaentrum/schemas describe events no service sends | Recommended: section Facts: zaentrum/schemas holds a JSON Schema for the envelope, the six item events as they are sent today, and each fact of the tables The end of a step and The other facts, with an example each and a check that a change only adds. Nothing in them asks for anything to be started. The other choice is Avro, as ADR-0005 has it: the facts are then binary, and an addon that reads the item events today needs a second reader. With JSON, ADR-0005 gets a note | approved |
+| S.C1 | The facts' schemas | Server | the item events have no published schema; the Avro records of the library in zaentrum/schemas describe events no service sends | Recommended: section Facts: zaentrum/schemas holds a JSON Schema for the envelope, the six item events as they are sent today, and each fact of the tables The end of a step and The other facts, with an example each and a check that a change only adds. Nothing in them asks for anything to be started. The other choice is Avro, as ADR-0005 has it: the facts are then binary, and an addon that reads the item events today needs a second reader. With JSON, ADR-0005 gets a note | built |
 | S.C2 | A fact at the end of each step | Server, Docs | a step that succeeds is on the bus by its item topic; one that is skipped or failed for good is on none; the workers report an error's text and no code, and the transcoder reports nothing for what is no video | section Facts, The end of a step: katalog-manager publishes `catalog.step.ended` for each end of a step of a title or an extra, also for the results the workers report, written with the step's row and sent until the bus has it, with the outcomes and the reasons of the section Words. The analyzer, the transcoder and the packager report the reason's code in a new field, and the transcoder reports what is no video. katalog-manager first | approved |
 | S.C3 | Facts of originals, versions, scans and campaigns | Server, Docs | an original retired is an event file in the title's folder; one that is held or kept, a version verified and a scan that ended are in the catalog alone | section Facts, The other facts: katalog-manager publishes `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`, as S.C2 does, and `catalog.campaign.changed` once it has campaigns that have a state. The event files stay as they are | approved |
 | S.C4 | Triggers on topics of their own | Server, Operator, Docs | the chart names the item topics to the workers: the analyzer reads `item.enriched`, the transcoder `item.analyzed`, the packager `item.transcoded`; the workers send the next step's event themselves; a retry sends the item topic again; a hand-over that katalog-manager could not send is lost | section Triggers, after S.C2, in two steps. First the chart gives each worker its trigger topic beside the item topic, and the workers read both. A release later katalog-manager sends the four triggers, publishes `item.analyzed` and `item.transcoded`, and marks the item events as `milestone`; the item topics carry facts alone. A step that is due and was not sent is sent by the sweep. The extras' topics stay | approved |
@@ -864,6 +870,7 @@ The code is in the fact, the text on every face.
 | `skipped` | `no-siblings` | “no other episode” |
 | `skipped` | `not-video` | “not a video” |
 | `skipped` | `switched-off` | “switched off” |
+| `skipped` | `other` | “other” |
 | `failed` | `file-missing` | “file missing” |
 | `failed` | `file-unreadable` | “file unreadable” |
 | `failed` | `disc-image` | “disc image” |
