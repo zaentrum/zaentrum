@@ -279,7 +279,7 @@ flowchart LR
 | 56 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 57 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 | 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
-| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 2 | 3 | 0 |
+| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 1 | 4 | 0 |
 | 60 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
 | 61 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 62 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
@@ -1295,13 +1295,13 @@ An automation in the database with its draft, its versions and its code, the ste
 
 ## Automations drawn and as code, in the portal
 
-The list, an automation's page, the editor with its drawing, its list and its code, publishing, comparing, a run drawn on the flow, and the alert when one stops (ADR-0027, ADR-0031). R.C53 is built, R.C46 and R.C52 in part, in no release yet. After: [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The design system's missing parts](#the-design-systems-missing-parts).
+The list, an automation's page, the editor with its drawing, its list and its code, publishing, comparing, a run drawn on the flow, and the alert when one stops (ADR-0027, ADR-0031). R.C46 and R.C53 are built, R.C52 in part, in no release yet. After: [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch), [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage), [The design system's missing parts](#the-design-systems-missing-parts).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [R.C38](../portal/operations.md#changes) | The automations' pages | Portal | built |
 | [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | built |
-| [R.C46](../portal/operations.md#changes) | The editor | Portal | approved |
+| [R.C46](../portal/operations.md#changes) | The editor | Portal | built |
 | [R.C52](../portal/operations.md#changes) | A run drawn on the flow | Portal, Server | approved |
 | [R.C53](../portal/operations.md#changes) | Versions compared, exported and brought back | Portal, Server | built |
 

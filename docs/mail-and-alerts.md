@@ -119,6 +119,7 @@ zae portal people invite <username> --send --url https://zaentrum.example.org
 | The certificate ends | the certificate of `spec.tls` ends within the days, or has ended | `certificateDays`, `14` |
 | No good backup | the newest good backup is older than the days, or a backup failed | `backupAgeDays`, `2` |
 | An update failed | an update's rollout stops making progress, or the platform's own check fails after it | — |
+| An automation stopped (builds of `main`) | a run of an [automation](./automations.md) failed or no longer gets on, or another automation paused it | — |
 
 ```yaml
 spec:

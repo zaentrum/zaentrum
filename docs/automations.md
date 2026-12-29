@@ -49,11 +49,11 @@ With the platform's own commands:
 
 The [resource reference](./operator.md) has the fields.
 
-While automations are off, the settings have no tile **automations**. Open
-`/portal/automations` on your platform and press **switch on**. The portal's
-server restarts, so give the page a moment. Switching off ends every run that
-goes on, as **stopped**. On a platform without the operator the switch is greyed:
-set `automations.enabled` in the chart's values.
+To switch automations on from the portal, open Settings → **automations** and
+press **switch on**. The portal's server restarts, so give the page a moment.
+Switching off ends every run that goes on, as **stopped**. On a platform without
+the operator the switch is greyed: set `automations.enabled` in the chart's
+values.
 
 The list shows the **time zone** below it.
 
@@ -74,7 +74,7 @@ press Enter.
 | 3 | **by hand**. **id** `by-hand` | a second start |
 | 4 | under **catalog**: **failed**. **id** `failed-steps` | an action, connected to **by hand** |
 | 5 | drag from the exit of **nightly** onto **failed-steps** | both starts lead there |
-| 6 | under **flow**: **choice**. **id** `some`. At **value** press **{ }** and choose **failed-steps**, **failedTotal**; if the list has no such entry, type `{failed-steps.failedTotal}` | the choice, connected to the action |
+| 6 | under **flow**: **choice**. **id** `some`. At **value** press **{ }** and choose **failed-steps**, **failedTotal** | the choice, connected to the action |
 | 7 | under **cases**: **new**. **name** `some`, **value** **at least**, **at least** `1` | the exits **some** and **otherwise** |
 | 8 | **retry all**. **id** `again` | an action on the exit **some** |
 | 9 | **notice**. **id** `told`, **title** `tried again` | a notice after it |
