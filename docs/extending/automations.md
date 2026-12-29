@@ -47,10 +47,11 @@ A command says `automation` and stays closed all the same where:
 
 The editor's list of steps names each such command with why.
 
-An admin approves an automation with what its commands declared. A command
-declared otherwise since is not called, and the automation waits for approval
-again: a change of its method, path, body, inputs or of one of these fields is
-an admin's to see.
+An admin approves an automation with what its commands declared. An addon's
+command is not called, and the automation waits for approval again, where
+since then its method, its path or its body changed, its `data` or its
+`letsGo`, or whether it changes something
+([when a command changes](../../spec/portal/operations.md#when-a-command-changes)).
 
 ## How the call comes
 
