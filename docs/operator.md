@@ -242,6 +242,119 @@ it. A volume holds no library by itself: an admin
 More:
 [the operator's README](https://github.com/zaentrum/zaentrum-operator/blob/main/operator/README.md#further-volumes-for-libraries-specstoragelibraryvolumes).
 
+#### Storages for titles
+
+In no release yet; builds of `main` have it. A further volume can also be a
+storage: a volume on which the catalog keeps titles. The first storage is
+`media`. It needs the library layout `v2`
+([the record](./library/record.md)), and a volume that no library has a folder
+on. An admin does it with the CLI ([signing in](./extending/cli.md#signing-in--zae-login)):
+
+```
+zae catalog storages                         # what there is, and how full
+zae catalog storages add fast                # make the mounted volume a storage
+zae catalog storages set fast --new-titles   # new titles go to it
+zae catalog storages move <id> large         # move one movie, episode or series
+zae catalog storages moves                   # what moves, and what it waits for
+```
+
+A title plays on while it moves. Its old folder stays for a day.
+
+##### Finished titles on another storage
+
+A storage can pass its finished titles on to another one, so that new titles are
+made on a quick volume and kept on a large one:
+
+```
+zae catalog storages set fast --finished-to large
+```
+
+Before it changes anything the command says how many titles lie on the storage,
+how much is on record of them, what is free on the other storage, and whether
+they fit. Where they don't, it can be done all the same: what doesn't fit waits
+for room.
+
+| | |
+|---|---|
+| Which titles go | every movie, series and episode of the storage, once nothing is under way or due for it; those that are there already too |
+| In which order | the one whose package was finished longest ago first, one at a time; what an admin or a flow ordered goes before |
+| When | in the hours of the catalog's setting `library.move.window`, at the rate of `library.move.rate` |
+| Originals | those of every storage but `media` are kept for now, and move with their titles |
+| Refused (`STORAGE_PASSES_ON`) | no chain: a storage that passes its titles on can't be named by another, and no title can be moved to it |
+
+To see how far it is:
+
+```
+zae catalog storages
+zae catalog storages moves --storage fast --state to-go
+zae catalog storages moves --storage fast --state stays
+```
+
+In the first, `to go` counts the titles still to go, those that aren't finished
+yet among them, and `not moved` those that stay where they are. The last command
+says why a title stays. It is tried again once it gets a new version, once an
+admin moves it, and when `--finished-to` is set again, also to the same storage.
+
+To stop it, at any time:
+
+```
+zae catalog storages set fast --finished-to stay
+```
+
+The title under way stays where it is, and so do all that haven't moved. What
+has moved stays on the other storage; `zae catalog storages move <id> <storage>`
+brings a title back.
+
+`zae catalog storages end-move <id>` ends one title's move. It is then listed as
+`ended` among those that stay, until it gets a new version or `--finished-to` is
+set again. It works once the title's turn has come and it is in the list of
+moves: a title that is only still to go has no move to end.
+
+Setting `--finished-to` to a storage also ends every move that still waits to go
+to the storage it is set on, whoever ordered it.
+
+Leave room on the smaller storage for what is made in about 30 hours: a title
+may go up to 6 hours after it is finished, and its old folder stays for a day
+after that. Leave more where moves run in few hours of the day, and where the
+smaller storage is `media` and originals are deleted there: a title goes only
+once its original has left the trash.
+
+##### A storage that is emptied
+
+To take a storage out, or to put another device in its place, while titles
+play. Here `old` is emptied and `new` takes its titles.
+
+1. Add the new volume to `storage.libraryVolumes`, and make it a storage:
+   `zae catalog storages add new`
+2. Have the new titles go to a storage that stays:
+   `zae catalog storages set new --new-titles`. Then give each storage whose
+   finished titles go to `old` the new one:
+   `zae catalog storages set <name> --finished-to new`. As long as one names
+   `old`, the next step is refused with `STORAGE_PASSES_ON`.
+3. Have the titles go: `zae catalog storages set old --finished-to new`
+4. Follow it with `zae catalog storages`. Once `to go` is 0, see to what is
+   `not moved`: `zae catalog storages moves --storage old --state stays` says why
+   each one stays.
+
+   | It waits for | What to do |
+   |---|---|
+   | damaged | make it anew from its original, replace its file, or remove the title |
+   | file gone | the catalog has no whole version of it, or a file lies outside its folder: bring the file back, replace it, or remove the title |
+   | not a file | a link or another thing that is no file lies in its folder: take it out, then set `--finished-to new` again |
+   | ended | somebody ended its move: set `--finished-to new` again |
+   | failed | a file could not be read or written five times: the log of `katalog-manager` says which; then set `--finished-to new` again |
+
+   A title that is replaced or made anew goes by itself once it is finished.
+5. The old folders stay for a day after the last title went. Then take the
+   storage out: `zae catalog storages remove old`. Until then it is refused with
+   how many titles lie there, their old folders counted. After it the volume's
+   entry can leave `storage.libraryVolumes`. A storage that still named `old`
+   keeps its finished titles from then on.
+
+The first storage, `media`, can be emptied the same way with steps 1 to 4. It is
+never taken out: people and the platform's own folders stay there, and so does
+whatever is listed as `not moved`.
+
 ### `spec.backup`
 
 Backups of the bundled Postgres ([backups and restoring](./backups.md)).
