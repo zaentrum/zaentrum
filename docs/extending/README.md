@@ -30,6 +30,7 @@ everything on this page.
 | **[Event bus](./events.md)** | React to pipeline stages; publish your own domain events | Kafka topics under the tenant prefix |
 | **[Identity](./identity.md)** | A service account for calling platform APIs (ingest, events, notices) — not needed to install | OIDC client-credentials + the addon role |
 | **[CLI capability](./cli.md)** | Commands and checks in the [`zae`](https://github.com/zaentrum/zae) CLI on any instance running the addon | A descriptor at `/.well-known/zaentrum-capability-v2.json` (version 2) or `/.well-known/zaentrum-capability.json` (version 1), or both: [where each is read](./cli.md#where-it-is-served-and-from-which-release) |
+| **[Automations](./automations.md)** | An automation of the platform's calls the addon's commands, with a pass for one request — 🔶 not released yet | `automation`, `key`, `letsGo`, `data` and `secrets` of a command in the descriptor of version 2 |
 | **[Configuration](./configuration.md)** | Settings the addon owns and edits in its console, with a setup checklist in settings → addons that links there | `components` and `setup` in the descriptor, plus a status endpoint |
 | **[Addon charts](./charts.md)** | The platform deploys the addon itself: a plan to confirm, an install form from the chart's schema, removal that deletes what it created | A Helm chart with `zaentrum.io` annotations and `values.schema.json`, installed through one `ZaentrumAddon` resource |
 
@@ -74,6 +75,7 @@ ahead of the shipped platform, it is marked, not asserted:
 | An addon's topics created and removed with it, from its manifest | 🔶 decided in [ADR-0012](../adr/0012-catalog-identity-for-addons.md), not built — see [events](./events.md#addon-topics) |
 | Published schemas of the catalog's item events | 🔶 decided in [ADR-0005](../adr/0005-kafka-event-bus-and-schema-contracts.md), not published — see [events](./events.md#platform-topics) |
 | A title's extras: taken in by the API or the scanner, packaged on their own chain, played beside the title | ✅ shipped — see [extras](./extras.md) |
+| An addon's commands called by an automation, with a pass for one request | 🔶 approved, not released yet — see [automations](./automations.md) |
 | Event bus with tenant-prefixed topics | ✅ shipped |
 | Install from settings by pulling the addon's manifest (app + tile + slot rows, removable by key) | ✅ shipped — see [installing](./installing.md) |
 | Component groups and the setup checklist in settings → addons | ✅ shipped — see [installing](./installing.md) and [configuration](./configuration.md) |

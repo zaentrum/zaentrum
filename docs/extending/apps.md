@@ -358,6 +358,11 @@ Check four things, and refuse the call, `401`, where one fails:
    `zaentrum.publicURL` ([platform values](./charts.md#platform-values)),
    followed by `/api/portal`.
 
+Also take such a pass only where its head's `typ` is `JWT` and its `role` is
+`user` or `admin`. The same key signs
+[the pass of an automation](./automations.md#the-pass) (🔶 not released yet),
+which has another `typ` and no `role`.
+
 `role` is the person's role on the platform: `admin` for a person who holds
 the platform's admin role, in whichever app they signed in to. That is less
 than an admin of the portal, whose requests count only from the portal's own
