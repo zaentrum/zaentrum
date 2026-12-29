@@ -3610,8 +3610,9 @@ Figure 11: approving a new version of an addon's automation.
    Approving one), by its step and its field, with **old** and **new**; `—` where
    one side has none. A step and a start stand by their id, as their title is no
    part of what is approved, and a parameter by its label; where two lines would
-   read the same, the path stands under each. All are listed, in the order of the
-   flow, and a value is shown whole. A step that is new has a line for each of its
+   read the same, the path stands under each. An input that is called as a field
+   of a step is, such as `next`, has the word `inputs` before its name. All are
+   listed, in the order of the flow. A step that is new has a line for each of its
    fields, and a list whose entries stand in another order has one with both
    orders.
 6. **script**: for each script that changed its lines side by side with the old
@@ -3620,14 +3621,25 @@ Figure 11: approving a new version of an addon's automation.
 7. The tick for data about a person, there only where the flow sends it;
    the button is off until it is set.
 
-- **parameters**, each with its value and its default, stand under **starts**;
-  **facts** and **automations run**, where the flow has any, under **decision
-  points**.
+- **parameters**, each with its default and the value it has once this is
+  approved, stand under **starts**; **facts** and **automations run**, where the
+  flow has any, under **decision points**.
+- **`new`** stands at the end of the row of each action, decision point, fact,
+  automation run and kind of data that the approved version lacked, as its
+  commands were declared when it was approved. A script's calls are actions too.
+- **A value is shown whole**, a long one cut with a way to open it, and two that
+  differ never read the same: spaces stand as they are, each entry of a list has
+  a line of its own, a sign that can't be seen or that turns the direction of a
+  text stands as its code, such as `\u202e`, and where the old and the new would
+  still read the same, as 5 and "5" do, both stand as they are written.
 - **note**, a line of 120 characters at most, stands beside the version. It is
   optional.
 - **A first version** has nothing before it: every path is shown, as new.
 - **A command that is declared otherwise** than when it was approved stands
-  under **changed** too, with what it declared then and now.
+  under **changed** too, with a line for each thing that differs of those its
+  approval keeps (section When a command changes): `service`, `changes`,
+  `lets go`, `data`, and of an addon's `method`, `path` and `document`. `—` stands
+  for a command that says nothing of its data, `none` for one that has none.
 - **A first version starts paused** where the automation is a copy, and on
   otherwise.
 - **A new version keeps** the pauses, the parameters' values whose parameter is
@@ -3833,7 +3845,7 @@ changes.
 | `GET`, `PUT` and `DELETE /api/portal/automations/{name}/draft` | the draft with its `revision`, who saved it and when, its problems, and `next`, the next three times of each start by a schedule, by the start's `id`; takes `revision` and `definition` or `code`, answers the same, and refuses an older revision as `changed-meanwhile`; drops it |
 | `POST /api/portal/automations/{name}/publish` | makes the draft a version and approves it: takes `revision`, `hash`, `declared`, `note`, and `outside` and `person` as **approve** does; refuses one with a fault or a problem |
 | `GET /api/portal/automations/{name}/versions`, `/versions/{number}` | the versions; one with its `definition` and its `code` |
-| `GET /api/portal/automations/{name}/changes` | what **publish** and **approve** ask about: takes `version`, or none for the draft; answers what it may do, its `hash`, `declared`, the hash of what its commands declare, and `changes[]`, one for each path the hash covers that differs, with `path`, `kind`, `old` and `new`. `kind` is one of the table below |
+| `GET /api/portal/automations/{name}/changes` | what **publish** and **approve** ask about: takes `version`, or none for the draft; answers what it may do, `mayDo`; what the approved version may do, `before`, by what its commands declared when it was approved, null where none is approved; `values`, what each parameter has once this is approved; its `hash`; `declared`, the hash of what its commands declare; and `changes[]`, one for each path the hash covers that differs, with `path`, `kind`, `old` and `new`. `kind` is one of the table below |
 | `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves any version that waits for an approval, a loaded one, or one of the installation's own of which a command changed: takes `version`, `hash`, `declared`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the flow sends data about a person; withdraws the approval |
 | `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it; resumes it, the first time on a copy with `pauseOriginal`, `true` or `false`, and refused as `copy-asks` without it, with what the question lists, unless an admin paused the original already, or it is removed or has no approval; starts a run with `input` where its start takes one, and takes `start`, the start's `id`, where more than one starts by hand |
 | `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation |
@@ -4102,7 +4114,9 @@ What is the same on every page and tab: loading is nothing for 0.4 seconds,
 then grey blocks in the shape of the page; couldn't load is the design system's
 empty state of its error kind, with **try again** and the server's words under
 **details**; a refusal of an action is an error banner above what it was asked
-for, with the same **details**.
+for, with the same **details**, in view and with the focus. While something is
+being sent, the dialog it is sent from can't be closed; a call without an answer
+ends after 30 seconds as one that failed.
 
 | State | What is shown |
 |---|---|
@@ -4475,7 +4489,7 @@ are written as they come there.
 | `automations.none`, `.no-runs` | no automations · no runs yet |
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
-| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `none`: none · `inside`: on the installation · `outside`: outside |
+| `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `none`: none · `inside`: on the installation · `outside`: outside |
 | `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
 | `automations.approve.person` | data about a person: send |
 | `automations.approve.outdated` | question: outdated |
