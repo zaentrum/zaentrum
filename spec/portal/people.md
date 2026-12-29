@@ -43,8 +43,9 @@ person gets once mail is set up, and what happens without it.
 
 ## As built
 
-This section says what the platform does as of 22 November 2026, and what its
-People page and invites do as of 22 December 2026, as the code of
+This section says what the platform does as of 22 November 2026, what its
+People page and invites do as of 22 December 2026, and what it does with play
+sessions and the pass an app keeps as of 29 December 2026, as the code of
 `zaentrum-portal`, `zaentrum-operator`, `chino-api`, `chino-stream`,
 `katalog-api`, `katalog-manager` and the four chino apps has it at their main
 branches.
@@ -235,16 +236,13 @@ another makes it the active one at once: no app asks for anything, and no
 server is asked. The web keeps one account in a browser and has no chooser.
 This is the one way around a rating cap that the goals name.
 
-Two apps carry a pass over from one person to the next. Android TV keeps one
-pass for as long as the app runs and drops it only when an account is deleted,
-so after a switch the next person's streams and pictures are served under the
-pass, and the cap, of the person before, for up to 6 hours. The web keeps the
-pass with the browser tab and does not drop it at a sign-out. The phone app
-drops it at every switch, and the Samsung TV asks for a new one with every
-screen.
+No app carries a pass over from one person to the next (P.C16). The web keeps
+it for the account it was made for, Android TV for the choice of the account it
+was made for, the phone app drops it at every switch, and the Samsung TV asks
+for a new one with every screen.
 
-No app knows whether an account is capped: `GET /api/v1/me` answers the
-account's id alone, and no app reads the claim.
+`GET /api/v1/me` answers the account's name, its rights and whether it has a
+code. Of the apps, the phone app reads from it whether the account is capped.
 
 ### Passwords, second factors and sign-ins
 
@@ -257,15 +255,33 @@ account's id alone, and no app reads the claim.
 
 ### What the server knows of a stream
 
-No server keeps a session for a stream. chino-api proxies every playlist and
-segment to chino-stream and keeps nothing of it. It saves a person's position
-in a title, which the players send about every 10 seconds while they play. It
-logs the playback events the players send, and counts startup times and stalls
-from them; it writes none to its database. The phone app and Android TV name
-their device's model in those events and in a bug report, and nowhere else;
-the Samsung TV sends no events; no app keeps an id of its own installation.
-No page shows who is watching, and nothing can stop a stream but the person
-watching it.
+chino-api keeps a play session for a player that opens one (section A play
+session). All four chino apps open one before they stream a title, and for a
+visit to zap; the iOS app's zap streams nothing and opens none. The phone's
+downloads open none. chino-api has the sessions since its release v0.7.0; the
+apps' part is in no release yet.
+
+| What | Today |
+|---|---|
+| A session holds | its id; the account's id and name; the kind; the title and extra; the device's installation id, name and kind; the app; the highest quality; when it opened and runs out; the last beat, its state, position and height; when, by whom and how it ended |
+| Kept | while it is alive; 24 hours after it ended; deleted with the account |
+| Installation id | 16 random bytes in hex, made by each app at its first use and kept on the device |
+| Device name | web: the browser and the system; Android TV, Samsung TV, phone app: the name its owner gave the device, else its model |
+| A cast from the Android app | a session of the person who cast it, under the screen's name, its id the phone's followed by `/cast` |
+| A play request without a session's pass | served as before, with the account's stream pass or bearer |
+
+A player plays without a session when the opening gets no answer or the server
+keeps none. A download and an app of a release play without one too. Such a
+stream is in no list and counts against no limit.
+
+chino-api proxies every playlist and segment to chino-stream. It saves a
+person's position in a title, which the players send about every 10 seconds
+while they play. It logs the playback events the players send, and counts
+startup times and stalls from them; it writes none to its database. The phone
+app and Android TV name their device's model in those events and in a bug
+report; the Samsung TV sends no events. chino-api lists the sessions that are
+alive to an admin and ends one, but no page and no command of the platform
+calls it.
 
 ## The person's page
 
@@ -785,7 +801,7 @@ for someone who forgot their password:
 ### A play session
 
 chino-api keeps a play session for every stream: who plays what, on which
-device, at which quality, since when. It keeps none today. A session is one
+device, at which quality, since when. A session is one
 player on one device, from the moment it opens until it closes. The player
 opens the session before it asks for a stream, sends a beat while it is open,
 and closes the session when it leaves.
@@ -1090,7 +1106,8 @@ a title plays.
   only for a session's pass: the pass an app gets without a session is marked
   `;play=session` (section What chino-api does with them). So an app that
   opens no session cannot go around the limit: it plays nothing for that
-  person.
+  person. That mark is not built: today a play request without a session is
+  served.
 
 ## From a terminal
 
@@ -1175,10 +1192,10 @@ chino's chapters that belong to this page are 3.C16 and 3.C17
 | P.C4 | chino-api reads the rights and says them | Server | chino-api reads `max_rating` from a bearer and nothing else of a person's; `GET /api/v1/me` answers the account's id alone; the stream pass carries the id and the cap | chino-api, the section What chino-api does with them: the five claims read from every bearer, a claim gone wrong counted as the strictest value; `GET /api/v1/me` with `name`, `rights` and `lock`; the stream pass with a mark for the libraries, the height and the cap, the cap's last; the mark of a play session comes with P.C8 | built |
 | P.C5 | A person sees their libraries only | Server | the catalog keeps one set of titles, and nothing holds a person to a part of it | once the catalog keeps libraries ([the library](../catalog/library.md), L.C1): katalog-api, katalog-manager and chino-api hold a person to the list in their token, as the section What chino-api does with them sets out: the claim `libraries`, the parameter `libraries` on every catalog request and on `GET /api/v1/visible`, the stream pass's list, a title of another library answered as one that is not there, in every list, count and route that is held to the rating cap today | built |
 | P.C6 | The highest quality | Server | chino-stream leaves out what a client's `caps` say it cannot decode; nothing limits a person | chino-api and chino-stream, the section What chino-api does with them: `max_height` put on every play request chino-api proxies for a person with the right, a client's own taken out; chino-stream serves no rendition that is taller, in the master, in `/info` and by its own address | approved |
-| P.C7 | Play sessions | Server | no server keeps a session for a stream: chino-api proxies the play routes, saves positions and logs playback events | chino-api, the section A play session: the three routes, the kinds play, zap and download, the checks at the opening, the session's pass, alive for 90 seconds after a beat, one a device, what is kept and for how long; a download refused for a person whose downloads are switched off, whose pass is marked `;play=session`; any other play request without a session is served as today | approved |
-| P.C8 | Streams at once | Server | nothing counts a person's streams | chino-api, the section Streams at once: the opening of a session refused with 409 `too_many_streams` and the list of the person's streams once `max_streams` is reached; a person's own session ended from another device; the pass of a person with the right marked `;play=session`, so that the play routes serve them only for a session's pass | approved |
-| P.C9 | The players open a play session | Web, Phone app, Android TV, Samsung TV | a player asks for a stream with the account's stream pass; no app keeps an installation id or names its device to the server, and the Samsung TV sends no playback events | every player, zap and the phone's downloads open a session before they ask for a stream, with the app's installation id and the device's name and kind, play with the session's pass, send a beat every 30 seconds, which names the title again when it changes, and close the session as they leave (section A play session); a cast is a session of the person who cast it, for the screen it plays on; what they say when the opening is refused or the session ends is 17.C16 | approved |
-| P.C10 | The streams playing now, and stopping one | Server | no route lists who is watching, and nothing ends another person's stream | chino-api: `GET` and `DELETE /api/v1/admin/play/sessions`, for an admin, each session with its person, title, device, quality and start; portal-api: `GET /api/portal/streams` and `DELETE /api/portal/streams/{id}`, which pass them on with the admin's bearer (section The page watching now) | approved |
+| P.C7 | Play sessions | Server | no server keeps a session for a stream: chino-api proxies the play routes, saves positions and logs playback events | chino-api, the section A play session: the three routes, the kinds play, zap and download, the checks at the opening, the session's pass, alive for 90 seconds after a beat, one a device, what is kept and for how long; a download refused for a person whose downloads are switched off, whose pass is marked `;play=session`; any other play request without a session is served as today. Missing on 29 December 2026: the mark `;play=session` on the pass of a person whose downloads are switched off, so a download without a session goes through | approved |
+| P.C8 | Streams at once | Server | nothing counts a person's streams | chino-api, the section Streams at once: the opening of a session refused with 409 `too_many_streams` and the list of the person's streams once `max_streams` is reached; a person's own session ended from another device; the pass of a person with the right marked `;play=session`, so that the play routes serve them only for a session's pass. Missing on 29 December 2026: the mark `;play=session` and the answer 403 `session_needed`, so a play request without a session is served, neither counted nor refused | approved |
+| P.C9 | The players open a play session | Web, Phone app, Android TV, Samsung TV | a player asks for a stream with the account's stream pass; no app keeps an installation id or names its device to the server, and the Samsung TV sends no playback events | every player, zap and the phone's downloads open a session before they ask for a stream, with the app's installation id and the device's name and kind, play with the session's pass, send a beat every 30 seconds, which names the title again when it changes, and close the session as they leave (section A play session); a cast is a session of the person who cast it, for the screen it plays on; what they say when the opening is refused or the session ends is 17.C16. Missing on 29 December 2026: the phone's downloads open no session and ask for their streams with the account's stream pass | approved |
+| P.C10 | The streams playing now, and stopping one | Server | no route lists who is watching, and nothing ends another person's stream | chino-api: `GET` and `DELETE /api/v1/admin/play/sessions`, for an admin, each session with its person, title, device, quality and start; portal-api: `GET /api/portal/streams` and `DELETE /api/portal/streams/{id}`, which pass them on with the admin's bearer (section The page watching now). Missing on 29 December 2026: portal-api's two routes; chino-api's two are built | approved |
 | P.C11 | The page watching now | Portal | none | the section The page watching now: a table of person, title, device, quality and since, asked again every 10 seconds; stop, after a question; the banner while a stream needs no session; its states and words | approved |
 | P.C12 | A stream needs a session | Server | chino-api serves every play route for an account's own stream pass or bearer | Recommended: from the release in which the fourth app is built to P.C9, chino-api serves every play route only for the pass of a session that is alive, so every stream is listed and can be stopped; `required` in the list of P.C10 says so. The other choice is to keep serving an account's own pass for good, which leaves the page incomplete for an app that is not updated | approved |
 | P.C13 | The account lock on the server | Server | no code: nothing is kept or checked when an account is chosen | chino-api, the section What chino-api keeps and checks: the code as a salted hash by account; `PUT /api/v1/me/lock`, `POST /api/v1/me/lock/check`, `GET` and `DELETE /api/v1/admin/accounts/{sub}/lock`; 5 wrong tries, then 15 minutes, by account and device; a sign-in at most 5 minutes old in place of the current code; deleted with the account | built |

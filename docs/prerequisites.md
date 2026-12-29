@@ -173,8 +173,8 @@ the ffmpeg-nvenc ↔ driver version coupling applies to you.
     gives them ([what a person may do](../spec/portal/people.md#on-the-account-and-in-the-token)),
     for the people you limit; a claim a token does not carry limits nothing. Of the five,
     `libraries`, `max_rating` and `max_height` limit a person today; `downloads` and
-    `max_streams` are checked only where a play session opens, which no app does yet, and a
-    stream is served without one:
+    `max_streams` are checked only where a play session opens, and a stream is served without
+    one. No app in a release opens one, and the phone's downloads open none:
     - `libraries`, a list of strings: the ids of the libraries the person sees, at least one;
     - `max_rating`, a whole number: an age from 0 to 21, the person's rating cap;
     - `downloads`, the boolean `false`: downloads are switched off for the person;

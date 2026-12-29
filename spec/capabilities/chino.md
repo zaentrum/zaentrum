@@ -436,7 +436,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 - Control the player with the keyboard or the remote's keys: Samsung: fast forward and rewind 30 s, no subtitles or audio key, down with the controls hidden does nothing
 - Choose the audio track a title plays in: no app marks the original or a described track; the phone greys one it can't play
 - Hear a title in surround where the device and the room play it: a 5.1 track only where an instance turns it on; which apps play it is not checked
-- Keep a session for every stream: who plays what, on which device: chino-api keeps them and holds a limit at each opening; no app opens one yet
+- Keep a session for every stream: who plays what, on which device: chino-api keeps them; the apps open one for a title and for zap, in no release yet; the phone's downloads open none
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -613,7 +613,7 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 | Delete one's account and what the server keeps of it | person | built | built | built | built | — | — | [16.5.6](../chino/settings.md#1656-delete-account) |
 | Use the apps and the consoles in one's own language | person | no | no | no | no | no | no | — |
 | See the devices one is signed in on, and sign one out from afar | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
-| See what one's account is limited to: the quality and the streams | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
+| See what one's account is limited to: the quality and the streams | person | partial | partial | partial | partial | — | — | [portal people](../portal/people.md) |
 
 - Set how episodes follow one another: auto-skip, auto-play next, the countdown: the phone app's player doesn't skip intros by itself: it reads auto-play next and the countdown
 - Set every setting back to its first value at once: left out on purpose: a setting is set back by hand, in every app
@@ -623,6 +623,7 @@ A person's settings, reporting a problem, and the account itself. Specified in [
 - Delete one's account and what the server keeps of it: offered on every server, also one that deletes none; the web asks to type DELETE; the TVs show a screen of their own
 - Use the apps and the consoles in one's own language: every app and console is in English alone
 - See the devices one is signed in on, and sign one out from afar: no app or console offers or links to it; bundled identity's account page under /auth/realms lists and signs out sessions; else on the device
+- See what one's account is limited to: the quality and the streams: the number of streams, where a stream is refused for it, in no release yet; not the quality
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

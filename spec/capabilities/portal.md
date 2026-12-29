@@ -141,12 +141,12 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | Keep titles rated above an age from a person, on every app | admin | built | built | built | built | built | built | [From a terminal](../portal/people.md#from-a-terminal) |
 | Delete a person's account, with their data in the apps | admin | — | — | — | — | built | built | [portal settings](../portal/settings.md), [From a terminal](../portal/people.md#from-a-terminal) |
 | Say what each person may do: which libraries, downloads and the highest quality | admin | — | — | — | — | partial | partial | [portal people](../portal/people.md) |
-| Limit how many streams a person plays at once | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
+| Limit how many streams a person plays at once | admin | — | — | — | — | no | partial | [portal people](../portal/people.md) |
 | See who is watching what right now, and stop a stream | admin | — | — | — | — | no | no | [portal people](../portal/people.md) |
 | See what was watched over time: by title, by person, by device | admin | — | — | — | — | no | no | — |
 | Send a person a mail: an invite, a reset link, a notice | system | — | — | — | — | partial | — | [First run](../../docs/self-hosting.md#first-run), [portal operations](../portal/operations.md) |
 | Bring people, their watch history and their lists from another media server | admin | — | — | — | — | no | no | — |
-| End one of one's own streams on another device, to play here | person | no | no | no | no | — | — | [portal people](../portal/people.md) |
+| End one of one's own streams on another device, to play here | person | built | built | built | built | — | — | [portal people](../portal/people.md) |
 | Clear a person's account code, so that they can set a new one | admin | — | — | — | — | built | no | [portal people](../portal/people.md) |
 | Remove a person's second factor when they lost it | admin | — | — | — | — | built | no | [portal people](../portal/people.md) |
 | Give a person an e-mail address, for their invite and a forgotten password | admin | — | — | — | — | built | built | [portal operations](../portal/operations.md), [From a terminal](../portal/people.md#from-a-terminal) |
@@ -158,10 +158,12 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Change a person's name or role, or switch their account off and on: the last enabled admin stays one; nobody changes their own role or switches themselves off; an identity provider admin is changed there
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
 - Delete a person's account, with their data in the apps: their app data first, then the account, its invites and notifications; without the deletion token the app data stays
-- Say what each person may do: which libraries, downloads and the highest quality: zae portal people set saves them; libraries are held to, the highest quality not yet
-- Limit how many streams a person plays at once: the person's page and zae save the number; chino holds a player that opens a session to it, and none does yet
+- Say what each person may do: which libraries, downloads and the highest quality: zae portal people set saves them; libraries are held to, the highest quality and switched-off downloads not yet
+- Limit how many streams a person plays at once: zae saves it, the page has no field; counted only for a stream with a session, which no app in a release opens
+- See who is watching what right now, and stop a stream: chino-api lists and stops them; portal-api has no route for it, the console no page
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
 - Send a person a mail: an invite, a reset link, a notice: the identity provider mails the reset link, portal-api the invite (from the page in no release yet); no notice goes by mail
+- End one of one's own streams on another device, to play here: in the dialog at the limit of streams, in no release yet
 - Give a person an e-mail address, for their invite and a forgotten password: one address for one account, on add person and the account tab (in no release yet) or zae portal people
 
 | Key | Changes | Next | Served by | Settings |
@@ -174,12 +176,12 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 | `cap-person-rating` | P.C3, P.C4, P.C16, 3.C16, 3.C17, P.C17 | — | `zaentrum-portal POST /api/portal/people`, `zaentrum-portal PATCH /api/portal/people/{id}` | `rating-cap-range`, `unrated-for-capped` |
 | `delete-person` | P.C17 | — | `zaentrum-portal DELETE /api/portal/people/{id}`, `chino-api DELETE /api/v1/admin/accounts/{sub}/data`, `chino-api DELETE /api/v1/admin/accounts/{sub}/deleted` and 2 more | `admin-subjects` |
 | `set-person-rights` | P.C1, P.C2, P.C3, P.C4, P.C5, P.C6, P.C7, 17.C16, P.C17 | build | — | — |
-| `limit-streams` | P.C7, P.C8, P.C9, P.C12, 17.C16, P.C17 | build | — | — |
+| `limit-streams` | P.C3, P.C7, P.C8, P.C9, P.C12, 17.C16, P.C17 | build | — | — |
 | `see-who-is-watching` | P.C7, P.C9, P.C10, P.C11, P.C12, P.C18 | build | `chino-api GET /api/v1/admin/play/sessions`, `chino-api DELETE /api/v1/admin/play/sessions/{sessionId}` | — |
 | `see-watch-statistics` | — | later | — | — |
 | `mail-person` | R.C1, R.C2, R.C3, R.C4, R.C5, R.C22 | build | — | — |
 | `import-people-and-history` | — | an addon's | — | — |
-| `stop-own-stream` | P.C8, P.C9, 17.C16 | build | — | — |
+| `stop-own-stream` | P.C8, P.C9, 17.C16 | — | `chino-api DELETE /api/v1/play/sessions/{sessionId}` | — |
 | `clear-account-code` | P.C14, P.C18 | build | `chino-api GET /api/v1/admin/accounts/{sub}/lock`, `chino-api DELETE /api/v1/admin/accounts/{sub}/lock`, `zaentrum-portal DELETE /api/portal/people/{id}/lock` | — |
 | `remove-second-factor` | P.C14, P.C18 | build | `zaentrum-portal DELETE /api/portal/people/{id}/second-factor` | — |
 | `set-person-address` | R.C4, P.C17 | — | `zaentrum-portal PATCH /api/portal/people/{id}`, `zaentrum-portal POST /api/portal/people` | — |
