@@ -65,6 +65,9 @@ decision record the chapter names, if any. Then:
   and `<!-- end: … -->` is written by `scripts/capabilities.py`.
 - Push to a main branch. A change is a branch and a pull request named by its
   number; it is merged when its checks pass and it has been reviewed.
+- Plan or name a version above 0.8.x: no tag, branch, milestone, issue or text.
+  The step to 0.9 is the project owner's decision
+  ([docs/releases.md](docs/releases.md#cutting-a-release)).
 - Change a running installation.
 
 ## This repository

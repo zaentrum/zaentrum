@@ -147,7 +147,9 @@ changes nothing at all.
 
 **1. Pick the version.** It must be newer than every tag in every repository —
 the same tag goes everywhere. `check` names the smallest version that is, when
-the one asked for is taken somewhere.
+the one asked for is taken somewhere. For now every release is a `v0.8.x`,
+however much it brings: the step to `v0.9.0` is the project owner's decision,
+never part of cutting a release.
 
 **2. Check.** Every repository on `main`, clean, in step with `origin/main`,
 its CI green at that commit, and its release workflows on `main`:
