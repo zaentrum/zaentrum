@@ -3563,7 +3563,8 @@ Figure 8: the same flow, the view code, with a problem in line 88.
 Figure 9: a new flow, with nothing in it.
 
 1. **start**: the kinds of start.
-2. **publish** is off until there is a start and a step.
+2. **publish** is off until there is a start and a step. With neither, the flow
+   is new and not wrong: its state is `saved`, and no problem is named.
 
 **A fault and a problem.** A fault is code that can't be read. A problem is a
 flow that can be read and can't run: a needed field or a required input without a
@@ -3593,15 +3594,22 @@ From 1,200 pixels on **code** may stand beside the drawing (**both**), as in fig
 line, and as **fault** where the draft's state stands, which opens that line.
 
 - **The draft saves itself** a second after each change, with the revision it
-  began from. A code with a fault is saved as it was typed.
+  began from. A code with a fault is saved as it was typed. A save without an
+  answer is sent again, and until an answer says what is saved the state is
+  `not saved`.
 - **Two admins.** Another's save shows within 5 seconds where nothing of one's
   own is unsaved. Otherwise the save is refused, and a banner says **changed
   by**, with the name and the time, and offers **compare**, **take theirs** and
-  **keep mine**, which saves over theirs. Nothing is merged.
+  **keep mine**, which saves over theirs. Nothing is merged, and nothing is
+  saved over theirs before one of them was pressed, also when the page was
+  loaded anew. Where the draft was dropped or published meanwhile, the banner
+  reads **draft: changed**.
 - **undo** and **redo** go back and forth over every change since the page was
   opened, whichever view made it.
-- **Leaving** asks nothing, as the draft is saved. **drop draft**, in the menu,
-  asks first, and goes back to the version that runs.
+- **Leaving** asks nothing, as the draft is saved. What is not saved yet goes on
+  being sent from every page of the portal, and the browser asks before the tab
+  is closed; opened again, the editor has it, with its undo. **drop draft**, in
+  the menu, asks first, and goes back to the version that runs.
 
 **From the keyboard.** Tab goes through the header, the palette, the drawing and
 the form. In the drawing Tab goes from step to step in the order of the flow,
@@ -3609,10 +3617,15 @@ the arrows move the selected one, Enter opens its form, Delete takes it out, and
 **A** adds a step after it: the palette's search takes the name, Enter adds it.
 Its exits are set in the form. Ctrl or ⌘ with Z undoes. The list has the same
 keys and is what a screen reader reads best: each step with its number, its
-kind, its title and where each exit leads.
+kind, its title and where each exit and each case leads, by number and title, or
+`—` where it leads nowhere. A step that several branches lead to is numbered
+after the last of them.
 
 **On a phone**, and on every screen narrower than 768 pixels, the editor doesn't
-open: **flow** shows the list, to read.
+open: **flow** shows the list, to read. Where the window of an open editor gets
+narrower, by its size or by zoom, the list is that of the same draft, saved or
+not, with its state and its banners; wide again, the editor is back with its
+undo.
 
 ### Publishing
 
@@ -4175,20 +4188,21 @@ ends after 30 seconds as one that failed.
 | **try**, an action the past run didn't call | `no answer`, with the command's name |
 | The editor, loading | grey blocks in the shape of the palette and the drawing |
 | The editor, couldn't load | the empty state of its error kind, couldn't load the automation, with **try again** |
-| The editor, a new flow | the kinds of start, on the drawing; **test** and **publish** off |
+| The editor, a new flow | the kinds of start, on the drawing; no problem named; **test** and **publish** off |
 | The editor, a step without a place | placed by the editor, right of the step that leads to it |
-| The editor, a change not saved yet | `not saved`; past 10 seconds an error banner, `draft: not saved`, with **try again**; what was changed stays |
+| The editor, a change not saved yet | `not saved`; 10 seconds after the last answer an error banner, `draft: not saved`, with **try again**; what was changed stays |
 | The editor, problems | `problems` with the number; a mark on each step, in the list and at each line; **publish** off, **test** on |
 | The editor, a hint | a mark in the colour of a hint; **publish** on |
 | The editor, an input the command no longer declares | the problem `input: unknown` at its line, its value kept |
 | The editor, a command with pages that hasn't run | **page** `—` |
 | The editor, a fault in the code | `fault`, the line with what is wrong; the drawing and the list grey, taking no change; **test** and **publish** off |
 | The editor, another admin saved | the banner **changed by**, with **compare**, **take theirs** and **keep mine** |
+| The editor, the draft dropped or published meanwhile | the banner **draft: changed**, with the same three |
 | The editor, a command that is gone | the step with the problem `not offered`, its settings kept |
 | The editor, a kind the platform doesn't run yet | not on the palette; in the code the problem `not available yet` |
 | The editor, before R.C51 | no **test** |
 | The editor, the palette couldn't be read whole | the services that answered; the others by name with `no answer` and **try again** |
-| The editor, below 768 pixels | the list, to read |
+| The editor, below 768 pixels | the list of the draft as it stands, to read, with its state and its banners |
 | Nothing differs from the version that runs | **publish** off |
 | A test | the drawing of a run, marked `test`; a call that wasn't made, and an automation that wasn't started, `not called`, with what it would have been given |
 | A run on the drawing, going on | the step it is at marked `running` or `waiting`; read again every 5 seconds |
@@ -4529,7 +4543,7 @@ are written as they come there.
 | `automations.new.*` | `title`: new automation · `name`: title · `key`: name · `file`: file · `taken`: name: taken |
 | `automations.publish.*` | `title`: publish {title} · `publish`: publish · `note`: note · `version`: version · `same`: changes: none |
 | `automations.edit.view.*` | `drawing`: drawing · `list`: list · `code`: code · `both`: both |
-| `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved |
+| `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved · `changed`: draft: changed |
 | `automations.edit.fault` | fault |
 | `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed · `too-large`: flow: too large |
 | `automations.edit.problem.*` | `missing`: value: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause |
