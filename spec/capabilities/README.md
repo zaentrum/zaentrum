@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 622 | 584 | 38 | 27 | 412 | 179 | 0 |
+| 623 | 585 | 38 | 28 | 412 | 179 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
