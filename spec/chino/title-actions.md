@@ -190,8 +190,8 @@ facts are the web's, with the rating in the TV's language, “7,4” on a German
 TV, the kind “movie” or “series”, and no age rating. The description stops
 after four lines.
 
-“starring” is a row of cards with the initials, never a photo, one for every
-actor. The crew's labels are lowercase, “director”, “writers”; “subtitles”
+“starring” is a row of cards with the photo, or the initials where the catalog
+has no photo, one for every actor. The crew's labels are lowercase, “director”, “writers”; “subtitles”
 lists the languages alphabetically and cuts them after three lines, “+12 more”;
 there is no Analyzed. The seasons come in the server's order, so season 0
 first, as “Season 0”, and the first listed is the one that opens; one episode
@@ -217,7 +217,7 @@ white, and the focus ring is the accent's blue rather than the focus colour.
 The focus starts on play.
 
 The description is whole, or “No description available.”; “Starring” is a row
-of cards with the initials, the crew stand in three columns, the subtitles
+of cards with the photo, or the initials where the catalog has no photo, the crew stand in three columns, the subtitles
 keep the tracks' order and aren't cut, and “Analyzed” follows them. More like
 this shows no status marks: no Watchlist bookmark, no watched check and no
 progress, only the poster, the name, the year and the rating. The seasons come in order with season 0 last, as
@@ -257,7 +257,7 @@ doesn't have.
 | The row's controls | 48 px high, 8 px apart, square, wrapping between controls | 48 dp, 8 dp apart | 33 dp high, about 22 dp apart; the ring in the focus colour | about 36 dp high, the toggles 33 dp; a focused plain button white, the ring in the accent's blue |
 | download | — | Android: last in a movie's row, “download · 1.4 GB”; a season's “download 2 more episodes · 724 MB”; “3 of 8 downloaded” under a show's row. iOS: none | — | — |
 | The description | whole; without one, “No description available.” | whole; nothing without one | four lines at most; nothing without one | whole; without one, “No description available.” |
-| Starring | a label, two names to a line, each over the part; “Full cast (12)” and “Show less” for more than 8 | the same; three to a line where the text column is 600 dp wide | “starring”, a row of cards with the initials, never a photo; every actor | “Starring”, a row of cards with the initials; every actor |
+| Starring | a label, two names to a line, each over the part; “Full cast (12)” and “Show less” for more than 8 | the same; three to a line where the text column is 600 dp wide | “starring”, a row of cards with the photo or the initials; every actor | “Starring”, a row of cards with the photo or the initials; every actor |
 | The crew | “Director”, “Writers”, “Music”, two to a line | the same | lowercase: “director”, “writers” | capitalised, in three columns |
 | Subtitles | “Subtitles”: the languages in the tracks' order | the tracks' order, with their kind; cut after two lines | “subtitles”: alphabetical; “+12 more” after three lines | the tracks' order, whole |
 | Analyzed | “Intro · Credits · Recap”, the parts found | the same | not found | the same |
@@ -816,7 +816,7 @@ has today. The frame itself, the top bar, the tabs and the rail, belongs to
 | 6.C10 | The list picker: the design system's multi select, and its way to a new list | Web, Phone app, Android TV | add to list in two parts that touch, the bookmark and ⌄, which opens a list of checks. Web: under the control; “new list…” opens a name field inside it. Phone app: from the bottom; “New list…”, a field and a check. Android TV: over the page; “New list…” is the first row, then a field | the bookmark, the design system's icon button, and beside it **lists**, its multi select: “lists none”, “lists Watchlist”, “lists 2 chosen”; its panel of boxes under it on a computer and a phone, with **clear lists**, and the app's own picker over the page on a TV; **create list**, a quiet button under the lists, opens the dialog of [chapter 8](./watchlist.md), and the title goes into the new list at once (section 6.5.2, figure 6.16) | approved |
 | 6.C11 | The description | Web, Samsung TV | without one, “No description available.”; Samsung TV: never cut | without one, nothing in its place; on a TV four lines at most, ending in “…” (sections 6.3.1, 6.3.5) | approved |
 | 6.C12 | starring, the crew and the subtitles | Web, Phone app, Android TV, Samsung TV | Web, Phone app: “Starring” a label, “Full cast (12)”, “Show less”; the subtitles in the tracks' order, and in the Phone app with their kind, “English · for deaf and hard of hearing”, cut after two lines. Android TV: the crew's and the subtitles' labels lowercase, “director”, “subtitles”. Samsung TV: the subtitles in the tracks' order, whole | section 6.8.2: **starring** a heading, **full cast (12)** and **show less**; the crew's labels as field labels, “Director”, “Subtitles”; the languages each once, alphabetical, without their kind; on a TV three lines and “+12 more” | approved |
-| 6.C13 | TV: the starring cards with photos | Android TV, Samsung TV | the cards show the initials, never a photo | the photo, or the initials where the catalog has none (figure 6.10, part 3) | approved |
+| 6.C13 | TV: the starring cards with photos | Android TV, Samsung TV | the cards show the initials, never a photo | the photo, or the initials where the catalog has none (figure 6.10, part 3) | built |
 | 6.C14 | No Analyzed fact | Web, Phone app, Samsung TV | “Analyzed”: “Intro · Credits · Recap”, the parts the server found | Recommended: left out; the page says what the title is, and the player shows those parts on its seek bar ([chapter 11](./playback.md)) | approved |
 | 6.C15 | The headings and the season's words | Web, Phone app, Android TV, Samsung TV | Web: “Episodes”, “Season 1”, “1 episodes”, “More like this”. Phone app: “Episodes”, “Season 1”, “More like this”. Android TV: “Season 1”, “Season 0”, “1 episodes”. Samsung TV: “Episodes”, “Season 1”, “Specials”, “1 episodes”, “More like this” | **episodes**, **season 1**, **specials**, **more like this**, lowercase in the monospace face; “6 episodes”, “1 episode” (section 6.11) | approved |
 | 6.C16 | The seasons: specials last, the first numbered season open | Web, Phone app, Android TV | Web: season 0 hidden while the show has numbered seasons. Phone app: the server's order, season 0 first, every season closed. Android TV: season 0 first, and the first listed open | Recommended: section 6.7.1, the numbered seasons first, season 0 last and closed as **specials**, so nothing in the library is out of reach; the first numbered season open; the repeats season 0 holds fixed in the catalog | approved |

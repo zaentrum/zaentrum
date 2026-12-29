@@ -257,15 +257,15 @@ Cast and crew: a person's page and what they were in. Specified in [chapter 7](.
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
 |---|---|---|---|---|---|---|
 | See who someone is and what of theirs the library holds | person | built | built | built | built | [chapter 7](../chino/person.md) |
-| See who is in a title and who made it, and open their pages | person | built | built | partial | partial | [6.8.2](../chino/title-actions.md#682-the-people) |
+| See who is in a title and who made it, and open their pages | person | built | built | built | built | [6.8.2](../chino/title-actions.md#682-the-people) |
 
 - See who someone is and what of theirs the library holds: photo or initials, known for, born, the biography in full, and their titles with their roles
-- See who is in a title and who made it, and open their pages: on a title's page; the TVs show every actor as a card of initials, never a photo
+- See who is in a title and who made it, and open their pages: on a title's page; the TVs show every actor as a card, with the photo or the initials
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `see-person` | 7.C1, 7.C2, 7.C3, 7.C4, 7.C5, 7.C6, 7.C7, 7.C8, 7.C9, 7.C10, 7.C11 | — | `chino-api GET /api/v1/people/{id}`, `chino-api GET /api/v1/people/{id}/profile`, `katalog-api GET /people/{id}` | `person-titles-limit` |
-| `see-cast-and-crew` | 6.C12, 6.C13 | build | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/people/{id}/profile`, `katalog-api GET /items/{id}` | `cast-preview`, `credits-cap` |
+| `see-cast-and-crew` | 6.C12, 6.C13 | — | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/people/{id}/profile`, `katalog-api GET /items/{id}` | `cast-preview`, `credits-cap` |
 
 ## Watchlist and lists
 
