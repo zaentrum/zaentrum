@@ -71,6 +71,7 @@ flowchart LR
   p_open_product["What an open product owes"]
   p_descriptor_v2["The capability descriptor's version 2"]
   p_missing_episodes["Missing episodes"]
+  p_segments_by_hand["Intro and credits set by hand"]
   p_several_storages["New titles on another storage"]
   p_files_by_name["Files named by storage and path"]
   p_full_paths_end["Full paths between services end"]
@@ -171,6 +172,8 @@ flowchart LR
   p_groundwork --> p_descriptor_v2
   p_catalog_console --> p_missing_episodes
   p_descriptor_v2 --> p_missing_episodes
+  p_catalog_console --> p_segments_by_hand
+  p_descriptor_v2 --> p_segments_by_hand
   p_library --> p_several_storages
   p_descriptor_v2 --> p_several_storages
   p_several_storages --> p_files_by_name
@@ -257,33 +260,34 @@ flowchart LR
 | 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 0 | 3 | 0 |
-| 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
-| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
-| 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
-| 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
-| 43 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
-| 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 3 | 0 | 0 |
-| 45 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
-| 46 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
-| 47 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
-| 48 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
-| 49 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 50 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
-| 51 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 52 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
-| 53 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 54 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 55 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 56 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 57 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 7 | 0 | 0 |
-| 58 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
-| 59 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
-| 60 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 61 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
-| 62 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
-| 63 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
-| 64 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
-| 65 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
+| 39 | [Intro and credits set by hand](#intro-and-credits-set-by-hand) | The catalog console, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 40 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
+| 41 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
+| 42 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
+| 43 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
+| 44 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
+| 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 3 | 0 | 0 |
+| 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 48 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
+| 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
+| 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
+| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
+| 52 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 53 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
+| 54 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 55 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 56 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 57 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 7 | 0 | 0 |
+| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 5 | 0 | 0 |
+| 60 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
+| 61 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
+| 62 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
+| 63 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 64 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 65 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 66 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1045,6 +1049,17 @@ The catalog keeps each matched series' list of episodes and says which the libra
 | [K.C40](../catalog/console.md#changes) | The episodes a series lacks | Server | built |
 | [K.C41](../catalog/console.md#changes) | Missing episodes in the catalog | Catalog console | built |
 | [K.C42](../catalog/console.md#changes) | Missing episodes from the CLI | CLI, Server | built |
+
+## Intro and credits set by hand
+
+An admin sets a title's intro, recap, credits and preview in the console, beside the picture, or from a terminal; what the analyzer finds later doesn't undo it. After: [The catalog console](#the-catalog-console), [The capability descriptor's version 2](#the-capability-descriptors-version-2).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [K.C44](../catalog/console.md#changes) | A title's segments, set by hand | Server | proposed |
+| [K.C45](../catalog/console.md#changes) | A package, played in the console | Server | proposed |
+| [K.C46](../catalog/console.md#changes) | segments: set by hand | Catalog console | proposed |
+| [K.C47](../catalog/console.md#changes) | A title's segments from the CLI | CLI, Server | proposed |
 
 ## New titles on another storage
 

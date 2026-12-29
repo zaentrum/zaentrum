@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  The tab segments of an episode: the target figures of spec/catalog/console.md
+  (change K.C46). Each <figure class="shot" id="…"> becomes
+  spec/catalog/img/<id>.png:
+    node scripts/render-mockups.mjs catalog [id …]
+  The design system is the package's own styles (ds/), the console's own rules
+  are console.css, console.js draws the shell, and segments.js the tab. The
+  title, the times and the stills are made up.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>catalog · segments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds/nalet-0.11.8.css">
+<link rel="stylesheet" href="console.css">
+<link rel="stylesheet" href="frame.css">
+<script src="icons.js"></script>
+<script src="console.js"></script>
+<script src="segments.js"></script>
+</head>
+<body>
+
+<!-- the intro being set, on a computer -->
+<figure class="shot" id="segments-computer"><div class="computer tall"></div></figure>
+
+<!-- the same on a phone -->
+<figure class="shot" id="segments-phone"><div class="phone tall"></div></figure>
+
+<script>
+const EPISODE = {
+  length: 2952,
+  playhead: 62.4,
+  chosen: 'intro',
+  scene: ['name', 0],
+  rows: [
+    { kind: 'intro', start: 62.4, end: 108, from: 'by hand', found: [58, 103.7, 'fingerprints'] },
+    { kind: 'recap', none: true, from: 'by hand', found: [0, 41.3, 'subtitle gaps'] },
+    { kind: 'credits', start: 2821.5, end: 2952, from: 'black frames', confidence: '0.80' },
+    { kind: 'preview' },
+  ],
+  // the still of every ten seconds
+  scenes: {
+    3: ['room', 2], 4: ['room', 0], 5: ['pier', 1], 6: ['name', 0], 7: ['sea', 1], 8: ['boat', 2], 9: ['pier', 0], 10: ['sea', 3],
+    11: ['room', 1], 12: ['room', 3], 13: ['pier', 3], 14: ['boat', 0], 15: ['sea', 2],
+  },
+};
+document.fonts.ready.then(() => {
+  drawSegments(document.querySelector('#segments-computer > div'), { ...EPISODE, from: 40 });
+  drawSegments(document.querySelector('#segments-phone > div'), { ...EPISODE, from: 50 });
+});
+</script>
+</body>
+</html>

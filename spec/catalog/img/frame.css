@@ -30,3 +30,78 @@ figure { margin: 0; }
 .kat__episode.kat__episode--absent:hover { background: none; }
 .kat__episode--absent .kat__episode-title { color: var(--fg-dim); }
 .kat__episode--absent .kat__episode-picture { background: none; border: 1px dashed var(--border-2); }
+
+/* ── new: the tab segments, set by hand ─────────────────────────────── */
+.phone .kat__obj-head--episode { flex-direction: column; }
+.phone .kat__obj-still { width: 100%; }
+.phone .kat__neighbours { flex-basis: 100%; }
+.kat__segments { --intro: var(--cloud-blue); --recap: var(--signal-green); --credits: var(--signal-amber); --preview: var(--cloud-cyan); }
+.kat__still { display: block; width: 100%; height: 100%; }
+
+/* the picture, and beside it where it stands and what is set with it */
+.kat__play { display: flex; gap: var(--s-5); align-items: stretch; }
+.kat__screen { flex: none; width: 27rem; aspect-ratio: 16 / 9; background: #000; }
+.kat__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+.kat__panel .kat__pick { margin-top: auto; }
+.kat__pair .kat__num { font-size: 0.8125rem; }
+.kat__pair { display: flex; align-items: center; gap: var(--s-3); }
+.kat__pairname { font: 0.6875rem/1.4 var(--ff-mono); color: var(--fg-dim); }
+.kat__time { width: 6.25rem; }
+.kat__time .nc-input__control { font-variant-numeric: tabular-nums; }
+.kat__pair .kat__time { margin-right: var(--s-3); }
+.kat__transport, .kat__pick, .kat__edges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.kat__playbtn { min-width: 3.5rem; }
+.kat__swatch { display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: var(--s-2); }
+.kat__kind { display: inline-flex; align-items: center; color: var(--fg); }
+.kat__seg--intro { background-color: var(--intro); }
+.kat__seg--recap { background-color: var(--recap); }
+.kat__seg--credits { background-color: var(--credits); }
+.kat__seg--preview { background-color: var(--preview); }
+
+/* the two bars: the whole length, and under it a pixel for each tenth of a second */
+.kat__bars { display: flex; flex-direction: column; gap: var(--s-4); }
+.kat__whole, .kat__near { position: relative; }
+.kat__bar { position: relative; height: 1.25rem; background: var(--surface-2); }
+.kat__bar--near { height: 1.75rem; overflow: hidden; }
+.kat__seg { position: absolute; top: 0; bottom: 0; min-width: 3px; }
+.kat__seg b { padding: 0 var(--s-3); font: 600 0.75rem/1.75rem var(--ff-ui); color: var(--bg); }
+.kat__window { position: absolute; top: -3px; bottom: -3px; border: 1px solid var(--fg); }
+.kat__head-line { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--signal-red); }
+.kat__whole .kat__head-line { z-index: 1; }
+.kat__head-line--near { top: 0; bottom: 1.125rem; }
+.kat__strip { position: relative; height: 3.5rem; overflow: hidden; background: var(--surface); }
+.kat__cell { position: absolute; top: 0; width: 100px; height: 100%; border-right: 1px solid var(--bg); box-sizing: border-box; }
+.kat__handle { position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: var(--fg); }
+.kat__handle--end { left: auto; right: 0; }
+.kat__ticks { position: relative; height: 1.125rem; overflow: hidden; }
+.kat__ticks span { position: absolute; top: 0.25rem; padding-left: 4px; border-left: 1px solid var(--border-2); font: 0.6875rem/0.875rem var(--ff-mono); color: var(--fg-dim); white-space: nowrap; }
+
+/* the four kinds, a row each; folded on a phone */
+.kat__segtable .nc-dt__cell { vertical-align: middle; height: 2.75rem; }
+.kat__chosen { box-shadow: inset 2px 0 0 var(--cloud-blue); }
+.kat__chosen > .nc-dt__cell { background: var(--surface-selected); }
+.kat__found { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.kat__segcards { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); background: var(--surface); }
+.kat__segcards > li { display: grid; gap: var(--s-2); padding: var(--s-3); }
+.kat__segcards > li + li { border-top: 1px solid var(--border); }
+.kat__segcards > .kat__chosen { background: var(--surface-selected); }
+.kat__segcard-top { display: flex; justify-content: space-between; font-size: 0.8125rem; }
+.kat__segcard-times { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.kat__segcard-times label { display: grid; gap: var(--s-1); }
+.kat__segcard-times .kat__time { width: 100%; }
+.kat__segcard-found { align-items: center; }
+.kat__segcard-found .kat__found { flex: 1; }
+.kat__segfoot { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--border); font-size: 0.8125rem; }
+.kat__segfoot > :first-child { margin-right: auto; }
+
+.phone .kat__segfoot { flex-wrap: wrap; }
+.phone .kat__segfoot > :first-child { flex-basis: 100%; }
+.phone .kat__play { flex-direction: column; gap: var(--s-3); }
+.phone .kat__screen { width: 100%; }
+.phone .kat__transport { flex-wrap: nowrap; gap: var(--s-1); }
+.phone .kat__transport .nc-btn { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 var(--s-1); white-space: nowrap; }
+.phone .kat__pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-1); }
+.phone .kat__pick .nc-btn { min-height: 2.75rem; padding: 0 var(--s-1); }
+.phone .kat__edges { display: grid; grid-template-columns: 1fr 1fr; }
+.phone .kat__edges .nc-btn { min-height: 2.75rem; }
+.phone .kat__segments .nc-input { min-height: 2.75rem; }

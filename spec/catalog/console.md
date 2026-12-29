@@ -511,7 +511,7 @@ changed on the tab details; and the tabs are these, each named in lowercase:
 | **cast** | every type | as built |
 | **chapters** | every type | as built |
 | **tracks** | a movie, an episode | as built |
-| **segments** | every type | as built |
+| **segments** | every type | on a movie and an episode set by hand, as the section segments sets it out; on any other as built |
 | **steps** | every type | as built |
 | **diagnostics** | every type | as built |
 
@@ -897,6 +897,162 @@ extra is not listed.
 - **package all again**, a quiet button in the toolbar, packages every extra
   of the title again. The toast says how many: “2 extras queued to be packaged
   again”.
+
+### segments
+
+With K.C46. On a movie and an episode an admin sets the title's intro, recap,
+credits and preview here: plays the title, sees its parts on a bar, sets or
+moves their start and end, says that the title has none, and saves. What is set
+by hand stays, whatever the analyzer finds later. A title has at most one part
+of each kind. On every other type the tab is as built.
+
+![Figure 2: The tab segments of an episode, its intro being set, on a computer, at 1280 wide](./img/segments-computer.png)
+
+Figure 2: The tab segments of an episode, its intro being set, on a computer,
+at 1280 wide.
+
+![Figure 3: The same tab on a phone held upright, at 360 wide](./img/segments-phone.png)
+
+Figure 3: The same tab on a phone held upright, at 360 wide.
+
+Figures 2 and 3 show the target with a made-up title, made-up times and drawn
+stills.
+
+**The picture and its controls**
+
+| Part | Is |
+|---|---|
+| the picture | the title's package, played in the page. It starts paused, at the start of the intro where there is one, else at 0 |
+| **playhead** | where the picture stands, a field: a time typed in it moves the picture there |
+| **length** | how long the title's file is |
+| **previous edge**, **next edge** | to the nearest start or end of a part before or after the playhead |
+| **−1 s**, **−0.1 s**, **+0.1 s**, **+1 s** | move the playhead by so much |
+| **play**, **pause** | |
+| **intro**, **recap**, **credits**, **preview** | the kind the next two buttons set; one is chosen. Pressing its part on a bar or going into its row chooses it too |
+| **start here**, **end here** | set the start or the end of the chosen kind to the playhead, and take away its tick at none |
+
+**The two bars**
+
+- **The whole length**, for finding and jumping. It shows every part in the
+  colour of its kind, the playhead, and a frame around the stretch the bar under
+  it shows. Pressing it moves the playhead there; pressing a part moves it to
+  the part's start.
+- **The stretch**, for setting. One pixel is a tenth of a second, so a bar 1000
+  pixels wide shows 100 seconds, and an intro of 45 seconds is 450 pixels long.
+  Over it stand the title's scrub pictures, one for every ten seconds. The
+  stretch holds the playhead: it moves on when the playhead leaves it, and
+  starts ten seconds before a part when the playhead goes to that part's start.
+  The chosen part has a handle at its start and at its end, which is dragged.
+- **Parts that overlap** stand one under the other.
+
+**The keys.** Everything is reached with the Tab key. While the focus is on the
+picture or on a bar, and nowhere else, these work:
+
+| Key | Does |
+|---|---|
+| Space | play, pause |
+| ← · → | a tenth of a second back, on |
+| Shift and ← · → | a second back, on |
+| Home · End | the previous, the next edge |
+| I · O | start here, end here |
+
+A handle is a slider of its own, named “start of intro”: the arrow keys move it
+by a tenth, with Shift by a second.
+
+**The table** has a row for each of the four kinds, always, in this order:
+intro, recap, credits, preview.
+
+| Column | Shows |
+|---|---|
+| **kind** | the kind, with its colour on the bars |
+| **none** | a tick box: the title has no such part. Ticked, start and end are closed |
+| **start**, **end** | fields, in minutes, seconds and tenths, `1:02.4`, from an hour on `1:02:03.4`; empty where there is no such part |
+| **length** | end less start; “—” without a part |
+| **from** | where the part comes from, one of the words below; “—” where there is nothing |
+| **confidence** | the analyzer's, from 0 to 1, “0.91”; “—” for what is by hand and where the analyzer gave none |
+| **found** | of a kind kept by hand alone: what the analyzer found, its start, its end and where from; “—” where it found nothing. **use found**, a quiet button beside it, gives the kind back |
+
+| from | The step that found it | The catalog's source |
+|---|---|---|
+| “intro times” | Intro times | `tidb` |
+| “chapters” | Chapters, or the chapters enrichment looked up | `chapter`, `chaptersdb` |
+| “fingerprints” | Fingerprints | `chromaprint` |
+| “black frames” | Black frames | `blackframe` |
+| “silence” | Silence | `silence` |
+| “subtitle gaps” | Subtitle gaps | `subtitle` |
+| “by hand” | none: an admin set it, or said none | `manual` |
+| “other” | none of today's | any other |
+
+- **A kind is by hand** as soon as its start, its end or its tick changes. Both
+  fields emptied tick none.
+- **A time that isn't changed keeps its thousandths.** The tab shows tenths; a
+  time set here is a whole tenth.
+- **use found** puts what the analyzer found in the fields again, or empties
+  them where it found nothing. Once saved, the analyzer's word counts for that
+  kind again, now and at every later analysis.
+- **Two parts of one kind**, which older titles can have from the analyzer,
+  stand in a row each, both with the status “twice”. The first change to one of
+  them makes it the kind's one part; both stand under found from then on.
+  Left alone, both stay.
+- **A part that ends after the title does** has the status “past the end”, as
+  one can have after the title was given another file.
+
+**Saving.** The foot has **cancel**, **save changes** and, while something
+differs from what is saved, “unsaved changes”. All changes of the tab are saved
+together or not at all; the toast says “Segments saved”. **cancel** puts the
+saved ones back. Leaving the tab or the page with unsaved changes asks first:
+the dialog “unsaved changes”, with **stay** and **discard changes**; closing the
+window asks in the browser's own words. The count beside the tab's name is of
+the parts that are saved.
+
+What can't be saved is said at its field, and nothing is sent:
+
+| At the field | When |
+|---|---|
+| “not a time” | what is typed is no time |
+| “missing” | one of start and end is empty |
+| “not after the start” | the end is not after the start |
+| “past the end” | a time lies after the title's end; an end within a tenth of a second of it is the title's end |
+
+Only a kind that was changed is held to this, so that a fault the analyzer left
+in another doesn't stop a save. **Parts of different kinds may overlap**: a
+preview often runs beside the credits, and a recap ends under the intro's music.
+A viewer's app takes the part that starts first.
+
+**Changed meanwhile.** While nothing is unsaved the tab reads again as the
+catalog changes. With unsaved changes it leaves the fields alone. Where another
+admin or the analyzer changed the title's segments before **save changes** was
+pressed, nothing is saved: a warning banner, “segments changed meanwhile”, names
+each kind that changed with what is saved now, “intro” “1:01.0 – 1:47.0 · by
+hand”. The kinds the admin didn't touch show what is saved now, those they did
+keep what was typed, and **save changes** then saves over it.
+
+**Where the title can't be played here**
+
+| When | The tab has |
+|---|---|
+| the browser can't play the picture's format, or has no player for it | the scrub picture nearest the playhead in the picture's place, with the status “stills only”; play is closed, everything else works |
+| the package has no scrub pictures | the stretch without them |
+| no package | the status “no package” and the table; no picture, no bars |
+| the title's storage is away | the status “archive: not mounted”, with the storage's name, and the table |
+| another episode's file covers the episode | **file of** and that episode, “S01E01”, a link to its tab segments, and nothing else: the parts are that file's |
+
+**It is no viewing.** What is played here appears in no history, sets no resume
+point, opens no session and is counted nowhere.
+
+**On a phone** each row of the table folds to a card with its kind and none, its
+two fields, and the other facts under them. The stretch is as wide as the
+screen, so it shows about 30 seconds. It has no handles: the playhead, the four
+steps, start here and end here set an edge, each at least 44 pixels high.
+
+**Left for later**
+
+| What | Needs |
+|---|---|
+| a season's episodes side by side | a view of its own |
+| curves of the sound and of the confidence | the analyzer to keep them; older titles analyzed again |
+| edges that snap to a cut or a silence | the same |
+| a report of what was corrected | a rule for what counts as a correction |
 
 ## A series' page
 
@@ -2002,6 +2158,167 @@ within 3 seconds together, and none of a storage that is away. The subtitle
 files that came with an original are read from its record, and are `from`
 “file” too.
 
+### A title's segments
+
+With K.C44.
+
+| Operation | Takes | Answers |
+|---|---|---|
+| `Item.segmentMarks` | | of a movie or an episode: `revision`, a text that changes with anything below; `lengthMs`, the length of the title's file, null where the catalog has none; `kinds`, the four in the order of the console. Null on any other type, and on an episode another's file covers (`coveredBy`) |
+| a kind | | `kind`; `state`, `FOUND`, `BY_HAND`, `NONE` (by hand too) or `NOT_FOUND`; `parts`, what applies; `found`, of a kind by hand what the analyzer found, else empty |
+| a part | | `startMs` and `endMs`; `start` and `end`, the same as text, `1:02.4`; `source`; `confidence` |
+| `setSegments` | `itemId`; `changes`, one for a kind: `kind`, and either `start` and `end`, or `none: true`, or `giveBack: true`; `revision`, the one read | `segmentMarks` as it is then |
+
+`start` and `end` are taken as text, `1:32.4`, `1:02:03.4` or `92.4`, or as a
+whole number of milliseconds. `Item.segments` stays as it is: what applies.
+
+| `setSegments` refuses with | When |
+|---|---|
+| `SEGMENT_TIME` | a time breaks a rule of the section segments; with `kind`, `field` (`start`, `end`) and `reason` (`NOT_A_TIME`, `MISSING`, `NOT_AFTER_START`, `PAST_THE_END`) |
+| `SEGMENTS_CHANGED` | `revision` is not the present one; without a `revision` it is not asked |
+| `SOURCE_COVERED` | another episode's file covers the episode |
+| `BAD_INPUT` | a kind twice, an unknown kind, or not exactly one of the three ways |
+| `NOT_FOUND` | no such movie or episode |
+
+Without a known length no time is refused as past the end. Where one change is
+refused, none is made.
+
+```graphql
+mutation {
+  setSegments(
+    itemId: "6c1f0c52-0000-4000-8000-000000000012"
+    revision: "b41e07"
+    changes: [
+      { kind: INTRO, start: "1:02.4", end: "1:48.0" }
+      { kind: RECAP, none: true }
+    ]
+  ) {
+    revision
+    lengthMs
+    kinds {
+      kind
+      state
+      parts { startMs endMs source confidence }
+      found { start end source confidence }
+    }
+  }
+}
+```
+
+```json
+{ "data": { "setSegments": {
+  "revision": "c90d22", "lengthMs": 2952000,
+  "kinds": [
+    { "kind": "INTRO", "state": "BY_HAND",
+      "parts": [{ "startMs": 62400, "endMs": 108000, "source": "manual", "confidence": null }],
+      "found": [{ "start": "0:58.0", "end": "1:43.7", "source": "chromaprint", "confidence": 0.91 }] },
+    { "kind": "RECAP", "state": "NONE", "parts": [],
+      "found": [{ "start": "0:00.0", "end": "0:41.3", "source": "subtitle", "confidence": 0.7 }] },
+    { "kind": "CREDITS", "state": "FOUND",
+      "parts": [{ "startMs": 2821500, "endMs": 2952000, "source": "blackframe", "confidence": 0.8 }],
+      "found": [] },
+    { "kind": "PREVIEW", "state": "NOT_FOUND", "parts": [], "found": [] }
+  ] } } }
+```
+
+**Where it is kept**
+
+- **What applies** stays where it is, in the catalog's table of segments, a part
+  by hand with the source `manual`. katalog-api, chino-api and every app go on
+  reading that table alone and need no change.
+- **Beside it**, in tables of their own, the catalog keeps which kinds are by
+  hand, which of them are none, and what was found of each.
+- **What the analyzer sends** (`PUT /api/segments/items/{itemId}`, from the
+  workers' account) is written as today for the kinds that aren't by hand. Of a
+  kind by hand it takes the place of what was found, where today it is dropped;
+  a set without that kind empties it. The chapters enrichment looks up are
+  written by the same rule, where today they are added beside a part set by
+  hand.
+- **Giving back** puts what was found where it applies. It needs no analysis, so
+  it works for a title whose original is deleted.
+- **Another file for the title** takes away what was found, as today, and leaves
+  what is by hand.
+- **An admin's set through that route** stays the whole set: its kinds with a
+  `manual` part are by hand, every other is the analyzer's again. `DELETE` takes
+  everything, what is kept beside it too.
+
+**In the title's record.** `metadata.json` holds under `marks.segments` what
+applies, as today. Beside it stands `marks.byHand`, and only where a kind is by
+hand, so no other title's record changes:
+
+```json
+"marks": {
+  "chapters": [],
+  "segments": [
+    { "kind": "intro", "startMs": 62400, "endMs": 108000, "detector": "manual", "confidence": null, "label": null },
+    { "kind": "credits", "startMs": 2821500, "endMs": 2952000, "detector": "blackframe", "confidence": 0.8, "label": null }
+  ],
+  "byHand": [
+    { "kind": "intro", "none": false, "found": [{ "startMs": 58000, "endMs": 103700, "detector": "chromaprint", "confidence": 0.91, "label": null }] },
+    { "kind": "recap", "none": true, "found": [{ "startMs": 0, "endMs": 41300, "detector": "subtitle", "confidence": 0.7, "label": null }] }
+  ]
+}
+```
+
+A rebuild from the files gives the same segments, the same kinds by hand and the
+same found ones. The record stays `zaentrum.library.metadata/2`: the property is
+an addition a reader may lack, as `marks` itself was. `version.json` keeps the
+marks its version was made with, as today.
+
+| Made before this change | With such a record or database |
+|---|---|
+| the rebuild tool | gives back the parts set by hand, and passes over `byHand`: a none and what was found are lost, and the next analysis can bring the part back |
+| the check of a library's records | refuses the record for a property it doesn't know. So zaentrum/schemas has the property first, in the schema, the check and the rebuild, and katalog-manager writes it after |
+| katalog-manager, after a step back | keeps the parts set by hand. It knows no none: an analysis writes such a kind again, and a title it writes the record of loses `byHand` there. Its tables stay, and with this change back the none holds again, what was written meanwhile going to what was found |
+
+### A package, played in the console
+
+With K.C45. `Item.packagePlay` answers of a movie or an episode `state`,
+`READY`, `NO_PACKAGE` or `STORAGE_AWAY`; `storage`, the storage's name where it
+is away; and where it is ready `playlist` and `thumbnails`, the two addresses
+the tab opens.
+
+`GET /api/manage/package/{itemId}/{packageId}/{file}` answers one file of the
+title's package, to admins alone.
+
+```
+GET /api/manage/package/6c1f0c52-0000-4000-8000-000000000012/91ab6a0e-0000-4000-8000-000000000003/hls/v0/seg-00007.m4s
+Authorization: Bearer …
+Range: bytes=0-65535
+```
+
+- **katalog-manager serves it, not chino-stream.** The console talks to
+  katalog-manager alone, which has the storages mounted, knows a title's current
+  package and reads packages for the export already. chino-stream serves
+  viewers: their sign-in, their limits and their counted sessions would each
+  need an exception for an admin.
+- **The files** are those the tab segments needs, by the pattern of their names,
+  and no other: `hls/master.m3u8`; of a picture or sound rendition
+  `playlist.m3u8`, `init.mp4` and its pieces; `trickplay/thumbnails.vtt` and its
+  sprites. No record, no subtitle, no original. Each is sent as it lies there,
+  with byte ranges; nothing is converted.
+- **No answer names the library**: not a path, not a folder, not a file outside
+  that pattern, in a refusal neither.
+
+| It answers | When |
+|---|---|
+| 200, 206 | the file, or the range asked for |
+| 404 | no such title or file, a name outside the pattern, or a title the caller may not see |
+| 410, `PACKAGE_REPLACED` | `packageId` is not the title's current package |
+| 503, `STORAGE_AWAY` | the title's storage is away; no disk is asked |
+
+- **Signing in.** A video element can't send a header, so it is given no
+  address: the player reads each file itself, with the admin's token as it is at
+  that moment, and hands the bytes to the element. The scrub pictures are read
+  as the console reads posters. No token stands in an address.
+- **The player** is hls.js, which chino's web app has too: 540 kB, 160 kB as it
+  is sent, in a file of its own that is loaded when the tab opens on a title with
+  a package. Its lighter build plays no separate sound tracks, which a package
+  has. It plays the sound the playlist has as its default.
+- **A package made anew while it plays**: the next file answers 410. The tab asks
+  for `packagePlay` again and goes on with the new package at the same time, with
+  the unsaved changes as they were.
+
 ### Settings, named
 
 - `knownSettings` answers every setting of the table in the section Settings,
@@ -2119,6 +2436,10 @@ of this chapter is built, or today where the operation is there already:
 | `zae catalog extras add <id> <path>` | takes a file that lies on the storage the platform mounts in as an extra of the title: `--kind`, `--title`, `--language`, `--season`. Once K.C17 is built, `zae catalog extras sources [<path>]` lists one level of the folders an extra can be taken in from | `addExtra`; `extraSources` |
 | `zae catalog extras remove <extra>` | removes an extra; asks first | `removeExtra` |
 | `zae catalog extras package <extra>`, `extras package-all <id>` | packages an extra, or every extra of the title, again | `packageExtra`, `packageExtras` |
+| `zae catalog segments <id>` | once K.C47 is built: the length of the title's file, and its intro, recap, credits and preview: kind, start, end, from, in the words of the tab segments, confidence, and of a kind by hand what was found, its start, end and where from; “none” for a kind said to be none | `item`, its `segmentMarks` |
+| `zae catalog segments set <id> <kind> <start> <end>` | once K.C47 is built: sets a kind by hand, `<kind>` `intro`, `recap`, `credits` or `preview`, the times as `1:32.4`; asks first, with the kind as it is now. Where the segments changed after the question was read, nothing is saved | `setSegments`; the plan `item`, its `segmentMarks` with the `revision` |
+| `zae catalog segments none <id> <kind>` | once K.C47 is built: says that the title has no such part; asks first, in the same way | `setSegments`, `none` true |
+| `zae catalog segments give-back <id> <kind>` | once K.C47 is built: takes what the analyzer found, whose word counts for the kind again; asks first, with what was found | `setSegments`, `giveBack` true |
 
 Collections, libraries and scans (K.C32), each once the change of
 [the library](./library.md) it rests on is built. Listing the libraries,
@@ -2170,7 +2491,7 @@ empty states, selection toolbar and sortable table give way to the package's.
   banner says what could not be done and stays until it is dismissed (section
   States).
 
-Eight parts are the console's own, drawn with the design system's parts and
+Nine parts are the console's own, drawn with the design system's parts and
 on its colours, faces and sizes, until the design system has them:
 
 - **A page about one thing**: the head and the row of tabs of a title's page,
@@ -2185,6 +2506,9 @@ on its colours, faces and sizes, until the design system has them:
   title, year and mark.
 - **The timeline of a title's steps** of the tab steps: each step with its
   mark, its facts, its status and its menu.
+- **The timeline** of the tab segments: the bar over the whole length, the
+  stretch under it, the playhead and the handles. No other view and no other
+  console has one, so it is not the design system's yet.
 - **The disclosure** of the rules view: the technical part of a worker's
   setting, under **details**.
 - **The rule's link-like button** of the rules view's summary by rule: drawn as
@@ -2272,6 +2596,10 @@ that is the owner's, or takes away something the console has today.
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | built |
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
+| K.C44 | A title's segments, set by hand | Server | a set of segments is replaced whole, by a route for the workers inside the cluster; its one rule is a start before its end. What the analyzer finds of a kind set by hand is dropped, nothing says that a title has no intro, so a wrong one taken away comes back with the next analysis, and GraphQL only reads | katalog-manager answers `segmentMarks` and takes `setSegments` as the section A title's segments sets them out: a kind set, said to be none or given back, saved as one and refused where it changed meanwhile; what was found is kept beside what is by hand; the title's record holds both as `marks.byHand`, which zaentrum/schemas has first | proposed |
+| K.C45 | A package, played in the console | Server | katalog-manager serves the original alone, to callers inside the cluster; a package reaches a viewer's app alone, through chino-stream | `packagePlay` and `GET /api/manage/package/{itemId}/{packageId}/{file}`, for admins, as the section A package, played in the console sets them out: the files of the current package, with byte ranges, and no viewing | proposed |
+| K.C46 | segments: set by hand | Catalog console | a table of kind, start, end, source and conf, the sources in the catalog's own words, and nothing to change | the section segments: the picture, the two bars, the table with none, from and found, the keys, cancel and save changes, on a computer and on a phone; the console's first video player, loaded with the tab. After K.C44 and K.C45. Against a katalog-manager without them the tab is as built | proposed |
+| K.C47 | A title's segments from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog segments`, `segments set`, `segments none` and `segments give-back`, in the capability descriptor (ADR-0025); after K.C44 | proposed |
 
 ## States
 
@@ -2306,6 +2634,8 @@ as the rules view does today.
 | A picture is refused | the banner stands over the part it was uploaded to, and the picture in use stays: not a JPEG or PNG, “This file is not a JPEG or PNG picture.”; too large, “The picture is larger than 25 MB.”; not readable, “The picture can't be read. Save it again as JPEG or PNG.” |
 | A subtitle file is refused | the dialog stays open, with the reason over its buttons: too large, “The file is larger than 5 MB.”, which the console checks before it sends the file; not UTF-8, “The file is not UTF-8 text. Save it as UTF-8.”; no cue, “The file holds no subtitle.”; a cue that ends before it starts, “A subtitle in the file ends before it starts.”; no version in the library, “This title has no version in the library yet. A subtitle can be added once it has one.”; there already, the dialog closes and the toast says “This subtitle is there already” |
 | An extra is refused | the dialog stays open: the file is an extra already, “This file is an extra of Big Buck Bunny already.”; anything else, “Couldn't add the extra.”, with the server's reason under **details** |
+| The segments can't be saved | the fields keep what was typed. A mistake stands at its field; anything else in an error banner over the picture, “couldn't save the segments”, with the reason by cause, **try again** and **details**. Where they changed meanwhile, the warning banner of the section segments |
+| The video can't be loaded | the scrub picture in its place, and an error banner over it, “couldn't load the video”, with **try again** and **details**; the times can be set and saved. While it loads, the design system's loader stands on the picture |
 | A folder can't be taken | in the folder chooser, the reason stands under the folder's name, in the server's sentence, “This folder is already in a library.”, and the chooser's button is closed while that folder is open. A refusal that comes only when the folder is added shows the server's sentence in a banner in the chooser, which stays open |
 | The matches can't be asked | in the dialog match by hand: no key, “The catalog has no key for TMDB. Set one in catalog admin, under settings.”; no answer, “Can't reach TMDB.”, with **try again**; nothing found, “No match for “Big Buck Bunny” (2008). Change the words or the year, or give the id.” |
 | The choices of a picture can't be asked | the picture in use and the pictures beside the files show, under a warning banner: “Couldn't ask TMDB for pictures.”, with **try again** |
@@ -2368,6 +2698,11 @@ built keeps its words.
 | extras, the actions | “add extra” · “package all again” · “package again” · “remove” · “Extra added” · “Extra queued to be packaged again” · “2 extras queued to be packaged again” · “Extra removed” · “Couldn't package the extra again.” · “Couldn't remove the extra.” |
 | extras, the dialogs | “add extra” · “File” · “choose file” · “choose this file” · “Kind” · “Title” · “Left empty, it is named after its kind.” · “Language” · “not set” · “Season” · “the whole series” · “season 1” · “specials” · “cancel” · “add extra” · “remove extra” · “It stops playing at once. Its file stays where it is, and its package is deleted a day later.” · “This file is an extra of Big Buck Bunny already.” · “Couldn't add the extra.” |
 | extras, nothing yet | “no extras yet” · “A title's trailers and other extras are listed here.” · “add extra” |
+| segments, the picture and the bars | “playhead” · “length” · “previous edge” · “next edge” · “−1 s” · “−0.1 s” · “+0.1 s” · “+1 s” · “play” · “pause” · “start here” · “end here” · a screen reader's “whole length” · “stretch” · “start of intro” · “end of intro”, and so for each kind |
+| segments, the table | the columns “kind” · “none” · “start” · “end” · “length” · “from” · “confidence” · “found” · the kinds “intro” · “recap” · “credits” · “preview” · from “intro times” · “chapters” · “fingerprints” · “black frames” · “silence” · “subtitle gaps” · “by hand” · “other” · “—” · “use found” · the statuses “twice” · “past the end” · on a phone “none” beside its tick box |
+| segments, saving | “unsaved changes” · “cancel” · “save changes” · “Segments saved” · the dialog “unsaved changes” · “stay” · “discard changes” · “segments changed meanwhile” · “1:01.0 – 1:47.0 · by hand” · “couldn't save the segments” |
+| segments, the mistakes | “not a time” · “missing” · “not after the start” · “past the end” |
+| segments, without the picture | “stills only” · “no package” · “archive: not mounted” · “file of” · “couldn't load the video” |
 | collections, the view | “collections” · “search collections” · “made by” · “all” · “the catalog” · “by hand” · the columns “name” · “titles” · “made by” · “changed” · “new collection” |
 | collections, the dialogs | “new collection” · “Name” · “Description” · “cancel” · “create collection” · “Collection created” · “edit” · “save changes” · “Collection saved” · “delete” · “delete collection” · “The collection goes. Its titles stay in the library.” · “Collection deleted” · “Couldn't create the collection.” · “Couldn't save the collection.” · “Couldn't delete the collection.” |
 | A collection's page | “The catalog made this collection and keeps it up to date. A change to its name, its description or its titles makes it a collection by hand, which the catalog leaves as it is.” · “hand back to the catalog” · “The catalog sets this collection's name, description and titles again. The changes made by hand to them go.” · “hand back” · “Collection handed back” · “artwork” · “titles” · the columns “#” · “title” · “type” · “year” · “move up” · “move down” · “remove” · “add titles” · “search titles” · “in the collection” · “add 3 titles” · “add 1 title” · “3 titles added” · “1 title added” · “1 title removed” · “Couldn't change the collection.” |
