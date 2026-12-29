@@ -236,7 +236,7 @@ flowchart LR
 | 15 | [Search](#search) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 16 | 0 | 14 | 2 | 0 |
 | 16 | [Zap](#zap) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 19 | 2 | 0 |
 | 17 | [The player](#the-player) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 55 | 0 | 53 | 2 | 0 |
-| 18 | [Subtitles](#subtitles) | The player | 11 | 0 | 10 | 1 | 0 |
+| 18 | [Subtitles](#subtitles) | The player | 11 | 0 | 9 | 2 | 0 |
 | 19 | [Downloads and offline](#downloads-and-offline) | The title page | 7 | 1 | 6 | 0 | 0 |
 | 20 | [Casting](#casting) | The player, Subtitles | 10 | 2 | 7 | 1 | 0 |
 | 21 | [Notifications](#notifications) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 14 | 3 | 9 | 2 | 0 |
@@ -670,7 +670,7 @@ The audio and subtitles panel, how subtitles look, and what switches on by itsel
 | [12.C1](../chino/subtitles.md#1212-changes) | One panel for the audio and the subtitles | Web, Phone app, Android TV, Samsung TV | approved |
 | [12.C2](../chino/subtitles.md#1212-changes) | The subtitles column: one list, the person's languages first | Web, Phone app, Android TV, Samsung TV | approved |
 | [12.C3](../chino/subtitles.md#1212-changes) | Short tags for the subtitles' kinds | Web, Phone app, Android TV, Samsung TV | approved |
-| [12.C4](../chino/subtitles.md#1212-changes) | The foreign-language parts: not listed, and on with off | Web, Phone app, Android TV, Samsung TV | approved |
+| [12.C4](../chino/subtitles.md#1212-changes) | The foreign-language parts: not listed, and on with off | Web, Phone app, Android TV, Samsung TV | built |
 | [12.C5](../chino/subtitles.md#1212-changes) | iOS: a subtitle it can't draw is left out | Phone app (iOS) | approved |
 | [12.C6](../chino/subtitles.md#1212-changes) | Samsung TV: the one look | Samsung TV | approved |
 | [12.C7](../chino/subtitles.md#1212-changes) | PGS drawn on iOS and Samsung TV | Phone app (iOS), Samsung TV | approved |

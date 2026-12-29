@@ -132,9 +132,9 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `registry-seed`: core: chino, apps, manage, never deleted; tv and musig off; a deleted seed row comes back at the next start; none shows a badge or status
 - `cli-token`: Wins over a kept sign-in; for scripts
 - `doctor-sign-in`: Without both, the checks use the token or the kept sign-in
-- `automations-switch`: An updated platform keeps it off; nothing runs yet, and the automations' page says which it is
+- `automations-switch`: An updated platform keeps it off, and the automations' page says which it is
 - `automations-runs-kept`: The chart hands it to portal-api, which does not read it yet
-- `platform-time-zone`: The chart hands it to portal-api, which does not read it yet; the backups have their own
+- `platform-time-zone`: The backups have their own
 - `verification-switch`: Also on each new zaentrum.io/verify-request
 - `addon-chart`: A fetched archive that does not match the digest is refused
 - `addon-values`: Applied in order: chart defaults, generated, values, valuesFrom, then the operator's zaentrum block

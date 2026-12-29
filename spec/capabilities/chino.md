@@ -482,7 +482,7 @@ Choosing subtitles and how they look, in every kind of subtitle the library hold
 | Move the subtitles earlier or later while a title plays | person | built | no | no | no | [11.10](../chino/playback.md#1110-the-players-menus) |
 
 - Choose a title's subtitles, or turn them off: a menu of its own in each app today; iOS lists every track as it comes; Samsung numbers two that read the same
-- Turn subtitles on by themselves when the audio isn't in the person's language: else the foreign-language parts in the audio's language; every app lists those parts as rows, and off turns them off
+- Turn subtitles on by themselves when the audio isn't in the person's language: else the foreign-language parts in the audio's language, which no app lists and off leaves on
 - Show Blu-ray subtitles made as pictures (PGS) on the picture: Android and Android TV draw them with a reader of their own, in testing; iOS greys them; Samsung only on its fallback engine
 - Show DVD subtitles made as pictures (VobSub) on the picture: the web and Samsung leave them out; Android and Android TV list them and show nothing; iOS greys them
 - Show broadcast subtitles made as pictures (DVB) on the picture: the server hands them out by their format; no app draws them, and the spec names only PGS and VobSub

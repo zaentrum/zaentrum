@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 602 | 563 | 39 | 27 | 397 | 174 | 0 |
+| 602 | 563 | 39 | 27 | 396 | 175 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -208,9 +208,9 @@ Nothing serves 48 of the 336 capabilities yet: no app or face has them, and no s
 | tabs | 21 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
-| environment variables | 322 | a setting |  |
+| environment variables | 323 | a setting |  |
 | the catalog's settings | 52 | a setting |  |
-| constants in the code | 1771 | listed | 290 in a setting |
+| constants in the code | 1778 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

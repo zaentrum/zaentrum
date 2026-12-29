@@ -3010,6 +3010,9 @@ source, and nothing here needs an engine from outside.
   its own.
 - **A schedule's time is one row**, of the automation, the start and the time in
   UTC. Whichever portal-api writes it first makes the run, so that two make one.
+- **An approval counts from the next minute.** A schedule starts a version in a
+  minute that began after its approval. One approved within the minute its
+  schedule names starts at the schedule's next time.
 - **A time missed is not made up.** Where no portal-api ran at a schedule's time,
   the next regular one counts. **last run** and **next run** on the automation's
   page show it. An hour the clock skips starts the run at the first minute after
@@ -3042,6 +3045,12 @@ source, and nothing here needs an engine from outside.
   sent again with the same key and no new plan, after 1 and after 5 minutes, or as `retry` says; then the step ends,
   `no answer`, and earlier where its `limit` is over. A service that has seen the
   key answers with the first call's answer and starts nothing.
+- **Waiting for the end** of what a call began, with `until-done`: the read of the
+  command's `wait` is made every 5 seconds, each for 30 seconds at most, whatever
+  the command's `timeout` says. One without an answer is made again. The step's
+  `limit` ends the waiting, else the command's, else 60 minutes; the step then
+  takes its exit `late`, `no answer`, with what was read last in the log. A read
+  that is refused, or meets the command's `failed`, takes the exit `failed`.
 - **An answer that says failed** is any other: a refusal, `selection-changed`, or
   a plan that holds nothing to go by, as for a title that is gone. Nothing was
   done. With `retry` the step tries again as something new: a number

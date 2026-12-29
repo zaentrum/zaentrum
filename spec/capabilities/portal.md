@@ -279,7 +279,7 @@ What happens between the platform's steps, where an admin can change it: drawing
 
 - Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; the editor has a draft's list, without the forms and the drawing
 - Approve what an automation may do, withdraw it, pause it and resume it: approving, withdrawing and pausing on the pages, publishing through the API; no service takes a pass of it yet
-- Run an approved automation by hand or on a schedule, and read each run: no runner yet: the switch is read and shown, and nothing runs
+- Run an approved automation by hand or on a schedule, and read each run: a schedule starts an approved one where the switch is on; none by hand yet, and no page shows a run
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
