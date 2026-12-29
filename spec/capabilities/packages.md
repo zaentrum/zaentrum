@@ -249,7 +249,7 @@ flowchart LR
 | 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
 | 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 1 | 2 | 0 |
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 1 | 5 | 0 |
-| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 2 | 4 | 0 |
+| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
 | 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
 | 43 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
@@ -1053,11 +1053,11 @@ Proposed, before a second storage is added to an installation: services name a f
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [L.C37](../catalog/library.md#changes) | One rule for a file's name | Server, Docs | built |
-| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | approved |
+| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | built |
 | [L.C39](../catalog/library.md#changes) | The workers open files by their own mounts | Server | built |
 | [L.C40](../catalog/library.md#changes) | Playback opens files by its own mounts | Server | built |
 | [L.C41](../catalog/library.md#changes) | A file is handed over by its name | Server, Docs | built |
-| [L.C42](../catalog/library.md#changes) | The chart sets each mount table, and a test mounts at different places | Operator | approved |
+| [L.C42](../catalog/library.md#changes) | The chart sets each mount table, and a test mounts at different places | Operator | built |
 
 ## Full paths between services end
 

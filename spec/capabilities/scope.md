@@ -54,8 +54,8 @@ the targets, and the decision records the changes rest on.
 |---|---|
 | Numbered changes | 597 |
 | proposed | 28 |
-| approved | 397 |
-| built | 168 |
+| approved | 395 |
+| built | 170 |
 | verified | 0 |
 | withdrawn | 4 |
 
@@ -149,7 +149,7 @@ Approving the change takes the recommendation.
 | [L.C22](../catalog/library.md#changes) | Room before a job starts | Server | built |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C30](../catalog/library.md#changes) | A storage that is lost for good | Server, Catalog console, CLI | proposed |
-| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | approved |
+| [L.C38](../catalog/library.md#changes) | The catalog names files by volume and path | Server | built |
 | [N.C10](../platform/home.md#changes) | The Samsung TV app keeps plain http to home addresses | Samsung TV | approved |
 | [N.C12](../platform/home.md#changes) | The one-machine install announces itself | Images | approved |
 | [P.C12](../portal/people.md#changes) | A stream needs a session | Server | approved |
