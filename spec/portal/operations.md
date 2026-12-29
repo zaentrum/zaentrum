@@ -33,12 +33,12 @@ of the goals are measured by what this page specifies:
 
 | The platform has to | Today | With this page |
 |---|---|---|
-| tell whoever runs it of a failure before the household notices | five alerts, in the portal's bell for admins, on its alerts page and, where mail is set up, by mail | six alerts, in the portal's bell for admins and by mail; the sixth, an automation that stopped, within 15 minutes (proposed) |
+| tell whoever runs it of a failure before the household notices | five alerts, in the portal's bell for admins, on its alerts page and, where mail is set up, by mail | a sixth alert, an automation that stopped, within 15 minutes (built, in no release yet) |
 | be back after a dead disk, with little lost | the bundled databases restore into another install of the same version or a newer one (in no release yet; a release needs the old install's Secrets); the sets and the library's files are copied by hand | a backup restores into any install of its version or a newer one, from the portal and the CLI |
 | lose nothing of the library | the databases: up to a day; the files: what their storage keeps | the same, said on a page: where the backups are, how old the newest is, and what only the library's own storage keeps |
 | never be left broken by an update | it checks itself after each update; the way back from one is by hand, [documented for a cluster](../../docs/backups.md#undo-an-update) | an alert when an update fails; in a cluster a backup before each update, and the way back in the documentation. On one machine the updater of [Installing and updating](../platform/install.md) undoes it |
 | keep its library within its storage | a volume 90 % full raises an alert; nothing stops what fills it | under a floor the admin sets, the automations that add to the library are paused, and the admins are told (proposed) |
-| let what happens between the steps be changed on the installation | rates and windows are settings; order and conditions are code | every decision point, and the automations the platform ships (proposed) |
+| let what happens between the steps be changed on the installation | rates and windows are settings, and an automation of the installation's own calls the services' commands by hand or on a schedule (in no release yet); order and conditions are code | every decision point, and the automations the platform ships (proposed) |
 
 It answers five [expectations](../capabilities/expectations.md#run-it-oneself):
 to back up and restore, to move the server to another machine, to be told when
@@ -53,9 +53,9 @@ and moving, and
 
 This section says what the platform does as of 22 November 2026; its pages and
 commands, its mail, its backups and restores, what the portal and the CLI show
-of them and of the volumes, another machine, and what it does between its
-steps, as of 22 December 2026, as the code of each repository's main branch has
-it.
+of them and of the volumes, and another machine, as of 22 December 2026; its
+alerts and what it does between its steps, as of 29 December 2026, as the code
+of each repository's main branch has it.
 
 ### The pages and commands for running the platform
 
@@ -165,11 +165,14 @@ backups page `status.backup`, the storage page `status.storage`, and the
 alerts page when the certificate ends (`status.certificate.notAfter`).
 The resource holds the thresholds of the five alerts (`spec.alerts`), each
 refused outside its range. portal-api reads the status every 60 seconds,
-starts and ends the five alerts by them, keeps them 90 days and mails them to
+starts and ends the five alerts by them, and a sixth, an automation that
+stopped, by its own run log; it keeps them 90 days and mails them to
 the admins by the rules of section Alerts. The portal shows them in every
 admin's bell, above the notices, and on the alerts page; `zae portal alerts`
 lists them. A notice is another thing: it comes from an installed addon, is
-for one person, and cannot be addressed to the admins.
+for one person, and cannot be addressed to the admins. What an automation tells
+is for every admin: portal-api keeps it and answers it, and the bell doesn't
+show it yet.
 
 What the operator may read in a cluster is what its role gives it: it reads
 and writes Deployments, Jobs, CronJobs, Secrets, ConfigMaps and claims, and
@@ -329,17 +332,18 @@ anything on the first run, before that (R.C17).
 
 ### What happens between the steps
 
-- **No automation exists.** No service runs one, no page lists one, no
-  descriptor declares one, and the resource has no field for them. What
-  follows a step is code of the service that takes the step before or after.
-- **What there is to build on.** Descriptors of version 2 and their commands
-  (R.C23): portal-api and `zae` read them, and portal-api and katalog-manager
-  declare them. The approval of what an addon adds to the apps, by its
-  manifest's hash, and the pass portal-api signs for an addon
-  ([chino, chapter 19](../chino/addons.md#194-what-the-server-does)); no
-  service of the platform takes a pass.
-- **portal-api reads the bus for the events page alone**: the latest 500
-  events, in memory. Its place in the bus is kept for each pod: one that
+- **An installation can have automations of its own**, where
+  `spec.automations.enabled` is on, once an admin has approved them. portal-api
+  runs them, by hand or on a schedule: they call commands of portal-api and
+  katalog-manager with a pass of their own, choose by what was answered, wait
+  for a time, and tell the admins. The portal's pages list them, show each with
+  its runs and each run with its steps, change a draft as a drawing and a list,
+  and approve, start, pause, resume, copy and remove them. Making one from
+  nothing and publishing one go through portal-api's routes alone.
+- **The platform ships none**, and no service asks one: what follows a step is
+  code of the service that takes the step before or after.
+- **No fact starts one.** portal-api reads the bus for the events page alone:
+  the latest 500 events, in memory. Its place in the bus is kept for each pod: one that
   starts again goes on from there, a new one begins at the bus's end and never
   reads what passed before.
 - **Free space is measured and nothing acts on it.** The volumes' figures are
@@ -604,7 +608,8 @@ refusal's values are numbers and names as they are, not all of them strings.
 
 ## Alerts
 
-An alert says that one of five things is wrong, and with R.C39 of six
+An alert says that one of six things is wrong: the five of the next section,
+which the operator knows of, and an automation that stopped
 ([the sixth alert](#the-sixth-alert)). The list is fixed. Each alert
 shows in the portal's bell for admins, and where mail is set up it is mailed
 when it starts and when it ends.
@@ -871,7 +876,7 @@ An alert has its title, its text, how long ago it started or ended, and
 The settings group gets a tile, **alerts**, “What is watched, and what is
 wrong”, which opens `/portal/alerts`. The page has two parts.
 
-**what is watched** is a table of the five alerts with the columns **alert**,
+**what is watched** is a table of the six alerts with the columns **alert**,
 **when** and **now**. **when** holds the threshold in a number field, **now**
 what the status says at the moment, such as “all 17 parts are ready” or “the
 fullest is at 62 %”, or why an alert is not watched. **save** writes the
@@ -893,28 +898,31 @@ was answered and everything watched could be read.
 
 | Route | Does |
 |---|---|
-| `GET /api/portal/alerts` | every active alert and the newest 500 that ended in the last 90 days (`more` where older ones are kept), each with `id`, `kind`, `about`, `title`, `text`, `link`, `startedAt`, `endedAt`, `mail` and `seen`; `unseen`, their number; `watched`, the five with their setting and what the status says now |
+| `GET /api/portal/alerts` | every active alert and the newest 500 that ended in the last 90 days (`more` where older ones are kept), each with `id`, `kind`, `about`, `title`, `text`, `link`, `startedAt`, `endedAt`, `mail` and `seen`; `unseen`, their number; `watched`, the six, each with its setting and what is known of it now |
 | `PATCH /api/portal/alerts/settings` | takes any of the four thresholds and `mail`; writes `spec.alerts` |
 | `POST /api/portal/alerts/{id}/read`, `POST /api/portal/alerts/read-all` | marks one alert, or all, seen by the admin who asks |
 
 All are for admins.
 
 `kind` is `part-not-ready`, `volume-full`, `certificate-ends`,
-`no-good-backup` or `update-failed`. `about` is the part's name, the disk's
-first volume as the status names it (`media`, `postgres-data`, `backups` or
-`kafka`), `certificate`, `backups` or `update`. `link` is a path of the
+`no-good-backup`, `update-failed` or `automation-stopped`. `about` is the part's
+name, the disk's first volume as the status names it (`media`, `postgres-data`,
+`backups` or `kafka`), `certificate`, `backups`, `update` or the automation's
+full name. `link` is a path of the
 portal, which a mail completes with the public address. `title` and `text`
 come with `values`, what filled them in. `mail` has a `state`, one for each
 sentence of the **mail** column (`sent`, `sending`, `not-set-up`, `off`,
 `no-address`, `admins-unread`, `sent-recently`, `ended-before-mail`, `failed`), the number of `addresses`, and with
 `failed` the reason as a refusal. Each of `watched` has its `kind`, its
 `setting` with `least` and `most`, and `now`: a `state`, one for each
-sentence of the **now** column, with its values. Where the cluster does not
+sentence of the **now** column, with its values. The sixth has no setting, and
+its `when` in words. Where the cluster does not
 answer for the platform's resource, the kept alerts are answered all the same,
-and each of `watched` has the `state` `status-unreadable`. `unseen` counts
+and each of the five has the `state` `status-unreadable`. `unseen` counts
 what the bell shows: the active alerts and those that ended within 7 days.
 Where the operator does not run the platform, the answer has `available`
-false with the `reason` `no-operator`, and nothing else.
+false with the `reason` `no-operator`, and `alerts`, `unseen` and `watched` hold
+the sixth kind alone.
 
 `PATCH` answers the resource's new generation. It checks the ranges itself,
 and where the cluster does not know alert settings it writes nothing and says
@@ -931,7 +939,7 @@ portal-api declares them as commands of `zae` too
 
 ### The sixth alert
 
-**An automation stopped** joins the five (R.C39). Everything the sections above
+**An automation stopped** stands beside the five. Everything the sections above
 say of an alert holds for it, but for this:
 
 | | An automation stopped |
@@ -946,7 +954,13 @@ say of an alert holds for it, but for this:
 | **when**, on the alerts page | “run: failed · pause: by an automation” |
 
 - **Not counted:** what an admin stopped or paused, what a restore paused, and
-  a decision point that took its default.
+  a decision point that took its default. A run that failed before an admin last
+  resumed the automation, or before the approval that stands, raises none either:
+  the admin knew of it.
+- **A silent run is told once the checks held.** For 3 minutes in a row they were
+  answered and found the database at home. A check that failed, a restore that was
+  met and more than 90 seconds between two checks begin the 3 minutes anew. So a
+  portal-api that has just come back tells of no run it had no time to take up.
 - **Within 15 minutes.** The run log is read every 60 seconds with the
   resource's status. So a failed run is an alert within 1 minute and a silent
   one within 4, and with the mail's three tries, at once and after 5 and 10
@@ -956,7 +970,8 @@ say of an alert holds for it, but for this:
   fails and is reported then.
 - **It is raised without the operator too**, as its fact is not the
   operator's. The alerts page of such a platform shows this one alone, under
-  the banner that says the others are not watched.
+  the banner that says the others are not watched, and the bell counts this one
+  alone.
 
 ### What a one-machine install sees
 
@@ -3087,32 +3102,41 @@ source, and nothing here needs an engine from outside.
   nothing.
 - **After a restore** of the databases nothing old goes on: a run the set holds
   as `running`, `waiting` or `paused` ends as `stopped`, and raises no alert.
-  Every automation, the platform's own too, gets a pause by the restore, beside
-  those the set holds. An approval withdrawn since the set was made is there
+  Every automation that wasn't removed, the platform's own too, gets a pause by
+  the restore, beside those the set holds. An approval withdrawn since the set was made is there
   again, so the page lists every automation with its approval, by whom and when,
   before **resume automations** lifts these pauses together
   ([restoring, from the portal](#from-the-portal)). A run's id is random, so no
   new run has the keys of an old one.
 - **How it knows of a restore.** The database tells it, with an operator and
   without. In a table of its own portal-api keeps the numbers Postgres gave the
-  database, this table and the server. A restore from a set makes the database
-  and the table anew, with other numbers, while the set brings the old ones along.
-  Where they differ at the start, and before each run begins, it was a restore;
-  they are written anew once every pause is set. It errs to the safe side: a move
-  to another server counts as one.
+  database, this table, those of the runs and of the approvals, and the server. A
+  restore from a set makes the database or these tables anew, with other numbers,
+  while the set brings the old ones along. Where one differs, or none is written
+  though a run or an approval is there, it was a restore. portal-api looks at its
+  start and before a run begins, is taken up or is written; the numbers are
+  written anew once every pause is set. It errs to the safe side: a move
+  to another server counts as one, and so does a later version that makes one of
+  the three tables anew. The server's number is left out while the database
+  doesn't give it, and filled in later, which counts as none.
 - **What it can't see** is the database's files put back as they were, from a
-  volume's snapshot or from the database server's own base backup: every number
+  volume's snapshot or from the database server's own base backup, and a restore
+  that puts the data alone back into the tables as they stand: every number
   is then the old one. The documentation says so where it describes backups:
   before such a restore an admin switches automations off in the resource, which
-  is not in the database, and on again after looking at the list.
+  is not in the database, and on again after looking at the list. After one of
+  the data alone the row of the table with the numbers is deleted before that, so
+  that the restore is met.
 - **Paused**, an automation starts no run, and a run that goes on waits before
   its next step or its next call. Once the automation goes on, so does the run,
   each check made anew; a script begins again, and gets the calls it had made
   answered from the run log. A run that a question started ends as `stopped`
   instead, as its point takes the default.
 - **A stop, a withdrawal, a removal and the switch** end a run before its next
-  call. What a service has already begun, it ends, but for a batch that retires
-  (section What an automation acts as).
+  call: at once where the portal-api that is asked holds the run, within 5 seconds
+  where another does. No pass of the run is taken from then on, one that only
+  reads neither. What a service has already begun, it ends, but for a batch that
+  retires (section What an automation acts as).
 - **Off** (section The switch, in the resource), the runner reads nothing and
   answers nothing, and every run ends as `stopped`, one too that an older
   portal-api still began. Each decision point takes its default.
@@ -3128,10 +3152,11 @@ source, and nothing here needs an engine from outside.
 - **What an automation tells** (`tell`) is one entry for all admins, in the
   portal's bell under **notices**, among their own by its time: the step's title,
   the automation's with its full name, and each name with its value, 20 at most.
-  It opens the run. Each admin has it read or unread for themselves, as with an
-  alert. It is kept for 90 days, never mailed, and not in the bells of the chino
-  apps. Past 20 in an hour one automation's further ones are one entry with
-  their number.
+  It opens the run. A value past 1 KiB is cut, with its size, and one that isn't
+  there says `value missing` and fails nothing. Each admin has it read or unread
+  for themselves, as with an alert. It is kept for 90 days, never mailed, and not in
+  the bells of the chino apps. Past 20 in an hour one automation's further ones are
+  one entry with their number, which names no run and no step.
 
 ### Running it again from a step
 
@@ -3178,7 +3203,9 @@ done for 7 days after the run ended, as long as its answers are kept whole
 ### The run log
 
 Every run is kept for 90 days after it ended, as long as the setting says, and
-one that goes on is always kept. It holds what started it, with the fact; each
+one that goes on is always kept. One that ended as `done` stays while a failed one
+is kept that began before it and ended after it: it is what ends the alert of the
+failed one. A run holds what started it, with the fact; each
 step with when it began, where in the flow and which item of a frame it was, its
 kind, what it was given and what it answered; a
 plan and the call after it, with its number, its key and its request; what it
@@ -3187,12 +3214,15 @@ waited for; what it changed, as the services answered it; and its end.
 - **Each answer is kept whole until the run has ended**, as the run goes on by
   it, and after a run that failed for 7 days more. It stands in a table of its
   own beside the log, 8 MiB at most, and 256 MiB for a whole run. A longer one
-  fails the step with `answer too large`: nothing goes on with half a list.
+  fails the step with `answer too large`: nothing goes on with half a list. What a
+  step was given, what a plan answered and the request that was sent are kept
+  whole as long.
 - **A command with pages is asked for one page**, as its `page` says; `with` may set
   the inputs that say how many and from where. An `each` takes the page it is
   given and no more. The editor shows how many that were of how many.
 - **What is shown is cut** at 64 KiB, with `cut` and its size beside it, and so is
-  what is kept after that time.
+  what is kept after that time. A list of steps brings the first 2 KiB of each
+  text; a step that is opened is read by itself.
 - **A value a command declares `secret`** is never written: it stands there as
   “set”, and no later step can use it. Of a command that has one, a refusal is
   kept by its code alone, as the service's sentence might quote the value.
@@ -3460,7 +3490,8 @@ Figure 4: the page of the platform's free-space floor.
    read alone where it is not the installation's own. **versions**: the last
    ones, with who and when; **compare** (section Versions and comparing).
 6. **runs**, the newest first: started, started by, state, took, and for a
-   campaign its progress. **show more** adds 50.
+   campaign its progress. **show more** adds 50. They are read again after each
+   action, and every 5 seconds while one of them goes on and the page is seen.
 
 ![Figure 5: an automation's page on a phone, loading, without runs and failed](./img/automation-phones.png)
 
@@ -3771,10 +3802,15 @@ A row of **steps**, figure 13, is one step at one time: the newest first.
 Figure 13: a campaign that waits for a batch, the view steps.
 
 1. The state, and **stop**.
-2. What it is: automation, version, started, started by, waits for, until.
+2. What it is: automation, which leads to its page, version, started, started by,
+   waits for, until.
 3. **progress**, where the flow gives it.
-4. **steps**: time, step, kind, state and answer. A row opens what the step was
-   given and what it answered.
+4. **steps**: time, step, kind, state and answer. The time has its date before it
+   on another day than the run began. A row opens what the step was
+   given and what it answered, its **tries** where it had several, and under
+   **until done** what the wait for the end read last. An answer past 2 KiB is
+   `cut` in its column, with its size, until the row is opened. **show more** adds
+   50.
 5. A plan and its call are two rows, the plan first: here of
    `catalog retire due`, the one command that lets an automation retire.
 
@@ -3899,19 +3935,19 @@ changes.
 | `GET /api/portal/automations/{name}/versions`, `/versions/{number}` | the versions; one with its `definition` and its `code` |
 | `GET /api/portal/automations/{name}/changes` | what **publish** and **approve** ask about: takes `version`, or none for the draft; answers what it may do, `mayDo`; what the approved version may do, `before`, by what its commands declared when it was approved, null where none is approved; `values`, what each parameter has once this is approved; its `hash`; `declared`, the hash of what its commands declare; and `changes[]`, one for each path the hash covers that differs, with `path`, `kind`, `old` and `new`. `kind` is one of the table below |
 | `POST /api/portal/automations/{name}/approve`, `/withdraw` | approves any version that waits for an approval, a loaded one, or one of the installation's own of which a command changed: takes `version`, `hash`, `declared`, `outside`, `true` where what it sends to a model leaves the installation, and `person`, `true` where the flow sends data about a person; withdraws the approval |
-| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it; resumes it, the first time on a copy with `pauseOriginal`, `true` or `false`, and refused as `copy-asks` without it, with what the question lists, unless an admin paused the original already, or it is removed or has no approval; starts a run with `input` where its start takes one, and takes `start`, the start's `id`, where more than one starts by hand |
-| `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation |
+| `POST /api/portal/automations/{name}/pause`, `/resume`, `/start` | pauses it; resumes it, the first time on a copy with `pauseOriginal`, `true` or `false`, and refused as `copy-asks` without it, with what the question lists, unless an admin paused the original already, or it is removed or has no approval; starts a run with `input` where its start takes one, or with `set`, a list of `name=value`, and takes `start`, the start's `id`, where more than one starts by hand; answers the run, and the same one again for the same `Idempotency-Key` |
+| `POST /api/portal/automations/resume-restored` | lifts the pause a restore set, on every automation; answers those that go on, `resumed`, and those that stay paused, `paused`, each with who else paused it |
 | `PATCH /api/portal/automations/{name}/settings` | takes the parameters to change |
 | `POST /api/portal/automations/{name}/copy` | takes `title` and `key`; answers the copy |
 | `DELETE /api/portal/automations/{name}` | removes one of the installation's own. Refused for any other |
 | `POST /api/portal/automations/{name}/test` | takes `version`, or none for the draft, `start`, `input` or `run`, and `answers` by step; answers the test, which is read as a run is |
 | `POST /api/portal/automations/{name}/try` | takes `step`, `run`, and `text` where the script changed; calls nothing |
 | `GET /api/portal/automation-steps` | the palette: every start, step and value the installation offers, with its form, by service |
-| `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit` and `offset` |
-| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, each with where in the flow it is; stops it |
+| `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit`, 50 or up to 200, and `offset`; `total` |
+| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, the newest first, each with where in the flow it is; `limit`, 50 or up to 100, `offset` and `total` count how often a step began, and `next` is the offset that follows, left out on the last page; with `step`, a step's path, that one time alone, its texts up to 64 KiB; stops it, refused as `run-ended` where it ended |
 | `POST /api/portal/automation-runs/{id}/again` | takes `step`, `version`, `its-own` or `now`, and `unknown`, `true` where a call past its 6 days is made as a new one; answers the new run |
 | `POST /api/portal/automation-runs/{id}/answer` | takes `step` and `yes`, `true` or `false`; refused where another answered first |
-| `GET /api/portal/automation-notices`, `POST …/{id}/read`, `POST …/read-all` | what automations told, the newest first, each with `id`, `automation`, `title`, `step`, `shows[]`, `run`, `at`, `count` and `seen`, and `unseen`; marks one, or all, seen by the admin who asks |
+| `GET /api/portal/automation-notices`, `POST …/{id}/read`, `POST …/read-all` | what automations told, the newest first, each with `id`, `automation`, `title`, `step`, `shows[]`, `run`, `at`, `count` and `seen`, and `unseen`; 500 at most and 1 MiB, with `more` where there are more; marks one, or all, seen by the admin who asks |
 | `GET /api/portal/automation-runs/{id}/goes-on` | `true` or `false`: what katalog-manager asks before each original of a batch, with the platform's service account |
 | `GET /api/portal/automations/{name}/decides` | `true` while it is approved and installed and the runner is on, paused or not: what a service with points asks while something is held there, with its service account |
 | `GET /api/portal/automation-points`, `PUT /api/portal/automation-points/{service}/{point}` | every service's points, as `points.read` answers them; takes `automation`, or `null` for none, and has the service set it |
@@ -4028,13 +4064,13 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C30 | An automation is an object of the platform | Server, Docs | nothing on the installation is an automation; the descriptor of version 2 has no `extends.automations` | section Automations, What an automation is, What starts a run and The flow: portal-api keeps automations in its database, each with its definition, one draft with a revision, numbered versions that never change, its state, its pauses and its parameters' values; loads the platform's own from its image and an addon's from its descriptor as the next version where one differs, and leaves out one that breaks a rule and says why; reads what an automation may do from its steps; the full names `zaentrum.<key>`, `<addon>.<key>` and `own.<key>`; `zaentrum`, `own`, `portal` and `catalog` refused as an addon's service name and app key ([whose descriptor it is](#whose-descriptor-it-is)); the routes of the definition, the draft, the versions, what changed, with a line for every path the hash covers that differs, publishing, copying and removing; a copy's first **resume** that pauses the original in the same step, asked unless an admin paused it already; the extending documentation describes it for an addon's author; tests that fail before (ADR-0027, point 7; ADR-0031, points 1 to 3) | approved |
 | R.C31 | A command says its key, its data, and whether an automation may call it | Server, CLI, Docs | a command's declaration has no key; a call made twice runs twice, but where the service notices by itself | section Automations, Automations from a terminal and What an automation acts as: `commands[].key`, `.automation`, `.data`, `.letsGo` and `.secrets`; a GET and a GraphQL `query` read and every other call changes something, whatever is declared, and a command whose plan or wait is no read is left out, with the reason; one that changes something is open to automations only with a key; a service keeps a key for 7 days, answers it again with the first answer, and with `key-running` while the first call still runs; `zae` sends a key with each command that declares one; a command whose plan answered a count and a fingerprint refuses a changed selection as `selection-changed`; additions to version 2, which an older `zae` ignores. portal-api and katalog-manager keep the keys, each in a table of its own, katalog-manager's commands being those of K.C28 to K.C32 of [the catalog console](../catalog/console.md#changes); chino-api with the first command it declares (ADR-0027, point 3) | approved |
 | R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | a person's bearer calls a service's admin commands; at katalog-manager the platform's service account may start a scan too, and an addon's replace a source; no service takes a pass | section Automations, Approving one and What an automation acts as: an admin approves what the question showed, kept by the hash of the meaning, which leaves out the paths the section lists and no other, and by what each command declared; a command declared otherwise since is not called, and the automation waits for approval; a withdrawal covers every version; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, good for that one request by its hash, after it has checked the switch, the approval of the version the run began with, the install, the pauses, each kept with who set it, the command's declaration and the number of the hold on the run; no pass pauses or resumes the free-space floor, and a pause or a resume with nothing to do is no failure; a pass for a test is refused for every command that changes something; `catalog hold` and `catalog unhold` open once a hold says who set it; a batch that retires holds 50 originals at most, keeps to one rate for all callers, and ends before its next original at a stop, a pause, a withdrawal or the switch; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list, and that a pass is refused for another request, `unhold` with the pass of `hold` among them. The extending documentation describes the pass for an addon's author. The choices not taken: an account for each automation at the identity provider, which an external provider's admin would have to make by hand; and that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7; ADR-0031, point 2) | approved |
-| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | section Automations, The runner and The run log: a part of portal-api that runs the version that is approved, with its runs, steps and waits in the portal's database, a run's state being its log; first the starts `hand` and `schedule` and the kinds `action`, `choose`, `wait` for a time, `tell` and `end`, with an exit for failure, `retry` and `limit`; one run for one start, a schedule's time as one row, with the next time of a schedule computed, which portal-api can only check today; `at-once` and the 10 places; the key made of the run, the step's path and the number, written with the plan's answer and the request before it is sent; the same key and no new plan where there was no answer, a new number and a new plan where the answer was a failure, nothing sent again after 6 days; a rising number for each hold on a run; a value that isn't there or is empty, an input the command doesn't declare and a value that may not go to a service refused before the call; a command's `timeout` for one call and `limit` for the whole step; answers kept whole while the run goes on; a run that goes on after a restart and after a pause; a restore told by the database's own numbers, with an operator and without, and every automation then paused until an admin resumes them; what `tell` says kept for the admins, with who has seen it, and its routes; tests hold each, one of them ending the process between every two writes; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The starts and kinds that need more come with R.C34, R.C35, R.C36, R.C42, R.C48, R.C49 and R.C50, and until then a definition that names one can't be published. The choice not taken is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10; ADR-0031, point 6) | approved |
+| R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | section Automations, The runner and The run log: a part of portal-api that runs the version that is approved, with its runs, steps and waits in the portal's database, a run's state being its log; first the starts `hand` and `schedule` and the kinds `action`, `choose`, `wait` for a time, `tell` and `end`, with an exit for failure, `retry` and `limit`; one run for one start, a schedule's time as one row, with the next time of a schedule computed, which portal-api can only check today; `at-once` and the 10 places; the key made of the run, the step's path and the number, written with the plan's answer and the request before it is sent; the same key and no new plan where there was no answer, a new number and a new plan where the answer was a failure, nothing sent again after 6 days; a rising number for each hold on a run; a value that isn't there or is empty, an input the command doesn't declare and a value that may not go to a service refused before the call; a command's `timeout` for one call and `limit` for the whole step; answers kept whole while the run goes on; a run that goes on after a restart and after a pause; a restore told by the database's own numbers, with an operator and without, and every automation then paused until an admin resumes them; what `tell` says kept for the admins, with who has seen it, and its routes; tests hold each, one of them ending the process between every two writes; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The starts and kinds that need more come with R.C34, R.C35, R.C36, R.C42, R.C48, R.C49 and R.C50, and until then a definition that names one can't be published. The choice not taken is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10; ADR-0031, point 6) | built |
 | R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: the start `point` and the kind `answer`; a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline, in places apart from the 10; a point has 10 open questions at most, and the runner takes no more; what is held there is freed at a withdrawal, a removal or the switch. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | approved |
 | R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: the kind `script` in Starlark, `plan` and `call` for the commands the step names alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | approved |
 | R.C36 | Steps that ask a model | Server | nothing asks a model | section Automations, A step that asks a model: the question and the answer within their limits, the answer checked against its shape, the four kinds of data as the commands declare them, nothing sent that isn't declared and approved, no command that lets something go in a flow with such a step, data about a person only where an admin approved exactly that, a text answer in no action's input, the question and the answer kept in the run log and shown there alone; no answer without an adapter (ADR-0027, point 9) | approved |
 | R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, and counted so where its address can be set and may lie off the installation, disconnected where `outside`, `address` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | approved |
 | R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page but for the editor, publishing, comparing and the run's drawing (R.C46, R.C52, R.C53): the tile and `/portal/automations`, an automation's page, a run's page with its steps, the questions for approving, withdrawing, copying, resuming a copy and connecting, the full name beside every title, what an automation told in the bell under **notices**, figures 1, 2, 4, 5, 13 to 20, and on the backups page what a restore paused, each with its approval, and **resume automations**, with the states and the words of the sections States and Words. A tab and a dialog come with the change that gives them something to show: the decision points with R.C34, the script's dialog with R.C35, the model adapters with R.C37 (ADR-0027, point 7) | approved |
-| R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | approved |
+| R.C39 | The sixth alert: an automation stopped | Server, Portal | five kinds of alert, each from the resource's status; a table that takes no other kind | section Alerts, The sixth alert: `automation-stopped`, one for each automation, from the run log, on a run that failed or fell silent and on a pause by another automation, mailed and shown as the five are; an admin is told within 15 minutes where the mail server takes one of the three tries (ADR-0027, point 7, which amends ADR-0019) | built |
 | R.C40 | Automations from the CLI | CLI, Server | `zae` has no command for automations | section Automations, Automations from a terminal: portal-api declares the commands of the table in its descriptor of version 2, export, import and publish among them; each that changes something shows its plan and asks; `zae backup restore --wait` says how many automations the restore paused (ADR-0025; ADR-0027, point 7; ADR-0031) | approved |
 | R.C41 | The switch and the floor in the platform's resource | Operator | the resource has no field for automations | section Automations, The switch, in the resource: `spec.automations.enabled`, `.runsKeptDays` and `.floor`, and `spec.timeZone`, with the same names, ranges and refusals in the chart's values; an updated platform has the runner off, a new install writes it on, and every automation waits for its approval either way (ADR-0027, points 10 and 11) | approved |
 | R.C42 | The free-space floor | Server, Portal | the volumes are measured every hour and nothing acts on it; the alert A volume is almost full starts by its own setting alone | section Storage, The free-space floor, and figure 21, after the commands its flow calls, `portal storage` (R.C18) and those of R.C40: the start `measured`; `floor.state` with `not-measured`; the automation `zaentrum.free-space-floor` ships with the platform, ends as failed and answers nothing where the disk was not measured for more than 3 hours, pauses what fills the library below 10 % free, lifts above 15 % the pauses it set itself, and answers with the reason `below-floor` at the decision points an admin hands it; the alert also starts at the floor while the automation is on; the part **free-space floor** on the storage page sets both marks (ADR-0027, point 11) | approved |
@@ -4101,7 +4137,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | Thresholds typed and not saved | they stay in their fields when the page reads again and when another page of the portal was opened meanwhile; the browser asks before the page is reloaded or closed |
 | The thresholds were saved | the toast |
 | A threshold outside its range | the field's error |
-| The platform is not run by the operator | a warning banner; both tables empty |
+| The platform is not run by the operator | a warning banner; in both tables the sixth alert alone |
 | Couldn't load, the first read | the empty state of its error kind, with the reason and **try again** |
 | Couldn't load, a later read | a warning banner with the reason, until a read is answered; under it what was read last |
 
@@ -4181,6 +4217,8 @@ ends after 30 seconds as one that failed.
 | Paused | the state with each who paused it; **resume**, and **pause** where no admin did |
 | A copy, resumed the first time | the question with **original**, **copy** and the tick **pause original**, set; none where an admin paused the original already |
 | Automation's page, no runs | **runs** with the empty state in its small size: no runs yet |
+| Automation's page, the runs couldn't be read | **runs** with the empty state of its error kind in its small size: couldn't load the runs, with **try again**; the rest of the page stays |
+| **run now**, a start by hand is gone meanwhile | the refusal `start by hand: none`, in the dialog where one is open |
 | An automation whose addon is gone | its page and its runs, until their time is over; state `removed`; no action |
 | Approving or publishing, it changed meanwhile | the banner `question: outdated`, and under it the question again, with what it asks for now; **approve** off while it is read, and the tick for a person's data empty |
 | A command is declared otherwise than it was approved | **state** `waits for approval`; the command under **changed**, with `old` and `new` |
@@ -4218,6 +4256,7 @@ ends after 30 seconds as one that failed.
 | A run that asks | what the step shows, **yes** and **no**; after an answer who gave it and when |
 | A run that asks, another answered first | the answer given, by whom and when |
 | An answer past 64 KiB | its first 64 KiB, `cut` with its size |
+| An opened step, its texts couldn't be read whole | an error banner with **try again**; the beginnings as they are |
 | A run again from a step | the steps before `kept`; **run** with the old run, which it leads to |
 | A run again, its answers kept no longer | **run again** off |
 | A run again, a call without an answer past its 6 days | **result** `unknown` beside the command, and a tick **call again** |
@@ -4416,7 +4455,7 @@ A title has at most 80 characters and a text at most 280.
 | No good backup | “The last backup failed” · “No backup for {days} days” | “The backup of {date} failed. The newest good one is from {date}. Open backups to see why.” · with none: “The backup of {date} failed. There is no good backup yet. Open backups to see why.” · “The newest backup is from {date}. Open backups to see why none was made since.” · none was ever made: “No backup has been made since the platform was installed on {date}. Open backups to see why.” | “A backup was made on {date}.” · no start holds any more and none was made: “The backups are within the setting again.” · “Backups are off, so they are not watched now.” · “The databases run outside the platform now, so their backups are not watched here.” |
 | An update failed | “The update to {version} did not finish” · where the version is the one last checked: “The rollout of {version} did not finish” · “The check after the update to {version} failed” · on one machine: “The update to {version} was undone” · “The update to {version} did not start” | “These parts could not start: {parts}. What ran before keeps running where it can. Open operator to see why.” · one part: “This part could not start: {part}. What ran before keeps running where it can. Open operator to see why.” · more parts than fit: “These parts could not start: {parts} and {n} more. What ran before keeps running where it can. Open operator to see why.” · no part named: “The rollout did not finish. What ran before keeps running where it can. Open operator to see why.” · “{failed} of {total} checks failed: {checks}. Open operator to see the checks.” · a check without a result: “The check could not reach a result. Open operator to see why.” · “The update to {version} did not pass its check, so the machine went back to {version}. Open operator to see the checks.” · “{the updater's reason} Open operator to see more.” | “The update to {version} has finished.” · “The rollout of {version} has finished.” · “The check has passed.” · “The update to {version} is done.” |
 
-The sixth alert, with R.C39:
+The sixth alert:
 
 | Alert | Title | Text | When it ends |
 |---|---|---|---|
@@ -4452,12 +4491,12 @@ as a space, in a title, a text and a log line alike.
 | Not run by the operator | “This platform is not run by the operator, so nothing watches it from here.” |
 | **save** refused by the cluster | “The portal is not allowed to change the alert settings. Update the operator, which gives the portal that right.” · “The cluster refused the alert settings.” · “The cluster does not know alert settings. Update the operator, which brings them.” · reading, and any other failure: as on the mail page |
 | Couldn't load | couldn't load the alerts · try again |
-| portal-api's log | at the start: “alerts: the platform's status is read every 60s; an alert is kept 90 days after it ends” · once, while it is so: “alerts: the platform is not run by the operator, so no alert is raised” · “alerts: the platform's resource could not be read, so no alert starts or ends: {the cluster's words}” · “alerts: the resource is younger than 1 hour, so no alert is raised yet” · an alert: “alerts: {kind} about {about} started” · “alerts: {kind} about {about} ended” · the settings: “alerts: {who} saved the alert settings” · “alerts: the settings were not saved: {the cluster's words}” · the sweep: “alerts: {n} that ended more than 90 days ago went” · the mails: “mail: {an alert} was sent” · “mail: {an alert} was refused ({reason}); it is tried again in 5 minutes” · “mail: {an alert} was given up after 3 tries ({reason})” · “mail: an alert was not sent: one was sent less than a day ago” · “mail: the admins could not be read, so an alert went to the further addresses alone: {error}” · the portal's own database or the cluster failing: “alerts: the active alerts could not be read, so none starts or ends: {error}” · “alerts: {kind} about {about} could not be started: {error}” · “alerts: {kind} about {about} could not be ended: {error}” · “alerts: {kind} about {about} could not be written again: {error}” · “alerts: the tries of the alerts' mails could not be read: {error}” · “alerts: what became of an alert's mail could not be kept: {error}” · “alerts: whether a start was mailed in the last 24 hours could not be read, so it is mailed: {error}” · “alerts: the alerts past their keeping stay for now: {error}” · “alerts: a check stopped at an error, and the next one runs: {error}” · where the page or the bell asks, once while it is so: “alerts: the platform's resource could not be read: {the cluster's words}” · {the cluster's words} of a cluster that gives no answer are “no answer in time”, “connection refused” or “no answer”, without its address |
+| portal-api's log | at the start: “alerts: the platform's status is read every 60s; an alert is kept 90 days after it ends” · once, while it is so: “alerts: the platform is not run by the operator, so no alert is raised but the automations'” · “alerts: the platform's resource could not be read, so no alert starts or ends: {the cluster's words}” · “alerts: the resource is younger than 1 hour, so no alert is raised yet” · an alert: “alerts: {kind} about {about} started” · “alerts: {kind} about {about} ended” · the settings: “alerts: {who} saved the alert settings” · “alerts: the settings were not saved: {the cluster's words}” · the sweep: “alerts: {n} that ended more than 90 days ago went” · the mails: “mail: {an alert} was sent” · “mail: {an alert} was refused ({reason}); it is tried again in 5 minutes” · “mail: {an alert} was given up after 3 tries ({reason})” · “mail: an alert was not sent: one was sent less than a day ago” · “mail: the admins could not be read, so an alert went to the further addresses alone: {error}” · the portal's own database or the cluster failing: “alerts: the active alerts could not be read, so none starts or ends: {error}” · “alerts: {kind} about {about} could not be started: {error}” · “alerts: {kind} about {about} could not be ended: {error}” · “alerts: {kind} about {about} could not be written again: {error}” · “alerts: the tries of the alerts' mails could not be read: {error}” · “alerts: what became of an alert's mail could not be kept: {error}” · “alerts: whether a start was mailed in the last 24 hours could not be read, so it is mailed: {error}” · “alerts: the alerts past their keeping stay for now: {error}” · “alerts: a check stopped at an error, and the next one runs: {error}” · where the page or the bell asks, once while it is so: “alerts: the platform's resource could not be read: {the cluster's words}” · {the cluster's words} of a cluster that gives no answer are “no answer in time”, “connection refused” or “no answer”, without its address |
 
 In portal-api's log, {kind} is `part-not-ready`, `volume-full`, `certificate-ends`,
-`no-good-backup` or `update-failed`, with R.C39 `automation-stopped` too, and {about} the alert's subject: the part's name, the
-disk's first volume, `certificate`, `backups`
-or `update`. {an alert} is “an alert” or
+`no-good-backup`, `update-failed` or `automation-stopped`, and {about} the alert's
+subject: the part's name, the disk's first volume, `certificate`, `backups`,
+`update` or the automation's full name. {an alert} is “an alert” or
 “an alert's end”. {reason} is why the mail server did not take it (`unreachable`,
 `encryption`, `certificate`, `sign-in`, `sender`, `recipient`, `timeout` or `answered`),
 or the code of why mail is not ready. {who} is the admin's username, and {error} the error as Go
@@ -4536,7 +4575,7 @@ are written as they come there.
 | `automations.field.*` | `automation`: automation · `from`: from · `version`: version · `state`: state · `last-run`: last run · `next-run`: next run · `draft`: draft · `release`: release · `name`: name · `starts`: starts · `approved`: approved version · `approved-by`: approved by · `approved-on`: approved on · `copied-from`: copied from · `original-now`: original now · `paused-by`: paused by · `by-admin`: admin · `by-restore`: restore · `time-zone`: time zone · `refused`: refused |
 | `automations.from.*` | `platform`: platform · `own`: own · an addon: its title |
 | `automations.state.*` | `draft`: draft · `on`: on · `paused`: paused · `waiting`: waits for approval · `left-out`: left out · `removed`: removed |
-| `automations.start.*` | `fact`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand · `flow`: an automation · `failed`: a failed run |
+| `automations.start.*` | `fact`: a fact · `schedule`: schedule · `point`: decision point · `measured`: each measuring · `hand`: by hand · `flow`: an automation · `failed`: a failed run · `no-hand`: start by hand: none |
 | `automations.part.*` | `parameters`: parameters · `may-do`: may do · `flow`: flow · `steps`: steps · `versions`: versions · `runs`: runs |
 | `automations.action.*` | `approve`: approve · `run`: run now · `pause`: pause · `resume`: resume · `copy`: copy · `compare`: compare · `remove`: remove · `new`: new · `edit`: edit · `import`: import · `export`: export · `withdraw`: withdraw approval · `change`: change · `open`: open · `save`: save · `cancel`: cancel · `more`: show more |
 | `automations.none`, `.no-runs` | no automations · no runs yet |
@@ -4569,7 +4608,7 @@ are written as they come there.
 | `automations.versions.*` | `take`: take as draft · `without`: places: left out |
 | `automations.remove.*` | `title`: remove {title} · `text`: deleted: versions, draft, parameters |
 | `automations.kind.*` | `title`: title facts · `file`: file facts · `log`: step log · `person`: data about a person |
-| `automations.run.*` | `run`: run · `started`: started · `ended`: ended · `started-by`: started by · `took`: took · `progress`: progress · `progress-value`: {n} of {total} · `reason`: reason · `waits-for`: waits for · `until`: until · `fact`: a fact · `clock`: the time · `action`: the end of an action · `person`: an answer · `flow`: an automation · `place`: a place · `steps`: steps · `time`: time · `step`: step · `kind`: kind · `answer`: answer · `given`: given · `question`: question · `adapter`: adapter · `model`: model · `details`: details |
+| `automations.run.*` | `run`: run · `started`: started · `ended`: ended · `started-by`: started by · `took`: took · `progress`: progress · `progress-value`: {n} of {total} · `reason`: reason · `waits-for`: waits for · `until`: until · `fact`: a fact · `clock`: the time · `action`: the end of an action · `person`: an answer · `flow`: an automation · `place`: a place · `steps`: steps · `time`: time · `step`: step · `kind`: kind · `answer`: answer · `given`: given · `question`: question · `adapter`: adapter · `model`: model · `tries`: tries · `until-done`: until done · `details`: details |
 | `automations.run.state.*` | `running`: running · `waiting`: waiting · `paused`: paused · `done`: done · `stopped`: stopped · `failed`: failed · `kept`: kept · `test`: test · `not-called`: not called |
 | `automations.run.again.*` | `again`: run again · `version`: version · `its-own`: {n}, old run · `now`: {n}, current · `of`: run · `result`: result · `unknown`: unknown · `call`: call again |
 | `automations.run.cut` | cut · {size} |
@@ -4577,7 +4616,7 @@ are written as they come there.
 | `automations.run.reason.*` | `refused`: refused · `no-answer`: no answer · `value-missing`: value missing · `command-changed`: command changed · `answer-too-large`: answer too large · `selection-changed`: selection changed · `script-error`: script error · `over-limit`: over its limit · `not-declared`: not declared · `ended-early`: ended early · `runner-stopped`: runner stopped · `no-adapter`: no adapter · `not-approved`: not approved · `by-admin`: by an admin · `restored`: restored · `switched-off`: switched off · `withdrawn`: approval withdrawn · `removed`: removed · `paused`: paused |
 | `automations.run.step.*` | `plan`: plan · the others as in `automations.flow.kind.*` |
 | `automations.run.stop`, `.stop-title`, `.stop-begun`, `.stop-retiring` | stop · stop run · begun actions: continue · retiring: stops |
-| `automations.run.none`, `.failed`, `.gone` | no steps yet · couldn't load the run · no such run |
+| `automations.run.none`, `.failed`, `.runs-failed`, `.gone` | no steps yet · couldn't load the run · couldn't load the runs · no such run |
 | `automations.script.*` | `try`: try · `run`: run · `then`: past answer · `now`: answer now · `same`: same · `different`: different · `steps`: steps of the script · `take`: take |
 | `automations.points.*` | `point`: point · `handed-to`: handed to · `default`: default · `outcomes`: outcomes · `deadline`: deadline · `waiting`: waiting · `none`: no decision points · `failed`: couldn't load the decision points · `service`: service: {service}, no answer |
 | `automations.adapters.*` | `adapter`: adapter · `questions`: questions go · `hour`: questions an hour · `last-hour`: last hour · `default`: default · `setup`: setup · `connect`: connect · `disconnect`: disconnect · `none`: no model adapters · `failed`: couldn't load the model adapters |
