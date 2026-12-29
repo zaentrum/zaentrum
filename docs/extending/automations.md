@@ -134,7 +134,9 @@ portal-api. For a command that says `key`:
 - While the first still runs: **`409`** with `{"code": "key-running"}`.
 - The key with another request: refuse it, **`key-used`**.
 - Where the first broke off without an end, **never start a second one beside
-  it**: finish it, or say that it broke off.
+  it**: finish it, or answer **`500`** with `{"code": "key-broken-off"}`.
+- **Look the key up before anything else** but the pass. A refusal that comes
+  before says nothing of the first call.
 
 ## What your answer says
 
@@ -144,4 +146,8 @@ portal-api. For a command that says `key`:
 | `4xx` other than `408` | **refused: nothing was done.** `code`, or `error`, is your word for why, in lowercase letters, digits, hyphens and underscores |
 | `409` `key-running`, `408`, any `5xx`, a redirect, no answer in time, an answer that is no JSON | nobody knows. The same request may come again with its key |
 
-So answer `4xx` only where nothing was done.
+So answer `4xx` only where nothing was done. To a call that comes again with its
+key after no answer, a `4xx` ends the step as `no answer`: nobody knows what the
+first one did. `409` with `{"code": "selection-changed"}` alone has the platform
+ask for the plan again and call with a new key, so say it only of a call you
+have not begun.
