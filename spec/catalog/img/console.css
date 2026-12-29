@@ -71,6 +71,30 @@
   gap: var(--s-2);
   margin: var(--s-2) 0 var(--s-1);
 }
+.kat__obj-still {
+  flex: none;
+  width: 20rem;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: flex-start;
+  background: var(--surface);
+}
+.kat__episode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  margin-bottom: var(--s-3);
+}
+.kat__way-back,
+.kat__neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
 .kat__facet {
   margin-top: var(--s-4);
 }
