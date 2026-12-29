@@ -1327,7 +1327,7 @@ its kind exists.
 
 ## Storages
 
-Proposed, with K.C37. The view **storages** of catalog admin is in the
+Approved, with K.C37. The view **storages** of catalog admin is in the
 navigation, after libraries, only while the platform mounts a further volume
 and the library's layout is `v2`. What a storage is, and its rules, are in
 [the library](./library.md#storages).
@@ -1344,7 +1344,7 @@ One table, a row for each storage:
 | **promised** | what the titles under way still need; “0 MB” for nothing |
 | **leaves free** | “5 %” |
 | **when full** | “wait”, or a storage's name; “—” for a storage that takes no new titles |
-| **originals** | “kept” or “as set” |
+| **originals** | “kept” or “as set”; the column, and its select in the dialog, only where katalog-manager says it of a storage (L.C26) |
 | **titles** | how many movies and episodes lie on it |
 
 A row's menu holds **edit** and, for a storage without a title, **remove**,
@@ -1359,8 +1359,10 @@ storage**.
 A title's tab details has **storage** under the form, beside its library, while
 there is more than one. A title that waits for its storage or for room says so
 as every title that waits does (section A title that waits): **waits for**
-“storage”, which katalog-manager writes as `waits_for=storage-away`, or “room”,
-written as `waits_for=no-room`.
+“storage”, which katalog-manager writes as `waits_for=storage-away`; “room”,
+written as `waits_for=no-room`; or “fast: not mounted”, with the storage's name,
+written as `waits_for=not-mounted:fast`, where the step's worker has no such
+volume.
 
 ## Scans
 
@@ -2222,7 +2224,7 @@ that is the owner's, or takes away something the console has today.
 | K.C34 | movies, series and other, as a table or as posters | Catalog console | one view, titles, with every type in one table; a status of the pipeline's steps alone, which for a series is its own steps'; no posters | the views of the section Movies, series and other and their place in the navigation: movies and series as a table or as posters, the choice remembered for each in the browser; other as a table, in the navigation only while it holds something; search, filters, sort and count the same in table and posters and in the address; the marks on posters; the status of the section A title's status; the app's own address leads to movies. The list of the newest 200, for a katalog-manager without `titles`, goes. Replaces the list of K.C4 | built |
 | K.C35 | A series on one page, and an episode with its way back and on | Catalog console | a series' page has ten tabs, its episodes in a tree on the second, each season with episodes, done, failed, in progress and other; an episode's page leads back to the series or to titles, and to no other episode | the sections A series' page and An episode's page: the head with seasons, episodes, ready, files gone, size, genres and age; every season, which opens and closes, with its episodes, each with number, picture, title, length and status; expand all and collapse all; one season open at first; the series' own tabs below; on an episode the way back to series and season and the episodes before and after; the tab episodes and its button refresh go | built |
 | K.C36 | Series and episodes from the CLI | CLI, Server | `zae catalog titles` lists every item with the pipeline's status, and `title` shows a series as any other title | section From a terminal, The titles: katalog-manager declares `zae catalog series`, `series csv` and `episodes`, `titles` takes `--view`, and `titles` and `title` say the title's status, `title` a series' numbers and an episode's neighbours, in its capability descriptor (ADR-0025) | built |
-| K.C37 | storages | Catalog console | none | the view storages, the storage on a title's tab details, and room as what a title waits for, as the section Storages sets them out, on the operations of L.C20 to L.C22 and L.C26 ([the library](./library.md)) (ADR-0028) | proposed |
+| K.C37 | storages | Catalog console | none | the view storages, the storage on a title's tab details, and room or a volume that is not mounted as what a title waits for, as the section Storages sets them out, on the operations of L.C20 to L.C22 and L.C26 ([the library](./library.md)) (ADR-0028) | approved |
 | K.C39 | A title's files: original, storage and the path within it | Catalog console, CLI, Server | the console and `zae` show the path inside the catalog's container, and as a file's kind the catalog's own word, `primary` | section How a file is named: kind, storage and path everywhere the console, its CSV files and `zae` show where a file lies, on the fields of the section A file's storage and path | built |
 | K.C40 | The episodes a series lacks | Server | a series is read without the lists of its seasons, and nothing says which episodes the library lacks | katalog-manager reads each matched series' episode list, keeps it in a table of its own and reads it again as the section Missing episodes sets out; it answers `gapCount`, `episodeList`, `episodeGaps`, `titles` by gaps, `gaps.csv` and the column in `titles.csv` (section The episode lists) | built |
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
@@ -2335,7 +2337,7 @@ built keeps its words.
 | A library's page, delete | “delete” · “delete library” · “The library goes. Its folders are free again, and no file is deleted.” · “Move its titles to” · “Its 412 titles move to the library chosen. Its folders are free again, and no file is deleted.” · “Its 1 title moves to the library chosen. Its folders are free again, and no file is deleted.” · “cancel” · “Library deleted” · “Couldn't delete the library.” |
 | libraries, the mistakes | the server's sentences for a name and an interval ([the library](./library.md), section Words): “Give the library a name of 1 to 60 characters.” · “A library with this name already exists. Choose another name.” · “Use an interval from 1 minute to 7 days.” |
 | libraries, nothing yet | “no libraries yet” · “A library is a set of folders that hold movies or shows. Add one to take its files in.” · “add library” |
-| storages, once K.C37 is built | “storages” · the columns “name” · “state” · “new titles” · “size” · “free” · “promised” · “leaves free” · “when full” · “originals” · “titles” · the states “connected” · “nearly full” · “full” · “away” · “yes” · “no” · “wait” · “kept” · “as set” · “edit” · “remove” · “remove storage” · “add storage” · “volume” · “cancel” · “save changes” · the toasts “Storage added” · “Storage saved” · “Storage removed” · on a title “storage” · “waits for” · “room” |
+| storages, once K.C37 is built | “storages” · the columns “name” · “state” · “new titles” · “size” · “free” · “promised” · “leaves free” · “when full” · “originals” · “titles” · the states “connected” · “nearly full” · “full” · “away” · “yes” · “no” · “wait” · “kept” · “as set” · “edit” · “remove” · “remove storage” · “add storage” · “volume” · “cancel” · “save changes” · the toasts “Storage added” · “Storage saved” · “Storage removed” · on a title “storage” · “waits for” · “room” · “{storage}: not mounted” |
 | scans, the view | “scans” · the filters “library” · “started by” · “all” · “an admin” · “the schedule” · “a file change” · “state” · “running” · “done” · “failed” · “changes” · “with changes” · the columns “when” · “library” · “started by” · “state” · “added” · “changed” · “gone” · “passed over” · “took” · what started a scan, in the server's words · “42 s” · “3 min” · “scan now” · “every library” · “scan started” · “3 scans started” · “couldn’t start the scan” |
 | scans, a library by itself | “scans” · “next scan” · “watching” · “on” · “unavailable” · “when files change” · “every 30 minutes” · “every hour” · “every 6 hours” · “every day” · “every 2 days” · “only by hand” · under what started a scan, “the changed files” |
 | scans, the toolbar on a narrow screen | “sort” · “when” · “added” · “changed” · “gone” · “passed over” · “took” |

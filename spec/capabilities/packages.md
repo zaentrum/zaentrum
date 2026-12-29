@@ -251,7 +251,7 @@ flowchart LR
 | 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
 | 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
 | 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
-| 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 5 | 0 | 0 | 0 |
+| 42 | [Storages looked after](#storages-looked-after) | New titles on another storage, The catalog console | 5 | 4 | 1 | 0 | 0 |
 | 43 | [Titles moved between storages](#titles-moved-between-storages) | Storages looked after | 1 | 1 | 0 | 0 | 0 |
 | 44 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 45 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
@@ -1070,11 +1070,11 @@ Proposed, and later, nothing waits for it: the platform's services get names alo
 
 ## Storages looked after
 
-Proposed: further volumes measured and checked, originals retired on named storages, the console's view, and the format's tools and the documentation with several storages (ADR-0028). After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
+Proposed: further volumes measured and checked, originals retired on named storages, and the format's tools and the documentation with several storages (ADR-0028). K.C37, the console's view, is approved and comes first. After: [New titles on another storage](#new-titles-on-another-storage), [The catalog console](#the-catalog-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C37](../catalog/console.md#changes) | storages | Catalog console | proposed |
+| [K.C37](../catalog/console.md#changes) | storages | Catalog console | approved |
 | [L.C25](../catalog/library.md#changes) | Further volumes measured and checked | Operator, Portal, Server | proposed |
 | [L.C26](../catalog/library.md#changes) | Retiring originals on named storages | Server | proposed |
 | [L.C29](../catalog/library.md#changes) | The format and the documentation with several storages | Docs, Server | proposed |
