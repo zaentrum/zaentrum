@@ -210,7 +210,7 @@ Nothing serves 47 of the 337 capabilities yet: no app or face has them, and no s
 | fields of the operator's resources | 107 | a setting |  |
 | environment variables | 324 | a setting |  |
 | the catalog's settings | 52 | a setting |  |
-| constants in the code | 1799 | listed | 290 in a setting |
+| constants in the code | 1803 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

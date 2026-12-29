@@ -278,7 +278,7 @@ What happens between the platform's steps, where an admin can change it: drawing
 | Run an approved automation by hand or on a schedule, and read each run | admin | partial | no | [The runner](../portal/operations.md#the-runner), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
 | Read what an automation told the admins | admin | no | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page) |
 
-- Keep automations, each with a draft and numbered versions: the pages list them, show one, copy, remove and set it; the editor has a draft's list, without the forms and the drawing
+- Keep automations, each with a draft and numbered versions: the pages list, show, copy, remove and set them; the editor draws a draft and lists it, its code and publishing go through the API
 - Approve what an automation may do, withdraw it, pause it and resume it: the pages approve, withdraw and pause; publishing, and resuming what a restore paused, go through the API
 - Run an approved automation by hand or on a schedule, and read each run: the pages start, list, show and stop runs, not drawn on the flow yet; the switch is set in the resource or through the API
 - Read what an automation told the admins: portal-api keeps each for 90 days and answers them; the bell doesn't show them yet

@@ -1566,7 +1566,7 @@ constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,Backu
 constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:47
 constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:48
 constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:73
-constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:29
+constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:39
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
 constant:zaentrum-portal:Loading.QUIET_MS,constant,zaentrum-portal,Loading.QUIET_MS,400,,src/home/Loading.tsx:7
 constant:zaentrum-portal:LogsConsole.LIVE_MS,constant,zaentrum-portal,LogsConsole.LIVE_MS,4000,,src/debug/LogsConsole.tsx:8
@@ -1692,13 +1692,15 @@ constant:zaentrum-portal:decode.mostNested,constant,zaentrum-portal,decode.mostN
 constant:zaentrum-portal:draft.GIVE_UP_MS,constant,zaentrum-portal,draft.GIVE_UP_MS,30_000,,src/lib/draft.ts:72
 constant:zaentrum-portal:draft.LATE_MS,constant,zaentrum-portal,draft.LATE_MS,10_000,,src/lib/draft.ts:70
 constant:zaentrum-portal:draft.SAVE_AFTER_MS,constant,zaentrum-portal,draft.SAVE_AFTER_MS,1000,,src/lib/draft.ts:69
+constant:zaentrum-portal:drawing.BRANCH_GAP,constant,zaentrum-portal,drawing.BRANCH_GAP,24,,src/lib/flow/drawing.ts:45
 constant:zaentrum-portal:drawing.CARD_HEIGHT,constant,zaentrum-portal,drawing.CARD_HEIGHT,62,,src/lib/flow/drawing.ts:37
 constant:zaentrum-portal:drawing.CARD_WIDTH,constant,zaentrum-portal,drawing.CARD_WIDTH,168,,src/lib/flow/drawing.ts:36
 constant:zaentrum-portal:drawing.EXIT_LINE,constant,zaentrum-portal,drawing.EXIT_LINE,18,,src/lib/flow/drawing.ts:38
-constant:zaentrum-portal:drawing.FRAME_HEAD,constant,zaentrum-portal,drawing.FRAME_HEAD,56,,src/lib/flow/drawing.ts:40
-constant:zaentrum-portal:drawing.FRAME_PAD,constant,zaentrum-portal,drawing.FRAME_PAD,24,,src/lib/flow/drawing.ts:39
-constant:zaentrum-portal:drawing.GAP_X,constant,zaentrum-portal,drawing.GAP_X,72,,src/lib/flow/drawing.ts:42
-constant:zaentrum-portal:drawing.GAP_Y,constant,zaentrum-portal,drawing.GAP_Y,24,,src/lib/flow/drawing.ts:43
+constant:zaentrum-portal:drawing.FRAME_FOOT,constant,zaentrum-portal,drawing.FRAME_FOOT,8,,src/lib/flow/drawing.ts:44
+constant:zaentrum-portal:drawing.FRAME_HEAD,constant,zaentrum-portal,drawing.FRAME_HEAD,48,,src/lib/flow/drawing.ts:43
+constant:zaentrum-portal:drawing.FRAME_SIDE,constant,zaentrum-portal,drawing.FRAME_SIDE,16,,src/lib/flow/drawing.ts:42
+constant:zaentrum-portal:drawing.GAP_X,constant,zaentrum-portal,drawing.GAP_X,48,,src/lib/flow/drawing.ts:47
+constant:zaentrum-portal:drawing.GAP_Y,constant,zaentrum-portal,drawing.GAP_Y,24,,src/lib/flow/drawing.ts:48
 constant:zaentrum-portal:editing.PAUSE_MS,constant,zaentrum-portal,editing.PAUSE_MS,1000,,src/lib/editing.ts:13
 constant:zaentrum-portal:engine.mostLimit,constant,zaentrum-portal,engine.mostLimit,30 * 24 * time.Hour,,server/internal/runner/engine.go:25
 constant:zaentrum-portal:engine.mostSending,constant,zaentrum-portal,engine.mostSending,6 * 24 * time.Hour,,server/internal/runner/engine.go:28
@@ -1797,6 +1799,8 @@ constant:zaentrum-portal:peoplecodes.codesPause,constant,zaentrum-portal,peoplec
 constant:zaentrum-portal:peoplecodes.codesTimeout,constant,zaentrum-portal,peoplecodes.codesTimeout,30 * time.Second,,server/internal/api/peoplecodes.go:44
 constant:zaentrum-portal:peoplecodes.deletionEnds,constant,zaentrum-portal,peoplecodes.deletionEnds,10 * time.Minute,,server/internal/api/peoplecodes.go:52
 constant:zaentrum-portal:ratelimit.maxKeys,constant,zaentrum-portal,ratelimit.maxKeys,100_000,,server/internal/ratelimit/ratelimit.go:16
+constant:zaentrum-portal:reach.MARGIN,constant,zaentrum-portal,reach.MARGIN,8,,src/automations/editor/reach.tsx:20
+constant:zaentrum-portal:reach.PATIENCE,constant,zaentrum-portal,reach.PATIENCE,120,,src/automations/editor/reach.tsx:22
 constant:zaentrum-portal:rights.MaxStreams,constant,zaentrum-portal,rights.MaxStreams,10,,server/internal/people/rights.go:34
 constant:zaentrum-portal:run.longest,constant,zaentrum-portal,run.longest,36500 * 24 * time.Hour,,server/internal/flow/run.go:58
 constant:zaentrum-portal:run.mostNamed,constant,zaentrum-portal,run.mostNamed,20,,server/internal/runner/run.go:157
