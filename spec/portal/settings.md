@@ -18,8 +18,8 @@ pattern: every setting has exactly one place where it is changed.
 | The free-space floor (approved, R.C42) | Settings → **storage** → **free-space floor** ([the floor](./operations.md#the-free-space-floor)) | Admins |
 
 The rows with a number are the changes of
-[Running the platform](./operations.md#changes) with those numbers; nothing of
-them is built.
+[Running the platform](./operations.md#changes) with those numbers; each
+change's row there says what of it is built.
 
 ## An automation's parameters
 
