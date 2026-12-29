@@ -160,8 +160,8 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|
 | Web | 95 | 19 | 30 | 191 | 1 |
 | Phone | 85 | 42 | 30 | 178 | 1 |
-| Android TV | 90 | 24 | 28 | 193 | 1 |
-| Samsung TV | 59 | 26 | 56 | 194 | 1 |
+| Android TV | 91 | 23 | 28 | 193 | 1 |
+| Samsung TV | 60 | 25 | 56 | 194 | 1 |
 | Portal | 53 | 18 | 30 | 235 | 0 |
 | Catalog console | 18 | 14 | 27 | 277 | 0 |
 | CLI | 57 | 12 | 46 | 221 | 0 |
@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 602 | 563 | 39 | 27 | 398 | 173 | 0 |
+| 602 | 563 | 39 | 27 | 397 | 174 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it

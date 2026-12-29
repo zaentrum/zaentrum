@@ -229,7 +229,7 @@ flowchart LR
 | 8 | [Getting started](#getting-started) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 20 | 4 | 11 | 5 | 0 |
 | 9 | [Home](#home) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 25 | 1 | 21 | 3 | 0 |
 | 10 | [Movies and shows](#movies-and-shows) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 21 | 0 | 20 | 1 | 0 |
-| 11 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 0 | 25 | 2 | 0 |
+| 11 | [The title page](#the-title-page) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 27 | 0 | 24 | 3 | 0 |
 | 12 | [People](#people) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 11 | 0 | 11 | 0 | 0 |
 | 13 | [Watchlist and lists](#watchlist-and-lists) | The frame, and the design system in the apps, When something goes wrong, Every text from the message catalogue, in the person's language | 17 | 0 | 15 | 2 | 0 |
 | 14 | [Movies and shows apart in the lists](#movies-and-shows-apart-in-the-lists) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
@@ -481,7 +481,7 @@ A film or a show, and what can be done with it. After: [The frame, and the desig
 | [6.C10](../chino/title-actions.md#69-changes) | The list picker: the design system's multi select, and its way to a new list | Web, Phone app, Android TV | approved |
 | [6.C11](../chino/title-actions.md#69-changes) | The description | Web, Samsung TV | approved |
 | [6.C12](../chino/title-actions.md#69-changes) | starring, the crew and the subtitles | Web, Phone app, Android TV, Samsung TV | approved |
-| [6.C13](../chino/title-actions.md#69-changes) | TV: the starring cards with photos | Android TV, Samsung TV | approved |
+| [6.C13](../chino/title-actions.md#69-changes) | TV: the starring cards with photos | Android TV, Samsung TV | built |
 | [6.C14](../chino/title-actions.md#69-changes) | No Analyzed fact | Web, Phone app, Samsung TV | approved |
 | [6.C15](../chino/title-actions.md#69-changes) | The headings and the season's words | Web, Phone app, Android TV, Samsung TV | approved |
 | [6.C16](../chino/title-actions.md#69-changes) | The seasons: specials last, the first numbered season open | Web, Phone app, Android TV | approved |
