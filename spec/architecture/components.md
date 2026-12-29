@@ -11,10 +11,10 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 91 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
-| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 105 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
-| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 91 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
-| `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 79 | 21 | ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026 |
+| `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 91 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
+| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 105 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
+| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 91 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
+| `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 79 | 21 | ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-tvos` | an app for Apple TV | app | missing | — | — | — | — | — |
 | `chino-webos` | an app for LG TVs | app | missing | — | — | — | — | — |
 | `chino-roku` | an app for Roku players | app | missing | — | — | — | — | — |
@@ -41,7 +41,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `chino-api` | chino's API, for every app | service | runs | [chino-api](https://github.com/zaentrum/chino-api) | `chino-api` | 98 | 26 | ADR-0001, ADR-0005, ADR-0022, ADR-0023, ADR-0018, ADR-0021, ADR-0025 |
+| `chino-api` | chino's API, for every app | service | runs | [chino-api](https://github.com/zaentrum/chino-api) | `chino-api` | 98 | 26 | ADR-0001, ADR-0005, ADR-0022, ADR-0023, ADR-0018, ADR-0021, ADR-0025, ADR-0033 |
 | `chino-stream` | the stream origin: packages and the renditions made while playing | service | runs | [chino-stream](https://github.com/zaentrum/chino-stream) | `chino-stream` | 13 | 16 | ADR-0002, ADR-0004, ADR-0013, ADR-0018, ADR-0028, ADR-0032 |
 | `live-worker` | warm GPU workers for the renditions made while playing | service | runs | [live-worker](https://github.com/zaentrum/live-worker) | `live-worker` | 3 | 16 | ADR-0013, ADR-0017, ADR-0028, ADR-0032 |
 | `notifications` | push to the apps | service | idle | [notifications](https://github.com/zaentrum/notifications) | — | — | — | ADR-0019 |

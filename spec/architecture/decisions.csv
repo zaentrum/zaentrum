@@ -30,3 +30,4 @@ adr,components,capabilities,note
 0029,katalog-manager;katalog-manager-ui;zae;media,move-title-storage;pass-on-finished-titles;keep-several-storages;verify-versions,"one field of a storage; copied, read back, switched in one transaction, the old copy deleted last"
 0031,portal-api;zaentrum-portal;zaentrum-operator;zae,run-declared-commands,"one definition of an automation, drawn and as code; versions, a draft, approval by the hash of the meaning"
 0032,katalog-manager;katalog-api;analyzer;transcoder;packager;chino-stream;live-worker;zaentrum-operator;sample-addon;media,mount-storage-anywhere;hand-over-file;keep-several-storages,"a file's name is its storage and a path; each service has a mount table of its own"
+0033,chino-api;chino-web;chino-mobile;chino-androidtv;chino-tizen,see-playing-devices;control-own-devices;move-between-devices;leave-device-out,"one connection an app, while it is open; between instances through the database, no Kafka; nothing kept over time"

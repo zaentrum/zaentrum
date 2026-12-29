@@ -862,6 +862,160 @@ and closes the session when it leaves.
   Nothing over time is kept. The sessions go with the account when it is
   deleted.
 
+### A person's own devices
+
+Proposed: changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md), whose
+section 14.7 says what the apps do with it. chino-api tells each device of a
+person what plays on the others, and carries what one asks of another
+([ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md)).
+
+| Route of chino-api | What it does |
+|---|---|
+| `POST /api/v1/me/devices/connect` | the device is there, for as long as this request stays open: it answers a stream of events (`text/event-stream`) |
+| `POST /api/v1/me/devices/{ref}/ask` | asks one of the bearer's own devices for one thing, and answers when that device has |
+| `POST /api/v1/me/devices/asks/{id}` | the asked device's answer |
+| `POST /api/v1/play/sessions/{id}/take` | takes a stream over from another device of the bearer's (Moving, below) |
+
+**The connection.** The request carries the bearer in its header, never in its
+address, and says who connects:
+
+```json
+{
+  "device": { "id": "…", "name": "Living Room TV", "kind": "tv" },
+  "client": "chino-androidtv 1.9.0",
+  "shown": true,
+  "can": ["play", "pause", "seek", "back", "forward", "skip", "next", "previous", "audio", "subtitles", "stop", "start"]
+}
+```
+
+`shown` is the device's switch, Show on my other devices. `can` names the asks
+the app can do; one without a volume of its own leaves `volume` out. The first
+event is the whole list, and each later one a change of it:
+
+```
+event: hello
+data: {"ref":"d_7Qm…","devices":[{"ref":"d_x81…","name":"Living Room TV","kind":"tv","connected":true,"can":["play","pause","…"],
+      "playing":{"session":"…","itemId":"…","extraId":null,"title":"Pioneer One","code":"S01E03","state":"playing","positionSec":1043,
+      "ageMs":400,"durationSec":2483,"rate":1,"audio":"a0","subtitle":null,"volume":80,"muted":false,"part":null,"startedAt":"2026-11-15T18:42:00Z"}}]}
+
+event: device
+data: {"ref":"d_x81…", …the same fields, whole…}
+
+event: gone
+data: {"ref":"d_x81…"}
+
+event: ask
+data: {"id":"…","from":"Alex's phone","do":"seek","positionSec":1200}
+
+event: catalog
+data: {…what GET /api/v1/events sends…}
+```
+
+- **`ref`** stands for a device of this account, made from the account's id and
+  the installation id with a key of the server's. The installation id itself is
+  never sent to another device: the account lock counts wrong codes by it.
+- **`ageMs`** is how old the position is by the server's clock, so a device
+  whose clock is wrong counts on from the right place.
+- **`catalog`** carries the events of `GET /api/v1/events`, so an app needs one
+  connection and not two. The older route stays as it is for older apps, which
+  would take any other event for a change of the catalog.
+- **Kept open.** The server sends a comment every 20 seconds; an app that hears
+  nothing for 45 seconds connects again, after 1, 2, 4 and then every 8
+  seconds. A proxy in front that ends long requests costs a new connection and
+  nothing else: `hello` brings the whole list. The connection ends with the
+  sign-in it was opened with; the app opens the next one with its new sign-in
+  before that, and the server takes the later one as the device's. It is read
+  as a stream by fetch, which the browser of the oldest TV the Samsung app
+  supports, of 2018, is expected to do; that is tried on such a TV before
+  14.C17 is built.
+- **Not there, not known.** A device leaves when its connection has been closed
+  for 10 seconds. One that plays stays, with `connected` false, until its
+  session ends.
+
+**The beat says more.** A player sends a beat at every change, beside the one
+every 30 seconds: a start, a pause, a seek, another title, track, speed or
+level. It adds `durationSec`, `rate`, `audio`, `subtitle`, `volume`, `muted` and
+`part` (`intro`, `recap`, `credits` or null), all of them optional, and the
+state `loading`. A drag of the volume sends at most two a second. An older
+server refuses `loading`, so an app sends none of this before `/api/config` has
+said `features.devices`.
+
+**An ask** names one thing of a closed list:
+
+| `do` | With |
+|---|---|
+| `play`, `pause`, `back`, `forward`, `next`, `previous`, `stop` | nothing; back and forward are 10 seconds |
+| `seek` | `positionSec` |
+| `skip` | `part`, so that a late press skips nothing else |
+| `audio`, `subtitles` | `track`, as the title's tracks are named to the players; null for no subtitles |
+| `volume` | `level` from 0 to 100, or `muted` |
+| `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `from`, a session to take over |
+
+```
+POST /api/v1/me/devices/d_x81…/ask
+{ "do": "seek", "positionSec": 1200 }
+
+200 { "state": "playing", "positionSec": 1200 }
+```
+
+| Answer | When |
+|---|---|
+| 200 | the device did it, with its state after it |
+| 400 `ask_unknown` | not on the list, or a value it doesn't take |
+| 404 `device_gone` | no such device of this account, or it is left out or not connected: another account's device answers the same |
+| 409 `device_refused`, with `reason` | the device can't: `cannot_play`, `needs_click`, `not_now`, or the code its session was refused with |
+| 429 | more than 10 asks a second from one device |
+| 504 `device_no_answer` | nothing within 3 seconds; for `start` within 20 |
+
+The asked device answers `POST /api/v1/me/devices/asks/{id}` with
+`{"done": true, "state": "playing", "positionSec": 1200}`, or `done` false and a
+reason. An ask it receives when 3 seconds have passed by the server's clock is
+dropped. Asks reach a device in the order the server took them, so the last one
+wins. A device does only what is on the list, with titles the account may see:
+an ask is no way around a right, a cap or the limit of streams.
+
+**Moving.** The remote asks the new device for a `start` with `from`.
+
+1. The new device opens its session with `"from": "…"`, the old session's id.
+   That session, of the same person, is not counted for the limit.
+2. It loads the title, paused at the place, and calls
+   `POST /api/v1/play/sessions/{id}/take` for the old session, with
+   `{"session": "…"}`, its own.
+3. chino-api asks the old device to hand over. That pauses, saves its place and
+   answers it; an old device that says nothing for 2 seconds is taken at its
+   last position, counted on. chino-api ends the old session, `by` `moved`, for
+   which its player says nothing, and refuses positions from it after that.
+4. The call answers `{"positionSec": 1043, "state": "playing"}`, and the new
+   device goes on from there.
+
+When step 2 hasn't come 20 seconds after step 1, the new session ends and the
+old one stays. A session opened with `from` that never takes over counts from
+then on like any other, so nobody plays two streams for one.
+
+**Several instances, without Kafka.** An app's connection ends at one instance
+of chino-api, and the other device's perhaps at another. They tell each other
+through the database they share, with PostgreSQL's `NOTIFY`, in the same
+transaction as the beat. Each instance holds one connection that listens, and
+reads what changed. An ask travels in the message itself and is in no table.
+Behind a connection pooler that hands a connection out for each transaction,
+listening doesn't work ([its own
+documentation](https://www.pgbouncer.org/features.html)); chino-api then takes a
+second, direct address of the database. At its start it sends itself a message:
+when that doesn't arrive, `features.devices` is false, the routes answer 404,
+and the apps show none of it. An instance that loses its listening connection
+closes the apps' connections, so that they come back with a whole list.
+
+**What it costs.** One open request for each app in front or playing. For 20
+people with 3 devices each open at once that is 60, and one database connection
+an instance. A beat stays one small write.
+
+**What is kept.** One row for each device while it is there: the account, the
+installation id, the name, the kind, `shown` and `can`. The instance that holds
+the connection refreshes it every 20 seconds; a row nobody has refreshed for 45
+seconds counts as gone, and is deleted. Nothing is kept over time: not which
+devices a person has, not when they were on, not what was asked. An admin sees
+the streams under watching now, and no list of anybody's devices.
+
 ### The page watching now
 
 **watching now** is the people console's second view, at

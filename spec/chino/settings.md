@@ -386,6 +386,7 @@ these names:
 | watchlist | Separate movies and shows | every app (section 16.4.7) |
 | home rows | continue watching · next up · recently added movies · recently added shows · top rated | every app (section 16.4.8) |
 | downloads | Download quality · Download over Wi-Fi only | the phone app (section 16.4.3) |
+| devices | Show on my other devices | every app, where the server tells devices of each other; proposed, with changes 14.C14 to 14.C17 of [chapter 14](./casting.md), section 14.7.1 |
 | server | Connected to · change server | the phone and TV apps |
 | feedback | report a bug | every app, where the server takes reports |
 | addons | each addon and what it adds | every app, where an addon adds something ([chapter 19](./addons.md), section 19.10) |
@@ -816,6 +817,7 @@ ignored; nothing is deleted.
 | Kept on the device, or not kept | Why |
 |---|---|
 | Download quality, Download over Wi-Fi only | the device's storage and network |
+| Show on my other devices, on at first (proposed, [chapter 14](./casting.md)) | it says whether this device is one of them |
 | Picture fill ([chapter 11](./playback.md)) | the shape of the device's screen |
 | The look of subtitles ([chapter 12](./subtitles.md)) | the device's own caption settings |
 | The server, the accounts signed in and the one that is open | the device's sign-ins |

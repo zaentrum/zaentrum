@@ -1,15 +1,16 @@
 # 14 Casting
 
 Section 14.2 describes casting as it is deployed today. The sections after it
-are the target, casting as it is meant to be, and section 14.7 lists every
+are the target, casting as it is meant to be, and section 14.8 lists every
 difference between the two as a numbered change. Only a change the owner has
 approved is built, one change at a time; anything no change names stays as it
 is deployed.
 
 The chapter covers sending a title from the phone app to a TV or a speaker on
 the same network: the cast button, the bar and the full controls while casting,
-handing a title over, and what the phone says when the TV can't play it. The
-title page and the player, where casting starts, are specified in
+handing a title over, and what the phone says when the TV can't play it.
+Section 14.7 is about the devices on which chino is open already: what plays on
+one of them shows on all, and is controlled and moved from there. The title page and the player, where casting starts, are specified in
 [chapter 6](./title-actions.md) and [chapter 11](./playback.md).
 
 ## 14.1 Purpose
@@ -34,7 +35,9 @@ and the active controls in the accent blue. Labels and icons on blue are dark.
 The layouts are Google's; the figures show their parts in chino's colours. What
 chino draws itself around them is the design system's: the buttons of a
 title's page, the error banner when the TV can't play a title (section 14.5)
-and the toasts.
+and the toasts. Proposed (14.C19, 14.C21): the bar and the full controls become
+chino's own, one design for casts and for the person's own devices (section
+14.7); the cast button, its chooser and the notification stay Google's.
 
 ## 14.2 As deployed
 
@@ -186,6 +189,10 @@ Figure 14.2: The cast button on a title's page, on a phone held sideways, at
    **play** first, beside the poster and in view without scrolling.
 
 ## 14.4 While casting
+
+Sections 14.4.1 and 14.4.2 describe Google's bar and full controls. They hold
+until changes 14.C19 and 14.C21, proposed, put chino's own in their place
+(sections 14.7.2 and 14.7.4).
 
 ### 14.4.1 The bar
 
@@ -486,7 +493,351 @@ The other choice: no receiver page. A cast then starts only the TV app, and
 every other Google Cast device keeps Google's default receiver as today, with
 its subtitles as section 14.2 describes.
 
-## 14.7 Changes
+## 14.7 The person's own devices
+
+Proposed (changes 14.C11 to 14.C29). What plays on one of a person's devices
+shows on all of them, and is controlled and moved from there: a title begun on
+the TV with its own remote is in a bar on the phone, which pauses it, goes on
+with the next episode, or takes it along. It works with every device on which
+chino is open for the same account, a TV, a phone, a tablet or a browser, in
+the same home or not, because the server carries it and not the home network.
+[ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md) says why
+the server may do that here, while a TV on which chino is closed is still
+started the way of section 14.6.
+
+There is one bar, one list of devices and one set of full controls. They are
+chino's own, the same in the four apps, and show a cast as well: once they are
+built in an app, they take the place of Google's bar and Google's full
+controls of section 14.4. Google's cast button and its chooser stay Google's
+(section 14.7.9).
+
+Not in it: zap, a download that plays without the server, and music. Letting
+somebody else of the household hold the remote is for later.
+
+### 14.7.1 Which devices
+
+- **A device is there** while chino is in front on it, or plays on it. An app
+  that is closed or put away leaves the lists within 10 seconds, a browser tab
+  in the background after a minute, unless it plays. Several tabs of one
+  browser are one device.
+- **Only the same account.** A device belongs to the account that is open on
+  it. When another account is chosen, it leaves the first one's lists and
+  joins the other's. Nobody sees another account's devices, an admin neither.
+- **Its name** is the one its play sessions have
+  ([People](../portal/people.md), section A play session): the name its owner
+  gave it, else its model; in a browser, the browser and the system. Two
+  devices of one name stay two rows, told apart by their icons and by what
+  plays on them.
+- **Leaving a device out.** Settings has the group **devices** with one switch,
+  **Show on my other devices**, on at first and kept on the device
+  ([chapter 16](./settings.md)). Off, the others neither list the device nor
+  show what it plays, and nobody controls it; it still sees and controls the
+  others. Its stream counts toward the limit of streams, and is on the page
+  watching now, as before.
+- **Two devices may play at once.** Starting on a second one stops nothing on
+  the first. The bar shows the one that began last, or the one the person
+  chose; the list shows each.
+
+### 14.7.2 The bar
+
+While a title plays or is paused on another of the person's devices, every page
+of the web and of the phone app has the bar at its foot: on a phone above the
+tabs, held sideways and on a computer as the last row of the content beside the
+rail. The player and zap have none. It comes within 2 seconds of the title's
+start. Figure 14.9 shows it on a phone held upright.
+
+![Figure 14.9: The bar while the TV plays, on a phone held upright, at 360 × 780 dp](./img/devices-bar-phone.png)
+
+Figure 14.9: The bar while the TV plays, on a phone held upright, at
+360 × 780 dp.
+
+1. **The title**, with its poster, and what it does under it: “playing on
+   Living Room TV”, “paused on”, “loading on”, “no connection to”. A name that
+   is too long ends in “…”. A tap anywhere but on the two buttons opens the
+   full controls.
+2. **devices** opens the list; its icon is blue while something plays on
+   another device. Beside it, at the bar's end, **play or pause**.
+
+A thin line along the bar's upper edge says how far the title is, clear of the
+mark over the tab that is on. Figure 14.10 shows the bar on a phone held
+sideways, and figure 14.11 on a computer.
+
+![Figure 14.10: The bar on a phone held sideways, at 780 × 360 dp](./img/devices-bar-side-phone.png)
+
+Figure 14.10: The bar on a phone held sideways, at 780 × 360 dp.
+
+1. **The bar**, the last row of the content, with the same parts.
+
+![Figure 14.11: The bar on a computer, at 1280 × 800](./img/devices-bar-computer.png)
+
+Figure 14.11: The bar on a computer, at 1280 × 800.
+
+1. **devices**, then **play or pause**, at the right end. The bar is 72 px high
+   and stays while the page scrolls; the page's last row ends above it.
+
+### 14.7.3 The list of devices
+
+**devices** opens the list: a sheet at the foot of a phone, as figures 14.12
+and 14.13 show, a panel over the bar on a computer (figure 14.14), a panel at the right
+on a TV. A device that comes or leaves does so while the list is open.
+
+![Figure 14.12: The list of devices, on a phone held upright, at 360 × 780 dp](./img/devices-list-phone.png)
+
+Figure 14.12: The list of devices, on a phone held upright, at 360 × 780 dp.
+
+1. **This device** is first: “this phone”, “this tablet”, “this browser”, “this
+   TV”. The others follow by name, each with the icon of its kind: a TV, a
+   phone, a tablet, a computer.
+2. **The device the bar is about**, in blue, with the mark at its edge: its
+   name, its title, and at the right what it does.
+3. **Another device that plays** has its own title and state. A device that
+   plays nothing has its name alone.
+4. **Google's cast button**, where the system offers Google Cast: it opens
+   Google's chooser with the TVs on which chino is not open (section 14.7.9).
+
+![Figure 14.13: The list of devices, on a phone held sideways, at 780 × 360 dp](./img/devices-list-side-phone.png)
+
+Figure 14.13: The list of devices, on a phone held sideways, at 780 × 360 dp.
+
+1. **The rows**, lower than upright. A list that is longer than the screen
+   scrolls under its heading.
+
+![Figure 14.14: The list of devices, on a computer, at 1280 × 800](./img/devices-list-computer.png)
+
+Figure 14.14: The list of devices, on a computer, at 1280 × 800.
+
+1. **The panel** stands over the bar, above its button. Escape, or a click
+   beside it, closes it.
+
+What choosing a row does:
+
+| The row | What happens |
+|---|---|
+| A device that plays nothing, while a title plays | the title of the bar moves there (section 14.7.7) |
+| A device that plays nothing, while nothing plays | the device is chosen: the bar says “ready on Living Room TV”, and nothing starts |
+| A device that plays another title | the bar and the full controls turn to it; nothing is interrupted |
+| This device | the title of the bar moves here |
+
+While another device is chosen, or the bar is about it because the person chose
+or moved a title there, **play** and **resume** on a title's page start on that
+device, with the audio and the subtitles this device would have taken. If it
+plays something else, the new title takes its place at once, without a
+question, and the other title keeps its place. A title somebody began with the
+TV's own remote chooses nothing: **play** on the phone then plays on the phone.
+Choosing **this phone** ends the choice; so do the device's leaving and the
+app's closing.
+
+### 14.7.4 The full controls
+
+Figure 14.15 shows the full controls, which the bar opens, on a phone held
+upright. They are the same for a device of the person's and for a cast.
+
+![Figure 14.15: The full controls, on a phone held upright, at 360 × 780 dp](./img/devices-controls-phone.png)
+
+Figure 14.15: The full controls, on a phone held upright, at 360 × 780 dp.
+
+1. **devices** opens the list, and Google's cast button stands beside it, where
+   the system offers Google Cast. The arrow at the left closes the controls.
+2. **What it does and where**, under the title and the episode.
+3. **The seek bar**, with the intro, the recap and the credits marked as in the
+   player ([chapter 11](./playback.md)). This device counts the position on
+   between two reports. A drag is sent once, when it ends.
+4. **The row to steer**: previous episode, back 10 seconds, play or pause,
+   forward 10 seconds, next episode. Previous and next show only for an
+   episode that has one. While the intro or the recap plays, **skip intro** or
+   **skip recap** stands above the seek bar.
+5. **audio and subtitles** opens the player's own panel
+   ([chapter 12](./subtitles.md)) with the tracks of that title. Beside it the
+   volume, the level of the chino player on that device, not of the TV itself;
+   it is missing where a player has none.
+6. **stop** ends it: the player on the other device closes, and the title keeps
+   its place.
+
+Figure 14.16 shows them on a phone held sideways, and figure 14.17 on a
+computer.
+
+![Figure 14.16: The full controls, on a phone held sideways, at 780 × 360 dp](./img/devices-controls-side-phone.png)
+
+Figure 14.16: The full controls, on a phone held sideways, at 780 × 360 dp.
+
+1. **The controls**, beside the artwork, in the order of figure 14.15.
+
+![Figure 14.17: The full controls, on a computer, at 1280 × 800](./img/devices-controls-computer.png)
+
+Figure 14.17: The full controls, on a computer, at 1280 × 800.
+
+1. **devices and Google's cast button**, at the top right. The player's keys
+   work here: space, the arrows, M.
+
+**Several remotes.** The last one wins, and all of them show the same: each
+shows what the playing device reports, never what it asked for. A button that
+was pressed shows its loader until the device has answered. The TV's own remote
+counts like any other.
+
+### 14.7.5 A TV as the remote
+
+A TV plays, and is a remote for the others too. It has no bar, which would cost
+a row of posters: its frame gains one button, as figure 14.18 shows, and only
+while something plays on another device. Up from the first row of a page
+reaches it and OK opens the full controls: two presses. It is the same in both
+TV apps.
+
+![Figure 14.18: A TV while another device plays, at 960 × 540 dp](./img/devices-remote-tv.png)
+
+Figure 14.18: A TV while another device plays, at 960 × 540 dp.
+
+1. **What plays elsewhere**, before the bell: the devices icon, the title, and
+   what it does and where. The search field gives it the room.
+
+![Figure 14.19: The full controls on a TV, at 960 × 540 dp](./img/devices-controls-tv.png)
+
+Figure 14.19: The full controls on a TV, at 960 × 540 dp.
+
+1. **devices** opens the list at the right of the screen. A TV has no cast
+   button, as it sends nothing by Google Cast.
+
+As figure 14.19 shows, the focus is on play or pause when the controls open.
+The remote's keys work as in the player, for the other device: play, pause,
+fast forward and rewind; left and right on the seek bar are 10 seconds; back
+closes the controls. The remote's volume keys stay the TV's own.
+
+### 14.7.6 A TV that is controlled
+
+When another device pauses, moves or changes what a TV plays, the TV shows its
+controls for 3 seconds as for its own remote, longer while it is paused, so
+that whoever sits in front of it sees what happened. Figure 14.20 shows it.
+
+![Figure 14.20: A TV that was paused from a phone, at 960 × 540 dp](./img/devices-controlled-tv.png)
+
+Figure 14.20: A TV that was paused from a phone, at 960 × 540 dp.
+
+1. **“from Alex's phone”**, the device that asked, in the place of the line a
+   cast has (section 14.6), for as long as the controls show.
+2. **play**, with the focus: the TV's own remote goes on from here.
+
+The player of every app has the button **devices** as well, before playback
+info, and on a phone at the top right, while another device of the person's is
+there: it is how a title leaves the device it plays on. A phone, a tablet and a
+browser that are controlled do the same as the TV. A browser may refuse to
+start a title with sound before anybody has clicked on its page; it answers so,
+and the remote says “Firefox on Linux needs a click first.”
+
+### 14.7.7 Moving a title
+
+1. The remote asks the new device for the title, from the old device's session.
+2. The new device opens its own session, loads the title and holds it ready,
+   paused, at the place, with the same audio and subtitles.
+3. Then it takes over: the old device pauses, saves its place, says exactly
+   where it was, and closes its player. It writes no position after that.
+4. The new device goes on from there, playing or paused as the title was.
+
+Until step 3 the old device plays on. If the new one can't play the title, or
+isn't ready within 20 seconds, nothing has changed on the old one, and the
+remote says why: “Bedroom TV can't play this title.” or “Bedroom TV doesn't
+answer.” While it lasts, the bar says “loading on Bedroom TV”.
+
+A move is one stream for the limit of streams, one viewing in the watch history
+and one place to resume from. A device that has the title downloaded plays its
+download. A title that is cast is moved the same way: once the new device is
+ready, the phone that casts stops the cast.
+
+### 14.7.8 When nothing plays
+
+There are two ways, and the owner chooses. Recommended: **the bar stays** on the phone and on the web, with the title
+watched last, as figure 14.21 shows (change 14.C28). The other choice: the bar
+is there only while something plays, as while casting today. On a TV nothing
+stands in the bar in either case.
+
+![Figure 14.21: Nothing plays: the bar with the title watched last, on a phone held upright, at 360 × 780 dp](./img/devices-last-phone.png)
+
+Figure 14.21: Nothing plays: the bar with the title watched last, on a phone
+held upright, at 360 × 780 dp.
+
+1. **The title watched last**, on whatever device, with what is left of it. A
+   tap opens the title's page.
+2. **devices**, to choose where it goes on, and **play**, which goes on here, or
+   on the chosen device.
+
+“Last” is the first card of continue watching ([chapter 4](./home.md)), and no
+second record: an episode that is finished gives way to the next one, as in
+next up. So it is on home twice, in the row and in the bar, and on every other
+page once. The bar goes when that card goes: the title is finished and nothing
+follows, it is marked watched or removed from continue watching, or the
+account's history is deleted. An account that has watched nothing has no bar.
+Without that change, **devices** is reached from the player and from the bar
+alone, and a device can't be chosen before something plays.
+
+### 14.7.9 Google Cast beside it
+
+Google's terms for Cast ask that its own button starts a cast, on the top level
+of a page and not inside a menu, and its design rules that the devices it finds
+stand in its dialog and never under another list
+([terms](https://developers.google.com/cast/docs/terms),
+[cast button](https://developers.google.com/cast/docs/design_checklist/cast-button)).
+So:
+
+- **Not in chino's list:** the TVs and speakers Google Cast finds. Google's
+  button stands in the list's heading and beside **devices** in the full
+  controls, and opens Google's chooser. The cast button on a title's page and
+  in the player stays where section 14.3 has it.
+- **In chino's list:** a cast that runs. It is a stream of the person's, with a
+  play session of its own, so it is a row with its title and its state, and the
+  bar and the full controls are about it like about any device.
+- **What Google asks of an app that casts** and draws its controls itself, the
+  bar on every page, the full controls, a volume control, the notification with
+  a way to stop ([sender rules](https://developers.google.com/cast/docs/design_checklist/sender)),
+  the parts of this section have. While a cast is what they show, **stop** reads
+  **stop casting**.
+- **Control from a third device.** A TV on which the cast started chino obeys
+  by itself. Where Google's receiver or the receiver page plays, the phone that
+  casts passes on what the others ask, for as long as it is connected.
+- **A TV on which chino is open** is in both lists when it also has Google
+  Cast: in chino's, where a tap goes over the server, and in Google's. Both
+  end with the title in chino's own player.
+
+### 14.7.10 Outside the app
+
+| Phone | While another device plays |
+|---|---|
+| Android, chino put away | the media notification and the lock screen show the title, the device, play or pause and stop, and the volume keys set that device's level, once the person has started, moved or controlled something from this phone (change 14.C29). They go when it stops, and 10 minutes after it was paused |
+| Android, otherwise | nothing: a title somebody began at the TV puts nothing on a phone in a pocket |
+| iPhone, chino put away | nothing. iOS gives its lock screen's controls to an app that plays sound itself, and ends the connection of one that doesn't. A Live Activity can show it for up to 8 hours, updated by push messages a server sends through Apple; that is for later |
+| Casting | as section 14.4.3 |
+
+### 14.7.11 When a device or the server doesn't answer
+
+![Figure 14.22: A device that doesn't answer, on a phone held upright, at 360 × 780 dp](./img/devices-no-answer-phone.png)
+
+Figure 14.22: A device that doesn't answer, on a phone held upright, at
+360 × 780 dp.
+
+1. **“Living Room TV doesn't answer.”**, the design system's error banner over
+   the bar, 3 seconds after the press. It leaves by itself with the device's
+   next report.
+2. **The bar** keeps saying what the device last reported. The press is not
+   kept: nothing happens on the TV minutes later.
+
+A device that vanishes while it plays, as when the TV is switched off at the
+wall, reads “no connection to Living Room TV”, its buttons off but **devices**,
+until its session ends, 90 seconds after its last report; then the title counts
+as stopped there, at its last place, and can be played on elsewhere at once.
+Figure 14.22 is the case before that. While the server can't be reached, the
+bar goes after 10 seconds, full controls that are open stay with the banner of
+[chapter 17](./errors.md), and both come back by themselves. A title that plays
+on, plays on: no player waits for this connection.
+
+### 14.7.12 How fast
+
+- What begins on one device is on the others within 2 seconds, and a change,
+  such as a pause, within 1 second.
+- What is asked reaches the device within 1 second. It is dropped when it
+  doesn't within 3 seconds.
+- Each app holds one connection to the server while it is in front or plays.
+  The routes, their messages and what the server keeps are in
+  [People](../portal/people.md), section A person's own devices. A server that
+  can't do it says so, and the apps then show nothing of this section.
+
+## 14.8 Changes
 
 Every difference between section 14.2 and the target is one change in the
 table. A change names the apps it is built in, what they do today and the
@@ -509,8 +860,33 @@ chapter 11 as well.
 | 14.C8 | The cast button in the iOS app | Phone app (iOS) | the iOS app has no cast button; its player sends a title to a screen with AirPlay | Recommended: the cast button of section 14.3 in the iOS app too, beside AirPlay in the player, with the bar and the full controls of section 14.4, handing over a cast pass as the Android app does; the other choice is AirPlay alone, as today, and then a person with an iPhone can't start chino on a TV | approved |
 | 14.C9 | The cast button on the web | Web, Server | the web doesn't cast | Recommended: in a browser that has Google Cast built in, on a server reached over https, the cast button in the player's bar and on a title's page, starting chino on the TV with a cast pass as the phone does, the player showing “playing on Living Room TV” with play, pause, seek and **stop casting**; in any other browser no button; the server lets the receiver page and the TV app fetch from the web's origin as it does for the phone; the other choice is no casting from the web | approved |
 | 14.C10 | Where the receiver page is served | Receiver page, Server | there is no receiver page: the phone casts to Google's default receiver | Recommended: one static page, published with the project under the product's one Cast application, which takes the server's address from the request as the TV app does (section 14.6.3); every server answers the cast routes across origins for it, by 14.C9's rule; a cast to a device without the TV app runs code served from the project's page; a server the cast device can't reach, or the page can't reach from a page served over TLS, can't be played on such a device; whoever publishes the apps under a name of their own registers their own Cast application and page. The other choice: no receiver page; a cast starts only the TV app, and every other Google Cast device keeps Google's default receiver, with 14.C4 left to the TV app | proposed |
+| 14.C11 | A person's devices, and what each plays | Server | the server knows the play sessions; no app hears of another device's, and a beat comes every 30 seconds with the title, the state and the position alone | chino-api: `POST /api/v1/me/devices/connect` with its events, the devices that are there, a session's beat with the new fields and at every change, told to the person's other devices within a second, over several instances without Kafka; `features.devices` ([People](../portal/people.md), section A person's own devices) | proposed |
+| 14.C12 | Asking another device | Server | nothing carries a wish from one device to another; a person can only end a session | chino-api: `POST /api/v1/me/devices/{ref}/ask` and the answer's route, the closed list of asks, the same account alone, dropped after 3 seconds, kept nowhere (the same section) | proposed |
+| 14.C13 | Moving a stream | Server | a second device opens a stream of its own, which counts beside the first | chino-api: `from` when a session opens, and `POST /api/v1/play/sessions/{id}/take` (the same section, Moving): one stream for the limit, the old place saved before the new device goes on | proposed |
+| 14.C14 | The web's player reports and obeys | Web | with change P.C9 the player opens a session and sends a beat every 30 seconds | it holds the connection, sends a beat at every change, does what it is asked and answers, shows its controls with “from Alex's phone” (section 14.7.6); the switch Show on my other devices. The connection carries the catalog's events too and takes the place of the one the web has for them | proposed |
+| 14.C15 | The phone's player reports and obeys | Phone app (Android and iOS) | as 14.C14 | as 14.C14, on both systems; a cast's session reports and passes on what is asked (section 14.7.9) | proposed |
+| 14.C16 | Android TV's player reports and obeys | Android TV | as 14.C14 | as 14.C14 (figure 14.20) | proposed |
+| 14.C17 | The Samsung TV's player reports and obeys | Samsung TV | as 14.C14 | as 14.C14 (figure 14.20), on the oldest TV the app supports as well | proposed |
+| 14.C18 | The bar and the list on the web | Web | nothing shows what plays elsewhere | figures 14.11 and 14.14, sections 14.7.2 and 14.7.3: the bar with play and pause; the list, where a row that plays turns the bar to it | proposed |
+| 14.C19 | The bar and the list on a phone | Phone app (Android and iOS) | Google's bar while this phone casts; nothing else | figures 14.9, 14.10, 14.12 and 14.13, the same parts; for this phone's cast too, in place of Google's bar | proposed |
+| 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | proposed |
+| 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | proposed |
+| 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | proposed |
+| 14.C23 | The Samsung TV as the remote | Samsung TV | none | as 14.C22 | proposed |
+| 14.C24 | Moving and starting elsewhere, on the web | Web | none | sections 14.7.3 and 14.7.7: a row moves the title or is chosen, play on a title's page starts on the chosen device; the web takes a title over and hands it over; **devices** in the player | proposed |
+| 14.C25 | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | a cast alone | as 14.C24 | proposed |
+| 14.C26 | Moving and starting elsewhere, on Android TV | Android TV | none | as 14.C24 | proposed |
+| 14.C27 | Moving and starting elsewhere, on the Samsung TV | Samsung TV | none | as 14.C24 | proposed |
+| 14.C28 | The bar stays with the title watched last | Web, Phone app | no bar while nothing plays | Recommended: figure 14.21, section 14.7.8. The other choice: the bar only while something plays | proposed |
+| 14.C29 | The lock screen for another device | Phone app (Android) | Google's notification, for a cast alone | section 14.7.10: the media notification, the lock screen and the volume keys, once this phone has started, moved or controlled something; nothing on an iPhone | proposed |
 
-## 14.8 States
+The server's part comes first: 14.C11 and 14.C12, then an app's own player
+(14.C14 to 14.C17), which rests on that app's part of change P.C9. An app can
+show and control from then on (14.C18 to 14.C23) whatever the others are at: a
+device whose app is older is missing in the lists. Moving needs 14.C13 and both
+apps that take part.
+
+## 14.9 States
 
 | State | What the phone shows |
 |---|---|
@@ -524,7 +900,28 @@ chapter 11 as well.
 | The TV app refuses the cast pass | The banner of section 14.5; the TV shows what it showed before |
 | The TV app or the receiver page refuses the request | The banner of section 14.5, the receiver's reason under **details**; the TV shows what it showed before |
 
-## 14.9 Words
+The states of the person's own devices (section 14.7), the same in every app:
+
+| State | What the app shows |
+|---|---|
+| Nothing plays, no other device is there | the bar with the last title (figure 14.21), or none; the list has this device alone |
+| Another device plays | the bar (figures 14.9 to 14.11); on a TV the button (figure 14.18) |
+| It is paused | “paused on Living Room TV”, and play in place of pause |
+| It loads, or a title is on its way there | “loading on Living Room TV” |
+| A device is chosen and nothing plays | “ready on Living Room TV” |
+| Two devices play | the bar for the one that began last or was chosen; both in the list |
+| Asked, no answer yet | the loader in the button that was pressed |
+| No answer after 3 seconds | figure 14.22 |
+| The device refuses | the banner with what it says: “Living Room TV can't play this title.” |
+| The device vanished while it played | “no connection to Living Room TV”, for 90 seconds at most |
+| The new device can't take a title over | the old one plays on; the banner says why |
+| The device is left out | it is in no list; what it plays shows nowhere else |
+| The account changes on this device | the lists and the bar are the new account's |
+| The server can't be reached | the bar goes after 10 seconds and comes back by itself; what plays here plays on |
+| The server is older, or can't do it | nothing of section 14.7; a cast shows the bar and the full controls all the same |
+| This device is controlled | its controls for 3 seconds, with “from Alex's phone” (figure 14.20) |
+
+## 14.10 Words
 
 - The device's name comes from the network, as people named it, or else the
   model the device says it is. A device with neither is “the device”, and
@@ -548,3 +945,13 @@ chapter 11 as well.
 | A download without the server | Playing on this phone: the server can't be reached. |
 | On the TV, while it is cast to | from Alex's phone · from another device · Stop playing from Alex's phone? · Stop playing from another device? · stop · keep playing |
 | When the TV can't play a title | Living Room TV can't play this title. · The device can't play this title. · details · the server no longer accepts this phone's sign-in (HTTP 401) · the server doesn't let this account play it (HTTP 403) · the TV's pass was used or is too old (HTTP 401) · the chino app on Living Room TV needs an update (cast request version 2) · the cast request was incomplete · Living Room TV can't use this server's address |
+| The bar and the full controls, for a device of the person's | playing on Living Room TV · paused on Living Room TV · loading on Living Room TV · ready on Living Room TV · no connection to Living Room TV |
+| The bar with the title watched last | 24 min left |
+| The list | devices · this phone · this tablet · this browser · this TV · playing · paused · loading · no connection |
+| The full controls' buttons, for a screen reader | close · devices · previous episode · back 10 seconds · play · pause · forward 10 seconds · next episode · skip intro · skip recap · audio and subtitles · volume · stop |
+| When a device doesn't do it | Living Room TV doesn't answer. · Living Room TV can't play this title. · Firefox on Linux needs a click first. |
+| On the device that is controlled | from Alex's phone |
+| Settings | devices · Show on my other devices |
+
+In section 14.7 this device is named by its kind, “this phone”, and every other
+one by its own name.
