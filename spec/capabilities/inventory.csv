@@ -2453,7 +2453,7 @@ route:chino-api:GET /api/v1/notices,route,chino-api,GET /api/v1/notices,,,intern
 route:chino-api:GET /api/v1/people,route,chino-api,GET /api/v1/people,,,internal/http/router.go:206
 route:chino-api:GET /api/v1/people/{id},route,chino-api,GET /api/v1/people/{id},,,internal/http/router.go:207
 route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/people/{id}/profile,,,internal/http/router.go:376
-route:chino-api:GET /api/v1/play/fonts/{id}.bin,route,chino-api,GET /api/v1/play/fonts/{id}.bin,,,internal/http/router.go:481
+route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:481
 route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:396
 route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:476
 route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:479

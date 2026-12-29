@@ -93,7 +93,8 @@ class RoutePaths(unittest.TestCase):
                                        '\t\tr.Get("/fonts/{id}."+ext, a)\n'
                                        '\t}\n'
                                        '\trow, err := tx.Get(name)\n'
-                                       '}\n',
+                                       '}\n'
+                                       'func entry(f font) {\n\text := "bin"\n}\n',
             'internal/http/names.go': 'package http\n\nconst named = `{name:[a-z]+\\.[a-z]+}`\n',
         }))
         self.assertEqual(got, [

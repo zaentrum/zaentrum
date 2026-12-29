@@ -213,6 +213,9 @@ def go_strings(text):
         e = GO_EXPR.match(line, m.end())
         if e and re.search(r'["`]', e.group(1)):
             into[next(g for g in m.groups() if g)] = e.group(1)
+    # a name a loop gives its values is none of them, whatever another function of the file names so
+    for m in re.finditer(r'\bfor\s+(?:\w+\s*,\s*)?(\w+)\s*:=\s*range\b', text):
+        local.pop(m.group(1), None)
     return package, local
 
 
