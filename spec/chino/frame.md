@@ -564,7 +564,7 @@ Figure 2.11: The frame on a TV, at 960 × 540 dp.
    in the page ([chapter 9](./search.md)); while it shows, no view in the rail
    is current.
 6. **The bell**, with its count as on a computer. On a TV it opens a screen of
-   its own ([chapter 15](./notifications.md)). Proposed: while something plays
+   its own ([chapter 15](./notifications.md)). Not built yet: while something plays
    on another of the person's devices, a button before the bell says what and
    where ([chapter 14](./casting.md), section 14.7.5).
 7. **The avatar**, a square with the person's initials, as on a computer

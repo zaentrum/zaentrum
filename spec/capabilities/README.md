@@ -149,27 +149,27 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 162 | 148 | 3 | 11 | 156 | 14 |
+| [chino](./chino.md) | 166 | 152 | 3 | 11 | 160 | 18 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 14 |
 | [the catalog and the pipeline](./catalog.md) | 61 | 43 | 10 | 8 | 40 | 10 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 337 | 270 | 35 | 32 | 277 | 46 |
+| all | 341 | 274 | 35 | 32 | 281 | 50 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 95 | 19 | 30 | 192 | 1 |
-| Phone | 85 | 42 | 30 | 179 | 1 |
-| Android TV | 91 | 23 | 28 | 194 | 1 |
-| Samsung TV | 60 | 25 | 56 | 195 | 1 |
-| Portal | 54 | 19 | 29 | 235 | 0 |
-| Catalog console | 18 | 14 | 27 | 278 | 0 |
-| CLI | 58 | 12 | 46 | 221 | 0 |
-| Resource | 34 | 5 | 8 | 290 | 0 |
+| Web | 95 | 19 | 34 | 192 | 1 |
+| Phone | 85 | 42 | 34 | 179 | 1 |
+| Android TV | 91 | 23 | 32 | 194 | 1 |
+| Samsung TV | 60 | 25 | 60 | 195 | 1 |
+| Portal | 54 | 19 | 29 | 239 | 0 |
+| Catalog console | 18 | 14 | 27 | 282 | 0 |
+| CLI | 58 | 12 | 46 | 225 | 0 |
+| Resource | 34 | 5 | 8 | 294 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 603 | 565 | 38 | 27 | 393 | 179 | 0 |
+| 622 | 584 | 38 | 27 | 412 | 179 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 46 of the 337 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 50 of the 341 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

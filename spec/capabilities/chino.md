@@ -552,10 +552,10 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 - Say when the TV can't play a title, after one more try where that can help: the Android app only; a warning in the bar's place, with details; casting stops, the title stays paused on the phone
 - Stop casting when the account signs out or changes, keeping its place: the Android app only; the questions before signing out say casting stops; a switch says so after, in a toast
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
-- See on each of one's devices what plays on the others: proposed; the server knows what plays, and tells an admin alone
-- Control what plays on another of one's devices: proposed; a cast is controlled from the phone that sent it
-- Move what plays to another of one's devices, or start a title there: proposed; both devices have chino open
-- Leave a device out of what one's other devices show: proposed; a switch in the device's settings
+- See on each of one's devices what plays on the others: approved, not built; the server knows what plays, and tells an admin alone
+- Control what plays on another of one's devices: approved, not built; a cast is controlled from the phone that sent it
+- Move what plays to another of one's devices, or start a title there: approved, not built; both devices have chino open
+- Leave a device out of what one's other devices show: approved, not built; a switch in the device's settings
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

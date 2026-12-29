@@ -864,7 +864,7 @@ and closes the session when it leaves.
 
 ### A person's own devices
 
-Proposed: changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md), whose
+Approved, not built: changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md), whose
 section 14.7 says what the apps do with it. chino-api tells each device of a
 person what plays on the others, and carries what one asks of another
 ([ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md)).

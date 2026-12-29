@@ -508,7 +508,7 @@ While a card of section 11.8 shows, back is that card's way out first: **watch
 the intro** on the auto-skip card, **watch from the start** on the skipped
 intro's, and **cancel** on up next.
 
-Proposed: while another of the person's devices is there, the row of every
+Not built yet: while another of the person's devices is there, the row of every
 app's player has the button **devices** before playback info, on a phone at the
 top right; and a player that is controlled from another device shows its
 controls with that device's name ([chapter 14](./casting.md), section 14.7.6).

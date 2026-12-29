@@ -67,6 +67,7 @@ flowchart LR
   p_details_beside_files["Details and artwork beside the files"]
   p_collections["Collections in the apps"]
   p_people_and_rights["People and what they may do"]
+  p_own_devices["A person's own devices"]
   p_consoles_words["The portal and the consoles in the person's language"]
   p_open_product["What an open product owes"]
   p_descriptor_v2["The capability descriptor's version 2"]
@@ -164,6 +165,7 @@ flowchart LR
   p_portal_home --> p_people_and_rights
   p_start --> p_people_and_rights
   p_settings --> p_people_and_rights
+  p_people_and_rights --> p_own_devices
   p_words --> p_consoles_words
   p_portal_home --> p_consoles_words
   p_catalog_console --> p_consoles_words
@@ -253,37 +255,38 @@ flowchart LR
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
-| 36 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
-| 37 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 38 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 0 | 3 | 0 |
-| 39 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
-| 40 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
-| 41 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
-| 42 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
-| 43 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
-| 44 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 2 | 1 | 0 |
-| 45 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
-| 46 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
-| 47 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
-| 48 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
-| 49 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 50 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
-| 51 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 52 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
-| 53 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 54 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 55 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 56 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 57 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 6 | 1 | 0 |
-| 58 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 3 | 2 | 0 |
-| 59 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
-| 60 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 61 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
-| 62 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
-| 63 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
-| 64 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
-| 65 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 19 | 0 | 0 |
+| 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
+| 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
+| 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 39 | [Missing episodes](#missing-episodes) | The catalog console, The capability descriptor's version 2 | 3 | 0 | 0 | 3 | 0 |
+| 40 | [New titles on another storage](#new-titles-on-another-storage) | The library, The capability descriptor's version 2 | 6 | 0 | 0 | 6 | 0 |
+| 41 | [Files named by storage and path](#files-named-by-storage-and-path) | New titles on another storage | 6 | 0 | 0 | 6 | 0 |
+| 42 | [Full paths between services end](#full-paths-between-services-end) | Files named by storage and path | 2 | 0 | 2 | 0 | 0 |
+| 43 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
+| 44 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
+| 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 2 | 1 | 0 |
+| 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 48 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
+| 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
+| 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
+| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 5 | 0 | 0 |
+| 52 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 53 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
+| 54 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 55 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 56 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 57 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 6 | 1 | 0 |
+| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 3 | 2 | 0 |
+| 60 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
+| 61 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
+| 62 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
+| 63 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 64 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 65 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 66 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -700,16 +703,16 @@ Watching on a TV from the phone: the receiver page, the TV app started by a cast
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [14.C1](../chino/casting.md#147-changes) | The cast button with a 48 dp touch area on a title's page | Phone app (Android) | approved |
-| [14.C2](../chino/casting.md#147-changes) | The audio tracks named as the player names them on the TV | Phone app (Android) | approved |
-| [14.C3](../chino/casting.md#147-changes) | When the TV can't play: the design system's error banner | Phone app (Android) | approved |
-| [14.C4](../chino/casting.md#147-changes) | Subtitles on the TV as the apps draw them | Phone app (Android) | approved |
-| [14.C5](../chino/casting.md#147-changes) | A cast pass, used once | Server | built |
-| [14.C6](../chino/casting.md#147-changes) | The Android TV app is started by a cast, and plays as the sender | Android TV | proposed |
-| [14.C7](../chino/casting.md#147-changes) | The phone asks for chino on the TV | Phone app (Android) | approved |
-| [14.C8](../chino/casting.md#147-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
-| [14.C9](../chino/casting.md#147-changes) | The cast button on the web | Web, Server | approved |
-| [14.C10](../chino/casting.md#147-changes) | Where the receiver page is served | Receiver page, Server | proposed |
+| [14.C1](../chino/casting.md#148-changes) | The cast button with a 48 dp touch area on a title's page | Phone app (Android) | approved |
+| [14.C2](../chino/casting.md#148-changes) | The audio tracks named as the player names them on the TV | Phone app (Android) | approved |
+| [14.C3](../chino/casting.md#148-changes) | When the TV can't play: the design system's error banner | Phone app (Android) | approved |
+| [14.C4](../chino/casting.md#148-changes) | Subtitles on the TV as the apps draw them | Phone app (Android) | approved |
+| [14.C5](../chino/casting.md#148-changes) | A cast pass, used once | Server | built |
+| [14.C6](../chino/casting.md#148-changes) | The Android TV app is started by a cast, and plays as the sender | Android TV | proposed |
+| [14.C7](../chino/casting.md#148-changes) | The phone asks for chino on the TV | Phone app (Android) | approved |
+| [14.C8](../chino/casting.md#148-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
+| [14.C9](../chino/casting.md#148-changes) | The cast button on the web | Web, Server | approved |
+| [14.C10](../chino/casting.md#148-changes) | Where the receiver page is served | Receiver page, Server | proposed |
 
 ## Notifications
 
@@ -1009,6 +1012,32 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 | [P.C15](../portal/people.md#changes) | Sign-in and security: one address, one entry | Operator, Server, Portal | approved |
 | [P.C16](../portal/people.md#changes) | A new stream pass when the account changes | Web, Android TV | built |
 | [P.C19](../portal/people.md#changes) | A wait that grows after wrong codes | Server, Phone app, Android TV, Samsung TV, Web | proposed |
+
+## A person's own devices
+
+What plays on one of a person's devices shows on all of them, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. The server's 14.C11 and 14.C12 first. After: [People and what they may do](#people-and-what-they-may-do).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [14.C11](../chino/casting.md#148-changes) | A person's devices, and what each plays | Server | approved |
+| [14.C12](../chino/casting.md#148-changes) | Asking another device | Server | approved |
+| [14.C13](../chino/casting.md#148-changes) | Moving a stream | Server | approved |
+| [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | approved |
+| [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | approved |
+| [14.C16](../chino/casting.md#148-changes) | Android TV's player reports and obeys | Android TV | approved |
+| [14.C17](../chino/casting.md#148-changes) | The Samsung TV's player reports and obeys | Samsung TV | approved |
+| [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | approved |
+| [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | approved |
+| [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | approved |
+| [14.C21](../chino/casting.md#148-changes) | The full controls on a phone | Phone app (Android and iOS) | approved |
+| [14.C22](../chino/casting.md#148-changes) | Android TV as the remote | Android TV | approved |
+| [14.C23](../chino/casting.md#148-changes) | The Samsung TV as the remote | Samsung TV | approved |
+| [14.C24](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the web | Web | approved |
+| [14.C25](../chino/casting.md#148-changes) | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | approved |
+| [14.C26](../chino/casting.md#148-changes) | Moving and starting elsewhere, on Android TV | Android TV | approved |
+| [14.C27](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the Samsung TV | Samsung TV | approved |
+| [14.C28](../chino/casting.md#148-changes) | The bar stays with the title watched last | Web, Phone app | approved |
+| [14.C29](../chino/casting.md#148-changes) | The lock screen for another device | Phone app (Android) | approved |
 
 ## The portal and the consoles in the person's language
 

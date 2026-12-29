@@ -42,8 +42,8 @@ the targets, and the decision records the changes rest on.
 <!-- generated: ready -->
 | Of the capabilities |  |
 |---|---|
-| Capabilities that are not built | 203 |
-| a numbered change builds them | 171 |
+| Capabilities that are not built | 207 |
+| a numbered change builds them | 175 |
 | to be built, the change still to write | 0 |
 | left for later | 26 |
 | left to an addon | 3 |
@@ -52,9 +52,9 @@ the targets, and the decision records the changes rest on.
 
 | Of the changes |  |
 |---|---|
-| Numbered changes | 603 |
+| Numbered changes | 622 |
 | proposed | 27 |
-| approved | 393 |
+| approved | 412 |
 | built | 179 |
 | verified | 0 |
 | withdrawn | 4 |
@@ -117,9 +117,9 @@ Approving the change takes the recommendation.
 | [11.C53](../chino/playback.md#1116-changes) | A phone's player opens sideways | Phone app | approved |
 | [11.C54](../chino/playback.md#1116-changes) | A double tap skips 10 seconds | Web, Phone app | approved |
 | [12.C5](../chino/subtitles.md#1212-changes) | iOS: a subtitle it can't draw is left out | Phone app (iOS) | approved |
-| [14.C8](../chino/casting.md#147-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
-| [14.C9](../chino/casting.md#147-changes) | The cast button on the web | Web, Server | approved |
-| [14.C10](../chino/casting.md#147-changes) | Where the receiver page is served | Receiver page, Server | proposed |
+| [14.C8](../chino/casting.md#148-changes) | The cast button in the iOS app | Phone app (iOS) | approved |
+| [14.C9](../chino/casting.md#148-changes) | The cast button on the web | Web, Server | approved |
+| [14.C10](../chino/casting.md#148-changes) | Where the receiver page is served | Receiver page, Server | proposed |
 | [15.C4](../chino/notifications.md#157-changes) | One place per notification | Phone app | approved |
 | [16.C9](../chino/settings.md#167-changes) | Web: no reset to defaults | Web | built |
 | [16.C17](../chino/settings.md#167-changes) | delete account only where the server deletes accounts | Web, Phone app, Android TV, Samsung TV, the server | approved |
