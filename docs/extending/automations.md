@@ -23,7 +23,7 @@ platform that doesn't know them takes no notice.
 | `commands[].key` | `true`: a second call with the same key is harmless, as [below](#the-key-of-a-call). A command that changes something is open only with it |
 | `commands[].letsGo` | `true`: the command lets something go for good, or takes away what keeps it: retiring, removing, lifting a hold |
 | `commands[].data` | The kinds of data its answer and its plan hold, a list of `title`, `file`, `log` and `person`; `[]` where they hold none |
-| `commands[].secrets` | The paths of its answer that are secret, such as `"token"` or `"items.key"`. They are never written down and never a value of a flow |
+| `commands[].secrets` | The paths of its answer that are secret, such as `"token"` or `"items.key"`. They are never written down and never a value of a flow, and a refusal of such a command is kept by its code alone |
 
 ```json
 { "name": "things sweep", "summary": "sweeps the things that are done",
@@ -50,7 +50,8 @@ The editor's list of steps names each such command with why.
 An admin approves an automation with what its commands declared. An addon's
 command is not called, and the automation waits for approval again, where
 since then its method, its path or its body changed, its `data` or its
-`letsGo`, or whether it changes something
+`letsGo`, or whether it changes something; and of a command that says `letsGo`,
+where one of its inputs changed, or its plan with `stop` and `bind`
 ([when a command changes](../../spec/portal/operations.md#when-a-command-changes)).
 
 ## How the call comes
@@ -58,7 +59,9 @@ since then its method, its path or its body changed, its `data` or its
 portal-api calls your addon **at the address it reads your descriptor at**,
 never through the portal's app proxy. The method, the path with its query and
 the body are filled from your declaration alone, as `zae` fills them; an input
-that is not given is left out. It sends:
+that is not given is left out. A value in the path is escaped as one segment,
+`Zürich` as `Z%C3%BCrich`; one that holds `/`, `\`, `%`, `..` or a control
+character is not sent. It sends:
 
 | Header | Holds |
 |---|---|
@@ -144,7 +147,7 @@ portal-api. For a command that says `key`:
 |---|---|
 | `2xx` with the JSON your command declares; `204` or nothing | done |
 | `4xx` other than `408` | **refused: nothing was done.** `code`, or `error`, is your word for why, in lowercase letters, digits, hyphens and underscores |
-| `409` `key-running`, `408`, any `5xx`, a redirect, no answer in time, an answer that is no JSON | nobody knows. The same request may come again with its key |
+| `409` `key-running`, `408`, any `5xx`, a redirect, no answer in time, an answer that is no JSON, a GraphQL answer with something under `data` beside its errors | nobody knows. The same request may come again with its key |
 
 So answer `4xx` only where nothing was done. To a call that comes again with its
 key after no answer, a `4xx` ends the step as `no answer`: nobody knows what the
