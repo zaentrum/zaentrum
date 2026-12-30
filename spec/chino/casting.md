@@ -53,8 +53,8 @@ that tells a person's devices of each other, the phone app has chino's own bar
 and list, which show this phone's cast in place of Google's bar (14.C19), the
 web has a bar and a list too (14.C18), and the web, the phone app and Android TV
 do what another device of the person's asks (14.C14 to 14.C16), the phone app
-also for what it casts, and the web has the full controls of another device
-(14.C20). Section 14.7 describes them.
+also for what it casts, and the web and Android TV have the full controls of
+another device (14.C20, 14.C22). Section 14.7 describes them.
 
 ### 14.2.1 The phone app
 
@@ -505,8 +505,8 @@ its subtitles as section 14.2 describes.
 ## 14.7 The person's own devices
 
 The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
-14.C18 to 14.C20, all in no release yet; 14.C17 and 14.C21 to 14.C29
-are approved, not built. What plays on one of a person's devices
+14.C18 to 14.C20 and 14.C22, all in no release yet; 14.C17, 14.C21 and
+14.C23 to 14.C29 are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
 with the next episode, or takes it along. It works with every device on which
@@ -794,9 +794,11 @@ Figure 14.19: The full controls on a TV, at 960 × 540 dp.
    button, as it sends nothing by Google Cast.
 
 As figure 14.19 shows, the focus is on play or pause when the controls open.
-The remote's keys work as in the player, for the other device: play, pause,
-fast forward and rewind; left and right on the seek bar are 10 seconds; back
-closes the controls. The remote's volume keys stay the TV's own.
+While they are open, the remote's keys work as in the player, for the other
+device: play, pause, fast forward, rewind, next and previous; left and right
+on the seek bar are 10 seconds; back closes the controls. The remote's volume
+keys stay the TV's own. Until a TV moves a title (14.C26), this TV and a device
+that plays nothing are rows to read, without the focus.
 
 ### 14.7.6 A TV that is controlled
 
@@ -1031,7 +1033,7 @@ chapter 11 as well.
 | 14.C19 | The bar and the list on a phone | Phone app (Android and iOS) | Google's bar while this phone casts; nothing else | figures 14.9, 14.10, 14.12 and 14.13, the same parts; for this phone's cast too, in place of Google's bar | built |
 | 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | built |
 | 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | approved |
-| 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | approved |
+| 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | built |
 | 14.C23 | The Samsung TV as the remote | Samsung TV | none | as 14.C22 | approved |
 | 14.C24 | Moving and starting elsewhere, on the web | Web | none | sections 14.7.3 and 14.7.7: a row moves the title or is chosen, play on a title's page starts on the chosen device; the web takes a title over and hands it over; **devices** in the player | approved |
 | 14.C25 | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | a cast alone | as 14.C24 | approved |
