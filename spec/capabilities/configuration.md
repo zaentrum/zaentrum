@@ -27,8 +27,8 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | Changed in | Settings | operator | admin | person | nobody | of them wiring |
 |---|---|---|---|---|---|---|
 | resource | 77 | 64 | 12 | 0 | 1 | 21 |
-| env | 76 | 69 | 0 | 2 | 5 | 18 |
-| catalog | 53 | 0 | 52 | 0 | 1 | 4 |
+| env | 77 | 70 | 0 | 2 | 5 | 19 |
+| catalog | 54 | 0 | 53 | 0 | 1 | 4 |
 | registry | 5 | 0 | 5 | 0 | 0 | 0 |
 | app | 11 | 0 | 0 | 11 | 0 | 0 |
 | code | 132 | 0 | 0 | 0 | 132 | 9 |
@@ -39,7 +39,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 <!-- generated: proposals -->
 | Proposal | Settings |
 |---|---|
-| keep | 241 |
+| keep | 243 |
 | setting | 3 |
 | shared | 24 |
 | person | 1 |
@@ -161,6 +161,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 | How a version is checked before its original goes: every file's hash, or the chain `verify-mode`, for `retire-originals`, `verify-versions` | admin | catalog | full (full, chain) | keep |
 | How recent a full verification must be for the chain alone to do `verify-max-age`, for `retire-originals`, `verify-versions` | admin | catalog | 30 d (a duration) | keep |
 | Whether each new version is verified in full once, ahead of its retirement `verify-new`, for `verify-versions` | admin | catalog | on (on, off) | keep |
+| After how many days each title's files are read again and compared with their record `verify-again`, for `verify-versions` | admin | catalog | 0 (whole days, 0 to 3650; 0 never) | keep |
 | How long a version a newer one replaced stays before it is removed `superseded-grace`, for `process-again`, `package-title`, `replace-title-file` | admin | catalog | 24 h (a duration) | keep |
 | How long a replaced title's new master is complete before its old original is retired `superseded-delay`, for `decide-superseded`, `replace-title-file` | admin | catalog | 7 d (a duration; 0 none) | keep |
 | What a replaced original may give up against its title's master before an admin decides `superseded-accept`, for `decide-superseded`, `replace-title-file` | admin | catalog | surround, maxAudioChannels, losslessAudio, objectAudio, dolbyVision, stereo3d (some of those names, by commas or spaces; none (a name beyond them is refused when set)) | keep |
@@ -248,6 +249,7 @@ portal's registry), `app` or `code`. A **choice** is a value someone decides;
 - `originals-policy`: A list of originals to retire leaves it as it is
 - `trash-grace`: The space is freed only when it leaves the trash
 - `move-window`: In the server's local time. The old copy goes in these hours too, except where a step waits for room
+- `verify-again`: At the move's rate and within its hours; a move goes first
 - `superseded-delay`: So that a wrong file given in its place can be taken back; the trash's grace follows
 - `superseded-accept`: The code's default. maxAudioChannels is given up only while the master keeps a stereo track, dolbyVision only while it keeps the HDR
 - `replace-clients`: An addon not named is refused, whatever its role
@@ -642,6 +644,7 @@ apps fix the same thing, the default names each app's value.
 | The topic prefix, and the topics and step the pipeline hands titles on with `event-topics` | resource | `Zaentrum.spec.eventStreaming.topicPrefix`, `KAFKA_TOPIC_PREFIX`, `KAFKA_TOPIC_PREFIX`, `KAFKA_TOPIC_PREFIX` and 9 more |
 | The consumer-group prefix that keeps instances on one broker apart `consumer-groups` | resource | `Zaentrum.spec.eventStreaming.groupPrefix`, `KAFKA_GROUP_ID`, `KAFKA_GROUP_ID`, `EXTRAS_GROUP_ID` and 3 more |
 | An existing claim to keep the dumps on, one from an earlier install `backup-claim` | resource | `Zaentrum.spec.backup.claimName` |
+| The consumer group the runner reads the bus's facts with `automations-group` | env | `PORTAL_AUTOMATIONS_GROUP` |
 | Where the operator reads which version each channel serves `releases-url` | env | `RELEASES_URL` |
 | The test account the checks sign in with, kept off the People page `verification-account` | code |  |
 | The VPN's SOCKS5 proxy every addon is handed `vpn-proxy` | resource | `Zaentrum.spec.vpn.proxy` |

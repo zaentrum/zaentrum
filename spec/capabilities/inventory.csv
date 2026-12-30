@@ -202,6 +202,8 @@ constant:chino-androidtv:AccountDeleted.CODE_BYTES,constant,chino-androidtv,Acco
 constant:chino-androidtv:AccountDeletion.MAX_MESSAGE,constant,chino-androidtv,AccountDeletion.MAX_MESSAGE,300,,app/src/main/kotlin/cloud/nalet/chino/tv/data/AccountDeletion.kt:72
 constant:chino-androidtv:AddonActions.SAID_AGAIN_AFTER_MS,constant,chino-androidtv,AddonActions.SAID_AGAIN_AFTER_MS,250L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonActions.kt:257
 constant:chino-androidtv:AddonPageScreen.RETURN_FRAMES,constant,chino-androidtv,AddonPageScreen.RETURN_FRAMES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonPageScreen.kt:749
+constant:chino-androidtv:AskQueue.LEVEL_EVERY_MS,constant,chino-androidtv,AskQueue.LEVEL_EVERY_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/AskQueue.kt:64
+constant:chino-androidtv:AskQueue.STEPS_WAITING,constant,chino-androidtv,AskQueue.STEPS_WAITING,10,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/AskQueue.kt:61
 constant:chino-androidtv:AutoAdvance.MIN_PLAYED_MS,constant,chino-androidtv,AutoAdvance.MIN_PLAYED_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/AutoAdvance.kt:21
 constant:chino-androidtv:BrowseViewModel.PAGE_SIZE,constant,chino-androidtv,BrowseViewModel.PAGE_SIZE,48,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/browse/BrowseViewModel.kt:322
 constant:chino-androidtv:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-androidtv,BugReporter.MAX_AUTO_PER_SESSION,3,,app/src/main/kotlin/cloud/nalet/chino/tv/feedback/BugReporter.kt:231
@@ -249,6 +251,8 @@ constant:chino-androidtv:ContributionProgress.TEXT,constant,chino-androidtv,Cont
 constant:chino-androidtv:Contributions.CONTRIBUTIONS_SCHEMA,constant,chino-androidtv,Contributions.CONTRIBUTIONS_SCHEMA,1,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/Contributions.kt:26
 constant:chino-androidtv:Contributions.LIST_TITLE_LIMIT,constant,chino-androidtv,Contributions.LIST_TITLE_LIMIT,40,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/Contributions.kt:103
 constant:chino-androidtv:ContributionsHttp.CONTRIBUTION_CALL_MS,constant,chino-androidtv,ContributionsHttp.CONTRIBUTION_CALL_MS,15_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/ContributionsHttp.kt:110
+constant:chino-androidtv:ControlsView.LEVEL_STEP,constant,chino-androidtv,ControlsView.LEVEL_STEP,10,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/ControlsView.kt:16
+constant:chino-androidtv:ControlsView.STEP_SECONDS,constant,chino-androidtv,ControlsView.STEP_SECONDS,10,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/ControlsView.kt:15
 constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1503
 constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1507
 constant:chino-androidtv:DetailViewModel.VIEWINGS_WAIT_MS,constant,chino-androidtv,DetailViewModel.VIEWINGS_WAIT_MS,2_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailViewModel.kt:809
@@ -261,15 +265,15 @@ constant:chino-androidtv:Devices.ASK_AGAIN_MS,constant,chino-androidtv,Devices.A
 constant:chino-androidtv:Devices.BEARER_AHEAD_MS,constant,chino-androidtv,Devices.BEARER_AHEAD_MS,45_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:17
 constant:chino-androidtv:Devices.BEARER_SOONEST_MS,constant,chino-androidtv,Devices.BEARER_SOONEST_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:21
 constant:chino-androidtv:EventQueue.QUEUE_FLUSH_MS,constant,chino-androidtv,EventQueue.QUEUE_FLUSH_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/telemetry/EventQueue.kt:7
-constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:477
-constant:chino-androidtv:Focus.RESTORE_FRAMES,constant,chino-androidtv,Focus.RESTORE_FRAMES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:660
+constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:493
+constant:chino-androidtv:Focus.RESTORE_FRAMES,constant,chino-androidtv,Focus.RESTORE_FRAMES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:676
 constant:chino-androidtv:HistoryViewModel.LISTED_LIMIT,constant,chino-androidtv,HistoryViewModel.LISTED_LIMIT,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:45
 constant:chino-androidtv:HistoryViewModel.MONTH_PAGE,constant,chino-androidtv,HistoryViewModel.MONTH_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:38
 constant:chino-androidtv:HistoryViewModel.RANKED_PAGE,constant,chino-androidtv,HistoryViewModel.RANKED_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:41
-constant:chino-androidtv:HttpDeviceTransport.LINES_HELD,constant,chino-androidtv,HttpDeviceTransport.LINES_HELD,64,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:50
-constant:chino-androidtv:HttpDeviceTransport.READ_LIMIT_SECONDS,constant,chino-androidtv,HttpDeviceTransport.READ_LIMIT_SECONDS,75L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:48
-constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,300L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:32
-constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MS,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:29
+constant:chino-androidtv:HttpDeviceTransport.LINES_HELD,constant,chino-androidtv,HttpDeviceTransport.LINES_HELD,64,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:51
+constant:chino-androidtv:HttpDeviceTransport.READ_LIMIT_SECONDS,constant,chino-androidtv,HttpDeviceTransport.READ_LIMIT_SECONDS,75L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:49
+constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,300L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:33
+constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MS,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:30
 constant:chino-androidtv:InTheBackground.SAVE_EVERY_MS,constant,chino-androidtv,InTheBackground.SAVE_EVERY_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/InTheBackground.kt:20
 constant:chino-androidtv:LibraryViewModel.HERO_POOL_SIZE,constant,chino-androidtv,LibraryViewModel.HERO_POOL_SIZE,8,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:512
 constant:chino-androidtv:LibraryViewModel.HERO_ROTATE_MS,constant,chino-androidtv,LibraryViewModel.HERO_ROTATE_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:513
@@ -312,6 +316,8 @@ constant:chino-androidtv:PlayerScreen.REBUFFER_FALLBACK_MS,constant,chino-androi
 constant:chino-androidtv:PrivacyScreen.STEP,constant,chino-androidtv,PrivacyScreen.STEP,0.6f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/PrivacyScreen.kt:61
 constant:chino-androidtv:ProgressSaves.WAIT_AT_MOST_MS,constant,chino-androidtv,ProgressSaves.WAIT_AT_MOST_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/ProgressSaves.kt:88
 constant:chino-androidtv:QoeAnalytics.MAX_REQUESTS,constant,chino-androidtv,QoeAnalytics.MAX_REQUESTS,64,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/QoeAnalytics.kt:186
+constant:chino-androidtv:RemoteDevices.DEVICE_ASK_MS,constant,chino-androidtv,RemoteDevices.DEVICE_ASK_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/RemoteDevices.kt:14
+constant:chino-androidtv:RemoteDevices.SERVER_GONE_MS,constant,chino-androidtv,RemoteDevices.SERVER_GONE_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/RemoteDevices.kt:17
 constant:chino-androidtv:SearchGroups.GROUP_AFTER_KEY_MS,constant,chino-androidtv,SearchGroups.GROUP_AFTER_KEY_MS,250L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/SearchGroups.kt:26
 constant:chino-androidtv:SearchGroups.GROUP_FROM_CHARACTERS,constant,chino-androidtv,SearchGroups.GROUP_FROM_CHARACTERS,2,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/SearchGroups.kt:23
 constant:chino-androidtv:SearchGroups.SEARCH_POSTERS_IN_LINE,constant,chino-androidtv,SearchGroups.SEARCH_POSTERS_IN_LINE,6,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/SearchGroups.kt:120
@@ -517,8 +523,11 @@ constant:chino-mobile:AndroidDownloadsPlatform.NETWORK_SETTLE_MS,constant,chino-
 constant:chino-mobile:ApiErrors.MAX_BODY,constant,chino-mobile,ApiErrors.MAX_BODY,16_384,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:62
 constant:chino-mobile:ApiErrors.MAX_PERSON_MESSAGE,constant,chino-mobile,ApiErrors.MAX_PERSON_MESSAGE,300,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:59
 constant:chino-mobile:ApiErrors.MAX_SERVER_MESSAGE,constant,chino-mobile,ApiErrors.MAX_SERVER_MESSAGE,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:56
-constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1015
-constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1016
+constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1060
+constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1061
+constant:chino-mobile:AskedPlayers.FROM_CARRIED_MS,constant,chino-mobile,AskedPlayers.FROM_CARRIED_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:18
+constant:chino-mobile:AskedPlayers.LEFT_MS,constant,chino-mobile,AskedPlayers.LEFT_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:15
+constant:chino-mobile:AskedPlayers.STEP_MS,constant,chino-mobile,AskedPlayers.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:11
 constant:chino-mobile:AuthScreenModel.SERVER_CHECK_MS,constant,chino-mobile,AuthScreenModel.SERVER_CHECK_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AuthScreenModel.kt:127
 constant:chino-mobile:AvatarMenu.GAP,constant,chino-mobile,AvatarMenu.GAP,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/AvatarMenu.kt:365
 constant:chino-mobile:BackgroundFailures.MAX_CAUSES,constant,chino-mobile,BackgroundFailures.MAX_CAUSES,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BackgroundFailures.kt:21
@@ -526,6 +535,10 @@ constant:chino-mobile:BrowseOffline.MAX_LISTS,constant,chino-mobile,BrowseOfflin
 constant:chino-mobile:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-mobile,BugReporter.MAX_AUTO_PER_SESSION,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:210
 constant:chino-mobile:BugReporter.MAX_SCREENSHOT_BYTES,constant,chino-mobile,BugReporter.MAX_SCREENSHOT_BYTES,3 * 1024 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:212
 constant:chino-mobile:BugReporter.MAX_STACK_CHARS,constant,chino-mobile,BugReporter.MAX_STACK_CHARS,8 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:214
+constant:chino-mobile:CastAskControls.VOLUME_STEP,constant,chino-mobile,CastAskControls.VOLUME_STEP,0.005,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAskControls.kt:8
+constant:chino-mobile:CastAsks.ANSWER_MARGIN_MS,constant,chino-mobile,CastAsks.ANSWER_MARGIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:16
+constant:chino-mobile:CastAsks.STEP_MS,constant,chino-mobile,CastAsks.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:19
+constant:chino-mobile:CastAsks.TV_ANSWER_MS,constant,chino-mobile,CastAsks.TV_ANSWER_MS,2_500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:15
 constant:chino-mobile:CastExpandedControlsActivity.SKIP_MS,constant,chino-mobile,CastExpandedControlsActivity.SKIP_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastExpandedControlsActivity.kt:156
 constant:chino-mobile:CastFailure.HLS_NETWORK_INVALID_SEGMENT,constant,chino-mobile,CastFailure.HLS_NETWORK_INVALID_SEGMENT,315,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:116
 constant:chino-mobile:CastFailure.HLS_SEGMENT_PARSING,constant,chino-mobile,CastFailure.HLS_SEGMENT_PARSING,316,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:117
@@ -552,18 +565,18 @@ constant:chino-mobile:CastTracks.MASTER_AUDIO_ID,constant,chino-mobile,CastTrack
 constant:chino-mobile:CastTracks.MASTER_TRACK_ID,constant,chino-mobile,CastTracks.MASTER_TRACK_ID,-1L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastTracks.kt:261
 constant:chino-mobile:CatalogueSearch.SEARCH_PEOPLE,constant,chino-mobile,CatalogueSearch.SEARCH_PEOPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:36
 constant:chino-mobile:CatalogueSearch.SEARCH_TITLES,constant,chino-mobile,CatalogueSearch.SEARCH_TITLES,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:33
-constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:1052
-constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1045
-constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1052
-constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1068
-constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1042
-constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1058
-constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1059
-constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1067
-constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1063
-constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1064
-constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1055
-constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1048
+constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:1053
+constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1343
+constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1350
+constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1366
+constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1340
+constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1356
+constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1357
+constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1365
+constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1361
+constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1362
+constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1353
+constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1346
 constant:chino-mobile:ChinoDownloadService.NOTIFICATION_ID,constant,chino-mobile,ChinoDownloadService.NOTIFICATION_ID,7301,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/ChinoDownloadService.kt:73
 constant:chino-mobile:CodeField.CODE_MAX,constant,chino-mobile,CodeField.CODE_MAX,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:173
 constant:chino-mobile:CodeField.CODE_MIN,constant,chino-mobile,CodeField.CODE_MIN,4,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:176
@@ -611,8 +624,9 @@ constant:chino-mobile:Contributions.LIST_TITLE_LIMIT,constant,chino-mobile,Contr
 constant:chino-mobile:DatedViewings.PRESS_WAIT_MS,constant,chino-mobile,DatedViewings.PRESS_WAIT_MS,2_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/DatedViewings.kt:14
 constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:776
 constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:773
-constant:chino-mobile:DevicesFollow.PLAYED_LATELY_MS,constant,chino-mobile,DevicesFollow.PLAYED_LATELY_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:11
-constant:chino-mobile:DevicesFollow.PLAYING_LOOK_MS,constant,chino-mobile,DevicesFollow.PLAYING_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:12
+constant:chino-mobile:DevicesFollow.PAUSED_KEPT_MS,constant,chino-mobile,DevicesFollow.PAUSED_KEPT_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:23
+constant:chino-mobile:DevicesFollow.PLAYED_LATELY_MS,constant,chino-mobile,DevicesFollow.PLAYED_LATELY_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:18
+constant:chino-mobile:DevicesFollow.PLAYING_LOOK_MS,constant,chino-mobile,DevicesFollow.PLAYING_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:19
 constant:chino-mobile:DevicesServer.CONNECTION_SOCKET_MS,constant,chino-mobile,DevicesServer.CONNECTION_SOCKET_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesServer.kt:19
 constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:436
 constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:435
@@ -646,13 +660,14 @@ constant:chino-mobile:Downloads.EXTRAS_RETRY_MS,constant,chino-mobile,Downloads.
 constant:chino-mobile:Downloads.SIDECAR_TRIES,constant,chino-mobile,Downloads.SIDECAR_TRIES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/Downloads.kt:141
 constant:chino-mobile:DownloadsSection.RECHECK_MS,constant,chino-mobile,DownloadsSection.RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/downloads/DownloadsSection.kt:479
 constant:chino-mobile:DownloadsSection.STORAGE_REFRESH_MS,constant,chino-mobile,DownloadsSection.STORAGE_REFRESH_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/downloads/DownloadsSection.kt:476
+constant:chino-mobile:FromAnotherDevice.SENDER_SHOWN,constant,chino-mobile,FromAnotherDevice.SENDER_SHOWN,32,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/FromAnotherDevice.kt:36
 constant:chino-mobile:HeroPool.HERO_CANDIDATES,constant,chino-mobile,HeroPool.HERO_CANDIDATES,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/home/HeroPool.kt:26
 constant:chino-mobile:HeroPool.HERO_POOL_SIZE,constant,chino-mobile,HeroPool.HERO_POOL_SIZE,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/home/HeroPool.kt:23
 constant:chino-mobile:HttpClientFactory.API_CONNECT_TIMEOUT_MS,constant,chino-mobile,HttpClientFactory.API_CONNECT_TIMEOUT_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:81
 constant:chino-mobile:HttpClientFactory.API_SOCKET_TIMEOUT_MS,constant,chino-mobile,HttpClientFactory.API_SOCKET_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:82
 constant:chino-mobile:HttpClientFactory.SIGN_IN_ANSWER_MS,constant,chino-mobile,HttpClientFactory.SIGN_IN_ANSWER_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:85
-constant:chino-mobile:IosPlaybackController.STARTUP_DEADLINE_MS,constant,chino-mobile,IosPlaybackController.STARTUP_DEADLINE_MS,20_000L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlaybackController.kt:35
-constant:chino-mobile:IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,constant,chino-mobile,IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,4.0,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlayerChrome.kt:469
+constant:chino-mobile:IosPlaybackController.STARTUP_DEADLINE_MS,constant,chino-mobile,IosPlaybackController.STARTUP_DEADLINE_MS,20_000L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlaybackController.kt:38
+constant:chino-mobile:IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,constant,chino-mobile,IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,4.0,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlayerChrome.kt:476
 constant:chino-mobile:IosSignInLauncher.CANCELED_LOGIN_CODE,constant,chino-mobile,IosSignInLauncher.CANCELED_LOGIN_CODE,1L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/data/auth/IosSignInLauncher.kt:189
 constant:chino-mobile:LockAndCap.LOCK_ANSWER_MS,constant,chino-mobile,LockAndCap.LOCK_ANSWER_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/auth/LockAndCap.kt:63
 constant:chino-mobile:LockAnswer.LOCKED_FOR_SECONDS,constant,chino-mobile,LockAnswer.LOCKED_FOR_SECONDS,15 * 60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/LockAnswer.kt:85
@@ -669,17 +684,20 @@ constant:chino-mobile:MediaLoading.SESSION_UNCHECKED_RETRY_MS,constant,chino-mob
 constant:chino-mobile:MetaStrip.CAST_PREVIEW,constant,chino-mobile,MetaStrip.CAST_PREVIEW,6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/MetaStrip.kt:40
 constant:chino-mobile:Notices.MINUTE,constant,chino-mobile,Notices.MINUTE,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:246
 constant:chino-mobile:Notices.NOTICE_POLL_MS,constant,chino-mobile,Notices.NOTICE_POLL_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:60
-constant:chino-mobile:OwnDevices.DEVICES_LOST_MS,constant,chino-mobile,OwnDevices.DEVICES_LOST_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:30
-constant:chino-mobile:OwnDevices.DEVICE_ASK_MS,constant,chino-mobile,OwnDevices.DEVICE_ASK_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:33
-constant:chino-mobile:OwnDevices.DEVICE_SILENCE_MS,constant,chino-mobile,OwnDevices.DEVICE_SILENCE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:27
-constant:chino-mobile:OwnDevices.FIRST_PAUSE_MS,constant,chino-mobile,OwnDevices.FIRST_PAUSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:38
-constant:chino-mobile:OwnDevices.LONGEST_PAUSE_MS,constant,chino-mobile,OwnDevices.LONGEST_PAUSE_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:39
-constant:chino-mobile:OwnDevices.LONGEST_REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.LONGEST_REFUSED_PAUSE_S,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:45
-constant:chino-mobile:OwnDevices.REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.REFUSED_PAUSE_S,60L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:44
-constant:chino-mobile:OwnDevices.RENEW_AGAIN_MS,constant,chino-mobile,OwnDevices.RENEW_AGAIN_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:50
-constant:chino-mobile:OwnDevices.RENEW_BEFORE_MS,constant,chino-mobile,OwnDevices.RENEW_BEFORE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:49
-constant:chino-mobile:OwnDevices.SIGN_IN_OVER_MS,constant,chino-mobile,OwnDevices.SIGN_IN_OVER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:54
-constant:chino-mobile:OwnDevices.STOOD_MS,constant,chino-mobile,OwnDevices.STOOD_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:40
+constant:chino-mobile:OwnDevices.ANSWER_MS,constant,chino-mobile,OwnDevices.ANSWER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:37
+constant:chino-mobile:OwnDevices.DEVICES_LOST_MS,constant,chino-mobile,OwnDevices.DEVICES_LOST_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:31
+constant:chino-mobile:OwnDevices.DEVICE_ASK_MS,constant,chino-mobile,OwnDevices.DEVICE_ASK_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:34
+constant:chino-mobile:OwnDevices.DEVICE_SILENCE_MS,constant,chino-mobile,OwnDevices.DEVICE_SILENCE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:28
+constant:chino-mobile:OwnDevices.FIRST_PAUSE_MS,constant,chino-mobile,OwnDevices.FIRST_PAUSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:42
+constant:chino-mobile:OwnDevices.LONGEST_PAUSE_MS,constant,chino-mobile,OwnDevices.LONGEST_PAUSE_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:43
+constant:chino-mobile:OwnDevices.LONGEST_REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.LONGEST_REFUSED_PAUSE_S,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:50
+constant:chino-mobile:OwnDevices.REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.REFUSED_PAUSE_S,60L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:49
+constant:chino-mobile:OwnDevices.RENEW_AGAIN_MS,constant,chino-mobile,OwnDevices.RENEW_AGAIN_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:55
+constant:chino-mobile:OwnDevices.RENEW_BEFORE_MS,constant,chino-mobile,OwnDevices.RENEW_BEFORE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:54
+constant:chino-mobile:OwnDevices.SIGN_IN_OVER_MS,constant,chino-mobile,OwnDevices.SIGN_IN_OVER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:59
+constant:chino-mobile:OwnDevices.STOOD_MS,constant,chino-mobile,OwnDevices.STOOD_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:44
+constant:chino-mobile:PauseTask.PAUSE_TASK_CLOSE_MS,constant,chino-mobile,PauseTask.PAUSE_TASK_CLOSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/PauseTask.kt:14
+constant:chino-mobile:PauseTask.PAUSE_TASK_MS,constant,chino-mobile,PauseTask.PAUSE_TASK_MS,23_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/PauseTask.kt:13
 constant:chino-mobile:PendingReportStore.MAX_PENDING,constant,chino-mobile,PendingReportStore.MAX_PENDING,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/feedback/PendingReportStore.android.kt:61
 constant:chino-mobile:PersonScreen.BIOGRAPHY_LINES,constant,chino-mobile,PersonScreen.BIOGRAPHY_LINES,6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/person/PersonScreen.kt:92
 constant:chino-mobile:PictureFit.FILL_CARRY_LOSS,constant,chino-mobile,PictureFit.FILL_CARRY_LOSS,0.10f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFit.kt:38
@@ -693,12 +711,15 @@ constant:chino-mobile:PictureFit.PINCH_DECIDES,constant,chino-mobile,PictureFit.
 constant:chino-mobile:PictureFit.PINCH_GIVE,constant,chino-mobile,PictureFit.PINCH_GIVE,0.08f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFit.kt:225
 constant:chino-mobile:PictureFitter.FRAME_SHAPE_SLACK,constant,chino-mobile,PictureFitter.FRAME_SHAPE_SLACK,0.02f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFitter.kt:14
 constant:chino-mobile:PlainWatchHistory.WATCHED_ROWS,constant,chino-mobile,PlainWatchHistory.WATCHED_ROWS,60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/profile/PlainWatchHistory.kt:56
-constant:chino-mobile:PlaySession.PLAY_BEAT_SECONDS,constant,chino-mobile,PlaySession.PLAY_BEAT_SECONDS,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:25
-constant:chino-mobile:PlaySession.PLAY_LOST_RETRY_MAX_MS,constant,chino-mobile,PlaySession.PLAY_LOST_RETRY_MAX_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:36
-constant:chino-mobile:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-mobile,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:29
-constant:chino-mobile:PlaySession.PLAY_QUICK_RETRIES,constant,chino-mobile,PlaySession.PLAY_QUICK_RETRIES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:40
-constant:chino-mobile:PlaySession.PLAY_RETRY_MS,constant,chino-mobile,PlaySession.PLAY_RETRY_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:33
-constant:chino-mobile:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-mobile,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:44
+constant:chino-mobile:PlaySession.CHANGE_BEAT_GAP_MS,constant,chino-mobile,PlaySession.CHANGE_BEAT_GAP_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:52
+constant:chino-mobile:PlaySession.LOADING_SAID_MS,constant,chino-mobile,PlaySession.LOADING_SAID_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:56
+constant:chino-mobile:PlaySession.MOVED_SEC,constant,chino-mobile,PlaySession.MOVED_SEC,2.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:59
+constant:chino-mobile:PlaySession.PLAY_BEAT_SECONDS,constant,chino-mobile,PlaySession.PLAY_BEAT_SECONDS,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:30
+constant:chino-mobile:PlaySession.PLAY_LOST_RETRY_MAX_MS,constant,chino-mobile,PlaySession.PLAY_LOST_RETRY_MAX_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:41
+constant:chino-mobile:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-mobile,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:34
+constant:chino-mobile:PlaySession.PLAY_QUICK_RETRIES,constant,chino-mobile,PlaySession.PLAY_QUICK_RETRIES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:45
+constant:chino-mobile:PlaySession.PLAY_RETRY_MS,constant,chino-mobile,PlaySession.PLAY_RETRY_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:38
+constant:chino-mobile:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-mobile,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:49
 constant:chino-mobile:PlaybackProgress.FINISHED_MARGIN_SEC,constant,chino-mobile,PlaybackProgress.FINISHED_MARGIN_SEC,60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:25
 constant:chino-mobile:PlaybackProgress.RESUME_FLOOR_SEC,constant,chino-mobile,PlaybackProgress.RESUME_FLOOR_SEC,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:21
 constant:chino-mobile:PlaybackProgress.SEEK_LANDING_SLACK_SEC,constant,chino-mobile,PlaybackProgress.SEEK_LANDING_SLACK_SEC,10.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:31
@@ -707,8 +728,8 @@ constant:chino-mobile:PlaybackRecovery.RECOVERED_AFTER_MS,constant,chino-mobile,
 constant:chino-mobile:PlayerRecovery.SESSION_REBUILD_GAP_MS,constant,chino-mobile,PlayerRecovery.SESSION_REBUILD_GAP_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRecovery.kt:16
 constant:chino-mobile:PlayerRecovery.UNCHECKED_RETRY_MS,constant,chino-mobile,PlayerRecovery.UNCHECKED_RETRY_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRecovery.kt:13
 constant:chino-mobile:PlayerRules.SEEK_STEP_MS,constant,chino-mobile,PlayerRules.SEEK_STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRules.kt:241
-constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:1057
-constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:3912
+constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:1129
+constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:4186
 constant:chino-mobile:PlayerSession.SESSION_RELOADS,constant,chino-mobile,PlayerSession.SESSION_RELOADS,2,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerSession.kt:15
 constant:chino-mobile:PlayerStand.HELD_WITHIN_DEGREES,constant,chino-mobile,PlayerStand.HELD_WITHIN_DEGREES,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:129
 constant:chino-mobile:PlayerStand.LARGE_SCREEN_FROM_DP,constant,chino-mobile,PlayerStand.LARGE_SCREEN_FROM_DP,600,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:16
@@ -781,7 +802,7 @@ constant:chino-mobile:ZapPreviewPlayer.AMBIENT_HEIGHT,constant,chino-mobile,ZapP
 constant:chino-mobile:ZapPreviewPlayer.AMBIENT_WIDTH,constant,chino-mobile,ZapPreviewPlayer.AMBIENT_WIDTH,160,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapPreviewPlayer.android.kt:261
 constant:chino-mobile:ZapScreenModel.PREFETCH_AHEAD,constant,chino-mobile,ZapScreenModel.PREFETCH_AHEAD,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapScreenModel.kt:506
 constant:chino-stream:aac.windowAudioBitrateBps,constant,chino-stream,aac.windowAudioBitrateBps,160_000,,internal/play/aac.go:45
-constant:chino-stream:auth.passKey,constant,chino-stream,auth.passKey,0,,internal/auth/auth.go:168
+constant:chino-stream:auth.passKey,constant,chino-stream,auth.passKey,0,,internal/auth/auth.go:171
 constant:chino-stream:cluster.blockHead,constant,chino-stream,cluster.blockHead,11,,internal/mkv/cluster.go:225
 constant:chino-stream:copycut.cutClock,constant,chino-stream,copycut.cutClock,1000,,internal/play/copycut.go:41
 constant:chino-stream:copycut.cutPostroll,constant,chino-stream,copycut.cutPostroll,2.0,,internal/play/copycut.go:34
@@ -793,8 +814,8 @@ constant:chino-stream:copyindex.copyIndexKeep,constant,chino-stream,copyindex.co
 constant:chino-stream:copyindex.copyIndexMemory,constant,chino-stream,copyindex.copyIndexMemory,256,,internal/play/copyindex.go:45
 constant:chino-stream:copyindex.copyIndexMemoryMP4,constant,chino-stream,copyindex.copyIndexMemoryMP4,4,,internal/play/copyindex.go:46
 constant:chino-stream:copyplan.noCapsHeight,constant,chino-stream,copyplan.noCapsHeight,1080,,internal/play/copyplan.go:102
-constant:chino-stream:copyserve.copyPrefetchAhead,constant,chino-stream,copyserve.copyPrefetchAhead,2,,internal/play/copyserve.go:765
-constant:chino-stream:copyserve.copySegmentTries,constant,chino-stream,copyserve.copySegmentTries,3,,internal/play/copyserve.go:778
+constant:chino-stream:copyserve.copyPrefetchAhead,constant,chino-stream,copyserve.copyPrefetchAhead,2,,internal/play/copyserve.go:767
+constant:chino-stream:copyserve.copySegmentTries,constant,chino-stream,copyserve.copySegmentTries,3,,internal/play/copyserve.go:780
 constant:chino-stream:copyserve.passPlanRetry,constant,chino-stream,copyserve.passPlanRetry,time.Hour,,internal/play/copyserve.go:230
 constant:chino-stream:copyserve.surroundAudioBitrateBps,constant,chino-stream,copyserve.surroundAudioBitrateBps,384_000,,internal/play/copyserve.go:423
 constant:chino-stream:cutshort.lengthTolerance,constant,chino-stream,cutshort.lengthTolerance,0.2,,internal/play/cutshort.go:214
@@ -976,13 +997,15 @@ constant:chino-tizen:watchHistory.LOAD_AHEAD,constant,chino-tizen,watchHistory.L
 constant:chino-tizen:watchHistory.PAGE,constant,chino-tizen,watchHistory.PAGE,60,,src/lib/watchHistory.ts:31
 constant:chino-tizen:watchedDay.FIRST_YEAR,constant,chino-tizen,watchedDay.FIRST_YEAR,1950,,src/lib/watchedDay.ts:17
 constant:chino-web:Credits.CAST_PREVIEW,constant,chino-web,Credits.CAST_PREVIEW,6,,src/components/Credits.tsx:8
+constant:chino-web:DeviceControls.BACK_MS,constant,chino-web,DeviceControls.BACK_MS,2_000,,src/components/DeviceControls.tsx:60
 constant:chino-web:HeroSection.ROTATE_MS,constant,chino-web,HeroSection.ROTATE_MS,20_000,,src/components/HeroSection.tsx:35
 constant:chino-web:HeroSection.SETTLE_MS,constant,chino-web,HeroSection.SETTLE_MS,320,,src/components/HeroSection.tsx:42
 constant:chino-web:HeroSection.TRAILERS_ON_HERO,constant,chino-web,HeroSection.TRAILERS_ON_HERO,false,,src/components/HeroSection.tsx:39
 constant:chino-web:MoviesSection.PAGE_SIZE,constant,chino-web,MoviesSection.PAGE_SIZE,48,,src/components/sections/MoviesSection.tsx:13
-constant:chino-web:PlayerPage.ASKED_PLAY_MS,constant,chino-web,PlayerPage.ASKED_PLAY_MS,2_000,,src/components/PlayerPage.tsx:357
-constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:354
-constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:364
+constant:chino-web:PlayerPage.ASKED_PLAY_MS,constant,chino-web,PlayerPage.ASKED_PLAY_MS,2_000,,src/components/PlayerPage.tsx:323
+constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:320
+constant:chino-web:PlayerPage.SAVE_WAIT_MS,constant,chino-web,PlayerPage.SAVE_WAIT_MS,1_000,,src/components/PlayerPage.tsx:325
+constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:332
 constant:chino-web:SeriesSection.PAGE_SIZE,constant,chino-web,SeriesSection.PAGE_SIZE,48,,src/components/sections/SeriesSection.tsx:13
 constant:chino-web:WatchedDays.SHOWN_DAYS,constant,chino-web,WatchedDays.SHOWN_DAYS,3,,src/components/WatchedDays.tsx:5
 constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:59
@@ -1005,23 +1028,29 @@ constant:chino-web:contributions.CONTRIBUTIONS_POLL_MS,constant,chino-web,contri
 constant:chino-web:contributions.CONTRIBUTIONS_SCHEMA,constant,chino-web,contributions.CONTRIBUTIONS_SCHEMA,1,,src/lib/contributions.ts:44
 constant:chino-web:contributions.LIST_TITLE_LIMIT,constant,chino-web,contributions.LIST_TITLE_LIMIT,40,,src/lib/contributions.ts:112
 constant:chino-web:deletedAccountWatch.MAX_BODY_BYTES,constant,chino-web,deletedAccountWatch.MAX_BODY_BYTES,4096,,src/lib/deletedAccountWatch.ts:24
-constant:chino-web:deviceAsks.STEP_SECONDS,constant,chino-web,deviceAsks.STEP_SECONDS,10,,src/lib/deviceAsks.ts:55
+constant:chino-web:deviceAsks.STEP_SECONDS,constant,chino-web,deviceAsks.STEP_SECONDS,10,,src/lib/deviceAsks.ts:62
 constant:chino-web:deviceConnection.LONGEST_REFUSED_MS,constant,chino-web,deviceConnection.LONGEST_REFUSED_MS,5 * 60_000,,src/lib/deviceConnection.ts:40
 constant:chino-web:deviceConnection.QUIET_MS,constant,chino-web,deviceConnection.QUIET_MS,25_000,,src/lib/deviceConnection.ts:29
 constant:chino-web:deviceConnection.REFUSED_MS,constant,chino-web,deviceConnection.REFUSED_MS,60_000,,src/lib/deviceConnection.ts:39
 constant:chino-web:deviceConnection.SILENCE_MS,constant,chino-web,deviceConnection.SILENCE_MS,45_000,,src/lib/deviceConnection.ts:27
 constant:chino-web:deviceConnection.STOOD_MS,constant,chino-web,deviceConnection.STOOD_MS,60_000,,src/lib/deviceConnection.ts:36
 constant:chino-web:deviceHeld.HELD_MS,constant,chino-web,deviceHeld.HELD_MS,10_000,,src/lib/deviceHeld.ts:16
+constant:chino-web:deviceRemote.STEPS_WAITING,constant,chino-web,deviceRemote.STEPS_WAITING,10,,src/lib/deviceRemote.ts:59
+constant:chino-web:deviceRemote.VOLUME_MS,constant,chino-web,deviceRemote.VOLUME_MS,500,,src/lib/deviceRemote.ts:62
 constant:chino-web:deviceSend.ASK_MS,constant,chino-web,deviceSend.ASK_MS,3_000,,src/lib/deviceSend.ts:12
-constant:chino-web:deviceTabs.DORMANT_MS,constant,chino-web,deviceTabs.DORMANT_MS,60_000,,src/lib/deviceTabs.ts:45
-constant:chino-web:deviceTabs.LOST_MS,constant,chino-web,deviceTabs.LOST_MS,10_000,,src/lib/deviceTabs.ts:43
-constant:chino-web:deviceTabs.MARKED_MS,constant,chino-web,deviceTabs.MARKED_MS,1_000,,src/lib/deviceTabs.ts:41
-constant:chino-web:deviceTabs.OFFER_MS,constant,chino-web,deviceTabs.OFFER_MS,150,,src/lib/deviceTabs.ts:38
-constant:chino-web:deviceTabs.PING_MS,constant,chino-web,deviceTabs.PING_MS,2_000,,src/lib/deviceTabs.ts:34
-constant:chino-web:deviceTabs.UNANSWERED,constant,chino-web,deviceTabs.UNANSWERED,2,,src/lib/deviceTabs.ts:36
-constant:chino-web:deviceTabs.WHO_MS,constant,chino-web,deviceTabs.WHO_MS,300,,src/lib/deviceTabs.ts:32
+constant:chino-web:deviceSend.START_WAIT_MS,constant,chino-web,deviceSend.START_WAIT_MS,21_000,,src/lib/deviceSend.ts:16
+constant:chino-web:deviceStart.RETURN_MS,constant,chino-web,deviceStart.RETURN_MS,5_000,,src/lib/deviceStart.ts:165
+constant:chino-web:deviceStart.TAKE_ROOM_MS,constant,chino-web,deviceStart.TAKE_ROOM_MS,4_000,,src/lib/deviceStart.ts:61
+constant:chino-web:deviceTabs.DORMANT_MS,constant,chino-web,deviceTabs.DORMANT_MS,60_000,,src/lib/deviceTabs.ts:55
+constant:chino-web:deviceTabs.LOST_MS,constant,chino-web,deviceTabs.LOST_MS,10_000,,src/lib/deviceTabs.ts:53
+constant:chino-web:deviceTabs.MARKED_MS,constant,chino-web,deviceTabs.MARKED_MS,1_000,,src/lib/deviceTabs.ts:48
+constant:chino-web:deviceTabs.OFFER_MS,constant,chino-web,deviceTabs.OFFER_MS,150,,src/lib/deviceTabs.ts:45
+constant:chino-web:deviceTabs.PING_MS,constant,chino-web,deviceTabs.PING_MS,2_000,,src/lib/deviceTabs.ts:41
+constant:chino-web:deviceTabs.STARTING_SLACK_MS,constant,chino-web,deviceTabs.STARTING_SLACK_MS,15_000,,src/lib/deviceTabs.ts:51
+constant:chino-web:deviceTabs.UNANSWERED,constant,chino-web,deviceTabs.UNANSWERED,2,,src/lib/deviceTabs.ts:43
+constant:chino-web:deviceTabs.WHO_MS,constant,chino-web,deviceTabs.WHO_MS,300,,src/lib/deviceTabs.ts:39
 constant:chino-web:deviceWords.SENDER_SHOWN,constant,chino-web,deviceWords.SENDER_SHOWN,32,,src/lib/deviceWords.ts:7
-constant:chino-web:devices.CLOCK_SET_MS,constant,chino-web,devices.CLOCK_SET_MS,1_000,,src/lib/devices.ts:172
+constant:chino-web:devices.CLOCK_SET_MS,constant,chino-web,devices.CLOCK_SET_MS,1_000,,src/lib/devices.ts:192
 constant:chino-web:doubleTap.BEFORE_END_SECONDS,constant,chino-web,doubleTap.BEFORE_END_SECONDS,1,,src/lib/doubleTap.ts:23
 constant:chino-web:doubleTap.FURTHER_TAP_MS,constant,chino-web,doubleTap.FURTHER_TAP_MS,600,,src/lib/doubleTap.ts:16
 constant:chino-web:doubleTap.SECOND_TAP_MS,constant,chino-web,doubleTap.SECOND_TAP_MS,300,,src/lib/doubleTap.ts:12
@@ -1038,12 +1067,14 @@ constant:chino-web:historyMonths.HISTORY_PAGE,constant,chino-web,historyMonths.H
 constant:chino-web:historyMostWatched.MOST_WATCHED_PAGE,constant,chino-web,historyMostWatched.MOST_WATCHED_PAGE,60,,src/lib/historyMostWatched.ts:26
 constant:chino-web:hlsUnchecked.RETRY_REQUEST,constant,chino-web,hlsUnchecked.RETRY_REQUEST,5,,src/lib/hlsUnchecked.ts:11
 constant:chino-web:hlsUnchecked.WAIT_MS,constant,chino-web,hlsUnchecked.WAIT_MS,1_000,,src/lib/hlsUnchecked.ts:13
+constant:chino-web:maySound.PROBE_MS,constant,chino-web,maySound.PROBE_MS,2_000,,src/lib/maySound.ts:51
 constant:chino-web:notices.MINUTE,constant,chino-web,notices.MINUTE,60_000,,src/lib/notices.ts:230
 constant:chino-web:notices.NOTICE_POLL_MS,constant,chino-web,notices.NOTICE_POLL_MS,60_000,,src/lib/notices.ts:47
 constant:chino-web:noticesScreen.COMPUTER_FRAME_FROM,constant,chino-web,noticesScreen.COMPUTER_FRAME_FROM,768,,src/lib/noticesScreen.ts:20
 constant:chino-web:noticesScreen.MARK_GAP,constant,chino-web,noticesScreen.MARK_GAP,8,,src/lib/noticesScreen.ts:121
 constant:chino-web:outsidePause.ENOUGH_AHEAD_SEC,constant,chino-web,outsidePause.ENOUGH_AHEAD_SEC,0.5,,src/lib/outsidePause.ts:25
 constant:chino-web:pageHold.HAVE_METADATA,constant,chino-web,pageHold.HAVE_METADATA,1,,src/lib/pageHold.ts:30
+constant:chino-web:pageLeaving.STILL_HERE_MS,constant,chino-web,pageLeaving.STILL_HERE_MS,10_000,,src/lib/pageLeaving.ts:6
 constant:chino-web:pictureFit.EDGE_SLACK,constant,chino-web,pictureFit.EDGE_SLACK,0.001,,src/lib/pictureFit.ts:43
 constant:chino-web:pictureFit.FILL_STEP,constant,chino-web,pictureFit.FILL_STEP,1.01,,src/lib/pictureFit.ts:74
 constant:chino-web:pictureFit.GAP_HEIGHT,constant,chino-web,pictureFit.GAP_HEIGHT,0.08,,src/lib/pictureFit.ts:278
@@ -1085,6 +1116,7 @@ constant:chino-web:settings.BINGE_CONTINUATION_WINDOW_MS,constant,chino-web,sett
 constant:chino-web:settings.COUNTDOWN_MAX,constant,chino-web,settings.COUNTDOWN_MAX,15,,src/lib/settings.ts:67
 constant:chino-web:settings.COUNTDOWN_MIN,constant,chino-web,settings.COUNTDOWN_MIN,1,,src/lib/settings.ts:66
 constant:chino-web:signInAgain.JUST_SIGNED_IN_MS,constant,chino-web,signInAgain.JUST_SIGNED_IN_MS,60_000,,src/lib/signInAgain.ts:18
+constant:chino-web:startTaker.LOOK_MS,constant,chino-web,startTaker.LOOK_MS,5_000,,src/lib/startTaker.ts:11
 constant:chino-web:streamTokenCache.EXPIRY_MARGIN_MS,constant,chino-web,streamTokenCache.EXPIRY_MARGIN_MS,60_000,,src/lib/streamTokenCache.ts:10
 constant:chino-web:subtitleLook.EDGE,constant,chino-web,subtitleLook.EDGE,0.05,,src/lib/subtitleLook.ts:48
 constant:chino-web:subtitleLook.SUBTITLE_BOTTOM,constant,chino-web,subtitleLook.SUBTITLE_BOTTOM,0.08,,src/lib/subtitleLook.ts:35
@@ -1093,12 +1125,16 @@ constant:chino-web:subtitleLook.SUBTITLE_LINE_WIDTH,constant,chino-web,subtitleL
 constant:chino-web:subtitleLook.SUBTITLE_TEXT_SIZE,constant,chino-web,subtitleLook.SUBTITLE_TEXT_SIZE,0.0533,,src/lib/subtitleLook.ts:28
 constant:chino-web:useAskedPlayer.ASKED_FROM_MS,constant,chino-web,useAskedPlayer.ASKED_FROM_MS,20_000,,src/hooks/useAskedPlayer.ts:18
 constant:chino-web:useCatalogEvents.DEBOUNCE_MS,constant,chino-web,useCatalogEvents.DEBOUNCE_MS,1500,,src/hooks/useCatalogEvents.ts:25
+constant:chino-web:useChosenStart.TRACKS_MS,constant,chino-web,useChosenStart.TRACKS_MS,3_000,,src/hooks/useChosenStart.ts:22
 constant:chino-web:useDeviceCaps.REFINE_TIMEOUT_MS,constant,chino-web,useDeviceCaps.REFINE_TIMEOUT_MS,1000,,src/hooks/useDeviceCaps.ts:47
 constant:chino-web:useHeroPool.CACHE_TTL_MS,constant,chino-web,useHeroPool.CACHE_TTL_MS,60 * 60 * 1000,,src/hooks/useHeroPool.ts:55
 constant:chino-web:usePictureLayers.LIFT_MS,constant,chino-web,usePictureLayers.LIFT_MS,150,,src/hooks/usePictureLayers.ts:36
 constant:chino-web:usePictureLayers.ZOOM_MS,constant,chino-web,usePictureLayers.ZOOM_MS,250,,src/hooks/usePictureLayers.ts:33
 constant:chino-web:usePlaybackSettings.REQUEST_BOUND_MS,constant,chino-web,usePlaybackSettings.REQUEST_BOUND_MS,10_000,,src/hooks/usePlaybackSettings.ts:15
 constant:chino-web:usePlaybackSettings.RETRY_MS,constant,chino-web,usePlaybackSettings.RETRY_MS,30_000,,src/hooks/usePlaybackSettings.ts:17
+constant:chino-web:usePlayerDevices.SAID_MS,constant,chino-web,usePlayerDevices.SAID_MS,6_000,,src/hooks/usePlayerDevices.ts:18
+constant:chino-web:useStartOrder.LOOK_MS,constant,chino-web,useStartOrder.LOOK_MS,100,,src/hooks/useStartOrder.ts:14
+constant:chino-web:useStartOrder.TAKE_LIMIT_MS,constant,chino-web,useStartOrder.TAKE_LIMIT_MS,10_000,,src/hooks/useStartOrder.ts:16
 constant:chino-web:useZapFeed.EPSILON,constant,chino-web,useZapFeed.EPSILON,0.6,,src/hooks/useZapFeed.ts:14
 constant:chino-web:useZapFeed.POOL_SIZE_PER_TYPE,constant,chino-web,useZapFeed.POOL_SIZE_PER_TYPE,30,,src/hooks/useZapFeed.ts:41
 constant:chino-web:useZapFeed.SCORE_JITTER,constant,chino-web,useZapFeed.SCORE_JITTER,0.05,,src/hooks/useZapFeed.ts:23
@@ -1219,8 +1255,8 @@ constant:katalog-manager:contract_fields.proofWindowEdges,constant,katalog-manag
 constant:katalog-manager:contract_fields.proofWindowFrames,constant,katalog-manager,contract_fields.proofWindowFrames,200,,internal/library/contract_fields.go:26
 constant:katalog-manager:contract_fields.proofWindows,constant,katalog-manager,contract_fields.proofWindows,5,,internal/library/contract_fields.go:25
 constant:katalog-manager:contract_fields.rateSlack,constant,katalog-manager,contract_fields.rateSlack,1e-4,,internal/library/contract_fields.go:29
-constant:katalog-manager:copy.aim,constant,katalog-manager,copy.aim,time.Second,,internal/moves/copy.go:35
-constant:katalog-manager:copy.readBacks,constant,katalog-manager,copy.readBacks,3,,internal/moves/copy.go:42
+constant:katalog-manager:copy.aim,constant,katalog-manager,copy.aim,time.Second,,internal/moves/copy.go:36
+constant:katalog-manager:copy.readBacks,constant,katalog-manager,copy.readBacks,3,,internal/moves/copy.go:43
 constant:katalog-manager:covers.MaxCovered,constant,katalog-manager,covers.MaxCovered,10,,internal/library/covers.go:35
 constant:katalog-manager:dblock.askTime,constant,katalog-manager,dblock.askTime,10 * time.Second,,internal/dblock/dblock.go:92
 constant:katalog-manager:dblock.closeTime,constant,katalog-manager,dblock.closeTime,5 * time.Second,,internal/dblock/dblock.go:93
@@ -1237,9 +1273,9 @@ constant:katalog-manager:episodelists.episodeListEndedAge,constant,katalog-manag
 constant:katalog-manager:episodelists.episodeListFailures,constant,katalog-manager,episodelists.episodeListFailures,5,,internal/tmdb/episodelists.go:199
 constant:katalog-manager:errors.MaxErrorLength,constant,katalog-manager,errors.MaxErrorLength,500,,internal/processing/errors.go:11
 constant:katalog-manager:evaluate.tolerance,constant,katalog-manager,evaluate.tolerance,0.03,,internal/compliance/evaluate.go:34
-constant:katalog-manager:events.FactBatch,constant,katalog-manager,events.FactBatch,500,,internal/events/events.go:236
-constant:katalog-manager:events.FactWriteTimeout,constant,katalog-manager,events.FactWriteTimeout,20 * time.Second,,internal/events/events.go:239
-constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:305
+constant:katalog-manager:events.FactBatch,constant,katalog-manager,events.FactBatch,500,,internal/events/events.go:246
+constant:katalog-manager:events.FactWriteTimeout,constant,katalog-manager,events.FactWriteTimeout,20 * time.Second,,internal/events/events.go:249
+constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:315
 constant:katalog-manager:export.Idle,constant,katalog-manager,export.Idle,5 * time.Minute,,internal/export/export.go:43
 constant:katalog-manager:export.Joins,constant,katalog-manager,export.Joins,2,,internal/export/export.go:42
 constant:katalog-manager:export.RetryAfter,constant,katalog-manager,export.RetryAfter,60,,internal/export/export.go:45
@@ -1274,7 +1310,7 @@ constant:katalog-manager:library.recordContract,constant,katalog-manager,library
 constant:katalog-manager:libraryops.MaxLibraries,constant,katalog-manager,libraryops.MaxLibraries,50,,internal/store/libraryops.go:26
 constant:katalog-manager:libraryops.MaxMovedTitles,constant,katalog-manager,libraryops.MaxMovedTitles,500,,internal/store/libraryops.go:27
 constant:katalog-manager:look.atATime,constant,katalog-manager,look.atATime,200,,internal/library/look.go:371
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:796
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:812
 constant:katalog-manager:met.askedAtOnce,constant,katalog-manager,met.askedAtOnce,1000,,internal/scanner/met.go:36
 constant:katalog-manager:met.clockApart,constant,katalog-manager,met.clockApart,time.Minute,,internal/scanner/met.go:41
 constant:katalog-manager:met.marksAtOnce,constant,katalog-manager,met.marksAtOnce,500,,internal/scanner/met.go:35
@@ -1315,7 +1351,7 @@ constant:katalog-manager:progress.maxScanProblems,constant,katalog-manager,progr
 constant:katalog-manager:project.ProjectorInterval,constant,katalog-manager,project.ProjectorInterval,15 * time.Second,,internal/library/project.go:45
 constant:katalog-manager:project.projectorBatch,constant,katalog-manager,project.projectorBatch,200,,internal/library/project.go:52
 constant:katalog-manager:project.projectorRetry,constant,katalog-manager,project.projectorRetry,time.Minute,,internal/library/project.go:49
-constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:830
+constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:837
 constant:katalog-manager:querylimit.MaxErrors,constant,katalog-manager,querylimit.MaxErrors,100,,internal/querylimit/querylimit.go:130
 constant:katalog-manager:ratings.MaxAge,constant,katalog-manager,ratings.MaxAge,21,,internal/ratings/ratings.go:32
 constant:katalog-manager:ratings.releaseDigital,constant,katalog-manager,ratings.releaseDigital,4,,internal/tmdb/ratings.go:29
@@ -1332,17 +1368,18 @@ constant:katalog-manager:removal.namedAtMost,constant,katalog-manager,removal.na
 constant:katalog-manager:removal_turn.turnTries,constant,katalog-manager,removal_turn.turnTries,6,,internal/itemactions/removal_turn.go:23
 constant:katalog-manager:removal_turn.turnWait,constant,katalog-manager,removal_turn.turnWait,5 * time.Second,,internal/itemactions/removal_turn.go:22
 constant:katalog-manager:remove.fileTries,constant,katalog-manager,remove.fileTries,6,,internal/itemactions/remove.go:999
-constant:katalog-manager:replace.pathLockWait,constant,katalog-manager,replace.pathLockWait,30 * time.Second,,internal/itemactions/replace.go:607
+constant:katalog-manager:replace.pathLockWait,constant,katalog-manager,replace.pathLockWait,30 * time.Second,,internal/itemactions/replace.go:612
 constant:katalog-manager:report.maxPage,constant,katalog-manager,report.maxPage,500,,internal/compliance/report.go:19
+constant:katalog-manager:reread.rereadLook,constant,katalog-manager,reread.rereadLook,10 * time.Second,,internal/library/reread.go:27
 constant:katalog-manager:retire.lockPoll,constant,katalog-manager,retire.lockPoll,50 * time.Millisecond,,internal/library/retire.go:153
 constant:katalog-manager:retire.maxWaiting,constant,katalog-manager,retire.maxWaiting,100,,internal/library/retire.go:725
-constant:katalog-manager:retire.youngLook,constant,katalog-manager,retire.youngLook,time.Minute,,internal/library/retire.go:1892
+constant:katalog-manager:retire.youngLook,constant,katalog-manager,retire.youngLook,time.Minute,,internal/library/retire.go:1982
 constant:katalog-manager:retire_away.tellWait,constant,katalog-manager,retire_away.tellWait,24 * time.Hour,,internal/library/retire_away.go:91
-constant:katalog-manager:retire_extras.ExtrasGated,constant,katalog-manager,retire_extras.ExtrasGated,true,,internal/library/retire_extras.go:39
-constant:katalog-manager:retire_extras.maxExtrasLooked,constant,katalog-manager,retire_extras.maxExtrasLooked,1000,,internal/library/retire_extras.go:71
-constant:katalog-manager:retire_list.MaxList,constant,katalog-manager,retire_list.MaxList,10000,,internal/library/retire_list.go:85
-constant:katalog-manager:retire_list.runErrors,constant,katalog-manager,retire_list.runErrors,5,,internal/library/retire_list.go:92
-constant:katalog-manager:retire_list.titleTries,constant,katalog-manager,retire_list.titleTries,3,,internal/library/retire_list.go:91
+constant:katalog-manager:retire_extras.ExtrasGated,constant,katalog-manager,retire_extras.ExtrasGated,true,,internal/library/retire_extras.go:40
+constant:katalog-manager:retire_extras.maxExtrasLooked,constant,katalog-manager,retire_extras.maxExtrasLooked,1000,,internal/library/retire_extras.go:72
+constant:katalog-manager:retire_list.MaxList,constant,katalog-manager,retire_list.MaxList,10000,,internal/library/retire_list.go:86
+constant:katalog-manager:retire_list.runErrors,constant,katalog-manager,retire_list.runErrors,5,,internal/library/retire_list.go:93
+constant:katalog-manager:retire_list.titleTries,constant,katalog-manager,retire_list.titleTries,3,,internal/library/retire_list.go:92
 constant:katalog-manager:retire_move.backWait,constant,katalog-manager,retire_move.backWait,time.Minute,,internal/library/retire_move.go:55
 constant:katalog-manager:retire_superseded.chainDepth,constant,katalog-manager,retire_superseded.chainDepth,64,,internal/library/retire_superseded.go:205
 constant:katalog-manager:retire_superseded.supersededRetry,constant,katalog-manager,retire_superseded.supersededRetry,time.Hour,,internal/library/retire_superseded.go:101
@@ -1357,7 +1394,7 @@ constant:katalog-manager:retry.batch,constant,katalog-manager,retry.batch,200,,i
 constant:katalog-manager:roles.movieCastCap,constant,katalog-manager,roles.movieCastCap,12,,internal/tmdb/roles.go:34
 constant:katalog-manager:roles.otherRoleCap,constant,katalog-manager,roles.otherRoleCap,10,,internal/tmdb/roles.go:36
 constant:katalog-manager:roles.seriesCreditCap,constant,katalog-manager,roles.seriesCreditCap,20,,internal/tmdb/roles.go:35
-constant:katalog-manager:run.most,constant,katalog-manager,run.most,20,,internal/moves/run.go:548
+constant:katalog-manager:run.most,constant,katalog-manager,run.most,20,,internal/moves/run.go:553
 constant:katalog-manager:scan.DefaultScansPerDay,constant,katalog-manager,scan.DefaultScansPerDay,24,,internal/captions/scan.go:46
 constant:katalog-manager:scan.MaxScanFailures,constant,katalog-manager,scan.MaxScanFailures,3,,internal/captions/scan.go:53
 constant:katalog-manager:scan.ScanLeaseLeast,constant,katalog-manager,scan.ScanLeaseLeast,5 * time.Minute,,internal/captions/scan.go:57
@@ -1383,19 +1420,20 @@ constant:katalog-manager:schedule.lockPatience,constant,katalog-manager,schedule
 constant:katalog-manager:schedule.scheduleEvery,constant,katalog-manager,schedule.scheduleEvery,15 * time.Second,,internal/scanner/schedule.go:29
 constant:katalog-manager:search.searchEvery,constant,katalog-manager,search.searchEvery,24 * time.Hour,,internal/moves/search.go:32
 constant:katalog-manager:search.searchLeast,constant,katalog-manager,search.searchLeast,time.Hour,,internal/moves/search.go:33
-constant:katalog-manager:sender.keepFor,constant,katalog-manager,sender.keepFor,7 * 24 * time.Hour,,internal/facts/sender.go:32
+constant:katalog-manager:sender.keepFor,constant,katalog-manager,sender.keepFor,7 * 24 * time.Hour,,internal/facts/sender.go:36
 constant:katalog-manager:service.leaveFree,constant,katalog-manager,service.leaveFree,5,,internal/storageops/service.go:33
 constant:katalog-manager:service.leaveFreeFirst,constant,katalog-manager,service.leaveFreeFirst,1,,internal/storageops/service.go:34
-constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:256
-constant:katalog-manager:service.rematch,constant,katalog-manager,service.rematch,true,,internal/tmdb/service.go:257
-constant:katalog-manager:settings.DefaultScanSettle,constant,katalog-manager,settings.DefaultScanSettle,60 * time.Second,,internal/library/settings.go:150
-constant:katalog-manager:settings.MaxScanSettle,constant,katalog-manager,settings.MaxScanSettle,time.Hour,,internal/library/settings.go:151
-constant:katalog-manager:settings.defaultMoveRate,constant,katalog-manager,settings.defaultMoveRate,40,,internal/library/settings.go:115
+constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:263
+constant:katalog-manager:service.rematch,constant,katalog-manager,service.rematch,true,,internal/tmdb/service.go:264
+constant:katalog-manager:settings.DefaultScanSettle,constant,katalog-manager,settings.DefaultScanSettle,60 * time.Second,,internal/library/settings.go:155
+constant:katalog-manager:settings.MaxScanSettle,constant,katalog-manager,settings.MaxScanSettle,time.Hour,,internal/library/settings.go:156
+constant:katalog-manager:settings.defaultMoveRate,constant,katalog-manager,settings.defaultMoveRate,40,,internal/library/settings.go:119
 constant:katalog-manager:settings.defaultNightly,constant,katalog-manager,settings.defaultNightly,3 * time.Hour,,internal/compliance/settings.go:38
 constant:katalog-manager:settings.defaultReaders,constant,katalog-manager,settings.defaultReaders,4,,internal/compliance/settings.go:33
-constant:katalog-manager:settings.defaultReencode,constant,katalog-manager,settings.defaultReencode,4,,internal/library/settings.go:114
-constant:katalog-manager:settings.defaultRetireNum,constant,katalog-manager,settings.defaultRetireNum,30,,internal/library/settings.go:113
+constant:katalog-manager:settings.defaultReencode,constant,katalog-manager,settings.defaultReencode,4,,internal/library/settings.go:118
+constant:katalog-manager:settings.defaultRetireNum,constant,katalog-manager,settings.defaultRetireNum,30,,internal/library/settings.go:117
 constant:katalog-manager:settings.maxReaders,constant,katalog-manager,settings.maxReaders,64,,internal/compliance/settings.go:34
+constant:katalog-manager:settings.mostVerifyAgain,constant,katalog-manager,settings.mostVerifyAgain,3650,,internal/library/settings.go:121
 constant:katalog-manager:sourcetracks.maxErrors,constant,katalog-manager,sourcetracks.maxErrors,20,,internal/sourcetracks/sourcetracks.go:174
 constant:katalog-manager:storages.PlaceKept,constant,katalog-manager,storages.PlaceKept,6 * time.Hour,,internal/store/storages.go:30
 constant:katalog-manager:storages.lately,constant,katalog-manager,storages.lately,time.Hour,,internal/library/storages.go:124
@@ -1406,15 +1444,15 @@ constant:katalog-manager:subtitles.LabelWidth,constant,katalog-manager,subtitles
 constant:katalog-manager:switch.switches,constant,katalog-manager,switch.switches,10,,internal/moves/switch.go:30
 constant:katalog-manager:tag.TagWidth,constant,katalog-manager,tag.TagWidth,10,,internal/languages/tag.go:11
 constant:katalog-manager:takein.takeInBatch,constant,katalog-manager,takein.takeInBatch,50,,internal/retry/takein.go:44
-constant:katalog-manager:titles.titleCursorV,constant,katalog-manager,titles.titleCursorV,1,,internal/store/titles.go:431
+constant:katalog-manager:titles.titleCursorV,constant,katalog-manager,titles.titleCursorV,1,,internal/store/titles.go:454
 constant:katalog-manager:titles.titlePageDefault,constant,katalog-manager,titles.titlePageDefault,50,,internal/store/titles.go:47
 constant:katalog-manager:titles.titlePageMax,constant,katalog-manager,titles.titlePageMax,200,,internal/store/titles.go:48
 constant:katalog-manager:titles.titlesFlushEvery,constant,katalog-manager,titles.titlesFlushEvery,500,,internal/rest/titles.go:52
 constant:katalog-manager:unsent.unsentAfter,constant,katalog-manager,unsent.unsentAfter,6 * time.Hour,,internal/retry/unsent.go:19
-constant:katalog-manager:verify.verifyReads,constant,katalog-manager,verify.verifyReads,4,,internal/library/verify.go:304
-constant:katalog-manager:verify_new.VerifyNewBackoff,constant,katalog-manager,verify_new.VerifyNewBackoff,6 * time.Hour,,internal/library/verify_new.go:56
-constant:katalog-manager:verify_new.VerifyNewBackoffMax,constant,katalog-manager,verify_new.VerifyNewBackoffMax,7 * 24 * time.Hour,,internal/library/verify_new.go:57
-constant:katalog-manager:verify_new.VerifyNewInterval,constant,katalog-manager,verify_new.VerifyNewInterval,time.Minute,,internal/library/verify_new.go:51
+constant:katalog-manager:verify.verifyReads,constant,katalog-manager,verify.verifyReads,4,,internal/library/verify.go:343
+constant:katalog-manager:verify_new.VerifyNewBackoff,constant,katalog-manager,verify_new.VerifyNewBackoff,6 * time.Hour,,internal/library/verify_new.go:60
+constant:katalog-manager:verify_new.VerifyNewBackoffMax,constant,katalog-manager,verify_new.VerifyNewBackoffMax,7 * 24 * time.Hour,,internal/library/verify_new.go:61
+constant:katalog-manager:verify_new.VerifyNewInterval,constant,katalog-manager,verify_new.VerifyNewInterval,time.Minute,,internal/library/verify_new.go:55
 constant:katalog-manager:waits.WaitsAskAgain,constant,katalog-manager,waits.WaitsAskAgain,10 * time.Minute,,internal/store/waits.go:36
 constant:katalog-manager:watch.lossForgotten,constant,katalog-manager,watch.lossForgotten,time.Hour,,internal/scanner/watch.go:51
 constant:katalog-manager:watch.lossWait,constant,katalog-manager,watch.lossWait,time.Minute,,internal/scanner/watch.go:50
@@ -1499,17 +1537,17 @@ constant:packager:machine.ROOM_BYTES,constant,packager,machine.ROOM_BYTES,10 * 1
 constant:packager:machine.ROOM_SHARE,constant,packager,machine.ROOM_SHARE,20,,src/packager/machine.py:31
 constant:packager:measured.AAC_PRIMING,constant,packager,measured.AAC_PRIMING,1024,,src/packager/measured.py:40
 constant:packager:measured.SURROUND_PRIMING,constant,packager,measured.SURROUND_PRIMING,256,,src/packager/measured.py:41
-constant:packager:packager.MANIFEST_VERSION,constant,packager,packager.MANIFEST_VERSION,2,,src/packager/packager.py:207
-constant:packager:packager.OLD_PACKAGE_GRACE_SECONDS,constant,packager,packager.OLD_PACKAGE_GRACE_SECONDS,600.0,,src/packager/packager.py:176
-constant:packager:packager.SEGMENT_SECONDS,constant,packager,packager.SEGMENT_SECONDS,6,,src/packager/packager.py:188
-constant:packager:packager.STALE_STAGING_SECONDS,constant,packager,packager.STALE_STAGING_SECONDS,24 * 3600.0,,src/packager/packager.py:181
-constant:packager:packager.STEREO_LOUDNESS,constant,packager,packager.STEREO_LOUDNESS,-20.0,,src/packager/packager.py:294
-constant:packager:packager.SURROUND_CHANNELS,constant,packager,packager.SURROUND_CHANNELS,6,,src/packager/packager.py:373
-constant:packager:packager.TRICKPLAY_GRID_COLS,constant,packager,packager.TRICKPLAY_GRID_COLS,10,,src/packager/packager.py:463
-constant:packager:packager.TRICKPLAY_GRID_ROWS,constant,packager,packager.TRICKPLAY_GRID_ROWS,10,,src/packager/packager.py:464
-constant:packager:packager.TRICKPLAY_INTERVAL_SEC,constant,packager,packager.TRICKPLAY_INTERVAL_SEC,10,,src/packager/packager.py:460
-constant:packager:packager.TRICKPLAY_THUMB_HEIGHT,constant,packager,packager.TRICKPLAY_THUMB_HEIGHT,180,,src/packager/packager.py:462
-constant:packager:packager.TRICKPLAY_THUMB_WIDTH,constant,packager,packager.TRICKPLAY_THUMB_WIDTH,320,,src/packager/packager.py:461
+constant:packager:packager.MANIFEST_VERSION,constant,packager,packager.MANIFEST_VERSION,2,,src/packager/packager.py:210
+constant:packager:packager.OLD_PACKAGE_GRACE_SECONDS,constant,packager,packager.OLD_PACKAGE_GRACE_SECONDS,600.0,,src/packager/packager.py:179
+constant:packager:packager.SEGMENT_SECONDS,constant,packager,packager.SEGMENT_SECONDS,6,,src/packager/packager.py:191
+constant:packager:packager.STALE_STAGING_SECONDS,constant,packager,packager.STALE_STAGING_SECONDS,24 * 3600.0,,src/packager/packager.py:184
+constant:packager:packager.STEREO_LOUDNESS,constant,packager,packager.STEREO_LOUDNESS,-20.0,,src/packager/packager.py:297
+constant:packager:packager.SURROUND_CHANNELS,constant,packager,packager.SURROUND_CHANNELS,6,,src/packager/packager.py:376
+constant:packager:packager.TRICKPLAY_GRID_COLS,constant,packager,packager.TRICKPLAY_GRID_COLS,10,,src/packager/packager.py:466
+constant:packager:packager.TRICKPLAY_GRID_ROWS,constant,packager,packager.TRICKPLAY_GRID_ROWS,10,,src/packager/packager.py:467
+constant:packager:packager.TRICKPLAY_INTERVAL_SEC,constant,packager,packager.TRICKPLAY_INTERVAL_SEC,10,,src/packager/packager.py:463
+constant:packager:packager.TRICKPLAY_THUMB_HEIGHT,constant,packager,packager.TRICKPLAY_THUMB_HEIGHT,180,,src/packager/packager.py:465
+constant:packager:packager.TRICKPLAY_THUMB_WIDTH,constant,packager,packager.TRICKPLAY_THUMB_WIDTH,320,,src/packager/packager.py:464
 constant:packager:rules.REPORT_INTERVAL_SECONDS,constant,packager,rules.REPORT_INTERVAL_SECONDS,600.0,,src/packager/rules.py:69
 constant:packager:storage.MARK_SECONDS,constant,packager,storage.MARK_SECONDS,10.0,,src/packager/storage.py:30
 constant:packager:worker.CATALOG_ERROR_SECONDS,constant,packager,worker.CATALOG_ERROR_SECONDS,300.0,,src/packager/worker.py:146
@@ -1652,6 +1690,7 @@ constant:zae:backup.defaultTimeout,constant,zae,backup.defaultTimeout,30 * time.
 constant:zae:backups.listedMost,constant,zae,backups.listedMost,30,,internal/setup/backups.go:22
 constant:zae:bundle.bundleTimeout,constant,zae,bundle.bundleTimeout,2 * time.Minute,,internal/debug/bundle.go:35
 constant:zae:capability.SchemaVersion,constant,zae,capability.SchemaVersion,2,,internal/capability/capability.go:32
+constant:zae:credential.minCredential,constant,zae,credential.minCredential,6,,internal/invoke/credential.go:23
 constant:zae:creds.Version,constant,zae,creds.Version,1,,internal/creds/creds.go:31
 constant:zae:deep.maxGone,constant,zae,deep.maxGone,3,,internal/doctor/deep.go:709
 constant:zae:events.maxEvents,constant,zae,events.maxEvents,500,,internal/debug/events.go:19
@@ -1728,6 +1767,8 @@ constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,Ba
 constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:54
 constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:79
 constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:47
+constant:zaentrum-portal:FrameHead.GAP,constant,zaentrum-portal,FrameHead.GAP,8,,src/automations/editor/FrameHead.tsx:9
+constant:zaentrum-portal:FrameHead.ICON_GAP,constant,zaentrum-portal,FrameHead.ICON_GAP,6,,src/automations/editor/FrameHead.tsx:11
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
 constant:zaentrum-portal:Loading.QUIET_MS,constant,zaentrum-portal,Loading.QUIET_MS,400,,src/home/Loading.tsx:7
 constant:zaentrum-portal:LogsConsole.LIVE_MS,constant,zaentrum-portal,LogsConsole.LIVE_MS,4000,,src/debug/LogsConsole.tsx:8
@@ -1768,8 +1809,8 @@ constant:zaentrum-portal:alerts.alertsInBell,constant,zaentrum-portal,alerts.ale
 constant:zaentrum-portal:alerts.alertsLearned,constant,zaentrum-portal,alerts.alertsLearned,10 * time.Minute,,server/internal/api/alerts.go:70
 constant:zaentrum-portal:alerts.alertsListed,constant,zaentrum-portal,alerts.alertsListed,500,,server/internal/api/alerts.go:62
 constant:zaentrum-portal:api.ME_AGAIN_MS,constant,zaentrum-portal,api.ME_AGAIN_MS,10_000,,src/lib/api.ts:575
-constant:zaentrum-portal:api.maxAudience,constant,zaentrum-portal,api.maxAudience,32,,server/internal/api/api.go:1263
-constant:zaentrum-portal:api.maxAudienceRole,constant,zaentrum-portal,api.maxAudienceRole,255,,server/internal/api/api.go:1264
+constant:zaentrum-portal:api.maxAudience,constant,zaentrum-portal,api.maxAudience,32,,server/internal/api/api.go:1266
+constant:zaentrum-portal:api.maxAudienceRole,constant,zaentrum-portal,api.maxAudienceRole,255,,server/internal/api/api.go:1267
 constant:zaentrum-portal:appproxy.proxyTimeout,constant,zaentrum-portal,appproxy.proxyTimeout,60 * time.Second,,server/internal/api/appproxy.go:63
 constant:zaentrum-portal:appscall.actionBound,constant,zaentrum-portal,appscall.actionBound,10 * time.Second,,server/internal/api/appscall.go:34
 constant:zaentrum-portal:appscall.actionsAMinute,constant,zaentrum-portal,appscall.actionsAMinute,10,,server/internal/api/appscall.go:37
@@ -1789,17 +1830,20 @@ constant:zaentrum-portal:appscall.searchReadBound,constant,zaentrum-portal,appsc
 constant:zaentrum-portal:appsshow.maxCards,constant,zaentrum-portal,appsshow.maxCards,20,,server/internal/api/appsshow.go:27
 constant:zaentrum-portal:appsshow.maxListRows,constant,zaentrum-portal,appsshow.maxListRows,50,,server/internal/api/appsshow.go:28
 constant:zaentrum-portal:automation.automationLeeway,constant,zaentrum-portal,automation.automationLeeway,5 * time.Second,,server/internal/pass/automation.go:29
-constant:zaentrum-portal:automationRuns.AGAIN_MS,constant,zaentrum-portal,automationRuns.AGAIN_MS,5_000,,src/lib/automationRuns.ts:126
-constant:zaentrum-portal:automationRuns.LABELLED,constant,zaentrum-portal,automationRuns.LABELLED,4,,src/lib/automationRuns.ts:257
-constant:zaentrum-portal:automationRuns.MOST_STEPS,constant,zaentrum-portal,automationRuns.MOST_STEPS,100,,src/lib/automationRuns.ts:124
-constant:zaentrum-portal:automationRuns.PAGE,constant,zaentrum-portal,automationRuns.PAGE,50,,src/lib/automationRuns.ts:123
-constant:zaentrum-portal:automationRuns.RUNNING,constant,zaentrum-portal,automationRuns.RUNNING,5,,src/lib/automationRuns.ts:416
-constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,automationRuns.RUNNING_MS,2_000,,src/lib/automationRuns.ts:417
+constant:zaentrum-portal:automationRuns.AGAIN_MS,constant,zaentrum-portal,automationRuns.AGAIN_MS,5_000,,src/lib/automationRuns.ts:146
+constant:zaentrum-portal:automationRuns.LABELLED,constant,zaentrum-portal,automationRuns.LABELLED,4,,src/lib/automationRuns.ts:277
+constant:zaentrum-portal:automationRuns.MOST_STEPS,constant,zaentrum-portal,automationRuns.MOST_STEPS,100,,src/lib/automationRuns.ts:144
+constant:zaentrum-portal:automationRuns.PAGE,constant,zaentrum-portal,automationRuns.PAGE,50,,src/lib/automationRuns.ts:143
+constant:zaentrum-portal:automationRuns.RUNNING,constant,zaentrum-portal,automationRuns.RUNNING,5,,src/lib/automationRuns.ts:459
+constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,automationRuns.RUNNING_MS,2_000,,src/lib/automationRuns.ts:460
 constant:zaentrum-portal:automationSwitch.SWITCH_LIMIT_MS,constant,zaentrum-portal,automationSwitch.SWITCH_LIMIT_MS,120_000,,src/lib/automationSwitch.ts:10
 constant:zaentrum-portal:automationapprove.mostNote,constant,zaentrum-portal,automationapprove.mostNote,120,,server/internal/api/automationapprove.go:21
 constant:zaentrum-portal:automationbody.pageSize,constant,zaentrum-portal,automationbody.pageSize,50,,server/internal/api/automationbody.go:92
 constant:zaentrum-portal:automationcall.defaultCallTimeout,constant,zaentrum-portal,automationcall.defaultCallTimeout,time.Minute,,server/internal/api/automationcall.go:357
 constant:zaentrum-portal:automationcall.mostCallTimeout,constant,zaentrum-portal,automationcall.mostCallTimeout,10 * time.Minute,,server/internal/api/automationcall.go:358
+constant:zaentrum-portal:automationfacts.mostFactWord,constant,zaentrum-portal,automationfacts.mostFactWord,200,,server/internal/api/automationfacts.go:47
+constant:zaentrum-portal:automationfacts.mostFacts,constant,zaentrum-portal,automationfacts.mostFacts,100,,server/internal/api/automationfacts.go:46
+constant:zaentrum-portal:automationfacts.schemasAtOnce,constant,zaentrum-portal,automationfacts.schemasAtOnce,8,,server/internal/api/automationfacts.go:48
 constant:zaentrum-portal:automationkeeping.keepRows,constant,zaentrum-portal,automationkeeping.keepRows,1000,,server/internal/store/automationkeeping.go:34
 constant:zaentrum-portal:automationload.automationLoadTimeout,constant,zaentrum-portal,automationload.automationLoadTimeout,30 * time.Second,,server/internal/api/automationload.go:48
 constant:zaentrum-portal:automationload.mostLeftProblems,constant,zaentrum-portal,automationload.mostLeftProblems,20,,server/internal/api/automationload.go:49
@@ -1818,7 +1862,7 @@ constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.
 constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:350
 constant:zaentrum-portal:automations.Silent,constant,zaentrum-portal,automations.Silent,3 * time.Minute,,server/internal/alerts/automations.go:26
 constant:zaentrum-portal:automations.otherMost,constant,zaentrum-portal,automations.otherMost,100,,server/internal/alerts/automations.go:210
-constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:616
+constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:620
 constant:zaentrum-portal:automations.versionsShown,constant,zaentrum-portal,automations.versionsShown,50,,server/internal/api/automations.go:38
 constant:zaentrum-portal:automationstart.startReading,constant,zaentrum-portal,automationstart.startReading,5 * time.Second,,server/internal/api/automationstart.go:28
 constant:zaentrum-portal:automationstopped.checkGap,constant,zaentrum-portal,automationstopped.checkGap,90 * time.Second,,server/internal/api/automationstopped.go:18
@@ -1831,12 +1875,16 @@ constant:zaentrum-portal:browse.cellCap,constant,zaentrum-portal,browse.cellCap,
 constant:zaentrum-portal:browse.defaultLimit,constant,zaentrum-portal,browse.defaultLimit,100,,server/internal/dbbrowse/browse.go:23
 constant:zaentrum-portal:browse.maxLimit,constant,zaentrum-portal,browse.maxLimit,500,,server/internal/dbbrowse/browse.go:24
 constant:zaentrum-portal:browse.queryTimeout,constant,zaentrum-portal,browse.queryTimeout,6 * time.Second,,server/internal/dbbrowse/browse.go:26
+constant:zaentrum-portal:bus.gather,constant,zaentrum-portal,bus.gather,20 * time.Millisecond,,server/internal/factbus/bus.go:67
+constant:zaentrum-portal:bus.held,constant,zaentrum-portal,bus.held,32,,server/internal/factbus/bus.go:64
+constant:zaentrum-portal:bus.mostAtOnce,constant,zaentrum-portal,bus.mostAtOnce,200,,server/internal/factbus/bus.go:61
+constant:zaentrum-portal:bus.within,constant,zaentrum-portal,bus.within,30 * time.Second,,server/internal/factbus/bus.go:69
 constant:zaentrum-portal:capability.capabilityVersion,constant,zaentrum-portal,capability.capabilityVersion,2,,server/internal/api/capability.go:43
 constant:zaentrum-portal:check.MOST_DEEP,constant,zaentrum-portal,check.MOST_DEEP,4,,src/lib/flow/check.ts:43
 constant:zaentrum-portal:check.MOST_STEPS,constant,zaentrum-portal,check.MOST_STEPS,200,,src/lib/flow/check.ts:42
-constant:zaentrum-portal:check.mostDeep,constant,zaentrum-portal,check.mostDeep,4,,server/internal/flow/check.go:71
-constant:zaentrum-portal:check.mostSteps,constant,zaentrum-portal,check.mostSteps,200,,server/internal/flow/check.go:70
-constant:zaentrum-portal:check.mostWritten,constant,zaentrum-portal,check.mostWritten,256 * 1024,,server/internal/flow/check.go:72
+constant:zaentrum-portal:check.mostDeep,constant,zaentrum-portal,check.mostDeep,4,,server/internal/flow/check.go:92
+constant:zaentrum-portal:check.mostSteps,constant,zaentrum-portal,check.mostSteps,200,,server/internal/flow/check.go:91
+constant:zaentrum-portal:check.mostWritten,constant,zaentrum-portal,check.mostWritten,256 * 1024,,server/internal/flow/check.go:93
 constant:zaentrum-portal:chino/client.callTimeout,constant,zaentrum-portal,chino/client.callTimeout,15 * time.Second,,server/internal/chino/client.go:31
 constant:zaentrum-portal:client.CountLimit,constant,zaentrum-portal,client.CountLimit,200,,server/internal/katalog/client.go:32
 constant:zaentrum-portal:client.MaxUsers,constant,zaentrum-portal,client.MaxUsers,2000,,server/internal/keycloak/client.go:40
@@ -1844,27 +1892,28 @@ constant:zaentrum-portal:client.clientFailureKept,constant,zaentrum-portal,clien
 constant:zaentrum-portal:client.otherWordsKept,constant,zaentrum-portal,client.otherWordsKept,10,,server/internal/keycloak/client.go:385
 constant:zaentrum-portal:client.otherWordsLength,constant,zaentrum-portal,client.otherWordsLength,200,,server/internal/keycloak/client.go:384
 constant:zaentrum-portal:client.pageSize,constant,zaentrum-portal,client.pageSize,100,,server/internal/keycloak/client.go:36
-constant:zaentrum-portal:codeText.MOST_EDITS,constant,zaentrum-portal,codeText.MOST_EDITS,1500,,src/lib/codeText.ts:20
+constant:zaentrum-portal:codeText.MOST_EDITS,constant,zaentrum-portal,codeText.MOST_EDITS,1500,,src/lib/codeText.ts:27
 constant:zaentrum-portal:codes.codeClaim,constant,zaentrum-portal,codes.codeClaim,45 * time.Second,,server/internal/store/codes.go:17
 constant:zaentrum-portal:commandkeys.commandKeySweepEvery,constant,zaentrum-portal,commandkeys.commandKeySweepEvery,time.Hour,,server/internal/api/commandkeys.go:41
 constant:zaentrum-portal:commandkeys.keyBeatEach,constant,zaentrum-portal,commandkeys.keyBeatEach,10 * time.Second,,server/internal/api/commandkeys.go:37
 constant:zaentrum-portal:commandkeys.mostKey,constant,zaentrum-portal,commandkeys.mostKey,600,,server/internal/api/commandkeys.go:35
 constant:zaentrum-portal:commandkeys.mostKeyed,constant,zaentrum-portal,commandkeys.mostKeyed,time.Minute,,server/internal/api/commandkeys.go:36
-constant:zaentrum-portal:config.usualRunsKeptDays,constant,zaentrum-portal,config.usualRunsKeptDays,90,,server/internal/config/config.go:173
+constant:zaentrum-portal:config.usualRunsKeptDays,constant,zaentrum-portal,config.usualRunsKeptDays,90,,server/internal/config/config.go:176
 constant:zaentrum-portal:confirm.MAX_REPLICAS,constant,zaentrum-portal,confirm.MAX_REPLICAS,20,,src/lib/confirm.ts:37
 constant:zaentrum-portal:decode.mostNested,constant,zaentrum-portal,decode.mostNested,64,,server/internal/flow/decode.go:20
 constant:zaentrum-portal:draft.GIVE_UP_MS,constant,zaentrum-portal,draft.GIVE_UP_MS,30_000,,src/lib/draft.ts:75
 constant:zaentrum-portal:draft.LATE_MS,constant,zaentrum-portal,draft.LATE_MS,10_000,,src/lib/draft.ts:73
 constant:zaentrum-portal:draft.SAVE_AFTER_MS,constant,zaentrum-portal,draft.SAVE_AFTER_MS,1000,,src/lib/draft.ts:72
-constant:zaentrum-portal:drawing.BRANCH_GAP,constant,zaentrum-portal,drawing.BRANCH_GAP,24,,src/lib/flow/drawing.ts:45
-constant:zaentrum-portal:drawing.CARD_HEIGHT,constant,zaentrum-portal,drawing.CARD_HEIGHT,62,,src/lib/flow/drawing.ts:37
-constant:zaentrum-portal:drawing.CARD_WIDTH,constant,zaentrum-portal,drawing.CARD_WIDTH,168,,src/lib/flow/drawing.ts:36
-constant:zaentrum-portal:drawing.EXIT_LINE,constant,zaentrum-portal,drawing.EXIT_LINE,18,,src/lib/flow/drawing.ts:38
-constant:zaentrum-portal:drawing.FRAME_FOOT,constant,zaentrum-portal,drawing.FRAME_FOOT,8,,src/lib/flow/drawing.ts:44
-constant:zaentrum-portal:drawing.FRAME_HEAD,constant,zaentrum-portal,drawing.FRAME_HEAD,48,,src/lib/flow/drawing.ts:43
-constant:zaentrum-portal:drawing.FRAME_SIDE,constant,zaentrum-portal,drawing.FRAME_SIDE,16,,src/lib/flow/drawing.ts:42
-constant:zaentrum-portal:drawing.GAP_X,constant,zaentrum-portal,drawing.GAP_X,48,,src/lib/flow/drawing.ts:47
-constant:zaentrum-portal:drawing.GAP_Y,constant,zaentrum-portal,drawing.GAP_Y,24,,src/lib/flow/drawing.ts:48
+constant:zaentrum-portal:drawing.BRANCH_GAP,constant,zaentrum-portal,drawing.BRANCH_GAP,24,,src/lib/flow/drawing.ts:51
+constant:zaentrum-portal:drawing.CAPTION,constant,zaentrum-portal,drawing.CAPTION,18,,src/lib/flow/drawing.ts:53
+constant:zaentrum-portal:drawing.CARD_HEIGHT,constant,zaentrum-portal,drawing.CARD_HEIGHT,62,,src/lib/flow/drawing.ts:43
+constant:zaentrum-portal:drawing.CARD_WIDTH,constant,zaentrum-portal,drawing.CARD_WIDTH,168,,src/lib/flow/drawing.ts:42
+constant:zaentrum-portal:drawing.EXIT_LINE,constant,zaentrum-portal,drawing.EXIT_LINE,18,,src/lib/flow/drawing.ts:44
+constant:zaentrum-portal:drawing.FRAME_FOOT,constant,zaentrum-portal,drawing.FRAME_FOOT,8,,src/lib/flow/drawing.ts:50
+constant:zaentrum-portal:drawing.FRAME_HEAD,constant,zaentrum-portal,drawing.FRAME_HEAD,48,,src/lib/flow/drawing.ts:49
+constant:zaentrum-portal:drawing.FRAME_SIDE,constant,zaentrum-portal,drawing.FRAME_SIDE,16,,src/lib/flow/drawing.ts:48
+constant:zaentrum-portal:drawing.GAP_X,constant,zaentrum-portal,drawing.GAP_X,48,,src/lib/flow/drawing.ts:57
+constant:zaentrum-portal:drawing.GAP_Y,constant,zaentrum-portal,drawing.GAP_Y,24,,src/lib/flow/drawing.ts:58
 constant:zaentrum-portal:editing.PAUSE_MS,constant,zaentrum-portal,editing.PAUSE_MS,1000,,src/lib/editing.ts:13
 constant:zaentrum-portal:editing.READ_MS,constant,zaentrum-portal,editing.READ_MS,300,,src/lib/editing.ts:63
 constant:zaentrum-portal:engine.mostLimit,constant,zaentrum-portal,engine.mostLimit,30 * 24 * time.Hour,,server/internal/runner/engine.go:25
@@ -1901,6 +1950,8 @@ constant:zaentrum-portal:extends.maxProgressText,constant,zaentrum-portal,extend
 constant:zaentrum-portal:extends.maxStatus,constant,zaentrum-portal,extends.maxStatus,24,,server/internal/api/extends.go:317
 constant:zaentrum-portal:extends.maxTitle,constant,zaentrum-portal,extends.maxTitle,40,,server/internal/api/extends.go:310
 constant:zaentrum-portal:extends.maxValues,constant,zaentrum-portal,extends.maxValues,8,,server/internal/api/extends.go:331
+constant:zaentrum-portal:fact.mostWord,constant,zaentrum-portal,fact.mostWord,256,,server/internal/factbus/fact.go:27
+constant:zaentrum-portal:facts.FactDays,constant,zaentrum-portal,facts.FactDays,7,,server/internal/store/facts.go:27
 constant:zaentrum-portal:form.MOST_WRITTEN,constant,zaentrum-portal,form.MOST_WRITTEN,256 * 1024,,src/lib/flow/form.ts:131
 constant:zaentrum-portal:frames.mostAtOnce,constant,zaentrum-portal,frames.mostAtOnce,20,,server/internal/runner/frames.go:510
 constant:zaentrum-portal:frames.mostItems,constant,zaentrum-portal,frames.mostItems,10_000,,server/internal/runner/frames.go:511
@@ -1971,15 +2022,17 @@ constant:zaentrum-portal:peoplecodes.codesPause,constant,zaentrum-portal,peoplec
 constant:zaentrum-portal:peoplecodes.codesTimeout,constant,zaentrum-portal,peoplecodes.codesTimeout,30 * time.Second,,server/internal/api/peoplecodes.go:44
 constant:zaentrum-portal:peoplecodes.deletionEnds,constant,zaentrum-portal,peoplecodes.deletionEnds,10 * time.Minute,,server/internal/api/peoplecodes.go:52
 constant:zaentrum-portal:ratelimit.maxKeys,constant,zaentrum-portal,ratelimit.maxKeys,100_000,,server/internal/ratelimit/ratelimit.go:16
-constant:zaentrum-portal:reach.MARGIN,constant,zaentrum-portal,reach.MARGIN,8,,src/automations/editor/reach.tsx:20
-constant:zaentrum-portal:reach.PATIENCE,constant,zaentrum-portal,reach.PATIENCE,120,,src/automations/editor/reach.tsx:24
-constant:zaentrum-portal:reach.READABLE,constant,zaentrum-portal,reach.READABLE,0.6,,src/automations/editor/reach.tsx:22
+constant:zaentrum-portal:reach.MARGIN,constant,zaentrum-portal,reach.MARGIN,8,,src/automations/editor/reach.tsx:22
+constant:zaentrum-portal:reach.PATIENCE,constant,zaentrum-portal,reach.PATIENCE,120,,src/automations/editor/reach.tsx:26
+constant:zaentrum-portal:reach.READABLE,constant,zaentrum-portal,reach.READABLE,0.6,,src/automations/editor/reach.tsx:24
 constant:zaentrum-portal:rights.MaxStreams,constant,zaentrum-portal,rights.MaxStreams,10,,server/internal/people/rights.go:34
 constant:zaentrum-portal:run.longest,constant,zaentrum-portal,run.longest,36500 * 24 * time.Hour,,server/internal/flow/run.go:58
 constant:zaentrum-portal:run.mostNamed,constant,zaentrum-portal,run.mostNamed,20,,server/internal/runner/run.go:157
 constant:zaentrum-portal:run.mostNotBegun,constant,zaentrum-portal,run.mostNotBegun,10_000,,server/internal/runner/run.go:20
 constant:zaentrum-portal:runValues.MOST_PATHS,constant,zaentrum-portal,runValues.MOST_PATHS,100,,src/lib/runValues.ts:8
 constant:zaentrum-portal:schedule.mostDaysAhead,constant,zaentrum-portal,schedule.mostDaysAhead,8*366 + 2,,server/internal/runner/schedule.go:93
+constant:zaentrum-portal:schema.mostSchemaDepth,constant,zaentrum-portal,schema.mostSchemaDepth,12,,server/internal/flow/schema.go:38
+constant:zaentrum-portal:schema.mostSchemaNodes,constant,zaentrum-portal,schema.mostSchemaNodes,4_000,,server/internal/flow/schema.go:37
 constant:zaentrum-portal:seal.SealLifetime,constant,zaentrum-portal,seal.SealLifetime,24 * time.Hour,,server/internal/pass/seal.go:36
 constant:zaentrum-portal:setup.STALE_SCAN_MS,constant,zaentrum-portal,setup.STALE_SCAN_MS,30 * 60 * 1000,,src/lib/setup.ts:239
 constant:zaentrum-portal:setup.maxTMDBKey,constant,zaentrum-portal,setup.maxTMDBKey,4096,,server/internal/api/setup.go:55
@@ -2001,6 +2054,7 @@ constant:zaentrum-portal:tap.discoverAttempts,constant,zaentrum-portal,tap.disco
 constant:zaentrum-portal:tap.discoverEvery,constant,zaentrum-portal,tap.discoverEvery,15 * time.Second,,server/internal/eventtap/tap.go:33
 constant:zaentrum-portal:tap.payloadCap,constant,zaentrum-portal,tap.payloadCap,4000,,server/internal/eventtap/tap.go:30
 constant:zaentrum-portal:title.callTimeout,constant,zaentrum-portal,title.callTimeout,3 * time.Second,,server/internal/catalog/title.go:21
+constant:zaentrum-portal:topicids.idsVersion,constant,zaentrum-portal,topicids.idsVersion,10,,server/internal/factbus/topicids.go:23
 constant:zaentrum-portal:useAddonChart.CHART_POLL_MS,constant,zaentrum-portal,useAddonChart.CHART_POLL_MS,1500,,src/settings/useAddonChart.ts:5
 constant:zaentrum-portal:useSwitch.SWITCH_READ_MS,constant,zaentrum-portal,useSwitch.SWITCH_READ_MS,5_000,,src/automations/useSwitch.ts:11
 constant:zaentrum-portal:verification.NOT_STARTED_AFTER_MS,constant,zaentrum-portal,verification.NOT_STARTED_AFTER_MS,10 * 60_000,,src/lib/verification.ts:54
@@ -2098,7 +2152,7 @@ env:chino-stream:USE_NVENC,env,chino-stream,USE_NVENC,false,,cmd/chino-stream/ma
 env:chino-web:BASE_PATH,env,chino-web,BASE_PATH,/,,docker-entrypoint.d/40-chino-base.sh:18
 env:chino-web:BASE_URL,env,chino-web,BASE_URL,,,src/lib/basepath.ts:3
 env:chino-web:VITE_APP_VERSION,env,chino-web,VITE_APP_VERSION,,,src/lib/appVersion.ts:4
-env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:181
+env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:190
 env:katalog-api:KATALOG_API_ADDR,env,katalog-api,KATALOG_API_ADDR,:8080,,internal/config/config.go:17
 env:katalog-api:KATALOG_API_OIDC_AUDIENCE,env,katalog-api,KATALOG_API_OIDC_AUDIENCE,katalog,,internal/config/config.go:20
 env:katalog-api:KATALOG_API_OIDC_ISSUER,env,katalog-api,KATALOG_API_OIDC_ISSUER,https://sso.example.com/realms/your-realm,,internal/config/config.go:19
@@ -2268,71 +2322,72 @@ env:zaentrum-operator:POD_NAME,env,zaentrum-operator,POD_NAME,,,operator/interna
 env:zaentrum-operator:POD_NAMESPACE,env,zaentrum-operator,POD_NAMESPACE,,,operator/internal/controller/self.go:121
 env:zaentrum-operator:RELEASES_URL,env,zaentrum-operator,RELEASES_URL,,,operator/main.go:90
 env:zaentrum-operator:ZAENTRUM_INSTALL_SOURCE,env,zaentrum-operator,ZAENTRUM_INSTALL_SOURCE,,,operator/internal/controller/self.go:188
-env:zaentrum-portal:AUTH_DISABLED,env,zaentrum-portal,AUTH_DISABLED,false,,server/internal/config/config.go:235
-env:zaentrum-portal:CHINO_PUBLIC_URL,env,zaentrum-portal,CHINO_PUBLIC_URL,,,server/internal/config/config.go:254
-env:zaentrum-portal:DATABASE_PASSWORD,env,zaentrum-portal,DATABASE_PASSWORD,,,server/internal/config/config.go:230
-env:zaentrum-portal:DATABASE_URL,env,zaentrum-portal,DATABASE_URL,,,server/internal/config/config.go:228
-env:zaentrum-portal:DATABASE_USER,env,zaentrum-portal,DATABASE_USER,,,server/internal/config/config.go:229
-env:zaentrum-portal:KAFKA_BROKERS,env,zaentrum-portal,KAFKA_BROKERS,,,server/internal/config/config.go:250
-env:zaentrum-portal:KAFKA_CERT_DIR,env,zaentrum-portal,KAFKA_CERT_DIR,,,server/internal/config/config.go:251
-env:zaentrum-portal:KAFKA_TLS_DIR,env,zaentrum-portal,KAFKA_TLS_DIR,,,server/internal/config/config.go:251
-env:zaentrum-portal:KAFKA_TOPIC_PREFIX,env,zaentrum-portal,KAFKA_TOPIC_PREFIX,stube.,,server/internal/config/config.go:252
+env:zaentrum-portal:AUTH_DISABLED,env,zaentrum-portal,AUTH_DISABLED,false,,server/internal/config/config.go:238
+env:zaentrum-portal:CHINO_PUBLIC_URL,env,zaentrum-portal,CHINO_PUBLIC_URL,,,server/internal/config/config.go:257
+env:zaentrum-portal:DATABASE_PASSWORD,env,zaentrum-portal,DATABASE_PASSWORD,,,server/internal/config/config.go:233
+env:zaentrum-portal:DATABASE_URL,env,zaentrum-portal,DATABASE_URL,,,server/internal/config/config.go:231
+env:zaentrum-portal:DATABASE_USER,env,zaentrum-portal,DATABASE_USER,,,server/internal/config/config.go:232
+env:zaentrum-portal:KAFKA_BROKERS,env,zaentrum-portal,KAFKA_BROKERS,,,server/internal/config/config.go:253
+env:zaentrum-portal:KAFKA_CERT_DIR,env,zaentrum-portal,KAFKA_CERT_DIR,,,server/internal/config/config.go:254
+env:zaentrum-portal:KAFKA_TLS_DIR,env,zaentrum-portal,KAFKA_TLS_DIR,,,server/internal/config/config.go:254
+env:zaentrum-portal:KAFKA_TOPIC_PREFIX,env,zaentrum-portal,KAFKA_TOPIC_PREFIX,stube.,,server/internal/config/config.go:255
 env:zaentrum-portal:KUBERNETES_SERVICE_HOST,env,zaentrum-portal,KUBERNETES_SERVICE_HOST,,,server/internal/k8s/client.go:95
 env:zaentrum-portal:KUBERNETES_SERVICE_PORT,env,zaentrum-portal,KUBERNETES_SERVICE_PORT,,,server/internal/k8s/client.go:96
 env:zaentrum-portal:NFS_ROOT,env,zaentrum-portal,NFS_ROOT,,,server/internal/operator/platform.go:139
-env:zaentrum-portal:OIDC_AUDIENCE,env,zaentrum-portal,OIDC_AUDIENCE,chino,,server/internal/config/config.go:233
-env:zaentrum-portal:OIDC_AUDIENCE_REQUIRED,env,zaentrum-portal,OIDC_AUDIENCE_REQUIRED,false → issuer-only,,server/internal/config/config.go:234
-env:zaentrum-portal:OIDC_ISSUER,env,zaentrum-portal,OIDC_ISSUER,,,server/internal/config/config.go:232
-env:zaentrum-portal:PG_URL,env,zaentrum-portal,PG_URL,,,server/internal/config/config.go:228
-env:zaentrum-portal:PORT,env,zaentrum-portal,PORT,8080,,server/internal/config/config.go:227
-env:zaentrum-portal:PORTAL_ACCOUNT_DELETION_TOKEN,env,zaentrum-portal,PORTAL_ACCOUNT_DELETION_TOKEN,,,server/internal/config/config.go:269
-env:zaentrum-portal:PORTAL_ADDON_PLURAL,env,zaentrum-portal,PORTAL_ADDON_PLURAL,zaentrumaddons,,server/internal/config/config.go:248
-env:zaentrum-portal:PORTAL_ADDON_ROLE,env,zaentrum-portal,PORTAL_ADDON_ROLE,zaentrum-addon,,server/internal/config/config.go:238
-env:zaentrum-portal:PORTAL_ADMIN_CLIENTS,env,zaentrum-portal,PORTAL_ADMIN_CLIENTS,"""zaentrum-web,<CLIClientID>""",,server/internal/config/config.go:240
-env:zaentrum-portal:PORTAL_ADMIN_ROLE,env,zaentrum-portal,PORTAL_ADMIN_ROLE,zaentrum-admin,,server/internal/config/config.go:237
-env:zaentrum-portal:PORTAL_ADMIN_STACK,env,zaentrum-portal,PORTAL_ADMIN_STACK,"portal-api,zaentrum-portal,keycloak,postgres,katalog-manager-api",,server/internal/config/config.go:244
-env:zaentrum-portal:PORTAL_AUTOMATIONS_ENABLED,env,zaentrum-portal,PORTAL_AUTOMATIONS_ENABLED,,,server/internal/config/config.go:289
-env:zaentrum-portal:PORTAL_AUTOMATIONS_RUNS_KEPT_DAYS,env,zaentrum-portal,PORTAL_AUTOMATIONS_RUNS_KEPT_DAYS,,,server/internal/config/config.go:291
-env:zaentrum-portal:PORTAL_CHINO_API_URL,env,zaentrum-portal,PORTAL_CHINO_API_URL,,,server/internal/config/config.go:270
-env:zaentrum-portal:PORTAL_CLI_CLIENT_ID,env,zaentrum-portal,PORTAL_CLI_CLIENT_ID,zae,,server/internal/config/config.go:225
-env:zaentrum-portal:PORTAL_INSTANCE_SELECTOR,env,zaentrum-portal,PORTAL_INSTANCE_SELECTOR,""""" = all in ns",,server/internal/config/config.go:242
-env:zaentrum-portal:PORTAL_INVITE_TTL,env,zaentrum-portal,PORTAL_INVITE_TTL,168h,,server/internal/config/config.go:267
-env:zaentrum-portal:PORTAL_KATALOG_API_URL,env,zaentrum-portal,PORTAL_KATALOG_API_URL,http://katalog-api,,server/internal/config/config.go:257
-env:zaentrum-portal:PORTAL_KATALOG_MANAGER_URL,env,zaentrum-portal,PORTAL_KATALOG_MANAGER_URL,http://katalog-manager-api,,server/internal/config/config.go:256
-env:zaentrum-portal:PORTAL_MAIL_ALERTS_TO,env,zaentrum-portal,PORTAL_MAIL_ALERTS_TO,,,server/internal/config/config.go:280
-env:zaentrum-portal:PORTAL_MAIL_ENCRYPTION,env,zaentrum-portal,PORTAL_MAIL_ENCRYPTION,starttls,,server/internal/config/config.go:277
-env:zaentrum-portal:PORTAL_MAIL_FROM,env,zaentrum-portal,PORTAL_MAIL_FROM,,,server/internal/config/config.go:278
-env:zaentrum-portal:PORTAL_MAIL_FROM_NAME,env,zaentrum-portal,PORTAL_MAIL_FROM_NAME,zaentrum,,server/internal/config/config.go:279
-env:zaentrum-portal:PORTAL_MAIL_HOST,env,zaentrum-portal,PORTAL_MAIL_HOST,,,server/internal/config/config.go:275
-env:zaentrum-portal:PORTAL_MAIL_PASSWORD,env,zaentrum-portal,PORTAL_MAIL_PASSWORD,,,server/internal/config/config.go:282
-env:zaentrum-portal:PORTAL_MAIL_PORT,env,zaentrum-portal,PORTAL_MAIL_PORT,"587 with starttls, 465 with tls, 25 with none",,server/internal/config/config.go:276
-env:zaentrum-portal:PORTAL_MAIL_SECRET,env,zaentrum-portal,PORTAL_MAIL_SECRET,,,server/internal/config/config.go:284
-env:zaentrum-portal:PORTAL_MAIL_USERNAME,env,zaentrum-portal,PORTAL_MAIL_USERNAME,,,server/internal/config/config.go:281
+env:zaentrum-portal:OIDC_AUDIENCE,env,zaentrum-portal,OIDC_AUDIENCE,chino,,server/internal/config/config.go:236
+env:zaentrum-portal:OIDC_AUDIENCE_REQUIRED,env,zaentrum-portal,OIDC_AUDIENCE_REQUIRED,false → issuer-only,,server/internal/config/config.go:237
+env:zaentrum-portal:OIDC_ISSUER,env,zaentrum-portal,OIDC_ISSUER,,,server/internal/config/config.go:235
+env:zaentrum-portal:PG_URL,env,zaentrum-portal,PG_URL,,,server/internal/config/config.go:231
+env:zaentrum-portal:PORT,env,zaentrum-portal,PORT,8080,,server/internal/config/config.go:230
+env:zaentrum-portal:PORTAL_ACCOUNT_DELETION_TOKEN,env,zaentrum-portal,PORTAL_ACCOUNT_DELETION_TOKEN,,,server/internal/config/config.go:272
+env:zaentrum-portal:PORTAL_ADDON_PLURAL,env,zaentrum-portal,PORTAL_ADDON_PLURAL,zaentrumaddons,,server/internal/config/config.go:251
+env:zaentrum-portal:PORTAL_ADDON_ROLE,env,zaentrum-portal,PORTAL_ADDON_ROLE,zaentrum-addon,,server/internal/config/config.go:241
+env:zaentrum-portal:PORTAL_ADMIN_CLIENTS,env,zaentrum-portal,PORTAL_ADMIN_CLIENTS,"""zaentrum-web,<CLIClientID>""",,server/internal/config/config.go:243
+env:zaentrum-portal:PORTAL_ADMIN_ROLE,env,zaentrum-portal,PORTAL_ADMIN_ROLE,zaentrum-admin,,server/internal/config/config.go:240
+env:zaentrum-portal:PORTAL_ADMIN_STACK,env,zaentrum-portal,PORTAL_ADMIN_STACK,"portal-api,zaentrum-portal,keycloak,postgres,katalog-manager-api",,server/internal/config/config.go:247
+env:zaentrum-portal:PORTAL_AUTOMATIONS_ENABLED,env,zaentrum-portal,PORTAL_AUTOMATIONS_ENABLED,,,server/internal/config/config.go:292
+env:zaentrum-portal:PORTAL_AUTOMATIONS_GROUP,env,zaentrum-portal,PORTAL_AUTOMATIONS_GROUP,portal-automations,,server/internal/config/config.go:295
+env:zaentrum-portal:PORTAL_AUTOMATIONS_RUNS_KEPT_DAYS,env,zaentrum-portal,PORTAL_AUTOMATIONS_RUNS_KEPT_DAYS,,,server/internal/config/config.go:294
+env:zaentrum-portal:PORTAL_CHINO_API_URL,env,zaentrum-portal,PORTAL_CHINO_API_URL,,,server/internal/config/config.go:273
+env:zaentrum-portal:PORTAL_CLI_CLIENT_ID,env,zaentrum-portal,PORTAL_CLI_CLIENT_ID,zae,,server/internal/config/config.go:228
+env:zaentrum-portal:PORTAL_INSTANCE_SELECTOR,env,zaentrum-portal,PORTAL_INSTANCE_SELECTOR,""""" = all in ns",,server/internal/config/config.go:245
+env:zaentrum-portal:PORTAL_INVITE_TTL,env,zaentrum-portal,PORTAL_INVITE_TTL,168h,,server/internal/config/config.go:270
+env:zaentrum-portal:PORTAL_KATALOG_API_URL,env,zaentrum-portal,PORTAL_KATALOG_API_URL,http://katalog-api,,server/internal/config/config.go:260
+env:zaentrum-portal:PORTAL_KATALOG_MANAGER_URL,env,zaentrum-portal,PORTAL_KATALOG_MANAGER_URL,http://katalog-manager-api,,server/internal/config/config.go:259
+env:zaentrum-portal:PORTAL_MAIL_ALERTS_TO,env,zaentrum-portal,PORTAL_MAIL_ALERTS_TO,,,server/internal/config/config.go:283
+env:zaentrum-portal:PORTAL_MAIL_ENCRYPTION,env,zaentrum-portal,PORTAL_MAIL_ENCRYPTION,starttls,,server/internal/config/config.go:280
+env:zaentrum-portal:PORTAL_MAIL_FROM,env,zaentrum-portal,PORTAL_MAIL_FROM,,,server/internal/config/config.go:281
+env:zaentrum-portal:PORTAL_MAIL_FROM_NAME,env,zaentrum-portal,PORTAL_MAIL_FROM_NAME,zaentrum,,server/internal/config/config.go:282
+env:zaentrum-portal:PORTAL_MAIL_HOST,env,zaentrum-portal,PORTAL_MAIL_HOST,,,server/internal/config/config.go:278
+env:zaentrum-portal:PORTAL_MAIL_PASSWORD,env,zaentrum-portal,PORTAL_MAIL_PASSWORD,,,server/internal/config/config.go:285
+env:zaentrum-portal:PORTAL_MAIL_PORT,env,zaentrum-portal,PORTAL_MAIL_PORT,"587 with starttls, 465 with tls, 25 with none",,server/internal/config/config.go:279
+env:zaentrum-portal:PORTAL_MAIL_SECRET,env,zaentrum-portal,PORTAL_MAIL_SECRET,,,server/internal/config/config.go:287
+env:zaentrum-portal:PORTAL_MAIL_USERNAME,env,zaentrum-portal,PORTAL_MAIL_USERNAME,,,server/internal/config/config.go:284
 env:zaentrum-portal:PORTAL_NAMESPACE,env,zaentrum-portal,PORTAL_NAMESPACE,,,server/internal/k8s/client.go:99
-env:zaentrum-portal:PORTAL_NOTICE_RETENTION,env,zaentrum-portal,PORTAL_NOTICE_RETENTION,2160h — 90 days,,server/internal/config/config.go:272
-env:zaentrum-portal:PORTAL_OPERATOR_GROUP,env,zaentrum-portal,PORTAL_OPERATOR_GROUP,zaentrum.io,,server/internal/config/config.go:245
-env:zaentrum-portal:PORTAL_OPERATOR_PLURAL,env,zaentrum-portal,PORTAL_OPERATOR_PLURAL,zaentrums,,server/internal/config/config.go:247
-env:zaentrum-portal:PORTAL_OPERATOR_VERSION,env,zaentrum-portal,PORTAL_OPERATOR_VERSION,v1alpha1,,server/internal/config/config.go:246
+env:zaentrum-portal:PORTAL_NOTICE_RETENTION,env,zaentrum-portal,PORTAL_NOTICE_RETENTION,2160h — 90 days,,server/internal/config/config.go:275
+env:zaentrum-portal:PORTAL_OPERATOR_GROUP,env,zaentrum-portal,PORTAL_OPERATOR_GROUP,zaentrum.io,,server/internal/config/config.go:248
+env:zaentrum-portal:PORTAL_OPERATOR_PLURAL,env,zaentrum-portal,PORTAL_OPERATOR_PLURAL,zaentrums,,server/internal/config/config.go:250
+env:zaentrum-portal:PORTAL_OPERATOR_VERSION,env,zaentrum-portal,PORTAL_OPERATOR_VERSION,v1alpha1,,server/internal/config/config.go:249
 env:zaentrum-portal:PORTAL_ORIGIN_CONF,env,zaentrum-portal,PORTAL_ORIGIN_CONF,/tmp/portal-origin.conf,,docker-entrypoint.d/40-portal-origin.sh:15
-env:zaentrum-portal:PORTAL_PASSWORD_POLICY,env,zaentrum-portal,PORTAL_PASSWORD_POLICY,length(8),,server/internal/config/config.go:266
-env:zaentrum-portal:PORTAL_PASS_KEY_FILE,env,zaentrum-portal,PORTAL_PASS_KEY_FILE,,,server/internal/config/config.go:287
-env:zaentrum-portal:PORTAL_PEOPLE_CLIENT_ID,env,zaentrum-portal,PORTAL_PEOPLE_CLIENT_ID,,,server/internal/config/config.go:261
-env:zaentrum-portal:PORTAL_PEOPLE_CLIENT_SECRET,env,zaentrum-portal,PORTAL_PEOPLE_CLIENT_SECRET,,,server/internal/config/config.go:262
-env:zaentrum-portal:PORTAL_PEOPLE_HIDDEN,env,zaentrum-portal,PORTAL_PEOPLE_HIDDEN,zaentrum-verify,,server/internal/config/config.go:264
-env:zaentrum-portal:PORTAL_PEOPLE_KEYCLOAK_URL,env,zaentrum-portal,PORTAL_PEOPLE_KEYCLOAK_URL,,,server/internal/config/config.go:259
-env:zaentrum-portal:PORTAL_PEOPLE_MANAGE_URL,env,zaentrum-portal,PORTAL_PEOPLE_MANAGE_URL,,,server/internal/config/config.go:263
-env:zaentrum-portal:PORTAL_PEOPLE_REALM,env,zaentrum-portal,PORTAL_PEOPLE_REALM,zaentrum,,server/internal/config/config.go:260
-env:zaentrum-portal:PORTAL_PROTECT,env,zaentrum-portal,PORTAL_PROTECT,"postgres,kafka,valkey,keycloak",,server/internal/config/config.go:243
-env:zaentrum-portal:PORTAL_PUBLIC_URL,env,zaentrum-portal,PORTAL_PUBLIC_URL,,,server/internal/config/config.go:285
-env:zaentrum-portal:PORTAL_TIME_ZONE,env,zaentrum-portal,PORTAL_TIME_ZONE,,,server/internal/config/config.go:290
-env:zaentrum-portal:PORTAL_USER_ROLE,env,zaentrum-portal,PORTAL_USER_ROLE,zaentrum-user,,server/internal/config/config.go:265
+env:zaentrum-portal:PORTAL_PASSWORD_POLICY,env,zaentrum-portal,PORTAL_PASSWORD_POLICY,length(8),,server/internal/config/config.go:269
+env:zaentrum-portal:PORTAL_PASS_KEY_FILE,env,zaentrum-portal,PORTAL_PASS_KEY_FILE,,,server/internal/config/config.go:290
+env:zaentrum-portal:PORTAL_PEOPLE_CLIENT_ID,env,zaentrum-portal,PORTAL_PEOPLE_CLIENT_ID,,,server/internal/config/config.go:264
+env:zaentrum-portal:PORTAL_PEOPLE_CLIENT_SECRET,env,zaentrum-portal,PORTAL_PEOPLE_CLIENT_SECRET,,,server/internal/config/config.go:265
+env:zaentrum-portal:PORTAL_PEOPLE_HIDDEN,env,zaentrum-portal,PORTAL_PEOPLE_HIDDEN,zaentrum-verify,,server/internal/config/config.go:267
+env:zaentrum-portal:PORTAL_PEOPLE_KEYCLOAK_URL,env,zaentrum-portal,PORTAL_PEOPLE_KEYCLOAK_URL,,,server/internal/config/config.go:262
+env:zaentrum-portal:PORTAL_PEOPLE_MANAGE_URL,env,zaentrum-portal,PORTAL_PEOPLE_MANAGE_URL,,,server/internal/config/config.go:266
+env:zaentrum-portal:PORTAL_PEOPLE_REALM,env,zaentrum-portal,PORTAL_PEOPLE_REALM,zaentrum,,server/internal/config/config.go:263
+env:zaentrum-portal:PORTAL_PROTECT,env,zaentrum-portal,PORTAL_PROTECT,"postgres,kafka,valkey,keycloak",,server/internal/config/config.go:246
+env:zaentrum-portal:PORTAL_PUBLIC_URL,env,zaentrum-portal,PORTAL_PUBLIC_URL,,,server/internal/config/config.go:288
+env:zaentrum-portal:PORTAL_TIME_ZONE,env,zaentrum-portal,PORTAL_TIME_ZONE,,,server/internal/config/config.go:293
+env:zaentrum-portal:PORTAL_USER_ROLE,env,zaentrum-portal,PORTAL_USER_ROLE,zaentrum-user,,server/internal/config/config.go:268
 env:zaentrum-portal:PUBLIC_ORIGIN,env,zaentrum-portal,PUBLIC_ORIGIN,,,docker-entrypoint.d/40-portal-origin.sh:16
 env:zaentrum-portal:SCANNER_NFS_ROOT,env,zaentrum-portal,SCANNER_NFS_ROOT,,,server/internal/operator/platform.go:139
-env:zaentrum-portal:SERVER_PORT,env,zaentrum-portal,SERVER_PORT,8080,,server/internal/config/config.go:227
-env:zaentrum-portal:SPRING_DATASOURCE_PASSWORD,env,zaentrum-portal,SPRING_DATASOURCE_PASSWORD,,,server/internal/config/config.go:230
-env:zaentrum-portal:SPRING_DATASOURCE_URL,env,zaentrum-portal,SPRING_DATASOURCE_URL,,,server/internal/config/config.go:228
-env:zaentrum-portal:SPRING_DATASOURCE_USERNAME,env,zaentrum-portal,SPRING_DATASOURCE_USERNAME,,,server/internal/config/config.go:229
-env:zaentrum-portal:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,env,zaentrum-portal,SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,,,server/internal/config/config.go:232
+env:zaentrum-portal:SERVER_PORT,env,zaentrum-portal,SERVER_PORT,8080,,server/internal/config/config.go:230
+env:zaentrum-portal:SPRING_DATASOURCE_PASSWORD,env,zaentrum-portal,SPRING_DATASOURCE_PASSWORD,,,server/internal/config/config.go:233
+env:zaentrum-portal:SPRING_DATASOURCE_URL,env,zaentrum-portal,SPRING_DATASOURCE_URL,,,server/internal/config/config.go:231
+env:zaentrum-portal:SPRING_DATASOURCE_USERNAME,env,zaentrum-portal,SPRING_DATASOURCE_USERNAME,,,server/internal/config/config.go:232
+env:zaentrum-portal:SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,env,zaentrum-portal,SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI,,,server/internal/config/config.go:235
 env:zaentrum-portal:VITE_PORTAL_API,env,zaentrum-portal,VITE_PORTAL_API,,,src/lib/api.ts:9
 field:zaentrum-operator:Zaentrum.spec.alerts.backupAgeDays,field,zaentrum-operator,Zaentrum.spec.alerts.backupAgeDays,2,"BackupAgeDays is how many days old the newest good backup may be before its alert starts, 1 to 30; a backup that failed starts it at once.",operator/api/v1alpha1/zaentrum_types.go:436
 field:zaentrum-operator:Zaentrum.spec.alerts.certificateDays,field,zaentrum-operator,Zaentrum.spec.alerts.certificateDays,14,"CertificateDays is how many days before the platform's certificate (spec.tls) ends its alert starts, 1 to 90; a certificate that has ended starts it too.",operator/api/v1alpha1/zaentrum_types.go:428
@@ -2441,125 +2496,126 @@ field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].name,field,zaentrum-oper
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].optional,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].optional,,Optional tolerates a missing object or key.,operator/api/v1alpha1/zaentrumaddon_types.go:72
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].targetPath,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].targetPath,,TargetPath sets this dotted values path (e.g.,operator/api/v1alpha1/zaentrumaddon_types.go:68
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].valuesKey,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].valuesKey,values,ValuesKey is the data key to read.,operator/api/v1alpha1/zaentrumaddon_types.go:62
-graphql:katalog-manager:mutation acceptChapterReads,graphql,katalog-manager,mutation acceptChapterReads,,,internal/graph/schema.graphql:2581
-graphql:katalog-manager:mutation addExtra,graphql,katalog-manager,mutation addExtra,,,internal/graph/schema.graphql:1942
-graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3487
-graphql:katalog-manager:mutation addStorage,graphql,katalog-manager,mutation addStorage,,,internal/graph/schema.graphql:3266
-graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3603
-graphql:katalog-manager:mutation backfillEpisodeBackdrops,graphql,katalog-manager,mutation backfillEpisodeBackdrops,,,internal/graph/schema.graphql:1706
-graphql:katalog-manager:mutation backfillRatings,graphql,katalog-manager,mutation backfillRatings,,,internal/graph/schema.graphql:1688
-graphql:katalog-manager:mutation backfillSourceProbes,graphql,katalog-manager,mutation backfillSourceProbes,,,internal/graph/schema.graphql:1713
-graphql:katalog-manager:mutation backfillSourceSizes,graphql,katalog-manager,mutation backfillSourceSizes,,,internal/graph/schema.graphql:1719
-graphql:katalog-manager:mutation backfillSourceTracks,graphql,katalog-manager,mutation backfillSourceTracks,,,internal/graph/schema.graphql:1725
-graphql:katalog-manager:mutation clearReencodeQueue,graphql,katalog-manager,mutation clearReencodeQueue,,,internal/graph/schema.graphql:1755
-graphql:katalog-manager:mutation clearSecretSetting,graphql,katalog-manager,mutation clearSecretSetting,,,internal/graph/schema.graphql:1923
-graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3594
-graphql:katalog-manager:mutation createItem,graphql,katalog-manager,mutation createItem,,,internal/graph/schema.graphql:1845
-graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3476
-graphql:katalog-manager:mutation createSetting,graphql,katalog-manager,mutation createSetting,,,internal/graph/schema.graphql:1913
-graphql:katalog-manager:mutation decideSupersededOriginal,graphql,katalog-manager,mutation decideSupersededOriginal,,,internal/graph/schema.graphql:1656
-graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3616
-graphql:katalog-manager:mutation deleteItem,graphql,katalog-manager,mutation deleteItem,,,internal/graph/schema.graphql:1900
-graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3508
-graphql:katalog-manager:mutation deleteSetting,graphql,katalog-manager,mutation deleteSetting,,,internal/graph/schema.graphql:1915
-graphql:katalog-manager:mutation endMove,graphql,katalog-manager,mutation endMove,,,internal/graph/schema.graphql:3438
-graphql:katalog-manager:mutation enrichOne,graphql,katalog-manager,mutation enrichOne,,,internal/graph/schema.graphql:1665
-graphql:katalog-manager:mutation enrichPending,graphql,katalog-manager,mutation enrichPending,,,internal/graph/schema.graphql:1669
-graphql:katalog-manager:mutation holdOriginal,graphql,katalog-manager,mutation holdOriginal,,,internal/graph/schema.graphql:1652
-graphql:katalog-manager:mutation identify,graphql,katalog-manager,mutation identify,,,internal/graph/schema.graphql:1668
-graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3609
-graphql:katalog-manager:mutation moveTitle,graphql,katalog-manager,mutation moveTitle,,,internal/graph/schema.graphql:3434
-graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3518
-graphql:katalog-manager:mutation packageExtra,graphql,katalog-manager,mutation packageExtra,,,internal/graph/schema.graphql:1957
-graphql:katalog-manager:mutation packageExtras,graphql,katalog-manager,mutation packageExtras,,,internal/graph/schema.graphql:1959
-graphql:katalog-manager:mutation packageItem,graphql,katalog-manager,mutation packageItem,,,internal/graph/schema.graphql:1839
-graphql:katalog-manager:mutation queueRework,graphql,katalog-manager,mutation queueRework,,,internal/graph/schema.graphql:2276
-graphql:katalog-manager:mutation queueReworkMatching,graphql,katalog-manager,mutation queueReworkMatching,,,internal/graph/schema.graphql:2288
-graphql:katalog-manager:mutation reencodeItem,graphql,katalog-manager,mutation reencodeItem,,,internal/graph/schema.graphql:1751
-graphql:katalog-manager:mutation refreshCompliance,graphql,katalog-manager,mutation refreshCompliance,,,internal/graph/schema.graphql:2292
-graphql:katalog-manager:mutation refreshPeople,graphql,katalog-manager,mutation refreshPeople,,,internal/graph/schema.graphql:1680
-graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3613
-graphql:katalog-manager:mutation removeExtra,graphql,katalog-manager,mutation removeExtra,,,internal/graph/schema.graphql:1949
-graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3606
-graphql:katalog-manager:mutation removeLeftovers,graphql,katalog-manager,mutation removeLeftovers,,,internal/graph/schema.graphql:1906
-graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3493
-graphql:katalog-manager:mutation removeStorage,graphql,katalog-manager,mutation removeStorage,,,internal/graph/schema.graphql:3281
-graphql:katalog-manager:mutation replaceSource,graphql,katalog-manager,mutation replaceSource,,,internal/graph/schema.graphql:1837
-graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3642
-graphql:katalog-manager:mutation retireOriginals,graphql,katalog-manager,mutation retireOriginals,,,internal/graph/schema.graphql:2410
-graphql:katalog-manager:mutation retryCaptionScans,graphql,katalog-manager,mutation retryCaptionScans,,,internal/graph/schema.graphql:2698
-graphql:katalog-manager:mutation retryFailed,graphql,katalog-manager,mutation retryFailed,,,internal/graph/schema.graphql:1737
-graphql:katalog-manager:mutation retryNotFound,graphql,katalog-manager,mutation retryNotFound,,,internal/graph/schema.graphql:1726
-graphql:katalog-manager:mutation retryStep,graphql,katalog-manager,mutation retryStep,,,internal/graph/schema.graphql:1734
-graphql:katalog-manager:mutation revertChapterReplacement,graphql,katalog-manager,mutation revertChapterReplacement,,,internal/graph/schema.graphql:2586
-graphql:katalog-manager:mutation scanLibraries,graphql,katalog-manager,mutation scanLibraries,,,internal/graph/schema.graphql:3134
-graphql:katalog-manager:mutation scanLibrary,graphql,katalog-manager,mutation scanLibrary,,,internal/graph/schema.graphql:3131
-graphql:katalog-manager:mutation setItemGenres,graphql,katalog-manager,mutation setItemGenres,,,internal/graph/schema.graphql:1907
-graphql:katalog-manager:mutation setItemTags,graphql,katalog-manager,mutation setItemTags,,,internal/graph/schema.graphql:1908
-graphql:katalog-manager:mutation setMinAgeOverride,graphql,katalog-manager,mutation setMinAgeOverride,,,internal/graph/schema.graphql:1692
-graphql:katalog-manager:mutation setSecretSetting,graphql,katalog-manager,mutation setSecretSetting,,,internal/graph/schema.graphql:1920
-graphql:katalog-manager:mutation setTrackLanguage,graphql,katalog-manager,mutation setTrackLanguage,,,internal/graph/schema.graphql:1705
-graphql:katalog-manager:mutation stopRetireRun,graphql,katalog-manager,mutation stopRetireRun,,,internal/graph/schema.graphql:2413
-graphql:katalog-manager:mutation takePlace,graphql,katalog-manager,mutation takePlace,,,internal/graph/schema.graphql:3291
-graphql:katalog-manager:mutation triggerScan,graphql,katalog-manager,mutation triggerScan,,,internal/graph/schema.graphql:1664
-graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3599
-graphql:katalog-manager:mutation updateItem,graphql,katalog-manager,mutation updateItem,,,internal/graph/schema.graphql:1850
-graphql:katalog-manager:mutation updateItemFields,graphql,katalog-manager,mutation updateItemFields,,,internal/graph/schema.graphql:1868
-graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3496
-graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation updateSetting,,,internal/graph/schema.graphql:1914
-graphql:katalog-manager:mutation updateStorage,graphql,katalog-manager,mutation updateStorage,,,internal/graph/schema.graphql:3276
-graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1840
-graphql:katalog-manager:query activity,graphql,katalog-manager,query activity,,,internal/graph/schema.graphql:1531
-graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,internal/graph/schema.graphql:1519
-graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2674
-graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1524
-graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2572
-graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3577
-graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3576
-graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3447
-graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1548
-graphql:katalog-manager:query enrichStatus,graphql,katalog-manager,query enrichStatus,,,internal/graph/schema.graphql:1543
-graphql:katalog-manager:query enrichmentStatusCodes,graphql,katalog-manager,query enrichmentStatusCodes,,,internal/graph/schema.graphql:1544
-graphql:katalog-manager:query episodeGaps,graphql,katalog-manager,query episodeGaps,,,internal/graph/schema.graphql:1514
-graphql:katalog-manager:query episodes,graphql,katalog-manager,query episodes,,,internal/graph/schema.graphql:1518
-graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3634
-graphql:katalog-manager:query extra,graphql,katalog-manager,query extra,,,internal/graph/schema.graphql:1540
-graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3456
-graphql:katalog-manager:query genres,graphql,katalog-manager,query genres,,,internal/graph/schema.graphql:1538
-graphql:katalog-manager:query item,graphql,katalog-manager,query item,,,internal/graph/schema.graphql:1472
-graphql:katalog-manager:query items,graphql,katalog-manager,query items,,,internal/graph/schema.graphql:1480
-graphql:katalog-manager:query leftovers,graphql,katalog-manager,query leftovers,,,internal/graph/schema.graphql:1471
-graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3443
-graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3445
-graphql:katalog-manager:query libraryCompliance,graphql,katalog-manager,query libraryCompliance,,,internal/graph/schema.graphql:2264
-graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3444
-graphql:katalog-manager:query libraryStorage,graphql,katalog-manager,query libraryStorage,,,internal/graph/schema.graphql:1624
-graphql:katalog-manager:query movePlan,graphql,katalog-manager,query movePlan,,,internal/graph/schema.graphql:3418
-graphql:katalog-manager:query movies,graphql,katalog-manager,query movies,,,internal/graph/schema.graphql:1516
-graphql:katalog-manager:query people,graphql,katalog-manager,query people,,,internal/graph/schema.graphql:1541
-graphql:katalog-manager:query person,graphql,katalog-manager,query person,,,internal/graph/schema.graphql:1542
-graphql:katalog-manager:query pictureAreas,graphql,katalog-manager,query pictureAreas,,,internal/graph/schema.graphql:2498
-graphql:katalog-manager:query pipelineRules,graphql,katalog-manager,query pipelineRules,,,internal/graph/schema.graphql:2258
-graphql:katalog-manager:query processingOverview,graphql,katalog-manager,query processingOverview,,,internal/graph/schema.graphql:1557
-graphql:katalog-manager:query referenceSync,graphql,katalog-manager,query referenceSync,,,internal/graph/schema.graphql:1552
-graphql:katalog-manager:query removalPreview,graphql,katalog-manager,query removalPreview,,,internal/graph/schema.graphql:1466
-graphql:katalog-manager:query replaceSourceDone,graphql,katalog-manager,query replaceSourceDone,,,internal/graph/schema.graphql:1459
-graphql:katalog-manager:query retireRun,graphql,katalog-manager,query retireRun,,,internal/graph/schema.graphql:2392
-graphql:katalog-manager:query retryPolicy,graphql,katalog-manager,query retryPolicy,,,internal/graph/schema.graphql:1560
-graphql:katalog-manager:query scanFiles,graphql,katalog-manager,query scanFiles,,,internal/graph/schema.graphql:3125
-graphql:katalog-manager:query scanJob,graphql,katalog-manager,query scanJob,,,internal/graph/schema.graphql:1526
-graphql:katalog-manager:query scanJobs,graphql,katalog-manager,query scanJobs,,,internal/graph/schema.graphql:1527
-graphql:katalog-manager:query scans,graphql,katalog-manager,query scans,,,internal/graph/schema.graphql:3120
-graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchItems,,,internal/graph/schema.graphql:1521
-graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1517
-graphql:katalog-manager:query setting,graphql,katalog-manager,query setting,,,internal/graph/schema.graphql:1537
-graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1535
-graphql:katalog-manager:query storage,graphql,katalog-manager,query storage,,,internal/graph/schema.graphql:3257
-graphql:katalog-manager:query storageMoves,graphql,katalog-manager,query storageMoves,,,internal/graph/schema.graphql:3423
-graphql:katalog-manager:query storages,graphql,katalog-manager,query storages,,,internal/graph/schema.graphql:3255
-graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1464
-graphql:katalog-manager:query titles,graphql,katalog-manager,query titles,,,internal/graph/schema.graphql:1502
-graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3450
+graphql:katalog-manager:mutation acceptChapterReads,graphql,katalog-manager,mutation acceptChapterReads,,,internal/graph/schema.graphql:2607
+graphql:katalog-manager:mutation addExtra,graphql,katalog-manager,mutation addExtra,,,internal/graph/schema.graphql:1968
+graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3575
+graphql:katalog-manager:mutation addStorage,graphql,katalog-manager,mutation addStorage,,,internal/graph/schema.graphql:3354
+graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3691
+graphql:katalog-manager:mutation backfillEpisodeBackdrops,graphql,katalog-manager,mutation backfillEpisodeBackdrops,,,internal/graph/schema.graphql:1732
+graphql:katalog-manager:mutation backfillRatings,graphql,katalog-manager,mutation backfillRatings,,,internal/graph/schema.graphql:1714
+graphql:katalog-manager:mutation backfillSourceProbes,graphql,katalog-manager,mutation backfillSourceProbes,,,internal/graph/schema.graphql:1739
+graphql:katalog-manager:mutation backfillSourceSizes,graphql,katalog-manager,mutation backfillSourceSizes,,,internal/graph/schema.graphql:1745
+graphql:katalog-manager:mutation backfillSourceTracks,graphql,katalog-manager,mutation backfillSourceTracks,,,internal/graph/schema.graphql:1751
+graphql:katalog-manager:mutation clearReencodeQueue,graphql,katalog-manager,mutation clearReencodeQueue,,,internal/graph/schema.graphql:1781
+graphql:katalog-manager:mutation clearSecretSetting,graphql,katalog-manager,mutation clearSecretSetting,,,internal/graph/schema.graphql:1949
+graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3682
+graphql:katalog-manager:mutation createItem,graphql,katalog-manager,mutation createItem,,,internal/graph/schema.graphql:1871
+graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3564
+graphql:katalog-manager:mutation createSetting,graphql,katalog-manager,mutation createSetting,,,internal/graph/schema.graphql:1939
+graphql:katalog-manager:mutation decideSupersededOriginal,graphql,katalog-manager,mutation decideSupersededOriginal,,,internal/graph/schema.graphql:1682
+graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3704
+graphql:katalog-manager:mutation deleteItem,graphql,katalog-manager,mutation deleteItem,,,internal/graph/schema.graphql:1926
+graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3596
+graphql:katalog-manager:mutation deleteSetting,graphql,katalog-manager,mutation deleteSetting,,,internal/graph/schema.graphql:1941
+graphql:katalog-manager:mutation endMove,graphql,katalog-manager,mutation endMove,,,internal/graph/schema.graphql:3526
+graphql:katalog-manager:mutation enrichOne,graphql,katalog-manager,mutation enrichOne,,,internal/graph/schema.graphql:1691
+graphql:katalog-manager:mutation enrichPending,graphql,katalog-manager,mutation enrichPending,,,internal/graph/schema.graphql:1695
+graphql:katalog-manager:mutation holdOriginal,graphql,katalog-manager,mutation holdOriginal,,,internal/graph/schema.graphql:1678
+graphql:katalog-manager:mutation identify,graphql,katalog-manager,mutation identify,,,internal/graph/schema.graphql:1694
+graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3697
+graphql:katalog-manager:mutation moveTitle,graphql,katalog-manager,mutation moveTitle,,,internal/graph/schema.graphql:3522
+graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3606
+graphql:katalog-manager:mutation packageExtra,graphql,katalog-manager,mutation packageExtra,,,internal/graph/schema.graphql:1983
+graphql:katalog-manager:mutation packageExtras,graphql,katalog-manager,mutation packageExtras,,,internal/graph/schema.graphql:1985
+graphql:katalog-manager:mutation packageItem,graphql,katalog-manager,mutation packageItem,,,internal/graph/schema.graphql:1865
+graphql:katalog-manager:mutation queueRework,graphql,katalog-manager,mutation queueRework,,,internal/graph/schema.graphql:2302
+graphql:katalog-manager:mutation queueReworkMatching,graphql,katalog-manager,mutation queueReworkMatching,,,internal/graph/schema.graphql:2314
+graphql:katalog-manager:mutation reencodeItem,graphql,katalog-manager,mutation reencodeItem,,,internal/graph/schema.graphql:1777
+graphql:katalog-manager:mutation refreshCompliance,graphql,katalog-manager,mutation refreshCompliance,,,internal/graph/schema.graphql:2318
+graphql:katalog-manager:mutation refreshPeople,graphql,katalog-manager,mutation refreshPeople,,,internal/graph/schema.graphql:1706
+graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3701
+graphql:katalog-manager:mutation removeExtra,graphql,katalog-manager,mutation removeExtra,,,internal/graph/schema.graphql:1975
+graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3694
+graphql:katalog-manager:mutation removeLeftovers,graphql,katalog-manager,mutation removeLeftovers,,,internal/graph/schema.graphql:1932
+graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3581
+graphql:katalog-manager:mutation removeStorage,graphql,katalog-manager,mutation removeStorage,,,internal/graph/schema.graphql:3369
+graphql:katalog-manager:mutation replaceSource,graphql,katalog-manager,mutation replaceSource,,,internal/graph/schema.graphql:1863
+graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3730
+graphql:katalog-manager:mutation retireOriginals,graphql,katalog-manager,mutation retireOriginals,,,internal/graph/schema.graphql:2436
+graphql:katalog-manager:mutation retryCaptionScans,graphql,katalog-manager,mutation retryCaptionScans,,,internal/graph/schema.graphql:2724
+graphql:katalog-manager:mutation retryFailed,graphql,katalog-manager,mutation retryFailed,,,internal/graph/schema.graphql:1763
+graphql:katalog-manager:mutation retryNotFound,graphql,katalog-manager,mutation retryNotFound,,,internal/graph/schema.graphql:1752
+graphql:katalog-manager:mutation retryStep,graphql,katalog-manager,mutation retryStep,,,internal/graph/schema.graphql:1760
+graphql:katalog-manager:mutation revertChapterReplacement,graphql,katalog-manager,mutation revertChapterReplacement,,,internal/graph/schema.graphql:2612
+graphql:katalog-manager:mutation scanLibraries,graphql,katalog-manager,mutation scanLibraries,,,internal/graph/schema.graphql:3222
+graphql:katalog-manager:mutation scanLibrary,graphql,katalog-manager,mutation scanLibrary,,,internal/graph/schema.graphql:3219
+graphql:katalog-manager:mutation setItemGenres,graphql,katalog-manager,mutation setItemGenres,,,internal/graph/schema.graphql:1933
+graphql:katalog-manager:mutation setItemTags,graphql,katalog-manager,mutation setItemTags,,,internal/graph/schema.graphql:1934
+graphql:katalog-manager:mutation setMinAgeOverride,graphql,katalog-manager,mutation setMinAgeOverride,,,internal/graph/schema.graphql:1718
+graphql:katalog-manager:mutation setSecretSetting,graphql,katalog-manager,mutation setSecretSetting,,,internal/graph/schema.graphql:1946
+graphql:katalog-manager:mutation setTrackLanguage,graphql,katalog-manager,mutation setTrackLanguage,,,internal/graph/schema.graphql:1731
+graphql:katalog-manager:mutation stopRetireRun,graphql,katalog-manager,mutation stopRetireRun,,,internal/graph/schema.graphql:2439
+graphql:katalog-manager:mutation takePlace,graphql,katalog-manager,mutation takePlace,,,internal/graph/schema.graphql:3379
+graphql:katalog-manager:mutation triggerScan,graphql,katalog-manager,mutation triggerScan,,,internal/graph/schema.graphql:1690
+graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3687
+graphql:katalog-manager:mutation updateItem,graphql,katalog-manager,mutation updateItem,,,internal/graph/schema.graphql:1876
+graphql:katalog-manager:mutation updateItemFields,graphql,katalog-manager,mutation updateItemFields,,,internal/graph/schema.graphql:1894
+graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3584
+graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation updateSetting,,,internal/graph/schema.graphql:1940
+graphql:katalog-manager:mutation updateStorage,graphql,katalog-manager,mutation updateStorage,,,internal/graph/schema.graphql:3364
+graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1866
+graphql:katalog-manager:query activity,graphql,katalog-manager,query activity,,,internal/graph/schema.graphql:1557
+graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,internal/graph/schema.graphql:1545
+graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2700
+graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1550
+graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2598
+graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3665
+graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3664
+graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3535
+graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1574
+graphql:katalog-manager:query enrichStatus,graphql,katalog-manager,query enrichStatus,,,internal/graph/schema.graphql:1569
+graphql:katalog-manager:query enrichmentStatusCodes,graphql,katalog-manager,query enrichmentStatusCodes,,,internal/graph/schema.graphql:1570
+graphql:katalog-manager:query episodeGaps,graphql,katalog-manager,query episodeGaps,,,internal/graph/schema.graphql:1540
+graphql:katalog-manager:query episodes,graphql,katalog-manager,query episodes,,,internal/graph/schema.graphql:1544
+graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3722
+graphql:katalog-manager:query extra,graphql,katalog-manager,query extra,,,internal/graph/schema.graphql:1566
+graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3544
+graphql:katalog-manager:query genres,graphql,katalog-manager,query genres,,,internal/graph/schema.graphql:1564
+graphql:katalog-manager:query item,graphql,katalog-manager,query item,,,internal/graph/schema.graphql:1493
+graphql:katalog-manager:query items,graphql,katalog-manager,query items,,,internal/graph/schema.graphql:1501
+graphql:katalog-manager:query leftovers,graphql,katalog-manager,query leftovers,,,internal/graph/schema.graphql:1492
+graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3531
+graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3533
+graphql:katalog-manager:query libraryCompliance,graphql,katalog-manager,query libraryCompliance,,,internal/graph/schema.graphql:2290
+graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3532
+graphql:katalog-manager:query libraryStorage,graphql,katalog-manager,query libraryStorage,,,internal/graph/schema.graphql:1650
+graphql:katalog-manager:query matchChecks,graphql,katalog-manager,query matchChecks,,,internal/graph/schema.graphql:1530
+graphql:katalog-manager:query movePlan,graphql,katalog-manager,query movePlan,,,internal/graph/schema.graphql:3506
+graphql:katalog-manager:query movies,graphql,katalog-manager,query movies,,,internal/graph/schema.graphql:1542
+graphql:katalog-manager:query people,graphql,katalog-manager,query people,,,internal/graph/schema.graphql:1567
+graphql:katalog-manager:query person,graphql,katalog-manager,query person,,,internal/graph/schema.graphql:1568
+graphql:katalog-manager:query pictureAreas,graphql,katalog-manager,query pictureAreas,,,internal/graph/schema.graphql:2524
+graphql:katalog-manager:query pipelineRules,graphql,katalog-manager,query pipelineRules,,,internal/graph/schema.graphql:2284
+graphql:katalog-manager:query processingOverview,graphql,katalog-manager,query processingOverview,,,internal/graph/schema.graphql:1583
+graphql:katalog-manager:query referenceSync,graphql,katalog-manager,query referenceSync,,,internal/graph/schema.graphql:1578
+graphql:katalog-manager:query removalPreview,graphql,katalog-manager,query removalPreview,,,internal/graph/schema.graphql:1487
+graphql:katalog-manager:query replaceSourceDone,graphql,katalog-manager,query replaceSourceDone,,,internal/graph/schema.graphql:1480
+graphql:katalog-manager:query retireRun,graphql,katalog-manager,query retireRun,,,internal/graph/schema.graphql:2418
+graphql:katalog-manager:query retryPolicy,graphql,katalog-manager,query retryPolicy,,,internal/graph/schema.graphql:1586
+graphql:katalog-manager:query scanFiles,graphql,katalog-manager,query scanFiles,,,internal/graph/schema.graphql:3213
+graphql:katalog-manager:query scanJob,graphql,katalog-manager,query scanJob,,,internal/graph/schema.graphql:1552
+graphql:katalog-manager:query scanJobs,graphql,katalog-manager,query scanJobs,,,internal/graph/schema.graphql:1553
+graphql:katalog-manager:query scans,graphql,katalog-manager,query scans,,,internal/graph/schema.graphql:3208
+graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchItems,,,internal/graph/schema.graphql:1547
+graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1543
+graphql:katalog-manager:query setting,graphql,katalog-manager,query setting,,,internal/graph/schema.graphql:1563
+graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1561
+graphql:katalog-manager:query storage,graphql,katalog-manager,query storage,,,internal/graph/schema.graphql:3345
+graphql:katalog-manager:query storageMoves,graphql,katalog-manager,query storageMoves,,,internal/graph/schema.graphql:3511
+graphql:katalog-manager:query storages,graphql,katalog-manager,query storages,,,internal/graph/schema.graphql:3343
+graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1485
+graphql:katalog-manager:query titles,graphql,katalog-manager,query titles,,,internal/graph/schema.graphql:1523
+graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3538
 path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
@@ -2832,16 +2888,16 @@ route:katalog-api:POST /movies,route,katalog-api,POST /movies,,,internal/http/ro
 route:katalog-api:POST /series,route,katalog-api,POST /series,,,internal/http/router.go:105
 route:katalog-ingest:ANY /metrics,route,katalog-ingest,ANY /metrics,,,cmd/server/main.go:57
 route:katalog-ingest:GET /healthz,route,katalog-ingest,GET /healthz,,,cmd/server/main.go:54
-route:katalog-manager:ANY /api/manage/graphql,route,katalog-manager,ANY /api/manage/graphql,,,cmd/server/routes.go:45
-route:katalog-manager:ANY /api/manage/query,route,katalog-manager,ANY /api/manage/query,,,cmd/server/routes.go:44
-route:katalog-manager:ANY /graphql,route,katalog-manager,ANY /graphql,,,cmd/server/routes.go:41
-route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/routes.go:40
+route:katalog-manager:ANY /api/manage/graphql,route,katalog-manager,ANY /api/manage/graphql,,,cmd/server/routes.go:46
+route:katalog-manager:ANY /api/manage/query,route,katalog-manager,ANY /api/manage/query,,,cmd/server/routes.go:45
+route:katalog-manager:ANY /graphql,route,katalog-manager,ANY /graphql,,,cmd/server/routes.go:42
+route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/routes.go:41
 route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,DELETE /api/chapters/items/{itemId},,,internal/rest/rest.go:153
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:256
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:147
 route:katalog-manager:DELETE /api/segments/items/{itemId}/byhand/{kind},route,katalog-manager,DELETE /api/segments/items/{itemId}/byhand/{kind},,,internal/rest/rest.go:208
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:623
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:624
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:638
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:639
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:161
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:134
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:139
@@ -2859,7 +2915,7 @@ route:katalog-manager:GET /api/manage/artwork/{itemId}/{kind},route,katalog-mana
 route:katalog-manager:GET /api/manage/compliance.csv,route,katalog-manager,GET /api/manage/compliance.csv,,,internal/rest/rest.go:220
 route:katalog-manager:GET /api/manage/gaps.csv,route,katalog-manager,GET /api/manage/gaps.csv,,,internal/rest/rest.go:228
 route:katalog-manager:GET /api/manage/scans/{id}/files.csv,route,katalog-manager,GET /api/manage/scans/{id}/files.csv,,,internal/rest/rest.go:231
-route:katalog-manager:GET /api/manage/stream,route,katalog-manager,GET /api/manage/stream,,,cmd/server/routes.go:47
+route:katalog-manager:GET /api/manage/stream,route,katalog-manager,GET /api/manage/stream,,,cmd/server/routes.go:48
 route:katalog-manager:GET /api/manage/titles.csv,route,katalog-manager,GET /api/manage/titles.csv,,,internal/rest/rest.go:224
 route:katalog-manager:GET /api/picture/extras/{id},route,katalog-manager,GET /api/picture/extras/{id},,,internal/rest/rest.go:194
 route:katalog-manager:GET /api/picture/items/{id},route,katalog-manager,GET /api/picture/items/{id},,,internal/rest/rest.go:192
@@ -2869,7 +2925,7 @@ route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GE
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:123
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:221
 route:katalog-manager:GET /gaps.csv,route,katalog-manager,GET /gaps.csv,,,internal/rest/rest.go:229
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:622
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:637
 route:katalog-manager:GET /scans/{id}/files.csv,route,katalog-manager,GET /scans/{id}/files.csv,,,internal/rest/rest.go:232
 route:katalog-manager:GET /titles.csv,route,katalog-manager,GET /titles.csv,,,internal/rest/rest.go:225
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:138
@@ -2912,63 +2968,63 @@ route:live-worker:GET /v1/status,route,live-worker,GET /v1/status,,,internal/sup
 route:live-worker:POST /v1/init,route,live-worker,POST /v1/init,,,internal/supervisor/http.go:39
 route:live-worker:POST /v1/segment,route,live-worker,POST /v1/segment,,,internal/supervisor/http.go:38
 route:live-worker:POST /v1/subtitle,route,live-worker,POST /v1/subtitle,,,internal/supervisor/http.go:40
-route:zaentrum-portal:ANY /api/portal/apps/{key}/*,route,zaentrum-portal,ANY /api/portal/apps/{key}/*,,,server/internal/api/api.go:227
-route:zaentrum-portal:DELETE /api/portal/addon-charts/{name},route,zaentrum-portal,DELETE /api/portal/addon-charts/{name},,,server/internal/api/api.go:320
-route:zaentrum-portal:DELETE /api/portal/addons/{key},route,zaentrum-portal,DELETE /api/portal/addons/{key},,,server/internal/api/api.go:303
-route:zaentrum-portal:DELETE /api/portal/apps/{key},route,zaentrum-portal,DELETE /api/portal/apps/{key},,,server/internal/api/api.go:326
-route:zaentrum-portal:DELETE /api/portal/extensions/{key},route,zaentrum-portal,DELETE /api/portal/extensions/{key},,,server/internal/api/api.go:437
-route:zaentrum-portal:DELETE /api/portal/mail,route,zaentrum-portal,DELETE /api/portal/mail,,,server/internal/api/api.go:401
-route:zaentrum-portal:DELETE /api/portal/me,route,zaentrum-portal,DELETE /api/portal/me,,,server/internal/api/api.go:268
-route:zaentrum-portal:DELETE /api/portal/me/notices/{id},route,zaentrum-portal,DELETE /api/portal/me/notices/{id},,,server/internal/api/api.go:288
-route:zaentrum-portal:DELETE /api/portal/people/{id},route,zaentrum-portal,DELETE /api/portal/people/{id},,,server/internal/api/api.go:382
-route:zaentrum-portal:DELETE /api/portal/people/{id}/lock,route,zaentrum-portal,DELETE /api/portal/people/{id}/lock,,,server/internal/api/api.go:388
-route:zaentrum-portal:DELETE /api/portal/people/{id}/second-factor,route,zaentrum-portal,DELETE /api/portal/people/{id}/second-factor,,,server/internal/api/api.go:389
-route:zaentrum-portal:DELETE /api/portal/setup/complete,route,zaentrum-portal,DELETE /api/portal/setup/complete,,,server/internal/api/api.go:369
-route:zaentrum-portal:DELETE /api/portal/spaces/{key},route,zaentrum-portal,DELETE /api/portal/spaces/{key},,,server/internal/api/api.go:331
-route:zaentrum-portal:DELETE /api/portal/tiles/{key},route,zaentrum-portal,DELETE /api/portal/tiles/{key},,,server/internal/api/api.go:336
+route:zaentrum-portal:ANY /api/portal/apps/{key}/*,route,zaentrum-portal,ANY /api/portal/apps/{key}/*,,,server/internal/api/api.go:230
+route:zaentrum-portal:DELETE /api/portal/addon-charts/{name},route,zaentrum-portal,DELETE /api/portal/addon-charts/{name},,,server/internal/api/api.go:323
+route:zaentrum-portal:DELETE /api/portal/addons/{key},route,zaentrum-portal,DELETE /api/portal/addons/{key},,,server/internal/api/api.go:306
+route:zaentrum-portal:DELETE /api/portal/apps/{key},route,zaentrum-portal,DELETE /api/portal/apps/{key},,,server/internal/api/api.go:329
+route:zaentrum-portal:DELETE /api/portal/extensions/{key},route,zaentrum-portal,DELETE /api/portal/extensions/{key},,,server/internal/api/api.go:440
+route:zaentrum-portal:DELETE /api/portal/mail,route,zaentrum-portal,DELETE /api/portal/mail,,,server/internal/api/api.go:404
+route:zaentrum-portal:DELETE /api/portal/me,route,zaentrum-portal,DELETE /api/portal/me,,,server/internal/api/api.go:271
+route:zaentrum-portal:DELETE /api/portal/me/notices/{id},route,zaentrum-portal,DELETE /api/portal/me/notices/{id},,,server/internal/api/api.go:291
+route:zaentrum-portal:DELETE /api/portal/people/{id},route,zaentrum-portal,DELETE /api/portal/people/{id},,,server/internal/api/api.go:385
+route:zaentrum-portal:DELETE /api/portal/people/{id}/lock,route,zaentrum-portal,DELETE /api/portal/people/{id}/lock,,,server/internal/api/api.go:391
+route:zaentrum-portal:DELETE /api/portal/people/{id}/second-factor,route,zaentrum-portal,DELETE /api/portal/people/{id}/second-factor,,,server/internal/api/api.go:392
+route:zaentrum-portal:DELETE /api/portal/setup/complete,route,zaentrum-portal,DELETE /api/portal/setup/complete,,,server/internal/api/api.go:372
+route:zaentrum-portal:DELETE /api/portal/spaces/{key},route,zaentrum-portal,DELETE /api/portal/spaces/{key},,,server/internal/api/api.go:334
+route:zaentrum-portal:DELETE /api/portal/tiles/{key},route,zaentrum-portal,DELETE /api/portal/tiles/{key},,,server/internal/api/api.go:339
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},,,server/internal/api/automations.go:48
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,,,server/internal/api/automations.go:51
 route:zaentrum-portal:GET /actuator/health/liveness,route,zaentrum-portal,GET /actuator/health/liveness,,,server/cmd/server/main.go:129
 route:zaentrum-portal:GET /actuator/health/readiness,route,zaentrum-portal,GET /actuator/health/readiness,,,server/cmd/server/main.go:130
-route:zaentrum-portal:GET /api/portal/accounts/{sub},route,zaentrum-portal,GET /api/portal/accounts/{sub},,,server/internal/api/api.go:256
-route:zaentrum-portal:GET /api/portal/addon-charts,route,zaentrum-portal,GET /api/portal/addon-charts,,,server/internal/api/api.go:316
-route:zaentrum-portal:GET /api/portal/addon-charts/{name},route,zaentrum-portal,GET /api/portal/addon-charts/{name},,,server/internal/api/api.go:318
-route:zaentrum-portal:GET /api/portal/addons,route,zaentrum-portal,GET /api/portal/addons,,,server/internal/api/api.go:300
-route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions,route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions,,,server/internal/api/api.go:308
-route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:309
-route:zaentrum-portal:GET /api/portal/addons/{key},route,zaentrum-portal,GET /api/portal/addons/{key},,,server/internal/api/api.go:302
-route:zaentrum-portal:GET /api/portal/alerts,route,zaentrum-portal,GET /api/portal/alerts,,,server/internal/api/api.go:407
-route:zaentrum-portal:GET /api/portal/apps,route,zaentrum-portal,GET /api/portal/apps,,,server/internal/api/api.go:323
-route:zaentrum-portal:GET /api/portal/backups,route,zaentrum-portal,GET /api/portal/backups,,,server/internal/api/api.go:414
-route:zaentrum-portal:GET /api/portal/cli/discovery,route,zaentrum-portal,GET /api/portal/cli/discovery,,,server/internal/api/api.go:234
-route:zaentrum-portal:GET /api/portal/contributions,route,zaentrum-portal,GET /api/portal/contributions,,,server/internal/api/api.go:307
-route:zaentrum-portal:GET /api/portal/contributions/chino,route,zaentrum-portal,GET /api/portal/contributions/chino,,,server/internal/api/api.go:276
-route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/pictures/{seal},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/pictures/{seal},,,server/internal/api/api.go:252
-route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/{key},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/{key},,,server/internal/api/api.go:277
-route:zaentrum-portal:GET /api/portal/debug/db/rows,route,zaentrum-portal,GET /api/portal/debug/db/rows,,,server/internal/api/api.go:359
-route:zaentrum-portal:GET /api/portal/debug/db/tables,route,zaentrum-portal,GET /api/portal/debug/db/tables,,,server/internal/api/api.go:358
-route:zaentrum-portal:GET /api/portal/debug/kafka/events,route,zaentrum-portal,GET /api/portal/debug/kafka/events,,,server/internal/api/api.go:355
-route:zaentrum-portal:GET /api/portal/debug/kafka/topology,route,zaentrum-portal,GET /api/portal/debug/kafka/topology,,,server/internal/api/api.go:354
-route:zaentrum-portal:GET /api/portal/debug/logs,route,zaentrum-portal,GET /api/portal/debug/logs,,,server/internal/api/api.go:351
-route:zaentrum-portal:GET /api/portal/debug/pods,route,zaentrum-portal,GET /api/portal/debug/pods,,,server/internal/api/api.go:350
-route:zaentrum-portal:GET /api/portal/debug/support-bundle,route,zaentrum-portal,GET /api/portal/debug/support-bundle,,,server/internal/api/api.go:362
-route:zaentrum-portal:GET /api/portal/extensions,route,zaentrum-portal,GET /api/portal/extensions,,,server/internal/api/api.go:434
-route:zaentrum-portal:GET /api/portal/invites/{token},route,zaentrum-portal,GET /api/portal/invites/{token},,,server/internal/api/api.go:240
-route:zaentrum-portal:GET /api/portal/launchpad,route,zaentrum-portal,GET /api/portal/launchpad,,,server/internal/api/api.go:263
-route:zaentrum-portal:GET /api/portal/mail,route,zaentrum-portal,GET /api/portal/mail,,,server/internal/api/api.go:398
-route:zaentrum-portal:GET /api/portal/me,route,zaentrum-portal,GET /api/portal/me,,,server/internal/api/api.go:264
-route:zaentrum-portal:GET /api/portal/me/notices,route,zaentrum-portal,GET /api/portal/me/notices,,,server/internal/api/api.go:284
-route:zaentrum-portal:GET /api/portal/notices,route,zaentrum-portal,GET /api/portal/notices,,,server/internal/api/api.go:394
-route:zaentrum-portal:GET /api/portal/operator,route,zaentrum-portal,GET /api/portal/operator,,,server/internal/api/api.go:340
-route:zaentrum-portal:GET /api/portal/pass/keys,route,zaentrum-portal,GET /api/portal/pass/keys,,,server/internal/api/api.go:246
-route:zaentrum-portal:GET /api/portal/people,route,zaentrum-portal,GET /api/portal/people,,,server/internal/api/api.go:379
-route:zaentrum-portal:GET /api/portal/people/{id},route,zaentrum-portal,GET /api/portal/people/{id},,,server/internal/api/api.go:387
-route:zaentrum-portal:GET /api/portal/setup,route,zaentrum-portal,GET /api/portal/setup,,,server/internal/api/api.go:366
-route:zaentrum-portal:GET /api/portal/setup/complete,route,zaentrum-portal,GET /api/portal/setup/complete,,,server/internal/api/api.go:367
-route:zaentrum-portal:GET /api/portal/slots/{slot},route,zaentrum-portal,GET /api/portal/slots/{slot},,,server/internal/api/api.go:271
-route:zaentrum-portal:GET /api/portal/spaces,route,zaentrum-portal,GET /api/portal/spaces,,,server/internal/api/api.go:328
-route:zaentrum-portal:GET /api/portal/storage,route,zaentrum-portal,GET /api/portal/storage,,,server/internal/api/api.go:422
-route:zaentrum-portal:GET /api/portal/tiles,route,zaentrum-portal,GET /api/portal/tiles,,,server/internal/api/api.go:333
+route:zaentrum-portal:GET /api/portal/accounts/{sub},route,zaentrum-portal,GET /api/portal/accounts/{sub},,,server/internal/api/api.go:259
+route:zaentrum-portal:GET /api/portal/addon-charts,route,zaentrum-portal,GET /api/portal/addon-charts,,,server/internal/api/api.go:319
+route:zaentrum-portal:GET /api/portal/addon-charts/{name},route,zaentrum-portal,GET /api/portal/addon-charts/{name},,,server/internal/api/api.go:321
+route:zaentrum-portal:GET /api/portal/addons,route,zaentrum-portal,GET /api/portal/addons,,,server/internal/api/api.go:303
+route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions,route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions,,,server/internal/api/api.go:311
+route:zaentrum-portal:GET /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,GET /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:312
+route:zaentrum-portal:GET /api/portal/addons/{key},route,zaentrum-portal,GET /api/portal/addons/{key},,,server/internal/api/api.go:305
+route:zaentrum-portal:GET /api/portal/alerts,route,zaentrum-portal,GET /api/portal/alerts,,,server/internal/api/api.go:410
+route:zaentrum-portal:GET /api/portal/apps,route,zaentrum-portal,GET /api/portal/apps,,,server/internal/api/api.go:326
+route:zaentrum-portal:GET /api/portal/backups,route,zaentrum-portal,GET /api/portal/backups,,,server/internal/api/api.go:417
+route:zaentrum-portal:GET /api/portal/cli/discovery,route,zaentrum-portal,GET /api/portal/cli/discovery,,,server/internal/api/api.go:237
+route:zaentrum-portal:GET /api/portal/contributions,route,zaentrum-portal,GET /api/portal/contributions,,,server/internal/api/api.go:310
+route:zaentrum-portal:GET /api/portal/contributions/chino,route,zaentrum-portal,GET /api/portal/contributions/chino,,,server/internal/api/api.go:279
+route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/pictures/{seal},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/pictures/{seal},,,server/internal/api/api.go:255
+route:zaentrum-portal:GET /api/portal/contributions/chino/{addon}/{key},route,zaentrum-portal,GET /api/portal/contributions/chino/{addon}/{key},,,server/internal/api/api.go:280
+route:zaentrum-portal:GET /api/portal/debug/db/rows,route,zaentrum-portal,GET /api/portal/debug/db/rows,,,server/internal/api/api.go:362
+route:zaentrum-portal:GET /api/portal/debug/db/tables,route,zaentrum-portal,GET /api/portal/debug/db/tables,,,server/internal/api/api.go:361
+route:zaentrum-portal:GET /api/portal/debug/kafka/events,route,zaentrum-portal,GET /api/portal/debug/kafka/events,,,server/internal/api/api.go:358
+route:zaentrum-portal:GET /api/portal/debug/kafka/topology,route,zaentrum-portal,GET /api/portal/debug/kafka/topology,,,server/internal/api/api.go:357
+route:zaentrum-portal:GET /api/portal/debug/logs,route,zaentrum-portal,GET /api/portal/debug/logs,,,server/internal/api/api.go:354
+route:zaentrum-portal:GET /api/portal/debug/pods,route,zaentrum-portal,GET /api/portal/debug/pods,,,server/internal/api/api.go:353
+route:zaentrum-portal:GET /api/portal/debug/support-bundle,route,zaentrum-portal,GET /api/portal/debug/support-bundle,,,server/internal/api/api.go:365
+route:zaentrum-portal:GET /api/portal/extensions,route,zaentrum-portal,GET /api/portal/extensions,,,server/internal/api/api.go:437
+route:zaentrum-portal:GET /api/portal/invites/{token},route,zaentrum-portal,GET /api/portal/invites/{token},,,server/internal/api/api.go:243
+route:zaentrum-portal:GET /api/portal/launchpad,route,zaentrum-portal,GET /api/portal/launchpad,,,server/internal/api/api.go:266
+route:zaentrum-portal:GET /api/portal/mail,route,zaentrum-portal,GET /api/portal/mail,,,server/internal/api/api.go:401
+route:zaentrum-portal:GET /api/portal/me,route,zaentrum-portal,GET /api/portal/me,,,server/internal/api/api.go:267
+route:zaentrum-portal:GET /api/portal/me/notices,route,zaentrum-portal,GET /api/portal/me/notices,,,server/internal/api/api.go:287
+route:zaentrum-portal:GET /api/portal/notices,route,zaentrum-portal,GET /api/portal/notices,,,server/internal/api/api.go:397
+route:zaentrum-portal:GET /api/portal/operator,route,zaentrum-portal,GET /api/portal/operator,,,server/internal/api/api.go:343
+route:zaentrum-portal:GET /api/portal/pass/keys,route,zaentrum-portal,GET /api/portal/pass/keys,,,server/internal/api/api.go:249
+route:zaentrum-portal:GET /api/portal/people,route,zaentrum-portal,GET /api/portal/people,,,server/internal/api/api.go:382
+route:zaentrum-portal:GET /api/portal/people/{id},route,zaentrum-portal,GET /api/portal/people/{id},,,server/internal/api/api.go:390
+route:zaentrum-portal:GET /api/portal/setup,route,zaentrum-portal,GET /api/portal/setup,,,server/internal/api/api.go:369
+route:zaentrum-portal:GET /api/portal/setup/complete,route,zaentrum-portal,GET /api/portal/setup/complete,,,server/internal/api/api.go:370
+route:zaentrum-portal:GET /api/portal/slots/{slot},route,zaentrum-portal,GET /api/portal/slots/{slot},,,server/internal/api/api.go:274
+route:zaentrum-portal:GET /api/portal/spaces,route,zaentrum-portal,GET /api/portal/spaces,,,server/internal/api/api.go:331
+route:zaentrum-portal:GET /api/portal/storage,route,zaentrum-portal,GET /api/portal/storage,,,server/internal/api/api.go:425
+route:zaentrum-portal:GET /api/portal/tiles,route,zaentrum-portal,GET /api/portal/tiles,,,server/internal/api/api.go:336
 route:zaentrum-portal:GET /automation-notices,route,zaentrum-portal,GET /automation-notices,,,server/internal/api/automations.go:69
 route:zaentrum-portal:GET /automation-runs/{id:[a-z0-9-]+},route,zaentrum-portal,GET /automation-runs/{id:[a-z0-9-]+},,,server/internal/api/automations.go:67
 route:zaentrum-portal:GET /automation-steps,route,zaentrum-portal,GET /automation-steps,,,server/internal/api/automations.go:62
@@ -2980,49 +3036,49 @@ route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs,route,
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,,,server/internal/api/automations.go:52
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},,,server/internal/api/automations.go:53
 route:zaentrum-portal:GET /healthz,route,zaentrum-portal,GET /healthz,,,server/cmd/server/main.go:128
-route:zaentrum-portal:PATCH /api/portal/addon-charts/{name},route,zaentrum-portal,PATCH /api/portal/addon-charts/{name},,,server/internal/api/api.go:319
-route:zaentrum-portal:PATCH /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,PATCH /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:310
-route:zaentrum-portal:PATCH /api/portal/alerts/settings,route,zaentrum-portal,PATCH /api/portal/alerts/settings,,,server/internal/api/api.go:408
-route:zaentrum-portal:PATCH /api/portal/apps/{key},route,zaentrum-portal,PATCH /api/portal/apps/{key},,,server/internal/api/api.go:325
-route:zaentrum-portal:PATCH /api/portal/backups,route,zaentrum-portal,PATCH /api/portal/backups,,,server/internal/api/api.go:415
-route:zaentrum-portal:PATCH /api/portal/extensions/{key},route,zaentrum-portal,PATCH /api/portal/extensions/{key},,,server/internal/api/api.go:436
-route:zaentrum-portal:PATCH /api/portal/mail,route,zaentrum-portal,PATCH /api/portal/mail,,,server/internal/api/api.go:400
-route:zaentrum-portal:PATCH /api/portal/operator,route,zaentrum-portal,PATCH /api/portal/operator,,,server/internal/api/api.go:341
-route:zaentrum-portal:PATCH /api/portal/people/{id},route,zaentrum-portal,PATCH /api/portal/people/{id},,,server/internal/api/api.go:381
-route:zaentrum-portal:PATCH /api/portal/spaces/{key},route,zaentrum-portal,PATCH /api/portal/spaces/{key},,,server/internal/api/api.go:330
-route:zaentrum-portal:PATCH /api/portal/tiles/{key},route,zaentrum-portal,PATCH /api/portal/tiles/{key},,,server/internal/api/api.go:335
+route:zaentrum-portal:PATCH /api/portal/addon-charts/{name},route,zaentrum-portal,PATCH /api/portal/addon-charts/{name},,,server/internal/api/api.go:322
+route:zaentrum-portal:PATCH /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,PATCH /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:313
+route:zaentrum-portal:PATCH /api/portal/alerts/settings,route,zaentrum-portal,PATCH /api/portal/alerts/settings,,,server/internal/api/api.go:411
+route:zaentrum-portal:PATCH /api/portal/apps/{key},route,zaentrum-portal,PATCH /api/portal/apps/{key},,,server/internal/api/api.go:328
+route:zaentrum-portal:PATCH /api/portal/backups,route,zaentrum-portal,PATCH /api/portal/backups,,,server/internal/api/api.go:418
+route:zaentrum-portal:PATCH /api/portal/extensions/{key},route,zaentrum-portal,PATCH /api/portal/extensions/{key},,,server/internal/api/api.go:439
+route:zaentrum-portal:PATCH /api/portal/mail,route,zaentrum-portal,PATCH /api/portal/mail,,,server/internal/api/api.go:403
+route:zaentrum-portal:PATCH /api/portal/operator,route,zaentrum-portal,PATCH /api/portal/operator,,,server/internal/api/api.go:344
+route:zaentrum-portal:PATCH /api/portal/people/{id},route,zaentrum-portal,PATCH /api/portal/people/{id},,,server/internal/api/api.go:384
+route:zaentrum-portal:PATCH /api/portal/spaces/{key},route,zaentrum-portal,PATCH /api/portal/spaces/{key},,,server/internal/api/api.go:333
+route:zaentrum-portal:PATCH /api/portal/tiles/{key},route,zaentrum-portal,PATCH /api/portal/tiles/{key},,,server/internal/api/api.go:338
 route:zaentrum-portal:PATCH /automations/settings,route,zaentrum-portal,PATCH /automations/settings,,,server/internal/api/automations.go:44
 route:zaentrum-portal:PATCH /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/settings,route,zaentrum-portal,PATCH /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/settings,,,server/internal/api/automations.go:60
-route:zaentrum-portal:POST /api/portal/addon-charts,route,zaentrum-portal,POST /api/portal/addon-charts,,,server/internal/api/api.go:317
-route:zaentrum-portal:POST /api/portal/addon-charts/{name}/install,route,zaentrum-portal,POST /api/portal/addon-charts/{name}/install,,,server/internal/api/api.go:321
-route:zaentrum-portal:POST /api/portal/addons,route,zaentrum-portal,POST /api/portal/addons,,,server/internal/api/api.go:301
-route:zaentrum-portal:POST /api/portal/addons/{addon}/contributions/approve,route,zaentrum-portal,POST /api/portal/addons/{addon}/contributions/approve,,,server/internal/api/api.go:311
-route:zaentrum-portal:POST /api/portal/alerts/read-all,route,zaentrum-portal,POST /api/portal/alerts/read-all,,,server/internal/api/api.go:409
-route:zaentrum-portal:POST /api/portal/alerts/{id}/read,route,zaentrum-portal,POST /api/portal/alerts/{id}/read,,,server/internal/api/api.go:410
-route:zaentrum-portal:POST /api/portal/apps,route,zaentrum-portal,POST /api/portal/apps,,,server/internal/api/api.go:324
-route:zaentrum-portal:POST /api/portal/backups,route,zaentrum-portal,POST /api/portal/backups,,,server/internal/api/api.go:416
-route:zaentrum-portal:POST /api/portal/backups/look,route,zaentrum-portal,POST /api/portal/backups/look,,,server/internal/api/api.go:417
-route:zaentrum-portal:POST /api/portal/backups/{name}/restore,route,zaentrum-portal,POST /api/portal/backups/{name}/restore,,,server/internal/api/api.go:418
-route:zaentrum-portal:POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},route,zaentrum-portal,POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},,,server/internal/api/api.go:278
-route:zaentrum-portal:POST /api/portal/extensions,route,zaentrum-portal,POST /api/portal/extensions,,,server/internal/api/api.go:435
-route:zaentrum-portal:POST /api/portal/invites/{token},route,zaentrum-portal,POST /api/portal/invites/{token},,,server/internal/api/api.go:241
-route:zaentrum-portal:POST /api/portal/mail/test,route,zaentrum-portal,POST /api/portal/mail/test,,,server/internal/api/api.go:402
-route:zaentrum-portal:POST /api/portal/me/notices,route,zaentrum-portal,POST /api/portal/me/notices,,,server/internal/api/api.go:285
-route:zaentrum-portal:POST /api/portal/me/notices/read-all,route,zaentrum-portal,POST /api/portal/me/notices/read-all,,,server/internal/api/api.go:286
-route:zaentrum-portal:POST /api/portal/me/notices/{id}/read,route,zaentrum-portal,POST /api/portal/me/notices/{id}/read,,,server/internal/api/api.go:287
-route:zaentrum-portal:POST /api/portal/notices,route,zaentrum-portal,POST /api/portal/notices,,,server/internal/api/api.go:291
-route:zaentrum-portal:POST /api/portal/operator/apply-update,route,zaentrum-portal,POST /api/portal/operator/apply-update,,,server/internal/api/api.go:342
-route:zaentrum-portal:POST /api/portal/operator/instances/{name}/restart,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/restart,,,server/internal/api/api.go:347
-route:zaentrum-portal:POST /api/portal/operator/instances/{name}/scale,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/scale,,,server/internal/api/api.go:346
-route:zaentrum-portal:POST /api/portal/operator/verify,route,zaentrum-portal,POST /api/portal/operator/verify,,,server/internal/api/api.go:345
-route:zaentrum-portal:POST /api/portal/people,route,zaentrum-portal,POST /api/portal/people,,,server/internal/api/api.go:380
-route:zaentrum-portal:POST /api/portal/people/{id}/invite,route,zaentrum-portal,POST /api/portal/people/{id}/invite,,,server/internal/api/api.go:383
-route:zaentrum-portal:POST /api/portal/setup/complete,route,zaentrum-portal,POST /api/portal/setup/complete,,,server/internal/api/api.go:368
-route:zaentrum-portal:POST /api/portal/setup/library/scan,route,zaentrum-portal,POST /api/portal/setup/library/scan,,,server/internal/api/api.go:371
-route:zaentrum-portal:POST /api/portal/setup/metadata,route,zaentrum-portal,POST /api/portal/setup/metadata,,,server/internal/api/api.go:370
-route:zaentrum-portal:POST /api/portal/spaces,route,zaentrum-portal,POST /api/portal/spaces,,,server/internal/api/api.go:329
-route:zaentrum-portal:POST /api/portal/storage/measure,route,zaentrum-portal,POST /api/portal/storage/measure,,,server/internal/api/api.go:423
-route:zaentrum-portal:POST /api/portal/tiles,route,zaentrum-portal,POST /api/portal/tiles,,,server/internal/api/api.go:334
+route:zaentrum-portal:POST /api/portal/addon-charts,route,zaentrum-portal,POST /api/portal/addon-charts,,,server/internal/api/api.go:320
+route:zaentrum-portal:POST /api/portal/addon-charts/{name}/install,route,zaentrum-portal,POST /api/portal/addon-charts/{name}/install,,,server/internal/api/api.go:324
+route:zaentrum-portal:POST /api/portal/addons,route,zaentrum-portal,POST /api/portal/addons,,,server/internal/api/api.go:304
+route:zaentrum-portal:POST /api/portal/addons/{addon}/contributions/approve,route,zaentrum-portal,POST /api/portal/addons/{addon}/contributions/approve,,,server/internal/api/api.go:314
+route:zaentrum-portal:POST /api/portal/alerts/read-all,route,zaentrum-portal,POST /api/portal/alerts/read-all,,,server/internal/api/api.go:412
+route:zaentrum-portal:POST /api/portal/alerts/{id}/read,route,zaentrum-portal,POST /api/portal/alerts/{id}/read,,,server/internal/api/api.go:413
+route:zaentrum-portal:POST /api/portal/apps,route,zaentrum-portal,POST /api/portal/apps,,,server/internal/api/api.go:327
+route:zaentrum-portal:POST /api/portal/backups,route,zaentrum-portal,POST /api/portal/backups,,,server/internal/api/api.go:419
+route:zaentrum-portal:POST /api/portal/backups/look,route,zaentrum-portal,POST /api/portal/backups/look,,,server/internal/api/api.go:420
+route:zaentrum-portal:POST /api/portal/backups/{name}/restore,route,zaentrum-portal,POST /api/portal/backups/{name}/restore,,,server/internal/api/api.go:421
+route:zaentrum-portal:POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},route,zaentrum-portal,POST /api/portal/contributions/chino/{addon}/{key}/actions/{action},,,server/internal/api/api.go:281
+route:zaentrum-portal:POST /api/portal/extensions,route,zaentrum-portal,POST /api/portal/extensions,,,server/internal/api/api.go:438
+route:zaentrum-portal:POST /api/portal/invites/{token},route,zaentrum-portal,POST /api/portal/invites/{token},,,server/internal/api/api.go:244
+route:zaentrum-portal:POST /api/portal/mail/test,route,zaentrum-portal,POST /api/portal/mail/test,,,server/internal/api/api.go:405
+route:zaentrum-portal:POST /api/portal/me/notices,route,zaentrum-portal,POST /api/portal/me/notices,,,server/internal/api/api.go:288
+route:zaentrum-portal:POST /api/portal/me/notices/read-all,route,zaentrum-portal,POST /api/portal/me/notices/read-all,,,server/internal/api/api.go:289
+route:zaentrum-portal:POST /api/portal/me/notices/{id}/read,route,zaentrum-portal,POST /api/portal/me/notices/{id}/read,,,server/internal/api/api.go:290
+route:zaentrum-portal:POST /api/portal/notices,route,zaentrum-portal,POST /api/portal/notices,,,server/internal/api/api.go:294
+route:zaentrum-portal:POST /api/portal/operator/apply-update,route,zaentrum-portal,POST /api/portal/operator/apply-update,,,server/internal/api/api.go:345
+route:zaentrum-portal:POST /api/portal/operator/instances/{name}/restart,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/restart,,,server/internal/api/api.go:350
+route:zaentrum-portal:POST /api/portal/operator/instances/{name}/scale,route,zaentrum-portal,POST /api/portal/operator/instances/{name}/scale,,,server/internal/api/api.go:349
+route:zaentrum-portal:POST /api/portal/operator/verify,route,zaentrum-portal,POST /api/portal/operator/verify,,,server/internal/api/api.go:348
+route:zaentrum-portal:POST /api/portal/people,route,zaentrum-portal,POST /api/portal/people,,,server/internal/api/api.go:383
+route:zaentrum-portal:POST /api/portal/people/{id}/invite,route,zaentrum-portal,POST /api/portal/people/{id}/invite,,,server/internal/api/api.go:386
+route:zaentrum-portal:POST /api/portal/setup/complete,route,zaentrum-portal,POST /api/portal/setup/complete,,,server/internal/api/api.go:371
+route:zaentrum-portal:POST /api/portal/setup/library/scan,route,zaentrum-portal,POST /api/portal/setup/library/scan,,,server/internal/api/api.go:374
+route:zaentrum-portal:POST /api/portal/setup/metadata,route,zaentrum-portal,POST /api/portal/setup/metadata,,,server/internal/api/api.go:373
+route:zaentrum-portal:POST /api/portal/spaces,route,zaentrum-portal,POST /api/portal/spaces,,,server/internal/api/api.go:332
+route:zaentrum-portal:POST /api/portal/storage/measure,route,zaentrum-portal,POST /api/portal/storage/measure,,,server/internal/api/api.go:426
+route:zaentrum-portal:POST /api/portal/tiles,route,zaentrum-portal,POST /api/portal/tiles,,,server/internal/api/api.go:337
 route:zaentrum-portal:POST /automation-notices/read-all,route,zaentrum-portal,POST /automation-notices/read-all,,,server/internal/api/automations.go:70
 route:zaentrum-portal:POST /automation-notices/{id}/read,route,zaentrum-portal,POST /automation-notices/{id}/read,,,server/internal/api/automations.go:71
 route:zaentrum-portal:POST /automation-runs/{id:[a-z0-9-]+}/stop,route,zaentrum-portal,POST /automation-runs/{id:[a-z0-9-]+}/stop,,,server/internal/api/automations.go:68
@@ -3035,12 +3091,13 @@ route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish,ro
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/resume,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/resume,,,server/internal/api/automations.go:59
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start,,,server/internal/api/automations.go:64
 route:zaentrum-portal:POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw,route,zaentrum-portal,POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw,,,server/internal/api/automations.go:57
-route:zaentrum-portal:PUT /api/portal/mail,route,zaentrum-portal,PUT /api/portal/mail,,,server/internal/api/api.go:399
+route:zaentrum-portal:PUT /api/portal/mail,route,zaentrum-portal,PUT /api/portal/mail,,,server/internal/api/api.go:402
 route:zaentrum-portal:PUT /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route,zaentrum-portal,PUT /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,,,server/internal/api/automations.go:50
 screen:chino-androidtv:AccountPickerScreen,screen,chino-androidtv,AccountPickerScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/auth/AccountPickerScreen.kt:1
 screen:chino-androidtv:AddonPageScreen,screen,chino-androidtv,AddonPageScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonPageScreen.kt:1
 screen:chino-androidtv:BrowseScreen,screen,chino-androidtv,BrowseScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/browse/BrowseScreen.kt:1
 screen:chino-androidtv:ChinoTvNavHost,screen,chino-androidtv,ChinoTvNavHost,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/navigation/ChinoTvNavHost.kt:1
+screen:chino-androidtv:ControlsView,screen,chino-androidtv,ControlsView,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/ControlsView.kt:1
 screen:chino-androidtv:DeleteAccountScreen,screen,chino-androidtv,DeleteAccountScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/DeleteAccountScreen.kt:1
 screen:chino-androidtv:DetailScreen,screen,chino-androidtv,DetailScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1
 screen:chino-androidtv:DeviceCodeScreen,screen,chino-androidtv,DeviceCodeScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/auth/DeviceCodeScreen.kt:1
@@ -3052,6 +3109,7 @@ screen:chino-androidtv:PersonScreen,screen,chino-androidtv,PersonScreen,,,app/sr
 screen:chino-androidtv:PlayerScreen,screen,chino-androidtv,PlayerScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerScreen.kt:1
 screen:chino-androidtv:PrivacyScreen,screen,chino-androidtv,PrivacyScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/PrivacyScreen.kt:1
 screen:chino-androidtv:ProfileScreen,screen,chino-androidtv,ProfileScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/profile/ProfileScreen.kt:1
+screen:chino-androidtv:RemoteHost,screen,chino-androidtv,RemoteHost,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/RemoteHost.kt:1
 screen:chino-androidtv:SearchScreen,screen,chino-androidtv,SearchScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/search/SearchScreen.kt:1
 screen:chino-androidtv:ServerSetupScreen,screen,chino-androidtv,ServerSetupScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/onboarding/ServerSetupScreen.kt:1
 screen:chino-androidtv:SettingsScreen,screen,chino-androidtv,SettingsScreen,,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/SettingsScreen.kt:1
@@ -3164,7 +3222,7 @@ service:zaentrum-operator:katalog-manager-ui,service,zaentrum-operator,katalog-m
 service:zaentrum-operator:keycloak,service,zaentrum-operator,keycloak,keycloak,80→http,operator/platform/chart/templates/keycloak.yaml:273
 service:zaentrum-operator:live-worker,service,zaentrum-operator,live-worker,live-worker,80→http,operator/platform/chart/templates/live-worker.yaml:160
 service:zaentrum-operator:packager,service,zaentrum-operator,packager,packager,80→8080,operator/platform/chart/templates/pipeline.yaml:173
-service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:267
+service:zaentrum-operator:portal-api,service,zaentrum-operator,portal-api,portal-api,80→8080,operator/platform/chart/templates/portal-api.yaml:274
 service:zaentrum-operator:postgres,service,zaentrum-operator,postgres,postgres,5432→pg,operator/platform/chart/templates/data.yaml:80
 service:zaentrum-operator:transcoder,service,zaentrum-operator,transcoder,transcoder,80→8080,operator/platform/chart/templates/pipeline.yaml:331
 service:zaentrum-operator:valkey,service,zaentrum-operator,valkey,valkey,6379→valkey,operator/platform/chart/templates/data.yaml:107
@@ -3205,6 +3263,7 @@ setting:katalog-manager:library.superseded.delay,setting,katalog-manager,library
 setting:katalog-manager:library.superseded.grace,setting,katalog-manager,library.superseded.grace,24h,How long a superseded version stays before it is removed (24h).,internal/library/settings.go:46
 setting:katalog-manager:library.trash.grace,setting,katalog-manager,library.trash.grace,24h,How long a retired original stays in the trash (24h); 0 unlinks it at once.,internal/library/settings.go:49
 setting:katalog-manager:library.verify,setting,katalog-manager,library.verify,full,"How a version is verified before its original is retired: full (every file's hash, the default) or chain.",internal/library/settings.go:37
+setting:katalog-manager:library.verify.again,setting,katalog-manager,library.verify.again,,"After how many days each title's files are read again and compared with their record: whole days, 0 to 3650; 0, the default, is never.",internal/library/settings.go:101
 setting:katalog-manager:library.verify.maxAge,setting,katalog-manager,library.verify.maxAge,30d,How recent a full verification may be for the chain alone to do (30d).,internal/library/settings.go:40
 setting:katalog-manager:library.verify.new,setting,katalog-manager,library.verify.new,on,Whether the verifier verifies in full each complete version no one verified yet: on (the default) or off.,internal/library/settings.go:43
 setting:katalog-manager:omdb.api_key,setting,katalog-manager,omdb.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
@@ -3218,8 +3277,8 @@ setting:katalog-manager:picture.backfill.window,setting,katalog-manager,picture.
 setting:katalog-manager:ratings.countries,setting,katalog-manager,ratings.countries,,"Lists the countries whose certifications rate a title, in the order they are asked (Countries).",internal/ratings/ratings.go:23
 setting:katalog-manager:ratings.unrated_for_capped,setting,katalog-manager,ratings.unrated_for_capped,,"Says whether a viewer with a cap is served the titles nothing rates: show, or hide (the default, and anything else).",internal/ratings/ratings.go:28
 setting:katalog-manager:scan.nightly,setting,katalog-manager,scan.nightly,,,internal/library/scantimes.go:24
-setting:katalog-manager:scan.settle,setting,katalog-manager,scan.settle,,,internal/library/settings.go:149
-setting:katalog-manager:scan.sidecars,setting,katalog-manager,scan.sidecars,,"Whether a scan reads the files beside a title: on, the default, or off.",internal/library/settings.go:157
+setting:katalog-manager:scan.settle,setting,katalog-manager,scan.settle,,,internal/library/settings.go:154
+setting:katalog-manager:scan.sidecars,setting,katalog-manager,scan.sidecars,,"Whether a scan reads the files beside a title: on, the default, or off.",internal/library/settings.go:162
 setting:katalog-manager:storages.platform,setting,katalog-manager,storages.platform,,The setting that keeps PlatformID.,internal/store/storages.go:634
 setting:katalog-manager:subtitles.languages,setting,katalog-manager,subtitles.languages,,"The settings that name the instance's subtitle languages, the first one set deciding: its own (ADR-0014), else the languages its players show.",internal/rest/attached.go:368
 setting:katalog-manager:tmdb.api_key,setting,katalog-manager,tmdb.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
@@ -3239,8 +3298,8 @@ tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail
 tab:zaentrum-portal:PersonPage account,tab,zaentrum-portal,PersonPage account,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage rights,tab,zaentrum-portal,PersonPage rights,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage security,tab,zaentrum-portal,PersonPage security,,,src/people/PersonPage.tsx:59
-tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:202
-tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:203
+tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:208
+tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:209
 tab:zaentrum-portal:SettingsConsole addons,tab,zaentrum-portal,SettingsConsole addons,,,src/settings/SettingsConsole.tsx:79
 tab:zaentrum-portal:SettingsConsole apps,tab,zaentrum-portal,SettingsConsole apps,,,src/settings/SettingsConsole.tsx:80
 tab:zaentrum-portal:SettingsConsole extensions,tab,zaentrum-portal,SettingsConsole extensions,,,src/settings/SettingsConsole.tsx:83

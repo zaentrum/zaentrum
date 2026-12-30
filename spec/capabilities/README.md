@@ -151,25 +151,25 @@ capability, the face that has it and the face that lacks it.
 |---|---|---|---|---|---|---|
 | [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 14 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 13 |
-| [the catalog and the pipeline](./catalog.md) | 62 | 44 | 10 | 8 | 41 | 10 |
+| [the catalog and the pipeline](./catalog.md) | 62 | 44 | 10 | 8 | 41 | 9 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 343 | 276 | 35 | 32 | 283 | 45 |
+| all | 343 | 276 | 35 | 32 | 283 | 44 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 98 | 21 | 30 | 193 | 1 |
+| Web | 100 | 20 | 29 | 193 | 1 |
 | Phone | 88 | 44 | 30 | 180 | 1 |
-| Android TV | 93 | 24 | 30 | 195 | 1 |
+| Android TV | 95 | 24 | 28 | 195 | 1 |
 | Samsung TV | 61 | 26 | 59 | 196 | 1 |
 | Portal | 57 | 16 | 29 | 241 | 0 |
 | Catalog console | 20 | 14 | 26 | 283 | 0 |
-| CLI | 59 | 13 | 45 | 226 | 0 |
+| CLI | 59 | 14 | 44 | 226 | 0 |
 | Resource | 34 | 5 | 8 | 296 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 633 | 595 | 38 | 27 | 407 | 195 | 0 |
+| 633 | 595 | 38 | 27 | 398 | 204 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 45 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 44 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -203,14 +203,14 @@ Nothing serves 45 of the 343 capabilities yet: no app or face has them, and no s
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
 | HTTP routes | 433 | a capability |  |
-| GraphQL operations | 119 | a capability |  |
-| screens | 114 | a capability |  |
+| GraphQL operations | 120 | a capability |  |
+| screens | 116 | a capability |  |
 | tabs | 23 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
-| environment variables | 325 | a setting |  |
-| the catalog's settings | 54 | a setting |  |
-| constants in the code | 1978 | listed | 290 in a setting |
+| environment variables | 326 | a setting |  |
+| the catalog's settings | 55 | a setting |  |
+| constants in the code | 2032 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

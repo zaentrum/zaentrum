@@ -255,11 +255,11 @@ flowchart LR
 | 28 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 29 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 30 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
-| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 20 | 10 | 0 |
+| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 19 | 11 | 0 |
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 12 | 7 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 8 | 11 | 0 |
 | 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -271,12 +271,12 @@ flowchart LR
 | 44 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
 | 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 0 | 3 | 0 |
 | 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 0 | 1 | 0 |
-| 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 0 | 1 | 0 |
 | 48 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
-| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 4 | 1 | 0 |
-| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 10 | 0 | 0 |
+| 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 3 | 2 | 0 |
+| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 9 | 1 | 0 |
 | 53 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 54 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 55 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -284,7 +284,7 @@ flowchart LR
 | 57 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
 | 58 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 | 59 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
-| 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 1 | 4 | 0 |
+| 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 0 | 5 | 0 |
 | 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
 | 62 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 63 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
@@ -948,7 +948,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 | [K.C9](../catalog/console.md#changes) | match by hand, and describe by hand | Catalog console | approved |
 | [K.C10](../catalog/console.md#changes) | A title's pictures: the choices, one by hand, an upload | Server | approved |
 | [K.C11](../catalog/console.md#changes) | artwork | Catalog console | approved |
-| [K.C12](../catalog/console.md#changes) | A failed verification is kept | Server | approved |
+| [K.C12](../catalog/console.md#changes) | A failed verification is kept | Server | built |
 | [K.C13](../catalog/console.md#changes) | files: the originals, the versions and the hold | Catalog console | approved |
 | [K.C14](../catalog/console.md#changes) | export as one file | Catalog console | approved |
 | [K.C15](../catalog/console.md#changes) | A subtitle file from an admin | Server | approved |
@@ -1021,7 +1021,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 
 ## A person's own devices
 
-What plays on one of a person's devices shows on all, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. Built, in no release yet: the server's 14.C11 to C13, the apps' 14.C14, C16, C18 and C19. After: [People and what they may do](#people-and-what-they-may-do).
+What plays on one of a person's devices shows on all, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. Built, in no release yet: 14.C11-C16, C18-C20, C22, C24. After: [People and what they may do](#people-and-what-they-may-do).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1029,16 +1029,16 @@ What plays on one of a person's devices shows on all, and is controlled and move
 | [14.C12](../chino/casting.md#148-changes) | Asking another device | Server | built |
 | [14.C13](../chino/casting.md#148-changes) | Moving a stream | Server | built |
 | [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | built |
-| [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | approved |
+| [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | built |
 | [14.C16](../chino/casting.md#148-changes) | Android TV's player reports and obeys | Android TV | built |
 | [14.C17](../chino/casting.md#148-changes) | The Samsung TV's player reports and obeys | Samsung TV | approved |
 | [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | built |
 | [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | built |
-| [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | approved |
+| [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | built |
 | [14.C21](../chino/casting.md#148-changes) | The full controls on a phone | Phone app (Android and iOS) | approved |
-| [14.C22](../chino/casting.md#148-changes) | Android TV as the remote | Android TV | approved |
+| [14.C22](../chino/casting.md#148-changes) | Android TV as the remote | Android TV | built |
 | [14.C23](../chino/casting.md#148-changes) | The Samsung TV as the remote | Samsung TV | approved |
-| [14.C24](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the web | Web | approved |
+| [14.C24](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the web | Web | built |
 | [14.C25](../chino/casting.md#148-changes) | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | approved |
 | [14.C26](../chino/casting.md#148-changes) | Moving and starting elsewhere, on Android TV | Android TV | approved |
 | [14.C27](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the Samsung TV | Samsung TV | approved |
@@ -1156,11 +1156,11 @@ Where finished titles go, the moves and the button on a title, in the view stora
 
 ## The titles' files checked again
 
-Approved, the last of ADR-0029: each title's files are read again after a number of days and compared with their record. After: [Moves between storages in the console](#moves-between-storages-in-the-console).
+Built, in no release yet, the last of ADR-0029: each title's files are read again after a number of days and compared with their record. After: [Moves between storages in the console](#moves-between-storages-in-the-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [L.C33](../catalog/library.md#changes) | The titles' files checked again | Server | approved |
+| [L.C33](../catalog/library.md#changes) | The titles' files checked again | Server | built |
 
 ## Titles found by storage, age and size
 
@@ -1204,7 +1204,7 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [S.C1](../catalog/pipeline.md#changes) | The facts' schemas | Server | built |
-| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | approved |
+| [S.C2](../catalog/pipeline.md#changes) | A fact at the end of each step | Server, Docs | built |
 | [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | approved |
 | [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | approved |
 | [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Docs | approved |
@@ -1217,7 +1217,7 @@ The catalog says what speaks against a match, a viewer says wrong movie, an admi
 |---|---|---|---|
 | [6.C31](../chino/title-actions.md#69-changes) | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | approved |
 | [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | approved |
-| [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | approved |
+| [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | built |
 | [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | approved |
 | [K.C50](../catalog/console.md#changes) | The answers to a match | Server | approved |
 | [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | approved |
@@ -1324,7 +1324,7 @@ The list, an automation's page, the editor with its drawing, its list and its co
 | [R.C38](../portal/operations.md#changes) | The automations' pages | Portal | built |
 | [R.C39](../portal/operations.md#changes) | The sixth alert: an automation stopped | Server, Portal | built |
 | [R.C46](../portal/operations.md#changes) | The editor | Portal | built |
-| [R.C52](../portal/operations.md#changes) | A run drawn on the flow | Portal, Server | approved |
+| [R.C52](../portal/operations.md#changes) | A run drawn on the flow | Portal, Server | built |
 | [R.C53](../portal/operations.md#changes) | Versions compared, exported and brought back | Portal, Server | built |
 
 ## Automations: the whole engine

@@ -100,7 +100,7 @@ STATUS = ['built', 'partial', 'no', '—', '?']
 # the faces of one kind offer the same capabilities (ADR-0025): the viewer apps, and the admin's faces
 KINDS = [['web', 'phone', 'androidtv', 'samsung'], ['portal', 'catalog', 'cli']]
 # how the Where of a numbered change names each face of a kind
-WHERE_NAMES = {'web': {'Web'}, 'phone': {'Phone app', 'Phone app (Android)', 'Phone app (iOS)'},
+WHERE_NAMES = {'web': {'Web'}, 'phone': {'Phone app', 'Phone app (Android)', 'Phone app (iOS)', 'Phone app (Android and iOS)'},
                'androidtv': {'Android TV'}, 'samsung': {'Samsung TV'}, 'portal': {'Portal'},
                'catalog': {'Catalog console'}, 'cli': {'CLI'}}
 WHO = ['person', 'admin', 'operator', 'addon', 'system']

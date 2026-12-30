@@ -13,7 +13,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 |---|---|---|---|---|---|---|---|---|
 | `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 91 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 105 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
-| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 91 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
+| `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 92 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 79 | 21 | ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-tvos` | an app for Apple TV | app | missing | — | — | — | — | — |
 | `chino-webos` | an app for LG TVs | app | missing | — | — | — | — | — |
@@ -31,7 +31,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `zaentrum-portal` | the portal: its launchpad, its settings and the consoles of addons | web | runs | [zaentrum-portal](https://github.com/zaentrum/zaentrum-portal) | `zaentrum-portal` | 61 | 11 | ADR-0001, ADR-0010, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0031 |
-| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 75 | 54 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026, ADR-0027, ADR-0031 |
+| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 75 | 55 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026, ADR-0027, ADR-0031 |
 | `katalog-manager-ui` | the catalog console | web | runs | [katalog-manager-ui](https://github.com/zaentrum/katalog-manager-ui) | `katalog-manager-ui`, `katalog-manage-ui` | 26 | 4 | ADR-0023, ADR-0016, ADR-0021, ADR-0028, ADR-0029 |
 
 - `portal-api`: Built from the portal's repository, its server/, as an image of its own
@@ -54,7 +54,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `katalog-api` | the catalog's read side | service | runs | [katalog-api](https://github.com/zaentrum/katalog-api) | `katalog-api` | 35 | 8 | ADR-0003, ADR-0012, ADR-0021, ADR-0032 |
-| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 48 | 93 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025, ADR-0027, ADR-0028, ADR-0029, ADR-0032 |
+| `katalog-manager` | the catalog's only writer: scan, ingest, enrichment, the management API | service | runs | [katalog-manager](https://github.com/zaentrum/katalog-manager) | `katalog-manager-api` | 49 | 94 | ADR-0001, ADR-0003, ADR-0005, ADR-0012, ADR-0015, ADR-0023, ADR-0021, ADR-0025, ADR-0027, ADR-0028, ADR-0029, ADR-0032 |
 | `katalog-ingest` | the ingest scheduler | worker | runs | [katalog-ingest](https://github.com/zaentrum/katalog-ingest) | `katalog-ingest` | 2 | 3 | ADR-0027 |
 
 - `katalog-manager`: Runs as katalog-manager-api, the name of the service it replaced
