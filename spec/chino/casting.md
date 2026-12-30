@@ -53,7 +53,8 @@ that tells a person's devices of each other, the phone app has chino's own bar
 and list, which show this phone's cast in place of Google's bar (14.C19), the
 web has a bar and a list too (14.C18), and the web, the phone app and Android TV
 do what another device of the person's asks (14.C14 to 14.C16), the phone app
-also for what it casts. Section 14.7 describes them.
+also for what it casts, and the web has the full controls of another device
+(14.C20). Section 14.7 describes them.
 
 ### 14.2.1 The phone app
 
@@ -504,7 +505,7 @@ its subtitles as section 14.2 describes.
 ## 14.7 The person's own devices
 
 The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
-14.C18 and 14.C19, all in no release yet; 14.C17 and 14.C20 to 14.C29
+14.C18 to 14.C20, all in no release yet; 14.C17 and 14.C21 to 14.C29
 are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
@@ -1028,7 +1029,7 @@ chapter 11 as well.
 | 14.C17 | The Samsung TV's player reports and obeys | Samsung TV | as 14.C14 | as 14.C14 (figure 14.20), on the oldest TV the app supports as well | approved |
 | 14.C18 | The bar and the list on the web | Web | nothing shows what plays elsewhere | figures 14.11 and 14.14, sections 14.7.2 and 14.7.3: the bar with play and pause; the list, where a row that plays turns the bar to it | built |
 | 14.C19 | The bar and the list on a phone | Phone app (Android and iOS) | Google's bar while this phone casts; nothing else | figures 14.9, 14.10, 14.12 and 14.13, the same parts; for this phone's cast too, in place of Google's bar | built |
-| 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | approved |
+| 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | built |
 | 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | approved |
 | 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | approved |
 | 14.C23 | The Samsung TV as the remote | Samsung TV | none | as 14.C22 | approved |
