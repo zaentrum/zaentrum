@@ -905,8 +905,9 @@ and closes the session when it leaves.
 Changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md) are built in
 chino-api, and in the apps 14.C14 to 14.C16 (the web, the phone app and Android
 TV report and obey) and 14.C18 and 14.C19 (the web and the phone app show what
-plays elsewhere and pause it), 14.C20 (the web's full controls) and 14.C22
-(Android TV as the remote), all in no release yet. No app moves a stream (14.C13)
+plays elsewhere and pause it), 14.C20 (the web's full controls), 14.C22
+(Android TV as the remote) and 14.C24 (the web moves and starts a title
+elsewhere), all in no release yet. No app moves a stream (14.C13)
 yet, and the apps' other parts are not built. Section 14.7 says what the apps
 do with it. chino-api tells each device of a person what plays on the others,
 and carries what one asks of another

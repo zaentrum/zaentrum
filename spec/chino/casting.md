@@ -53,8 +53,9 @@ that tells a person's devices of each other, the phone app has chino's own bar
 and list, which show this phone's cast in place of Google's bar (14.C19), the
 web has a bar and a list too (14.C18), and the web, the phone app and Android TV
 do what another device of the person's asks (14.C14 to 14.C16), the phone app
-also for what it casts, and the web and Android TV have the full controls of
-another device (14.C20, 14.C22). Section 14.7 describes them.
+also for what it casts, the web and Android TV have the full controls of
+another device (14.C20, 14.C22), and the web moves a title between devices and
+starts one elsewhere (14.C24). Section 14.7 describes them.
 
 ### 14.2.1 The phone app
 
@@ -505,8 +506,8 @@ its subtitles as section 14.2 describes.
 ## 14.7 The person's own devices
 
 The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
-14.C18 to 14.C20 and 14.C22, all in no release yet; 14.C17, 14.C21 and
-14.C23 to 14.C29 are approved, not built. What plays on one of a person's devices
+14.C18 to 14.C20, 14.C22 and 14.C24, all in no release yet; 14.C17, 14.C21,
+14.C23 and 14.C25 to 14.C29 are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
 with the next episode, or takes it along. It works with every device on which
@@ -639,6 +640,10 @@ What choosing a row does:
 | A device that plays another title | the bar and the full controls turn to it; nothing is interrupted |
 | This device | the title of the bar moves here |
 
+In a player, the row of a device that plays something else is no button and
+shows what plays there. A row does what it meant as it was pressed, and nothing
+where that changed.
+
 While another device is chosen, or the bar is about it because the person chose
 or moved a title there, **play** and **resume** on a title's page start on that
 device, with the audio and the subtitles this device would have taken. If it
@@ -652,8 +657,8 @@ with the device.
 - **A title that is on the chosen device already.** **play** and **resume** ask
   `play` there; **start over** asks for a `start` at 0.
 - **One `start` at a time.** It goes in the device's one queue (section 14.7.4)
-  and is waited for 20 seconds. Until it is answered, a second press on any row
-  does nothing.
+  and is waited for 20 seconds, by a browser 21. Until it is answered, a second
+  press on any row does nothing.
 
 ### 14.7.4 The full controls
 
@@ -832,10 +837,17 @@ and the remote says “Firefox on Linux needs a click first.”
 - **A `start` that can't be done** leaves the device as it was, with no dialog
   standing on it: whoever asked is told. While one is being done, every other
   ask but `stop` is `not_now`; `stop`, or a press of the person in front of the
-  device, ends it.
+  device, ends it. Once the take is sent (section 14.7.7), a press or a key no
+  longer ends it; `stop` does. While a move to this device loads, nothing plays
+  the title here.
+- **`handover`** is answered also by a device with a dialog over its player.
+  Before its saved place is read it is `not_now`; before the source has loaded
+  it answers the saved place. A `stop` sent to the old device during a move
+  doesn't cancel the move.
 - **`needs_click`** is answered before anything is opened, closed or paused, and
   only by a browser in which a click on the page then helps. Where it wouldn't,
-  the browser leaves `start` out of `can`.
+  the browser leaves `start` out of `can`: on WebKit `start` is offered only
+  where silence plays by itself as the page loads.
 - **A `start` in several tabs of one browser** goes to the tab whose player
   opened the browser's play session last, while it has a title; without one to
   the tab that was in front last; without one to the tab that holds the
@@ -874,6 +886,10 @@ Until step 3 the old device plays on. If the new one can't play the title, or
 isn't ready within 20 seconds, nothing has changed on the old one, and the
 remote says why: “Bedroom TV can't play this title.” or “Bedroom TV doesn't
 answer.” While it lasts, the bar says “loading on Bedroom TV”.
+
+A take with no answer is sent once more, and so is the one of a session opened
+anew. After the server failed it twice, the old player may be closed already;
+the title stands at its saved place.
 
 A move is one stream for the limit of streams, one viewing in the watch history
 and one place to resume from. A device that has the title downloaded plays its
@@ -1035,7 +1051,7 @@ chapter 11 as well.
 | 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | approved |
 | 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | built |
 | 14.C23 | The Samsung TV as the remote | Samsung TV | none | as 14.C22 | approved |
-| 14.C24 | Moving and starting elsewhere, on the web | Web | none | sections 14.7.3 and 14.7.7: a row moves the title or is chosen, play on a title's page starts on the chosen device; the web takes a title over and hands it over; **devices** in the player | approved |
+| 14.C24 | Moving and starting elsewhere, on the web | Web | none | sections 14.7.3 and 14.7.7: a row moves the title or is chosen, play on a title's page starts on the chosen device; the web takes a title over and hands it over; **devices** in the player | built |
 | 14.C25 | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | a cast alone | as 14.C24 | approved |
 | 14.C26 | Moving and starting elsewhere, on Android TV | Android TV | none | as 14.C24 | approved |
 | 14.C27 | Moving and starting elsewhere, on the Samsung TV | Samsung TV | none | as 14.C24 | approved |
@@ -1111,7 +1127,7 @@ The states of the person's own devices (section 14.7), the same in every app:
 | The bar and the full controls, for a device of the person's | playing on Living Room TV · paused on Living Room TV · loading on Living Room TV · ready on Living Room TV · no connection to Living Room TV |
 | The bar with the title watched last | 24 min left |
 | The list | devices · this phone · this tablet · this browser · this TV · playing · paused · loading · no connection |
-| The full controls' buttons, for a screen reader | close · devices · previous episode · back 10 seconds · play · pause · forward 10 seconds · next episode · skip intro · skip recap · audio and subtitles · volume · stop |
+| The full controls' buttons, for a screen reader | close · devices · previous episode · back 10 seconds · play · pause · forward 10 seconds · next episode · skip intro · skip recap · seek · audio and subtitles · volume · mute · unmute · stop · on the web, the seek bar is “position” and the mute button “volume, 40%” |
 | When a device doesn't do it | Living Room TV doesn't answer. · Living Room TV can't play this title. · Firefox on Linux needs a click first. · This account already plays on as many devices as it may. |
 | On the device that is controlled | from Alex's phone · from another device |
 | Settings | devices · Show on my other devices |
