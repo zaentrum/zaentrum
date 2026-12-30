@@ -46,13 +46,37 @@ item as it was, read before its rows go. `packaged` is sent for the episode
 that holds a file; an episode another's file covers plays with it — the
 [holdings](./holdings.md) say which.
 
-🔶 No schema of the item events is published yet.
-[ADR-0005](../adr/0005-kafka-event-bus-and-schema-contracts.md) decides that
-events are Avro contracts in [zaentrum/schemas](https://github.com/zaentrum/schemas);
-the item events are JSON today, and the Avro records under `stube/library/`
-there describe an earlier design that no service emits. Until a schema is
-published, the envelope above is the contract, and it changes only by
-additions.
+The JSON Schemas of the item events and of the [facts](#facts) are in
+[`facts/v1`](https://github.com/zaentrum/schemas/tree/main/facts/v1) of
+zaentrum/schemas, with examples. They change only by additions. The Avro
+records under `stube/library/` there describe an earlier design that no service
+emits ([ADR-0005](../adr/0005-kafka-event-bus-and-schema-contracts.md)).
+
+## Facts
+
+What happened, said by katalog-manager under the same tenant prefix, in no
+release yet. A fact starts nothing in the pipeline.
+
+| Topic (after the prefix) | Keyed by | Says |
+|---|---|---|
+| `catalog.step.ended` | the title or the extra | how a step ended: `done`, `skipped`, or `failed` with no attempt left |
+| `catalog.original.settled` | the title or the extra | an original was deleted (`retired`), held (`held`), let go (`released`), or is kept by the deletion gate (`kept`, with its codes) |
+| `catalog.version.verified` | the title | a full check found a version `whole` or `broken` |
+| `catalog.scan.finished` | the scan | a scan ended, `done` or `failed`, with the files `added` and `known` |
+
+- A fact is sent **at least once**: drop repeats by `eventId`.
+- Read a reason you don't know as `other`. An outcome you don't know is neither
+  done nor failed.
+- While the bus or a topic is away its facts wait, 7 days at most. Without a bus
+  none is written.
+- A fact holds no path, no error text and no person.
+
+katalog-manager declares the four in [`facts[]`](./cli.md#what-a-command-declares)
+of its descriptor (`step ended`, `original deleted or kept`, `version checked`,
+`scan ended`). Each one's schema, in one piece and with examples, is at
+`/.well-known/zaentrum-facts/<name>.json` of the service, without a sign-in.
+When each is told, and what it holds:
+[the specification](../../spec/catalog/pipeline.md#facts).
 
 ### A title's extras
 
@@ -158,3 +182,7 @@ the instance's prefix, and must let the groups `<groupPrefix>transcoder-extras`,
 `<groupPrefix>packager-extras` and `chino-events-extras-<pod>` read them. Until
 then extras wait, `pending`, and are sent again a backoff later; chino-api asks
 every minute whether its topic exists; the item pipeline is unaffected.
+
+Such a broker needs the four [fact topics](#facts) too, under the same prefix,
+and must let katalog-manager write them. A topic that is missing holds up its
+own facts alone.

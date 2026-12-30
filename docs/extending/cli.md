@@ -305,6 +305,7 @@ what changes for an addon a release ahead.
 | `commands[].timeout` | How long one call may take: a number of seconds, or a text such as `"90s"`; 10 minutes at most, 60 seconds where it says none. For an answer that is a file, how long it may go without a byte |
 | `commands[].automation`, `.key`, `.letsGo`, `.data`, `.secrets` | What an automation may call, and how — [commands an automation may call](./automations.md) (🔶 not released yet) |
 | `checks[]` | `name` and `path`, as in version 1; and `role`, who may run one — [below](#declared-checks) |
+| `facts[]` | What the service says on the bus, for flows (in no release yet): `name`, the topic after the prefix; `label`, and `labels` in other languages; `data`, as a command's; `schema`, a path at the service that answers the fact's JSON Schema. A portal-api or a `zae` that does not know the word takes no notice of it |
 | `extends` | What an addon adds to the apps people watch in — [extending the apps](./apps.md). portal-api reads it at install; the discovery document holds none of it, and `zae` is never given it |
 
 A **read** — in `plan`, `wait` and a check — is a call that changes nothing: a

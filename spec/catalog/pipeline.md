@@ -97,7 +97,7 @@ flowchart TD
 - **The bus says nothing of an end that is not a success.** A step that failed
   for good or was skipped, an original retired or kept, a version verified and
   a scan that ended are in the catalog or in a title's folder, and on no
-  topic.
+  topic. Since then the [facts](#facts) say them, in no release yet.
 - **A title given another file is encoded again and not analysed again.** Its
   passes and their marks stay the old file's. Once it is packaged, its chapters
   are taken from the new original's record.
@@ -254,17 +254,21 @@ length, surround sound and every other option stay where they are set today.
 
 ## Facts
 
-A fact says what happened. It starts nothing in the platform.
+A fact says what happened. It starts nothing in the pipeline. The facts of the
+steps, of originals, of version checks and of scans are built, in no release
+yet.
 
 ### The end of a step
 
 katalog-manager publishes `<prefix>catalog.step.ended` when a step of a title
-or an extra ends: done, skipped, or failed with no attempt left. A failed run
-that is retried is no end and no fact.
+or an extra ends: done, skipped, or failed with no attempt left. It is keyed by
+the title, or by the extra. A failed run that is retried is no end and no fact.
 
 - **One fact for each end.** The fact is written with the step's row, in one
-  transaction, and sent until the bus has it. A fact sent twice carries the
-  same `eventId`. A step run again later ends again, with a fact of its own.
+  transaction, and sent until the bus has it, so at least once. A fact sent
+  twice carries the same `eventId`, by which a reader drops it. A step run
+  again later ends again, with a fact of its own. A fact that has waited 7 days
+  for the bus is dropped.
 - **The workers publish no fact.** They report to katalog-manager as today, and
   add the reason as a code. Where a worker gives none, katalog-manager takes it
   from the status and the error, or takes `other`. The workers' reports name the
@@ -279,8 +283,22 @@ that is retried is no end and no fact.
   in.
 - **A step that does not apply has no end and no fact**: the steps of an
   episode another episode's file covers, and a pass whose answer the lookup
-  gave. A copied video is `done`. A run of the analysis that breaks as a whole
-  is one fact, of the step `scan`, and none of the passes it left.
+  gave. A copied video is `done`, with the reason `copied`. A run of the
+  analysis that breaks as a whole is one fact, of the step `scan`, and none of
+  the passes it left; the `reasonCode` of
+  `POST /api/analyze/items/{id}/fail` is that step's.
+- **A lookup of intro times without an answer** fails the step `tidb`, with
+  `lookup-failed`. It is run twice more and then stays failed; the title is
+  packaged all the same. Before, the step was skipped for good. An
+  installation whose analyzer has no way out sees a failed `tidb` step on every
+  title until `TIDB_ENABLED` is `false`.
+- **While an update runs**, the older server on the updated database may write
+  facts of ends that are none: the scan step a retry claims, a step put back, an
+  original the gate keeps, a covered episode's transcode, the passes of a broken
+  analysis. A newer server sends them.
+- **After a restore** the facts that waited in the backup are sent again. Data
+  alone, loaded into a database that is already migrated, needs
+  `--disable-triggers`, else each ended step is told once more.
 - **It holds no path, no error text and no person.** Who needs the error reads
   the step from the catalog. The same holds for every fact and question on the
   bus.
@@ -295,9 +313,9 @@ The envelope is the item events' envelope. New fields are marked:
 | `outcome` | `done`, `skipped`, `failed` | yes |
 | `reason` | a code of the table [Reasons](#reasons), always there | yes |
 | `attempt` | how many runs the step had. 0 where it ended without one, as the package step does that waited for a disc image | yes |
-| `runId` | the automation's run that asked for the step; absent otherwise | yes |
-| `profile` | the profile's version, of a transcode and a package | yes |
-| `versionId` | the version a package made | yes |
+| `runId` | the automation's run that asked for the step; absent otherwise. The sweep's own retry keeps it | yes |
+| `profile` | the profile's version, of a transcode and a package; no fact has it before S.C6 | yes |
+| `versionId` | the version a package made; absent where an earlier run completed it | yes |
 | `extraId`, `parentId` | of an extra, in place of `itemId` | |
 
 **A reader refuses no message** for a value or a field it doesn't know, as both
@@ -357,6 +375,34 @@ nothing sends them yet:
 An extra's original is told with `extraId` and `parentId` and never as its
 title's. A hold is one on a title or on a series, and may have no source: then
 `sourceId` is absent.
+
+Of the first three topics, as built:
+
+- **`kept`** is told once for each change of its codes, and again after the
+  gate let the original go, after its file is another, and after an admin
+  accepts it. A code's language is 2 or 3 letters, with a script and a region
+  where it has them. A gate that can't read a record at all is a failed
+  `retire` step, and no `kept`.
+- **`released`** takes back a `held` and nothing else. Where an automation lets
+  go of a series of which somebody else holds an episode still, each released
+  episode has its fact, and the series none.
+- **`broken`** is told once for each full check, also for a file too many. A
+  check that could not be made tells nothing, nor does one while the library's
+  volume was away. A move that goes on after a break tells no `whole`.
+- **`known`** counts the files whose title the catalog had, at a scan's end
+  alone. A failed scan says what was written by then.
+- **A deletion's `retired`, a `whole` and a scan's end** are left out where
+  they can't be written; each waits 2 seconds at most, and the log says so.
+- **A dry run, a takeover and a revert** tell nothing. What was held or kept
+  before the update is not told until something changes.
+- **Every fact's `occurredAt`** has six digits of the second.
+- **The topics** have to exist where the broker makes none by itself. A fact
+  waits 7 days for them.
+
+katalog-manager declares these three and `catalog.step.ended` in `facts[]` of
+its [descriptor](../../docs/extending/cli.md#what-a-command-declares), for
+flows, and serves the schema of each
+([the events](../../docs/extending/events.md#facts)).
 
 The six item topics stay, with the fields they have. They are the title's
 milestones, `item.packaged` for “it plays from its package” among them. A title
@@ -826,8 +872,8 @@ other choice last. A change that brings a topic names it in
 | No. | Change | Where | Today | Target | Status |
 |---|---|---|---|---|---|
 | S.C1 | The facts' schemas | Server | the item events have no published schema; the Avro records of the library in zaentrum/schemas describe events no service sends | Recommended: section Facts: zaentrum/schemas holds a JSON Schema for the envelope, the six item events as they are sent today, and each fact of the tables The end of a step and The other facts, with an example each and a check that a change only adds. Nothing in them asks for anything to be started. The other choice is Avro, as ADR-0005 has it: the facts are then binary, and an addon that reads the item events today needs a second reader. With JSON, ADR-0005 gets a note | built |
-| S.C2 | A fact at the end of each step | Server, Docs | a step that succeeds is on the bus by its item topic; one that is skipped or failed for good is on none; the workers report an error's text and no code, and the transcoder reports nothing for what is no video | section Facts, The end of a step: katalog-manager publishes `catalog.step.ended` for each end of a step of a title or an extra, also for the results the workers report, written with the step's row and sent until the bus has it, with the outcomes and the reasons of the section Words. The analyzer, the transcoder and the packager report the reason's code in a new field, and the transcoder reports what is no video. katalog-manager first | approved |
-| S.C3 | Facts of originals, versions, scans and campaigns | Server, Docs | an original retired is an event file in the title's folder; one that is held or kept, a version verified and a scan that ended are in the catalog alone | section Facts, The other facts: katalog-manager publishes `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`, as S.C2 does, and `catalog.campaign.changed` once it has campaigns that have a state. The event files stay as they are | approved |
+| S.C2 | A fact at the end of each step | Server, Docs | a step that succeeds is on the bus by its item topic; one that is skipped or failed for good is on none; the workers report an error's text and no code, and the transcoder reports nothing for what is no video | section Facts, The end of a step: katalog-manager publishes `catalog.step.ended` for each end of a step of a title or an extra, also for the results the workers report, written with the step's row and sent until the bus has it, with the outcomes and the reasons of the section Words. The analyzer, the transcoder and the packager report the reason's code in a new field, and the transcoder reports what is no video. katalog-manager first | built |
+| S.C3 | Facts of originals, versions, scans and campaigns | Server, Docs | built in part: `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`; not built: `catalog.campaign.changed`, as no campaign has a state yet; an original retired is an event file in the title's folder; one that is held or kept, a version verified and a scan that ended are in the catalog alone | section Facts, The other facts: katalog-manager publishes `catalog.original.settled`, `catalog.version.verified` and `catalog.scan.finished`, as S.C2 does, and `catalog.campaign.changed` once it has campaigns that have a state. The event files stay as they are | approved |
 | S.C4 | Triggers on topics of their own | Server, Operator, Docs | the chart names the item topics to the workers: the analyzer reads `item.enriched`, the transcoder `item.analyzed`, the packager `item.transcoded`; the workers send the next step's event themselves; a retry sends the item topic again; a hand-over that katalog-manager could not send is lost | section Triggers, after S.C2, in two steps. First the chart gives each worker its trigger topic beside the item topic, and the workers read both. A release later katalog-manager sends the four triggers, publishes `item.analyzed` and `item.transcoded`, and marks the item events as `milestone`; the item topics carry facts alone. A step that is due and was not sent is sent by the sweep. The extras' topics stay | approved |
 | S.C5 | The new topics on the broker and in the docs | Docs | `docs/extending/events.md` lists the item topics as the contract and says a stage hands over by them | after S.C2 to S.C4: `docs/extending/events.md` describes the facts as the contract, says that the triggers are internal and that no stage hands over by an item topic, and has every topic a broker needs in one list. It says only what is built by then | approved |
 | S.C6 | One pipeline profile, for the transcode first | Server, Operator | the transcoder's options are environment variables; a change needs a restart; nothing keeps what was set before; its report names the encoder in use alone, without the decoder and the settings for H.264 | Recommended: section The pipeline profile: the transcoder reports every option `transcode.*` it runs with, reads them from the profile at the start of each run, and reports its rules with the profile's version; the chart tells katalog-manager which options the resource sets; katalog-manager keeps the profile with its versions, offers `pipelineProfile`, `pipelineProfiles` and `setPipelineProfile`, and refuses an automation the last. The transcoder first. The first version is what the workers run with, and an option the resource sets cannot be changed in the profile. The other choice is that the profile replaces the resource's fields, which then go | proposed |
