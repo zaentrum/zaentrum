@@ -503,9 +503,9 @@ its subtitles as section 14.2 describes.
 
 ## 14.7 The person's own devices
 
-The server's part, 14.C11 and 14.C12, is built, and so are 14.C14, 14.C16,
-14.C18 and 14.C19, all in no release yet; 14.C13, 14.C15, 14.C17 and 14.C20 to
-14.C29 are approved, not built. What plays on one of a person's devices
+The server's part, 14.C11 to 14.C13, is built, and so are 14.C14, 14.C16,
+14.C18 and 14.C19, all in no release yet; 14.C15, 14.C17 and 14.C20 to 14.C29
+are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
 with the next episode, or takes it along. It works with every device on which
@@ -900,7 +900,7 @@ chapter 11 as well.
 | 14.C10 | Where the receiver page is served | Receiver page, Server | there is no receiver page: the phone casts to Google's default receiver | Recommended: one static page, published with the project under the product's one Cast application, which takes the server's address from the request as the TV app does (section 14.6.3); every server answers the cast routes across origins for it, by 14.C9's rule; a cast to a device without the TV app runs code served from the project's page; a server the cast device can't reach, or the page can't reach from a page served over TLS, can't be played on such a device; whoever publishes the apps under a name of their own registers their own Cast application and page. The other choice: no receiver page; a cast starts only the TV app, and every other Google Cast device keeps Google's default receiver, with 14.C4 left to the TV app | proposed |
 | 14.C11 | A person's devices, and what each plays | Server | the server knows the play sessions; no app hears of another device's, and a beat comes every 30 seconds with the title, the state and the position alone | chino-api: `POST /api/v1/me/devices/connect` with its events, the devices that are there, a session's beat with the new fields and at every change, told to the person's other devices within a second, over several instances without Kafka; `features.devices` ([People](../portal/people.md), section A person's own devices) | built |
 | 14.C12 | Asking another device | Server | nothing carries a wish from one device to another; a person can only end a session | chino-api: `POST /api/v1/me/devices/{ref}/ask` and the answer's route, the closed list of asks, the same account alone, dropped after 3 seconds, kept nowhere (the same section) | built |
-| 14.C13 | Moving a stream | Server | a second device opens a stream of its own, which counts beside the first | chino-api: `from` when a session opens, and `POST /api/v1/play/sessions/{id}/take` (the same section, Moving): one stream for the limit, the old place saved before the new device goes on | approved |
+| 14.C13 | Moving a stream | Server | a second device opens a stream of its own, which counts beside the first | chino-api: `from` when a session opens, and `POST /api/v1/play/sessions/{id}/take` (the same section, Moving): one stream for the limit, the old place saved before the new device goes on | built |
 | 14.C14 | The web's player reports and obeys | Web | with change P.C9 the player opens a session and sends a beat every 30 seconds | it holds the connection, sends a beat at every change, does what it is asked and answers, shows its controls with “from Alex's phone” (section 14.7.6); the switch Show on my other devices. The connection carries the catalog's events too and takes the place of the one the web has for them | built |
 | 14.C15 | The phone's player reports and obeys | Phone app (Android and iOS) | as 14.C14 | as 14.C14, on both systems; a cast's session reports and passes on what is asked (section 14.7.9) | approved |
 | 14.C16 | Android TV's player reports and obeys | Android TV | as 14.C14 | as 14.C14 (figure 14.20) | built |

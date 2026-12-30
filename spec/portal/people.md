@@ -902,11 +902,11 @@ and closes the session when it leaves.
 
 ### A person's own devices
 
-Changes 14.C11 and 14.C12 of [chapter 14](../chino/casting.md) are built in
+Changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md) are built in
 chino-api, and in the apps 14.C14 and 14.C16 (the web and Android TV report and
 obey) and 14.C18 and 14.C19 (the web and the phone app show what plays
-elsewhere and pause it), all in no release yet. 14.C13, moving a stream, is not
-built, and neither are the apps' other parts. Section 14.7 says what the apps
+elsewhere and pause it), all in no release yet. No app moves a stream (14.C13)
+yet, and the apps' other parts are not built. Section 14.7 says what the apps
 do with it. chino-api tells each device of a person what plays on the others,
 and carries what one asks of another
 ([ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md)).
@@ -1037,7 +1037,7 @@ sends them with it.
 | `volume` | `level` from 0 to 100, or `muted` |
 | `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `session`, a session to take over (Moving, below) |
 
-`session` is not taken before 14.C13: it answers `ask_unknown`.
+A server without 14.C13 doesn't take `session`: it answers `ask_unknown`.
 
 **A track's name** is the same in a beat and in an ask, whichever app says it:
 
@@ -1114,37 +1114,70 @@ has the answer to the one before. A device does only what is on the list, with
 titles the account may see: an ask is no way around a right, a cap or the limit
 of streams.
 
-**Moving** (14.C13, not built). An app offers and does it where `/api/config`
-says `features.device_moves`. The remote asks the new device for a `start` with
-`session`, the session to take over.
+**Moving** (14.C13, built in chino-api, in no release yet; no app uses it yet).
+An app offers and does it where `/api/config` says `features.device_moves`,
+which is true where `features.devices` is. The remote asks the new device for a
+`start` with `session`, the session to take over.
 
 1. **The new device opens its session** with `"from": "…"`, the id of the old
    one. Where that is a player of the same account, alive, on another device and
    with the same title, the answer names it in `from` too: the new session waits
    for it, for 20 seconds, and the two count as one for the limit of streams.
    Otherwise `from` is null in the answer, and the session is one like any
-   other: there is nothing to take over.
+   other: there is nothing to take over. A session that waits, and one of zap,
+   named in `from` count as none; `from` on an opening of zap or of a download
+   is 400. An opening without `from` has none in its answer.
 2. **It loads the title**, paused at the place, and calls
    `POST /api/v1/play/sessions/{id}/take` for the old session, with
-   `{"session": "…"}`, its own.
+   `{"session": "…"}`, its own, as soon as it can play: a beat doesn't keep a
+   session that waits past its 20 seconds. `take` does, or the end of the old
+   session before then. **It saves no place before `take` is answered**: where
+   the old device doesn't hand over, a place saved since the take began is read
+   as the old one's.
 3. **The old device hands over.** chino-api asks it for `handover`, with the
    title. It pauses, saves its place, answers with the state it had and where
    exactly it was, and closes its player without a word; its session it leaves to
-   chino-api. A device that is connected and can't, or says nothing for 2
-   seconds, is taken at its last position, counted on. One that isn't connected
-   is taken at the last position it said or saved, not counted on.
+   chino-api. It is waited for 2 seconds from the arrival of the take, though
+   the ask's `until` is later; a later answer changes nothing. A device that is
+   connected and can't, or says nothing, is taken at the place it saved since
+   the take began, else at its last beat's position, counted on, at most to the
+   title's length. One that isn't connected is taken at the last position it
+   said or saved, not counted on.
 4. **chino-api ends the old session** and answers
    `{"positionSec": 1043, "state": "playing"}`. The new device goes on from
    there, or stays paused where the state is `paused`, and answers the `start`.
+   `positionSec` may be a place that was saved, not what a player said last,
+   and `null` where nothing says one: the title's own place then holds, as at
+   any opening. A position handed over is not held to the title's length, so
+   the new device seeks to its own title's end at most.
 
 | Answer to `take` | When |
 |---|---|
-| 200 | taken over, also where the same session asks again; `positionSec` is null where the old device never said one |
+| 200 | taken over, also where the same session asks again; `positionSec` is null where nothing says one |
 | 400 | the body names no session |
 | 404 `devices_off`, 503 `devices_not_now` | as for an ask |
 | 409 `not_waiting` | the session in the body doesn't wait for this one |
-| 409 `other_title` | the old device has gone on to another title: it plays on, and the new session has ended |
+| 409 `other_title` | the old device plays another title, its session lives and it did not hand over: it plays on, and the new session has ended |
 | 410 `session_ended` | the session in the body has ended |
+
+- **Another title meanwhile.** An old device that goes on to another title while
+  it is asked, and hands over, is taken over all the same, with the position and
+  state it said. One that went on and ended without handing over: 200, with the
+  place saved for the title since that session began; it is not marked moved, so
+  its late place of the other title is written.
+- **Once at a time.** A second `take` isn't sent before the first is answered:
+  where the old device has gone on to another title meanwhile, the second one
+  ends the new session. After no answer the same body again gives the same
+  answer.
+- **Once more.** After a 5xx, or a 410 with `by` `timeout`, the app opens once
+  more with the same `from` and takes again, once: the old session, whose player
+  may have closed already, holds its place for up to 90 seconds otherwise. A
+  second failure is `not_now` for the device that asked.
+- **Not now.** A plain 404 to `take`, without `devices_off`, comes from an
+  instance that is being updated; so does a 409 `too_many_streams` to an opening
+  with `from`, which also comes where there was nothing to take over and the
+  account is at its limit. The new device answers `not_now`, and the old one
+  plays on.
 
 - **Not taken over in time.** When 20 seconds pass and the old session lives,
   the new one ends, `by` `timeout`, and the old one stays as it is. Where the old
@@ -1152,9 +1185,12 @@ says `features.device_moves`. The remote asks the new device for a `start` with
   end for that: it counts from then on like any other, so nobody plays two
   streams for one, and `take` answers from what the old one last said.
 - **One waits.** Of two sessions opened with the same `from`, the later ends the
-  earlier, `by` `self`, unless that has taken over already.
+  earlier, `by` `self`, unless that has taken over already. An admin's stop of
+  the old session ends the waiting one too; the person's own close of it leaves
+  the waiting one.
 - **The old player says nothing.** Its session's end is told as `by` `self` with
-  `moved` true. An app from before 14.C13 reads `self` and says that the stream
+  `moved` true, at a beat, at a play request and as it saves its place; it stops
+  and opens nothing anew. An app from before 14.C13 reads `self` and says that the stream
   was stopped from another device; a word it doesn't know it would take for a
   session that ran out, and would open the next.
 - **`handover`** is chino-api's own. An app that does it names it in `can`; the
@@ -1189,6 +1225,13 @@ the connection refreshes it every 20 seconds; a row nobody has refreshed for 45
 seconds counts as gone, and is deleted. Nothing is kept over time: not which
 devices a person has, not when they were on, not what was asked. An admin sees
 the streams under watching now, and no list of anybody's devices.
+
+A move adds nothing that is kept longer: what a take needs is on the two play
+sessions, which go as every session goes. The first start of a chino-api with
+14.C13 needs the table of the sessions to itself to add it. Where something
+holds the table for more than 5 seconds, as a dump of the database does, the
+start ends with `store migrate failed` and is tried again; beats and play
+requests wait those 5 seconds at most each time.
 
 ### The page watching now
 

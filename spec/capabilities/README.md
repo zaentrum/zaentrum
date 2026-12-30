@@ -149,12 +149,12 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 15 |
+| [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 14 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 13 |
 | [the catalog and the pipeline](./catalog.md) | 62 | 44 | 10 | 8 | 41 | 10 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 343 | 276 | 35 | 32 | 283 | 46 |
+| all | 343 | 276 | 35 | 32 | 283 | 45 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 633 | 595 | 38 | 27 | 408 | 194 | 0 |
+| 633 | 595 | 38 | 27 | 407 | 195 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 46 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 45 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -202,7 +202,7 @@ Nothing serves 46 of the 343 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 432 | a capability |  |
+| HTTP routes | 433 | a capability |  |
 | GraphQL operations | 119 | a capability |  |
 | screens | 114 | a capability |  |
 | tabs | 23 | a capability |  |
@@ -210,7 +210,7 @@ Nothing serves 46 of the 343 capabilities yet: no app or face has them, and no s
 | fields of the operator's resources | 107 | a setting |  |
 | environment variables | 325 | a setting |  |
 | the catalog's settings | 54 | a setting |  |
-| constants in the code | 1967 | listed | 290 in a setting |
+| constants in the code | 1978 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

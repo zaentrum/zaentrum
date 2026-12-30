@@ -557,7 +557,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
 - See on each of one's devices what plays on the others: web and phone: the bar and the list (14.C18, C19), in no release yet; the TVs show nothing yet (14.C22, C23)
 - Control what plays on another of one's devices: in no release: web and phone only play and pause (14.C18, C19); the web and Android TV do what is asked (14.C14, C16)
-- Move what plays to another of one's devices, or start a title there: approved, not built; both devices have chino open
+- Move what plays to another of one's devices, or start a title there: the server takes a stream over (14.C13), in no release yet; no app moves or starts elsewhere; both devices have chino open
 - Leave a device out of what one's other devices show: a switch in the device's settings, in no release yet; not on the Samsung TV (14.C17)
 
 | Key | Changes | Next | Served by | Settings |
@@ -570,7 +570,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | `find-tv-app` | 14.C5, 14.C6, 14.C7, 14.C8, 14.C9, 14.C10 | build, the rest later | `chino-api POST /api/v1/me/items/{id}/cast-pass`, `chino-api DELETE /api/v1/me/cast-sessions`, `chino-api DELETE /cast/session` and 22 more | — |
 | `see-playing-devices` | 14.C11, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C22, 14.C23, 14.C28 | build | `chino-api POST /api/v1/me/devices/connect` | `devices-listen-database` |
 | `control-own-devices` | 14.C12, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C20, 14.C21, 14.C22, 14.C23, 14.C29 | build | `chino-api POST /api/v1/me/devices/{ref}/ask`, `chino-api POST /api/v1/me/devices/asks/{askId}` | — |
-| `move-between-devices` | 14.C13, 14.C24, 14.C25, 14.C26, 14.C27 | build | — | — |
+| `move-between-devices` | 14.C13, 14.C24, 14.C25, 14.C26, 14.C27 | build | `chino-api POST /api/v1/play/sessions/{sessionId}/take` | — |
 | `leave-device-out` | 14.C14, 14.C15, 14.C16, 14.C17, 14.C19 | build | — | — |
 
 ## Notifications

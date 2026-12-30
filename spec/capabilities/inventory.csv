@@ -443,6 +443,12 @@ constant:chino-api:lock.freshSignIn,constant,chino-api,lock.freshSignIn,5 * time
 constant:chino-api:lock.lockRounds,constant,chino-api,lock.lockRounds,3,,internal/store/lock.go:79
 constant:chino-api:lock.maxLockBody,constant,chino-api,lock.maxLockBody,1024,,internal/http/lock.go:61
 constant:chino-api:logline.Max,constant,chino-api,logline.Max,256,,internal/logline/logline.go:20
+constant:chino-api:moves.PlayHandover,constant,chino-api,moves.PlayHandover,2 * time.Second,,internal/store/moves.go:37
+constant:chino-api:moves.PlayTakeUnderWay,constant,chino-api,moves.PlayTakeUnderWay,2500 * time.Millisecond,,internal/store/moves.go:44
+constant:chino-api:moves.PlayWait,constant,chino-api,moves.PlayWait,20 * time.Second,,internal/store/moves.go:34
+constant:chino-api:moves.playTakeRoom,constant,chino-api,moves.playTakeRoom,5 * time.Second,,internal/store/moves.go:40
+constant:chino-api:moves.takeLimit,constant,chino-api,moves.takeLimit,10 * time.Second,,internal/http/moves.go:35
+constant:chino-api:moves.takeLook,constant,chino-api,moves.takeLook,100 * time.Millisecond,,internal/http/moves.go:38
 constant:chino-api:oidc.discoveryLogEvery,constant,chino-api,oidc.discoveryLogEvery,time.Minute,,internal/auth/oidc.go:71
 constant:chino-api:oidc.discoveryRetry,constant,chino-api,oidc.discoveryRetry,time.Second,,internal/auth/oidc.go:68
 constant:chino-api:oidc.issuerTimeout,constant,chino-api,oidc.issuerTimeout,10 * time.Second,,internal/auth/oidc.go:65
@@ -454,9 +460,9 @@ constant:chino-api:own_deletions.ownDeletionTriesMax,constant,chino-api,own_dele
 constant:chino-api:own_deletions.ownDeletionTriesMin,constant,chino-api,own_deletions.ownDeletionTriesMin,time.Minute,,internal/store/own_deletions.go:33
 constant:chino-api:play.playSessionIDLen,constant,chino-api,play.playSessionIDLen,32,,internal/auth/play.go:39
 constant:chino-api:play_admin.playRequired,constant,chino-api,play_admin.playRequired,false,,internal/http/play_admin.go:29
-constant:chino-api:play_sessions.maxPlayBody,constant,chino-api,play_sessions.maxPlayBody,4096,,internal/http/play_sessions.go:54
-constant:chino-api:play_sessions.maxPlayText,constant,chino-api,play_sessions.maxPlayText,128,,internal/http/play_sessions.go:58
-constant:chino-api:play_sessions.playCheckLimit,constant,chino-api,play_sessions.playCheckLimit,3 * time.Second,,internal/http/play_sessions.go:46
+constant:chino-api:play_sessions.maxPlayBody,constant,chino-api,play_sessions.maxPlayBody,4096,,internal/http/play_sessions.go:55
+constant:chino-api:play_sessions.maxPlayText,constant,chino-api,play_sessions.maxPlayText,128,,internal/http/play_sessions.go:59
+constant:chino-api:play_sessions.playCheckLimit,constant,chino-api,play_sessions.playCheckLimit,3 * time.Second,,internal/http/play_sessions.go:47
 constant:chino-api:play_titles.playTitleLimit,constant,chino-api,play_titles.playTitleLimit,3 * time.Second,,internal/http/play_titles.go:16
 constant:chino-api:plays.MaxDownloadSessions,constant,chino-api,plays.MaxDownloadSessions,5,,internal/store/plays.go:45
 constant:chino-api:plays.PlayAlive,constant,chino-api,plays.PlayAlive,90 * time.Second,,internal/store/plays.go:33
@@ -974,9 +980,9 @@ constant:chino-web:HeroSection.ROTATE_MS,constant,chino-web,HeroSection.ROTATE_M
 constant:chino-web:HeroSection.SETTLE_MS,constant,chino-web,HeroSection.SETTLE_MS,320,,src/components/HeroSection.tsx:42
 constant:chino-web:HeroSection.TRAILERS_ON_HERO,constant,chino-web,HeroSection.TRAILERS_ON_HERO,false,,src/components/HeroSection.tsx:39
 constant:chino-web:MoviesSection.PAGE_SIZE,constant,chino-web,MoviesSection.PAGE_SIZE,48,,src/components/sections/MoviesSection.tsx:13
-constant:chino-web:PlayerPage.ASKED_PLAY_MS,constant,chino-web,PlayerPage.ASKED_PLAY_MS,2_000,,src/components/PlayerPage.tsx:355
-constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:352
-constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:362
+constant:chino-web:PlayerPage.ASKED_PLAY_MS,constant,chino-web,PlayerPage.ASKED_PLAY_MS,2_000,,src/components/PlayerPage.tsx:357
+constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:354
+constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:364
 constant:chino-web:SeriesSection.PAGE_SIZE,constant,chino-web,SeriesSection.PAGE_SIZE,48,,src/components/sections/SeriesSection.tsx:13
 constant:chino-web:WatchedDays.SHOWN_DAYS,constant,chino-web,WatchedDays.SHOWN_DAYS,3,,src/components/WatchedDays.tsx:5
 constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:59
@@ -1036,6 +1042,7 @@ constant:chino-web:notices.MINUTE,constant,chino-web,notices.MINUTE,60_000,,src/
 constant:chino-web:notices.NOTICE_POLL_MS,constant,chino-web,notices.NOTICE_POLL_MS,60_000,,src/lib/notices.ts:47
 constant:chino-web:noticesScreen.COMPUTER_FRAME_FROM,constant,chino-web,noticesScreen.COMPUTER_FRAME_FROM,768,,src/lib/noticesScreen.ts:20
 constant:chino-web:noticesScreen.MARK_GAP,constant,chino-web,noticesScreen.MARK_GAP,8,,src/lib/noticesScreen.ts:121
+constant:chino-web:outsidePause.ENOUGH_AHEAD_SEC,constant,chino-web,outsidePause.ENOUGH_AHEAD_SEC,0.5,,src/lib/outsidePause.ts:25
 constant:chino-web:pageHold.HAVE_METADATA,constant,chino-web,pageHold.HAVE_METADATA,1,,src/lib/pageHold.ts:30
 constant:chino-web:pictureFit.EDGE_SLACK,constant,chino-web,pictureFit.EDGE_SLACK,0.001,,src/lib/pictureFit.ts:43
 constant:chino-web:pictureFit.FILL_STEP,constant,chino-web,pictureFit.FILL_STEP,1.01,,src/lib/pictureFit.ts:74
@@ -1451,18 +1458,20 @@ constant:live-worker:input.listedTail,constant,live-worker,input.listedTail,30.0
 constant:live-worker:media.AudioFrame,constant,live-worker,media.AudioFrame,1024,,internal/media/media.go:66
 constant:live-worker:media.AudioPreroll,constant,live-worker,media.AudioPreroll,4,,internal/media/media.go:69
 constant:live-worker:media.AudioRate,constant,live-worker,media.AudioRate,48000,,internal/media/media.go:65
-constant:live-worker:mkvsub.maxClusterHead,constant,live-worker,mkvsub.maxClusterHead,16,,internal/mkvsub/mkvsub.go:50
-constant:live-worker:mkvsub.maxEncodings,constant,live-worker,mkvsub.maxEncodings,8,,internal/mkvsub/mkvsub.go:45
-constant:live-worker:mkvsub.maxSeeks,constant,live-worker,mkvsub.maxSeeks,64,,internal/mkvsub/mkvsub.go:43
-constant:live-worker:mkvsub.maxSubtitles,constant,live-worker,mkvsub.maxSubtitles,200_000,,internal/mkvsub/mkvsub.go:46
+constant:live-worker:mkvsub.maxClusterHead,constant,live-worker,mkvsub.maxClusterHead,16,,internal/mkvsub/mkvsub.go:51
+constant:live-worker:mkvsub.maxEncodings,constant,live-worker,mkvsub.maxEncodings,8,,internal/mkvsub/mkvsub.go:46
+constant:live-worker:mkvsub.maxSeeks,constant,live-worker,mkvsub.maxSeeks,64,,internal/mkvsub/mkvsub.go:44
+constant:live-worker:mkvsub.maxSubtitles,constant,live-worker,mkvsub.maxSubtitles,200_000,,internal/mkvsub/mkvsub.go:47
 constant:live-worker:mkvsub.maxTopLevel,constant,live-worker,mkvsub.maxTopLevel,1000,,internal/mkvsub/mkvsub.go:42
-constant:live-worker:mkvsub.maxTrackCount,constant,live-worker,mkvsub.maxTrackCount,512,,internal/mkvsub/mkvsub.go:44
-constant:live-worker:mkvsub.typeMetadata,constant,live-worker,mkvsub.typeMetadata,33,,internal/mkvsub/mkvsub.go:56
-constant:live-worker:mkvsub.typeSubtitle,constant,live-worker,mkvsub.typeSubtitle,17,,internal/mkvsub/mkvsub.go:55
+constant:live-worker:mkvsub.maxTrackCount,constant,live-worker,mkvsub.maxTrackCount,512,,internal/mkvsub/mkvsub.go:45
+constant:live-worker:mkvsub.maxWalk,constant,live-worker,mkvsub.maxWalk,100_000,,internal/mkvsub/mkvsub.go:43
+constant:live-worker:mkvsub.typeMetadata,constant,live-worker,mkvsub.typeMetadata,33,,internal/mkvsub/mkvsub.go:57
+constant:live-worker:mkvsub.typeSubtitle,constant,live-worker,mkvsub.typeSubtitle,17,,internal/mkvsub/mkvsub.go:56
 constant:live-worker:paths.Limit,constant,live-worker,paths.Limit,10 * time.Second,,internal/paths/paths.go:30
 constant:live-worker:paths.mostHeld,constant,live-worker,paths.mostHeld,16,,internal/paths/paths.go:33
 constant:live-worker:seg.maxCached,constant,live-worker,seg.maxCached,256,,internal/seg/seg.go:596
-constant:live-worker:soundread.maxSkips,constant,live-worker,soundread.maxSkips,1000,,internal/worker/soundread.go:77
+constant:live-worker:soundread.maxIndexes,constant,live-worker,soundread.maxIndexes,256,,internal/worker/soundread.go:120
+constant:live-worker:soundread.maxSkips,constant,live-worker,soundread.maxSkips,1000,,internal/worker/soundread.go:159
 constant:live-worker:subtitle.DefaultDuration,constant,live-worker,subtitle.DefaultDuration,5.0,,internal/subtitle/subtitle.go:198
 constant:live-worker:subtitle.indexReads,constant,live-worker,subtitle.indexReads,8,,internal/worker/subtitle.go:34
 constant:live-worker:subtitle.subtitleDeadline,constant,live-worker,subtitle.subtitleDeadline,120 * time.Second,,internal/worker/subtitle.go:392
@@ -1799,11 +1808,11 @@ constant:zaentrum-portal:automationnotices.ToldKept,constant,zaentrum-portal,aut
 constant:zaentrum-portal:automationnotices.noticesShown,constant,zaentrum-portal,automationnotices.noticesShown,500,,server/internal/api/automationnotices.go:24
 constant:zaentrum-portal:automationnotices.toldEach,constant,zaentrum-portal,automationnotices.toldEach,20,,server/internal/store/automationnotices.go:30
 constant:zaentrum-portal:automationrun.mostText,constant,zaentrum-portal,automationrun.mostText,200,,server/internal/api/automationrun.go:22
-constant:zaentrum-portal:automationrunread.mostLine,constant,zaentrum-portal,automationrunread.mostLine,120,,server/internal/api/automationrunread.go:39
-constant:zaentrum-portal:automationrunread.mostRunsShown,constant,zaentrum-portal,automationrunread.mostRunsShown,200,,server/internal/api/automationrunread.go:30
-constant:zaentrum-portal:automationrunread.mostStepsShown,constant,zaentrum-portal,automationrunread.mostStepsShown,100,,server/internal/api/automationrunread.go:32
-constant:zaentrum-portal:automationrunread.runsShown,constant,zaentrum-portal,automationrunread.runsShown,50,,server/internal/api/automationrunread.go:29
-constant:zaentrum-portal:automationrunread.stepsShown,constant,zaentrum-portal,automationrunread.stepsShown,50,,server/internal/api/automationrunread.go:31
+constant:zaentrum-portal:automationrunread.mostLine,constant,zaentrum-portal,automationrunread.mostLine,120,,server/internal/api/automationrunread.go:40
+constant:zaentrum-portal:automationrunread.mostRunsShown,constant,zaentrum-portal,automationrunread.mostRunsShown,200,,server/internal/api/automationrunread.go:31
+constant:zaentrum-portal:automationrunread.mostStepsShown,constant,zaentrum-portal,automationrunread.mostStepsShown,100,,server/internal/api/automationrunread.go:33
+constant:zaentrum-portal:automationrunread.runsShown,constant,zaentrum-portal,automationrunread.runsShown,50,,server/internal/api/automationrunread.go:30
+constant:zaentrum-portal:automationrunread.stepsShown,constant,zaentrum-portal,automationrunread.stepsShown,50,,server/internal/api/automationrunread.go:32
 constant:zaentrum-portal:automationruns.Places,constant,zaentrum-portal,automationruns.Places,10,,server/internal/store/automationruns.go:23
 constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:351
 constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:350
@@ -1901,12 +1910,14 @@ constant:zaentrum-portal:invites.inviteKept,constant,zaentrum-portal,invites.inv
 constant:zaentrum-portal:invites.useEndTimeout,constant,zaentrum-portal,invites.useEndTimeout,5 * time.Second,,server/internal/store/invites.go:108
 constant:zaentrum-portal:katalog/client.callTimeout,constant,zaentrum-portal,katalog/client.callTimeout,6 * time.Second,,server/internal/katalog/client.go:36
 constant:zaentrum-portal:keycloak/client.callTimeout,constant,zaentrum-portal,keycloak/client.callTimeout,10 * time.Second,,server/internal/keycloak/client.go:33
+constant:zaentrum-portal:lanes.mostAllCalls,constant,zaentrum-portal,lanes.mostAllCalls,40,,server/internal/runner/lanes.go:21
+constant:zaentrum-portal:lanes.mostCalls,constant,zaentrum-portal,lanes.mostCalls,20,,server/internal/runner/lanes.go:20
 constant:zaentrum-portal:loadedAnew.AGAIN_MS,constant,zaentrum-portal,loadedAnew.AGAIN_MS,60_000,,src/lib/loadedAnew.ts:4
-constant:zaentrum-portal:loop.longest,constant,zaentrum-portal,loop.longest,30 * time.Second,,server/internal/runner/loop.go:74
-constant:zaentrum-portal:loop.mostFaults,constant,zaentrum-portal,loop.mostFaults,3,,server/internal/runner/loop.go:130
-constant:zaentrum-portal:loop.mostLooks,constant,zaentrum-portal,loop.mostLooks,10,,server/internal/runner/loop.go:119
-constant:zaentrum-portal:loop.mostTaken,constant,zaentrum-portal,loop.mostTaken,100,,server/internal/runner/loop.go:123
-constant:zaentrum-portal:loop.readingNow,constant,zaentrum-portal,loop.readingNow,5 * time.Second,,server/internal/runner/loop.go:127
+constant:zaentrum-portal:loop.longest,constant,zaentrum-portal,loop.longest,30 * time.Second,,server/internal/runner/loop.go:75
+constant:zaentrum-portal:loop.mostFaults,constant,zaentrum-portal,loop.mostFaults,3,,server/internal/runner/loop.go:131
+constant:zaentrum-portal:loop.mostLooks,constant,zaentrum-portal,loop.mostLooks,10,,server/internal/runner/loop.go:120
+constant:zaentrum-portal:loop.mostTaken,constant,zaentrum-portal,loop.mostTaken,100,,server/internal/runner/loop.go:124
+constant:zaentrum-portal:loop.readingNow,constant,zaentrum-portal,loop.readingNow,5 * time.Second,,server/internal/runner/loop.go:128
 constant:zaentrum-portal:mail.ConnectTimeout,constant,zaentrum-portal,mail.ConnectTimeout,10 * time.Second,,server/internal/mail/mail.go:63
 constant:zaentrum-portal:mail.MAX_FROM_NAME,constant,zaentrum-portal,mail.MAX_FROM_NAME,60,,src/lib/mail.ts:163
 constant:zaentrum-portal:mail.MAX_FURTHER,constant,zaentrum-portal,mail.MAX_FURTHER,10,,src/lib/mail.ts:162
@@ -1997,7 +2008,7 @@ constant:zaentrum-portal:verification.verifyAttempts,constant,zaentrum-portal,ve
 constant:zaentrum-portal:words.MaxText,constant,zaentrum-portal,words.MaxText,280,,server/internal/alerts/words.go:21
 constant:zaentrum-portal:words.MaxTitle,constant,zaentrum-portal,words.MaxTitle,80,,server/internal/alerts/words.go:20
 constant:zaentrum-portal:words.stale,constant,zaentrum-portal,words.stale,2 * time.Hour,,server/internal/alerts/words.go:158
-constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:418
+constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:794
 env:analyzer:CAPTIONS_BACKFILL,env,analyzer,CAPTIONS_BACKFILL,true,,src/analyzer/captions_backfill.py:536
 env:analyzer:CAPTIONS_FFMPEG,env,analyzer,CAPTIONS_FFMPEG,,,src/analyzer/pipelines/scan.py:76
 env:analyzer:CAPTIONS_FFPROBE,env,analyzer,CAPTIONS_FFPROBE,,,src/analyzer/pipelines/captions.py:528
@@ -2593,102 +2604,102 @@ repo:zaentrum:zaentrum,repo,zaentrum,zaentrum,active,"Zaentrum — install, rele
 repo:zaentrum-operator:zaentrum-operator,repo,zaentrum-operator,zaentrum-operator,active,Self-hosted media platform — neutral media server + clients (chino video; musig/tv planned).,
 repo:zaentrum-portal:zaentrum-portal,repo,zaentrum-portal,zaentrum-portal,active,zaentrum — launchpad shell for the neutral self-hosted media platform (React + Vite + @nalet/design-system). Bring your own server.,
 repo:zaentrum.github.io:zaentrum.github.io,repo,zaentrum.github.io,zaentrum.github.io,active,"The zaentrum site: the product page, and the docs built from zaentrum/zaentrum's docs/ folder",
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/data,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/data,,,internal/http/router.go:314
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/deleted,,,internal/http/router.go:317
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/gone,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/gone,,,internal/http/router.go:310
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/lock,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:321
-route:chino-api:DELETE /api/v1/admin/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/admin/play/sessions/{sessionId},,,internal/http/router.go:325
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/data,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/data,,,internal/http/router.go:316
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/deleted,,,internal/http/router.go:319
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/gone,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/gone,,,internal/http/router.go:312
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/lock,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:323
+route:chino-api:DELETE /api/v1/admin/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/admin/play/sessions/{sessionId},,,internal/http/router.go:327
 route:chino-api:DELETE /api/v1/me,route,chino-api,DELETE /api/v1/me,,,internal/http/router.go:150
 route:chino-api:DELETE /api/v1/me/cast-sessions,route,chino-api,DELETE /api/v1/me/cast-sessions,,,internal/http/router.go:175
-route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:205
-route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:285
-route:chino-api:DELETE /api/v1/me/viewings/{viewingId},route,chino-api,DELETE /api/v1/me/viewings/{viewingId},,,internal/http/router.go:217
-route:chino-api:DELETE /api/v1/me/watchlist/{id},route,chino-api,DELETE /api/v1/me/watchlist/{id},,,internal/http/router.go:279
-route:chino-api:DELETE /api/v1/me/watchlists/{listId},route,chino-api,DELETE /api/v1/me/watchlists/{listId},,,internal/http/router.go:269
-route:chino-api:DELETE /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,DELETE /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:271
-route:chino-api:DELETE /api/v1/notices/{noticeId},route,chino-api,DELETE /api/v1/notices/{noticeId},,,internal/http/router.go:246
-route:chino-api:DELETE /api/v1/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/play/sessions/{sessionId},,,internal/http/router.go:182
+route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:207
+route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:287
+route:chino-api:DELETE /api/v1/me/viewings/{viewingId},route,chino-api,DELETE /api/v1/me/viewings/{viewingId},,,internal/http/router.go:219
+route:chino-api:DELETE /api/v1/me/watchlist/{id},route,chino-api,DELETE /api/v1/me/watchlist/{id},,,internal/http/router.go:281
+route:chino-api:DELETE /api/v1/me/watchlists/{listId},route,chino-api,DELETE /api/v1/me/watchlists/{listId},,,internal/http/router.go:271
+route:chino-api:DELETE /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,DELETE /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:273
+route:chino-api:DELETE /api/v1/notices/{noticeId},route,chino-api,DELETE /api/v1/notices/{noticeId},,,internal/http/router.go:248
+route:chino-api:DELETE /api/v1/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/play/sessions/{sessionId},,,internal/http/router.go:184
 route:chino-api:DELETE /cast/session,route,chino-api,DELETE /cast/session,,,internal/http/cast.go:1014
 route:chino-api:GET /.well-known/zaentrum-capability-v2.json,route,chino-api,GET /.well-known/zaentrum-capability-v2.json,,,internal/http/router.go:90
 route:chino-api:GET /api/config,route,chino-api,GET /api/config,,,internal/http/router.go:86
 route:chino-api:GET /api/healthz,route,chino-api,GET /api/healthz,,,internal/http/router.go:71
 route:chino-api:GET /api/openapi.yaml,route,chino-api,GET /api/openapi.yaml,,,internal/http/router.go:78
-route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:307
-route:chino-api:GET /api/v1/admin/accounts/{sub}/lock,route,chino-api,GET /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:320
-route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:303
-route:chino-api:GET /api/v1/admin/play/sessions,route,chino-api,GET /api/v1/admin/play/sessions,,,internal/http/router.go:324
-route:chino-api:GET /api/v1/collections,route,chino-api,GET /api/v1/collections,,,internal/http/router.go:195
-route:chino-api:GET /api/v1/collections/{id},route,chino-api,GET /api/v1/collections/{id},,,internal/http/router.go:196
-route:chino-api:GET /api/v1/collections/{id}/backdrop,route,chino-api,GET /api/v1/collections/{id}/backdrop,,,internal/http/router.go:400
-route:chino-api:GET /api/v1/collections/{id}/poster,route,chino-api,GET /api/v1/collections/{id}/poster,,,internal/http/router.go:399
-route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:347
-route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:237
-route:chino-api:GET /api/v1/genres,route,chino-api,GET /api/v1/genres,,,internal/http/router.go:227
-route:chino-api:GET /api/v1/items,route,chino-api,GET /api/v1/items,,,internal/http/router.go:192
-route:chino-api:GET /api/v1/items/{id},route,chino-api,GET /api/v1/items/{id},,,internal/http/router.go:201
-route:chino-api:GET /api/v1/items/{id}/backdrop,route,chino-api,GET /api/v1/items/{id}/backdrop,,,internal/http/router.go:395
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:484
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:485
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:486
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/info,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/info,,,internal/http/router.go:468
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,,,internal/http/router.go:467
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,,,internal/http/router.go:481
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,,,internal/http/router.go:482
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,,,internal/http/router.go:483
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:470
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:471
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:472
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,,,internal/http/router.go:469
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:473
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:434
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:435
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:436
-route:chino-api:GET /api/v1/items/{id}/play/info,route,chino-api,GET /api/v1/items/{id}/play/info,,,internal/http/router.go:405
-route:chino-api:GET /api/v1/items/{id}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/play/master.m3u8,,,internal/http/router.go:411
-route:chino-api:GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,,,internal/http/router.go:491
-route:chino-api:GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,route,chino-api,GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,,,internal/http/router.go:456
-route:chino-api:GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,route,chino-api,GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,,,internal/http/router.go:455
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{quality}/index.m3u8,,,internal/http/router.go:430
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{quality}/init.mp4,,,internal/http/router.go:431
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,,,internal/http/router.go:432
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:443
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:444
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,,,internal/http/router.go:442
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:445
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,,,internal/http/router.go:450
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:451
-route:chino-api:GET /api/v1/items/{id}/poster,route,chino-api,GET /api/v1/items/{id}/poster,,,internal/http/router.go:394
-route:chino-api:GET /api/v1/items/{id}/progress,route,chino-api,GET /api/v1/items/{id}/progress,,,internal/http/router.go:252
-route:chino-api:GET /api/v1/items/{id}/segments,route,chino-api,GET /api/v1/items/{id}/segments,,,internal/http/router.go:218
-route:chino-api:GET /api/v1/items/{id}/similar,route,chino-api,GET /api/v1/items/{id}/similar,,,internal/http/router.go:219
-route:chino-api:GET /api/v1/items/{id}/subtitles,route,chino-api,GET /api/v1/items/{id}/subtitles,,,internal/http/router.go:228
+route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:309
+route:chino-api:GET /api/v1/admin/accounts/{sub}/lock,route,chino-api,GET /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:322
+route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:305
+route:chino-api:GET /api/v1/admin/play/sessions,route,chino-api,GET /api/v1/admin/play/sessions,,,internal/http/router.go:326
+route:chino-api:GET /api/v1/collections,route,chino-api,GET /api/v1/collections,,,internal/http/router.go:197
+route:chino-api:GET /api/v1/collections/{id},route,chino-api,GET /api/v1/collections/{id},,,internal/http/router.go:198
+route:chino-api:GET /api/v1/collections/{id}/backdrop,route,chino-api,GET /api/v1/collections/{id}/backdrop,,,internal/http/router.go:402
+route:chino-api:GET /api/v1/collections/{id}/poster,route,chino-api,GET /api/v1/collections/{id}/poster,,,internal/http/router.go:401
+route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:349
+route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:239
+route:chino-api:GET /api/v1/genres,route,chino-api,GET /api/v1/genres,,,internal/http/router.go:229
+route:chino-api:GET /api/v1/items,route,chino-api,GET /api/v1/items,,,internal/http/router.go:194
+route:chino-api:GET /api/v1/items/{id},route,chino-api,GET /api/v1/items/{id},,,internal/http/router.go:203
+route:chino-api:GET /api/v1/items/{id}/backdrop,route,chino-api,GET /api/v1/items/{id}/backdrop,,,internal/http/router.go:397
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:486
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:487
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:488
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/info,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/info,,,internal/http/router.go:470
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,,,internal/http/router.go:469
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,,,internal/http/router.go:483
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,,,internal/http/router.go:484
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,,,internal/http/router.go:485
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:472
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:473
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:474
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,,,internal/http/router.go:471
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:475
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:436
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:437
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:438
+route:chino-api:GET /api/v1/items/{id}/play/info,route,chino-api,GET /api/v1/items/{id}/play/info,,,internal/http/router.go:407
+route:chino-api:GET /api/v1/items/{id}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/play/master.m3u8,,,internal/http/router.go:413
+route:chino-api:GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,,,internal/http/router.go:493
+route:chino-api:GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,route,chino-api,GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,,,internal/http/router.go:458
+route:chino-api:GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,route,chino-api,GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,,,internal/http/router.go:457
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{quality}/index.m3u8,,,internal/http/router.go:432
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{quality}/init.mp4,,,internal/http/router.go:433
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,,,internal/http/router.go:434
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:445
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:446
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,,,internal/http/router.go:444
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:447
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,,,internal/http/router.go:452
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:453
+route:chino-api:GET /api/v1/items/{id}/poster,route,chino-api,GET /api/v1/items/{id}/poster,,,internal/http/router.go:396
+route:chino-api:GET /api/v1/items/{id}/progress,route,chino-api,GET /api/v1/items/{id}/progress,,,internal/http/router.go:254
+route:chino-api:GET /api/v1/items/{id}/segments,route,chino-api,GET /api/v1/items/{id}/segments,,,internal/http/router.go:220
+route:chino-api:GET /api/v1/items/{id}/similar,route,chino-api,GET /api/v1/items/{id}/similar,,,internal/http/router.go:221
+route:chino-api:GET /api/v1/items/{id}/subtitles,route,chino-api,GET /api/v1/items/{id}/subtitles,,,internal/http/router.go:230
 route:chino-api:GET /api/v1/me,route,chino-api,GET /api/v1/me,,,internal/http/router.go:147
 route:chino-api:GET /api/v1/me/continue-watching,route,chino-api,GET /api/v1/me/continue-watching,,,internal/http/router.go:161
-route:chino-api:GET /api/v1/me/items/{id}/viewings,route,chino-api,GET /api/v1/me/items/{id}/viewings,,,internal/http/router.go:207
-route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:283
+route:chino-api:GET /api/v1/me/items/{id}/viewings,route,chino-api,GET /api/v1/me/items/{id}/viewings,,,internal/http/router.go:209
+route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:285
 route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:153
-route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:211
-route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:210
-route:chino-api:GET /api/v1/me/viewings/most-watched,route,chino-api,GET /api/v1/me/viewings/most-watched,,,internal/http/router.go:214
-route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:208
-route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:277
-route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:264
-route:chino-api:GET /api/v1/me/watchlists/memberships,route,chino-api,GET /api/v1/me/watchlists/memberships,,,internal/http/router.go:266
-route:chino-api:GET /api/v1/me/watchlists/{listId},route,chino-api,GET /api/v1/me/watchlists/{listId},,,internal/http/router.go:267
-route:chino-api:GET /api/v1/notices,route,chino-api,GET /api/v1/notices,,,internal/http/router.go:243
-route:chino-api:GET /api/v1/people,route,chino-api,GET /api/v1/people,,,internal/http/router.go:223
-route:chino-api:GET /api/v1/people/{id},route,chino-api,GET /api/v1/people/{id},,,internal/http/router.go:224
-route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/people/{id}/profile,,,internal/http/router.go:402
-route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:507
-route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:422
-route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:502
-route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:505
-route:chino-api:GET /api/v1/play/subs/{id}.vtt,route,chino-api,GET /api/v1/play/subs/{id}.vtt,,,internal/http/router.go:496
-route:chino-api:GET /api/v1/play/zap-feed,route,chino-api,GET /api/v1/play/zap-feed,,,internal/http/router.go:429
-route:chino-api:GET /api/v1/search,route,chino-api,GET /api/v1/search,,,internal/http/router.go:200
-route:chino-api:GET /api/v1/series/{id}/episodes,route,chino-api,GET /api/v1/series/{id}/episodes,,,internal/http/router.go:225
-route:chino-api:GET /api/v1/series/{id}/next-episode,route,chino-api,GET /api/v1/series/{id}/next-episode,,,internal/http/router.go:226
-route:chino-api:GET /api/v1/subtitles/languages,route,chino-api,GET /api/v1/subtitles/languages,,,internal/http/router.go:232
+route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:213
+route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:212
+route:chino-api:GET /api/v1/me/viewings/most-watched,route,chino-api,GET /api/v1/me/viewings/most-watched,,,internal/http/router.go:216
+route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:210
+route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:279
+route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:266
+route:chino-api:GET /api/v1/me/watchlists/memberships,route,chino-api,GET /api/v1/me/watchlists/memberships,,,internal/http/router.go:268
+route:chino-api:GET /api/v1/me/watchlists/{listId},route,chino-api,GET /api/v1/me/watchlists/{listId},,,internal/http/router.go:269
+route:chino-api:GET /api/v1/notices,route,chino-api,GET /api/v1/notices,,,internal/http/router.go:245
+route:chino-api:GET /api/v1/people,route,chino-api,GET /api/v1/people,,,internal/http/router.go:225
+route:chino-api:GET /api/v1/people/{id},route,chino-api,GET /api/v1/people/{id},,,internal/http/router.go:226
+route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/people/{id}/profile,,,internal/http/router.go:404
+route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:509
+route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:424
+route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:504
+route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:507
+route:chino-api:GET /api/v1/play/subs/{id}.vtt,route,chino-api,GET /api/v1/play/subs/{id}.vtt,,,internal/http/router.go:498
+route:chino-api:GET /api/v1/play/zap-feed,route,chino-api,GET /api/v1/play/zap-feed,,,internal/http/router.go:431
+route:chino-api:GET /api/v1/search,route,chino-api,GET /api/v1/search,,,internal/http/router.go:202
+route:chino-api:GET /api/v1/series/{id}/episodes,route,chino-api,GET /api/v1/series/{id}/episodes,,,internal/http/router.go:227
+route:chino-api:GET /api/v1/series/{id}/next-episode,route,chino-api,GET /api/v1/series/{id}/next-episode,,,internal/http/router.go:228
+route:chino-api:GET /api/v1/subtitles/languages,route,chino-api,GET /api/v1/subtitles/languages,,,internal/http/router.go:234
 route:chino-api:GET /cast/items/{id},route,chino-api,GET /cast/items/{id},,,internal/http/cast.go:1015
 route:chino-api:GET /cast/items/{id}/backdrop,route,chino-api,GET /cast/items/{id}/backdrop,,,internal/http/cast.go:1043
 route:chino-api:GET /cast/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /cast/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/cast.go:1049
@@ -2719,33 +2730,34 @@ route:chino-api:GET /cast/play/subs/{id}.vtt,route,chino-api,GET /cast/play/subs
 route:chino-api:GET /cast/session,route,chino-api,GET /cast/session,,,internal/http/cast.go:1013
 route:chino-api:GET /metrics,route,chino-api,GET /metrics,,,internal/http/router.go:95
 route:chino-api:PATCH /api/v1/me/settings,route,chino-api,PATCH /api/v1/me/settings,,,internal/http/router.go:154
-route:chino-api:PATCH /api/v1/me/viewings/{viewingId},route,chino-api,PATCH /api/v1/me/viewings/{viewingId},,,internal/http/router.go:216
-route:chino-api:PATCH /api/v1/me/watchlists/{listId},route,chino-api,PATCH /api/v1/me/watchlists/{listId},,,internal/http/router.go:268
-route:chino-api:POST /api/v1/admin/items/{id}/package,route,chino-api,POST /api/v1/admin/items/{id}/package,,,internal/http/router.go:302
-route:chino-api:POST /api/v1/feedback,route,chino-api,POST /api/v1/feedback,,,internal/http/router.go:293
-route:chino-api:POST /api/v1/items/{id}/play/prewarm,route,chino-api,POST /api/v1/items/{id}/play/prewarm,,,internal/http/router.go:415
-route:chino-api:POST /api/v1/items/{id}/progress,route,chino-api,POST /api/v1/items/{id}/progress,,,internal/http/router.go:253
-route:chino-api:POST /api/v1/me/available,route,chino-api,POST /api/v1/me/available,,,internal/http/router.go:191
-route:chino-api:POST /api/v1/me/devices/asks/{askId},route,chino-api,POST /api/v1/me/devices/asks/{askId},,,internal/http/router.go:187
-route:chino-api:POST /api/v1/me/devices/connect,route,chino-api,POST /api/v1/me/devices/connect,,,internal/http/router.go:356
-route:chino-api:POST /api/v1/me/devices/{ref}/ask,route,chino-api,POST /api/v1/me/devices/{ref}/ask,,,internal/http/router.go:186
+route:chino-api:PATCH /api/v1/me/viewings/{viewingId},route,chino-api,PATCH /api/v1/me/viewings/{viewingId},,,internal/http/router.go:218
+route:chino-api:PATCH /api/v1/me/watchlists/{listId},route,chino-api,PATCH /api/v1/me/watchlists/{listId},,,internal/http/router.go:270
+route:chino-api:POST /api/v1/admin/items/{id}/package,route,chino-api,POST /api/v1/admin/items/{id}/package,,,internal/http/router.go:304
+route:chino-api:POST /api/v1/feedback,route,chino-api,POST /api/v1/feedback,,,internal/http/router.go:295
+route:chino-api:POST /api/v1/items/{id}/play/prewarm,route,chino-api,POST /api/v1/items/{id}/play/prewarm,,,internal/http/router.go:417
+route:chino-api:POST /api/v1/items/{id}/progress,route,chino-api,POST /api/v1/items/{id}/progress,,,internal/http/router.go:255
+route:chino-api:POST /api/v1/me/available,route,chino-api,POST /api/v1/me/available,,,internal/http/router.go:193
+route:chino-api:POST /api/v1/me/devices/asks/{askId},route,chino-api,POST /api/v1/me/devices/asks/{askId},,,internal/http/router.go:189
+route:chino-api:POST /api/v1/me/devices/connect,route,chino-api,POST /api/v1/me/devices/connect,,,internal/http/router.go:358
+route:chino-api:POST /api/v1/me/devices/{ref}/ask,route,chino-api,POST /api/v1/me/devices/{ref}/ask,,,internal/http/router.go:188
 route:chino-api:POST /api/v1/me/items/{id}/cast-pass,route,chino-api,POST /api/v1/me/items/{id}/cast-pass,,,internal/http/router.go:171
-route:chino-api:POST /api/v1/me/items/{id}/watched,route,chino-api,POST /api/v1/me/items/{id}/watched,,,internal/http/router.go:204
+route:chino-api:POST /api/v1/me/items/{id}/watched,route,chino-api,POST /api/v1/me/items/{id}/watched,,,internal/http/router.go:206
 route:chino-api:POST /api/v1/me/lock/check,route,chino-api,POST /api/v1/me/lock/check,,,internal/http/router.go:160
 route:chino-api:POST /api/v1/me/stream-token,route,chino-api,POST /api/v1/me/stream-token,,,internal/http/router.go:165
-route:chino-api:POST /api/v1/me/watchlists,route,chino-api,POST /api/v1/me/watchlists,,,internal/http/router.go:265
-route:chino-api:POST /api/v1/notices/read-all,route,chino-api,POST /api/v1/notices/read-all,,,internal/http/router.go:244
-route:chino-api:POST /api/v1/notices/{noticeId}/read,route,chino-api,POST /api/v1/notices/{noticeId}/read,,,internal/http/router.go:245
-route:chino-api:POST /api/v1/play/events,route,chino-api,POST /api/v1/play/events,,,internal/http/router.go:369
+route:chino-api:POST /api/v1/me/watchlists,route,chino-api,POST /api/v1/me/watchlists,,,internal/http/router.go:267
+route:chino-api:POST /api/v1/notices/read-all,route,chino-api,POST /api/v1/notices/read-all,,,internal/http/router.go:246
+route:chino-api:POST /api/v1/notices/{noticeId}/read,route,chino-api,POST /api/v1/notices/{noticeId}/read,,,internal/http/router.go:247
+route:chino-api:POST /api/v1/play/events,route,chino-api,POST /api/v1/play/events,,,internal/http/router.go:371
 route:chino-api:POST /api/v1/play/sessions,route,chino-api,POST /api/v1/play/sessions,,,internal/http/router.go:180
 route:chino-api:POST /api/v1/play/sessions/{sessionId}/beat,route,chino-api,POST /api/v1/play/sessions/{sessionId}/beat,,,internal/http/router.go:181
+route:chino-api:POST /api/v1/play/sessions/{sessionId}/take,route,chino-api,POST /api/v1/play/sessions/{sessionId}/take,,,internal/http/router.go:183
 route:chino-api:POST /cast/items/{id}/progress,route,chino-api,POST /cast/items/{id}/progress,,,internal/http/cast.go:1019
 route:chino-api:POST /cast/play/events,route,chino-api,POST /cast/play/events,,,internal/http/cast.go:1020
 route:chino-api:POST /cast/session,route,chino-api,POST /cast/session,,,internal/http/cast.go:1008
-route:chino-api:PUT /api/v1/me/likes/{id},route,chino-api,PUT /api/v1/me/likes/{id},,,internal/http/router.go:284
+route:chino-api:PUT /api/v1/me/likes/{id},route,chino-api,PUT /api/v1/me/likes/{id},,,internal/http/router.go:286
 route:chino-api:PUT /api/v1/me/lock,route,chino-api,PUT /api/v1/me/lock,,,internal/http/router.go:159
-route:chino-api:PUT /api/v1/me/watchlist/{id},route,chino-api,PUT /api/v1/me/watchlist/{id},,,internal/http/router.go:278
-route:chino-api:PUT /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,PUT /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:270
+route:chino-api:PUT /api/v1/me/watchlist/{id},route,chino-api,PUT /api/v1/me/watchlist/{id},,,internal/http/router.go:280
+route:chino-api:PUT /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,PUT /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:272
 route:chino-stream:GET /api/play/fonts/{fontID}.,route,chino-stream,GET /api/play/fonts/{fontID}.,,,internal/http/router.go:223
 route:chino-stream:GET /api/play/packaged-ids,route,chino-stream,GET /api/play/packaged-ids,,,internal/http/router.go:188
 route:chino-stream:GET /api/play/subs/{subID}.ass,route,chino-stream,GET /api/play/subs/{subID}.ass,,,internal/http/router.go:221
@@ -2894,8 +2906,8 @@ route:katalog-manager:PUT /api/segments/items/{itemId}/byhand/{kind},route,katal
 route:live-worker:GET /healthz,route,live-worker,GET /healthz,,,internal/supervisor/http.go:42
 route:live-worker:GET /metrics,route,live-worker,GET /metrics,,,internal/supervisor/http.go:57
 route:live-worker:GET /readyz,route,live-worker,GET /readyz,,,internal/supervisor/http.go:45
-route:live-worker:GET /v1/jobs,route,live-worker,GET /v1/jobs,,,internal/worker/worker.go:271
-route:live-worker:GET /v1/stats,route,live-worker,GET /v1/stats,,,internal/worker/worker.go:270
+route:live-worker:GET /v1/jobs,route,live-worker,GET /v1/jobs,,,internal/worker/worker.go:272
+route:live-worker:GET /v1/stats,route,live-worker,GET /v1/stats,,,internal/worker/worker.go:271
 route:live-worker:GET /v1/status,route,live-worker,GET /v1/status,,,internal/supervisor/http.go:41
 route:live-worker:POST /v1/init,route,live-worker,POST /v1/init,,,internal/supervisor/http.go:39
 route:live-worker:POST /v1/segment,route,live-worker,POST /v1/segment,,,internal/supervisor/http.go:38
