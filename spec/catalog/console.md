@@ -2217,7 +2217,8 @@ verified.
 The three routes that list a title's subtitles, attach one and remove one
 attached are offered to admins under `/api/manage` too, as
 `/api/manage/library/items/{itemId}/subtitles`, with what they take and answer
-today. An attach names one more way a subtitle came to be, `manual`: an
+today; the list's answer also names the title's ids, as an item event does (in
+no release yet). An attach names one more way a subtitle came to be, `manual`: an
 admin's own file. The limits and the refusals stay: a body of at most 8 MiB;
 a text in UTF-8, SubRip or WebVTT, with a cue; a title with a version in the
 library. The console takes a file of 5 MB at most, so that the file, wrapped
@@ -2344,8 +2345,8 @@ Rules, processing and activity:
 | `zae catalog reencode-queue` | the re-encode queue's counts and pace, as the view rules shows them | `processingOverview` |
 | `zae catalog processing` | every step with how many titles are pending, running, done, failed, retrying, stalled, skipped and N/A, its timeout, and the line on automatic retries | `processingOverview` |
 | `zae catalog failed` | the failed steps, the latest first, 50 at a time with the count of all: the title's id, title, step, attempts, last error, when it failed, its next retry; `--step` names one step | `processingOverview` |
-| `zae catalog retry <id> <step>` | retries a title's failed step | `retryStep` |
-| `zae catalog retry all` | retries every failed step, or with `--step` every one of that step; asks first | `retryFailed` |
+| `zae catalog retry <id> <step>` | retries a title's failed step and answers `step`, `retried` and `state`; a title that isn't there is refused | `retryStep` |
+| `zae catalog retry all` | retries every failed step, or with `--step` every one of that step; asks first; answers `retried`, `titles` and, where something wasn't sent, `not sent` | `retryFailed` |
 | `zae catalog activity` | the last 100 changes of the pipeline's steps, as the view's technical table has them: when, title, type, step, state, attempts, error; `--follow` goes on: at each note of the catalog's stream it reads again and prints the changes it hasn't printed, keyed by the step's id, its state and when it changed (`id`, `status` and `updatedAt`), so a step is printed again each time it changes, as each row is the step's last state and its id stays | `activity`, `/api/manage/stream` |
 
 The settings:

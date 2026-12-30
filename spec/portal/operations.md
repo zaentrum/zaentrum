@@ -2477,8 +2477,9 @@ none ends the path: a run is `done` there, and `failed` where the exit was
   written first, and no exit `failed` is followed.
 
 A `tell` and an `ask` show names and values, in the order of the names, never a
-sentence, and nothing a model wrote. The bell names the automation with its full
-name beside the title, and leads to the run.
+sentence, and nothing a model wrote. A time among a `tell`'s values is written
+as the pages write a time, in the bell and on the run's page. The bell names the
+automation with its full name beside the title, and leads to the run.
 
 ### Where a value comes from
 
@@ -3487,7 +3488,8 @@ Figure 3: the automations; the flow as a list; a run on it; a run that asks.
 `/portal/automations/<name>`, figure 4. Its header has the actions its state
 allows: **edit** for one of the installation's own; **approve** where it or its
 newer version waits, or where its questions to a model would now go outside and
-were not approved so; **run now** where `starts[]` holds `hand`; **pause** until
+were not approved so; **run now** where `starts[]` holds `hand` and an approval
+stands; **pause** until
 an admin has paused it, and **resume** while any pause stands; and under the
 menu **copy**, **export**, **withdraw approval**, which asks first, and for one of
 the installation's own **remove**.
@@ -3780,7 +3782,8 @@ drawing the steps are marked `new`, `changed` and `gone`.
 - **export** writes a version's or the draft's code to a file,
   `<name>.yaml`. **import** takes one, as the draft of an automation of the
   installation's own or as a new one; it is checked as a draft is, and approved
-  as it is published.
+  as it is published. On import as a new one, a typed title is the title, and
+  the code's `title` line follows it.
 
 Built, in no release yet. The two stand side by side where the window has room,
 else in one column, and below 768 pixels as code alone. There **take as draft**
