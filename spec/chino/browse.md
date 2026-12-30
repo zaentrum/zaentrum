@@ -615,7 +615,7 @@ Figure 5.14: Movies when they couldn't load, on a phone.
 | No collection for the account | movies has no **collections** button; the screen opened by its address shows the empty state's nothing-yet kind: “no collections yet” |
 | A collection loading | Grey blocks in the shape of the heading, the description and the grid |
 | A collection couldn't load | “couldn't load this collection”, the reason by cause, **try again** and **details** |
-| The collection is gone, or the account may see fewer than two of its titles | The design system's empty state with its empty picture, as in figure 6.22: “this collection isn't in the library anymore” and **back** |
+| The collection is gone, or the account may see fewer than two of its titles | The design system's empty state with its empty picture, as in figure 6.23: “this collection isn't in the library anymore” and **back** |
 | Collections: The phone app can't reach the server | The banner of [chapter 13](./downloads.md), with the collections or the collection as the phone loaded them under it; with none, the couldn't-load state without its sentence |
 
 ## 5.11 Words

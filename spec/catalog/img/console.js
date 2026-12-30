@@ -30,11 +30,16 @@
   const VIEWS = [
     ['movies', 'film'], ['series', 'tv'], ['missing', 'circle-dashed'], ['collections', 'layers'], ['other', 'shapes'],
   ];
-  const topbar = (phone) => `
+  // catalog admin's: [group, views]; a view's third value is the number it carries
+  const ADMIN = [
+    ['work', [['needs attention', 'triangle-alert'], ['scans', 'folder-search'], ['activity', 'activity'], ['processing', 'workflow'], ['rules', 'list-checks'], ['leftovers', 'folder-x']]],
+    ['setup', [['libraries', 'folders'], ['storages', 'hard-drive'], ['settings', 'settings']]],
+  ];
+  const topbar = (phone, app) => `
     <header class="nc-topbar nc-topbar--search-end nc-topbar--${phone ? 'narrow' : 'wide'} sh__top">
       <div class="nc-topbar__names">
         <a class="nc-topbar__home">${icon('nc-chevron')}<span class="nc-topbar__product">zaentrum</span></a>
-        ${phone ? '' : '<span class="nc-topbar__app"><span class="nc-topbar__slash">/</span><span class="nc-topbar__app-name">catalog</span></span>'}
+        ${phone ? '' : '<span class="nc-topbar__app"><span class="nc-topbar__slash">/</span><span class="nc-topbar__app-name">' + app + '</span></span>'}
       </div>
       <span class="nc-topbar__space"></span>
       ${phone ? '' : `<div class="nc-topbar__search"><div class="nc-topbar__field">${icon('nc-topbar__glyph')}<input class="nc-topbar__input" type="text" placeholder="search apps…"></div></div>`}
@@ -44,21 +49,23 @@
           <span class="nc-avatar nc-avatar--md"><span class="nc-avatar__initials">a</span></span></button></div></div>
       </div>
     </header>`;
-  const nav = (view, phone) => phone
+  const nav = (view, phone, app, groups, count) => phone
     ? `<nav class="nc-applayout__bar"><button type="button" class="nc-applayout__toggle"><span class="nc-applayout__where">
-         <span class="nc-applayout__app">catalog</span><span class="nc-applayout__slash">/</span><span class="nc-applayout__view">${view}</span>
+         <span class="nc-applayout__app">${app}</span><span class="nc-applayout__slash">/</span><span class="nc-applayout__view">${view}</span>
        </span>${icon('nc-applayout__arrow')}</button></nav>`
-    : `<nav class="nc-sidenav nc-applayout__nav"><div class="nc-sidenav__panel"><div class="nc-sidenav__group">
-        <div class="nc-sidenav__group-name">work</div><ul class="nc-sidenav__list">
-        ${VIEWS.map(([name, i]) => `<li class="nc-sidenav__cell${name === view ? ' nc-sidenav__cell--current' : ''}">
-          <a class="nc-sidenav__view${name === view ? ' nc-sidenav__view--current' : ''}"><span class="nc-sidenav__icon">${icon(i)}</span><span class="nc-sidenav__name">${name}</span></a></li>`).join('')}
-        </ul></div></div></nav>`;
-  const shell = (frame, view, body, { heading = true } = {}) => {
+    : `<nav class="nc-sidenav nc-applayout__nav"><div class="nc-sidenav__panel">${groups.map(([group, views]) => `<div class="nc-sidenav__group">
+        <div class="nc-sidenav__group-name">${group}</div><ul class="nc-sidenav__list">
+        ${views.map(([name, i]) => `<li class="nc-sidenav__cell${name === view ? ' nc-sidenav__cell--current' : ''}">
+          <a class="nc-sidenav__view${name === view ? ' nc-sidenav__view--current' : ''}"><span class="nc-sidenav__icon">${icon(i)}</span><span class="nc-sidenav__name">${name}</span>${count && name === view ? `<span class="kat__navcount">${count}</span>` : ''}</a></li>`).join('')}
+        </ul></div>`).join('')}</div></nav>`;
+  /* admin: catalog admin's navigation, its current view with a number (count) */
+  const shell = (frame, view, body, { heading = true, admin = false, count = 0 } = {}) => {
     const phone = frame.classList.contains('phone');
-    frame.innerHTML = `<div class="sh">${topbar(phone)}
-      <div class="nc-applayout nc-applayout--${phone ? 'narrow' : 'wide'} kat__app">${nav(view, phone)}
+    const app = admin ? 'catalog admin' : 'catalog';
+    frame.innerHTML = `<div class="sh">${topbar(phone, app)}
+      <div class="nc-applayout nc-applayout--${phone ? 'narrow' : 'wide'} kat__app">${nav(view, phone, app, admin ? ADMIN : [['work', VIEWS]], count)}
         <div class="nc-applayout__content"><main class="kat">
-          ${heading ? '<div class="kat__head"><h1 class="nc-heading nc-heading--h1"><span class="nc-heading__chevron">&gt;</span>catalog</h1></div>' : ''}
+          ${heading ? `<div class="kat__head"><h1 class="nc-heading nc-heading--h1"><span class="nc-heading__chevron">&gt;</span>${app}</h1></div>` : ''}
           <div class="kat__body">${body}</div>
         </main></div>
       </div></div>`;
@@ -144,6 +151,6 @@
       <span class="kat__card-title">${c.title}</span><span class="kat__card-year">${c.year}</span></a></li>`).join('')}</ul></div>`;
 
   window.draw = {
-    shell, view, heading, more, filterbar, toolbar, table, num, link, poster, date, head, seasons, tabs, posters, status,
+    shell, icon, button, view, heading, more, filterbar, toolbar, table, num, link, poster, date, head, seasons, tabs, posters, status,
   };
 })();

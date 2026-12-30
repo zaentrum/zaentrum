@@ -175,7 +175,7 @@ page.
 | catalog | **missing** | `circle-dashed` | `missing` | the episodes the library lacks, as the section Missing episodes sets it out |
 | catalog | **collections** | `layers` | `collections` | new |
 | catalog | **other** | `shapes` | `other` | what is neither a movie nor a series, nor part of one: albums, tracks and episodes without a series. In the navigation only while the catalog holds such a thing |
-| catalog admin | **needs attention** | `triangle-alert` | `attention` | new: the failed processing steps and the titles that break a rule, as the section What needs attention sets it out |
+| catalog admin | **needs attention** | `triangle-alert` | `attention` | new: the failed processing steps, the titles that break a rule and the matches to check, as the section What needs attention sets it out |
 | catalog admin | **scans** | `folder-search` | `scans`; `scan` leads to it | today's scan, as the section Scans sets it out |
 | catalog admin | **activity** | `activity` | `activity` | as built |
 | catalog admin | **processing** | `workflow` | `processing` | as built, its name in lowercase |
@@ -211,10 +211,10 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
 - **Where each app opens.** catalog opens on movies. catalog admin opens on
   what needs attention, as the design system's app navigation has an app
   open on its exceptions and not on its longest list: on **needs attention**
-  where a processing step has failed or a title breaks a rule, and on
-  **scans** where nothing does. It is the app's own address that decides so,
-  as the app opens: from its tile on the home page, the top bar's search, or
-  the address typed. It decides once both counts of section What needs
+  where a processing step has failed, a title breaks a rule or a match is to
+  be checked, and on **scans** where nothing is. It is the app's own address
+  that decides so, as the app opens: from its tile on the home page, the top
+  bar's search, or the address typed. It decides once every count of section What needs
   attention have come, showing the page's loading state meanwhile; where one
   can't be read, it opens on needs attention, which says why. An address
   that names a view opens that view, whatever needs attention.
@@ -272,10 +272,10 @@ its icons, the view's icon is blue beside the bar, with no tint at rest.
 ### What needs attention
 
 The view **needs attention** holds what an admin opens catalog admin to fix,
-in two parts, each under its heading with its count. It reads them from
-katalog-manager with the operations the views processing and rules read
-today, `processingOverview` and `libraryCompliance`, when it opens and each
-time it comes back to the front.
+in three parts, each under its heading with its count. It reads the first two
+from katalog-manager with the operations the views processing and rules read
+today, `processingOverview` and `libraryCompliance`, and the third with
+`matchChecks` (K.C51), when it opens and each time it comes back to the front.
 
 1. **failed steps**: the processing steps that failed, the latest first, as
    the view processing lists them: the title, which leads to its page, the
@@ -286,18 +286,64 @@ time it comes back to the front.
    as the summary of the view rules has it, each rule leading to rules with
    that rule's filter set, and under them **all in rules**. The line on the
    last check stands above the counts.
+3. **matches to check**: the titles that may be matched to the wrong movie or
+   series, as the section Matches to check sets them out.
 
 - **Its count.** In the side navigation the view carries the number of failed
-  steps and of titles that break a rule, together, in the design system's
-  warning colour, read when the app opens and every 60 seconds; for none it
-  shows no number. A screen reader hears the view as “needs attention, 12”.
-- **Nothing to fix.** Where no step has failed and every title keeps the
-  rules, the view shows the design system's empty state of the kind empty,
-  “nothing needs attention”, with its sentence and **open scans**; the app,
-  opened so, opens on scans (section The two apps and their views).
-- **One part couldn't load.** The other part stands; in the place of the one
+  steps, of titles that break a rule and of matches to check, together, in the
+  design system's warning colour, read when the app opens and every 60
+  seconds; for none it shows no number. A screen reader hears the view as
+  “needs attention, 12”.
+- **Nothing to fix.** Where all three parts are empty, the view shows the
+  design system's empty state of the kind empty, “nothing needs attention”,
+  with **open scans**; the app, opened so, opens on scans (section The two
+  apps and their views). A part that is empty beside one that is not is left
+  out.
+- **One part couldn't load.** The other parts stand; in the place of the one
   that couldn't load, the empty state of the kind error at its small size
   says why, with **try again**.
+
+#### Matches to check
+
+With K.C51, on the list of K.C48. A title is in the list while something says
+that its match is wrong and no admin has answered it. Figure 1 shows it.
+
+![Figure 1: needs attention with matches to check, on a computer, at 1280 wide](./img/matches-to-check-computer.png)
+
+Figure 1: needs attention with matches to check, on a computer, at 1280 wide.
+
+A row has the title's poster, its title and year, which lead to its page, what
+speaks against the match, one line for each, and **match by hand**, which opens
+the dialog of that name here, over the list. On a phone a row is a card, the
+button under the lines.
+
+| Line | Said of | When |
+|---|---|---|
+| `length 94 min · movie 141 min` | a movie | the file's length and the movie's are more than 5 minutes apart, and more than 10 % of the movie's length |
+| `year 1998 · movie 2014` | a movie, a series | the year it was searched by and the match's are more than one apart |
+| `name differs` | a movie, a series | the name it was searched by is neither the match's title nor its original title, compared without case, accents, punctuation and a leading article |
+| `viewers 3` | a movie, a series, an episode | people said **wrong movie** or **wrong episode** in chino ([the title page](../chino/title-actions.md), section Wrong movie). How many, never who |
+
+For a series the second word is “series”, `year 1998 · series 2014`. An
+episode is named by its series, “Pellam Bay · S01E04”; it has the last line
+alone, as an episode is found by its number, and a season's episodes differ in
+length from what a list says.
+
+- **The order**: the most viewers first, then the most lines, then the match
+  made last. The first 10 stand here, with **show 10 more** under them.
+- **The name stays in the database.** The catalog keeps the cleaned name and
+  the year a match was searched by, as the section Matches says, and no page,
+  answer, record, log or event holds that name: it came from a file. Hence the
+  status `name differs`, without the name.
+- **Titles from before.** Of a title matched before the catalog kept them, the
+  length alone can speak, and the viewers. The name and the year are not made
+  up afterwards.
+- **No length, no line.** A movie whose match has no length, or whose file has
+  not been analysed, has no line for it. A movie in several parts counts their
+  lengths together.
+- **A length by hand** is not the match's, and is not compared.
+- **A row goes** with an answer in the dialog, with a new match that nothing
+  speaks against, and with the title.
 
 ## Lists
 
@@ -585,43 +631,157 @@ changes”.
   save with nothing changed says “No changes to save”. A field that breaks
   its rule shows how to fix it, and the focus goes to the first such field. A
   save that fails leaves the fields as typed, with a banner over the form.
-- **A title that is not matched** has a banner over the form: “This title is
-  not matched.”, with **match by hand** and **describe by hand**.
+- **A title that is not matched** has a banner over the form: `match not
+  matched`, with **match by hand** and **describe by hand**.
 
 ### Match by hand and describe by hand
 
-A movie or a series that enrichment could not match is corrected in one of two
-ways. Both are offered in the banner of the tab details and in the menu of a
-file's row on a scan's page; **match by hand** is also the button in the head
-of a title's page that identify is today, for a title that has a match too. An
-episode is matched through its series: on an episode the two lead to its
-series' page.
+A movie or a series that enrichment could not match, or matched to the wrong
+one, is corrected in one of two ways. Both are offered in the banner of the
+tab details and in the menu of a file's row on a scan's page; **match by
+hand** is also the button in the head of a title's page that identify is
+today, for a title that has a match too, and the button of a row of matches to
+check (section Matches to check). An episode is matched through its series
+(below, An episode).
 
-**match by hand** is a dialog.
+#### The dialog match by hand
 
-1. **Title** and **Year**, filled with the title's own, and **search**.
-2. **The matches**, at most ten, the best first: for each its poster, its
+Figure 1 shows the dialog on a computer, figure 2 its other answers on a
+phone. On a phone it fills the window.
+
+![Figure 1: the dialog match by hand over needs attention, on a computer, at 1280 × 800](./img/match-by-hand-computer.png)
+
+Figure 1: the dialog match by hand over needs attention, on a computer, at
+1280 × 800.
+
+![Figure 2: the dialog on a phone, at 360 × 780: the match is wrong; the file is another movie; the file is a part](./img/match-by-hand-phones.png)
+
+Figure 2: the dialog on a phone, at 360 × 780: the match is wrong; the file is
+another movie; the file is a part.
+
+**What a person decides by** stands first, the file beside the match:
+
+| | **file** | **movie** (for a series **series**) |
+|---|---|---|
+| picture | the frame the analyzer took from the file | the match's poster |
+| **name** | `differs`, or — | the match's title |
+| **year** | the year it was searched by, — where none is kept | the match's year |
+| **length** | the file's, “94 min” | the match's, “141 min” |
+
+A value that speaks against the match is in the design system's warning
+colour, with its icon. No page shows a file's name, a folder's or the name it
+was searched by. A series has the fact `episodes 24` for the file and no
+length. A title without a match has the file alone.
+
+**wrong** is one choice of four, with `match` chosen as the dialog opens:
+
+| `wrong` | Means | The dialog shows | Its button |
+|---|---|---|---|
+| `match` | the file is the movie that was meant, matched to another one | the search and the matches | **match** |
+| `file` | another movie is in the file than the one that was meant | `missing again Harbour Lights (2014)`, the search and the matches | **match**, or **remove file** |
+| `part` | the file is only a part of its movie | `missing again Harbour Lights (2014)` | **save** |
+| `nothing` | the match is right, as of a longer cut | nothing more | **save** |
+
+A series has `match` and `nothing`. A title without a match has `match` alone,
+and so no choice.
+
+1. **search** is one field, **title or id**, and **year**. Left empty it
+   searches by what the catalog keeps of the search before and by the title,
+   without showing the name, so the right one mostly stands in the list as
+   the dialog opens. A number finds the movie with that id, and the movies
+   whose title is that number.
+2. **The matches**, at most ten, the best first, each with its poster, its
    title and year, “Big Buck Bunny (2008)”, its original title where it is
-   another, the start of its description, and “TMDB 10378”. One is chosen by
-   pressing it.
-3. **TMDB id**, a field for the id itself, with the hint “Use it when the
-   search doesn't find the title.” An id typed wins over a match chosen.
-4. A sentence says what a match does: “The match's genres, trailers and
-   pictures replace this title's. What is kept by hand, or comes from the
-   files beside the title, stays.”, and for a series, “The series' episodes
-   are matched again too.”
-5. **cancel**, and **match**, the emphasized button, which matches the title
-   to the match chosen or the id typed. The dialog closes, the toast says
-   “Matched to Big Buck Bunny (2008)”, and the page shows the title as it is
-   now.
+   another, its length and its id. One within 5 minutes or 10 % of the file's
+   length has its length in the success colour. One is chosen by pressing it.
+   The match the title has is marked `matched`.
+3. **Already in the library.** A match that another title has says `in
+   library`, a link to that title in a tab of its own, before it is chosen. It
+   can be taken all the same: the two titles stay two, nothing is merged and
+   nothing is deleted. Several versions of one movie under one title are a
+   later thing of their own.
+4. **match** puts the title right, as the section A match put right says. The
+   dialog closes and the toast says `matched Big Buck Bunny (2008)`.
+5. **remove file** is the danger button of `file`: the dialog **delete** opens
+   in its place, with the files ticked, what goes and what stays, and the
+   title to type, as delete has them.
+6. **save** keeps the answer. The toast says `match right` or `file a part`.
+7. **cancel** changes nothing.
 
-**describe by hand** opens the tab details with the focus in Title and a line
-over the form: “Saving keeps these details by hand. Enrichment won't look for
-a match again.” Saving keeps every field that holds a value by hand and marks
-the title described by hand: its match reads “by hand”, enrichment searches
-for it no more, and the banner becomes “Described by hand. Enrichment doesn't
-look for a match.”, with **match by hand**, which still matches it. Leaving
-without saving changes nothing.
+- **missing again** says that the movie that was meant is no longer had. The
+  catalog says so on the bus ([the pipeline](./pipeline.md), section The other
+  facts) and does nothing more: whether it is asked for again, and that the
+  same file is not taken twice, is up to whoever fetched it.
+- **An answer lasts.** It is kept with the title, its match and its file. No
+  scan and no later look at the lengths asks again. A new match, or another
+  file, does. Once people report the title after the answer, the row is back
+  with their number alone.
+- **The dialog opened again** has the last answer chosen, with `answered 30
+  Dec 2026`.
+- **Meanwhile changed.** Where somebody matched the title or answered while
+  the dialog was open, nothing is written: the banner says `match changed`,
+  with **reload**.
+- **A match by hand is moved by nothing but another match by hand**: no scan,
+  no refresh, no enrichment, no details file, no hand-over of the same file
+  and no addon.
+
+**An episode.** The dialog on an episode has the frame and the length of its
+file beside its number and its title, the line `viewers 2`, and
+the choice **wrong** with `series`, `file`, `part` and `nothing`. `series`
+opens the dialog of its series. `file` has **remove file** alone, with
+`missing again Pellam Bay S01E04`. Giving a file another episode's number is
+later: it moves a file between two titles, which nothing does today.
+
+#### describe by hand
+
+It opens the tab details with the focus in Title and the fact `kept by hand
+after saving` over the form. Saving keeps every field that holds a value by
+hand and marks the title described by hand: its match reads `by hand`,
+enrichment searches for it no more, and the banner becomes `match by hand`,
+with the button **match by hand**, which still matches it. Leaving without
+saving changes nothing.
+
+#### A match put right
+
+With K.C49. What the wrong movie brought goes with it, and what does not
+depend on the match stays.
+
+**First the reference database is asked** for the new match's details and age
+ratings. Without an answer nothing is changed, and the match is refused with
+`ENRICHMENT_UNAVAILABLE`. Then one transaction does all of this, the age
+rating first:
+
+| What | Came from | Becomes |
+|---|---|---|
+| the age rating | the match's certification | the new match's; none where it has none, never the old one's |
+| every id | the match, or a look-up by it | the new match's ids alone: an id the new one lacks goes |
+| description, tagline, original title, year, genres, rating, original language, the match's length | the match | the new match's; empty where it has none |
+| the series of films and its collection | the match | the title leaves the old series' collection; it joins the new one's as [the library](./library.md#the-collections-the-catalog-makes) says |
+| cast and crew | the match | gone |
+| links to trailers | the match | gone, and so is a copy the catalog holds of one |
+| poster, backdrop, logo | the match | gone; the frame of the file stands in |
+| chapters, and marks for intro, recap and credits, that were looked up | a look-up by the match | gone; those found in the file itself stay |
+| the episode list, and each episode's texts and picture, of a series | the match | gone, read again |
+| the search's name and year, the answer, the viewers' number | the old match | the new match's; no answer; 0 |
+| the facts | | written ([the pipeline](./pipeline.md), section The other facts) |
+
+After it, each tried again until it is done: the new match's pictures, cast,
+trailers and collection; the look-up of chapters and marks; the records in the
+title's folder, written whole from the catalog. Until then the title has none
+of these, rather than another movie's.
+
+| Stays | Why |
+|---|---|
+| a field, a picture, an age, an extra or a subtitle by hand | an admin gave it |
+| what a details file, a picture or a subtitle beside the video gives | it came with the video; an id in the file does not move a match by hand |
+| the file, its package, its tracks, its own chapters, its frame, a subtitle made from its sound or its pictures | it is the file's |
+| watched marks, positions, viewings, likes and places in lists | they are of the file people played, whatever its name was |
+
+**What an addon fetched the addon removes**: a subtitle or a trailer it found
+by the old ids. It alone knows whether it found one by the ids or by the file
+itself, and one found by the file is right under any name. The fact
+`catalog.item.matched` tells it at once. A title whose addon is gone keeps the
+file, which an admin removes on the tabs subtitles and extras.
 
 From a scan's page the two are links into the catalog app: the title's page
 with `?tab=details&open=match` or `?tab=details&open=describe`.
@@ -1908,21 +2068,102 @@ As built:
 
 ### Matches
 
-- `matchCandidates` takes an item's id, a title and a year, the item's own
-  where they are left out. It answers at most ten titles of the metadata
-  service, movies for a movie and shows for a series, the best first, as
-  `identify` ranks them: each with its TMDB id, its title, its original title,
-  its year, the first 200 characters of its description, and a poster the
-  console can show. It answers none when nothing is found. It refuses with
-  `NO_KEY` when the catalog has no key for the metadata service, and with
-  `ENRICHMENT_UNAVAILABLE` when the service gives no answer.
+- `matchCandidates` takes an item's id, and words and a year. The words are a
+  title or an id; left out, the catalog searches by what it keeps of the search
+  before and by the item's title and year, and puts the two answers together.
+  It answers at most ten titles of the metadata service, movies for a movie and
+  shows for a series, the best first, as `identify` ranks them: each with its
+  TMDB id, its title, its original title, its year, its length, the first 200
+  characters of its description, a poster the console can show, and `inLibrary`,
+  the other titles of the catalog with that id. It answers none when nothing is
+  found. It refuses with `NO_KEY` when the catalog has no key for the metadata
+  service, and with `ENRICHMENT_UNAVAILABLE` when the service gives no answer.
+  No answer and no refusal holds the kept name.
 - An item answers its **match**: `MATCHED` when it has the metadata service's
   id, `BY_HAND` when an admin described it by hand, else `NOT_MATCHED`. An
   episode's is its series'.
 - `describeByHand` takes a movie's or a series' id and on or off. While it is
   on, enrichment's sweep and `retryNotFound` leave the item; `identify` still
   matches it, and a match ends it.
-- `identify` stays as it is.
+
+**What the catalog keeps of a match** (K.C48), with the item: a `revision`,
+which rises by one with each new match; who made it, `admin`, `automation` or
+`enrichment`; when; the match's own length; and the name and the year it was
+searched by. The name is the cleaned one the search used, never the file's, the
+folder's or the release's: one that still holds a word of a release's
+description after the cleaning is not kept. A match by an id keeps what the
+catalog would have searched by. The name is written to no log, no answer, no
+record in a title's folder and no fact, and it goes with the title.
+
+`Item.matchCheck` answers the match with what speaks against it, and
+`matchChecks` lists the titles to check:
+
+```graphql
+query {
+  matchChecks(first: 10) {
+    total
+    nextCursor
+    rows {
+      item { id type title year }
+      matchCheck {
+        revision by at
+        signs { kind file match }
+        viewers
+        fileMinutes matchMinutes searchedYear
+        answer { answer at }
+      }
+    }
+  }
+}
+```
+
+```json
+{ "data": { "matchChecks": { "total": 2, "nextCursor": null, "rows": [
+  { "item": { "id": "3f0c…", "type": "MOVIE", "title": "Harbour Lights", "year": 2014 },
+    "matchCheck": {
+      "revision": 1, "by": "ENRICHMENT", "at": "2026-12-28T19:04:11Z",
+      "signs": [
+        { "kind": "LENGTH", "file": 94, "match": 141 },
+        { "kind": "YEAR", "file": 1998, "match": 2014 },
+        { "kind": "NAME", "file": null, "match": null } ],
+      "viewers": 3, "fileMinutes": 94, "matchMinutes": 141, "searchedYear": 1998,
+      "answer": null } } ] } } }
+```
+
+`matchChecks` takes `first`, 1 to 200, and `after`, a cursor. `matchCheck` is
+null for a title without a match that nobody reported. An automation may read
+both.
+
+**Putting it right** (K.C49, K.C50):
+
+| Operation | Takes | Does |
+|---|---|---|
+| `identify` | as today, and new: `revision`, the one the caller saw; `fileWrong`, off by default | matches the title as the section A match put right says. With `fileWrong` the movie matched before is missing |
+| `answerMatch` | `id`, `revision`, `answer`: `RIGHT` or `PART` | keeps the answer. With `PART` the movie is missing |
+| `deleteItem` | as today, and new: `fileWrong` with `revision` | removes the title as today; the movie it was matched to is missing |
+
+```graphql
+mutation {
+  identify(id: "3f0c…", tmdbId: 990211, revision: 1, fileWrong: true) { status message }
+}
+```
+
+- **A revision that is not the title's** is refused with `MATCH_CHANGED`, and
+  nothing is changed. Without one, as today's callers send none, it isn't
+  looked at.
+- **Admins alone.** The three ask for an admin's rights. A run of an automation
+  is refused `answerMatch` and `fileWrong` with `ADMIN_ONLY`: an automation may
+  read the list and start with the facts, and answers for nobody.
+- **The number of viewers** comes from chino-api, with the platform's service
+  account (K.C52): `PUT /api/library/items/{itemId}/wrong` with `{"count": 3,
+  "revision": 1}`, the whole number each time, so that one sent twice counts
+  once. 204; 404 for a title there is not; 409 `MATCH_CHANGED` with the
+  title's `revision`, where the match was answered or changed since. No person
+  is in it.
+- **What chino needs of it** katalog-api answers with a title's details, under
+  the title's own rights: `match`: `{"revision": 1, "answered": null}`, and
+  after an answer `{"revision": 2, "answered": "corrected", "at": "…"}` or
+  `"checked"`. Nothing else of the check leaves the console.
 
 ### Pictures
 
@@ -2110,7 +2351,10 @@ of this chapter is built, or today where the operation is there already:
 
 | Command | Does | Calls |
 |---|---|---|
-| `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
+| `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, length, in library, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
+| `zae catalog checks` | once K.C53 is built: the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, viewers; 50 at a time after a cursor, with the count of all | `matchChecks` |
+| `zae catalog check-match <id>` | once K.C53 is built: one title's check, its match and its last answer; with `--right` or `--part` it gives that answer, and asks first | `item`, its `matchCheck`; `answerMatch`, with the revision its plan read |
+| `zae catalog match <id> --file-wrong`, `zae catalog remove <id> --file-wrong` | once K.C53 is built: as `match` and `remove`, for a file that is another movie than the one that was meant; asks first, with the movie that will be missing | `identify`; `deleteItem`, each with `fileWrong` and the revision |
 | `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
 | `zae catalog edit <id>` | once K.C31 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with the title's fields as they are now, which its plan `item` reads, and each value given | the write of the section A title's fields, and `setMinAgeOverride` |
 | `zae catalog artwork <id>` | once K.C10 is built: for the poster and the backdrop, the picture in use and the other choices, each with its id, its source and its size | the choices of the section Pictures |
@@ -2244,8 +2488,8 @@ that is the owner's, or takes away something the console has today.
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change. A series has no tab episodes: its seasons stand on its page, above its tabs (K.C35) | approved |
 | K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | built |
 | K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go. On a series the tab stands under its seasons, and its head says the genres and the age (K.C35) | approved |
-| K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title and a year, the best first; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched | approved |
-| K.C9 | match by hand, and describe by hand | Catalog console | identify: a dialog with a title and a “tmdb id”; the match is taken unseen, and what happened is a line of the server's words; a title that is not matched is told by its missing ids alone | the section Match by hand and describe by hand: identify is named match by hand, and its dialog has a search by title and year, the matches to choose from, the id, what a match replaces, and the toast; describe by hand on the tab details; the banner of a title that is not matched; both reached from a scan's page | approved |
+| K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title or an id and a year, the best first, each with its length and the titles of the library that have it; without words, by what the catalog keeps of the search; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched (rewritten 2026-12-30, before it was built) | approved |
+| K.C9 | match by hand, and describe by hand | Catalog console | identify: a dialog with a title and a “tmdb id”; the match is taken unseen, and what happened is a line of the server's words; a title that is not matched is told by its missing ids alone | the section Match by hand and describe by hand: identify is named match by hand, and its dialog has the file beside the match, picture, title, year and length, one search by title or id and year, the matches to choose from with their length and whether the library has them, and the toast; describe by hand on the tab details; the banner of a title that is not matched; both reached from a scan's page. Names and values, no sentence (rewritten 2026-12-30, before it was built). The other answers of the dialog are K.C51 | approved |
 | K.C10 | A title's pictures: the choices, one by hand, an upload | Server | one poster and one backdrop for a title, the match's, else a frame of its file; no other choice is kept; the one route that takes a picture is the analyzer's, inside the cluster | katalog-manager offers what the section Pictures sets out: the choices for a poster and a backdrop with their source and size, `setPicture`, `clearPicture`, and an upload under `/api/manage` of a JPEG or PNG of at most 25,000,000 bytes; a picture chosen or uploaded is kept by hand; a collection's pictures the same way | approved |
 | K.C11 | artwork | Catalog console | the poster in the page's head, and no way to change it | the tab artwork of the section artwork: for the poster and the backdrop the picture in use with its source, the choices as a grid with use this, upload, and use the catalog's choice | approved |
 | K.C12 | A failed verification is kept | Server | the verifier keeps a version it could not verify in its own memory, says why in its log, and tries again 6 hours later, then longer; a version answers when and how far it was verified, and nothing of a failure | katalog-manager keeps, for a version, when its last verification failed, what did not hold and when it is tried again, across a restart, and answers them with the version (section A failed verification) | approved |
@@ -2280,6 +2524,12 @@ that is the owner's, or takes away something the console has today.
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | built |
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
+| K.C48 | What a match was made by, and what speaks against it | Server | a title keeps the metadata service's id and nothing of how it was found; an equal title is taken whatever the year; the match's length stands in the title and is never compared with the file's | katalog-manager keeps of each match its revision, by whom, when, its length and the cleaned name and year it was searched by, the name in its database alone; it compares them as the section Matches to check says, and answers `Item.matchCheck` and `matchChecks`. Which match is taken stays as it is. For titles from before, the length alone | proposed |
+| K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | proposed |
+| K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `revision` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | proposed |
+| K.C51 | matches to check, and the four answers | Catalog console | nothing shows a title that may be matched to the wrong movie | after K.C8, K.C9, K.C48 and K.C50: the third part of needs attention (section Matches to check), and the choice **wrong** with `match`, `file`, `part` and `nothing` in the dialog match by hand (section The dialog match by hand) | proposed |
+| K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api with the platform's service account, puts it to 0 with an answer, and katalog-api answers a title's `match` with its revision and its answer (section Matches); the chart gives chino-api that account. With 6.C32 ([the title page](../chino/title-actions.md)) | proposed |
+| K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50 | proposed |
 
 ## States
 
@@ -2315,7 +2565,9 @@ as the rules view does today.
 | A subtitle file is refused | the dialog stays open, with the reason over its buttons: too large, “The file is larger than 5 MB.”, which the console checks before it sends the file; not UTF-8, “The file is not UTF-8 text. Save it as UTF-8.”; no cue, “The file holds no subtitle.”; a cue that ends before it starts, “A subtitle in the file ends before it starts.”; no version in the library, “This title has no version in the library yet. A subtitle can be added once it has one.”; there already, the dialog closes and the toast says “This subtitle is there already” |
 | An extra is refused | the dialog stays open: the file is an extra already, “This file is an extra of Big Buck Bunny already.”; anything else, “Couldn't add the extra.”, with the server's reason under **details** |
 | A folder can't be taken | in the folder chooser, the reason stands under the folder's name, in the server's sentence, “This folder is already in a library.”, and the chooser's button is closed while that folder is open. A refusal that comes only when the folder is added shows the server's sentence in a banner in the chooser, which stays open |
-| The matches can't be asked | in the dialog match by hand: no key, “The catalog has no key for TMDB. Set one in catalog admin, under settings.”; no answer, “Can't reach TMDB.”, with **try again**; nothing found, “No match for “Big Buck Bunny” (2008). Change the words or the year, or give the id.” |
+| The matches can't be asked | in the dialog match by hand, in the list's place: no key, `key not set`, with **open settings**; no answer, `matches not loaded`, with **try again**; nothing found, `matches 0`. The file and the match stand; `part`, `nothing` and **remove file** work on |
+| A match can't be written | the dialog stays open under a banner: the reference database did not answer, `not matched`, with **try again**; the title was matched or answered meanwhile, `match changed`, with **reload**; anything else, `not matched` or `not saved`, with **details** |
+| A match just put right | the title's page shows the new texts at once, the frame of the file for its poster, and no people until they are there |
 | The choices of a picture can't be asked | the picture in use and the pictures beside the files show, under a warning banner: “Couldn't ask TMDB for pictures.”, with **try again** |
 | An export is refused | the dialog stays open, with the server's sentence over its buttons: “Two exports are running. Try again in a minute.” Where no answer comes at all, “Couldn't export the title.”, with the reason by cause and **details** |
 | An export breaks off while it downloads | the browser says so in its own list of downloads, because the connection breaks and the file is never ended as if it were whole; the tab shows nothing, and **export as one file** starts a new one |
@@ -2334,7 +2586,8 @@ built keeps its words.
 | The side navigation of catalog | the group “work”: “movies” · “series” · “collections” · “other” |
 | The side navigation of catalog admin | the group “work”: “needs attention” · “scans” · “activity” · “processing” · “rules” · “leftovers” · the group “setup”: “libraries” · “settings” |
 | needs attention | the headings “failed steps” · “titles that break a rule” · their counts “12” · the columns “title” · “step” · “attempts” · “last error” · “failed” · “next retry”, its values as the view processing writes them · “retry” · “all in processing” · the rules by the names the view rules gives them, each with its count · “all in rules” · a screen reader's “needs attention, 12” |
-| needs attention, nothing to fix | “nothing needs attention” · “No processing step has failed, and every title keeps the rules.” · “open scans” |
+| needs attention, matches to check | the heading “matches to check” · “length” · “94 min” · “movie” · “series” · “year” · “name” · “differs” · “viewers” · “match by hand” · “show 10 more” · “couldn't load the matches to check” |
+| needs attention, nothing to fix | “nothing needs attention” · “open scans” |
 | The top bar | the search “search apps…”, its results and the bell's words as [the home page](../portal/home.md#words) and the portal's bell have them · where portal-api doesn't answer, under the search “Can't reach the portal.” |
 | The window's title | “movies · catalog · zaentrum” · “series · catalog · zaentrum” · “Big Buck Bunny · catalog · zaentrum” · “needs attention · catalog admin · zaentrum” · “scans · catalog admin · zaentrum” |
 | Every list | “clear all” · the count “2,644” · “312 of 2,644” · under the table “50 of 312” · “show 50 more” · “show 12 more” · “download CSV” · “Couldn't download the CSV.” · “filters” · “filters · 2” |
@@ -2356,8 +2609,9 @@ built keeps its words.
 | details, under the form | “runtime” · “external ids” · “library” · “added” · “move” · the dialog “move title” · “Library” · “cancel” · “move title” · “Moved to Kids” · “Couldn't move the title.” |
 | details, the foot | “unsaved changes” · “cancel” · “save changes” · “Details saved” · “No changes to save” |
 | details, the mistakes | “Give the title a name of 1 to 255 characters.” · “Use 255 characters at most.” · “Use a year from 1888 to 2100.” · “Use 20 genres at most, each of 80 characters at most.” · “Use a whole number from 0 to 21.” · “2 fields need a fix: Year and Minimum age (years).” |
-| details, the banners | “This title is not matched.” · “match by hand” · “describe by hand” · “Saving keeps these details by hand. Enrichment won't look for a match again.” · “Described by hand. Enrichment doesn't look for a match.” · “Couldn't save the details.” · “Couldn't save the details. Enrichment can't be asked now, so nothing was changed.” |
-| match by hand | the dialog's title “match by hand” · “Title” · “Year” · “search” · “Big Buck Bunny (2008)” · “TMDB 10378” · “TMDB id” · “Use it when the search doesn't find the title.” · “The match's genres, trailers and pictures replace this title's. What is kept by hand, or comes from the files beside the title, stays.” · “The series' episodes are matched again too.” · “cancel” · “match” · “Matched to Big Buck Bunny (2008)” · “No match for “Big Buck Bunny” (2008). Change the words or the year, or give the id.” · “The catalog has no key for TMDB. Set one in catalog admin, under settings.” · “Can't reach TMDB.” · “try again” · “Couldn't match the title.” |
+| details, the banners | “match” · “not matched” · “by hand” · “match by hand” · “describe by hand” · “kept by hand” · “after saving” · “Couldn't save the details.” · “Couldn't save the details. Enrichment can't be asked now, so nothing was changed.” |
+| match by hand | the dialog's title “match by hand” · “file” · “movie” · “series” · “picture” · “name” · “differs” · “year” · “length” · “94 min” · “episodes” · “viewers” · “wrong” with “match” · “series” · “file” · “part” · “nothing” · “answered” · “title or id” · “search” · “Big Buck Bunny (2008)” · “id 10378” · “matched” · “in library” · “missing again” · “cancel” · “match” · “remove file” · “save” |
+| match by hand, the toasts and banners | “matched” · “match right” · “file a part” · “file removed” · “key not set” · “open settings” · “matches not loaded” · “matches 0” · “not matched” · “not saved” · “match changed” · “reload” · “try again” · “details” |
 | artwork | “poster” · “backdrop” · “in use” · “enrichment” · “files” · “uploaded” · “a frame of the file” · “1000 × 1500” · “use this” · “upload” · “A JPEG or PNG of 25 MB or less. A poster is upright, 2 : 3; a backdrop is wide, 16 : 9.” · “use the catalog's choice” · “This episode has no poster of its own and shows its series'.” · “This episode has no backdrop of its own and shows its series'.” |
 | artwork, the toasts and banners | “Poster changed” · “Backdrop changed” · “Poster uploaded” · “Backdrop uploaded” · “Couldn't change the picture.” · “Couldn't ask TMDB for pictures.” · “This file is not a JPEG or PNG picture.” · “The picture is larger than 25 MB.” · “The picture can't be read. Save it again as JPEG or PNG.” |
 | artwork, no other choice | “no other pictures” · “Enrichment and the title's folder have no other picture of this kind.” |

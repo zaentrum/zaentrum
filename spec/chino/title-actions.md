@@ -509,7 +509,8 @@ smaller button does something else.
 On a title's page, in this order:
 
 **play**, or **resume 1:43** and **start over** · **trailer** · add to list ·
-watched · liked · **download**
+watched · liked · **download** · the page's menu, with **wrong movie**
+(section 6.5.5, 6.C31)
 
 Figure 6.15 shows the row on a movie in three states, at the phone's size,
 where the row has **download**.
@@ -641,6 +642,72 @@ actions line.
   takes it off: a menu item says what it does, as the design system's menus do. On home's continue watching it also offers **remove from continue
   watching** ([chapter 4](./home.md)).
 
+### 6.5.5 Wrong movie
+
+With 6.C31. A person who sees that a title is another movie than its page
+says presses **wrong movie**, on a show **wrong show**, on an episode **wrong
+episode**. It is the same in all four apps: the last control of the title row
+and of an episode's actions line is a menu button, the three small squares of
+a card's menu (section 6.5.4), and the menu holds this one item. Figure 6.18
+shows it.
+
+![Figure 6.18: wrong movie in the menu of a title's page: on a computer, on a phone, on a TV](./img/wrong-movie.png)
+
+Figure 6.18: **wrong movie** in the menu of a title's page: on a computer, on
+a phone, on a TV.
+
+- **One press, no question.** The item changes to `wrong movie · reported`,
+  with a check before it, and the menu stays open. Pressed again it takes the
+  word back.
+- **The states**, which stand in the item, after the word:
+
+| State | When | Pressing it |
+|---|---|---|
+| none | nothing was said, or 30 days have passed since the answer | reports it |
+| `reported` | this person said it, and nobody has answered | takes it back |
+| `corrected` | the title was matched anew since | reports the new match |
+| `checked` | an admin said the match is right, or that the file is a part | reports it again |
+
+- **No message.** Nothing else tells of it: no toast, no notification, no
+  number and no name. Nobody sees that somebody else reported a title.
+- **Once for each person, title and match.** A title they reported on one
+  device is reported on all of them.
+- **Where it isn't there.** The item is offered where `GET /api/config` says
+  `features.wrongTitle`, which needs chino-api's database and a catalog that
+  takes the number. Without it the menu and its button are not drawn. It isn't
+  offered on a downloaded title while the server can't be reached.
+- **Everyone may say it**, a child's profile and a person with an age limit
+  too, of every title they may see. That matters most for them: a wrong match
+  brings a wrong age rating. Once a title is put right and its new age is over
+  their limit, its page says “you don't have access to this”, as for any
+  title.
+- **On a TV** the button is the last stop of the row; in an episode's row it is
+  the last at the row's end. The focus opens on **wrong movie**, OK presses it
+  and back closes the menu, the focus on its button again.
+- **It couldn't be sent.** The item keeps the state it had and says `not
+  sent`; pressing it tries again.
+
+**The server** (6.C32). chino-api keeps who said it, and tells the catalog how
+many:
+
+| Route | Does |
+|---|---|
+| `PUT /api/v1/items/{id}/wrong` | keeps the word of the account for the title's match of now; 200 with `{"state": "reported"}`, also when it was said before; 404 for a title the account may not see; 429 after 20 in 10 minutes |
+| `DELETE /api/v1/items/{id}/wrong` | takes it back; 200 with `{"state": null}` |
+| `GET /api/v1/items/{id}` | as today, and new: `wrong`: `null`, `"reported"`, `"corrected"` or `"checked"`; on each episode of a show too |
+
+- **Kept**: the account's id, the title's id, the revision of the match, and
+  when. Nothing else: no device, no text, no picture.
+- **For how long**: until it is taken back, until 30 days after the answer, or
+  until the title or the account is deleted, whichever is first.
+- **The catalog gets the number alone**, whole each time, over HTTP and with
+  the platform's service account; it needs no event bus. A number that couldn't be sent is sent again
+  every minute. After an answer the catalog refuses the number of the old
+  match, and chino-api then asks for the title's match again.
+- **Who may read it.** The number: the catalog's admins, in needs attention
+  ([the catalog console](../catalog/console.md), section Matches to check).
+  Who said it: nobody. No route answers it, to an admin neither.
+
 ## 6.6 Play on a show
 
 A show isn't played itself: its episodes are. So a show's first button plays
@@ -653,13 +720,13 @@ an episode, and names it by its code, which keeps its capitals:
 | The last episode watched was finished | **play S01E02**, the next one |
 | Every episode finished | **play S01E01** |
 
-Figure 6.18 shows the row in the first three cases, at the computer's size.
+Figure 6.19 shows the row in the first three cases, at the computer's size.
 The code keeps its capitals inside the lowercase button, as the design system
 keeps a name's.
 
-![Figure 6.18: The row on a show: nothing watched yet; an episode partly watched; the last episode watched finished](./img/title-row-series.png)
+![Figure 6.19: The row on a show: nothing watched yet; an episode partly watched; the last episode watched finished](./img/title-row-series.png)
 
-Figure 6.18: The row on a show: nothing watched yet; an episode partly watched;
+Figure 6.19: The row on a show: nothing watched yet; an episode partly watched;
 the last episode watched finished.
 
 - The episode's position shows in its row below (figure 6.11), not in the
@@ -706,7 +773,7 @@ the last episode watched finished.
 - The row plays the episode, from where the person stopped, else from its
   beginning. The actions line is apart from it: none of its controls plays.
 - The actions line has the title row's order: add to list · watched ·
-  download. It runs under the description on a computer and on a phone held
+  download · the menu with **wrong episode** (section 6.5.5). It runs under the description on a computer and on a phone held
   sideways, under the still and the text on a phone held upright, and at the
   row's end on a TV.
 
@@ -815,7 +882,7 @@ has today. The frame itself, the top bar, the tabs and the rail, belongs to
 | No. | Change | Apps | Today | Target | Status |
 |---|---|---|---|---|---|
 | 6.C1 | The frame on the title page | Web, Phone app, Android TV, Samsung TV | Web: none; back and home float over the still, and on a phone held upright the poster covers them (figure 6.3). Phone app: a bar of its own with back and home, no tabs, and no bar while the page loads or when it couldn't load. Android TV, Samsung TV: no rail, nothing at the top | the frame of [chapter 2](./frame.md) with no view current, in every state of the page: the rail and the top bar on a computer; on a phone the back arrow and the title's name in place of the bar, with the tabs, or the rail held sideways; on a TV the rail (figures 6.7 to 6.10). The page has no home button of its own | approved |
-| 6.C2 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web, Phone app: a spinner alone. Android TV: “Loading…”. Samsung TV: a spinner and “Loading…” | nothing for 0.4 seconds, then grey blocks in the page's shape (figure 6.19) | approved |
+| 6.C2 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web, Phone app: a spinner alone. Android TV: “Loading…”. Samsung TV: a spinner and “Loading…” | nothing for 0.4 seconds, then grey blocks in the page's shape (figure 6.20) | approved |
 | 6.C3 | No words on the still | Web, Phone app, Samsung TV | Web: the name, the tagline, the facts and the genres stand on the still's dimmed foot (figure 6.1). Phone app: the same from 600 dp wide. Samsung TV: the top half of the page stands on it | the still fades into the page's colour before the first words; only the poster reaches up into it (figure 6.7, parts 1 and 2) | approved |
 | 6.C4 | Upright: the poster beside the name | Web, Phone app | below 768 px (Web) or 600 dp (Phone app) wide, the poster, 192 wide, stands above the name (figure 6.3) | below 600 dp wide, the poster 96 dp wide beside the name, the facts on up to three lines, the row in view without scrolling (figure 6.8) | approved |
 | 6.C5 | Sideways: the computer's layout at the phone's size | Web, Phone app | Web: from 768 px the computer's layout, the poster 256 px beside the name and the row beside it, wrapping (figure 6.4). Phone app: from 600 dp the poster, 192 dp, beside the name and the row | from 600 dp wide, figure 6.9: the still a band, the poster 96 dp beside the name, the facts on one line, the row under them on as few lines as fit, the people three to a line; the episodes as in figure 6.13; turning the phone as section 6.3.4 says | approved |
@@ -837,37 +904,39 @@ has today. The frame itself, the top bar, the tabs and the rail, belongs to
 | 6.C21 | Opened on an episode, the first button names it | Web, Phone app | the first button names the episode the show's page plays anyway, not the one it was opened on | that episode until the person plays on: **resume S01E03** where it was stopped part way, else **play S01E05** (section 6.6) | approved |
 | 6.C22 | Samsung TV: an episode opens its show's page | Samsung TV | an episode from continue watching or a notification opens a page of its own, without seasons | its show's page, that season open, the row marked with the blue bar and the focus on it (section 6.7.4) | approved |
 | 6.C23 | TV: where the focus starts and where it comes back | Android TV, Samsung TV | Android TV: the code sets no first focus. Samsung TV: back from another page or from the player loads the page again, the focus on play | the focus starts on **play** or **resume**; back puts it on the card or the name that opened a page, the page scrolled as it was; back from the player keeps the page (sections 6.3.5, 6.8.4) | approved |
-| 6.C24 | Couldn't load, removed and no access, by cause | Web, Android TV, Samsung TV | Web: a quiet back beside try again. Android TV: no access says “you don't have access to this title”. Samsung TV: one red line, “Could not load this title: chino-api 503.”, also for 404 and 403; no button | figures 6.20 to 6.22 and the table of section 6.10, the design system's empty state: its error picture, the reason by cause, try again alone and details; its empty picture with “this title isn't in the library anymore” or “you don't have access to this”, each with back | approved |
+| 6.C24 | Couldn't load, removed and no access, by cause | Web, Android TV, Samsung TV | Web: a quiet back beside try again. Android TV: no access says “you don't have access to this title”. Samsung TV: one red line, “Could not load this title: chino-api 503.”, also for 404 and 403; no button | figures 6.21 to 6.23 and the table of section 6.10, the design system's empty state: its error picture, the reason by cause, try again alone and details; its empty picture with “this title isn't in the library anymore” or “you don't have access to this”, each with back | approved |
 | 6.C25 | The episodes that couldn't load say so | Phone app, Android TV, Samsung TV | the episodes are left out without a word | the design system's empty state at its small size in their place: “couldn't load the episodes”, the reason and **try again**, the rest of the page as it is (section 6.10) | approved |
 | 6.C26 | The collections a title is part of | Web, Phone app, Android TV, Samsung TV | a title's page says nothing of a collection: “More like this” follows the people and a show's episodes | section 6.8.5: for each collection a title is in, three at most, a row headed **part of** and the collection's name, with the title's place after it, “2 of 5”, after the people or a show's episodes and before **more like this**: the collection's other titles in its order, up to 12, as posters with their status marks, with **see all** as the last card; the heading and **see all** open the collection's page (5.C22); a title in no collection has no such row | approved |
 | 6.C27 | How many times a title was watched, and when | Web, Phone app, Android TV, the server | the server keeps a viewing for each finished movie or episode, with its date (16.C29 to 16.C31), but a title's page shows only the watched mark: no count and no date. A mark set on a show's own page is kept for the show alone and adds no viewing to an episode. Samsung TV is left out of this row | Recommended: a movie's page (section 6.3), after the title row and before the description, says from the first viewing on how many times this account watched it, “watched once”, “watched 3 times”, and under that the day of every viewing, newest first, “5 nov 2026”; an episode row (section 6.7.2, figure 6.11) says the same of its episode, under its length. A show's page (section 6.4), in the movie's place, counts full run-throughs, “watched through once”, “watched through 2 times”, with the day each was completed, newest first: run k is complete when every episode outside the specials has at least k viewings, and its day is the latest of the episodes' k-th viewings, counted from each one's oldest. With no viewing, or no run complete, nothing is said. Days are those of the viewer's time zone. The server works out the numbers and the days from the viewings it keeps, so a viewing moved or deleted (16.C31) changes them; no app counts. An episode released in a later year than the day a run was completed does not undo that run; nor does one the server added after that day, where every episode counted in the run had been added by then. Such an excused episode is counted in run k only if it had k viewings by that day | built |
 | 6.C28 | Marking a whole show marks its episodes | Web, Phone app, Android TV, Samsung TV, the server | the watched control on a show's page, and in the web's, the phone app's and Android TV's card menu, sends the show's id alone: the show is marked and none of its episodes is, so no episode row shows the check or gains a viewing | Recommended: marking a whole show as watched marks every episode the server has, specials included; the server does this, and the apps send the show's id as now. It asks the day as any mark does (16.C30), and each episode not yet marked gets a viewing at the chosen day; an episode already marked gets none. **mark again** (16.C30) on a show adds a viewing at the chosen day to every episode. Taking the mark off a show takes it off every episode and keeps the viewings (16.C31). The show itself gets no viewing; its own mark is set and taken off with its episodes' | built |
 | 6.C29 | The total of every account on a title's page | Web, Phone app, Android TV, the server | a title's page and its episode rows show only this account's count (6.C27); the viewings of all accounts show as a number only on cards while **most watched here** orders them (5.C23). Samsung TV is left out of this row | Recommended: a movie's page (section 6.3), a show's page (section 6.4) and each episode row (section 6.7.2) also say how often the title was watched by all accounts, “all accounts: 5 times”, “all accounts: 1 time”, on a line of its own under this account's “watched …” line (6.C27) and above the days of its viewings; where this account has none, the line stands where its own would. A movie and an episode count their viewings. A show's page says the number that **most watched here** ranks it by (5.C23): its episodes' viewings divided by its number of episodes, the specials left out of both, only episodes the viewer may see, always to one decimal, “all accounts: 1.5 times”, “all accounts: 1.0 times”. The line shows from the first viewing of any account on, also when every viewing is this account's own; without one, nothing is said. A show with a viewing whose number rounds to nothing says “all accounts: 0.0 times”, as its card does. Everyone signed in sees it. No name, no date and no number of accounts of another account is shown, and no number of accounts is needed before the line shows. The server counts; no app does | built |
 | 6.C30 | A long list of viewing days | Web, Phone app, Android TV | a title's page and its episode rows list the day of every viewing or completed run-through (6.C27), so a title watched many times makes a long list; in the phone app one line a day. Samsung TV is left out of this row | Recommended: a movie's page (section 6.3) and a show's page (section 6.4, the days of its run-throughs) show the 3 newest days and then “and 12 more”, the number of the rest; with 3 or fewer days nothing changes. The 3 days stand side by side, wrapping, the same in every app. Selecting “and 12 more” opens, in the same place, a small box of limited height that holds all the days, newest first, and scrolls inside itself; “show less” closes it again. The page never shows the whole list at full height. On Android TV the remote reaches “and 12 more”, up and down scroll the box, and the focus can leave it. An episode row (section 6.7.2) shows its 3 newest days and “and 12 more” as text alone, which can't be selected; the account's watch history ([section 16.5](./settings.md#165-the-account)) lists every viewing. The count lines (6.C27, 6.C29) don't change | built |
+| 6.C31 | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | nobody but an admin can say that a title is the wrong movie, and an admin only by a bug report in words; no title's page has a menu | section 6.5.5: a menu button at the end of the title row and of an episode's actions line, the same in all four apps, with one item, one press, and the states reported, corrected and checked in it. After 6.C32 | proposed |
+| 6.C32 | chino-api keeps who said it and tells the catalog how many | the server | none | section 6.5.5, The server: `PUT` and `DELETE /api/v1/items/{id}/wrong`, `wrong` on a title and on its episodes, `features.wrongTitle`; the account, the title, the match and the time kept until 30 days after the answer, and deleted with the account; the number sent to katalog-manager over HTTP. After K.C52 ([the catalog console](../catalog/console.md)) | proposed |
 
 ## 6.10 States
 
 The title page is drawn in figures 6.7 to 6.14 with everything loaded.
-Figures 6.19 to 6.22 show the states in between.
+Figures 6.20 to 6.23 show the states in between.
 
-![Figure 6.19: The title page loading, on a TV](./img/title-loading-tv.png)
+![Figure 6.20: The title page loading, on a TV](./img/title-loading-tv.png)
 
-Figure 6.19: The title page loading, on a TV.
+Figure 6.20: The title page loading, on a TV.
 
 While the page loads, it shows nothing for the first 0.4 seconds, and after
 that grey blocks in the shape of the still, the poster, the name, the facts,
 the row and the description, as the design system's
 [loading and progress](https://nalet.github.io/design-system/patterns/loading-and-progress/)
-describes. Figure 6.19 shows them on a TV; a computer and a phone show the same
+describes. Figure 6.20 shows them on a TV; a computer and a phone show the same
 blocks in their own layout.
 
-![Figure 6.20: The title page when it couldn't load, on a phone](./img/title-couldnt-load-phone.png)
+![Figure 6.21: The title page when it couldn't load, on a phone](./img/title-couldnt-load-phone.png)
 
-Figure 6.20: The title page when it couldn't load, on a phone.
+Figure 6.21: The title page when it couldn't load, on a phone.
 
 1. **What couldn't load, and why**, in the design system's empty state with
    its error picture: “couldn't load this title”, and under it the reason as
-   far as the app can tell. Figure 6.20 shows the case where the server ran
+   far as the app can tell. Figure 6.21 shows the case where the server ran
    into a problem; [chapter 17](./errors.md) lists every cause and its
    sentence.
 2. **try again** loads the page again. It takes the focus first.
@@ -876,17 +945,17 @@ Figure 6.20: The title page when it couldn't load, on a phone.
    banner's details, under the button: the figure was made while the design
    system's empty state had none of its own, which it has since 0.5.0.
 
-Held sideways, as figure 6.21 shows, the same words stand in the middle of the
+Held sideways, as figure 6.22 shows, the same words stand in the middle of the
 page, beside the rail and under the slimmer bar, at the empty state's small
 size, so **try again** and **details** stay in view.
 
-![Figure 6.21: The title page when it couldn't load, on a phone held sideways](./img/title-couldnt-load-side-phone.png)
+![Figure 6.22: The title page when it couldn't load, on a phone held sideways](./img/title-couldnt-load-side-phone.png)
 
-Figure 6.21: The title page when it couldn't load, on a phone held sideways.
+Figure 6.22: The title page when it couldn't load, on a phone held sideways.
 
-![Figure 6.22: A title that isn't in the library anymore, on a computer](./img/title-removed-computer.png)
+![Figure 6.23: A title that isn't in the library anymore, on a computer](./img/title-removed-computer.png)
 
-Figure 6.22: A title that isn't in the library anymore, on a computer.
+Figure 6.23: A title that isn't in the library anymore, on a computer.
 
 1. **What is true**: “this title isn't in the library anymore”, in the
    design system's empty state with its empty picture, as nothing is there to
@@ -897,15 +966,16 @@ Figure 6.22: A title that isn't in the library anymore, on a computer.
 
 | State | What the page shows |
 |---|---|
-| Loading | Figure 6.19 |
-| Couldn't load | Figures 6.20 and 6.21, with the sentence for the cause |
-| The title was removed | Figure 6.22 |
-| The person may not see it | The empty state of figure 6.22 with “you don't have access to this” and **back** |
+| Loading | Figure 6.20 |
+| Couldn't load | Figures 6.21 and 6.22, with the sentence for the cause |
+| The title was removed | Figure 6.23 |
+| The person may not see it | The empty state of figure 6.23 with “you don't have access to this” and **back** |
 | The sign-in has expired | Nothing of its own: the app renews the sign-in and loads the page; only a refused sign-in leads to signing in, and back to the page |
 | A show's episodes couldn't load | The rest of the page; in the episodes' place, the empty state at its small size: “couldn't load the episodes”, the reason and **try again** |
 | No description, no people, nothing like it | Each part is left out, and nothing says it's missing |
-| The phone app can't reach the server | A downloaded title's page is built from what is on the phone, with the banner on top ([chapter 13](./downloads.md)); any other title's page is figure 6.20 without the sentence, which the banner says |
+| The phone app can't reach the server | A downloaded title's page is built from what is on the phone, with the banner on top ([chapter 13](./downloads.md)); any other title's page is figure 6.21 without the sentence, which the banner says |
 | A collection's other titles couldn't load | Its row is left out, and nothing says it's missing |
+| The person said that the title is the wrong one | Figure 6.18: the state in the page's menu, and nothing on the page |
 
 ## 6.11 Words
 
@@ -916,6 +986,7 @@ Figure 6.22: A title that isn't in the library anymore, on a computer.
 | The row's icon buttons, for screen readers | add to Watchlist · in your Watchlist · mark as watched · watched · like · liked |
 | The list picker | lists · none · Watchlist · 2 chosen · create list · clear lists |
 | A card's menu | play · resume · mark as watched · mark as unwatched · remove from continue watching |
+| The page's menu, and an episode's | wrong movie · wrong show · wrong episode · reported · corrected · checked · not sent · for screen readers: more for Tears of Steel · more for S01E03 |
 | The facts | 2012 · 12 min · 1 h 32 min · science fiction · 6.6 · FSK 12 · 12+ · movie · show |
 | The people | starring · full cast (12) · show less · Created by · Director · Directors · Writer · Writers · Producer · Producers · Music · Cinematography · Editor · Editors · Subtitles |
 | Subtitle languages on a TV, when they don't fit | “Arabic, Chinese, English, +12 more” |

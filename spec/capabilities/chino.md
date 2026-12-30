@@ -220,6 +220,7 @@ A movie's or a show's page: what it is, its seasons and episodes, its extras, wh
 | Open an episode on its show's page, at its row | person | built | built | built | no | [6.7.4](../chino/title-actions.md#674-opened-on-an-episode) |
 | See which parts of a title the server found: intro, credits, recap | person | built | built | no | built | [6.2.5](../chino/title-actions.md#625-feature-by-feature) |
 | See titles like this one | person | built | built | built | built | [6.8.3](../chino/title-actions.md#683-more-like-this) |
+| Say that a movie, a show or an episode is another one than its page says | person | no | no | no | no | [6.5.5](../chino/title-actions.md#655-wrong-movie) |
 | Like a title | person | built | built | built | no | [6.5.3](../chino/title-actions.md#653-on-and-off) |
 | Show a viewer capped at an age rating only the titles the cap allows | system | built | built | built | built | — |
 | Choose which cut of a title plays: theatrical, director's, extended | person | no | no | no | no | [versions](../../docs/library/versions.md) |
@@ -232,6 +233,7 @@ A movie's or a show's page: what it is, its seasons and episodes, its extras, wh
 - Open an episode on its show's page, at its row: from continue watching, next up or a notification; Samsung opens a page of the episode alone, without seasons
 - See which parts of a title the server found: intro, credits, recap: “Analyzed” on the title page; recommended to go, as the player shows the parts on its seek bar
 - See titles like this one: titles that share genres and people, as the server ranks them
+- Say that a movie, a show or an episode is another one than its page says: Proposed: one press, no text; the admins see how many said it, never who
 - Like a title: the heart on the title page; the server keeps it, no screen lists what was liked
 - Show a viewer capped at an age rating only the titles the cap allows: the server holds every route to the cap; a title past it answers as one not there, and lists leave it out
 - Choose which cut of a title plays: theatrical, director's, extended: the library format records a version's cut; the apps play the current version
@@ -246,6 +248,7 @@ A movie's or a show's page: what it is, its seasons and episodes, its extras, wh
 | `open-episode-in-show` | 6.C21, 6.C22, 8.C12 | build | `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/series/{id}/episodes` | — |
 | `see-analyzed-parts` | 6.C14 | build, the rest ruled out | `chino-api GET /api/v1/items/{id}`, `katalog-api GET /items/{id}` | — |
 | `see-similar-titles` | 6.C17 | — | `chino-api GET /api/v1/items/{id}/similar`, `katalog-api GET /items/{id}/similar` | `similar-size` |
+| `report-wrong-movie` | 6.C31, 6.C32 | build | — | — |
 | `like-title` | 6.C9 | build | `chino-api PUT /api/v1/me/likes/{id}`, `chino-api DELETE /api/v1/me/likes/{id}`, `chino-api GET /api/v1/me/likes` | — |
 | `limit-to-age-cap` | 6.C24, 7.C10 | — | `katalog-api GET /api/v1/visible` | `unrated-for-capped` |
 | `choose-cut` | — | later | — | — |

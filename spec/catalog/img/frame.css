@@ -24,6 +24,53 @@ figure { margin: 0; }
 /* a title breaks between words, never inside one */
 .kat__wholewords .kat__break { overflow-wrap: break-word; }
 
+/* ── new: matches to check, and the dialog match by hand ────────────── */
+.kat__navcount { margin-left: auto; font-family: var(--ff-mono); font-size: 0.75rem; color: var(--state-warning); }
+.kat__part { display: flex; flex-direction: column; gap: var(--s-2); }
+.kat__part-count { color: var(--fg-dim); font-weight: 400; }
+.kat__checks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.kat__check { display: grid; grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); align-items: center; padding: var(--s-3); border-bottom: 1px solid var(--border); }
+.kat__check .kat__pic { width: 3rem; height: 4.5rem; }
+.kat__check-title { font-size: 0.875rem; color: var(--cloud-blue); }
+.kat__signs { display: flex; flex-direction: column; gap: 0.125rem; font-size: 0.8125rem; }
+.kat__sign b, .kat__pair b { font-weight: 400; color: var(--fg-muted); }
+.kat__pic { display: block; background-size: cover; background-position: center; background-color: var(--surface-2); }
+.phone .kat__check { grid-template-columns: 3rem minmax(0, 1fr); padding-inline: 0; }
+/* the file beside the match */
+.kat__beside { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2) var(--s-4); align-items: end; font-size: 0.8125rem; }
+.kat__beside > .hd { font-family: var(--ff-mono); font-weight: 600; color: var(--fg); }
+.kat__beside > .nm { color: var(--fg-muted); }
+.kat__beside .kat__pic.still { width: 11rem; height: 6.1875rem; }
+.kat__beside .kat__pic.post { width: 4.125rem; height: 6.1875rem; }
+.kat__off { color: var(--state-warning); display: inline-flex; align-items: center; gap: var(--s-1); }
+.kat__off svg { width: 0.875rem; height: 0.875rem; }
+.kat__fits { color: var(--state-success); }
+.kat__dialog { display: flex; flex-direction: column; gap: var(--s-4); }
+.kat__wrong { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; font-size: 0.8125rem; }
+.kat__wrong > .nm { color: var(--fg-muted); margin-right: var(--s-2); }
+.kat__find { display: grid; grid-template-columns: minmax(0, 1fr) 6rem auto; gap: var(--s-2); align-items: end; }
+.kat__cands { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); }
+.kat__cand { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 0 var(--s-3); align-items: center; padding: var(--s-2) var(--s-3); border-left: 2px solid transparent; }
+.kat__cand + .kat__cand { border-top: 1px solid var(--border); }
+.kat__cand.on { background: var(--surface-selected); border-left-color: var(--cloud-blue); }
+.kat__cand .kat__pic { width: 2.25rem; height: 3.375rem; }
+.kat__cand-title { font-size: 0.875rem; color: var(--fg); }
+.kat__cand-sub { font-size: 0.75rem; color: var(--fg-muted); }
+.kat__cand-end { text-align: right; font-size: 0.8125rem; }
+.computer > .nc-modal, .phone > .nc-modal { position: absolute; }
+.phone > .nc-modal { padding: 0; }
+.phone > .nc-modal .nc-modal__dialog { height: 100%; max-height: none; border: 0; max-width: none !important; }
+.kat__pair { font-size: 0.8125rem; }
+.phone .nc-modal__body { flex: 1; overflow: hidden; }
+.phone .nc-modal__footer { gap: var(--s-1); padding-inline: var(--s-3); }
+.phone .kat__beside .kat__pic.still { width: 7.5rem; height: 4.21875rem; }
+.phone .kat__beside .kat__pic.post { width: 2.8125rem; height: 4.21875rem; }
+.phone .kat__beside { column-gap: var(--s-3); }
+.phone .kat__find { grid-template-columns: minmax(0, 1fr) 4.5rem 2.125rem; }
+.phone .kat__find .nc-btn { padding: 0; }
+.phone .kat__find .nc-btn__label { display: none; }
+.phone .kat__find .nc-btn { width: 2.125rem; }
+
 /* ── new: an episode the library doesn't have ───────────────────────── */
 /* a row like any other, with nothing to open: no link and no hover, its title
    dim, and the frame of its picture drawn as an empty outline */

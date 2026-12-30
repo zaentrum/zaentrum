@@ -84,6 +84,7 @@ flowchart LR
   p_admin_commands["Everything an admin does, also from a terminal"]
   p_running_commands["Backups, storage and alerts, also from a terminal"]
   p_step_facts["The pipeline's facts and triggers"]
+  p_wrong_movie["A wrong movie noticed, reported and put right"]
   p_pipeline_profile["The pipeline's profile"]
   p_decision_points["The pipeline's decision points"]
   p_parity["What a face lacks"]
@@ -189,6 +190,9 @@ flowchart LR
   p_running --> p_running_commands
   p_descriptor_v2 --> p_running_commands
   p_groundwork --> p_step_facts
+  p_catalog_console --> p_wrong_movie
+  p_descriptor_v2 --> p_wrong_movie
+  p_step_facts --> p_wrong_movie
   p_groundwork --> p_pipeline_profile
   p_descriptor_v2 --> p_pipeline_profile
   p_step_facts --> p_decision_points
@@ -272,21 +276,22 @@ flowchart LR
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 4 | 1 | 0 |
-| 52 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
-| 53 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
-| 54 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
-| 55 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
-| 56 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
-| 57 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
-| 58 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
-| 59 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 1 | 4 | 0 |
-| 60 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
-| 61 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
-| 62 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
-| 63 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
-| 64 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
-| 65 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
-| 66 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
+| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 10 | 0 | 0 | 0 |
+| 53 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
+| 54 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
+| 55 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
+| 56 | [Addons in the apps: the server and the web](#addons-in-the-apps-the-server-and-the-web) | The capability descriptor's version 2 | 14 | 0 | 0 | 14 | 0 |
+| 57 | [Addons in the apps: the phone and the TVs](#addons-in-the-apps-the-phone-and-the-tvs) | Addons in the apps: the server and the web | 6 | 0 | 3 | 3 | 0 |
+| 58 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
+| 59 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
+| 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 1 | 4 | 0 |
+| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 6 | 0 | 0 |
+| 62 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
+| 63 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
+| 64 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
+| 65 | [Automations, also from a terminal](#automations-also-from-a-terminal) | Automations drawn and as code, in the portal | 1 | 0 | 1 | 0 | 0 |
+| 66 | [The free-space floor](#the-free-space-floor) | Automations, also from a terminal, Backups, storage and alerts, also from a terminal, Decisions handed to an automation | 2 | 0 | 2 | 0 | 0 |
+| 67 | [A viewer's bug report is a fact](#a-viewers-bug-report-is-a-fact) | Automations: the whole engine | 1 | 1 | 0 | 0 | 0 |
 <!-- end: packages -->
 
 <!-- generated: by-package -->
@@ -1203,6 +1208,23 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 | [S.C3](../catalog/pipeline.md#changes) | Facts of originals, versions, scans and campaigns | Server, Docs | approved |
 | [S.C4](../catalog/pipeline.md#changes) | Triggers on topics of their own | Server, Operator, Docs | approved |
 | [S.C5](../catalog/pipeline.md#changes) | The new topics on the broker and in the docs | Docs | approved |
+
+## A wrong movie noticed, reported and put right
+
+Proposed: the catalog says what speaks against a match, a viewer says wrong movie, an admin gives one of four answers, and nothing of the wrong movie stays (zaentrum/zaentrum#977). After: [The catalog console](#the-catalog-console), [The capability descriptor's version 2](#the-capability-descriptors-version-2), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers).
+
+| No. | Change | Where | Status |
+|---|---|---|---|
+| [6.C31](../chino/title-actions.md#69-changes) | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | proposed |
+| [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | proposed |
+| [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | proposed |
+| [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | proposed |
+| [K.C50](../catalog/console.md#changes) | The answers to a match | Server | proposed |
+| [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | proposed |
+| [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | proposed |
+| [K.C53](../catalog/console.md#changes) | The matches to check from the CLI | CLI, Server | proposed |
+| [L.C46](../catalog/library.md#changes) | A sort title by hand keeps two shows apart | Server | proposed |
+| [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | proposed |
 
 ## The pipeline's profile
 

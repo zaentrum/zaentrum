@@ -314,6 +314,44 @@ failed, and a reason it doesn't know is `other`.
 | `catalog.campaign.changed` | a campaign changed its state | `started`, `paused`, `resumed`, `done`, `stopped` | `campaign`, `reason`; `left`, the titles still to do; no `itemId` |
 | `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `automation`, the one it is asked of, `outcomes`, `answerBy`, `input` |
 
+With S.C20 two more, on what a title is:
+
+| Topic after the prefix | Published when | `outcome` | Beside the envelope |
+|---|---|---|---|
+| `catalog.item.matched` | a movie or a series got its first match, or another one | `matched`, the first; `changed` | `before` and `after`, the ids of the two matches, `before` absent with `matched`; `by`: `admin`, `automation`, `enrichment` |
+| `catalog.file.wrong` | an admin said that a title's file is not the movie or the episode it was taken for, or is a part of it | `other`, `part` | `missing`, the ids of what is no longer had, for an episode its series' with `seasonNumber` and `episodeNumber`; `kept`, whether the title stays in the catalog; `sourceId`, the file's, where one is known; `by`: `admin` |
+
+```json
+{ "eventId": "b2a4…", "itemId": "3f0c…", "type": "MOVIE", "source": "katalog-manager",
+  "occurredAt": "2026-12-30T10:12:04Z",
+  "externalIds": { "tmdb": "990211", "imdb": "tt9902110" },
+  "outcome": "changed", "by": "admin",
+  "before": { "tmdb": "990417", "imdb": "tt9904170" },
+  "after": { "tmdb": "990211", "imdb": "tt9902110" } }
+```
+
+```json
+{ "eventId": "b2a5…", "itemId": "3f0c…", "type": "MOVIE", "source": "katalog-manager",
+  "occurredAt": "2026-12-30T10:12:04Z",
+  "externalIds": { "tmdb": "990211", "imdb": "tt9902110" },
+  "outcome": "other", "by": "admin", "kept": true, "sourceId": "77d1…",
+  "missing": { "tmdb": "990417", "imdb": "tt9904170" } }
+```
+
+- **They are two**, as each comes without the other: a movie matched wrongly
+  leaves nothing missing, and a file that is removed or is a part has no new
+  match. A file kept as another movie sends both, in this order.
+- **Each is written in the transaction that makes it true**: `matched` with the
+  ids and the age rating, `wrong` with the answer or, for a file removed,
+  before the title goes.
+- **Enrichment that finds the same match again** sends none.
+- **Ids alone.** No title, no file, no name searched by, no reason and no
+  person.
+- **What follows is the reader's.** Whoever fetched a subtitle or a trailer by
+  the ids in `before` removes it; whoever fetched the file can ask for
+  `missing` again and leave out what it got the file from. The catalog asks for
+  nothing and knows of nobody who does. An automation can be started by both.
+
 An extra's original is told with `extraId` and `parentId` and never as its
 title's. A hold is one on a title or on a series, and may have no source: then
 `sourceId` is absent.
@@ -804,6 +842,7 @@ other choice last. A change that brings a topic names it in
 | S.C17 | An addon tells the catalog what a new file is before it has a place | Server, Docs | `takePlace` is told a new title's kind and size alone, and always answers at once; which place a handed-over file had is found by its size | section The storage of a new title, The addon's side, after L.C21: `about`, the answer `DECISION` with `askAgain`, and `place` in `POST /api/ingest`. `docs/extending/ingest.md` says how an addon asks, and asks again. While the point isn't there or isn't handed over, `about` changes no answer; a request without it is answered as today | approved |
 | S.C18 | The point before a title gets its storage | Server | a setting of the storages alone says where a new title goes | Recommended: section The storage of a new title, after S.C10, S.C17 and zaentrum/zaentrum#946: the point `before-storage`, offered with several storages alone, the storages' names as its outcomes, today's rule by default, 30 seconds. A storage that is away or full is no answer, and today's rule follows. Tests: with nobody it is handed to every place is as before; each row of the section's tables; an automation that is paused, late or wrong, and the eleventh file, hold no file longer than the deadline; two files of one size asked for at once. The other choice is that a title waits for the storage the automation named until that has room, which can hold it for good | approved |
 | S.C19 | A title says what chose its storage | Server, Catalog console, CLI | a title says which storage it is on, and not why | the same section, after S.C18, and Words: `Item.storageChoice` with the storage, what chose it and the reason; the tab steps shows them, and so does what `zae` prints of a title. A title from before says nothing | approved |
+| S.C20 | Facts of a match and of a wrong file | Server, Docs | a match leaves no trace on the bus: `item.enriched` says that a title was enriched, not to what it was matched before; a file that is another movie is told to nobody | section Facts, The other facts: `catalog.item.matched` and `catalog.file.wrong`, their schemas in zaentrum/schemas first, with an example each; katalog-manager sends the first with K.C49 and the second with K.C50 ([the catalog console](./console.md)). `docs/extending/events.md` names both topics | proposed |
 
 ## States
 

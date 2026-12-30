@@ -149,27 +149,27 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 166 | 152 | 3 | 11 | 160 | 14 |
+| [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 15 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 13 |
-| [the catalog and the pipeline](./catalog.md) | 61 | 43 | 10 | 8 | 40 | 9 |
+| [the catalog and the pipeline](./catalog.md) | 62 | 44 | 10 | 8 | 41 | 10 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 341 | 274 | 35 | 32 | 281 | 44 |
+| all | 343 | 276 | 35 | 32 | 283 | 46 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
-| Web | 98 | 21 | 29 | 192 | 1 |
-| Phone | 88 | 44 | 29 | 179 | 1 |
-| Android TV | 93 | 24 | 29 | 194 | 1 |
-| Samsung TV | 61 | 26 | 58 | 195 | 1 |
-| Portal | 57 | 16 | 29 | 239 | 0 |
-| Catalog console | 20 | 14 | 25 | 282 | 0 |
-| CLI | 59 | 13 | 44 | 225 | 0 |
-| Resource | 34 | 5 | 8 | 294 | 0 |
+| Web | 98 | 21 | 30 | 193 | 1 |
+| Phone | 88 | 44 | 30 | 180 | 1 |
+| Android TV | 93 | 24 | 30 | 195 | 1 |
+| Samsung TV | 61 | 26 | 59 | 196 | 1 |
+| Portal | 57 | 16 | 29 | 241 | 0 |
+| Catalog console | 20 | 14 | 26 | 283 | 0 |
+| CLI | 59 | 13 | 45 | 226 | 0 |
+| Resource | 34 | 5 | 8 | 296 | 0 |
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 623 | 585 | 38 | 27 | 398 | 194 | 0 |
+| 633 | 595 | 38 | 37 | 398 | 194 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 44 of the 341 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 46 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers

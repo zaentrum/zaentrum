@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  Matches to check and the dialog match by hand: the target figures of
+  spec/catalog/console.md (changes K.C9 and K.C51). Each <figure class="shot"
+  id="…"> becomes spec/catalog/img/<id>.png:
+    node scripts/render-mockups.mjs catalog [id …]
+  The design system is the package's own styles (ds/), the console's own rules
+  are console.css, the new parts are in frame.css, and console.js writes the
+  shell. The titles, the years, the ids and the pictures are made up.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>catalog admin · matches to check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds/nalet-0.11.8.css">
+<link rel="stylesheet" href="console.css">
+<link rel="stylesheet" href="frame.css">
+<script src="icons.js"></script>
+<script src="console.js"></script>
+</head>
+<body>
+
+<!-- needs attention with its third part -->
+<figure class="shot" id="matches-to-check-computer"><div class="computer tall"></div></figure>
+
+<!-- the dialog over it, the match wrong -->
+<figure class="shot" id="match-by-hand-computer"><div class="computer"></div></figure>
+
+<!-- the same on a phone: the match, the file, a part -->
+<figure class="shot" id="match-by-hand-phones"><div class="phone"></div><div class="phone"></div><div class="phone"></div></figure>
+
+<script>
+// catalog admin's icons, from Lucide (ISC), beside those of icons.js
+const lucide = (inner, size = '1rem') => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide nc-icon" aria-hidden="true">${inner}</svg>`;
+Object.assign(window.ICONS, {
+  'triangle-alert': lucide('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>'),
+  'folder-search': lucide('<path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><path d="m21 21-1.9-1.9"/><circle cx="17" cy="17" r="3"/>'),
+  activity: lucide('<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>'),
+  workflow: lucide('<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>'),
+  'list-checks': lucide('<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'),
+  'folder-x': lucide('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="m9.5 10.5 5 5"/><path d="m14.5 10.5-5 5"/>'),
+  folders: lucide('<path d="M20 17a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.9a2 2 0 0 1-1.69-.9l-.81-1.2a2 2 0 0 0-1.67-.9H8a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z"/><path d="M2 8v11a2 2 0 0 0 2 2h14"/>'),
+  'hard-drive': lucide('<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/>'),
+  settings: lucide('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'),
+  check: lucide('<path d="M20 6 9 17l-5-5"/>', '14'),
+  rotate: lucide('<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>', '14'),
+});
+const d = window.draw;
+const frames = (id) => [...document.querySelectorAll(`#${id} > div`)];
+
+// ---- pictures, drawn: a poster of a lighthouse, a frame of a night train, and others ----
+const svg = (w, h, inner) => `background-image:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${inner}</svg>`).replace(/'/g, '%27')}')`;
+const ART = {
+  lighthouse: svg(60, 90, '<rect width="60" height="90" fill="#24506b"/><circle cx="44" cy="18" r="9" fill="#f0c979"/><path d="M24 74 27 30h8l3 44z" fill="#e8e2d4"/><path d="M26 44h10l1 9H25zM25 62h13l1 9H24z" fill="#b84b3f"/><path d="M0 72q15-6 30 0t30 0v18H0z" fill="#12293a"/>'),
+  train: svg(160, 90, '<rect width="160" height="90" fill="#141722"/><rect y="62" width="160" height="28" fill="#0b0d14"/><rect x="14" y="26" width="132" height="38" fill="#3b2f3f"/><g fill="#f2c572"><rect x="24" y="34" width="20" height="14"/><rect x="52" y="34" width="20" height="14"/><rect x="80" y="34" width="20" height="14"/><rect x="108" y="34" width="20" height="14"/></g><circle cx="90" cy="41" r="4" fill="#3b2f3f"/><path d="M0 72h160M0 80h160" stroke="#4a5068" stroke-width="1.5"/>'),
+  nightline: svg(60, 90, '<rect width="60" height="90" fill="#1c1a2b"/><path d="M8 90 28 40h4l20 50z" fill="#3b3550"/><path d="M14 80h32M19 68h22M23 56h14" stroke="#8d86a8" stroke-width="2"/><circle cx="30" cy="32" r="7" fill="#f2c572"/>'),
+  ferry: svg(60, 90, '<rect width="60" height="90" fill="#7a5a3a"/><path d="M8 56h44l-7 14H15z" fill="#2b1c10"/><rect x="20" y="42" width="20" height="14" fill="#e6d3b3"/><path d="M0 70q15-5 30 0t30 0v20H0z" fill="#3b2817"/>'),
+  orchard: svg(60, 90, '<rect width="60" height="90" fill="#38543a"/><circle cx="30" cy="38" r="18" fill="#6f8f4c"/><rect x="27" y="50" width="6" height="26" fill="#3a2a1a"/><g fill="#c94f3f"><circle cx="22" cy="34" r="3"/><circle cx="36" cy="30" r="3"/><circle cx="34" cy="46" r="3"/></g>'),
+  coast: svg(60, 90, '<rect width="60" height="90" fill="#5b3550"/><path d="M0 60 22 34l14 16 24-20v60H0z" fill="#2a1626"/><circle cx="16" cy="20" r="6" fill="#e9a3b4"/>'),
+};
+const pic = (name, cls = '') => `<span class="kat__pic ${cls}" style="${ART[name].replace(/"/g, '&quot;')}"></span>`;
+
+// ---- needs attention ----
+const part = (name, count, inner) => `<section class="kat__part"><h3 class="nc-heading nc-heading--h3"><span>${name}</span> <span class="kat__part-count">${count}</span></h3>${inner}</section>`;
+const sign = (name, value, other) => `<span class="kat__sign"><b>${name}</b> ${value}${other ? ` <b>· ${other[0]}</b> ${other[1]}` : ''}</span>`;
+const CHECKS = [
+  ['lighthouse', 'Harbour Lights (2014)', [sign('length', '94 min', ['movie', '141 min']), sign('year', '1998', ['movie', '2014']), sign('name', 'differs'), sign('viewers', '3')]],
+  ['orchard', 'Pellam Bay · S01E04', [sign('viewers', '1')]],
+  ['coast', 'The Glass Coast (2009)', [sign('length', '61 min', ['movie', '128 min'])]],
+];
+const attention = () => d.view(d.heading('needs attention') +
+  part('failed steps', 1, d.table([['title'], ['step'], ['attempts', true], ['last error'], ['failed'], ['next retry'], ['']], [
+    [d.link('Marrow Creek · S01E11'), 'transcode', d.num(3), 'encoder stopped', '30 Dec 2026, 09:12', '—', d.button('retry', { lead: 'rotate' })]]) + `<div>${d.button('all in processing')}</div>`) +
+  part('titles that break a rule', 5, '<div class="kat__pair"><b>last check</b> 30 Dec 2026, 04:10</div>' +
+    d.table([['rule'], ['titles', true]], [[d.link('picture too large'), d.num(4)], [d.link('no package'), d.num(1)]]) + `<div>${d.button('all in rules')}</div>`) +
+  part('matches to check', 3, `<ul class="kat__checks">${CHECKS.map(([art, title, signs]) => `<li class="kat__check">${pic(art)}<a class="kat__check-title">${title}</a><span class="kat__signs">${signs.join('')}</span>${d.button('match by hand', { kind: 'default', lead: 'search' })}</li>`).join('')}</ul>`));
+for (const id of ['matches-to-check-computer', 'match-by-hand-computer']) d.shell(frames(id)[0], 'needs attention', attention(), { admin: true, count: 9 });
+
+// ---- the dialog ----
+const CLOSE = '<svg viewBox="0 0 14 14" width="0.875rem" height="0.875rem" fill="none"><path d="M3 3 L11 11 M11 3 L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>';
+const modal = (body, foot) => `<div class="nc-modal"><div class="nc-modal__backdrop"></div><div class="nc-modal__dialog" style="max-width:40rem">
+  <div class="nc-modal__header"><h2 class="nc-modal__title">match by hand</h2><button type="button" class="nc-modal__close">${CLOSE}</button></div>
+  <div class="nc-modal__body"><div class="kat__dialog">${body}</div></div><div class="nc-modal__footer">${foot}</div></div></div>`;
+const off = (v) => `<span class="kat__off">${v}${window.ICONS['triangle-alert']}</span>`;
+const beside = `<div class="kat__beside">
+  <span></span><span class="hd">file</span><span class="hd">movie</span>
+  <span class="nm">picture</span>${pic('train', 'still')}${pic('lighthouse', 'post')}
+  <span class="nm">name</span><span>${off('differs')}</span><span>Harbour Lights</span>
+  <span class="nm">year</span><span>${off('1998')}</span><span>2014</span>
+  <span class="nm">length</span><span>${off('94 min')}</span><span>141 min</span></div>`;
+const wrong = (on) => `<div class="kat__wrong"><span class="nm">wrong</span>${['match', 'file', 'part', 'nothing'].map((w) => d.button(w, { cls: 'kat__switch' + (w === on ? ' kat__switch--on' : '') })).join('')}</div>`;
+const missing = '<div class="kat__pair"><b>missing again</b> Harbour Lights (2014)</div>';
+const input = (label, value) => `<div class="nc-field"><label class="nc-field__label">${label}</label><div class="nc-input nc-input--md"><input class="nc-input__control" type="text" value="${value}"></div></div>`;
+const find = `<div class="kat__find">${input('title or id', '')}${input('year', '')}${d.button('search', { kind: 'default', size: 'md', lead: 'search' })}</div>`;
+const CANDS = [
+  ['nightline', 'The Night Line (1998)', 'id 990211', '96 min', true, ''],
+  ['ferry', 'Night Line to Ostrow (1997)', 'id 990386', '118 min', false, 'in library'],
+  ['lighthouse', 'Harbour Lights (2014)', 'id 990417', '141 min', false, 'matched'],
+];
+const cands = (on, n = 3) => `<ul class="kat__cands">${CANDS.slice(0, n).map(([art, title, id, min, fits, note], i) => `<li class="kat__cand${i === on ? ' on' : ''}">${pic(art)}<span><span class="kat__cand-title">${title}</span><br><span class="kat__cand-sub">${id}</span></span>
+  <span class="kat__cand-end"><span class="${fits ? 'kat__fits' : ''}">${min}</span>${note ? `<br>${note === 'in library' ? `<a class="nc-link" href="#">${note}</a>` : `<span class="kat__muted">${note}</span>`}` : ''}</span></li>`).join('')}</ul>`;
+const cancel = d.button('cancel', { size: 'md' });
+const go = (label, lead) => d.button(label, { kind: 'primary', size: 'md', lead });
+const DIALOGS = {
+  match: modal(beside + wrong('match') + find + cands(0), cancel + go('match', 'check')),
+  file: modal(beside + wrong('file') + missing + find + cands(0, 2), d.button('remove file', { kind: 'danger', size: 'md', lead: 'trash2' }) + cancel + go('match', 'check')),
+  part: modal(beside + wrong('part') + missing, cancel + go('save', 'check')),
+};
+frames('match-by-hand-computer')[0].insertAdjacentHTML('beforeend', DIALOGS.match);
+frames('match-by-hand-phones').forEach((frame, i) => { frame.innerHTML = Object.values(DIALOGS)[i]; });
+</script>
+</body>
+</html>

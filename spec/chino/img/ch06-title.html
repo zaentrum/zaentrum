@@ -181,6 +181,13 @@
   .card:has(> .nc-actionmenu__trigger) .tt, .card:has(> .nc-actionmenu__trigger) .st { padding-right: 36px; }
   .card > .nc-actionmenu__trigger { position: absolute; right: -4px; bottom: 1px; }
 
+  /* the page's menu (6.5.5): open under its button at the end of the row */
+  .wm { position: relative; display: inline-flex; }
+  .wm > .nc-actionmenu { position: absolute; top: calc(100% + 4px); right: 0; }
+  .phone .wm > .nc-actionmenu__trigger, .tv .wm > .nc-actionmenu__trigger { width: 42px; height: 42px; }
+  .phone .wm .nc-actionmenu__item { min-height: 48px; }
+  .tv .wm .nc-actionmenu__item { min-height: 40px; background: var(--surface-focus); outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+
   /* loading: grey blocks in the shape of what is coming */
   .skrow { display: flex; gap: 12px; align-items: center; }
 
@@ -693,7 +700,76 @@
   </div>
 </figure>
 
-<!-- Figure 6.18 · the row on a show, at the computer's size: nothing watched yet; an episode partly watched; the last episode watched finished -->
+<!-- Figure 6.18 · wrong movie in the page's menu: not said on a computer, said on a phone, and on a TV -->
+<figure class="shot" id="wrong-movie" style="flex-wrap:wrap;width:1404px">
+  <div class="computer" data-view="none" style="height:560px">
+    <div class="bd"><div class="art steel"></div><div class="fade"></div></div>
+    <div class="head">
+      <div class="pos"><div class="art steel"></div></div>
+      <div class="info">
+        <h1 class="t">Harbour Lights</h1>
+        <p class="meta">2014 · 2 h 21 min · drama · <i data-i="star" class="fill s14"></i> 6.6<ds-badge>movie</ds-badge></p>
+        <div class="acts">
+          <ds-button variant="primary" icon="play">play</ds-button>
+          <ds-button icon="clapperboard">trailer</ds-button>
+          <ds-iconbutton icon="bookmark" label="add to Watchlist"></ds-iconbutton>
+          <ds-multiselect label="lists" summary="none"><ds-option>Watchlist</ds-option></ds-multiselect>
+          <ds-iconbutton icon="check" label="mark as watched"></ds-iconbutton>
+          <ds-iconbutton icon="heart" label="like"></ds-iconbutton>
+          <span class="wm"><ds-menubutton size="md" label="more for Harbour Lights" open></ds-menubutton><ds-menu><ds-item icon="flag">wrong movie</ds-item></ds-menu></span>
+        </div>
+        <p class="desc-w" style="margin-top:58px"><ds-text>A lighthouse keeper's daughter comes home after twenty years and finds the harbour sold.</ds-text></p>
+      </div>
+    </div>
+  </div>
+  <div class="phone" data-view="none" data-bar="back" data-title="Harbour Lights" style="height:600px">
+    <div class="bd"><div class="art steel"></div><div class="fade"></div></div>
+    <div class="hd">
+      <div class="pos"><div class="art steel"></div></div>
+      <div class="nm">
+        <h1 class="t" style="font-size:22px">Harbour Lights</h1>
+        <p class="meta">2014 · 2 h 21 min</p>
+        <p class="meta">drama</p>
+      </div>
+    </div>
+    <div class="body" style="top:256px">
+      <div class="acts">
+        <ds-button variant="primary" size="lg" icon="play">play</ds-button>
+        <ds-button size="lg" icon="clapperboard">trailer</ds-button>
+        <ds-iconbutton size="lg" icon="bookmark" label="add to Watchlist"></ds-iconbutton>
+        <ds-multiselect label="lists" summary="none"><ds-option>Watchlist</ds-option></ds-multiselect>
+        <ds-iconbutton size="lg" icon="check" label="mark as watched"></ds-iconbutton>
+        <ds-iconbutton size="lg" icon="heart" label="like"></ds-iconbutton>
+        <ds-button size="lg" icon="download">download · 4.1 GB</ds-button>
+        <span class="wm"><ds-menubutton size="lg" label="more for Harbour Lights" open></ds-menubutton><ds-menu><ds-item icon="check">wrong movie · reported</ds-item></ds-menu></span>
+      </div>
+    </div>
+  </div>
+  <div class="tv" data-frame="computer" data-view="none">
+    <div class="bd"><div class="art steel"></div><div class="fade"></div></div>
+    <div>
+      <div class="head" style="left:16px;top:56px">
+        <div class="pos"><div class="art steel"></div></div>
+        <div class="info">
+          <h1 class="t">Harbour Lights</h1>
+          <p class="meta">2014 · 2 h 21 min · drama · <i data-i="star" class="fill s14"></i> 6.6<ds-badge>movie</ds-badge></p>
+          <div class="acts">
+            <ds-button variant="primary" size="lg" icon="play">play</ds-button>
+            <ds-button size="lg" icon="clapperboard">trailer</ds-button>
+            <ds-iconbutton size="lg" icon="bookmark" label="add to Watchlist"></ds-iconbutton>
+            <ds-multiselect label="lists" summary="none"><ds-option>Watchlist</ds-option></ds-multiselect>
+            <ds-iconbutton size="lg" icon="check" label="mark as watched"></ds-iconbutton>
+            <ds-iconbutton size="lg" icon="heart" label="like"></ds-iconbutton>
+            <span class="wm"><ds-menubutton size="lg" label="more for Harbour Lights" open></ds-menubutton><ds-menu><ds-item icon="flag" class="on">wrong movie</ds-item></ds-menu></span>
+          </div>
+          <p class="desc-w" style="margin-top:64px"><ds-text>A lighthouse keeper's daughter comes home after twenty years and finds the harbour sold.</ds-text></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- Figure 6.19 · the row on a show, at the computer's size: nothing watched yet; an episode partly watched; the last episode watched finished -->
 <figure class="shot" id="title-row-series">
   <div class="sheet">
     <div>
@@ -733,7 +809,7 @@
   </div>
 </figure>
 
-<!-- Figure 6.19 · the title page loading, on a TV -->
+<!-- Figure 6.20 · the title page loading, on a TV -->
 <figure class="shot" id="title-loading-tv">
   <div class="tv" data-view="none">
     <div class="sk" style="position:absolute;left:0;right:0;top:0;height:96px"></div>
@@ -750,7 +826,7 @@
   </div>
 </figure>
 
-<!-- Figure 6.20 · the title page when it couldn't load, on a phone -->
+<!-- Figure 6.21 · the title page when it couldn't load, on a phone -->
 <figure class="shot" id="title-couldnt-load-phone">
   <div class="phone" data-view="none" data-bar="back" data-title="">
     <div class="mid">
@@ -759,7 +835,7 @@
   </div>
 </figure>
 
-<!-- Figure 6.21 · the title page when it couldn't load, on a phone held sideways -->
+<!-- Figure 6.22 · the title page when it couldn't load, on a phone held sideways -->
 <figure class="shot" id="title-couldnt-load-side-phone">
   <div class="phone side" data-view="none" data-bar="back" data-title="">
     <div class="mid">
@@ -768,7 +844,7 @@
   </div>
 </figure>
 
-<!-- Figure 6.22 · a title that was removed, on a computer -->
+<!-- Figure 6.23 · a title that was removed, on a computer -->
 <figure class="shot" id="title-removed-computer">
   <div class="computer" data-view="none">
     <div class="mid" style="top:56px">

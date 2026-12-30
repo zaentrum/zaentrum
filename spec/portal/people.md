@@ -796,6 +796,31 @@ for someone who forgot their password:
 - **The admin's own password.** An admin changes it under sign-in and
   security; the sentence the page says today then leads somewhere.
 
+## Who said wrong movie
+
+With 6.C32 ([the title page](../chino/title-actions.md), section Wrong movie) a
+person can say that a title is another movie than its page says. What is kept
+of them:
+
+| What | Is |
+|---|---|
+| Kept by | chino-api, in its own database |
+| Holds | the account's id, the title's id, the match it was said of, and when |
+| Kept | until the person takes it back, until 30 days after an admin answered, or until the title is deleted |
+| Account deleted | deleted with it, by whichever way the account goes; the catalog then gets the lower number |
+| Read by | the person, as a state in the title's menu. No admin, no other service, no list, no notice |
+| The catalog holds | how many people said it, a number without anybody in it |
+
+An admin of a small household may guess who it was. Nothing in the platform
+says it.
+
+The [privacy page](../../docs/privacy.md) says what the released apps do. It
+gets these words with 6.C31, and not before: in the table What the app sends,
+under your server, “That a title is the wrong movie, when you say so: your
+account, the title and when. The server keeps it until 30 days after it was
+answered. Its administrators see how many people said it, not who”; and under
+Delete account “the titles you reported as wrong” in the list of what goes.
+
 ## Who is watching
 
 ### A play session

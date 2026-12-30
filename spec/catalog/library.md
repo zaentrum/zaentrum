@@ -1568,6 +1568,13 @@ highest first:
   again by the name the scan made it under, by its sort title unless a file
   wrote that one, and by the name it is called apart from its files. A name
   that only a `tvshow.nfo` gave finds no show.
+- **A sort title by hand keeps two shows apart** (L.C46). A show whose sort
+  title an admin set is found by that sort title and by the name the scan made
+  it under, and no longer by the name of its match, which may be the show it
+  was mistaken for. That show's folder then makes a show of its own. A new
+  match by hand has the same effect without a sort title, as the name kept is
+  then the right one's. Episodes that are under the wrong show already stay
+  there; nothing moves them.
 - **The pictures follow the same order**: a picture chosen or uploaded by
   hand, then the file's, then enrichment's, then a frame of the video.
 - **The rating and the ids** have sources too. A rating is a file's or
@@ -1629,7 +1636,8 @@ An id in a details file makes the match certain.
   match held by an `imdb` or a `tvdb` id alone takes a file's id once somebody
   has changed the title. A file that is removed or broken leaves the title the
   ids it gave.
-- **The way back** for an admin is a match by hand, which no file's id moves.
+- **The way back** for an admin is a match by hand, which no file's id moves,
+  and no scan, refresh, enrichment or addon either.
 
 ### Never written
 
@@ -1678,6 +1686,9 @@ collections stay.
   reference database, or matched by another source while it does not answer, the
   film stays until it is enriched or matched again and the reference database
   answers. A new match that finds nothing anywhere leaves the film in its series.
+  With K.C49 a match by hand is taken only once the reference database has
+  answered, and the film then changes its series together with its match
+  ([the catalog console](./console.md), section A match put right).
 - **The films matched before** the catalog kept their series are asked for in
   the background, 30 a minute at most, one request a film: 10,000 films take
   about 5.6 hours. What was asked is kept over a restart.
@@ -2167,6 +2178,7 @@ other choice last.
 | L.C43 | Full paths between services end | Server | none | after L.C42 has been in a release, and no service of the platform has asked without the header for one release: a worker or chino-stream that does is answered 426 with the reason. Addons and people keep both forms | approved |
 | L.C44 | The catalog's own mount places can change | Server, CLI | the database holds full paths in katalog-manager's container, so its mounts can't change, nor a backup be restored where they differ | the same section, With L.C44, after L.C38: `zae catalog volumes relocate`, and the paths and the place rewritten in one transaction. Tests: the list of columns against the schema; the times of the files kept; a start broken off; there and back | approved |
 | L.C45 | Titles found by storage, age and size | Server, CLI | `titles` can't be asked for the titles of one storage, for those added so long ago or for those of a size, so a flow can't find what it would move | section Moving a title, From a flow: three more inputs of `titles` and of `zae catalog titles`: `storage`, a storage's name; `addedDaysAgo`, the titles added at least so many days ago; `leastBytes`, those whose original and package hold at least so much together. After L.C27 (ADR-0029) | proposed |
+| L.C46 | A sort title by hand keeps two shows apart | Server | a show is also found by the name of its latest match; after a wrong match corrected by title and sort title alone, the folder of the show it was mistaken for is filed under it | section Who wins: a show whose sort title is by hand is found by that and by the name the scan made it under, not by its match's. Tests: a show so corrected and the other's folder, in the default folder and in an added one; a sort title by hand equal to the file's still finds the show | proposed |
 
 ## States
 
