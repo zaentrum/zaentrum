@@ -956,7 +956,7 @@ The states of the person's own devices (section 14.7), the same in every app:
 | The account changes on this device | the lists and the bar are the new account's |
 | The server can't be reached | the bar goes after 10 seconds and comes back by itself; what plays here plays on |
 | The server is older, or can't do it | nothing of section 14.7; a cast shows the bar and the full controls all the same |
-| This device is controlled | its controls for 3 seconds, with “from Alex's phone” (figure 14.20) |
+| This device is controlled | its controls, for as long as after a press on its own remote, with “from Alex's phone” (figure 14.20) |
 
 ## 14.10 Words
 

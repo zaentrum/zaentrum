@@ -26,7 +26,7 @@ words as a numbered change: the subtitle and audio tags are change 12.C3 of
 | “movies” | Films, as the app's tab says | “films” |
 | “account” | Who is watching, as the account picker says | “profile”, “user” |
 | “downloads”, “on this phone” | What is stored on the device (“on this tablet” on a tablet) | “offline mode”, “sync”, “cache” |
-| “devices” | The person's own devices on which chino is open, and the button and the list that show them ([chapter 14](./casting.md), not built yet). A TV or a speaker that Google Cast finds is under Google's own button | “screens”, “players”, “speakers” |
+| “devices” | The person's own devices on which chino is open, and the button and the list that show them ([chapter 14](./casting.md), in no release yet). A TV or a speaker that Google Cast finds is under Google's own button | “screens”, “players”, “speakers” |
 | “playing on Living Room TV” | What a device does and which one, with the device's own name; also “paused on”, “loading on”, “ready on” and “no connection to” ([chapter 14](./casting.md)) | “now playing”, “connected to”, “casting to” |
 | “this phone”, “this TV” | The device in one's hand, in the list of devices, by its kind; also “this tablet” and “this browser” ([chapter 14](./casting.md)) | “this device”, “here” |
 | “finished” | Watched to the end, or into its credits or its last minutes ([chapter 11](./playback.md)) | “completed” |

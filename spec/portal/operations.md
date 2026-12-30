@@ -1765,8 +1765,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 
 A descriptor of version 2 may also hold `extends`: what an addon adds to the
 apps people watch in. [Chino's chapter 19](../chino/addons.md#193-what-an-addon-declares)
-specifies the section and what portal-api does with it; `zae` ignores it,
-and nothing of it is built yet.
+specifies the section and what portal-api does with it; `zae` ignores it.
 
 A **read**, in `plan`, `wait` and a check, is a call that changes nothing,
 declared as a command's call is: a `path` that is a GET at the service, its
