@@ -122,8 +122,8 @@ cluster's zone.
 Up to v0.6.9 the newest `retention` sets on the claim are kept, whoever made
 them, and the rest are removed after each backup.
 
-Since v0.7.0 the operator keeps the platform's own newest `retention` sets, and hold these
-back however old they are:
+Since v0.7.0 the operator keeps the platform's own newest `retention` sets, and
+holds these back however old they are:
 
 | Reason | The set | For how long |
 |---|---|---|
