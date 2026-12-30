@@ -1013,9 +1013,9 @@ sends them with it.
 | `skip` | `part`, so that a late press skips nothing else |
 | `audio`, `subtitles` | `track`, by its name (below); null for no subtitles |
 | `volume` | `level` from 0 to 100, or `muted` |
-| `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `from`, a session to take over |
+| `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `session`, a session to take over (Moving, below) |
 
-`from` is not taken before 14.C13: it answers `ask_unknown`.
+`session` is not taken before 14.C13: it answers `ask_unknown`.
 
 **A track's name** is the same in a beat and in an ask, whichever app says it:
 
@@ -1092,23 +1092,56 @@ has the answer to the one before. A device does only what is on the list, with
 titles the account may see: an ask is no way around a right, a cap or the limit
 of streams.
 
-**Moving** (14.C13, not built). The remote asks the new device for a `start` with `from`.
+**Moving** (14.C13, not built). An app offers and does it where `/api/config`
+says `features.device_moves`. The remote asks the new device for a `start` with
+`session`, the session to take over.
 
-1. The new device opens its session with `"from": "…"`, the old session's id.
-   That session, of the same person, is not counted for the limit.
-2. It loads the title, paused at the place, and calls
+1. **The new device opens its session** with `"from": "…"`, the id of the old
+   one. Where that is a player of the same account, alive, on another device and
+   with the same title, the answer names it in `from` too: the new session waits
+   for it, for 20 seconds, and the two count as one for the limit of streams.
+   Otherwise `from` is null in the answer, and the session is one like any
+   other: there is nothing to take over.
+2. **It loads the title**, paused at the place, and calls
    `POST /api/v1/play/sessions/{id}/take` for the old session, with
    `{"session": "…"}`, its own.
-3. chino-api asks the old device to hand over. That pauses, saves its place and
-   answers it; an old device that says nothing for 2 seconds is taken at its
-   last position, counted on. chino-api ends the old session, `by` `moved`, for
-   which its player says nothing, and refuses positions from it after that.
-4. The call answers `{"positionSec": 1043, "state": "playing"}`, and the new
-   device goes on from there.
+3. **The old device hands over.** chino-api asks it for `handover`, with the
+   title. It pauses, saves its place, answers with the state it had and where
+   exactly it was, and closes its player without a word; its session it leaves to
+   chino-api. A device that is connected and can't, or says nothing for 2
+   seconds, is taken at its last position, counted on. One that isn't connected
+   is taken at the last position it said or saved, not counted on.
+4. **chino-api ends the old session** and answers
+   `{"positionSec": 1043, "state": "playing"}`. The new device goes on from
+   there, or stays paused where the state is `paused`, and answers the `start`.
 
-When step 2 hasn't come 20 seconds after step 1, the new session ends and the
-old one stays. A session opened with `from` that never takes over counts from
-then on like any other, so nobody plays two streams for one.
+| Answer to `take` | When |
+|---|---|
+| 200 | taken over, also where the same session asks again; `positionSec` is null where the old device never said one |
+| 400 | the body names no session |
+| 404 `devices_off`, 503 `devices_not_now` | as for an ask |
+| 409 `not_waiting` | the session in the body doesn't wait for this one |
+| 409 `other_title` | the old device has gone on to another title: it plays on, and the new session has ended |
+| 410 `session_ended` | the session in the body has ended |
+
+- **Not taken over in time.** When 20 seconds pass and the old session lives,
+  the new one ends, `by` `timeout`, and the old one stays as it is. Where the old
+  one ended meanwhile, closed at its own device or run out, the new one doesn't
+  end for that: it counts from then on like any other, so nobody plays two
+  streams for one, and `take` answers from what the old one last said.
+- **One waits.** Of two sessions opened with the same `from`, the later ends the
+  earlier, `by` `self`, unless that has taken over already.
+- **The old player says nothing.** Its session's end is told as `by` `self` with
+  `moved` true. An app from before 14.C13 reads `self` and says that the stream
+  was stopped from another device; a word it doesn't know it would take for a
+  session that ran out, and would open the next.
+- **`handover`** is chino-api's own. An app that does it names it in `can`; the
+  other devices are not told, and are answered `ask_unknown` when they ask for
+  it. A cast hands over through the phone that casts, with `cast` true.
+- **No position after it.** A player that saves its place
+  (`POST /api/v1/items/{id}/progress`) names its session in `session`. From one
+  that was moved, a late position is refused with 410 `session_ended`, so it
+  doesn't undo where the new device is.
 
 **Several instances, without Kafka.** An app's connection ends at one instance
 of chino-api, and the other device's perhaps at another. They tell each other

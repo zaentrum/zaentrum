@@ -755,7 +755,8 @@ and the remote says “Firefox on Linux needs a click first.”
 
 ### 14.7.7 Moving a title
 
-1. The remote asks the new device for the title, from the old device's session.
+1. The remote asks the new device for the title, from the old device's session
+   ([People](../portal/people.md), section A person's own devices, Moving).
 2. The new device opens its own session, loads the title and holds it ready,
    paused, at the place, with the same audio and subtitles.
 3. Then it takes over: the old device pauses, saves its place, says exactly
