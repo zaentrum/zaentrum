@@ -1034,7 +1034,7 @@ sends them with it.
 | `seek` | `positionSec` |
 | `skip` | `part`, so that a late press skips nothing else |
 | `audio`, `subtitles` | `track`, by its name (below); null for no subtitles |
-| `volume` | `level` from 0 to 100, or `muted` |
+| `volume` | `level` from 0 to 100, or `muted`: one of the two. A level above 0 brings the sound back |
 | `start` | `itemId`, `extraId`, `positionSec`, `audio`, `subtitle`, `paused`, and `session`, a session to take over (Moving, below) |
 
 A server without 14.C13 doesn't take `session`: it answers `ask_unknown`.
@@ -1047,6 +1047,15 @@ A server without 14.C13 doesn't take `session`: it answers `ask_unknown`.
 | subtitles | the `id` in `GET /api/v1/items/{id}/subtitles` | as it is answered |
 | subtitles, a stream of the file itself | `emb:` and the `index` in `subtitle_tracks` of `/play/info` | `emb:4` |
 | subtitles that are in the master alone | the folder of their playlist | `s0` |
+
+An audio track's name is also `rendition` in `audio_tracks` of `/play/info`, for
+every track, asked with the same `caps` and `q` (in no release yet). It is left
+out where a title is copied whole (`mode` `passthrough`: one track, nothing to
+choose), where a package's record can't be read, and for the stereo tracks of an
+extra. For a player that asks with `native`, a track that is played by its 5.1
+companion has that one's folder in `surround.rendition`: an ask for that folder
+means this track, and what the player says it plays is the track's own
+`rendition`.
 
 A name has letters, digits and `.`, `_`, `:`, `/`, `-`, 64 at most: a beat with
 another one is refused whole, so an app leaves such a track out. An ask for a

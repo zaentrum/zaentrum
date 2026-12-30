@@ -645,6 +645,12 @@ Choosing **this phone** ends the choice; so do the device's leaving and the
 app's closing. A choice that ended with the device's leaving does not come back
 with the device.
 
+- **A title that is on the chosen device already.** **play** and **resume** ask
+  `play` there; **start over** asks for a `start` at 0.
+- **One `start` at a time.** It goes in the device's one queue (section 14.7.4)
+  and is waited for 20 seconds. Until it is answered, a second press on any row
+  does nothing.
+
 ### 14.7.4 The full controls
 
 Figure 14.15 shows the full controls, which the bar opens, on a phone held
@@ -691,6 +697,75 @@ Figure 14.17: The full controls, on a computer, at 1280 × 800.
 shows what the playing device reports, never what it asked for. A button that
 was pressed shows its loader until the device has answered. The TV's own remote
 counts like any other.
+
+The rules below hold for every app that is a remote.
+
+**One device.** The controls are about the device the bar was about at the
+press. They turn to another only when the person chooses it in the list opened
+from them. They close when that device has nothing playing any more or leaves,
+also where the bar goes on with another, and with another account and with the
+player or zap of this app. The subtitles' timing isn't in their panel: no device
+can be asked that.
+
+**Presses and drags.**
+
+- A drag's handle stays where it was let go until the device has answered, 3
+  seconds at most; then it is where the device says. A drag that ends where it
+  began asks nothing.
+- Presses on back and forward made while one is out wait their turn, ten at
+  most, and are dropped when one is refused or not answered. A second press on
+  any other button does nothing until then.
+- A key held down presses once. Only back, forward and the level go on, each
+  time once the answer is there. The key that closes the controls doesn't open
+  them again by its repeats.
+- While the device is muted, a step up in level asks one over the level it has,
+  which brings the sound back. A step down asks nothing: an ask has a level or
+  `muted`, never both, and any level above 0 unmutes.
+
+**One ask at a time.** For each device one ask is out, over everything the app
+has that asks: the bar, the controls, and controls that were closed and opened
+again meanwhile. What waits, waits in one queue, and what an ask is tied to is
+looked at as its turn comes. It is tied to `extraId` where there is one, else to
+`itemId`, as an extra has the `itemId` of its film.
+
+| Waiting | Goes |
+|---|---|
+| stop, next, previous | drop everything that waits but the level, and go out next |
+| play, pause | next, before what waits |
+| mute | next, unless a level waits |
+| a drag's place, **skip** | drop the steps and the place that wait |
+| the rest | in its order: nothing but steps and tracks waits longer than one answer |
+
+**The sound is one thing:** the last level, and a mute or unmute pressed after
+it. They go out in the order pressed, the level first and without the rest of
+its half second as soon as a mute waits behind it: a level above 0 brings the
+sound back, so a mute that overtook the level would be undone. A new level takes
+the place of a level and of a mute that wait. Where a rule keeps the level, it
+keeps the mute behind it.
+
+| Then | Dropped from what waits |
+|---|---|
+| no answer | everything but the level |
+| a refusal | the steps |
+| the device plays another title | what is tied to the old one |
+| the device says already what a waiting play, pause or mute asks | that one, so that it doesn't undo what somebody did at the device meanwhile |
+| the controls close | everything but the last level |
+| the device or the server has no connection | everything |
+
+**What an answer says** counts until the device is next heard of, from the
+moment the ask was sent: where a word of the device came between the ask and its
+answer, that word shows, and the answer's place, state and level are left. After
+next, previous and stop the answer's place says nothing.
+
+**The tracks.** A remote reads them from `/play/info` with its own `caps`,
+`eac3` added and `native` left out, and never opens the master playlist, which
+can start a transcode ([People](../portal/people.md), section A person's own
+devices, A track's name). Then the 5.1 tracks are in the list as the TV has
+them, each just before its stereo twin. A track without `rendition` is no row. A
+5.1 track refused with `cannot_play` is asked once more as its twin, unless the
+controls have closed, the connection went or the title changed. A track has a
+twin only where both have a `group` and it is the same one. A refused track says
+nothing: the mark stays with what plays.
 
 ### 14.7.5 A TV as the remote
 
@@ -741,7 +816,27 @@ browser that are controlled do the same as the TV. A browser may refuse to
 start a title with sound before anybody has clicked on its page; it answers so,
 and the remote says “Firefox on Linux needs a click first.”
 
-- **The line “from …”** is for the person in front of the device. A key of the
+- **A `start` with a track the player doesn't have** is not refused. Audio, in
+  this order: the track of that name; its stereo twin, the one in the same
+  `group`; a track of the same language; the device's own choice. Subtitles:
+  that track, else the device's own choice. `subtitle` null is none; left out,
+  it is the device's own choice, and `audio` alike.
+- **Another title that plays** gives way at once: its place is saved first. Zap
+  ends as when its page is left.
+- **A `start` that can't be done** leaves the device as it was, with no dialog
+  standing on it: whoever asked is told. While one is being done, every other
+  ask but `stop` is `not_now`; `stop`, or a press of the person in front of the
+  device, ends it.
+- **`needs_click`** is answered before anything is opened, closed or paused, and
+  only by a browser in which a click on the page then helps. Where it wouldn't,
+  the browser leaves `start` out of `can`.
+- **A `start` in several tabs of one browser** goes to the tab whose player
+  opened the browser's play session last, while it has a title; without one to
+  the tab that was in front last; without one to the tab that holds the
+  connection.
+- **The line “from …”** is for the person in front of the device. Below 480 dp
+  or px of width it stands on a line of its own under the title, so that neither
+  is cut to a few letters. A key of the
   TV's own remote, a tap or a click in the player takes it away, and the
   controls stay: from then on that person steers. A sender without a name reads
   “from another device”. After next or previous the name goes along to the
@@ -762,6 +857,9 @@ and the remote says “Firefox on Linux needs a click first.”
 3. Then it takes over: the old device pauses, saves its place, says exactly
    where it was, and closes its player. It writes no position after that.
 4. The new device goes on from there, playing or paused as the title was.
+
+A track the new device doesn't have is no reason to stop a move: section 14.7.6
+says which it takes.
 
 Until step 3 the old device plays on. If the new one can't play the title, or
 isn't ready within 20 seconds, nothing has changed on the old one, and the
@@ -853,6 +951,15 @@ came to say the other thing, nothing is asked.
 A device that can't do what is asked says so in the same place (section 14.10).
 One that can't just now, as its player is covered, and a press the server takes
 as one too many say nothing: the bar shows what is so.
+
+A `start` that is refused or not answered always says something:
+
+| The reason | The sentence |
+|---|---|
+| `needs_click` | “… needs a click first.” |
+| `cannot_play`, `title_not_found` | “… can't play this title.” |
+| `too_many_streams` | “This account already plays on as many devices as it may.” |
+| anything else | “… doesn't answer.” |
 
 A device that vanishes while it plays, as when the TV is switched off at the
 wall, reads “no connection to Living Room TV”, its buttons off but **devices**
@@ -951,6 +1058,7 @@ The states of the person's own devices (section 14.7), the same in every app:
 | Asked, no answer yet | the loader in the button that was pressed |
 | No answer after 3 seconds | figure 14.22 |
 | The device refuses | the banner with what it says: “Living Room TV can't play this title.” |
+| A `start` is refused for the limit of streams | “This account already plays on as many devices as it may.” |
 | The device vanished while it played | “no connection to Living Room TV”, for 90 seconds at most |
 | The new device can't take a title over | the old one plays on; the banner says why |
 | The device is left out | it is in no list; what it plays shows nowhere else |
@@ -987,7 +1095,7 @@ The states of the person's own devices (section 14.7), the same in every app:
 | The bar with the title watched last | 24 min left |
 | The list | devices · this phone · this tablet · this browser · this TV · playing · paused · loading · no connection |
 | The full controls' buttons, for a screen reader | close · devices · previous episode · back 10 seconds · play · pause · forward 10 seconds · next episode · skip intro · skip recap · audio and subtitles · volume · stop |
-| When a device doesn't do it | Living Room TV doesn't answer. · Living Room TV can't play this title. · Firefox on Linux needs a click first. |
+| When a device doesn't do it | Living Room TV doesn't answer. · Living Room TV can't play this title. · Firefox on Linux needs a click first. · This account already plays on as many devices as it may. |
 | On the device that is controlled | from Alex's phone · from another device |
 | Settings | devices · Show on my other devices |
 
