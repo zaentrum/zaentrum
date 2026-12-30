@@ -1,6 +1,6 @@
 # ADR-0029: A storage can pass its finished titles on to another one; the catalog moves them by itself, one at a time, and deletes the old copy only after the new one was read back
 
-**Status:** Accepted · 2026-12-29 · amends [ADR-0028](./0028-several-storages-for-titles.md) (titles may move by themselves, which it rules out; how a move runs: decision 8) · Its first four steps, L.C27, L.C31, L.C32 and K.C38, are built and in no release yet. It rests on the first package of ADR-0028, which is built and in no release yet either, and on the names of [ADR-0032](./0032-a-file-is-named-by-its-storage-and-a-path.md). Its changes are L.C27, L.C31, L.C32 and L.C33 of [The library](../../spec/catalog/library.md) and K.C38 of [The catalog console](../../spec/catalog/console.md): L.C33 is approved and not built. L.C45, a list for the flows that move titles, is proposed.
+**Status:** Accepted · 2026-12-29 · amends [ADR-0028](./0028-several-storages-for-titles.md) (titles may move by themselves, which it rules out; how a move runs: decision 8) · Its first four steps, L.C27, L.C31, L.C32 and K.C38, are built and in no release yet. It rests on the first package of ADR-0028, which is in v0.8.0, and on the names of [ADR-0032](./0032-a-file-is-named-by-its-storage-and-a-path.md). Its changes are L.C27, L.C31, L.C32 and L.C33 of [The library](../../spec/catalog/library.md) and K.C38 of [The catalog console](../../spec/catalog/console.md): L.C33 is approved and not built. L.C45, a list for the flows that move titles, is proposed.
 
 ## Context
 

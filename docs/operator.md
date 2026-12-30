@@ -186,7 +186,7 @@ off the list first, and off the client once chino-api runs without it.
 | `storage.className` | string | cluster default | Optional StorageClass for platform PVCs. |
 | `storage.mediaAccessMode` | `ReadWriteOnce` \| `ReadWriteMany` | `ReadWriteOnce` | Access mode of the `media` PVC the chart makes. `ReadWriteOnce` fits one node and node-local storage; `ReadWriteMany` is for storage that several nodes share (NFS, CephFS). |
 | `storage.provisionMedia` | \*bool | `true` | Whether the chart creates the `media` PVC. Set `false` when an external PV backs it (e.g. an NFS export). |
-| `storage.libraryVolumes[]` | list | `[]` | [Further volumes for libraries](#further-volumes-for-libraries). Not in v0.6.9. |
+| `storage.libraryVolumes[]` | list | `[]` | [Further volumes for libraries](#further-volumes-for-libraries). Since v0.7.0. |
 | `storage.kafkaPvc` | string | `""` | Name of a **pre-created** PVC to back the bundled Kafka log dir so **topics survive a pod restart/reschedule**. Empty → ephemeral `emptyDir`. |
 | `storage.kafkaNode` | string | `""` | Pin the bundled Kafka broker to a node (`kubernetes.io/hostname`). Required when `kafkaPvc` is a node-local volume. Empty → unpinned. |
 | `storage.postgres.size` | quantity | `10Gi` | Size of the claim made for the bundled Postgres (`databases.mode` `perApp` or `single`), `postgres-data`, `ReadWriteOnce`. |
@@ -217,7 +217,7 @@ off the list first, and off the client once chino-api runs without it.
 
 #### Further volumes for libraries
 
-Not in v0.6.9; builds of `main` have it. Up to 8 volumes beside `media`, on
+Since v0.7.0. Up to 8 volumes beside `media`, on
 which the catalog may keep a library's folders.
 
 | Field | Meaning |
@@ -244,7 +244,7 @@ More:
 
 #### Storages for titles
 
-In no release yet; builds of `main` have it. A further volume can also be a
+Since v0.8.0. A further volume can also be a
 storage: a volume on which the catalog keeps titles. The first storage is
 `media`. It needs the library layout `v2`
 ([the record](./library/record.md)), and a volume that no library has a folder
@@ -363,8 +363,8 @@ Backups of the bundled Postgres ([backups and restoring](./backups.md)).
 |---|---|---|---|
 | `backup.enabled` | \*bool | on, where the database is on a claim | Runs the backups. |
 | `backup.schedule` | string | `@daily` | A cron schedule, read in `backup.timeZone`. |
-| `backup.timeZone` | string | the zone of the cluster's controller manager | A name of the time zone database, such as `Europe/Zurich`. A once-a-day time in the hour the clocks change runs twice in autumn and not at all in spring ([time zone](./backups.md#the-schedules-time-zone)). Not in v0.6.9. |
-| `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. Builds of `main` count the platform's own and hold some back besides ([which sets are kept](./backups.md#which-sets-are-kept)). |
+| `backup.timeZone` | string | the zone of the cluster's controller manager | A name of the time zone database, such as `Europe/Zurich`. A once-a-day time in the hour the clocks change runs twice in autumn and not at all in spring ([time zone](./backups.md#the-schedules-time-zone)). Since v0.7.0. |
+| `backup.retention` | int, at least 1 | `7` | How many sets are kept, newest first. Since v0.7.0 the platform's own are counted and some are held back besides ([which sets are kept](./backups.md#which-sets-are-kept)). |
 | `backup.size` | quantity | `5Gi` | Size of the claim `backups`, `ReadWriteOnce`. |
 | `backup.className` | string | the database's StorageClass | StorageClass of that claim. The class of an existing claim cannot change. |
 | `backup.claimName` | string | `""` | An existing claim to keep the sets on instead. |
@@ -484,10 +484,10 @@ the [sign-in redirects](#sign-in-redirects) in step), and `status.components[]`
 | `status.controller` | the operator in charge ([updating the operator](./updating-the-operator.md)) |
 | `status.verification` | the platform's last check of itself |
 | `status.backup` | `lastSuccess`, `lastDump`, `lastFailure`, `job`, `running`, `request` |
-| `status.backup.schedule` | the schedule that runs; empty while backups are off (not in v0.6.9) |
-| `status.backup.timeZone` | the zone the schedule is read in, where one is set (not in v0.6.9) |
-| `status.backup.nextRun` | when the schedule is next due there, in UTC (not in v0.6.9) |
-| `status.backup.timeZoneRefused` | why `spec.backup.timeZone` is not that zone (not in v0.6.9) |
+| `status.backup.schedule` | the schedule that runs; empty while backups are off (since v0.7.0) |
+| `status.backup.timeZone` | the zone the schedule is read in, where one is set (since v0.7.0) |
+| `status.backup.nextRun` | when the schedule is next due there, in UTC (since v0.7.0) |
+| `status.backup.timeZoneRefused` | why `spec.backup.timeZone` is not that zone (since v0.7.0) |
 | `status.backup.sets[]` | the newest 30 sets: `name`, `bytes`, `version`, `whole`, `own`, `versionRule` (`ok`, `newer`, `not-comparable`) |
 | `status.backup.restore` | `request`, `result`, `job`, `startedAt`, `finishedAt`, `message` |
 | `status.storage.volumes[]` | measured every hour: `name`, `claim`, `requestBytes`, `sizeBytes`, `freeBytes`, `filesystem`, `measuredAt` |
@@ -500,7 +500,7 @@ the [sign-in redirects](#sign-in-redirects) in step), and `status.components[]`
 | `StorageMeasured` | whether the volumes could be measured |
 | `Mail` | whether mail is set up, and what is missing |
 | `TLS` | how the hosts are served |
-| `LibraryVolumes` | which further volumes are mounted (not in v0.6.9) |
+| `LibraryVolumes` | which further volumes are mounted (since v0.7.0) |
 
 Some actions are asked for with an annotation on the resource, each with a new
 value:

@@ -404,10 +404,10 @@ addon the person's token as before ([identity](./identity.md)).
 | What an addon adds listed at install and approved there, waiting where a refresh asks for more | ✅ shipped in portal-api, the portal and `zae` in `v0.6.6` (19.C2) |
 | A switch for each contribution, and approving what waits | ✅ shipped in portal-api and the portal, and declared to `zae` as `zae portal contributions`, in `v0.6.6` (19.C3) |
 | The pass, signed by portal-api with a key the operator makes, its keys published, and checked by the sample addon | ✅ shipped in portal-api, the operator and the sample addon in `v0.6.6` (19.C5) |
-| The person's limits in the pass: `limited`, `libraries` and `max_rating` | 🔶 as built in portal-api, in no release yet |
+| The person's limits in the pass: `limited`, `libraries` and `max_rating` | ✅ shipped in portal-api in `v0.7.0` |
 | The routes for the apps: the list, the content, actions and pictures; `features.extensions` | ✅ shipped in portal-api and chino-api in `v0.6.6` (19.C4) |
 | A notification that names a page | 🔶 shipped in portal-api and chino-api (19.C6) and opened by the web (19.C13) in `v0.6.6`; opened by the phone app (19.C15) and Android TV (19.C16) as built, in no store build of either yet; the Samsung TV app next (19.C17) |
 | The web draws contributions | ✅ shipped on the web in `v0.6.6` (19.C7 to 19.C14) |
-| A progress on a list's row and a page for one thing | 🔶 checked at install and passed on as numbers and a time by portal-api, and shown in every state by the sample addon, as built, in no release yet; no app draws it yet (19.C21) |
+| A progress on a list's row and a page for one thing | 🔶 checked at install and passed on as numbers and a time by portal-api, and shown in every state by the sample addon, since `v0.6.7`; no app draws it yet (19.C21) |
 | The phone app, Android TV and the Samsung TV app draw them | 🔶 built in the phone app (19.C15) and Android TV (19.C16), in no store build of either yet; the Samsung TV app next (19.C17) |
 | A row on home; suggestions from what a person watched | 🧭 proposed, not approved |

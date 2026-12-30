@@ -71,7 +71,7 @@ ahead of the shipped platform, it is marked, not asserted:
 | Notices shown in chino on the web, TVs and phones | ✅ shipped — the bell in every app, see [notices](./notices.md#reading-notices--what-a-client-does) |
 | Portal-hosted console via runtime federation | ✅ shipped |
 | Neutral catalog ingest | ✅ shipped |
-| Ingest by identity, holdings by identity, identities on items and item events ([ADR-0012](../adr/0012-catalog-identity-for-addons.md)) | 🔶 on `edge`, in the next release — see [ingest](./ingest.md#by-identity) and [holdings](./holdings.md) |
+| Ingest by identity, holdings by identity, identities on items and item events ([ADR-0012](../adr/0012-catalog-identity-for-addons.md)) | ✅ shipped since `v0.5.0` — see [ingest](./ingest.md#by-identity) and [holdings](./holdings.md) |
 | An addon's topics created and removed with it, from its manifest | 🔶 decided in [ADR-0012](../adr/0012-catalog-identity-for-addons.md), not built — see [events](./events.md#addon-topics) |
 | Published schemas of the catalog's item events | 🔶 decided in [ADR-0005](../adr/0005-kafka-event-bus-and-schema-contracts.md), not published — see [events](./events.md#platform-topics) |
 | A title's extras: taken in by the API or the scanner, packaged on their own chain, played beside the title | ✅ shipped — see [extras](./extras.md) |

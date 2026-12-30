@@ -153,7 +153,7 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 
 - See everyone who may use the platform, with role, rating cap, status and invite: with bundled identity; with an outside identity provider the page says so and links to it; the platform's own accounts left out
 - Add an account for a person, as a user or as an admin: enabled, with no password; the answer holds their first invite link, shown once
-- Give a person an invite link to choose their own password: a new link stops the older ones; shown once, mailed where asked (the switch in no release yet); switching the account off revokes it
+- Give a person an invite link to choose their own password: a new link stops the older ones; shown once, mailed where asked; switching the account off revokes it
 - Choose one's password from an invite link, then sign in on every app: no sign-in needed; works once; every dead link gets the same answer; limited per address and per link
 - Change a person's name or role, or switch their account off and on: the last enabled admin stays one; nobody changes their own role or switches themselves off; an identity provider admin is changed there
 - Keep titles rated above an age from a person, on every app: an age on the account, carried in the person's token to chino-api, which serves no title above it; an admin has none
@@ -162,9 +162,9 @@ Who may use the platform: people, their roles, invites. Specified in [portal peo
 - Limit how many streams a person plays at once: zae saves it, the page has no field; counted only for a stream with a session, which no app in a release opens
 - See who is watching what right now, and stop a stream: chino-api lists and stops them; portal-api has no route for it, the console no page
 - See what was watched over time: by title, by person, by device: the apps send how playback went; no page shows it
-- Send a person a mail: an invite, a reset link, a notice: the identity provider mails the reset link, portal-api the invite (from the page in no release yet); no notice goes by mail
+- Send a person a mail: an invite, a reset link, a notice: the identity provider mails the reset link, portal-api the invite (from the page since v0.7.0); no notice goes by mail
 - End one of one's own streams on another device, to play here: in the dialog at the limit of streams, in no release yet
-- Give a person an e-mail address, for their invite and a forgotten password: one address for one account, on add person and the account tab (in no release yet) or zae portal people
+- Give a person an e-mail address, for their invite and a forgotten password: one address for one account, on add person and the account tab (since v0.7.0) or zae portal people
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

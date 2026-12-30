@@ -459,17 +459,17 @@ does the same the other way round.
 ## Storages
 
 What of this section is built
-([ADR-0028](../../docs/adr/0028-several-storages-for-titles.md)), and in no
-release yet:
+([ADR-0028](../../docs/adr/0028-several-storages-for-titles.md)):
 
-- **Built:** what a storage is (L.C20), where a new title is kept (L.C21), the
-  room (L.C22), a storage that is away (L.C23), playback with a storage away
-  (L.C24), the commands (L.C28), the rule for a file's name (L.C37), the
-  catalog's answers by name (L.C38), the workers and playback with mounts of
-  their own (L.C39, L.C40), the hand-over by name (L.C41), the chart's mount
-  tables with their test (L.C42), the console's view (K.C37), moving a title
-  (L.C27), finished titles that move by themselves (L.C31), a storage that is
-  emptied (L.C32) and the same in the console (K.C38).
+- **Built, since v0.8.0:** what a storage is (L.C20), where a new title is kept
+  (L.C21), the room (L.C22), a storage that is away (L.C23), playback with a
+  storage away (L.C24), the commands (L.C28), the rule for a file's name
+  (L.C37), the catalog's answers by name (L.C38), the workers and playback with
+  mounts of their own (L.C39, L.C40), the hand-over by name (L.C41), the
+  chart's mount tables with their test (L.C42) and the console's view (K.C37).
+- **Built, in no release yet:** moving a title (L.C27), finished titles that
+  move by themselves (L.C31), a storage that is emptied (L.C32) and the same in
+  the console (K.C38).
 - **Approved and not built:** the titles' files checked again (L.C33), the next
   in the order of
   ([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)); the
@@ -1952,7 +1952,8 @@ then.
 
 ### Storages for titles
 
-Built with L.C20 to L.C22, L.C27 and L.C31, and in no release yet. Proposed are
+Built with L.C20 to L.C22, since v0.8.0, and with L.C27 and L.C31, in no release
+yet. Proposed are
 `giveUpStorage` (L.C30) and the field `originals` (L.C26).
 
 | Operation | Takes | Answers | Refuses with |

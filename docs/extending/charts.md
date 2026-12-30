@@ -234,8 +234,8 @@ With the table the addon [asks where a file goes](./ingest.md#where-the-file-goe
 and [hands it over by its name](./ingest.md#naming-the-file), so it may mount
 the claim anywhere. An addon that gives full paths mounts it at
 `/var/lib/katalog`, where katalog-manager has it, and a further storage at
-`/var/lib/katalog-volumes/<name>`. Names and `zaentrum.media.storages` are not
-in v0.7.0; builds of `main` have them.
+`/var/lib/katalog-volumes/<name>`. Names and `zaentrum.media.storages` are since
+v0.8.0.
 
 ### Templates
 

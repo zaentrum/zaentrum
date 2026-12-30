@@ -66,7 +66,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which episodes of a series the library lacks, and list every one of them: In no release yet
+- See which episodes of a series the library lacks, and list every one of them: Since v0.8.0
 - Move a title into another library: API only
 
 | Key | Changes | Next | Served by | Settings |
@@ -127,8 +127,8 @@ The packages the apps play, and the originals they were made from: verified, the
 | Find titles whose files and catalog disagree after a restore, and put them in step | admin | — | no | no | — | — |
 
 - Retire an original once its package is verified and lacks nothing the spec keeps: Off until library.originals says delete-after-package; v2 layout. Held titles stay. The console shows no retire state
-- Keep titles on more than one storage, and choose which takes the new ones: In no release. The console has the view only with a further volume mounted or a second storage made. Not built: L.C25, L.C26, L.C29, L.C30
-- Mount a storage at another place in each service: In no release; services that ask for no names still get full paths (L.C43); the catalog's own places can't change (L.C44)
+- Keep titles on more than one storage, and choose which takes the new ones: Since v0.8.0. The console has the view only with a further volume mounted or a second storage made. Not built: L.C25, L.C26, L.C29, L.C30
+- Mount a storage at another place in each service: Since v0.8.0; services that ask for no names still get full paths (L.C43); the catalog's own places can't change (L.C44)
 - Move a title from one storage to another while it may be playing: In no release. In the console (K.C38) and with zae; L.C45 is proposed
 - Move finished titles to another storage by itself, and empty a storage that way: In no release. Set and followed in the console (K.C38) and with zae
 - Verify each new version against its own checksums, by a reader apart from the packager: The newest first, one at a time, every file's hash. One that fails is tried again 6 h later, then longer. Not in the console

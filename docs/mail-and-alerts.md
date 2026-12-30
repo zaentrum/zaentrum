@@ -8,7 +8,7 @@ The platform can send mail through your mail server. It uses it to:
 
 ## What your version has
 
-| Part | v0.6.9 | Builds of `main` ([channel `edge`](./releases.md#the-channels)) |
+| Part | Up to v0.6.9 | Since v0.7.0 |
 |---|---|---|
 | Mail set up through the resource, alert mail, password reset | yes | yes |
 | The **mail** page, `/portal/mail`, and `zae portal mail` | no | yes |
@@ -86,7 +86,7 @@ Mail is set up once `host` and `from` are set.
 
 | Who | Address |
 |---|---|
-| Admins | the address of their account. Set it on the account page, `https://<hostname>/auth/realms/zaentrum/account`; on builds of `main` also `zae portal people set <username> --email <address>` |
+| Admins | the address of their account. Set it on the account page, `https://<hostname>/auth/realms/zaentrum/account`; since v0.7.0 also `zae portal people set <username> --email <address>` |
 | Further addresses | `spec.mail.alertsTo` |
 
 With your own identity provider the platform does not know your admins'
@@ -103,8 +103,8 @@ the server offers no encryption. Choose `tls` where the server has it.
 
 ## Invite links by mail
 
-The People page shows an invite link for you to pass on. On builds of `main`
-`zae` can mail it:
+The People page shows an invite link for you to pass on. Since v0.7.0 `zae`
+can mail it:
 
 ```sh
 zae portal people invite <username> --send --url https://zaentrum.example.org
@@ -137,7 +137,7 @@ spec:
 | While the portal (`portal-api`) or its database is down | no alert is raised or mailed |
 | Kept | 90 days |
 
-On builds of `main`, admins see the alerts in the portal's bell and under
+Since v0.7.0, admins see the alerts in the portal's bell and under
 Settings → **alerts**, where the thresholds are set too. With `zae`:
 
 ```sh
@@ -148,8 +148,8 @@ zae portal alerts set --volume-full-percent 85 --url https://zaentrum.example.or
 If your own repository applies the resource, put the same thresholds there, or
 its next apply undoes them.
 
-v0.6.9 has no page and no bell for alerts: mail is where you see them, so set
-it up. It has no test mail either: check the
+v0.6.9 and older have no page and no bell for alerts: mail is where you see them, so set
+it up. They have no test mail either: check the
 [`Mail` condition](#through-the-resource).
 
 The resource also shows the state the alerts come from:

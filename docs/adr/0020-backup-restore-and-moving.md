@@ -99,4 +99,4 @@ With the identity provider alone, Keycloak 26.0.7: the database of one install, 
 
 Not shown yet: the platform's own jobs and its check after such a restore, a set of the release before, the copy on a one-machine install, an update undone with the backup made before it, and an older set over a library that has changed since.
 
-**Note, 22 December 2026:** the first of these is shown since, by a test in `zaentrum-operator` over the chart's own containers, with stand-ins for the cluster: after a restore into an install with other Secrets the realm job and the whole self-check pass, and people's passwords hold (change R.C13, in no release yet).
+**Note, 22 December 2026:** the first of these is shown since, by a test in `zaentrum-operator` over the chart's own containers, with stand-ins for the cluster: after a restore into an install with other Secrets the realm job and the whole self-check pass, and people's passwords hold (change R.C13, since v0.7.0).

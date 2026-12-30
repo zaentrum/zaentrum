@@ -75,9 +75,7 @@ for downloads or streams) and security (account lock, with **clear code**;
 second factor, with **remove second factor**; password, with **new invite
 link**). **add person** is a dialog with Name, Username, email, Role and Rating
 cap. Switching off, deleting, a new invite link and each removal on the
-security tab ask first; a save and switching on do not. This page is in no
-release yet: v0.6.9 has one table with buttons in each row, and no field for an
-address.
+security tab ask first; a save and switching on do not.
 
 | Route of portal-api | What it does |
 |---|---|
@@ -128,8 +126,7 @@ portal-api for the account again and deletes what chino-api keeps of it, its
 code among it, only where the answer is gone. An account that is there keeps
 its data, and so does one that can't be told of. No page offers either step.
 chino-api declares both as commands, `accounts gone` and `accounts gone
-delete`; portal-api reads chino-api's descriptor, so `zae` has them. Both steps
-are in no release yet.
+delete`; portal-api reads chino-api's descriptor, so `zae` has them.
 
 portal-api keeps four rules. The last enabled admin stays an admin and stays
 switched on. Nobody changes their own role, switches themselves off or deletes
@@ -156,7 +153,7 @@ shows the link in every case, and what became of the mail: the address it went
 to; an error banner with why it was not sent; or, where no switch was offered,
 that mail is not set up, with **set up mail**, or that the person has no
 address. Where mail is saved and not ready yet there is no switch and no
-sentence. The switch and these sentences are in no release yet.
+sentence.
 The person opens it without signing in and chooses a password under the
 realm's policy: at least 8 characters, not the username, not the email
 address. A new link stops the older ones, and switching an account off revokes

@@ -6,7 +6,7 @@ update, and what you have to keep yourself.
 
 ## What your version has
 
-| Part | v0.6.9 | Builds of `main` ([channel `edge`](./releases.md#the-channels)) |
+| Part | Up to v0.6.9 | Since v0.7.0 |
 |---|---|---|
 | Nightly backups, **back up now** and restore through the resource | yes | yes |
 | A backup before an update | yes | yes |
@@ -16,7 +16,7 @@ update, and what you have to keep yourself.
 | A [time zone](#the-schedules-time-zone) for the schedule | no | yes |
 | [Sets held back](#which-sets-are-kept) that an undone update or a failed restore still needs | no | yes |
 
-`zae backup restore` is not in a released `zae` yet: build `zae` from `main`.
+`zae backup restore` needs `zae` v0.7.0 or newer.
 The `zae` commands on this page need `zae login --url https://zaentrum.example.org`
 first.
 
@@ -53,8 +53,8 @@ Backups are on by default on every new install. Change them under
 |---|---|---|
 | `enabled` | on, where the database is on a claim | switches the backups |
 | `schedule` | `@daily` | a cron schedule, read in `timeZone` |
-| `timeZone` | the zone of the cluster's controller manager | [the zone the schedule is read in](#the-schedules-time-zone). Builds of `main` |
-| `retention` | `7` | how many of the platform's own sets are kept, newest first. In builds of `main` [some are kept longer](#which-sets-are-kept) |
+| `timeZone` | the zone of the cluster's controller manager | [the zone the schedule is read in](#the-schedules-time-zone). Since v0.7.0 |
+| `retention` | `7` | how many of the platform's own sets are kept, newest first. Since v0.7.0 [some are kept longer](#which-sets-are-kept) |
 | `size` | `5Gi` | size of the claim `backups` ([how much it needs](#how-big-the-claim-has-to-be)) |
 | `className` | the database's StorageClass | StorageClass of that claim. Set it at install: the class of an existing claim cannot change |
 | `claimName` | — | a claim of your own instead |
@@ -65,7 +65,7 @@ The same settings are on the backups page under **settings**, and in
 
 ### The schedule's time zone
 
-In builds of `main`. `timeZone` is a name of the time zone database, such as
+Since v0.7.0. `timeZone` is a name of the time zone database, such as
 `Europe/Zurich` or `UTC`:
 
 ```sh
@@ -119,10 +119,10 @@ cluster's zone.
 
 ### Which sets are kept
 
-v0.6.9 keeps the newest `retention` sets on the claim, whoever made them, and
-removes the rest after each backup.
+Up to v0.6.9 the newest `retention` sets on the claim are kept, whoever made
+them, and the rest are removed after each backup.
 
-Builds of `main` keep the platform's own newest `retention` sets, and hold these
+Since v0.7.0 the operator keeps the platform's own newest `retention` sets, and hold these
 back however old they are:
 
 | Reason | The set | For how long |
@@ -150,7 +150,7 @@ To delete one by hand, follow
 
 ### How big the claim has to be
 
-In builds of `main`, count these sets, and multiply by the size of one:
+Since v0.7.0, count these sets, and multiply by the size of one:
 
 | Sets | With the defaults |
 |---|---|
@@ -205,9 +205,9 @@ on one disk, a dead disk takes both.
 The sets made before stay on the claim `backups`, which the operator never
 removes. To bring one over:
 
-1. On v0.6.9, [raise `retention`](#keep-more-sets) first: the next backup keeps
-   only that many sets on the new claim, the older ones you bring included. In
-   builds of `main` this holds for the platform's own sets; those of another
+1. Up to v0.6.9, [raise `retention`](#keep-more-sets) first: the next backup keeps
+   only that many sets on the new claim, the older ones you bring included. Since
+   v0.7.0 this holds for the platform's own sets; those of another
    installation, and those without a `backup.json`, stay until you delete them.
 2. [Copy it out](./moving.md#copy-a-set-out) and into the new claim. `claimName`
    in `sets.yaml` is `backups` to copy out, `backups-elsewhere` to copy in.
@@ -226,7 +226,7 @@ dumps=$(docker exec zaentrum sh -c 'echo /var/lib/rancher/k3s/storage/pvc-*_zaen
 docker cp zaentrum:"$dumps"/. ./zaentrum-backups/
 ```
 
-If the platform you would restore into runs v0.6.9, keep the platform's Secrets
+If the platform you would restore into runs v0.6.9 or older, keep the platform's Secrets
 with them ([below](#what-a-backup-does-not-hold)); run that command through
 `docker exec zaentrum`.
 
@@ -271,10 +271,10 @@ A failed or old backup also raises [an alert](./mail-and-alerts.md#alerts).
 A restore replaces every database with the set's. **What was written after the
 backup is gone.** The platform is down while it runs.
 
-A restore makes no backup first. If one ends `Failed` on v0.6.9,
+A restore makes no backup first. If one ends `Failed` on v0.6.9 or older,
 [keep more sets](#keep-more-sets) at once, until a restore succeeds, so that the
-nightly backups don't push out the set you need. Builds of `main`
-[hold the sets back themselves](#after-a-failed-restore).
+nightly backups don't push out the set you need. Since v0.7.0 the platform
+[holds the sets back itself](#after-a-failed-restore).
 
 1. Pick a set from the list above.
 2. Ask for the restore, with one of these:
@@ -317,7 +317,7 @@ To run the same set again, give the request a new value:
 
 ### After a failed restore
 
-In builds of `main`. The databases may be partly restored, so the backups made
+Since v0.7.0. The databases may be partly restored, so the backups made
 from then on may be worth nothing. The sets made **before** the failure are held
 back, and take no place in `retention`; those made after it are pruned as usual.
 
@@ -378,7 +378,7 @@ allows a set of a newer release.
 
 ### Signing in afterwards
 
-Accounts and passwords are those of the set. On builds of `main` the restore
+Accounts and passwords are those of the set. Since v0.7.0 the restore
 also gives the platform's own accounts (the identity provider's admin, and the
 first administrator and demo user while nobody has changed their password) this
 install's Secrets. Read the restore's message: it names every account that
@@ -431,8 +431,8 @@ Everything written since that backup is lost.
 
 1. Find that set: the newest one of the **old** version in the list. Note its
    name.
-2. **[Keep more sets](#keep-more-sets) first**, if you run v0.6.9, or if step 3
-   installs an operator older than the builds of `main`: such an operator keeps
+2. **[Keep more sets](#keep-more-sets) first**, if you run v0.6.9 or older, or if step 3
+   installs an operator older than v0.7.0: such an operator keeps
    only the newest `retention` sets and removes the others with its first backup,
    the ones held back too. Set it higher than the number of sets kept, which the
    `Backup` condition says; the list shows only the newest 30. A newer
@@ -479,7 +479,7 @@ says (the list shows only the newest 30). Set it back once you are done.
 `zaentrum-keycloak-admin`, `zaentrum-demo-user`, `zaentrum-people` and
 `zaentrum-stream-signing`.
 
-| Restoring into | which runs v0.6.9 | which runs a build of `main` |
+| Restoring into | which runs v0.6.9 or older | which runs v0.7.0 or newer |
 |---|---|---|
 | the install that made the set | not needed | not needed |
 | another install | **needed** | not needed |

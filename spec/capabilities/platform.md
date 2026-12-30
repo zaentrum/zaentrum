@@ -70,7 +70,7 @@ The platform as an operator installs it: identity, storage, addresses, certifica
 - Reach it from the home's phones and TVs with no name or certificate of one's own: sign-in needs https on every name but localhost, and the Android apps refuse plain http
 - Run the platform on an ARM machine: every image is built for amd64 alone
 - Encode on an Intel or AMD graphics chip: the encoders are NVIDIA's and the CPU's
-- Move the platform to another machine with its people, settings, history and library: restores into another install, without the old Secrets in no release yet; sets and files copied by hand; nothing on the first run
+- Move the platform to another machine with its people, settings, history and library: restores into another install, without the old Secrets since v0.7.0; sets and files copied by hand; nothing on the first run
 - Mount further volumes for the library's folders: spec.storage.libraryVolumes mounts up to 8 further claims; one that cannot be mounted is named by the condition LibraryVolumes
 - See where the backups are, how old and how large the newest is, and each one's version: the backups page and zae portal backups list the sets on the claim with their version
 - Make a backup of the bundled databases now, without waiting for the schedule: asked on the backups page, with zae portal backups now or with the annotation zaentrum.io/backup-request, answered in status.backup.request

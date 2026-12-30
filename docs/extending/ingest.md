@@ -22,8 +22,8 @@ A hand-over is three steps: [ask where the file goes](#where-the-file-goes-ask-f
 put it there, and [call ingest](#the-call) with [its name](#naming-the-file).
 
 > **What is released.** `takePlace`, more than one storage and files named by
-> storage and path are not in v0.7.0; builds of `main` have them. With v0.7.0,
-> give the full path, and put the file where this page says without asking.
+> storage and path are since v0.8.0. With v0.7.0 and older, give the full path,
+> and put the file where this page says without asking.
 
 ## Naming the file
 
@@ -207,7 +207,7 @@ Response: `{ "itemId": "<uuid>", "created": true, "seriesId": "<uuid>" }`.
   storage; with the older layout, under the media root, the packages root or in
   a [library's folder](../self-hosting.md#the-default-folder-and-libraries). An
   ingest can never point the catalog at an arbitrary host path. Libraries'
-  folders are not in v0.6.9.
+  folders are since v0.7.0.
 - **A library's folder says whose the title is.** A movie or an episode from a
   folder added to a library is that library's, and one of the other kind is
   refused (400). An episode handed over by `parentId` goes where its series
@@ -215,8 +215,8 @@ Response: `{ "itemId": "<uuid>", "created": true, "seriesId": "<uuid>" }`.
 - **A scan may take the file first.** A library that watches its folders, or
   scans them on a schedule, takes in what lies there once it is unchanged. An
   ingest of such a path answers `created: false`, and the title takes the
-  identity given ([below](#a-file-a-scan-took-first)). In v0.6.9 the identity
-  is not added to the title.
+  identity given ([below](#a-file-a-scan-took-first)). In v0.6.9 and older
+  the identity is not added to the title.
 - **Episodes must arrive linked**: `type: "episode"` requires its series —
   by its catalog id (`parentId`, a series or a season of one) or by its
   identity (`series`), one or the other — and `seasonNumber` and

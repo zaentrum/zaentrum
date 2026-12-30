@@ -115,8 +115,8 @@ same three steps as below, which also work by hand:
 
    A new install watches that folder, and takes a file in once it has not changed for a
    minute. **scan now** (catalog admin, **scans**) still starts a scan by hand. On
-   v0.6.9 the button is **trigger scan**, and it is the only way: there, nothing is scanned
-   by itself ([getting content in](#getting-content-in)).
+   v0.6.9 and older the button is **trigger scan**, and it is the only way: there, nothing
+   is scanned by itself ([getting content in](#getting-content-in)).
 
    A file under a `series/`, `tv/`, `shows/` or `tvshows/` folder, or named with `S01E02`,
    becomes an episode; every other video file becomes a movie.
@@ -527,9 +527,9 @@ transcode/package pipeline for adaptive streaming.
 > Zaentrum intentionally has **no** built-in downloaders or indexer integrations. It catalogs
 > and streams files that are already on disk. How they got there is out of scope.
 
-Libraries, further folders and scans that start by themselves are not in v0.6.9; builds of
-`main` ([channel `edge`](./releases.md#the-channels)) have them. v0.6.9 reads the default
-folder alone, and only when someone starts a scan.
+Libraries, further folders and scans that start by themselves are since v0.7.0.
+v0.6.9 and older read the default folder alone, and only when someone starts a
+scan.
 
 ### The default folder and libraries
 

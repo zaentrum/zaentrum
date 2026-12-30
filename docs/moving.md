@@ -25,7 +25,7 @@ the database names (`spec.databases`) as they are.
    ```
 
    and your own Secrets: certificate, mail password, `katalog-tmdb`,
-   `zaentrum-feedback`. If the **new** platform will run v0.6.9, keep
+   `zaentrum-feedback`. If the **new** platform will run v0.6.9 or older, keep
    [the platform's Secrets](./backups.md#what-a-backup-does-not-hold) too.
 2. Stop changes to the library until its files are copied: turn the pipeline
    off, start no scan, and change nothing in the catalog.
@@ -89,7 +89,7 @@ sha256sum -c SHA256SUMS        # on macOS: shasum -a 256 -c SHA256SUMS
 
 1. [Install the operator](./operator.md#install), the same release or a newer
    one, and create the namespace.
-2. Create your own Secrets. If this new platform runs **v0.6.9**, whichever
+2. Create your own Secrets. If this new platform runs **v0.6.9 or older**, whichever
    version made the set, also apply the platform's Secrets now, before the
    resource: remove `ownerReferences`, `uid` and `resourceVersion` from the file
    first. Never apply them to a platform that is already running.
@@ -130,9 +130,9 @@ sha256sum -c SHA256SUMS        # on macOS: shasum -a 256 -c SHA256SUMS
 
 ### If the new cluster reaches the old storage
 
-You can then use the old claim's volume instead of copying the set. On v0.6.9 the
+You can then use the old claim's volume instead of copying the set. Up to v0.6.9 the
 new platform's backups remove old sets beyond `retention`, the old platform's
-too. Builds of `main` count only the new platform's own sets and keep the old
+too. Since v0.7.0 they count only the new platform's own sets and keep the old
 ones until you delete them; the `retention` in step 3 is then not needed. So:
 
 1. After your last backup, stop the old platform's backups:

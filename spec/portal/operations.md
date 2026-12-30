@@ -34,7 +34,7 @@ of the goals are measured by what this page specifies:
 | The platform has to | Today | With this page |
 |---|---|---|
 | tell whoever runs it of a failure before the household notices | five alerts, in the portal's bell for admins, on its alerts page and, where mail is set up, by mail | a sixth alert, an automation that stopped, within 15 minutes (built, in no release yet) |
-| be back after a dead disk, with little lost | the bundled databases restore into another install of the same version or a newer one (in no release yet; a release needs the old install's Secrets); the sets and the library's files are copied by hand | a backup restores into any install of its version or a newer one, from the portal and the CLI |
+| be back after a dead disk, with little lost | the bundled databases restore into another install of the same version or a newer one (a release before v0.7.0 needs the old install's Secrets); the sets and the library's files are copied by hand | a backup restores into any install of its version or a newer one, from the portal and the CLI |
 | lose nothing of the library | the databases: up to a day; the files: what their storage keeps | the same, said on a page: where the backups are, how old the newest is, and what only the library's own storage keeps |
 | never be left broken by an update | it checks itself after each update; the way back from one is by hand, [documented for a cluster](../../docs/backups.md#undo-an-update) | an alert when an update fails; in a cluster a backup before each update, and the way back in the documentation. On one machine the updater of [Installing and updating](../platform/install.md) undoes it |
 | keep its library within its storage | a volume 90 % full raises an alert; nothing stops what fills it | under a floor the admin sets, the automations that add to the library are paused, and the admins are told (proposed) |
@@ -125,8 +125,7 @@ show the alerts, and when the platform's own certificate ends.
   choose their own password, then sign in on any app with their username.”,
   **copy invite link** and what became of the mail
   ([people and addresses](#people-and-addresses)). The link works once, for 7
-  days (`PORTAL_INVITE_TTL`). The field and the switch are in no release
-  yet.
+  days (`PORTAL_INVITE_TTL`).
 - **A forgotten password needs mail, or an admin.** The chart's realm is made
   with the password reset off; the realm job switches it on where mail is set
   up and off where it is not. With it the sign-in page shows “Forgot
@@ -199,8 +198,7 @@ sets.
 - **When.** Every day at midnight (`spec.backup.schedule`, `@daily`), in the
   zone `spec.backup.timeZone` names, a name of the time zone database; without
   it in the time zone of the cluster's controller manager. A run that was
-  missed while the cluster was down still runs within six hours. The field is
-  in no release yet.
+  missed while the cluster was down still runs within six hours.
 - **On request.** The annotation `zaentrum.io/backup-request` on the
   platform's resource, with a value not yet answered, starts one backup from
   the schedule's own job once no backup and no restore runs. Where the
@@ -230,7 +228,7 @@ sets.
   that runs (`running`) and the request answered last (`request`). The condition
   `Backup` is `Succeeded` with the dump's size and the claim's free space,
   `Failed` with the run's reason, `Disabled`, or `Scheduled` before the first
-  run. It has `schedule`, the schedule the CronJob runs, in no release yet.
+  run. It has `schedule`, the schedule the CronJob runs.
   Where the schedule has a zone, it also has `timeZone`, the zone the
   schedule is read in, and `nextRun`, when it is next due, in UTC (an `@every`
   schedule has none); `timeZoneRefused` says why `spec.backup.timeZone` is not
@@ -240,7 +238,7 @@ sets.
   own zone is read in that one. While a zone is refused, the CronJob, where it
   exists already, keeps the schedule and zone it has: the page and `zae` show
   that schedule, as `status.backup.schedule` names it, and apart the one of the
-  resource that waits, in no release yet. A cluster whose CronJobs take no time
+  resource that waits. A cluster whose CronJobs take no time
   zone is the exception: there the new schedule runs.
 - **Where nothing is backed up.** An install whose Postgres still runs on a
   volume that goes with its pod, and an install with external databases
@@ -253,8 +251,8 @@ sets.
   database; with the bundled identity provider it then brings the provider in
   step with this install, the provider still stopped: its own admin, the
   `zaentrum-manager` client, and the accounts whose password the platform
-  keeps in a Secret and nobody has changed get this install's (in no release
-  yet; [what a restore does](#what-a-restore-does), step 6); the parts start
+  keeps in a Secret and nobody has changed get this install's
+  ([what a restore does](#what-a-restore-does), step 6); the parts start
   again and the realm job runs over the restored realm. The phase is
   `Restoring` meanwhile and the platform is down. `status.backup.restore` and the condition `Restore` say where it stands:
   `Stopping`, `Running`, `Succeeded`, `Failed` or `Refused`. Before
@@ -280,7 +278,7 @@ storage, and the restore is asked for as any other. The new install keeps its
 own Secrets: with the bundled identity provider the restore brings the provider
 in step with them, people keep the passwords the set holds, and the whole
 self-check then passes, as a test in the operator runs it, over containers that
-stand in for a cluster. This is in no release yet: in v0.6.9 the platform's six
+stand in for a cluster. This is since v0.7.0: up to v0.6.9 the platform's six
 generated Secrets of the old install have to be applied in the new namespace
 before the resource.
 
@@ -4593,7 +4591,7 @@ words it. No line holds an address, a title or a text.
 | After a restore from the first-run page | “The restore has ended. Sign in with an account of the platform the backup is from.” |
 
 The schedule and time zone are shown as `status.backup` reports them (the
-operator, in no release yet); where it names no schedule, the one of the
+operator); where it names no schedule, the one of the
 resource is shown.
 
 ### Words of the storage page

@@ -76,7 +76,7 @@ katalog-manager's container, `/var/lib/katalog/.work/extras/sintel/trailer.mp4`.
 The examples here are of the v2 layout. An addon asks
 [where it goes](./ingest.md#where-the-file-goes-ask-first) first, with
 `use: EXTRA` and the title's `itemId`. Names, `takePlace` and more than one
-storage are not in v0.7.0; builds of `main` have them.
+storage are since v0.8.0.
 
 The platform mounts its whole `media` volume at `/var/lib/katalog` — in the
 catalog, the pipeline workers and the streaming origin — so every service that
