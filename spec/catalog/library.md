@@ -469,10 +469,10 @@ What of this section is built
   chart's mount tables with their test (L.C42) and the console's view (K.C37).
 - **Built, in no release yet:** moving a title (L.C27), finished titles that
   move by themselves (L.C31), a storage that is emptied (L.C32) and the same in
-  the console (K.C38).
-- **Approved and not built:** the titles' files checked again (L.C33), the next
-  in the order of
-  ([ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md)); the
+  the console (K.C38), and the titles' files checked again (L.C33), the last
+  step of
+  [ADR-0029](../../docs/adr/0029-finished-titles-move-by-themselves.md).
+- **Approved and not built:** the
   end of full paths between services (L.C43) and a change of the catalog's own
   mount places (L.C44). L.C37 to L.C42 come before a second storage is added to
   an installation.
@@ -1008,7 +1008,8 @@ installation that was changed by hand, or a pod that is older than the volume.
   the volume is mounted there. The title can be moved back.
 
 - **One title moves at a time,** in the hours and at the rate two settings give. The
-  third comes with L.C33.
+  third says after how many days files are read again (section The titles' files
+  checked again).
 
   | Key | Name | Values | Default | The sentence under the name |
   |---|---|---|---|---|
@@ -1239,18 +1240,35 @@ installation of one machine.
 
 ### The titles' files checked again
 
-Approved, with L.C33. Each new version is checked in full once, while
-`library.verify.new` is on. After that nothing reads all of a title's files, but a
-retirement, and a file a disk has lost or changed is found when somebody watches it.
-With `library.verify.again` set to a number of days, each whole version, and each
-original that is kept, is read again and compared with its record when its last check
-is older: one title at a time, the oldest check first, at the rate and in the hours of
-the moves. For an original whose record holds no hash of the whole file, the catalog
-keeps one at the first check and compares from the second on. It is `0` by default, which is never.
-It deletes nothing and mends nothing. A version that fails is kept and shown as one whose
-first check failed ([the console](./console.md), K.C12); the title is not moved, and its
-original, where there is one, is not retired. This holds with one storage too, once an
-admin sets it.
+Built, in no release yet (L.C33). Each new version is checked in full once, while
+`library.verify.new` is on. After that nothing reads all of a title's files but a
+move and a retirement. With `library.verify.again` set to a number of days, each
+complete version, and each original that is kept, is read again and compared with its
+record when its last check is older: one file at a time, at the rate of the moves and
+within their hours, and a move goes first. A version nobody checked goes first, then
+a failed one whose wait is over, then the longest unchecked. For an original whose
+record holds no hash of the whole file, the catalog keeps one at the first check and
+compares from the second on. It is `0` by default, which is never, and set to `0` it
+ends a reading under way, but not one of a failed version while `library.verify.new`
+is on. It writes nothing in the library. Extras aren't read again.
+
+- **A failure** is a file missing, changed, unlisted or unreadable while the storage
+  is there, a folder outside the library, or another package's `package.json`. It is
+  kept: when, what did not hold, and when it is read again. Pending checksums, a row
+  that changed meanwhile, or something else lying where a file belongs only make it
+  wait. A storage that is away leaves nothing.
+- **While a title has a failed check** of a version or a kept original that no later
+  check has cleared, nothing of it is deleted for good. An admin's removal goes as
+  before.
+- **A retirement** reads a failed version or original in full, whatever
+  `library.verify` says; if it doesn't hold, the step fails.
+- **Moving.** A failing title isn't moved by itself while something reads the failed
+  thing again by itself: the reading of old checks, or the check of new versions.
+  Where nothing does, a move's retry reads it and moves it only once it is whole. An
+  admin's move reads every file.
+
+`titles(check: FAILED)`, `titles.csv` with `check=FAILED` and
+`zae catalog titles --check failed` list the titles with a failed check.
 
 ### Backup and restore of storages
 
@@ -2169,7 +2187,7 @@ other choice last.
 | L.C30 | A storage that is lost for good | Server, Catalog console, CLI | a title on a storage that is away can't be removed, not from the catalog alone either; a storage is taken out only when no title lies on it | Recommended: section A storage that is lost: `giveUpStorage`, `zae catalog storages give-up <name>` and a button on the view storages while it is away; its titles stay in the catalog as titles whose file is gone, with what people watched, and a new file is theirs anew. The other choice is that they are removed from the catalog, and with them what people watched of them | proposed |
 | L.C31 | Finished titles that move by themselves | Server, CLI | none | section Finished titles that move by themselves, after L.C27: the field `finishedTo` of a storage, `stay` until an admin names another; when a title is finished; moves in turn, last in line for room; `--finished-to` and the titles still to go in `zae`. A test holds an installation with one storage to what it does today (ADR-0029) | built |
 | L.C32 | A storage emptied and replaced while titles play | Server, CLI, Docs | the platform is stopped and the volume is copied by hand | section A storage that is emptied, after L.C31: `storages` says how many are still to go and how many stay, `storageMoves` why; `docs/operator.md` says the steps, for the first storage too (ADR-0029) | built |
-| L.C33 | The titles' files checked again | Server | a new version is checked in full once; after that nothing reads all of a title's files but a retirement | section The titles' files checked again, after K.C38: `library.verify.again`, a number of days, 0 until an admin sets it; a title that fails is listed and nothing of it is deleted (ADR-0029) | approved |
+| L.C33 | The titles' files checked again | Server | a new version is checked in full once; after that nothing reads all of a title's files but a retirement | section The titles' files checked again, after K.C38: `library.verify.again`, a number of days, 0 until an admin sets it; a title that fails is listed and nothing of it is deleted (ADR-0029) | built |
 | L.C37 | One rule for a file's name | Server, Docs | a file is named between services by a full path in katalog-manager's container; the longest root that holds a path is worked out in each service by itself | section How a file is named: the form, the mount table `MEDIA_VOLUMES`, from a name to a path and back. zaentrum/schemas: `files/v1/names.json`, the examples, with `..`, a link that leads out, a volume that isn't mounted, a storage that is away, a file that is not there, other capitals, and a place that begins as another does. One small part in Go and one in Python, each held to every example. First of its package | built |
 | L.C38 | The catalog names files by volume and path | Server | the workers' routes answer full paths and take them in reports; katalog-api reads full paths from the database and has no volume mounted | Recommended: the same section, after L.C37: katalog-manager and katalog-api answer names to who sends `Zaentrum-File-Names: 1`, and full paths otherwise; every report and every field that takes a path takes either form; the table `com_nalet_katalog_volumes`. Tests: each route with and without the header; with one storage and no header every answer is as before, byte for byte; a start with another place in the table is refused while records lie under the old one, and puts the line right where none does. The other choice is names in the catalog's records too: 17 columns are rewritten, and every query that compares paths with them, those that guard a deletion among them (ADR-0032) | built |
 | L.C39 | The workers open files by their own mounts | Server | the analyzer, the transcoder and the packager use the path they are given, and look for the mark at the place katalog-manager named | the same section, after L.C37: each asks for names, turns them into paths by its own table, reads the mark at its own place, and reports in the form it was given. A volume it lacks: `waits_for=not-mounted:<name>`, without an attempt. Tests: each worker with the storage at another place than the catalog's; with an older catalog; with a volume left out | built |
