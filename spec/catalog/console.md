@@ -306,7 +306,9 @@ today, `processingOverview` and `libraryCompliance`, and the third with
 #### Matches to check
 
 With K.C51, on the list of K.C48. A title is in the list while something says
-that its match is wrong and no admin has answered it. Figure 1 shows it.
+that its match is wrong and no admin has answered it. Figure 1 shows it. The
+list is built in katalog-manager and in `zae catalog checks`, in no release
+yet; the console doesn't show it, and nobody can answer it yet.
 
 ![Figure 1: needs attention with matches to check, on a computer, at 1280 wide](./img/matches-to-check-computer.png)
 
@@ -329,8 +331,11 @@ episode is named by its series, “Pellam Bay · S01E04”; it has the last line
 alone, as an episode is found by its number, and a season's episodes differ in
 length from what a list says.
 
+- **An admin's match** isn't listed for its name alone: `name differs` stands
+  there only where another line speaks too.
 - **The order**: the most viewers first, then the most lines, then the match
-  made last. The first 10 stand here, with **show 10 more** under them.
+  made last, one without a time at the end. The first 10 stand here, with
+  **show 10 more** under them.
 - **The name stays in the database.** The catalog keeps the cleaned name and
   the year a match was searched by, as the section Matches says, and no page,
   answer, record, log or event holds that name: it came from a file. Hence the
@@ -339,8 +344,9 @@ length from what a list says.
   length alone can speak, and the viewers. The name and the year are not made
   up afterwards.
 - **No length, no line.** A movie whose match has no length, or whose file has
-  not been analysed, has no line for it. A movie in several parts counts their
-  lengths together.
+  not been analysed, has no line for it. A movie in several files, parts or
+  copies, has its package's length, never a sum; without a package it has
+  none.
 - **A length by hand** is not the match's, and is not compared.
 - **A row goes** with an answer in the dialog, with a new match that nothing
   speaks against, and with the title.
@@ -2086,14 +2092,19 @@ As built:
   on, enrichment's sweep and `retryNotFound` leave the item; `identify` still
   matches it, and a match ends it.
 
-**What the catalog keeps of a match** (K.C48), with the item: a `revision`,
-which rises by one with each new match; who made it, `admin`, `automation` or
-`enrichment`; when; the match's own length; and the name and the year it was
-searched by. The name is the cleaned one the search used, never the file's, the
+**What the catalog keeps of a match** (K.C48), of a movie or a series: a
+`revision`, which rises by one with each new match; who made it, `ADMIN`,
+`AUTOMATION` or `ENRICHMENT`; when; the match's own length; and the name and
+the year it was searched by. A new match is the first id, another id, and
+every `identify` by an admin that lands, on the same id too; a refresh, or an
+automation's `identify` on the same id, is none. The revision never starts
+again. A title matched before this was kept has revision 1, nobody and no
+time. The name is the cleaned one the search used, never the file's, the
 folder's or the release's: one that still holds a word of a release's
 description after the cleaning is not kept. A match by an id keeps what the
 catalog would have searched by. The name is written to no log, no answer, no
-record in a title's folder and no fact, and it goes with the title.
+record in a title's folder and no fact: it leaves the database nowhere. It
+goes with the title, and a replaced file empties the kept name and year.
 
 `Item.matchCheck` answers the match with what speaks against it, and
 `matchChecks` lists the titles to check:
@@ -2130,9 +2141,12 @@ query {
       "answer": null } } ] } } }
 ```
 
-`matchChecks` takes `first`, 1 to 200, and `after`, a cursor. `matchCheck` is
-null for a title without a match that nobody reported. An automation may read
-both.
+`matchChecks` takes `first`, 1 to 200, else 50, and `after`, a cursor.
+`matchCheck` is null for a title without a match that nobody reported. It also
+answers `nameDiffers`, true exactly where `NAME` stands in `signs`; an admin's
+match isn't listed for its name alone, with `signs` empty and `nameDiffers`
+false. An automation may read both. Built, in no release yet, all but
+`viewers`, which comes with K.C52, and `answer`, with K.C50.
 
 **Putting it right** (K.C49, K.C50):
 
@@ -2352,7 +2366,7 @@ of this chapter is built, or today where the operation is there already:
 | Command | Does | Calls |
 |---|---|---|
 | `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, length, in library, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
-| `zae catalog checks` | once K.C53 is built: the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, viewers; 50 at a time after a cursor, with the count of all | `matchChecks` |
+| `zae catalog checks` | the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, and viewers once K.C52 is built; 50 at a time after a cursor, with the count of all | `matchChecks` |
 | `zae catalog check-match <id>` | once K.C53 is built: one title's check, its match and its last answer; with `--right` or `--part` it gives that answer, and asks first | `item`, its `matchCheck`; `answerMatch`, with the revision its plan read |
 | `zae catalog match <id> --file-wrong`, `zae catalog remove <id> --file-wrong` | once K.C53 is built: as `match` and `remove`, for a file that is another movie than the one that was meant; asks first, with the movie that will be missing | `identify`; `deleteItem`, each with `fileWrong` and the revision |
 | `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
@@ -2524,12 +2538,12 @@ that is the owner's, or takes away something the console has today.
 | K.C41 | Missing episodes in the catalog | Catalog console | a series shows the episodes the library has and no others | the column, the filter, the sort and the poster's mark in the view series, on a series' page “8 of 10”, the rows of episodes missing and not aired and the fact episode list, and the view missing with its CSV (section Missing episodes) | built |
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | built |
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
-| K.C48 | What a match was made by, and what speaks against it | Server | a title keeps the metadata service's id and nothing of how it was found; an equal title is taken whatever the year; the match's length stands in the title and is never compared with the file's | katalog-manager keeps of each match its revision, by whom, when, its length and the cleaned name and year it was searched by, the name in its database alone; it compares them as the section Matches to check says, and answers `Item.matchCheck` and `matchChecks`. Which match is taken stays as it is. For titles from before, the length alone | approved |
+| K.C48 | What a match was made by, and what speaks against it | Server | a title keeps the metadata service's id and nothing of how it was found; an equal title is taken whatever the year; the match's length stands in the title and is never compared with the file's | katalog-manager keeps of each match its revision, by whom, when, its length and the cleaned name and year it was searched by, the name in its database alone; it compares them as the section Matches to check says, and answers `Item.matchCheck` and `matchChecks`. Which match is taken stays as it is. For titles from before, the length alone | built |
 | K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | approved |
 | K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `revision` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | approved |
 | K.C51 | matches to check, and the four answers | Catalog console | nothing shows a title that may be matched to the wrong movie | after K.C8, K.C9, K.C48 and K.C50: the third part of needs attention (section Matches to check), and the choice **wrong** with `match`, `file`, `part` and `nothing` in the dialog match by hand (section The dialog match by hand) | approved |
 | K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api with the platform's service account, puts it to 0 with an answer, and katalog-api answers a title's `match` with its revision and its answer (section Matches); the chart gives chino-api that account. With 6.C32 ([the title page](../chino/title-actions.md)) | approved |
-| K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50 | approved |
+| K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50. Built in part: `checks`; not built: `check-match`, `--file-wrong` | approved |
 
 ## States
 
