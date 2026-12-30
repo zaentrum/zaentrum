@@ -334,7 +334,8 @@ anything on the first run, before that (R.C17).
   `spec.automations.enabled` is on, once an admin has approved them. portal-api
   runs them, by hand or on a schedule: they call commands of portal-api and
   katalog-manager with a pass of their own, choose by what was answered, wait
-  for a time, and tell the admins. The portal's pages list them, show each with
+  for a time, and tell the admins. A flow may loop over a list and run
+  branches side by side (in no release yet). The portal's pages list them, show each with
   its runs and each run with its steps, change a draft as a drawing and a list,
   and approve, start, pause, resume, copy and remove them. Making one from
   nothing and publishing one go through portal-api's routes alone.
@@ -2444,7 +2445,13 @@ none ends the path: a run is `done` there, and `failed` where the exit was
 - **A frame's answer** holds `done`, `failed` and `left`, three numbers, and, of an
   `each`, `results`: one entry for each item it did, in their order, with
   `index`, `state` (`done` or `failed`), `reason` and `value`, what `gives` says.
-  A list longer than `most` is done up to there, and `left` counts the rest.
+  A list longer than `most` is done up to there, and `left` counts the rest,
+  and with it those that were ended early; neither has an entry in `results`. An
+  empty list is no failure. `{<frame>.reason}` is the reason of the first
+  failure.
+- **After a failure** in a frame that stops, what runs beside it finishes what
+  it has sent and sends nothing new, and a wait for a time ends at once, `left`.
+  A line has failed with the exit that names no step.
 - **A choice** holds its `value` against each case: `is` or `not` one of some
   values, at `least` or at `most` a number, or both; or `set`, whether it is
   there at all. A value and what it is held against are of one type: the text
@@ -2465,7 +2472,9 @@ none ends the path: a run is `done` there, and `failed` where the exit was
 - **`progress`** names how many are `done` and `of` how many, which the run's page
   shows.
 - **1,000 steps without a wait** end a run as failed, and 100,000 in all, each
-  `over its limit`. In an `each` the 1,000 are counted for each item.
+  `over its limit`. In an `each` the 1,000 are counted for each item. These and
+  a changed command end the run also from inside an item: calls under way are
+  written first, and no exit `failed` is followed.
 
 A `tell` and an `ask` show names and values, in the order of the names, never a
 sentence, and nothing a model wrote. The bell names the automation with its full
@@ -3039,6 +3048,12 @@ source, and nothing here needs an engine from outside.
   asks for one again after it. Runs that a question or a measuring started take
   none of the 10: each begins at once. Of one point the runner takes 10 questions
   at a time and leaves any other unanswered, whatever the asking service does.
+- **A run makes 20 calls at once**, and the runs of one portal-api 40, a call with
+  its plan as one. Others wait in the order they were asked for, and a step's
+  `limit` goes on while it waits for its turn. The place among the 10 is the
+  run's, not an item's or a branch's.
+- **Past 200 items and branches** going on in a run, a frame begins another only
+  where none of its own goes on, so that none waits for ever.
 
 **Calling**
 
@@ -3130,6 +3145,8 @@ source, and nothing here needs an engine from outside.
   each check made anew; a script begins again, and gets the calls it had made
   answered from the run log. A run that a question started ends as `stopped`
   instead, as its point takes the default.
+- **On a pause, a stop or an end** nothing begins any more in any item or branch.
+  Calls under way are written first; a plan or a read ends with the work.
 - **A stop, a withdrawal, a removal and the switch** end a run before its next
   call: at once where the portal-api that is asked holds the run, within 5 seconds
   where another does. No pass of the run is taken from then on, one that only
@@ -3207,7 +3224,9 @@ failed one. A run holds what started it, with the fact; each
 step with when it began, where in the flow and which item of a frame it was, its
 kind, what it was given and what it answered; a
 plan and the call after it, with its number, its key and its request; what it
-waited for; what it changed, as the services answered it; and its end.
+waited for; what it changed, as the services answered it; and its end. An item
+or a branch ends with an entry `item`, `done`, `failed` or `left`, whose text is
+what `gives` says.
 
 - **Each answer is kept whole until the run has ended**, as the run goes on by
   it, and after a run that failed for 7 days more. It stands in a table of its
@@ -3507,8 +3526,8 @@ The editor is built, in no release yet. A kind the platform doesn't run yet is
 not on the palette and has no form: it is read, with its **id**, **title**,
 **exits** and **remark**, and the rest as the code has it. Its form comes with
 the change that brings the kind: `measured` (R.C42), `point` and `answer`
-(R.C34), `script` (R.C35), `model` (R.C36), `each`, `parallel` and `flow`
-(R.C48), `ask` and `fact` (R.C49), `failed` (R.C50). **test** comes with R.C51.
+(R.C34), `script` (R.C35), `model` (R.C36), `flow` (R.C48), `ask` and `fact`
+(R.C49), `failed` (R.C50). **test** comes with R.C51.
 
 ![Figure 6: the editor with the free-space floor drawn, on a computer at 1280 × 860](./img/flow-editor-computer.png)
 
@@ -3542,8 +3561,12 @@ or step the platform doesn't run yet: **test** and these kinds appear with the
 change that brings them. Code that names one is read, and has the problem `not
 available yet`.
 
-Built: the starts by hand and by a schedule; the flow's kinds choice, wait,
-notice and end; a step for each command open to automations. A wait for a fact
+Built: the starts by hand and by a schedule; the flow's kinds choice, for each,
+side by side, wait, notice and end; a step for each command open to
+automations. A new for each is an empty frame, a new side by side has two empty
+branches. A step let go in a frame stands in it, and one pressed on the palette
+goes into a chosen frame that is empty. Not built: the branches put in another
+order, a frame's size pulled. A wait for a fact
 is not available yet. Not built (R.C47): what the facts, the decision points,
 the automations that start by `flow` and the model adapters add, as
 `GET /api/portal/automation-steps` answers none of the four; `facts[]` in the
@@ -3584,7 +3607,7 @@ each under its own word, and **exits**:
 | `fact`, and a wait for one | **fact**; **where**: a line for each field, with its values |
 | `failed` | **automations**, or none for any |
 | `choose` | **value**; a line for each case: **name**, one of `is`, `is not`, `at least`, `at most`, `is there`, `is missing`, and what it is held against |
-| `each` | **list**, **at once**, **most**, **after a failure** (`stop`, `go on`), **keeps**, **first step** |
+| `each` | **list**, **at once**, **most**, **after a failure** (`stop`, `go on`), **keeps**, **first step**, **progress** |
 | `parallel` | a line for each branch: **name**, **first step** |
 | `wait` | **until**: `after`, `time of day`, `a fact`, and its value |
 | `ask`, `tell` | **shows**: a line for each name and its value |
@@ -3810,7 +3833,11 @@ step's state, the connections taken and the step that failed, read again every
 **steps**: the list of the flow has the same marks, of each step's exits those
 the run took, and, where a step began more than once, **times** and how often. A
 step the run came to opens under its row; the one that failed is open at first.
-Not built (R.C52): an `each`'s items, as no run has a frame before R.C48.
+A loop's head says how many items are done and failed, beside a number field
+that goes from item to item, `item 15 of 20`; at first it shows the first item
+that failed, else the one that began last. A side by side shows its time. In
+**steps** each step has its item or its branch under its name; on a phone the
+counts stand at the loop's row, with the field under it.
 **try**, **yes** and **no**, and **run again** come with R.C35, R.C49 and R.C50.
 
 ![Figure 12: a run that failed, drawn on the flow, on a computer at 1280 × 960](./img/flow-run-computer.png)
@@ -3980,7 +4007,7 @@ R.C42.
 | `POST /api/portal/automations/{name}/try` | takes `step`, `run`, and `text` where the script changed; calls nothing |
 | `GET /api/portal/automation-steps` | the palette: every start, step and value the installation offers, with its form, by service |
 | `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit`, 50 or up to 200, and `offset`; `total` |
-| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, the newest first, each with where in the flow it is; `limit`, 50 or up to 100, `offset` and `total` count how often a step began, and `next` is the offset that follows, left out on the last page; with `step`, a step's path, that one time alone, its texts up to 64 KiB; with `drawing=1` also `definition`, the flow this run runs, null where it can't be read any more, and `marks[]`: for each step of it that began, how often, `times`, and of the last time `path`, `state`, `began`, `ended`, `until` and `reason`, with every exit it took at any time, `exits[]`; with `drawing=marks` the marks alone. Stops it, refused as `run-ended` where it ended |
+| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, the newest first, each with where in the flow it is; `limit`, 50 or up to 100, `offset` and `total` count how often a step began, and `next` is the offset that follows, left out on the last page; with `step`, a step's path, that one time alone, its texts up to 64 KiB; with `drawing=1` also `definition`, the flow this run runs, null where it can't be read any more, and `marks[]`: for each step of it that began, how often, `times`, and of the last time `path`, `state`, `began`, `ended`, `until` and `reason`, with every exit it took at any time, `exits[]`; with `drawing=marks` the marks alone. A step in a frame has `items[]`, `{frame, n, of}` from outside in; the mark of an `each` or a `parallel` has `total`, `done`, `failed`, `left`, `running` and, of an `each`, `shown`, the item the marks inside it are of; `item=<frame's id>:<n>`, with `drawing`, asks for another. Stops it, refused as `run-ended` where it ended |
 | `POST /api/portal/automation-runs/{id}/again` | takes `step`, `version`, `its-own` or `now`, and `unknown`, `true` where a call past its 6 days is made as a new one; answers the new run |
 | `POST /api/portal/automation-runs/{id}/answer` | takes `step` and `yes`, `true` or `false`; refused where another answered first |
 | `GET /api/portal/automation-notices`, `POST …/{id}/read`, `POST …/read-all` | what automations told, the newest first, each with `id`, `automation`, `title`, `step`, `shows[]`, `run`, `at`, `count` and `seen`, and `unseen`; 500 at most and 1 MiB, with `more` where there are more; marks one, or all, seen by the admin who asks |
@@ -4121,11 +4148,11 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C45 | The flow as code | Server, Portal | a flow has no form as text | section Automations, The flow as code: a reader and a writer in portal-api and one in the portal's code, the platform's own, which read, write and refuse the same texts, each refusal with its line and its code, and find the same problems in the same order, each field held to the table Every field and each value to Where a value comes from; zaentrum/schemas holds these texts, that table as data and the definition's JSON Schema, with a check that a change to the form only adds; every text that is written is YAML to a YAML reader, and a test in each language holds it; remarks and `layout` as the section has them; no other library reads the code (ADR-0031, point 4) | built |
 | R.C46 | The editor | Portal | no page shows or changes a flow | section Automations, The editor and Publishing, figures 6 to 11: the drawing, the list and the code of one draft; the palette without the kinds that can't be published yet, the forms with every field of a kind, a schedule chosen by day, week or month, the exits as fields; **test** once R.C51 brings it; undo and redo; faults, problems and hints; the draft that saves itself and the refusal of a second admin's; the question of **publish**; all of it from the keyboard and read by a screen reader; on a phone the list, to read. The drawing's canvas is a generic part of the design system, with a graph library under an open-source licence inside and an entry of its own in the package; the steps' cards, the forms, the palette and the code view are the portal's, and load with this page alone. The frames come with R.C48 (ADR-0031, points 5, 8 and 9) | built |
 | R.C47 | The palette is made from the declarations | Server, Docs | built in part: the palette answers the kinds of start and step that run and each open command with its inputs, a command added to a descriptor is a step, and the five fields of a command are described; not built: the points, the automations that start by `flow`, the adapters and `facts[]` | section Automations, The editor and Automations from a terminal: `GET /api/portal/automation-steps` answers every start, step and value the installation offers, from the commands that say `automation` `true` with their inputs, the points, the automations with a start `flow`, the connected adapters, and `facts[]`, new in the descriptor; nothing of it is a list kept by hand, and a test holds that a command added to a descriptor is a step without a change to portal-api; a command that goes is a problem in each draft and version that names it; the extending documentation describes the fields for an addon's author (ADR-0031, point 7) | approved |
-| R.C48 | Frames and flows in flows | Server, Portal | the runner of R.C33 does one step after another | section Automations, The flow: the kinds `each` and `parallel` as frames, in the runner, in the editor and in the list, with `at-once`, `most`, `on-failure`, which stops where it says nothing, `gives`, `results` and the branches, an `end` inside that ends the item or the branch; the kind `flow` and the start `flow`, the inner run a run of its own with its own approval, named in the log of the outer one and stopped with it, five deep at most and never itself; tests that a frame ends when all in it has ended, that a stop, a pause and a restart inside one lose and repeat nothing (ADR-0031, points 3 and 6) | approved |
+| R.C48 | Frames and flows in flows | Server, Portal | built in part: the kinds `each` and `parallel`, in the runner, in the editor, in the list and on a run's page; not built: the kind `flow` and the start `flow`; the runner of R.C33 does one step after another | section Automations, The flow: the kinds `each` and `parallel` as frames, in the runner, in the editor and in the list, with `at-once`, `most`, `on-failure`, which stops where it says nothing, `gives`, `results` and the branches, an `end` inside that ends the item or the branch; the kind `flow` and the start `flow`, the inner run a run of its own with its own approval, named in the log of the outer one and stopped with it, five deep at most and never itself; tests that a frame ends when all in it has ended, that a stop, a pause and a restart inside one lose and repeat nothing (ADR-0031, points 3 and 6) | approved |
 | R.C49 | Facts and people's answers in a flow | Server, Portal | the runner of R.C33 starts by hand and by a schedule and waits for a time alone | after the pipeline's facts, S.C2 and S.C3: section Automations, What starts a run, The flow and The runner: the start `fact` and the wait for one, with a consumer group of the runner's own, a fact read twice starting one run and one that came just before the wait not missed; the kind `ask`, with the question in the admins' bell and **yes** and **no** on the run's page, on a phone too; tests hold each (ADR-0031, point 6) | approved |
 | R.C50 | A run that failed | Server, Portal | a failed run could only be started anew | section Automations, Running it again from a step, and the start `failed`: a new run that keeps the answers of the steps before, with the version it had, where that is still approved, or the one that runs now, for 7 days, a call without an answer made again with its key up to 6 days after it was sent, its pass naming the old run and beside it the new one; another automation started by a failure, and none by such a run's own; tests hold each (ADR-0031, point 6) | approved |
 | R.C51 | A flow is tested without changing anything | Server, Portal | built in part: portal-api and katalog-manager refuse a pass that says `test` for whatever changes something; not built: **test** itself, its route and its pass | section Automations, Testing a flow: **test** in the editor, with a past run's input or a typed one, reads called, plans asked for, nothing changed, nobody told, no model asked and no other automation started; a pass that says `test`, signed for the draft's own text on an admin's word, for plans and reads alone, which each service refuses for whatever changes something by its own judgement, and its tests hold it (ADR-0031, point 6) | approved |
-| R.C52 | A run drawn on the flow | Portal, Server | built in part: the run on its flow with each step's state, the connections taken and the step that failed, on a phone the list with the same marks; not built: a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | approved |
+| R.C52 | A run drawn on the flow | Portal, Server | the run on its flow with each step's state, the connections taken and the step that failed, on a phone the list with the same marks, without a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | built |
 | R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | built |
 
 ## States

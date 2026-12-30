@@ -249,7 +249,6 @@ While the server or its database is down, nothing runs and no alert is raised.
 - Scripts.
 - Asking a person, and waiting for the answer.
 - Asking a model.
-- Loops over a list (**for each**), steps side by side, and one automation
-  running another.
+- One automation running another.
 - Trying a flow without changing anything.
 - Running a failed run again from the step that failed.
