@@ -51,9 +51,9 @@ real Cast device yet. The web, Android TV and the Samsung TV don't cast.
 What is built since and in no release yet is not in this section: on a server
 that tells a person's devices of each other, the phone app has chino's own bar
 and list, which show this phone's cast in place of Google's bar (14.C19), the
-web has a bar and a list too (14.C18), and the web and Android TV do what
-another device of the person's asks (14.C14, 14.C16). Section 14.7 describes
-them.
+web has a bar and a list too (14.C18), and the web, the phone app and Android TV
+do what another device of the person's asks (14.C14 to 14.C16), the phone app
+also for what it casts. Section 14.7 describes them.
 
 ### 14.2.1 The phone app
 
@@ -503,8 +503,8 @@ its subtitles as section 14.2 describes.
 
 ## 14.7 The person's own devices
 
-The server's part, 14.C11 to 14.C13, is built, and so are 14.C14, 14.C16,
-14.C18 and 14.C19, all in no release yet; 14.C15, 14.C17 and 14.C20 to 14.C29
+The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
+14.C18 and 14.C19, all in no release yet; 14.C17 and 14.C20 to 14.C29
 are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
@@ -532,6 +532,9 @@ somebody else of the household hold the remote is for later.
   another connection of the installation took comes back once it was put away
   and comes to the front anew, in a browser once a page is looked at or loaded
   anew.
+- **A phone that is put away** stays for a while after a pause, so that it can
+  be told to go on: one minute on Android; an iPhone, after a pause from
+  another device, about 25 seconds. Then it closes its connection.
 - **Several tabs of one browser** are one device. What another device asks is
   done by the tab whose player opened the browser's play session last, as its
   title is the one the others see ([People](../portal/people.md), section A
@@ -846,7 +849,10 @@ and the remote says “Firefox on Linux needs a click first.”
   it knows its tracks is `not_now`, afterwards one it doesn't have is
   `cannot_play`; a title that has ended is paused, and **play** there is
   `not_now`; after next, previous or stop it answers `not_now` until the next
-  player is there.
+  player is there. `seek` while the length isn't known is `not_now`, and so are
+  next and previous while the app can't change its screen, as one that is put
+  away can't.
+- **A download** plays without a session: every ask is `not_now`.
 
 ### 14.7.7 Moving a title
 
@@ -917,6 +923,14 @@ So:
 - **Control from a third device.** A TV on which the cast started chino obeys
   by itself. Where Google's receiver or the receiver page plays, the phone that
   casts passes on what the others ask, for as long as it is connected.
+  - A cast's level is the one Google Cast has for the TV, not a level of a
+    player.
+  - An ask is answered once the TV has done it; `not_now` where the TV says no,
+    or says nothing before the ask's end, 2.5 seconds at most.
+  - next and previous are answered `loading` once the load is on its way, and
+    `not_now` until the title's neighbours are known.
+  - A title that was asked for never overtakes the person: another title cast,
+    a stop, or another account on the phone ends it.
 - **A TV on which chino is open** is in both lists when it also has Google
   Cast: in chino's, where a tap goes over the server, and in Google's. Both
   end with the title in chino's own player.
@@ -1009,7 +1023,7 @@ chapter 11 as well.
 | 14.C12 | Asking another device | Server | nothing carries a wish from one device to another; a person can only end a session | chino-api: `POST /api/v1/me/devices/{ref}/ask` and the answer's route, the closed list of asks, the same account alone, dropped after 3 seconds, kept nowhere (the same section) | built |
 | 14.C13 | Moving a stream | Server | a second device opens a stream of its own, which counts beside the first | chino-api: `from` when a session opens, and `POST /api/v1/play/sessions/{id}/take` (the same section, Moving): one stream for the limit, the old place saved before the new device goes on | built |
 | 14.C14 | The web's player reports and obeys | Web | with change P.C9 the player opens a session and sends a beat every 30 seconds | it holds the connection, sends a beat at every change, does what it is asked and answers, shows its controls with “from Alex's phone” (section 14.7.6); the switch Show on my other devices. The connection carries the catalog's events too and takes the place of the one the web has for them | built |
-| 14.C15 | The phone's player reports and obeys | Phone app (Android and iOS) | as 14.C14 | as 14.C14, on both systems; a cast's session reports and passes on what is asked (section 14.7.9) | approved |
+| 14.C15 | The phone's player reports and obeys | Phone app (Android and iOS) | as 14.C14 | as 14.C14, on both systems; a cast's session reports and passes on what is asked (section 14.7.9) | built |
 | 14.C16 | Android TV's player reports and obeys | Android TV | as 14.C14 | as 14.C14 (figure 14.20) | built |
 | 14.C17 | The Samsung TV's player reports and obeys | Samsung TV | as 14.C14 | as 14.C14 (figure 14.20), on the oldest TV the app supports as well | approved |
 | 14.C18 | The bar and the list on the web | Web | nothing shows what plays elsewhere | figures 14.11 and 14.14, sections 14.7.2 and 14.7.3: the bar with play and pause; the list, where a row that plays turns the bar to it | built |

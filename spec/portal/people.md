@@ -903,9 +903,9 @@ and closes the session when it leaves.
 ### A person's own devices
 
 Changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md) are built in
-chino-api, and in the apps 14.C14 and 14.C16 (the web and Android TV report and
-obey) and 14.C18 and 14.C19 (the web and the phone app show what plays
-elsewhere and pause it), all in no release yet. No app moves a stream (14.C13)
+chino-api, and in the apps 14.C14 to 14.C16 (the web, the phone app and Android
+TV report and obey) and 14.C18 and 14.C19 (the web and the phone app show what
+plays elsewhere and pause it), all in no release yet. No app moves a stream (14.C13)
 yet, and the apps' other parts are not built. Section 14.7 says what the apps
 do with it. chino-api tells each device of a person what plays on the others,
 and carries what one asks of another
@@ -1058,8 +1058,9 @@ means this track, and what the player says it plays is the track's own
 `rendition`.
 
 A name has letters, digits and `.`, `_`, `:`, `/`, `-`, 64 at most: a beat with
-another one is refused whole, so an app leaves such a track out. An ask for a
-track the player doesn't have is refused with `cannot_play`.
+another one is refused whole, so an app leaves such a track out; so does one
+that can't tell a track's name for certain. An ask for a track the player
+doesn't have is refused with `cannot_play`.
 
 ```
 POST /api/v1/me/devices/d_x81…/ask
@@ -1101,13 +1102,18 @@ clock, one that goes on while the device sleeps; `arrived` less that note is how
 far the server's clock is ahead of its own, too much by the time the request was
 on its way, so an ask counts as older than it is and never as younger, however
 late the app reads it. An ask past its `until` is neither carried out nor
-answered. Where the app's clock was set meanwhile, it connects anew.
+answered, and neither is one without `until`, or one that comes while the
+difference of the clocks isn't known. Where the app's clock was set meanwhile,
+it connects anew.
 
 What a player answers, and shows:
 
 - **A track.** An ask for a track before the player knows its tracks is
   `not_now`; afterwards, one it doesn't have is `cannot_play`.
 - **A title that has ended** is `paused`, and `play` there is `not_now`.
+- **A download** has no session: every ask is `not_now`.
+- **seek** while the length isn't known is `not_now`, and so are `next` and
+  `previous` while the app can't change its screen.
 - **After an ask that leaves the player** (next, previous, stop) it answers
   `not_now` until the next one is there.
 - **from …** The name in the line is held with the id of the episode that was
