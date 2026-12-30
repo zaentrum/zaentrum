@@ -233,7 +233,7 @@ A movie's or a show's page: what it is, its seasons and episodes, its extras, wh
 - Open an episode on its show's page, at its row: from continue watching, next up or a notification; Samsung opens a page of the episode alone, without seasons
 - See which parts of a title the server found: intro, credits, recap: “Analyzed” on the title page; recommended to go, as the player shows the parts on its seek bar
 - See titles like this one: titles that share genres and people, as the server ranks them
-- Say that a movie, a show or an episode is another one than its page says: Proposed: one press, no text; the admins see how many said it, never who
+- Say that a movie, a show or an episode is another one than its page says: One press, no text; the admins see how many said it, never who
 - Like a title: the heart on the title page; the server keeps it, no screen lists what was liked
 - Show a viewer capped at an age rating only the titles the cap allows: the server holds every route to the cap; a title past it answers as one not there, and lists leave it out
 - Choose which cut of a title plays: theatrical, director's, extended: the library format records a version's cut; the apps play the current version

@@ -276,7 +276,7 @@ flowchart LR
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 4 | 1 | 0 |
-| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 10 | 0 | 0 | 0 |
+| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 10 | 0 | 0 |
 | 53 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 54 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 55 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -1211,20 +1211,20 @@ Each step of the pipeline says on the bus how it ended, as do retiring, verifyin
 
 ## A wrong movie noticed, reported and put right
 
-Proposed: the catalog says what speaks against a match, a viewer says wrong movie, an admin gives one of four answers, and nothing of the wrong movie stays (zaentrum/zaentrum#977). After: [The catalog console](#the-catalog-console), [The capability descriptor's version 2](#the-capability-descriptors-version-2), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers).
+The catalog says what speaks against a match, a viewer says wrong movie, an admin gives one of four answers, and nothing of the wrong movie stays (zaentrum/zaentrum#977). After: [The catalog console](#the-catalog-console), [The capability descriptor's version 2](#the-capability-descriptors-version-2), [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [6.C31](../chino/title-actions.md#69-changes) | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | proposed |
-| [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | proposed |
-| [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | proposed |
-| [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | proposed |
-| [K.C50](../catalog/console.md#changes) | The answers to a match | Server | proposed |
-| [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | proposed |
-| [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | proposed |
-| [K.C53](../catalog/console.md#changes) | The matches to check from the CLI | CLI, Server | proposed |
-| [L.C46](../catalog/library.md#changes) | A sort title by hand keeps two shows apart | Server | proposed |
-| [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | proposed |
+| [6.C31](../chino/title-actions.md#69-changes) | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | approved |
+| [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | approved |
+| [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | approved |
+| [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | approved |
+| [K.C50](../catalog/console.md#changes) | The answers to a match | Server | approved |
+| [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | approved |
+| [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | approved |
+| [K.C53](../catalog/console.md#changes) | The matches to check from the CLI | CLI, Server | approved |
+| [L.C46](../catalog/library.md#changes) | A sort title by hand keeps two shows apart | Server | approved |
+| [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | approved |
 
 ## The pipeline's profile
 

@@ -66,7 +66,6 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which titles may be matched to the wrong movie, and answer: match, file, part or right: Proposed
 - See which episodes of a series the library lacks, and list every one of them: In no release yet
 - Move a title into another library: API only
 
