@@ -124,11 +124,11 @@ constant:analyzer:libv2_records.WIDTH_SLACK,constant,analyzer,libv2_records.WIDT
 constant:analyzer:matroska.ELEMENTS,constant,analyzer,matroska.ELEMENTS,8,,src/analyzer/pipelines/matroska.py:14
 constant:analyzer:measure.MAX_SECONDS,constant,analyzer,measure.MAX_SECONDS,3600.0,,src/analyzer/pipelines/picture/measure.py:26
 constant:analyzer:measure.POLL_S,constant,analyzer,measure.POLL_S,0.2,,src/analyzer/pipelines/picture/measure.py:28
-constant:analyzer:media.FAILED_WORDS,constant,analyzer,media.FAILED_WORDS,(,,src/analyzer/media.py:83
-constant:analyzer:media.LOOK_ANEW_S,constant,analyzer,media.LOOK_ANEW_S,600.0,,src/analyzer/media.py:71
-constant:analyzer:media.LOOK_EVERY_S,constant,analyzer,media.LOOK_EVERY_S,10.0,,src/analyzer/media.py:67
-constant:analyzer:media.LOOK_TIMEOUT_S,constant,analyzer,media.LOOK_TIMEOUT_S,10.0,,src/analyzer/media.py:66
-constant:analyzer:media.MOMENTS,constant,analyzer,media.MOMENTS,3,,src/analyzer/media.py:74
+constant:analyzer:media.FAILED_WORDS,constant,analyzer,media.FAILED_WORDS,(,,src/analyzer/media.py:85
+constant:analyzer:media.LOOK_ANEW_S,constant,analyzer,media.LOOK_ANEW_S,600.0,,src/analyzer/media.py:73
+constant:analyzer:media.LOOK_EVERY_S,constant,analyzer,media.LOOK_EVERY_S,10.0,,src/analyzer/media.py:69
+constant:analyzer:media.LOOK_TIMEOUT_S,constant,analyzer,media.LOOK_TIMEOUT_S,10.0,,src/analyzer/media.py:68
+constant:analyzer:media.MOMENTS,constant,analyzer,media.MOMENTS,3,,src/analyzer/media.py:76
 constant:analyzer:packager.MANIFEST_VERSION,constant,analyzer,packager.MANIFEST_VERSION,1,,src/analyzer/packager.py:95
 constant:analyzer:packager.SEGMENT_SECONDS,constant,analyzer,packager.SEGMENT_SECONDS,6,,src/analyzer/packager.py:90
 constant:analyzer:packager.TRICKPLAY_GRID_COLS,constant,analyzer,packager.TRICKPLAY_GRID_COLS,10,,src/analyzer/packager.py:106
@@ -187,13 +187,13 @@ constant:analyzer:sources.STRETCH_SHARE,constant,analyzer,sources.STRETCH_SHARE,
 constant:analyzer:sources.STRETCH_STEP_S,constant,analyzer,sources.STRETCH_STEP_S,0.5,,src/analyzer/pipelines/picture/sources.py:95
 constant:analyzer:sources.TARGET_GAP_S,constant,analyzer,sources.TARGET_GAP_S,2.9,,src/analyzer/pipelines/picture/sources.py:84
 constant:analyzer:sources.THREADS,constant,analyzer,sources.THREADS,2,,src/analyzer/pipelines/picture/sources.py:399
-constant:analyzer:storage.MARK_SECONDS,constant,analyzer,storage.MARK_SECONDS,10.0,,src/analyzer/storage.py:26
+constant:analyzer:storage.MARK_SECONDS,constant,analyzer,storage.MARK_SECONDS,10.0,,src/analyzer/storage.py:28
 constant:analyzer:subtitles.CREDITS_WINDOW_FROM_END_MS,constant,analyzer,subtitles.CREDITS_WINDOW_FROM_END_MS,15 * 60 * 1000,,src/analyzer/pipelines/subtitles.py:76
 constant:analyzer:subtitles.INTRO_MAX_GAP_MS,constant,analyzer,subtitles.INTRO_MAX_GAP_MS,3 * 60 * 1000,,src/analyzer/pipelines/subtitles.py:78
 constant:analyzer:subtitles.INTRO_MIN_GAP_MS,constant,analyzer,subtitles.INTRO_MIN_GAP_MS,30 * 1000,,src/analyzer/pipelines/subtitles.py:77
 constant:analyzer:subtitles.RECAP_DEFAULT_DURATION_MS,constant,analyzer,subtitles.RECAP_DEFAULT_DURATION_MS,90 * 1000,,src/analyzer/pipelines/subtitles.py:75
 constant:analyzer:subtitles.RECAP_WINDOW_MS,constant,analyzer,subtitles.RECAP_WINDOW_MS,5 * 60 * 1000,,src/analyzer/pipelines/subtitles.py:74
-constant:analyzer:tidb.TIDB_CONFIDENCE,constant,analyzer,tidb.TIDB_CONFIDENCE,0.98,,src/analyzer/pipelines/tidb.py:47
+constant:analyzer:tidb.TIDB_CONFIDENCE,constant,analyzer,tidb.TIDB_CONFIDENCE,0.98,,src/analyzer/pipelines/tidb.py:50
 constant:analyzer:worker.CATALOG_PAUSE_SECONDS,constant,analyzer,worker.CATALOG_PAUSE_SECONDS,30.0,,src/analyzer/worker.py:87
 constant:analyzer:worker.HEARTBEAT_SECONDS,constant,analyzer,worker.HEARTBEAT_SECONDS,600.0,,src/analyzer/worker.py:83
 constant:analyzer:worker.SERVER_ERROR_WAIT_SECONDS,constant,analyzer,worker.SERVER_ERROR_WAIT_SECONDS,300.0,,src/analyzer/worker.py:96
@@ -252,12 +252,24 @@ constant:chino-androidtv:ContributionsHttp.CONTRIBUTION_CALL_MS,constant,chino-a
 constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1503
 constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1507
 constant:chino-androidtv:DetailViewModel.VIEWINGS_WAIT_MS,constant,chino-androidtv,DetailViewModel.VIEWINGS_WAIT_MS,2_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailViewModel.kt:809
+constant:chino-androidtv:DeviceConnection.ANSWER_LIMIT_MS,constant,chino-androidtv,DeviceConnection.ANSWER_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:36
+constant:chino-androidtv:DeviceConnection.DEVICE_SILENCE_MS,constant,chino-androidtv,DeviceConnection.DEVICE_SILENCE_MS,45_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:20
+constant:chino-androidtv:DeviceConnection.DEVICE_SPREAD,constant,chino-androidtv,DeviceConnection.DEVICE_SPREAD,0.25,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:33
+constant:chino-androidtv:DeviceConnection.DEVICE_STOOD_MS,constant,chino-androidtv,DeviceConnection.DEVICE_STOOD_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:29
+constant:chino-androidtv:Devices.ASK_AGAIN_MAX_MS,constant,chino-androidtv,Devices.ASK_AGAIN_MAX_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:13
+constant:chino-androidtv:Devices.ASK_AGAIN_MS,constant,chino-androidtv,Devices.ASK_AGAIN_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:12
+constant:chino-androidtv:Devices.BEARER_AHEAD_MS,constant,chino-androidtv,Devices.BEARER_AHEAD_MS,45_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:17
+constant:chino-androidtv:Devices.BEARER_SOONEST_MS,constant,chino-androidtv,Devices.BEARER_SOONEST_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:21
 constant:chino-androidtv:EventQueue.QUEUE_FLUSH_MS,constant,chino-androidtv,EventQueue.QUEUE_FLUSH_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/telemetry/EventQueue.kt:7
 constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:477
 constant:chino-androidtv:Focus.RESTORE_FRAMES,constant,chino-androidtv,Focus.RESTORE_FRAMES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:660
 constant:chino-androidtv:HistoryViewModel.LISTED_LIMIT,constant,chino-androidtv,HistoryViewModel.LISTED_LIMIT,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:45
 constant:chino-androidtv:HistoryViewModel.MONTH_PAGE,constant,chino-androidtv,HistoryViewModel.MONTH_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:38
 constant:chino-androidtv:HistoryViewModel.RANKED_PAGE,constant,chino-androidtv,HistoryViewModel.RANKED_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:41
+constant:chino-androidtv:HttpDeviceTransport.LINES_HELD,constant,chino-androidtv,HttpDeviceTransport.LINES_HELD,64,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:50
+constant:chino-androidtv:HttpDeviceTransport.READ_LIMIT_SECONDS,constant,chino-androidtv,HttpDeviceTransport.READ_LIMIT_SECONDS,75L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:48
+constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MAX_SEC,300L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:32
+constant:chino-androidtv:HttpDeviceTransport.REFUSED_PAUSE_MS,constant,chino-androidtv,HttpDeviceTransport.REFUSED_PAUSE_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/HttpDeviceTransport.kt:29
 constant:chino-androidtv:InTheBackground.SAVE_EVERY_MS,constant,chino-androidtv,InTheBackground.SAVE_EVERY_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/InTheBackground.kt:20
 constant:chino-androidtv:LibraryViewModel.HERO_POOL_SIZE,constant,chino-androidtv,LibraryViewModel.HERO_POOL_SIZE,8,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:512
 constant:chino-androidtv:LibraryViewModel.HERO_ROTATE_MS,constant,chino-androidtv,LibraryViewModel.HERO_ROTATE_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:513
@@ -272,16 +284,17 @@ constant:chino-androidtv:OffsetPager.MAX_PAGES_PER_CALL,constant,chino-androidtv
 constant:chino-androidtv:PendingReportStore.MAX_PENDING,constant,chino-androidtv,PendingReportStore.MAX_PENDING,5,,app/src/main/kotlin/cloud/nalet/chino/tv/feedback/PendingReportStore.kt:174
 constant:chino-androidtv:PersonScreen.BIOGRAPHY_LINES,constant,chino-androidtv,PersonScreen.BIOGRAPHY_LINES,5,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/person/PersonScreen.kt:377
 constant:chino-androidtv:PersonScreen.BIOGRAPHY_SCROLL_PX,constant,chino-androidtv,PersonScreen.BIOGRAPHY_SCROLL_PX,260f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/person/PersonScreen.kt:380
-constant:chino-androidtv:PlaySession.PLAY_ANSWER_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_ANSWER_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:31
-constant:chino-androidtv:PlaySession.PLAY_BEAT_SECONDS,constant,chino-androidtv,PlaySession.PLAY_BEAT_SECONDS,30,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:25
-constant:chino-androidtv:PlaySession.PLAY_EARLY_BEATS,constant,chino-androidtv,PlaySession.PLAY_EARLY_BEATS,3,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:37
-constant:chino-androidtv:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:28
-constant:chino-androidtv:PlaySession.PLAY_REOPEN_MAX_MS,constant,chino-androidtv,PlaySession.PLAY_REOPEN_MAX_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:47
-constant:chino-androidtv:PlaySession.PLAY_REOPEN_MS,constant,chino-androidtv,PlaySession.PLAY_REOPEN_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:45
-constant:chino-androidtv:PlaySession.PLAY_RETRY_MS,constant,chino-androidtv,PlaySession.PLAY_RETRY_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:34
-constant:chino-androidtv:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-androidtv,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:41
-constant:chino-androidtv:PlaySession.RETRY_AFTER_MAX_SEC,constant,chino-androidtv,PlaySession.RETRY_AFTER_MAX_SEC,10,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:50
-constant:chino-androidtv:PlaySession.TICK_MS,constant,chino-androidtv,PlaySession.TICK_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:54
+constant:chino-androidtv:PlaySession.PLAY_ANSWER_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_ANSWER_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:34
+constant:chino-androidtv:PlaySession.PLAY_BEAT_SECONDS,constant,chino-androidtv,PlaySession.PLAY_BEAT_SECONDS,30,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:28
+constant:chino-androidtv:PlaySession.PLAY_CHANGE_MS,constant,chino-androidtv,PlaySession.PLAY_CHANGE_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:60
+constant:chino-androidtv:PlaySession.PLAY_EARLY_BEATS,constant,chino-androidtv,PlaySession.PLAY_EARLY_BEATS,3,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:40
+constant:chino-androidtv:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:31
+constant:chino-androidtv:PlaySession.PLAY_REOPEN_MAX_MS,constant,chino-androidtv,PlaySession.PLAY_REOPEN_MAX_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:50
+constant:chino-androidtv:PlaySession.PLAY_REOPEN_MS,constant,chino-androidtv,PlaySession.PLAY_REOPEN_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:48
+constant:chino-androidtv:PlaySession.PLAY_RETRY_MS,constant,chino-androidtv,PlaySession.PLAY_RETRY_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:37
+constant:chino-androidtv:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-androidtv,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:44
+constant:chino-androidtv:PlaySession.RETRY_AFTER_MAX_SEC,constant,chino-androidtv,PlaySession.RETRY_AFTER_MAX_SEC,10,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:53
+constant:chino-androidtv:PlaySession.TICK_MS,constant,chino-androidtv,PlaySession.TICK_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:57
 constant:chino-androidtv:PlaySigning.SESSION_RELOAD_GAP_MS,constant,chino-androidtv,PlaySigning.SESSION_RELOAD_GAP_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaySigning.kt:191
 constant:chino-androidtv:PlaybackQuality.BANDWIDTH_EVERY_MS,constant,chino-androidtv,PlaybackQuality.BANDWIDTH_EVERY_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackQuality.kt:173
 constant:chino-androidtv:PlaybackQuality.RESUME_FROM_MS,constant,chino-androidtv,PlaybackQuality.RESUME_FROM_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackQuality.kt:63
@@ -289,11 +302,13 @@ constant:chino-androidtv:PlaybackRecovery.IN_PLACE_TRIES,constant,chino-androidt
 constant:chino-androidtv:PlaybackRecovery.NUDGE_BUFFERED_MS,constant,chino-androidtv,PlaybackRecovery.NUDGE_BUFFERED_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:62
 constant:chino-androidtv:PlaybackRecovery.RELOADS_PER_SPOT,constant,chino-androidtv,PlaybackRecovery.RELOADS_PER_SPOT,1,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:56
 constant:chino-androidtv:PlaybackRecovery.SPOT_PASSED_MS,constant,chino-androidtv,PlaybackRecovery.SPOT_PASSED_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:59
+constant:chino-androidtv:PlayerAsks.FROM_CARRIED_MS,constant,chino-androidtv,PlayerAsks.FROM_CARRIED_MS,20_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:111
+constant:chino-androidtv:PlayerAsks.NAME_SHOWN,constant,chino-androidtv,PlayerAsks.NAME_SHOWN,32,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:107
 constant:chino-androidtv:PlayerErrorReport.MAX_PLAYED_BETWEEN_LOOKS_MS,constant,chino-androidtv,PlayerErrorReport.MAX_PLAYED_BETWEEN_LOOKS_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:43
 constant:chino-androidtv:PlayerErrorReport.MAX_STEPS,constant,chino-androidtv,PlayerErrorReport.MAX_STEPS,16,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:46
 constant:chino-androidtv:PlayerErrorReport.REPORT_LIMIT_MS,constant,chino-androidtv,PlayerErrorReport.REPORT_LIMIT_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:37
 constant:chino-androidtv:PlayerErrorReport.WENT_ON_MS,constant,chino-androidtv,PlayerErrorReport.WENT_ON_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:40
-constant:chino-androidtv:PlayerScreen.REBUFFER_FALLBACK_MS,constant,chino-androidtv,PlayerScreen.REBUFFER_FALLBACK_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerScreen.kt:135
+constant:chino-androidtv:PlayerScreen.REBUFFER_FALLBACK_MS,constant,chino-androidtv,PlayerScreen.REBUFFER_FALLBACK_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerScreen.kt:141
 constant:chino-androidtv:PrivacyScreen.STEP,constant,chino-androidtv,PrivacyScreen.STEP,0.6f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/PrivacyScreen.kt:61
 constant:chino-androidtv:ProgressSaves.WAIT_AT_MOST_MS,constant,chino-androidtv,ProgressSaves.WAIT_AT_MOST_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/ProgressSaves.kt:88
 constant:chino-androidtv:QoeAnalytics.MAX_REQUESTS,constant,chino-androidtv,QoeAnalytics.MAX_REQUESTS,64,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/QoeAnalytics.kt:186
@@ -496,8 +511,8 @@ constant:chino-mobile:AndroidDownloadsPlatform.NETWORK_SETTLE_MS,constant,chino-
 constant:chino-mobile:ApiErrors.MAX_BODY,constant,chino-mobile,ApiErrors.MAX_BODY,16_384,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:62
 constant:chino-mobile:ApiErrors.MAX_PERSON_MESSAGE,constant,chino-mobile,ApiErrors.MAX_PERSON_MESSAGE,300,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:59
 constant:chino-mobile:ApiErrors.MAX_SERVER_MESSAGE,constant,chino-mobile,ApiErrors.MAX_SERVER_MESSAGE,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:56
-constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:933
-constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:934
+constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1015
+constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1016
 constant:chino-mobile:AuthScreenModel.SERVER_CHECK_MS,constant,chino-mobile,AuthScreenModel.SERVER_CHECK_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AuthScreenModel.kt:127
 constant:chino-mobile:AvatarMenu.GAP,constant,chino-mobile,AvatarMenu.GAP,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/AvatarMenu.kt:365
 constant:chino-mobile:BackgroundFailures.MAX_CAUSES,constant,chino-mobile,BackgroundFailures.MAX_CAUSES,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BackgroundFailures.kt:21
@@ -532,17 +547,17 @@ constant:chino-mobile:CastTracks.MASTER_TRACK_ID,constant,chino-mobile,CastTrack
 constant:chino-mobile:CatalogueSearch.SEARCH_PEOPLE,constant,chino-mobile,CatalogueSearch.SEARCH_PEOPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:36
 constant:chino-mobile:CatalogueSearch.SEARCH_TITLES,constant,chino-mobile,CatalogueSearch.SEARCH_TITLES,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:33
 constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:1052
-constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:942
-constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:949
-constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:965
-constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:939
-constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:955
-constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:956
-constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:964
-constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:960
-constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:961
-constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:952
-constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:945
+constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1045
+constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1052
+constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1068
+constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1042
+constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1058
+constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1059
+constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1067
+constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1063
+constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1064
+constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1055
+constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1048
 constant:chino-mobile:ChinoDownloadService.NOTIFICATION_ID,constant,chino-mobile,ChinoDownloadService.NOTIFICATION_ID,7301,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/ChinoDownloadService.kt:73
 constant:chino-mobile:CodeField.CODE_MAX,constant,chino-mobile,CodeField.CODE_MAX,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:173
 constant:chino-mobile:CodeField.CODE_MIN,constant,chino-mobile,CodeField.CODE_MIN,4,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:176
@@ -590,6 +605,11 @@ constant:chino-mobile:Contributions.LIST_TITLE_LIMIT,constant,chino-mobile,Contr
 constant:chino-mobile:DatedViewings.PRESS_WAIT_MS,constant,chino-mobile,DatedViewings.PRESS_WAIT_MS,2_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/DatedViewings.kt:14
 constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:776
 constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:773
+constant:chino-mobile:DevicesFollow.PLAYED_LATELY_MS,constant,chino-mobile,DevicesFollow.PLAYED_LATELY_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:11
+constant:chino-mobile:DevicesFollow.PLAYING_LOOK_MS,constant,chino-mobile,DevicesFollow.PLAYING_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:12
+constant:chino-mobile:DevicesServer.CONNECTION_SOCKET_MS,constant,chino-mobile,DevicesServer.CONNECTION_SOCKET_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesServer.kt:19
+constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:436
+constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:435
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:16
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:13
 constant:chino-mobile:DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,constant,chino-mobile,DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:23
@@ -643,6 +663,17 @@ constant:chino-mobile:MediaLoading.SESSION_UNCHECKED_RETRY_MS,constant,chino-mob
 constant:chino-mobile:MetaStrip.CAST_PREVIEW,constant,chino-mobile,MetaStrip.CAST_PREVIEW,6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/MetaStrip.kt:40
 constant:chino-mobile:Notices.MINUTE,constant,chino-mobile,Notices.MINUTE,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:246
 constant:chino-mobile:Notices.NOTICE_POLL_MS,constant,chino-mobile,Notices.NOTICE_POLL_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:60
+constant:chino-mobile:OwnDevices.DEVICES_LOST_MS,constant,chino-mobile,OwnDevices.DEVICES_LOST_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:30
+constant:chino-mobile:OwnDevices.DEVICE_ASK_MS,constant,chino-mobile,OwnDevices.DEVICE_ASK_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:33
+constant:chino-mobile:OwnDevices.DEVICE_SILENCE_MS,constant,chino-mobile,OwnDevices.DEVICE_SILENCE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:27
+constant:chino-mobile:OwnDevices.FIRST_PAUSE_MS,constant,chino-mobile,OwnDevices.FIRST_PAUSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:38
+constant:chino-mobile:OwnDevices.LONGEST_PAUSE_MS,constant,chino-mobile,OwnDevices.LONGEST_PAUSE_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:39
+constant:chino-mobile:OwnDevices.LONGEST_REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.LONGEST_REFUSED_PAUSE_S,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:45
+constant:chino-mobile:OwnDevices.REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.REFUSED_PAUSE_S,60L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:44
+constant:chino-mobile:OwnDevices.RENEW_AGAIN_MS,constant,chino-mobile,OwnDevices.RENEW_AGAIN_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:50
+constant:chino-mobile:OwnDevices.RENEW_BEFORE_MS,constant,chino-mobile,OwnDevices.RENEW_BEFORE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:49
+constant:chino-mobile:OwnDevices.SIGN_IN_OVER_MS,constant,chino-mobile,OwnDevices.SIGN_IN_OVER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:54
+constant:chino-mobile:OwnDevices.STOOD_MS,constant,chino-mobile,OwnDevices.STOOD_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:40
 constant:chino-mobile:PendingReportStore.MAX_PENDING,constant,chino-mobile,PendingReportStore.MAX_PENDING,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/feedback/PendingReportStore.android.kt:61
 constant:chino-mobile:PersonScreen.BIOGRAPHY_LINES,constant,chino-mobile,PersonScreen.BIOGRAPHY_LINES,6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/person/PersonScreen.kt:92
 constant:chino-mobile:PictureFit.FILL_CARRY_LOSS,constant,chino-mobile,PictureFit.FILL_CARRY_LOSS,0.10f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFit.kt:38
@@ -671,10 +702,11 @@ constant:chino-mobile:PlayerRecovery.SESSION_REBUILD_GAP_MS,constant,chino-mobil
 constant:chino-mobile:PlayerRecovery.UNCHECKED_RETRY_MS,constant,chino-mobile,PlayerRecovery.UNCHECKED_RETRY_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRecovery.kt:13
 constant:chino-mobile:PlayerRules.SEEK_STEP_MS,constant,chino-mobile,PlayerRules.SEEK_STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRules.kt:241
 constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:1057
-constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:3917
+constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:3912
 constant:chino-mobile:PlayerSession.SESSION_RELOADS,constant,chino-mobile,PlayerSession.SESSION_RELOADS,2,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerSession.kt:15
 constant:chino-mobile:PlayerStand.HELD_WITHIN_DEGREES,constant,chino-mobile,PlayerStand.HELD_WITHIN_DEGREES,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:129
 constant:chino-mobile:PlayerStand.LARGE_SCREEN_FROM_DP,constant,chino-mobile,PlayerStand.LARGE_SCREEN_FROM_DP,600,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:16
+constant:chino-mobile:PosterImage.MONO_ADVANCE,constant,chino-mobile,PosterImage.MONO_ADVANCE,0.6f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/theme/PosterImage.kt:132
 constant:chino-mobile:ProgressQueue.MAX_ATTEMPTS,constant,chino-mobile,ProgressQueue.MAX_ATTEMPTS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ProgressQueue.kt:102
 constant:chino-mobile:QuestionDialog.DISABLED_ALPHA,constant,chino-mobile,QuestionDialog.DISABLED_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/QuestionDialog.kt:332
 constant:chino-mobile:SearchGroups.GROUP_AFTER_KEY_MS,constant,chino-mobile,SearchGroups.GROUP_AFTER_KEY_MS,250L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:28
@@ -682,7 +714,7 @@ constant:chino-mobile:SearchGroups.GROUP_FROM_CHARACTERS,constant,chino-mobile,S
 constant:chino-mobile:SearchGroups.SEARCH_POSTER_GAP_DP,constant,chino-mobile,SearchGroups.SEARCH_POSTER_GAP_DP,16,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:139
 constant:chino-mobile:SearchGroups.SEARCH_POSTER_MIN_DP,constant,chino-mobile,SearchGroups.SEARCH_POSTER_MIN_DP,168,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:136
 constant:chino-mobile:SearchGroups.SEARCH_WORDS_LIMIT,constant,chino-mobile,SearchGroups.SEARCH_WORDS_LIMIT,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:31
-constant:chino-mobile:ServerReach.SERVER_LOOK_MS,constant,chino-mobile,ServerReach.SERVER_LOOK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ServerReach.kt:179
+constant:chino-mobile:ServerReach.SERVER_LOOK_MS,constant,chino-mobile,ServerReach.SERVER_LOOK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ServerReach.kt:183
 constant:chino-mobile:SubtitleLook.HD_PLANE_TOLERANCE,constant,chino-mobile,SubtitleLook.HD_PLANE_TOLERANCE,0.02f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:114
 constant:chino-mobile:SubtitleLook.RUBY_SIZE,constant,chino-mobile,SubtitleLook.RUBY_SIZE,0.5f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:178
 constant:chino-mobile:SubtitleLook.SUBTITLE_WIDTH_FRACTION,constant,chino-mobile,SubtitleLook.SUBTITLE_WIDTH_FRACTION,0.8f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:60
@@ -813,7 +845,7 @@ constant:chino-stream:roots.awayLooks,constant,chino-stream,roots.awayLooks,3,,i
 constant:chino-stream:roots.warnAgain,constant,chino-stream,roots.warnAgain,5 * time.Minute,,internal/play/roots.go:135
 constant:chino-stream:roots.warnTitles,constant,chino-stream,roots.warnTitles,1024,,internal/play/roots.go:137
 constant:chino-stream:rung.levelBoxHeight,constant,chino-stream,rung.levelBoxHeight,1080,,internal/play/rung.go:112
-constant:chino-stream:source.surroundBitrate,constant,chino-stream,source.surroundBitrate,448_000,,internal/play/source.go:327
+constant:chino-stream:source.surroundBitrate,constant,chino-stream,source.surroundBitrate,448_000,,internal/play/source.go:329
 constant:chino-stream:source.windowPreroll,constant,chino-stream,source.windowPreroll,1.0,,internal/play/source.go:184
 constant:chino-stream:subjobs.subtitleFFmpegJobs,constant,chino-stream,subjobs.subtitleFFmpegJobs,2,,internal/play/subjobs.go:34
 constant:chino-stream:subjobs.subtitleFileDeadline,constant,chino-stream,subjobs.subtitleFileDeadline,30 * time.Minute,,internal/play/subjobs.go:32
@@ -942,8 +974,9 @@ constant:chino-web:HeroSection.ROTATE_MS,constant,chino-web,HeroSection.ROTATE_M
 constant:chino-web:HeroSection.SETTLE_MS,constant,chino-web,HeroSection.SETTLE_MS,320,,src/components/HeroSection.tsx:42
 constant:chino-web:HeroSection.TRAILERS_ON_HERO,constant,chino-web,HeroSection.TRAILERS_ON_HERO,false,,src/components/HeroSection.tsx:39
 constant:chino-web:MoviesSection.PAGE_SIZE,constant,chino-web,MoviesSection.PAGE_SIZE,48,,src/components/sections/MoviesSection.tsx:13
-constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:343
-constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:350
+constant:chino-web:PlayerPage.ASKED_PLAY_MS,constant,chino-web,PlayerPage.ASKED_PLAY_MS,2_000,,src/components/PlayerPage.tsx:355
+constant:chino-web:PlayerPage.BROWSER_PAUSE_MS,constant,chino-web,PlayerPage.BROWSER_PAUSE_MS,1_000,,src/components/PlayerPage.tsx:352
+constant:chino-web:PlayerPage.STARTUP_DEADLINE_MS,constant,chino-web,PlayerPage.STARTUP_DEADLINE_MS,20_000,,src/components/PlayerPage.tsx:362
 constant:chino-web:SeriesSection.PAGE_SIZE,constant,chino-web,SeriesSection.PAGE_SIZE,48,,src/components/sections/SeriesSection.tsx:13
 constant:chino-web:WatchedDays.SHOWN_DAYS,constant,chino-web,WatchedDays.SHOWN_DAYS,3,,src/components/WatchedDays.tsx:5
 constant:chino-web:WatchlistSection.SHELF_CAP,constant,chino-web,WatchlistSection.SHELF_CAP,12,,src/components/sections/WatchlistSection.tsx:59
@@ -966,6 +999,23 @@ constant:chino-web:contributions.CONTRIBUTIONS_POLL_MS,constant,chino-web,contri
 constant:chino-web:contributions.CONTRIBUTIONS_SCHEMA,constant,chino-web,contributions.CONTRIBUTIONS_SCHEMA,1,,src/lib/contributions.ts:44
 constant:chino-web:contributions.LIST_TITLE_LIMIT,constant,chino-web,contributions.LIST_TITLE_LIMIT,40,,src/lib/contributions.ts:112
 constant:chino-web:deletedAccountWatch.MAX_BODY_BYTES,constant,chino-web,deletedAccountWatch.MAX_BODY_BYTES,4096,,src/lib/deletedAccountWatch.ts:24
+constant:chino-web:deviceAsks.STEP_SECONDS,constant,chino-web,deviceAsks.STEP_SECONDS,10,,src/lib/deviceAsks.ts:55
+constant:chino-web:deviceConnection.LONGEST_REFUSED_MS,constant,chino-web,deviceConnection.LONGEST_REFUSED_MS,5 * 60_000,,src/lib/deviceConnection.ts:40
+constant:chino-web:deviceConnection.QUIET_MS,constant,chino-web,deviceConnection.QUIET_MS,25_000,,src/lib/deviceConnection.ts:29
+constant:chino-web:deviceConnection.REFUSED_MS,constant,chino-web,deviceConnection.REFUSED_MS,60_000,,src/lib/deviceConnection.ts:39
+constant:chino-web:deviceConnection.SILENCE_MS,constant,chino-web,deviceConnection.SILENCE_MS,45_000,,src/lib/deviceConnection.ts:27
+constant:chino-web:deviceConnection.STOOD_MS,constant,chino-web,deviceConnection.STOOD_MS,60_000,,src/lib/deviceConnection.ts:36
+constant:chino-web:deviceHeld.HELD_MS,constant,chino-web,deviceHeld.HELD_MS,10_000,,src/lib/deviceHeld.ts:16
+constant:chino-web:deviceSend.ASK_MS,constant,chino-web,deviceSend.ASK_MS,3_000,,src/lib/deviceSend.ts:12
+constant:chino-web:deviceTabs.DORMANT_MS,constant,chino-web,deviceTabs.DORMANT_MS,60_000,,src/lib/deviceTabs.ts:45
+constant:chino-web:deviceTabs.LOST_MS,constant,chino-web,deviceTabs.LOST_MS,10_000,,src/lib/deviceTabs.ts:43
+constant:chino-web:deviceTabs.MARKED_MS,constant,chino-web,deviceTabs.MARKED_MS,1_000,,src/lib/deviceTabs.ts:41
+constant:chino-web:deviceTabs.OFFER_MS,constant,chino-web,deviceTabs.OFFER_MS,150,,src/lib/deviceTabs.ts:38
+constant:chino-web:deviceTabs.PING_MS,constant,chino-web,deviceTabs.PING_MS,2_000,,src/lib/deviceTabs.ts:34
+constant:chino-web:deviceTabs.UNANSWERED,constant,chino-web,deviceTabs.UNANSWERED,2,,src/lib/deviceTabs.ts:36
+constant:chino-web:deviceTabs.WHO_MS,constant,chino-web,deviceTabs.WHO_MS,300,,src/lib/deviceTabs.ts:32
+constant:chino-web:deviceWords.SENDER_SHOWN,constant,chino-web,deviceWords.SENDER_SHOWN,32,,src/lib/deviceWords.ts:7
+constant:chino-web:devices.CLOCK_SET_MS,constant,chino-web,devices.CLOCK_SET_MS,1_000,,src/lib/devices.ts:172
 constant:chino-web:doubleTap.BEFORE_END_SECONDS,constant,chino-web,doubleTap.BEFORE_END_SECONDS,1,,src/lib/doubleTap.ts:23
 constant:chino-web:doubleTap.FURTHER_TAP_MS,constant,chino-web,doubleTap.FURTHER_TAP_MS,600,,src/lib/doubleTap.ts:16
 constant:chino-web:doubleTap.SECOND_TAP_MS,constant,chino-web,doubleTap.SECOND_TAP_MS,300,,src/lib/doubleTap.ts:12
@@ -1000,6 +1050,7 @@ constant:chino-web:pictureFit.WHOLE_SIDE,constant,chino-web,pictureFit.WHOLE_SID
 constant:chino-web:playSession.BEAT_MS,constant,chino-web,playSession.BEAT_MS,30_000,,src/lib/playSession.ts:31
 constant:chino-web:playSession.BEAT_RETRY_MS,constant,chino-web,playSession.BEAT_RETRY_MS,5_000,,src/lib/playSession.ts:29
 constant:chino-web:playSession.BEAT_TRIES,constant,chino-web,playSession.BEAT_TRIES,3,,src/lib/playSession.ts:43
+constant:chino-web:playSession.CHANGE_GAP_MS,constant,chino-web,playSession.CHANGE_GAP_MS,500,,src/lib/playSession.ts:80
 constant:chino-web:playSession.HANDOVER_MS,constant,chino-web,playSession.HANDOVER_MS,30_000,,src/lib/playSession.ts:35
 constant:chino-web:playSession.OPEN_LIMIT_MS,constant,chino-web,playSession.OPEN_LIMIT_MS,5_000,,src/lib/playSession.ts:27
 constant:chino-web:playSession.REBUILD_GAP_MS,constant,chino-web,playSession.REBUILD_GAP_MS,5_000,,src/lib/playSession.ts:50
@@ -1033,7 +1084,8 @@ constant:chino-web:subtitleLook.SUBTITLE_BOTTOM,constant,chino-web,subtitleLook.
 constant:chino-web:subtitleLook.SUBTITLE_LINE_HEIGHT,constant,chino-web,subtitleLook.SUBTITLE_LINE_HEIGHT,1.25,,src/lib/subtitleLook.ts:44
 constant:chino-web:subtitleLook.SUBTITLE_LINE_WIDTH,constant,chino-web,subtitleLook.SUBTITLE_LINE_WIDTH,0.8,,src/lib/subtitleLook.ts:31
 constant:chino-web:subtitleLook.SUBTITLE_TEXT_SIZE,constant,chino-web,subtitleLook.SUBTITLE_TEXT_SIZE,0.0533,,src/lib/subtitleLook.ts:28
-constant:chino-web:useCatalogEvents.DEBOUNCE_MS,constant,chino-web,useCatalogEvents.DEBOUNCE_MS,1500,,src/hooks/useCatalogEvents.ts:18
+constant:chino-web:useAskedPlayer.ASKED_FROM_MS,constant,chino-web,useAskedPlayer.ASKED_FROM_MS,20_000,,src/hooks/useAskedPlayer.ts:18
+constant:chino-web:useCatalogEvents.DEBOUNCE_MS,constant,chino-web,useCatalogEvents.DEBOUNCE_MS,1500,,src/hooks/useCatalogEvents.ts:25
 constant:chino-web:useDeviceCaps.REFINE_TIMEOUT_MS,constant,chino-web,useDeviceCaps.REFINE_TIMEOUT_MS,1000,,src/hooks/useDeviceCaps.ts:47
 constant:chino-web:useHeroPool.CACHE_TTL_MS,constant,chino-web,useHeroPool.CACHE_TTL_MS,60 * 60 * 1000,,src/hooks/useHeroPool.ts:55
 constant:chino-web:usePictureLayers.LIFT_MS,constant,chino-web,usePictureLayers.LIFT_MS,150,,src/hooks/usePictureLayers.ts:36
@@ -1163,8 +1215,8 @@ constant:katalog-manager:contract_fields.rateSlack,constant,katalog-manager,cont
 constant:katalog-manager:copy.aim,constant,katalog-manager,copy.aim,time.Second,,internal/moves/copy.go:35
 constant:katalog-manager:copy.readBacks,constant,katalog-manager,copy.readBacks,3,,internal/moves/copy.go:42
 constant:katalog-manager:covers.MaxCovered,constant,katalog-manager,covers.MaxCovered,10,,internal/library/covers.go:35
-constant:katalog-manager:dblock.askTime,constant,katalog-manager,dblock.askTime,10 * time.Second,,internal/dblock/dblock.go:90
-constant:katalog-manager:dblock.closeTime,constant,katalog-manager,dblock.closeTime,5 * time.Second,,internal/dblock/dblock.go:91
+constant:katalog-manager:dblock.askTime,constant,katalog-manager,dblock.askTime,10 * time.Second,,internal/dblock/dblock.go:92
+constant:katalog-manager:dblock.closeTime,constant,katalog-manager,dblock.closeTime,5 * time.Second,,internal/dblock/dblock.go:93
 constant:katalog-manager:details.maxDepth,constant,katalog-manager,details.maxDepth,64,,internal/details/details.go:32
 constant:katalog-manager:details.maxDescription,constant,katalog-manager,details.maxDescription,10_000,,internal/details/details.go:44
 constant:katalog-manager:details.maxListings,constant,katalog-manager,details.maxListings,64,,internal/scanner/details.go:35
@@ -1178,7 +1230,9 @@ constant:katalog-manager:episodelists.episodeListEndedAge,constant,katalog-manag
 constant:katalog-manager:episodelists.episodeListFailures,constant,katalog-manager,episodelists.episodeListFailures,5,,internal/tmdb/episodelists.go:199
 constant:katalog-manager:errors.MaxErrorLength,constant,katalog-manager,errors.MaxErrorLength,500,,internal/processing/errors.go:11
 constant:katalog-manager:evaluate.tolerance,constant,katalog-manager,evaluate.tolerance,0.03,,internal/compliance/evaluate.go:34
-constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:235
+constant:katalog-manager:events.FactBatch,constant,katalog-manager,events.FactBatch,500,,internal/events/events.go:236
+constant:katalog-manager:events.FactWriteTimeout,constant,katalog-manager,events.FactWriteTimeout,20 * time.Second,,internal/events/events.go:239
+constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:305
 constant:katalog-manager:export.Idle,constant,katalog-manager,export.Idle,5 * time.Minute,,internal/export/export.go:43
 constant:katalog-manager:export.Joins,constant,katalog-manager,export.Joins,2,,internal/export/export.go:42
 constant:katalog-manager:export.RetryAfter,constant,katalog-manager,export.RetryAfter,60,,internal/export/export.go:45
@@ -1213,7 +1267,7 @@ constant:katalog-manager:library.recordContract,constant,katalog-manager,library
 constant:katalog-manager:libraryops.MaxLibraries,constant,katalog-manager,libraryops.MaxLibraries,50,,internal/store/libraryops.go:26
 constant:katalog-manager:libraryops.MaxMovedTitles,constant,katalog-manager,libraryops.MaxMovedTitles,500,,internal/store/libraryops.go:27
 constant:katalog-manager:look.atATime,constant,katalog-manager,look.atATime,200,,internal/library/look.go:371
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:776
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:796
 constant:katalog-manager:met.askedAtOnce,constant,katalog-manager,met.askedAtOnce,1000,,internal/scanner/met.go:36
 constant:katalog-manager:met.clockApart,constant,katalog-manager,met.clockApart,time.Minute,,internal/scanner/met.go:41
 constant:katalog-manager:met.marksAtOnce,constant,katalog-manager,met.marksAtOnce,500,,internal/scanner/met.go:35
@@ -1275,7 +1329,7 @@ constant:katalog-manager:replace.pathLockWait,constant,katalog-manager,replace.p
 constant:katalog-manager:report.maxPage,constant,katalog-manager,report.maxPage,500,,internal/compliance/report.go:19
 constant:katalog-manager:retire.lockPoll,constant,katalog-manager,retire.lockPoll,50 * time.Millisecond,,internal/library/retire.go:153
 constant:katalog-manager:retire.maxWaiting,constant,katalog-manager,retire.maxWaiting,100,,internal/library/retire.go:725
-constant:katalog-manager:retire.youngLook,constant,katalog-manager,retire.youngLook,time.Minute,,internal/library/retire.go:1888
+constant:katalog-manager:retire.youngLook,constant,katalog-manager,retire.youngLook,time.Minute,,internal/library/retire.go:1892
 constant:katalog-manager:retire_away.tellWait,constant,katalog-manager,retire_away.tellWait,24 * time.Hour,,internal/library/retire_away.go:91
 constant:katalog-manager:retire_extras.ExtrasGated,constant,katalog-manager,retire_extras.ExtrasGated,true,,internal/library/retire_extras.go:39
 constant:katalog-manager:retire_extras.maxExtrasLooked,constant,katalog-manager,retire_extras.maxExtrasLooked,1000,,internal/library/retire_extras.go:71
@@ -1292,7 +1346,7 @@ constant:katalog-manager:retire_wait.restWait,constant,katalog-manager,retire_wa
 constant:katalog-manager:retire_wait.slowDisk,constant,katalog-manager,retire_wait.slowDisk,50_000_000,,internal/library/retire_wait.go:30
 constant:katalog-manager:retire_wait.slowTimes,constant,katalog-manager,retire_wait.slowTimes,3,,internal/library/retire_wait.go:31
 constant:katalog-manager:retire_wait.sweepWait,constant,katalog-manager,retire_wait.sweepWait,time.Minute,,internal/library/retire_wait.go:42
-constant:katalog-manager:retry.batch,constant,katalog-manager,retry.batch,200,,internal/retry/retry.go:73
+constant:katalog-manager:retry.batch,constant,katalog-manager,retry.batch,200,,internal/retry/retry.go:74
 constant:katalog-manager:roles.movieCastCap,constant,katalog-manager,roles.movieCastCap,12,,internal/tmdb/roles.go:34
 constant:katalog-manager:roles.otherRoleCap,constant,katalog-manager,roles.otherRoleCap,10,,internal/tmdb/roles.go:36
 constant:katalog-manager:roles.seriesCreditCap,constant,katalog-manager,roles.seriesCreditCap,20,,internal/tmdb/roles.go:35
@@ -1322,6 +1376,7 @@ constant:katalog-manager:schedule.lockPatience,constant,katalog-manager,schedule
 constant:katalog-manager:schedule.scheduleEvery,constant,katalog-manager,schedule.scheduleEvery,15 * time.Second,,internal/scanner/schedule.go:29
 constant:katalog-manager:search.searchEvery,constant,katalog-manager,search.searchEvery,24 * time.Hour,,internal/moves/search.go:32
 constant:katalog-manager:search.searchLeast,constant,katalog-manager,search.searchLeast,time.Hour,,internal/moves/search.go:33
+constant:katalog-manager:sender.keepFor,constant,katalog-manager,sender.keepFor,7 * 24 * time.Hour,,internal/facts/sender.go:32
 constant:katalog-manager:service.leaveFree,constant,katalog-manager,service.leaveFree,5,,internal/storageops/service.go:33
 constant:katalog-manager:service.leaveFreeFirst,constant,katalog-manager,service.leaveFreeFirst,1,,internal/storageops/service.go:34
 constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:256
@@ -1366,7 +1421,7 @@ constant:katalog-manager-ui:ProcessingView.LIMIT,constant,katalog-manager-ui,Pro
 constant:katalog-manager-ui:ProcessingView.POLL_MS,constant,katalog-manager-ui,ProcessingView.POLL_MS,30_000,,src/katalog/ProcessingView.tsx:61
 constant:katalog-manager-ui:RulesView.PAGE,constant,katalog-manager-ui,RulesView.PAGE,100,,src/katalog/RulesView.tsx:138
 constant:katalog-manager-ui:ScanView.SCAN_REREAD_MS,constant,katalog-manager-ui,ScanView.SCAN_REREAD_MS,10_000,,src/katalog/ScanView.tsx:49
-constant:katalog-manager-ui:StoragesView.STORAGES_REREAD_MS,constant,katalog-manager-ui,StoragesView.STORAGES_REREAD_MS,30_000,,src/katalog/StoragesView.tsx:41
+constant:katalog-manager-ui:StoragesView.STORAGES_REREAD_MS,constant,katalog-manager-ui,StoragesView.STORAGES_REREAD_MS,30_000,,src/katalog/StoragesView.tsx:49
 constant:katalog-manager-ui:ViewStates.LOADING_AFTER_MS,constant,katalog-manager-ui,ViewStates.LOADING_AFTER_MS,400,,src/katalog/ViewStates.tsx:11
 constant:katalog-manager-ui:attention.COUNT_EVERY_MS,constant,katalog-manager-ui,attention.COUNT_EVERY_MS,60_000,,src/katalog/attention.ts:13
 constant:katalog-manager-ui:attention.FAILED_SHOWN,constant,katalog-manager-ui,attention.FAILED_SHOWN,10,,src/katalog/attention.ts:9
@@ -1381,18 +1436,18 @@ constant:katalog-manager-ui:paged.PAGE_MOST,constant,katalog-manager-ui,paged.PA
 constant:katalog-manager-ui:paged.PAGE_ROWS,constant,katalog-manager-ui,paged.PAGE_ROWS,50,,src/katalog/paged.ts:17
 constant:katalog-manager-ui:series.EPISODE_PAGE,constant,katalog-manager-ui,series.EPISODE_PAGE,200,,src/katalog/series.ts:12
 constant:katalog-manager-ui:steady.READ_LIMIT_MS,constant,katalog-manager-ui,steady.READ_LIMIT_MS,30_000,,src/katalog/steady.ts:7
-constant:katalog-manager-ui:tables.ASSETS_ONE_FILE_FROM,constant,katalog-manager-ui,tables.ASSETS_ONE_FILE_FROM,958,,src/katalog/tables.ts:97
-constant:katalog-manager-ui:tables.SCANS_NARROW_REM,constant,katalog-manager-ui,tables.SCANS_NARROW_REM,17,,src/katalog/tables.ts:45
-constant:katalog-manager-ui:tables.TITLES_NARROW_REM,constant,katalog-manager-ui,tables.TITLES_NARROW_REM,16,,src/katalog/tables.ts:74
-constant:katalog-manager-ui:tables.TITLES_POSTER_REM,constant,katalog-manager-ui,tables.TITLES_POSTER_REM,20,,src/katalog/tables.ts:73
+constant:katalog-manager-ui:tables.ASSETS_ONE_FILE_FROM,constant,katalog-manager-ui,tables.ASSETS_ONE_FILE_FROM,958,,src/katalog/tables.ts:110
+constant:katalog-manager-ui:tables.SCANS_NARROW_REM,constant,katalog-manager-ui,tables.SCANS_NARROW_REM,17,,src/katalog/tables.ts:58
+constant:katalog-manager-ui:tables.TITLES_NARROW_REM,constant,katalog-manager-ui,tables.TITLES_NARROW_REM,16,,src/katalog/tables.ts:87
+constant:katalog-manager-ui:tables.TITLES_POSTER_REM,constant,katalog-manager-ui,tables.TITLES_POSTER_REM,20,,src/katalog/tables.ts:86
 constant:katalog-manager-ui:titles.LONGEST_WHOLE_WORD,constant,katalog-manager-ui,titles.LONGEST_WHOLE_WORD,20,,src/katalog/titles.ts:153
 constant:katalog-manager-ui:useRereadWhileWaiting.WAIT_REREAD_MS,constant,katalog-manager-ui,useRereadWhileWaiting.WAIT_REREAD_MS,10_000,,src/katalog/useRereadWhileWaiting.ts:6
 constant:live-worker:api.DefaultAudioKbps,constant,live-worker,api.DefaultAudioKbps,160,,api/api.go:54
 constant:live-worker:api.MaxSegmentSec,constant,live-worker,api.MaxSegmentSec,20,,api/api.go:51
 constant:live-worker:cmaf.MovieTimescale,constant,live-worker,cmaf.MovieTimescale,90000,,cmaf/cmaf.go:107
 constant:live-worker:cmaf.TrackID,constant,live-worker,cmaf.TrackID,1,,cmaf/cmaf.go:29
-constant:live-worker:input.indexReach,constant,live-worker,input.indexReach,60.0,,internal/worker/input.go:350
-constant:live-worker:input.listedTail,constant,live-worker,input.listedTail,30.0,,internal/worker/input.go:353
+constant:live-worker:input.indexReach,constant,live-worker,input.indexReach,60.0,,internal/worker/input.go:353
+constant:live-worker:input.listedTail,constant,live-worker,input.listedTail,30.0,,internal/worker/input.go:356
 constant:live-worker:media.AudioFrame,constant,live-worker,media.AudioFrame,1024,,internal/media/media.go:66
 constant:live-worker:media.AudioPreroll,constant,live-worker,media.AudioPreroll,4,,internal/media/media.go:69
 constant:live-worker:media.AudioRate,constant,live-worker,media.AudioRate,48000,,internal/media/media.go:65
@@ -1407,6 +1462,7 @@ constant:live-worker:mkvsub.typeSubtitle,constant,live-worker,mkvsub.typeSubtitl
 constant:live-worker:paths.Limit,constant,live-worker,paths.Limit,10 * time.Second,,internal/paths/paths.go:30
 constant:live-worker:paths.mostHeld,constant,live-worker,paths.mostHeld,16,,internal/paths/paths.go:33
 constant:live-worker:seg.maxCached,constant,live-worker,seg.maxCached,256,,internal/seg/seg.go:596
+constant:live-worker:soundread.maxSkips,constant,live-worker,soundread.maxSkips,1000,,internal/worker/soundread.go:77
 constant:live-worker:subtitle.DefaultDuration,constant,live-worker,subtitle.DefaultDuration,5.0,,internal/subtitle/subtitle.go:198
 constant:live-worker:subtitle.indexReads,constant,live-worker,subtitle.indexReads,8,,internal/worker/subtitle.go:34
 constant:live-worker:subtitle.subtitleDeadline,constant,live-worker,subtitle.subtitleDeadline,120 * time.Second,,internal/worker/subtitle.go:392
@@ -1453,7 +1509,7 @@ constant:packager:worker.MOMENTS,constant,packager,worker.MOMENTS,3,,src/package
 constant:packager:worker.REPORT_SECONDS,constant,packager,worker.REPORT_SECONDS,600.0,,src/packager/worker.py:160
 constant:packager:worker.SILENT_SECONDS,constant,packager,worker.SILENT_SECONDS,3600.0,,src/packager/worker.py:163
 constant:packager:worker.SLOW_READS,constant,packager,worker.SLOW_READS,2,,src/packager/worker.py:155
-constant:subtitler:asr.SAMPLE_RATE,constant,subtitler,asr.SAMPLE_RATE,16000,,src/subtitler/asr.py:28
+constant:subtitler:asr.SAMPLE_RATE,constant,subtitler,asr.SAMPLE_RATE,16000,,src/subtitler/asr.py:29
 constant:subtitler:ocr.GARBAGE_MIN,constant,subtitler,ocr.GARBAGE_MIN,3,,src/subtitler/ocr.py:86
 constant:subtitler:ocr.GARBAGE_SHARE,constant,subtitler,ocr.GARBAGE_SHARE,0.10,,src/subtitler/ocr.py:85
 constant:subtitler:ocr.PROBE_SURE,constant,subtitler,ocr.PROBE_SURE,0.02,,src/subtitler/ocr.py:882
@@ -1465,68 +1521,68 @@ constant:subtitler:plan.MAX_UNCOVERED,constant,subtitler,plan.MAX_UNCOVERED,0.08
 constant:transcoder:apart.GRACE_SECONDS,constant,transcoder,apart.GRACE_SECONDS,120.0,,src/transcoder/apart.py:46
 constant:transcoder:apart.KILL_SECONDS,constant,transcoder,apart.KILL_SECONDS,10.0,,src/transcoder/apart.py:50
 constant:transcoder:apart.PROBE_SECONDS,constant,transcoder,apart.PROBE_SECONDS,5.0,,src/transcoder/apart.py:48
-constant:transcoder:decision.DECIMATE_DUP_RATIO,constant,transcoder,decision.DECIMATE_DUP_RATIO,0.25,,src/transcoder/decision.py:339
-constant:transcoder:decision.DECIMATE_STILL_MAFD,constant,transcoder,decision.DECIMATE_STILL_MAFD,0.002,,src/transcoder/decision.py:340
-constant:transcoder:decision.FIELDMATCH_MAX_BITS,constant,transcoder,decision.FIELDMATCH_MAX_BITS,8,,src/transcoder/decision.py:279
-constant:transcoder:decision.FIELDS_CROP_X,constant,transcoder,decision.FIELDS_CROP_X,0.10,,src/transcoder/decision.py:236
-constant:transcoder:decision.FIELDS_CROP_Y,constant,transcoder,decision.FIELDS_CROP_Y,0.15,,src/transcoder/decision.py:237
-constant:transcoder:decision.FIELDS_MAX_HEIGHT,constant,transcoder,decision.FIELDS_MAX_HEIGHT,1088,,src/transcoder/decision.py:278
-constant:transcoder:decision.FIELDS_MIN_DETERMINED,constant,transcoder,decision.FIELDS_MIN_DETERMINED,50,,src/transcoder/decision.py:280
-constant:transcoder:decision.FIELDS_MIN_FRAMES,constant,transcoder,decision.FIELDS_MIN_FRAMES,10,,src/transcoder/decision.py:282
-constant:transcoder:decision.FIELDS_MIN_ORDER_SHARE,constant,transcoder,decision.FIELDS_MIN_ORDER_SHARE,0.8,,src/transcoder/decision.py:285
-constant:transcoder:decision.FIELDS_MIN_SHARE,constant,transcoder,decision.FIELDS_MIN_SHARE,0.05,,src/transcoder/decision.py:281
-constant:transcoder:decision.FIELDS_SIDE_X,constant,transcoder,decision.FIELDS_SIDE_X,0.15,,src/transcoder/decision.py:300
-constant:transcoder:decision.FIELDS_STRIP_STEP,constant,transcoder,decision.FIELDS_STRIP_STEP,0.10,,src/transcoder/decision.py:239
-constant:transcoder:decision.FIELDS_STRIP_Y,constant,transcoder,decision.FIELDS_STRIP_Y,0.15,,src/transcoder/decision.py:238
-constant:transcoder:decision.FIELDS_WINDOW_FRAMES,constant,transcoder,decision.FIELDS_WINDOW_FRAMES,200,,src/transcoder/decision.py:235
-constant:transcoder:decision.FILM_MAX_REPEATS,constant,transcoder,decision.FILM_MAX_REPEATS,0.005,,src/transcoder/decision.py:315
-constant:transcoder:decision.FILM_MAX_RESIDUE,constant,transcoder,decision.FILM_MAX_RESIDUE,0.05,,src/transcoder/decision.py:286
-constant:transcoder:decision.FILM_MAX_RESIDUE_RUN,constant,transcoder,decision.FILM_MAX_RESIDUE_RUN,5,,src/transcoder/decision.py:287
-constant:transcoder:decision.FILM_MIN_DETERMINED_SHARE,constant,transcoder,decision.FILM_MIN_DETERMINED_SHARE,0.5,,src/transcoder/decision.py:307
-constant:transcoder:decision.GIB,constant,transcoder,decision.GIB,1024 ** 3,,src/transcoder/decision.py:680
-constant:transcoder:decision.HEVC_COPY_MAX_BITS,constant,transcoder,decision.HEVC_COPY_MAX_BITS,10,,src/transcoder/decision.py:83
-constant:transcoder:decision.MARKED_PROGRESSIVE_MIN_FRAMES,constant,transcoder,decision.MARKED_PROGRESSIVE_MIN_FRAMES,50,,src/transcoder/decision.py:284
-constant:transcoder:decision.MARKED_PROGRESSIVE_MIN_SHARE,constant,transcoder,decision.MARKED_PROGRESSIVE_MIN_SHARE,0.20,,src/transcoder/decision.py:283
-constant:transcoder:decision.OWN_FIELDS_RUN,constant,transcoder,decision.OWN_FIELDS_RUN,5,,src/transcoder/decision.py:268
-constant:transcoder:decision.OWN_MIN_DETERMINED,constant,transcoder,decision.OWN_MIN_DETERMINED,0.5,,src/transcoder/decision.py:267
-constant:transcoder:decision.PULLDOWN_REPEATS,constant,transcoder,decision.PULLDOWN_REPEATS,3,,src/transcoder/decision.py:299
-constant:transcoder:decision.PULLDOWN_SPAN,constant,transcoder,decision.PULLDOWN_SPAN,10,,src/transcoder/decision.py:298
-constant:transcoder:decision.ROLL_LINES,constant,transcoder,decision.ROLL_LINES,2,,src/transcoder/decision.py:270
-constant:transcoder:decision.ROLL_MAX_LEFT,constant,transcoder,decision.ROLL_MAX_LEFT,0.0625,,src/transcoder/decision.py:277
-constant:transcoder:decision.ROLL_MIN_SHARE,constant,transcoder,decision.ROLL_MIN_SHARE,0.5,,src/transcoder/decision.py:271
-constant:transcoder:decision.SIDE_MIN_COMBED,constant,transcoder,decision.SIDE_MIN_COMBED,0.6,,src/transcoder/decision.py:302
-constant:transcoder:decision.SIDE_MIN_DETERMINED,constant,transcoder,decision.SIDE_MIN_DETERMINED,0.5,,src/transcoder/decision.py:301
-constant:transcoder:decision.SIDE_MIN_OF_MIDDLE,constant,transcoder,decision.SIDE_MIN_OF_MIDDLE,0.5,,src/transcoder/decision.py:269
-constant:transcoder:decision.STALE_TAG_SLACK,constant,transcoder,decision.STALE_TAG_SLACK,0.02,,src/transcoder/decision.py:503
-constant:transcoder:decision.STRIP_FIELDS_RUN,constant,transcoder,decision.STRIP_FIELDS_RUN,15,,src/transcoder/decision.py:246
-constant:transcoder:decision.STRIP_FIELDS_SHARE,constant,transcoder,decision.STRIP_FIELDS_SHARE,0.5,,src/transcoder/decision.py:247
-constant:transcoder:decision.TELECINE_CYCLE,constant,transcoder,decision.TELECINE_CYCLE,5,,src/transcoder/decision.py:341
-constant:transcoder:decision.TELECINE_MIN_BLOCKS,constant,transcoder,decision.TELECINE_MIN_BLOCKS,20,,src/transcoder/decision.py:342
-constant:transcoder:decision.TELECINE_RATE_SLACK,constant,transcoder,decision.TELECINE_RATE_SLACK,0.005,,src/transcoder/decision.py:311
-constant:transcoder:decision.TS_BACK_SECONDS,constant,transcoder,decision.TS_BACK_SECONDS,0.1,,src/transcoder/decision.py:487
-constant:transcoder:decision.TS_JUMP_SECONDS,constant,transcoder,decision.TS_JUMP_SECONDS,10.0,,src/transcoder/decision.py:486
-constant:transcoder:decision.UHD_MIN_HEIGHT,constant,transcoder,decision.UHD_MIN_HEIGHT,2000,,src/transcoder/decision.py:678
-constant:transcoder:decision.UHD_MIN_WIDTH,constant,transcoder,decision.UHD_MIN_WIDTH,3200,,src/transcoder/decision.py:679
-constant:transcoder:decision.VERIFY_BLIND_RUN,constant,transcoder,decision.VERIFY_BLIND_RUN,50,,src/transcoder/decision.py:334
-constant:transcoder:decision.VERIFY_MAX_COMBED_FRAMES,constant,transcoder,decision.VERIFY_MAX_COMBED_FRAMES,2,,src/transcoder/decision.py:320
-constant:transcoder:decision.VERIFY_MAX_COMBED_OUT,constant,transcoder,decision.VERIFY_MAX_COMBED_OUT,0.002,,src/transcoder/decision.py:319
-constant:transcoder:decision.VERIFY_MAX_COMBED_RUN,constant,transcoder,decision.VERIFY_MAX_COMBED_RUN,2,,src/transcoder/decision.py:321
-constant:transcoder:decision.VERIFY_MAX_FIELDS_RUN,constant,transcoder,decision.VERIFY_MAX_FIELDS_RUN,5,,src/transcoder/decision.py:325
-constant:transcoder:decision.VERIFY_SEEN_RUN,constant,transcoder,decision.VERIFY_SEEN_RUN,2,,src/transcoder/decision.py:333
-constant:transcoder:decision.VIDEO_MAX_CADENCE,constant,transcoder,decision.VIDEO_MAX_CADENCE,0.5,,src/transcoder/decision.py:346
-constant:transcoder:decision.VIDEO_MIN_COMBED,constant,transcoder,decision.VIDEO_MIN_COMBED,0.7,,src/transcoder/decision.py:295
-constant:transcoder:decision.VIDEO_MIN_RESIDUE,constant,transcoder,decision.VIDEO_MIN_RESIDUE,0.7,,src/transcoder/decision.py:296
-constant:transcoder:decision.WHOLE_RUN,constant,transcoder,decision.WHOLE_RUN,10,,src/transcoder/decision.py:297
+constant:transcoder:decision.DECIMATE_DUP_RATIO,constant,transcoder,decision.DECIMATE_DUP_RATIO,0.25,,src/transcoder/decision.py:341
+constant:transcoder:decision.DECIMATE_STILL_MAFD,constant,transcoder,decision.DECIMATE_STILL_MAFD,0.002,,src/transcoder/decision.py:342
+constant:transcoder:decision.FIELDMATCH_MAX_BITS,constant,transcoder,decision.FIELDMATCH_MAX_BITS,8,,src/transcoder/decision.py:281
+constant:transcoder:decision.FIELDS_CROP_X,constant,transcoder,decision.FIELDS_CROP_X,0.10,,src/transcoder/decision.py:238
+constant:transcoder:decision.FIELDS_CROP_Y,constant,transcoder,decision.FIELDS_CROP_Y,0.15,,src/transcoder/decision.py:239
+constant:transcoder:decision.FIELDS_MAX_HEIGHT,constant,transcoder,decision.FIELDS_MAX_HEIGHT,1088,,src/transcoder/decision.py:280
+constant:transcoder:decision.FIELDS_MIN_DETERMINED,constant,transcoder,decision.FIELDS_MIN_DETERMINED,50,,src/transcoder/decision.py:282
+constant:transcoder:decision.FIELDS_MIN_FRAMES,constant,transcoder,decision.FIELDS_MIN_FRAMES,10,,src/transcoder/decision.py:284
+constant:transcoder:decision.FIELDS_MIN_ORDER_SHARE,constant,transcoder,decision.FIELDS_MIN_ORDER_SHARE,0.8,,src/transcoder/decision.py:287
+constant:transcoder:decision.FIELDS_MIN_SHARE,constant,transcoder,decision.FIELDS_MIN_SHARE,0.05,,src/transcoder/decision.py:283
+constant:transcoder:decision.FIELDS_SIDE_X,constant,transcoder,decision.FIELDS_SIDE_X,0.15,,src/transcoder/decision.py:302
+constant:transcoder:decision.FIELDS_STRIP_STEP,constant,transcoder,decision.FIELDS_STRIP_STEP,0.10,,src/transcoder/decision.py:241
+constant:transcoder:decision.FIELDS_STRIP_Y,constant,transcoder,decision.FIELDS_STRIP_Y,0.15,,src/transcoder/decision.py:240
+constant:transcoder:decision.FIELDS_WINDOW_FRAMES,constant,transcoder,decision.FIELDS_WINDOW_FRAMES,200,,src/transcoder/decision.py:237
+constant:transcoder:decision.FILM_MAX_REPEATS,constant,transcoder,decision.FILM_MAX_REPEATS,0.005,,src/transcoder/decision.py:317
+constant:transcoder:decision.FILM_MAX_RESIDUE,constant,transcoder,decision.FILM_MAX_RESIDUE,0.05,,src/transcoder/decision.py:288
+constant:transcoder:decision.FILM_MAX_RESIDUE_RUN,constant,transcoder,decision.FILM_MAX_RESIDUE_RUN,5,,src/transcoder/decision.py:289
+constant:transcoder:decision.FILM_MIN_DETERMINED_SHARE,constant,transcoder,decision.FILM_MIN_DETERMINED_SHARE,0.5,,src/transcoder/decision.py:309
+constant:transcoder:decision.GIB,constant,transcoder,decision.GIB,1024 ** 3,,src/transcoder/decision.py:682
+constant:transcoder:decision.HEVC_COPY_MAX_BITS,constant,transcoder,decision.HEVC_COPY_MAX_BITS,10,,src/transcoder/decision.py:85
+constant:transcoder:decision.MARKED_PROGRESSIVE_MIN_FRAMES,constant,transcoder,decision.MARKED_PROGRESSIVE_MIN_FRAMES,50,,src/transcoder/decision.py:286
+constant:transcoder:decision.MARKED_PROGRESSIVE_MIN_SHARE,constant,transcoder,decision.MARKED_PROGRESSIVE_MIN_SHARE,0.20,,src/transcoder/decision.py:285
+constant:transcoder:decision.OWN_FIELDS_RUN,constant,transcoder,decision.OWN_FIELDS_RUN,5,,src/transcoder/decision.py:270
+constant:transcoder:decision.OWN_MIN_DETERMINED,constant,transcoder,decision.OWN_MIN_DETERMINED,0.5,,src/transcoder/decision.py:269
+constant:transcoder:decision.PULLDOWN_REPEATS,constant,transcoder,decision.PULLDOWN_REPEATS,3,,src/transcoder/decision.py:301
+constant:transcoder:decision.PULLDOWN_SPAN,constant,transcoder,decision.PULLDOWN_SPAN,10,,src/transcoder/decision.py:300
+constant:transcoder:decision.ROLL_LINES,constant,transcoder,decision.ROLL_LINES,2,,src/transcoder/decision.py:272
+constant:transcoder:decision.ROLL_MAX_LEFT,constant,transcoder,decision.ROLL_MAX_LEFT,0.0625,,src/transcoder/decision.py:279
+constant:transcoder:decision.ROLL_MIN_SHARE,constant,transcoder,decision.ROLL_MIN_SHARE,0.5,,src/transcoder/decision.py:273
+constant:transcoder:decision.SIDE_MIN_COMBED,constant,transcoder,decision.SIDE_MIN_COMBED,0.6,,src/transcoder/decision.py:304
+constant:transcoder:decision.SIDE_MIN_DETERMINED,constant,transcoder,decision.SIDE_MIN_DETERMINED,0.5,,src/transcoder/decision.py:303
+constant:transcoder:decision.SIDE_MIN_OF_MIDDLE,constant,transcoder,decision.SIDE_MIN_OF_MIDDLE,0.5,,src/transcoder/decision.py:271
+constant:transcoder:decision.STALE_TAG_SLACK,constant,transcoder,decision.STALE_TAG_SLACK,0.02,,src/transcoder/decision.py:505
+constant:transcoder:decision.STRIP_FIELDS_RUN,constant,transcoder,decision.STRIP_FIELDS_RUN,15,,src/transcoder/decision.py:248
+constant:transcoder:decision.STRIP_FIELDS_SHARE,constant,transcoder,decision.STRIP_FIELDS_SHARE,0.5,,src/transcoder/decision.py:249
+constant:transcoder:decision.TELECINE_CYCLE,constant,transcoder,decision.TELECINE_CYCLE,5,,src/transcoder/decision.py:343
+constant:transcoder:decision.TELECINE_MIN_BLOCKS,constant,transcoder,decision.TELECINE_MIN_BLOCKS,20,,src/transcoder/decision.py:344
+constant:transcoder:decision.TELECINE_RATE_SLACK,constant,transcoder,decision.TELECINE_RATE_SLACK,0.005,,src/transcoder/decision.py:313
+constant:transcoder:decision.TS_BACK_SECONDS,constant,transcoder,decision.TS_BACK_SECONDS,0.1,,src/transcoder/decision.py:489
+constant:transcoder:decision.TS_JUMP_SECONDS,constant,transcoder,decision.TS_JUMP_SECONDS,10.0,,src/transcoder/decision.py:488
+constant:transcoder:decision.UHD_MIN_HEIGHT,constant,transcoder,decision.UHD_MIN_HEIGHT,2000,,src/transcoder/decision.py:680
+constant:transcoder:decision.UHD_MIN_WIDTH,constant,transcoder,decision.UHD_MIN_WIDTH,3200,,src/transcoder/decision.py:681
+constant:transcoder:decision.VERIFY_BLIND_RUN,constant,transcoder,decision.VERIFY_BLIND_RUN,50,,src/transcoder/decision.py:336
+constant:transcoder:decision.VERIFY_MAX_COMBED_FRAMES,constant,transcoder,decision.VERIFY_MAX_COMBED_FRAMES,2,,src/transcoder/decision.py:322
+constant:transcoder:decision.VERIFY_MAX_COMBED_OUT,constant,transcoder,decision.VERIFY_MAX_COMBED_OUT,0.002,,src/transcoder/decision.py:321
+constant:transcoder:decision.VERIFY_MAX_COMBED_RUN,constant,transcoder,decision.VERIFY_MAX_COMBED_RUN,2,,src/transcoder/decision.py:323
+constant:transcoder:decision.VERIFY_MAX_FIELDS_RUN,constant,transcoder,decision.VERIFY_MAX_FIELDS_RUN,5,,src/transcoder/decision.py:327
+constant:transcoder:decision.VERIFY_SEEN_RUN,constant,transcoder,decision.VERIFY_SEEN_RUN,2,,src/transcoder/decision.py:335
+constant:transcoder:decision.VIDEO_MAX_CADENCE,constant,transcoder,decision.VIDEO_MAX_CADENCE,0.5,,src/transcoder/decision.py:348
+constant:transcoder:decision.VIDEO_MIN_COMBED,constant,transcoder,decision.VIDEO_MIN_COMBED,0.7,,src/transcoder/decision.py:297
+constant:transcoder:decision.VIDEO_MIN_RESIDUE,constant,transcoder,decision.VIDEO_MIN_RESIDUE,0.7,,src/transcoder/decision.py:298
+constant:transcoder:decision.WHOLE_RUN,constant,transcoder,decision.WHOLE_RUN,10,,src/transcoder/decision.py:299
 constant:transcoder:ffmpeg.CARRY_CAPTIONS_GRAPH,constant,transcoder,ffmpeg.CARRY_CAPTIONS_GRAPH,(,,src/transcoder/ffmpeg.py:304
 constant:transcoder:ffmpeg.CUDA_SCALE_MAX_RATIO,constant,transcoder,ffmpeg.CUDA_SCALE_MAX_RATIO,3,,src/transcoder/ffmpeg.py:365
 constant:transcoder:ffmpeg.DECIMATE_DUPTHRESH,constant,transcoder,ffmpeg.DECIMATE_DUPTHRESH,4,,src/transcoder/ffmpeg.py:237
 constant:transcoder:ffmpeg.DOVI_CHECK_FRAMES,constant,transcoder,ffmpeg.DOVI_CHECK_FRAMES,8,,src/transcoder/ffmpeg.py:171
 constant:transcoder:ffmpeg.DOVI_RESHAPE_CHAIN,constant,transcoder,ffmpeg.DOVI_RESHAPE_CHAIN,(,,src/transcoder/ffmpeg.py:154
-constant:transcoder:ffmpeg.FIELDS_SEEK_BACK_SECONDS,constant,transcoder,ffmpeg.FIELDS_SEEK_BACK_SECONDS,10.0,,src/transcoder/ffmpeg.py:1561
-constant:transcoder:ffmpeg.FIELDS_WINDOW_TIMEOUT,constant,transcoder,ffmpeg.FIELDS_WINDOW_TIMEOUT,300,,src/transcoder/ffmpeg.py:1558
-constant:transcoder:ffmpeg.FIELD_PICTURES_READ_SECONDS,constant,transcoder,ffmpeg.FIELD_PICTURES_READ_SECONDS,5,,src/transcoder/ffmpeg.py:1850
-constant:transcoder:ffmpeg.FIELD_PICTURES_TIMEOUT,constant,transcoder,ffmpeg.FIELD_PICTURES_TIMEOUT,120,,src/transcoder/ffmpeg.py:1851
-constant:transcoder:ffmpeg.FIELD_STEP,constant,transcoder,ffmpeg.FIELD_STEP,0.75,,src/transcoder/ffmpeg.py:1930
+constant:transcoder:ffmpeg.FIELDS_SEEK_BACK_SECONDS,constant,transcoder,ffmpeg.FIELDS_SEEK_BACK_SECONDS,10.0,,src/transcoder/ffmpeg.py:1569
+constant:transcoder:ffmpeg.FIELDS_WINDOW_TIMEOUT,constant,transcoder,ffmpeg.FIELDS_WINDOW_TIMEOUT,300,,src/transcoder/ffmpeg.py:1566
+constant:transcoder:ffmpeg.FIELD_PICTURES_READ_SECONDS,constant,transcoder,ffmpeg.FIELD_PICTURES_READ_SECONDS,5,,src/transcoder/ffmpeg.py:1858
+constant:transcoder:ffmpeg.FIELD_PICTURES_TIMEOUT,constant,transcoder,ffmpeg.FIELD_PICTURES_TIMEOUT,120,,src/transcoder/ffmpeg.py:1859
+constant:transcoder:ffmpeg.FIELD_STEP,constant,transcoder,ffmpeg.FIELD_STEP,0.75,,src/transcoder/ffmpeg.py:1938
 constant:transcoder:ffmpeg.GRID_PROOF_SLACK,constant,transcoder,ffmpeg.GRID_PROOF_SLACK,0.7,,src/transcoder/ffmpeg.py:254
 constant:transcoder:ffmpeg.GRID_SLACK,constant,transcoder,ffmpeg.GRID_SLACK,0.75,,src/transcoder/ffmpeg.py:252
 constant:transcoder:ffmpeg.H264_LEVELS,constant,transcoder,ffmpeg.H264_LEVELS,(,,src/transcoder/ffmpeg.py:414
@@ -1535,20 +1591,20 @@ constant:transcoder:ffmpeg.KILL_WAIT_SECONDS,constant,transcoder,ffmpeg.KILL_WAI
 constant:transcoder:ffmpeg.NVENC_MAX_H264_REFS,constant,transcoder,ffmpeg.NVENC_MAX_H264_REFS,4,,src/transcoder/ffmpeg.py:400
 constant:transcoder:ffmpeg.NVENC_MAX_HEVC_DPB,constant,transcoder,ffmpeg.NVENC_MAX_HEVC_DPB,6,,src/transcoder/ffmpeg.py:399
 constant:transcoder:ffmpeg.ON_THE_GRID,constant,transcoder,ffmpeg.ON_THE_GRID,(,,src/transcoder/ffmpeg.py:255
-constant:transcoder:ffmpeg.ORDER_RUN,constant,transcoder,ffmpeg.ORDER_RUN,10,,src/transcoder/ffmpeg.py:1634
-constant:transcoder:ffmpeg.ORDER_RUN_MADE,constant,transcoder,ffmpeg.ORDER_RUN_MADE,30,,src/transcoder/ffmpeg.py:1635
-constant:transcoder:ffmpeg.PACKETS_TIMEOUT,constant,transcoder,ffmpeg.PACKETS_TIMEOUT,1800,,src/transcoder/ffmpeg.py:1924
-constant:transcoder:ffmpeg.PRINT_ROOM_BYTES,constant,transcoder,ffmpeg.PRINT_ROOM_BYTES,1024 * 1024,,src/transcoder/ffmpeg.py:1938
+constant:transcoder:ffmpeg.ORDER_RUN,constant,transcoder,ffmpeg.ORDER_RUN,10,,src/transcoder/ffmpeg.py:1642
+constant:transcoder:ffmpeg.ORDER_RUN_MADE,constant,transcoder,ffmpeg.ORDER_RUN_MADE,30,,src/transcoder/ffmpeg.py:1643
+constant:transcoder:ffmpeg.PACKETS_TIMEOUT,constant,transcoder,ffmpeg.PACKETS_TIMEOUT,1800,,src/transcoder/ffmpeg.py:1932
+constant:transcoder:ffmpeg.PRINT_ROOM_BYTES,constant,transcoder,ffmpeg.PRINT_ROOM_BYTES,1024 * 1024,,src/transcoder/ffmpeg.py:1946
 constant:transcoder:ffmpeg.PROBE_TIMEOUT,constant,transcoder,ffmpeg.PROBE_TIMEOUT,300,,src/transcoder/ffmpeg.py:428
 constant:transcoder:ffmpeg.PROGRESS_SECONDS,constant,transcoder,ffmpeg.PROGRESS_SECONDS,5,,src/transcoder/ffmpeg.py:377
 constant:transcoder:ffmpeg.SOUND_BACK_SECONDS,constant,transcoder,ffmpeg.SOUND_BACK_SECONDS,0.05,,src/transcoder/ffmpeg.py:281
 constant:transcoder:ffmpeg.SOURCE_ALIGNED_MAX_GOP_SECONDS,constant,transcoder,ffmpeg.SOURCE_ALIGNED_MAX_GOP_SECONDS,60,,src/transcoder/ffmpeg.py:333
 constant:transcoder:ffmpeg.STALL_SECONDS,constant,transcoder,ffmpeg.STALL_SECONDS,600,,src/transcoder/ffmpeg.py:376
 constant:transcoder:ffmpeg.TONEMAP_CHAIN,constant,transcoder,ffmpeg.TONEMAP_CHAIN,(,,src/transcoder/ffmpeg.py:130
-constant:transcoder:ffmpeg.VERIFY_COPY_STALL_SECONDS,constant,transcoder,ffmpeg.VERIFY_COPY_STALL_SECONDS,600,,src/transcoder/ffmpeg.py:1935
-constant:transcoder:ffmpeg.VERIFY_END_SLACK,constant,transcoder,ffmpeg.VERIFY_END_SLACK,0.5,,src/transcoder/ffmpeg.py:1933
-constant:transcoder:ffmpeg.VERIFY_MAX_LEADING,constant,transcoder,ffmpeg.VERIFY_MAX_LEADING,16,,src/transcoder/ffmpeg.py:1923
-constant:transcoder:ffmpeg.VERIFY_MAX_STEP,constant,transcoder,ffmpeg.VERIFY_MAX_STEP,1.75,,src/transcoder/ffmpeg.py:1927
+constant:transcoder:ffmpeg.VERIFY_COPY_STALL_SECONDS,constant,transcoder,ffmpeg.VERIFY_COPY_STALL_SECONDS,600,,src/transcoder/ffmpeg.py:1943
+constant:transcoder:ffmpeg.VERIFY_END_SLACK,constant,transcoder,ffmpeg.VERIFY_END_SLACK,0.5,,src/transcoder/ffmpeg.py:1941
+constant:transcoder:ffmpeg.VERIFY_MAX_LEADING,constant,transcoder,ffmpeg.VERIFY_MAX_LEADING,16,,src/transcoder/ffmpeg.py:1931
+constant:transcoder:ffmpeg.VERIFY_MAX_STEP,constant,transcoder,ffmpeg.VERIFY_MAX_STEP,1.75,,src/transcoder/ffmpeg.py:1935
 constant:transcoder:kafka.MAX_POLL_INTERVAL_MS,constant,transcoder,kafka.MAX_POLL_INTERVAL_MS,24 * 60 * 60 * 1000,,src/transcoder/kafka.py:73
 constant:transcoder:kafka.SEND_PAUSE_MAX_SECONDS,constant,transcoder,kafka.SEND_PAUSE_MAX_SECONDS,30.0,,src/transcoder/kafka.py:85
 constant:transcoder:kafka.SEND_PAUSE_SECONDS,constant,transcoder,kafka.SEND_PAUSE_SECONDS,1.0,,src/transcoder/kafka.py:84
@@ -1571,17 +1627,17 @@ constant:transcoder:main.STOP_SECONDS,constant,transcoder,main.STOP_SECONDS,15.0
 constant:transcoder:renditions.CONTRACT_VERSION,constant,transcoder,renditions.CONTRACT_VERSION,1,,src/transcoder/renditions.py:217
 constant:transcoder:rules.REPORT_INTERVAL_SECONDS,constant,transcoder,rules.REPORT_INTERVAL_SECONDS,600.0,,src/transcoder/rules.py:80
 constant:transcoder:sourcefile.QH1_CHUNK,constant,transcoder,sourcefile.QH1_CHUNK,64 * 1024,,src/transcoder/sourcefile.py:16
-constant:transcoder:storage.HEAD_BYTES,constant,transcoder,storage.HEAD_BYTES,64 * 1024,,src/transcoder/storage.py:44
-constant:transcoder:storage.LOOK_BYTES,constant,transcoder,storage.LOOK_BYTES,4 * 1024 * 1024,,src/transcoder/storage.py:40
-constant:transcoder:storage.LOOK_SECONDS,constant,transcoder,storage.LOOK_SECONDS,120.0,,src/transcoder/storage.py:41
-constant:transcoder:storage.MARK_SECONDS,constant,transcoder,storage.MARK_SECONDS,10.0,,src/transcoder/storage.py:319
+constant:transcoder:storage.HEAD_BYTES,constant,transcoder,storage.HEAD_BYTES,64 * 1024,,src/transcoder/storage.py:45
+constant:transcoder:storage.LOOK_BYTES,constant,transcoder,storage.LOOK_BYTES,4 * 1024 * 1024,,src/transcoder/storage.py:41
+constant:transcoder:storage.LOOK_SECONDS,constant,transcoder,storage.LOOK_SECONDS,120.0,,src/transcoder/storage.py:42
+constant:transcoder:storage.MARK_SECONDS,constant,transcoder,storage.MARK_SECONDS,10.0,,src/transcoder/storage.py:323
 constant:transcoder:worker.CATALOG_ERROR_SECONDS,constant,transcoder,worker.CATALOG_ERROR_SECONDS,300.0,,src/transcoder/worker.py:131
 constant:transcoder:worker.CATALOG_PAUSE_SECONDS,constant,transcoder,worker.CATALOG_PAUSE_SECONDS,30.0,,src/transcoder/worker.py:125
-constant:transcoder:worker.DIED_RUNS,constant,transcoder,worker.DIED_RUNS,3,,src/transcoder/worker.py:962
+constant:transcoder:worker.DIED_RUNS,constant,transcoder,worker.DIED_RUNS,3,,src/transcoder/worker.py:978
 constant:transcoder:worker.POLL_TIMEOUT_SECONDS,constant,transcoder,worker.POLL_TIMEOUT_SECONDS,1.0,,src/transcoder/worker.py:120
-constant:transcoder:worker.STORAGE_MOMENT_RUNS,constant,transcoder,worker.STORAGE_MOMENT_RUNS,4,,src/transcoder/worker.py:953
-constant:transcoder:worker.STUCK_LOOKS,constant,transcoder,worker.STUCK_LOOKS,20,,src/transcoder/worker.py:957
-constant:transcoder:worker.STUCK_SECONDS,constant,transcoder,worker.STUCK_SECONDS,600,,src/transcoder/worker.py:958
+constant:transcoder:worker.STORAGE_MOMENT_RUNS,constant,transcoder,worker.STORAGE_MOMENT_RUNS,4,,src/transcoder/worker.py:969
+constant:transcoder:worker.STUCK_LOOKS,constant,transcoder,worker.STUCK_LOOKS,20,,src/transcoder/worker.py:973
+constant:transcoder:worker.STUCK_SECONDS,constant,transcoder,worker.STUCK_SECONDS,600,,src/transcoder/worker.py:974
 constant:zae:addon.defaultTimeout,constant,zae,addon.defaultTimeout,5 * time.Minute,,internal/addon/addon.go:52
 constant:zae:backup.defaultTimeout,constant,zae,backup.defaultTimeout,30 * time.Minute,,internal/backup/backup.go:49
 constant:zae:backups.listedMost,constant,zae,backups.listedMost,30,,internal/setup/backups.go:22
@@ -1837,6 +1893,9 @@ constant:zaentrum-portal:extends.maxStatus,constant,zaentrum-portal,extends.maxS
 constant:zaentrum-portal:extends.maxTitle,constant,zaentrum-portal,extends.maxTitle,40,,server/internal/api/extends.go:310
 constant:zaentrum-portal:extends.maxValues,constant,zaentrum-portal,extends.maxValues,8,,server/internal/api/extends.go:331
 constant:zaentrum-portal:form.MOST_WRITTEN,constant,zaentrum-portal,form.MOST_WRITTEN,256 * 1024,,src/lib/flow/form.ts:131
+constant:zaentrum-portal:frames.mostAtOnce,constant,zaentrum-portal,frames.mostAtOnce,20,,server/internal/runner/frames.go:510
+constant:zaentrum-portal:frames.mostItems,constant,zaentrum-portal,frames.mostItems,10_000,,server/internal/runner/frames.go:511
+constant:zaentrum-portal:frames.mostLines,constant,zaentrum-portal,frames.mostLines,200,,server/internal/runner/frames.go:30
 constant:zaentrum-portal:history.HISTORY_LIMIT,constant,zaentrum-portal,history.HISTORY_LIMIT,200,,src/lib/flow/history.ts:6
 constant:zaentrum-portal:invites.inviteKept,constant,zaentrum-portal,invites.inviteKept,90 * 24 * time.Hour,,server/internal/store/invites.go:25
 constant:zaentrum-portal:invites.useEndTimeout,constant,zaentrum-portal,invites.useEndTimeout,5 * time.Second,,server/internal/store/invites.go:108
@@ -1938,12 +1997,12 @@ constant:zaentrum-portal:verification.verifyAttempts,constant,zaentrum-portal,ve
 constant:zaentrum-portal:words.MaxText,constant,zaentrum-portal,words.MaxText,280,,server/internal/alerts/words.go:21
 constant:zaentrum-portal:words.MaxTitle,constant,zaentrum-portal,words.MaxTitle,80,,server/internal/alerts/words.go:20
 constant:zaentrum-portal:words.stale,constant,zaentrum-portal,words.stale,2 * time.Hour,,server/internal/alerts/words.go:158
-constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:416
+constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:418
 env:analyzer:CAPTIONS_BACKFILL,env,analyzer,CAPTIONS_BACKFILL,true,,src/analyzer/captions_backfill.py:536
 env:analyzer:CAPTIONS_FFMPEG,env,analyzer,CAPTIONS_FFMPEG,,,src/analyzer/pipelines/scan.py:76
 env:analyzer:CAPTIONS_FFPROBE,env,analyzer,CAPTIONS_FFPROBE,,,src/analyzer/pipelines/captions.py:528
 env:analyzer:CAPTIONS_READ_TIMEOUT_S,env,analyzer,CAPTIONS_READ_TIMEOUT_S,,,src/analyzer/pipelines/captions.py:2226
-env:analyzer:CHAPTERS_READ_TIMEOUT_S,env,analyzer,CHAPTERS_READ_TIMEOUT_S,,,src/analyzer/pipelines/chapters.py:427
+env:analyzer:CHAPTERS_READ_TIMEOUT_S,env,analyzer,CHAPTERS_READ_TIMEOUT_S,,,src/analyzer/pipelines/chapters.py:431
 env:analyzer:CHAPTER_BACKFILL,env,analyzer,CHAPTER_BACKFILL,true,,src/analyzer/chapter_backfill.py:229
 env:analyzer:CONSUME_TOPIC,env,analyzer,CONSUME_TOPIC,stube.catalog.item.enriched,,src/analyzer/config.py:54
 env:analyzer:ENABLE_WHISPER,env,analyzer,ENABLE_WHISPER,false,,src/analyzer/config.py:62
@@ -1953,8 +2012,8 @@ env:analyzer:KAFKA_CERT_DIR,env,analyzer,KAFKA_CERT_DIR,,,src/analyzer/kafka.py:
 env:analyzer:KAFKA_GROUP_ID,env,analyzer,KAFKA_GROUP_ID,analyzer-workers,,src/analyzer/config.py:53
 env:analyzer:KAFKA_SECURITY_PROTOCOL,env,analyzer,KAFKA_SECURITY_PROTOCOL,PLAINTEXT,,src/analyzer/config.py:56
 env:analyzer:KATALOG_API_URL,env,analyzer,KATALOG_API_URL,,,src/analyzer/config.py:48
-env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/worker.py:602
-env:analyzer:MEDIA_ROOTS,env,analyzer,MEDIA_ROOTS,,,src/analyzer/media.py:185
+env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/worker.py:625
+env:analyzer:MEDIA_ROOTS,env,analyzer,MEDIA_ROOTS,,,src/analyzer/media.py:189
 env:analyzer:MEDIA_VOLUMES,env,analyzer,MEDIA_VOLUMES,,,src/analyzer/mounts.py:35
 env:analyzer:OIDC_CLIENT_ID,env,analyzer,OIDC_CLIENT_ID,,,src/analyzer/config.py:50
 env:analyzer:OIDC_CLIENT_SECRET,env,analyzer,OIDC_CLIENT_SECRET,,,src/analyzer/config.py:51
@@ -1967,8 +2026,8 @@ env:analyzer:PICTURE_THREADS,env,analyzer,PICTURE_THREADS,,,src/analyzer/pipelin
 env:analyzer:PRODUCE_STEP,env,analyzer,PRODUCE_STEP,transcode,,src/analyzer/config.py:57
 env:analyzer:PRODUCE_TOPIC,env,analyzer,PRODUCE_TOPIC,stube.catalog.item.analyzed,,src/analyzer/config.py:55
 env:analyzer:STEP_HEARTBEAT_SECONDS,env,analyzer,STEP_HEARTBEAT_SECONDS,,,src/analyzer/worker.py:107
-env:analyzer:TIDB_API_KEY,env,analyzer,TIDB_API_KEY,,,src/analyzer/pipelines/tidb.py:88
-env:analyzer:TIDB_ENABLED,env,analyzer,TIDB_ENABLED,true,,src/analyzer/pipelines/tidb.py:54
+env:analyzer:TIDB_API_KEY,env,analyzer,TIDB_API_KEY,,,src/analyzer/pipelines/tidb.py:94
+env:analyzer:TIDB_ENABLED,env,analyzer,TIDB_ENABLED,true,,src/analyzer/pipelines/tidb.py:57
 env:analyzer:WHISPER_COMPUTE_TYPE,env,analyzer,WHISPER_COMPUTE_TYPE,float16,,src/analyzer/config.py:61
 env:analyzer:WHISPER_DEVICE,env,analyzer,WHISPER_DEVICE,cuda,,src/analyzer/config.py:60
 env:analyzer:WHISPER_MODEL,env,analyzer,WHISPER_MODEL,medium,,src/analyzer/config.py:59
@@ -2028,7 +2087,7 @@ env:chino-stream:USE_NVENC,env,chino-stream,USE_NVENC,false,,cmd/chino-stream/ma
 env:chino-web:BASE_PATH,env,chino-web,BASE_PATH,/,,docker-entrypoint.d/40-chino-base.sh:18
 env:chino-web:BASE_URL,env,chino-web,BASE_URL,,,src/lib/basepath.ts:3
 env:chino-web:VITE_APP_VERSION,env,chino-web,VITE_APP_VERSION,,,src/lib/appVersion.ts:4
-env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:170
+env:chino-web:VITE_OIDC_AUTHORITY,env,chino-web,VITE_OIDC_AUTHORITY,,,src/lib/runtimeConfig.ts:181
 env:katalog-api:KATALOG_API_ADDR,env,katalog-api,KATALOG_API_ADDR,:8080,,internal/config/config.go:17
 env:katalog-api:KATALOG_API_OIDC_AUDIENCE,env,katalog-api,KATALOG_API_OIDC_AUDIENCE,katalog,,internal/config/config.go:20
 env:katalog-api:KATALOG_API_OIDC_ISSUER,env,katalog-api,KATALOG_API_OIDC_ISSUER,https://sso.example.com/realms/your-realm,,internal/config/config.go:19
@@ -2148,7 +2207,7 @@ env:packager:SEGMENT_SECONDS,env,packager,SEGMENT_SECONDS,6,,src/packager/config
 env:packager:SURROUND_AUDIO,env,packager,SURROUND_AUDIO,off,,src/packager/config.py:88
 env:packager:SURROUND_BITRATE,env,packager,SURROUND_BITRATE,448k,,src/packager/config.py:110
 env:packager:WORK_ROOT,env,packager,WORK_ROOT,,,src/packager/config.py:107
-env:subtitler:ASR_THREADS,env,subtitler,ASR_THREADS,0,,src/subtitler/asr.py:260
+env:subtitler:ASR_THREADS,env,subtitler,ASR_THREADS,0,,src/subtitler/asr.py:285
 env:subtitler:KATALOG_TOKEN,env,subtitler,KATALOG_TOKEN,,,src/subtitler/attach.py:324
 env:subtitler:KATALOG_URL,env,subtitler,KATALOG_URL,,,src/subtitler/attach.py:319
 env:subtitler:LIVE_METRICS_URL,env,subtitler,LIVE_METRICS_URL,,,src/subtitler/job.py:473
@@ -2769,8 +2828,8 @@ route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:256
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:147
 route:katalog-manager:DELETE /api/segments/items/{itemId}/byhand/{kind},route,katalog-manager,DELETE /api/segments/items/{itemId}/byhand/{kind},,,internal/rest/rest.go:208
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:614
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:615
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:623
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:624
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:161
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:134
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:139
@@ -2798,7 +2857,7 @@ route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GE
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:123
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:221
 route:katalog-manager:GET /gaps.csv,route,katalog-manager,GET /gaps.csv,,,internal/rest/rest.go:229
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:613
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:622
 route:katalog-manager:GET /scans/{id}/files.csv,route,katalog-manager,GET /scans/{id}/files.csv,,,internal/rest/rest.go:232
 route:katalog-manager:GET /titles.csv,route,katalog-manager,GET /titles.csv,,,internal/rest/rest.go:225
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:138
@@ -3154,22 +3213,22 @@ setting:katalog-manager:subtitles.languages,setting,katalog-manager,subtitles.la
 setting:katalog-manager:tmdb.api_key,setting,katalog-manager,tmdb.api_key,,"secretSettingKeys are the settings the service reads as credentials: the enrichment providers' API keys, which override the environment's.",internal/model/settings.go:11
 tab:katalog-manager-ui:ActivityView friendly,tab,katalog-manager-ui,ActivityView friendly,,,src/katalog/ActivityView.tsx:91
 tab:katalog-manager-ui:ActivityView technical,tab,katalog-manager-ui,ActivityView technical,,,src/katalog/ActivityView.tsx:92
-tab:katalog-manager-ui:ItemDetail assets,tab,katalog-manager-ui,ItemDetail assets,,,src/katalog/ItemDetail.tsx:585
-tab:katalog-manager-ui:ItemDetail cast,tab,katalog-manager-ui,ItemDetail cast,,,src/katalog/ItemDetail.tsx:590
-tab:katalog-manager-ui:ItemDetail chapters,tab,katalog-manager-ui,ItemDetail chapters,,,src/katalog/ItemDetail.tsx:588
-tab:katalog-manager-ui:ItemDetail diagnostics,tab,katalog-manager-ui,ItemDetail diagnostics,,,src/katalog/ItemDetail.tsx:591
-tab:katalog-manager-ui:ItemDetail media,tab,katalog-manager-ui,ItemDetail media,,,src/katalog/ItemDetail.tsx:587
-tab:katalog-manager-ui:ItemDetail overview,tab,katalog-manager-ui,ItemDetail overview,,,src/katalog/ItemDetail.tsx:583
-tab:katalog-manager-ui:ItemDetail steps,tab,katalog-manager-ui,ItemDetail steps,,,src/katalog/ItemDetail.tsx:584
-tab:katalog-manager-ui:ItemDetail tracks,tab,katalog-manager-ui,ItemDetail tracks,,,src/katalog/ItemDetail.tsx:586
-tab:katalog-manager-ui:ItemDetail trailers,tab,katalog-manager-ui,ItemDetail trailers,,,src/katalog/ItemDetail.tsx:589
+tab:katalog-manager-ui:ItemDetail assets,tab,katalog-manager-ui,ItemDetail assets,,,src/katalog/ItemDetail.tsx:588
+tab:katalog-manager-ui:ItemDetail cast,tab,katalog-manager-ui,ItemDetail cast,,,src/katalog/ItemDetail.tsx:593
+tab:katalog-manager-ui:ItemDetail chapters,tab,katalog-manager-ui,ItemDetail chapters,,,src/katalog/ItemDetail.tsx:591
+tab:katalog-manager-ui:ItemDetail diagnostics,tab,katalog-manager-ui,ItemDetail diagnostics,,,src/katalog/ItemDetail.tsx:594
+tab:katalog-manager-ui:ItemDetail media,tab,katalog-manager-ui,ItemDetail media,,,src/katalog/ItemDetail.tsx:590
+tab:katalog-manager-ui:ItemDetail overview,tab,katalog-manager-ui,ItemDetail overview,,,src/katalog/ItemDetail.tsx:586
+tab:katalog-manager-ui:ItemDetail steps,tab,katalog-manager-ui,ItemDetail steps,,,src/katalog/ItemDetail.tsx:587
+tab:katalog-manager-ui:ItemDetail tracks,tab,katalog-manager-ui,ItemDetail tracks,,,src/katalog/ItemDetail.tsx:589
+tab:katalog-manager-ui:ItemDetail trailers,tab,katalog-manager-ui,ItemDetail trailers,,,src/katalog/ItemDetail.tsx:592
 tab:katalog-manager-ui:PersonDetail credits,tab,katalog-manager-ui,PersonDetail credits,,,src/katalog/PersonDetail.tsx:147
 tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail overview,,,src/katalog/PersonDetail.tsx:146
 tab:zaentrum-portal:PersonPage account,tab,zaentrum-portal,PersonPage account,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage rights,tab,zaentrum-portal,PersonPage rights,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage security,tab,zaentrum-portal,PersonPage security,,,src/people/PersonPage.tsx:59
-tab:zaentrum-portal:RunPage drawing,tab,zaentrum-portal,RunPage drawing,,,src/automations/RunPage.tsx:185
-tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:186
+tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:202
+tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:203
 tab:zaentrum-portal:SettingsConsole addons,tab,zaentrum-portal,SettingsConsole addons,,,src/settings/SettingsConsole.tsx:79
 tab:zaentrum-portal:SettingsConsole apps,tab,zaentrum-portal,SettingsConsole apps,,,src/settings/SettingsConsole.tsx:80
 tab:zaentrum-portal:SettingsConsole extensions,tab,zaentrum-portal,SettingsConsole extensions,,,src/settings/SettingsConsole.tsx:83

@@ -1,6 +1,6 @@
 # ADR-0031: An automation is an object of the platform, drawn by an admin and seen as code, both views of one definition; its flow is made of steps, named exits and frames for loops and parallel paths; the code is a strict part of YAML that the platform reads and writes itself; an open-source graph library, wrapped in the design system, draws it
 
-**Status:** Accepted · 2026-12-28, by the owner, for the direction: a full workflow engine in the platform, whose flows an admin draws by drag and drop and sees and edits as code, not files somebody edits. The points below carry it out · amends [ADR-0027](./0027-automations-between-the-steps.md): point 7 (an automation was a manifest and files), and “a visual editor” under Not decided here · leaves every other point of ADR-0027 as it is, point 6 (what is never handed over) first of all · Nothing of it is built.
+**Status:** Accepted · 2026-12-28, by the owner, for the direction: a full workflow engine in the platform, whose flows an admin draws by drag and drop and sees and edits as code, not files somebody edits. The points below carry it out · amends [ADR-0027](./0027-automations-between-the-steps.md): point 7 (an automation was a manifest and files), and “a visual editor” under Not decided here · leaves every other point of ADR-0027 as it is, point 6 (what is never handed over) first of all · It is built in part, in no release yet.
 
 ## Context
 

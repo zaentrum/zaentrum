@@ -229,7 +229,7 @@ a change to the code, to a decision, or to the model.
 | decided, not built | `portal-api`, `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `sample-addon` | ADR-0026 is accepted, and nothing serves declare-app-contributions and see-addon-home-row and see-addon-suggestions, which it governs | — |
 | decided, not built | `katalog-manager`, `portal-api`, `zaentrum-operator`, `zae`, `analyzer`, `transcoder`, `packager`, `kafka`, `katalog-ingest`, `sample-addon` | ADR-0027 is accepted, and nothing serves import-people-and-history, which it governs | — |
 | decided, not built | `katalog-manager`, `katalog-api`, `analyzer`, `transcoder`, `packager`, `chino-stream`, `live-worker`, `zaentrum-operator`, `sample-addon`, `media` | ADR-0032 is accepted, and nothing serves mount-storage-anywhere, which it governs | — |
-| decided, not built | `chino-api`, `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen` | ADR-0033 is accepted, and nothing serves move-between-devices and leave-device-out, which it governs | — |
+| decided, not built | `chino-api`, `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen` | ADR-0033 is accepted, and nothing serves move-between-devices, which it governs | — |
 <!-- end: findings -->
 
 ## What the architecture cannot do yet

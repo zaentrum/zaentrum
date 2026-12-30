@@ -881,10 +881,12 @@ and closes the session when it leaves.
 ### A person's own devices
 
 Changes 14.C11 and 14.C12 of [chapter 14](../chino/casting.md) are built in
-chino-api, in no release yet, and no app uses them. 14.C13, moving a stream,
-is not built. Section 14.7 says what the apps do with it. chino-api tells each
-device of a person what plays on the others, and carries what one asks of
-another
+chino-api, and in the apps 14.C14 and 14.C16 (the web and Android TV report and
+obey) and 14.C18 and 14.C19 (the web and the phone app show what plays
+elsewhere and pause it), all in no release yet. 14.C13, moving a stream, is not
+built, and neither are the apps' other parts. Section 14.7 says what the apps
+do with it. chino-api tells each device of a person what plays on the others,
+and carries what one asks of another
 ([ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md)).
 
 | Route of chino-api | What it does |
@@ -954,17 +956,33 @@ data: {…what GET /api/v1/events sends…}
   tracks and the part are null with it, and `state`, `rate`, `volume` and
   `muted` stay. The device is told again once the catalog has answered.
 - **Kept open.** The server sends a comment every 20 seconds; an app that hears
-  nothing for 45 seconds connects again, after 1, 2, 4 and then every 8
-  seconds. A proxy in front that ends long requests costs a new connection and
-  nothing else: `hello` brings the whole list, and nothing of the old one is
-  kept. The connection ends with the sign-in it was opened with; the app opens
-  the next one with its new sign-in before that, and the server takes the later
-  one as the device's. The one before ends with the comment `: replaced`; after
-  it the app does not connect again, as another window of the installation has
-  the place. Deleting an account ends its connections at once; those of a
-  disabled account end with their bearer. It is read as a stream by fetch, which the browser of the oldest TV the Samsung app
-  supports, of 2018, is expected to do; that is tried on such a TV before
-  14.C17 is built.
+  nothing for 45 seconds connects again. A proxy in front that ends long
+  requests costs a new connection and nothing else: `hello` brings the whole
+  list, and nothing of the old one is kept. The connection ends with the sign-in
+  it was opened with; the app opens the next one with its new sign-in before
+  that, and the server takes the later one as the device's. Deleting an account
+  ends its connections at once; those of a disabled account end with their
+  bearer. It is read as a stream by fetch, which the browser of the oldest TV
+  the Samsung app supports, of 2018, is expected to do; that is tried on such a
+  TV before 14.C17 is built.
+- **Cut, or refused.** After a connection that was cut or got no answer, the app
+  connects again after 1, 2, 4 and then every 8 seconds; the pauses begin at
+  1 second again only after a connection that stood for a minute. Any answer
+  that isn't the stream is a refusal, a gateway's 502 while the server starts
+  anew among them: the app then waits as long as `Retry-After` says, at most
+  5 minutes, and a minute where it says nothing, says 0 or can't be read. A 401
+  gets a new bearer and one more try at once, then the minute.
+- **Replaced.** A connection that another one of the installation takes the
+  place of ends with the comment `: replaced`; after it the app does not connect
+  again by itself. It does once it was put away and comes to the front anew, in
+  a browser once a page is looked at or loaded anew: two connections opened one
+  right after the other can reach the server in the wrong order, and the one
+  told `: replaced` is then the one that lives.
+- **Several tabs of one browser** are one device, and one tab holds the
+  connection for all. An ask goes to the tab whose player opened the browser's
+  play session last, while it has a title: the server keeps one session a device
+  ([A play session](#a-play-session), one a device), so that title is the one
+  the others see. Without such a tab it goes to one that plays.
 - **Not there, not known.** A device leaves when its connection has been closed
   for 10 seconds; until then it stays `connected`, and an ask to it is
   `device_gone`. One that plays stays, with `connected` false, until its
@@ -1053,6 +1071,21 @@ far the server's clock is ahead of its own, too much by the time the request was
 on its way, so an ask counts as older than it is and never as younger, however
 late the app reads it. An ask past its `until` is neither carried out nor
 answered. Where the app's clock was set meanwhile, it connects anew.
+
+What a player answers, and shows:
+
+- **A track.** An ask for a track before the player knows its tracks is
+  `not_now`; afterwards, one it doesn't have is `cannot_play`.
+- **A title that has ended** is `paused`, and `play` there is `not_now`.
+- **After an ask that leaves the player** (next, previous, stop) it answers
+  `not_now` until the next one is there.
+- **from …** The name in the line is held with the id of the episode that was
+  asked for and the account, for 20 seconds at most. A key of the TV's own
+  remote, a tap or a click in the player takes the line away; the controls
+  stay. Without a name it reads “from another device”.
+
+A press asks only what its button said as the press began, of the device it
+said it of.
 
 Asks sent at the same moment have no order: an app sends the next one when it
 has the answer to the one before. A device does only what is on the list, with

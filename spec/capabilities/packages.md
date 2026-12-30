@@ -255,7 +255,7 @@ flowchart LR
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 17 | 2 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 13 | 6 | 0 |
 | 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -266,7 +266,7 @@ flowchart LR
 | 43 | [Storages in the console](#storages-in-the-console) | New titles on another storage, The catalog console | 1 | 0 | 0 | 1 | 0 |
 | 44 | [Storages looked after](#storages-looked-after) | Storages in the console | 4 | 4 | 0 | 0 | 0 |
 | 45 | [Titles moved between storages](#titles-moved-between-storages) | Files named by storage and path | 3 | 0 | 0 | 3 | 0 |
-| 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 1 | 0 | 0 |
+| 46 | [Moves between storages in the console](#moves-between-storages-in-the-console) | Titles moved between storages, Storages in the console | 1 | 0 | 0 | 1 | 0 |
 | 47 | [The titles' files checked again](#the-titles-files-checked-again) | Moves between storages in the console | 1 | 0 | 1 | 0 | 0 |
 | 48 | [Titles found by storage, age and size](#titles-found-by-storage-age-and-size) | Titles moved between storages | 1 | 1 | 0 | 0 | 0 |
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
@@ -1016,19 +1016,19 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 
 ## A person's own devices
 
-What plays on one of a person's devices shows on all of them, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. The server's 14.C11 and 14.C12 come first and are built, in no release yet. After: [People and what they may do](#people-and-what-they-may-do).
+What plays on one of a person's devices shows on all, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. Built, in no release yet: the server's 14.C11 and C12, the apps' 14.C14, C16, C18 and C19. After: [People and what they may do](#people-and-what-they-may-do).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [14.C11](../chino/casting.md#148-changes) | A person's devices, and what each plays | Server | built |
 | [14.C12](../chino/casting.md#148-changes) | Asking another device | Server | built |
 | [14.C13](../chino/casting.md#148-changes) | Moving a stream | Server | approved |
-| [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | approved |
+| [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | built |
 | [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | approved |
-| [14.C16](../chino/casting.md#148-changes) | Android TV's player reports and obeys | Android TV | approved |
+| [14.C16](../chino/casting.md#148-changes) | Android TV's player reports and obeys | Android TV | built |
 | [14.C17](../chino/casting.md#148-changes) | The Samsung TV's player reports and obeys | Samsung TV | approved |
-| [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | approved |
-| [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | approved |
+| [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | built |
+| [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | built |
 | [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | approved |
 | [14.C21](../chino/casting.md#148-changes) | The full controls on a phone | Phone app (Android and iOS) | approved |
 | [14.C22](../chino/casting.md#148-changes) | Android TV as the remote | Android TV | approved |
@@ -1143,11 +1143,11 @@ An admin moves a title while it may be playing, finished titles move to the stor
 
 ## Moves between storages in the console
 
-Approved: where finished titles go, the moves and the button on a title, in the view storages (ADR-0029). After: [Titles moved between storages](#titles-moved-between-storages), [Storages in the console](#storages-in-the-console).
+Where finished titles go, the moves and the button on a title, in the view storages (ADR-0029). Built, in no release yet. After: [Titles moved between storages](#titles-moved-between-storages), [Storages in the console](#storages-in-the-console).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [K.C38](../catalog/console.md#changes) | Moves between storages | Catalog console | approved |
+| [K.C38](../catalog/console.md#changes) | Moves between storages | Catalog console | built |
 
 ## The titles' files checked again
 

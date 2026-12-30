@@ -541,10 +541,10 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | Say when the TV can't play a title, after one more try where that can help | system | — | partial | — | — | [14.5](../chino/casting.md#145-when-the-tv-cant-play-a-title) |
 | Stop casting when the account signs out or changes, keeping its place | system | — | partial | — | — | [14.4.5](../chino/casting.md#1445-changing-accounts) |
 | Start chino on a TV on the same network from a phone, playing as the person who sent it | person | no | no | no | no | [14.6](../chino/casting.md#146-starting-chino-on-a-tv), [14.6.1](../chino/casting.md#1461-the-request), [14.6.2](../chino/casting.md#1462-which-server-the-tv-asks), [14.6.3](../chino/casting.md#1463-where-the-receiver-page-is-served) |
-| See on each of one's devices what plays on the others | person | no | no | no | no | [14.7.1](../chino/casting.md#1471-which-devices), [14.7.2](../chino/casting.md#1472-the-bar), [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.8](../chino/casting.md#1478-when-nothing-plays), [portal people](../portal/people.md) |
-| Control what plays on another of one's devices | person | no | no | no | no | [14.7.4](../chino/casting.md#1474-the-full-controls), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.6](../chino/casting.md#1476-a-tv-that-is-controlled), [14.7.10](../chino/casting.md#14710-outside-the-app), [14.7.11](../chino/casting.md#14711-when-a-device-or-the-server-doesnt-answer), [portal people](../portal/people.md) |
+| See on each of one's devices what plays on the others | person | built | built | no | no | [14.7.1](../chino/casting.md#1471-which-devices), [14.7.2](../chino/casting.md#1472-the-bar), [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.8](../chino/casting.md#1478-when-nothing-plays), [portal people](../portal/people.md) |
+| Control what plays on another of one's devices | person | partial | partial | no | no | [14.7.4](../chino/casting.md#1474-the-full-controls), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.6](../chino/casting.md#1476-a-tv-that-is-controlled), [14.7.10](../chino/casting.md#14710-outside-the-app), [14.7.11](../chino/casting.md#14711-when-a-device-or-the-server-doesnt-answer), [portal people](../portal/people.md) |
 | Move what plays to another of one's devices, or start a title there | person | no | no | no | no | [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.7](../chino/casting.md#1477-moving-a-title), [portal people](../portal/people.md) |
-| Leave a device out of what one's other devices show | person | no | no | no | no | [14.7.1](../chino/casting.md#1471-which-devices), [16.3](../chino/settings.md#163-settings) |
+| Leave a device out of what one's other devices show | person | built | built | built | no | [14.7.1](../chino/casting.md#1471-which-devices), [16.3](../chino/settings.md#163-settings) |
 
 - Cast a title to a TV on the network, going on where the phone was: the Android app with Google Cast, not yet tried on a real Cast device; iOS sends to a screen with AirPlay from the player
 - Control the TV from the phone while casting, also from the lock screen: the Android app only: the bar, the full controls, the notification; the TV's audio tracks by the stream's names
@@ -552,10 +552,10 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 - Say when the TV can't play a title, after one more try where that can help: the Android app only; a warning in the bar's place, with details; casting stops, the title stays paused on the phone
 - Stop casting when the account signs out or changes, keeping its place: the Android app only; the questions before signing out say casting stops; a switch says so after, in a toast
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
-- See on each of one's devices what plays on the others: built on the server (14.C11), in no release yet; no app shows it
-- Control what plays on another of one's devices: the server carries an ask (14.C12), in no release yet; no app sends one; a cast is controlled from the phone that sent it
+- See on each of one's devices what plays on the others: web and phone: the bar and the list (14.C18, C19), in no release yet; the TVs show nothing yet (14.C22, C23)
+- Control what plays on another of one's devices: in no release: web and phone only play and pause (14.C18, C19); the web and Android TV do what is asked (14.C14, C16)
 - Move what plays to another of one's devices, or start a title there: approved, not built; both devices have chino open
-- Leave a device out of what one's other devices show: approved, not built; a switch in the device's settings
+- Leave a device out of what one's other devices show: a switch in the device's settings, in no release yet; not on the Samsung TV (14.C17)
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
@@ -568,7 +568,7 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | `see-playing-devices` | 14.C11, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C22, 14.C23, 14.C28 | build | `chino-api POST /api/v1/me/devices/connect` | `devices-listen-database` |
 | `control-own-devices` | 14.C12, 14.C14, 14.C15, 14.C16, 14.C17, 14.C18, 14.C19, 14.C20, 14.C21, 14.C22, 14.C23, 14.C29 | build | `chino-api POST /api/v1/me/devices/{ref}/ask`, `chino-api POST /api/v1/me/devices/asks/{askId}` | — |
 | `move-between-devices` | 14.C13, 14.C24, 14.C25, 14.C26, 14.C27 | build | — | — |
-| `leave-device-out` | 14.C14, 14.C15, 14.C16, 14.C17 | build | — | — |
+| `leave-device-out` | 14.C14, 14.C15, 14.C16, 14.C17, 14.C19 | build | — | — |
 
 ## Notifications
 
