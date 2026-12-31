@@ -53,8 +53,8 @@ has chino's own full controls, which work this phone's cast in place of Google's
 on every server (14.C21); and on a server that tells a person's devices of each
 other, the phone app has chino's own bar and list, which show this phone's cast
 in place of Google's bar (14.C19), the web has a bar and a list too (14.C18),
-the web, the phone app and Android TV do what another device of the person's
-asks (14.C14 to 14.C16), the phone app also for what it casts, the web, the
+the web, the phone app and both TV apps do what another device of the person's
+asks (14.C14 to 14.C17), the phone app also for what it casts, the web, the
 phone app and Android TV have the full controls of another device (14.C20 to
 14.C22), and the web and the phone app move a title between devices and start
 one elsewhere (14.C24, 14.C25). Section 14.7 describes them.
@@ -508,9 +508,9 @@ its subtitles as section 14.2 describes.
 
 ## 14.7 The person's own devices
 
-The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
-14.C18 to 14.C22, 14.C24 and 14.C25, all in no release yet; 14.C17, 14.C23 and
-14.C26 to 14.C29 are approved, not built. What plays on one of a person's devices
+The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C22,
+14.C24 and 14.C25, all in no release yet; 14.C23 and 14.C26 to 14.C29 are
+approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
 with the next episode, or takes it along. It works with every device on which
@@ -892,6 +892,14 @@ and the remote says “Firefox on Linux needs a click first.”
   moved to the phone has a session for as long as its player is open and the
   server can be reached, and obeys.
 
+The Samsung TV differs from the other apps (not yet tried on a TV):
+
+- **No `previous`**: its player has no way to the episode before.
+- **No `volume`**, as on Android TV: that is its own remote's.
+- **No `start` and no `handover`** yet (14.C27).
+- **A TV without `AbortController`** can't end a connect request that has no
+  answer yet, and sends no further one until that one ends or answers.
+
 ### 14.7.7 Moving a title
 
 1. The remote asks the new device for the title, from the old device's session
@@ -1075,7 +1083,7 @@ chapter 11 as well.
 | 14.C14 | The web's player reports and obeys | Web | with change P.C9 the player opens a session and sends a beat every 30 seconds | it holds the connection, sends a beat at every change, does what it is asked and answers, shows its controls with “from Alex's phone” (section 14.7.6); the switch Show on my other devices. The connection carries the catalog's events too and takes the place of the one the web has for them | built |
 | 14.C15 | The phone's player reports and obeys | Phone app (Android and iOS) | as 14.C14 | as 14.C14, on both systems; a cast's session reports and passes on what is asked (section 14.7.9) | built |
 | 14.C16 | Android TV's player reports and obeys | Android TV | as 14.C14 | as 14.C14 (figure 14.20) | built |
-| 14.C17 | The Samsung TV's player reports and obeys | Samsung TV | as 14.C14 | as 14.C14 (figure 14.20), on the oldest TV the app supports as well | approved |
+| 14.C17 | The Samsung TV's player reports and obeys | Samsung TV | as 14.C14 | as 14.C14 (figure 14.20), on the oldest TV the app supports as well | built |
 | 14.C18 | The bar and the list on the web | Web | nothing shows what plays elsewhere | figures 14.11 and 14.14, sections 14.7.2 and 14.7.3: the bar with play and pause; the list, where a row that plays turns the bar to it | built |
 | 14.C19 | The bar and the list on a phone | Phone app (Android and iOS) | Google's bar while this phone casts; nothing else | figures 14.9, 14.10, 14.12 and 14.13, the same parts; for this phone's cast too, in place of Google's bar | built |
 | 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | built |

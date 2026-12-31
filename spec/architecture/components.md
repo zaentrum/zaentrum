@@ -30,8 +30,8 @@ columns is on the [front page](./README.md#how-to-read-it).
 
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| `zaentrum-portal` | the portal: its launchpad, its settings and the consoles of addons | web | runs | [zaentrum-portal](https://github.com/zaentrum/zaentrum-portal) | `zaentrum-portal` | 61 | 11 | ADR-0001, ADR-0010, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0031 |
-| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 75 | 55 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026, ADR-0027, ADR-0031 |
+| `zaentrum-portal` | the portal: its launchpad, its settings and the consoles of addons | web | runs | [zaentrum-portal](https://github.com/zaentrum/zaentrum-portal) | `zaentrum-portal` | 62 | 11 | ADR-0001, ADR-0010, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0031 |
+| `portal-api` | the portal's API: the registry, people, addons, running the platform | service | runs | [zaentrum-portal/server/](https://github.com/zaentrum/zaentrum-portal/tree/main/server) | `portal-api` | 76 | 55 | ADR-0001, ADR-0009, ADR-0010, ADR-0011, ADR-0023, ADR-0016, ADR-0017, ADR-0018, ADR-0019, ADR-0020, ADR-0025, ADR-0026, ADR-0027, ADR-0031 |
 | `katalog-manager-ui` | the catalog console | web | runs | [katalog-manager-ui](https://github.com/zaentrum/katalog-manager-ui) | `katalog-manager-ui`, `katalog-manage-ui` | 26 | 4 | ADR-0023, ADR-0016, ADR-0021, ADR-0028, ADR-0029 |
 
 - `portal-api`: Built from the portal's repository, its server/, as an image of its own

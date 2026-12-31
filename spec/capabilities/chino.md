@@ -555,10 +555,10 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 - Say when the TV can't play a title, after one more try where that can help: the Android app only; a warning in the bar's place, with details; casting stops, the title stays paused on the phone
 - Stop casting when the account signs out or changes, keeping its place: the Android app only; the questions before signing out say casting stops; a switch says so after, in a toast
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
-- See on each of one's devices what plays on the others: web, phone, Android TV: 14.C18, C19, C22, in no release yet; the Samsung TV shows nothing yet (14.C23)
-- Control what plays on another of one's devices: in no release yet: full controls on web, phone, Android TV (14.C20-C22), all obey; no lock screen for another device (14.C29)
+- See on each of one's devices what plays on the others: web, phone, Android TV: 14.C18, C19, C22, in no release yet; the Samsung TV reports and obeys, shows nothing yet (14.C23)
+- Control what plays on another of one's devices: in no release yet: full controls on web, phone, Android TV (14.C20-C22), all four apps obey; no lock screen for another device (14.C29)
 - Move what plays to another of one's devices, or start a title there: in no release yet: web and phone move and start (14.C13, C24, C25); the TVs don't; both devices have chino open
-- Leave a device out of what one's other devices show: a switch in the device's settings, in no release yet; not on the Samsung TV (14.C17)
+- Leave a device out of what one's other devices show: a switch in the device's settings, in all four apps, in no release yet
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|

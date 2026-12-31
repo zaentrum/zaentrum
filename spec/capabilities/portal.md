@@ -277,18 +277,21 @@ What happens between the platform's steps, where an admin can change it: drawing
 |---|---|---|---|---|
 | Keep automations, each with a draft and numbered versions | admin | built | no | [What an automation is](../portal/operations.md#what-an-automation-is), [The automations' interface](../portal/operations.md#the-automations-interface), [The editor](../portal/operations.md#the-editor), [Versions and comparing](../portal/operations.md#versions-and-comparing) |
 | Approve what an automation may do, withdraw it, pause it and resume it | admin | built | no | [Approving one](../portal/operations.md#approving-one) |
-| Run an approved automation by hand, on a schedule or by a fact; read runs and answer asks | admin | built | no | [The runner](../portal/operations.md#the-runner), [A script step](../portal/operations.md#a-script-step), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
+| Run a failed run again from the step that failed, or one before it | admin | built | no | [Running it again from a step](../portal/operations.md#running-it-again-from-a-step), [A run's page](../portal/operations.md#a-runs-page) |
+| Run automations by hand, schedule, fact, another or a failure; read runs, answer asks | admin | built | no | [The runner](../portal/operations.md#the-runner), [A script step](../portal/operations.md#a-script-step), [An automation inside another](../portal/operations.md#an-automation-inside-another), [A start by a failure](../portal/operations.md#a-start-by-a-failure), [A run's page](../portal/operations.md#a-runs-page), [The switch, in the resource](../portal/operations.md#the-switch-in-the-resource) |
 | Read what an automation told the admins | admin | built | no | [The runner](../portal/operations.md#the-runner), [In the bell and on the alerts page](../portal/operations.md#in-the-bell-and-on-the-alerts-page), [Automations from a terminal](../portal/operations.md#automations-from-a-terminal) |
 
 - Keep automations, each with a draft and numbered versions: the pages list, draft, compare, publish, export, import, copy and remove them; the editor doesn't open on a phone
 - Approve what an automation may do, withdraw it, pause it and resume it: the pages publish, approve, withdraw and pause, and resume, the backups page after a restore
-- Run an approved automation by hand, on a schedule or by a fact; read runs and answer asks: the pages set the switch, start, list, show and stop runs, try a script, answer a question and draw the flow, not on a phone
+- Run a failed run again from the step that failed, or one before it: for 7 days after it ended, in no release yet; zae has no command for it yet (R.C40)
+- Run automations by hand, schedule, fact, another or a failure; read runs, answer asks: the pages set the switch, start, list, show and stop runs, try a script, answer a question and draw the flow, not on a phone
 - Read what an automation told the admins: for 90 days, in the portal's bell under notices
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `keep-automations` | R.C30, R.C38, R.C40, R.C45, R.C46, R.C53 | build | `zaentrum-portal GET /automation-steps`, `zaentrum-portal GET /automations`, `zaentrum-portal POST /automations` and 10 more | — |
 | `approve-automation` | R.C32, R.C38, R.C39, R.C40 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/publish`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/approve`, `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/withdraw` and 3 more | — |
-| `run-automation` | R.C33, R.C35, R.C38, R.C40, R.C41, R.C49, R.C52 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs`, `zaentrum-portal GET /automation-runs/{id:[a-z0-9-]+}` and 4 more | — |
+| `run-failed-again` | R.C40, R.C50 | build | `zaentrum-portal GET /automation-runs/{id:[a-z0-9-]+}/again`, `zaentrum-portal POST /automation-runs/{id:[a-z0-9-]+}/again` | — |
+| `run-automation` | R.C33, R.C35, R.C38, R.C40, R.C41, R.C48, R.C49, R.C50, R.C52 | build | `zaentrum-portal POST /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/start`, `zaentrum-portal GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs`, `zaentrum-portal GET /automation-runs/{id:[a-z0-9-]+}` and 4 more | — |
 | `read-automation-notices` | R.C33, R.C38, R.C40 | build | `zaentrum-portal GET /automation-notices`, `zaentrum-portal POST /automation-notices/read-all`, `zaentrum-portal POST /automation-notices/{id}/read` | — |
 <!-- end: areas -->

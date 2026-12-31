@@ -386,7 +386,7 @@ these names:
 | watchlist | Separate movies and shows | every app (section 16.4.7) |
 | home rows | continue watching · next up · recently added movies · recently added shows · top rated | every app (section 16.4.8) |
 | downloads | Download quality · Download over Wi-Fi only | the phone app (section 16.4.3) |
-| devices | Show on my other devices | every app, where the server tells devices of each other; built on the web, the phone and Android TV (changes 14.C14, 14.C19 and 14.C16 of [chapter 14](./casting.md), section 14.7.1), in no release yet; not yet on the Samsung TV (14.C17) |
+| devices | Show on my other devices | every app, where the server tells devices of each other; built in all four apps (changes 14.C14, 14.C19, 14.C16 and 14.C17 of [chapter 14](./casting.md), section 14.7.1), in no release yet |
 | server | Connected to · change server | the phone and TV apps |
 | feedback | report a bug | every app, where the server takes reports |
 | addons | each addon and what it adds | every app, where an addon adds something ([chapter 19](./addons.md), section 19.10) |

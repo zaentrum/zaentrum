@@ -259,7 +259,7 @@ flowchart LR
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 6 | 13 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 5 | 14 | 0 |
 | 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -285,7 +285,7 @@ flowchart LR
 | 58 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 | 59 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
 | 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 0 | 5 | 0 |
-| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 4 | 2 | 0 |
+| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 2 | 4 | 0 |
 | 62 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 63 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
 | 64 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
@@ -1031,7 +1031,7 @@ What plays on one of a person's devices shows on all, and is controlled and move
 | [14.C14](../chino/casting.md#148-changes) | The web's player reports and obeys | Web | built |
 | [14.C15](../chino/casting.md#148-changes) | The phone's player reports and obeys | Phone app (Android and iOS) | built |
 | [14.C16](../chino/casting.md#148-changes) | Android TV's player reports and obeys | Android TV | built |
-| [14.C17](../chino/casting.md#148-changes) | The Samsung TV's player reports and obeys | Samsung TV | approved |
+| [14.C17](../chino/casting.md#148-changes) | The Samsung TV's player reports and obeys | Samsung TV | built |
 | [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | built |
 | [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | built |
 | [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | built |
@@ -1335,9 +1335,9 @@ Loops over a list, paths side by side, an automation inside another, facts, a pe
 |---|---|---|---|
 | [R.C35](../portal/operations.md#changes) | Script steps | Server | built |
 | [R.C43](../portal/operations.md#changes) | The documentation of automations | Docs | approved |
-| [R.C48](../portal/operations.md#changes) | Frames and flows in flows | Server, Portal | approved |
+| [R.C48](../portal/operations.md#changes) | Frames and flows in flows | Server, Portal | built |
 | [R.C49](../portal/operations.md#changes) | Facts and people's answers in a flow | Server, Portal | built |
-| [R.C50](../portal/operations.md#changes) | A run that failed | Server, Portal | approved |
+| [R.C50](../portal/operations.md#changes) | A run that failed | Server, Portal | built |
 | [R.C51](../portal/operations.md#changes) | A flow is tested without changing anything | Server, Portal | approved |
 
 ## Decisions handed to an automation

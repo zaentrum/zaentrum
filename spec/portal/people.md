@@ -904,8 +904,8 @@ and closes the session when it leaves.
 ### A person's own devices
 
 Changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md) are built in
-chino-api, and in the apps 14.C14 to 14.C16 (the web, the phone app and Android
-TV report and obey) and 14.C18 and 14.C19 (the web and the phone app show what
+chino-api, and in the apps 14.C14 to 14.C17 (the web, the phone app and both TV
+apps report and obey) and 14.C18 and 14.C19 (the web and the phone app show what
 plays elsewhere and pause it), 14.C20 and 14.C21 (the full controls of the web
 and the phone app), 14.C22 (Android TV as the remote) and 14.C24 and 14.C25
 (the web and the phone app move a stream, 14.C13, and start a title elsewhere),
@@ -988,8 +988,8 @@ data: {…what GET /api/v1/events sends…}
   that, and the server takes the later one as the device's. Deleting an account
   ends its connections at once; those of a disabled account end with their
   bearer. It is read as a stream by fetch, which the browser of the oldest TV
-  the Samsung app supports, of 2018, is expected to do; that is tried on such a
-  TV before 14.C17 is built.
+  the Samsung app supports, of 2018, is expected to do; it is not yet tried on
+  such a TV.
 - **Cut, or refused.** After a connection that was cut or got no answer, the app
   connects again after 1, 2, 4 and then every 8 seconds; the pauses begin at
   1 second again only after a connection that stood for a minute. Any answer

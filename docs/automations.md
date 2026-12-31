@@ -207,6 +207,51 @@ ended or that a title was matched. In the editor each declared fact is a
   The first admin's answer counts, and no automation answers one.
 - A fact whose topic isn't there is said as **away**.
 
+## One automation inside another
+
+A step can run another automation and wait for its end. Under **automations** on
+the left are those you can run: each approved one with a start **an
+automation**, but not the one you edit, nor one that leads back to it.
+
+- The step's form has a field for each input the other one takes.
+- The inner run is a run of its own, with its own page. The step shows **run**,
+  which leads there, and how it stands.
+- It needs its own approval. Where it isn't approved, the step fails.
+- Stopping the outer run stops every run inside it.
+- Five at most stand inside each other, and none in a circle. **publish** stays
+  off for both.
+
+## Start by a failure
+
+The start **a failed run** begins a run when another automation's run failed.
+Choose them under **automations**, or none for any. Later steps can read the
+failed run's id, automation, reason, step and end.
+
+- One failed run starts one run. A run that a failure started starts none when it
+  fails itself.
+- At most 100 in 24 hours.
+- A failure from a time the automation was paused, or from before its approval,
+  starts nothing.
+
+## Run a failed run again
+
+On the page of a failed run press **run again**, within 7 days of its end. It is
+a new run that keeps the answers of the steps before and does the rest anew.
+
+| You choose | It means |
+|---|---|
+| **step** | where it goes on: the step that failed, or one before it |
+| **version** | the old run's version, or the current one |
+
+- Read the list before you press. It shows each call that is made again, with
+  **done** or **unknown**, and the values that are missing.
+- Where a result is **unknown**, look whether it was done, then tick **call
+  again**. A call without an answer is sent with the same key for 6 days, so that
+  a service does it once. After that it is a new call.
+- Of **for each** and **side by side**, only the items and branches that didn't end
+  well are done again.
+- Where **run again** is off, the reason stands under it.
+
 ## Every day after
 
 **…** is the menu beside the buttons on the automation's page.
@@ -270,6 +315,4 @@ While the server or its database is down, nothing runs and no alert is raised.
 - A page here on writing a script step. The step itself runs:
   [the specification](../spec/portal/operations.md#a-script-step).
 - Asking a model.
-- One automation running another.
 - Trying a flow without changing anything.
-- Running a failed run again from the step that failed.

@@ -99,7 +99,7 @@ flowchart TD
 | [Keep the library](#keep-the-library) | what that takes | [Run it oneself](#run-it-oneself) | 12: 1 there, 9 partly, 1 not there, 1 decided otherwise | 62 in 3 areas, 9 served by nothing | 5, 5 with a target, 4 approved |
 | [Share it with a household](#share-it-with-a-household) | what that takes | [Run it oneself](#run-it-oneself) | 11: 2 there, 7 partly, 2 not there | 17 in 1 area, 2 served by nothing | 2, 2 with a target, 2 approved |
 | [Run it oneself](#run-it-oneself) | what that takes | [Trust it](#trust-it) | 12: 2 there, 7 partly, 3 not there | 67 in 5 areas, 13 served by nothing | 8, 8 with a target, 6 approved |
-| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 2 partly, 2 not there | 30 in 3 areas, 7 served by nothing | 2, 2 with a target, 1 approved |
+| [Make it one's own](#make-it-ones-own) | what being open adds | [Run it oneself](#run-it-oneself) | 6: 2 there, 2 partly, 2 not there | 31 in 3 areas, 7 served by nothing | 2, 2 with a target, 1 approved |
 | [Trust it](#trust-it) | what being open adds | — | 4: 4 there | 5 in 1 area | 4, 4 with a target, 4 approved |
 <!-- end: goals -->
 
@@ -194,7 +194,7 @@ Somebody runs it: installs it, moves in with the library they have, makes it rea
 The platform leaves things out on purpose; anyone adds them as an addon, and changes how it acts between its steps with an automation on the installation, without changing the platform. It needs: [Run it oneself](#run-it-oneself).
 
 - **Expected of it:** [6 expectations](../capabilities/expectations.md#make-it-ones-own): 2 there, 2 partly, 2 not there.
-- **Capabilities:** [Addons in the apps](../capabilities/chino.md#addons-in-the-apps) (8), [Addons](../capabilities/portal.md#addons) (18), [Automations](../capabilities/portal.md#automations) (4).
+- **Capabilities:** [Addons in the apps](../capabilities/chino.md#addons-in-the-apps) (8), [Addons](../capabilities/portal.md#addons) (18), [Automations](../capabilities/portal.md#automations) (5).
 - **Served by:** `chino-web`, `chino-mobile`, `chino-androidtv`, `chino-tizen`, `zaentrum-portal`, `portal-api`, `chino-api`, `zaentrum-operator`, `zae`.
 
 | It has to | Quality | Measured by | Today | Target | Says so |
