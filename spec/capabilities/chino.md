@@ -445,7 +445,7 @@ Playing a title: resume, quality, audio, skipping, the next episode, the picture
 |---|---|---|---|---|
 | `play-title` | 11.C1, 11.C7, 11.C8, 11.C9, 11.C11, 11.C14, 11.C42, 11.C43 | — | `chino-api POST /api/v1/me/stream-token`, `chino-api GET /api/v1/items/{id}`, `chino-api GET /api/v1/items/{id}/play/info` and 15 more | `stream-token-lifetime`, `controls-hide` |
 | `open-player-sideways` | 11.C53 | build | — | — |
-| `resume-title` | 11.C39, 11.C40 | build | `chino-api GET /api/v1/items/{id}/progress`, `chino-api POST /api/v1/items/{id}/progress` | `progress-save-interval`, `restart-near-end`, `resume-floor`, `watched-rule` |
+| `resume-title` | 11.C39, 11.C40, 11.C56 | build | `chino-api GET /api/v1/items/{id}/progress`, `chino-api POST /api/v1/items/{id}/progress` | `progress-save-interval`, `restart-near-end`, `resume-floor`, `watched-rule` |
 | `seek-title` | 11.C15, 11.C16, 11.C17, 11.C18 | build | `chino-api GET /api/v1/items/{id}/play/trickplay/*`, `chino-stream GET /trickplay/*`, `chino-api GET /api/v1/items/{id}/segments` and 1 more | `seek-step` |
 | `skip-by-double-tap` | 11.C54 | build | — | `seek-step` |
 | `skip-intro` | 11.C19 | — | `chino-api GET /api/v1/items/{id}/segments`, `katalog-api GET /items/{id}/segments` | — |
