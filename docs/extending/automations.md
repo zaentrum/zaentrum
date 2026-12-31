@@ -15,7 +15,7 @@ one request. What an admin does with automations is in
 
 ## What your descriptor says
 
-Five fields of a command, all of them additions to version 2. A `zae` or a
+Six fields of a command, all of them additions to version 2. A `zae` or a
 platform that doesn't know them takes no notice.
 
 | Field | Says |
@@ -25,6 +25,18 @@ platform that doesn't know them takes no notice.
 | `commands[].letsGo` | `true`: the command lets something go for good, or takes away what keeps it: retiring, removing, lifting a hold |
 | `commands[].data` | The kinds of data its answer and its plan hold, a list of `title`, `file`, `log` and `person`; `[]` where they hold none |
 | `commands[].secrets` | The paths of its answer that are secret, such as `"token"` or `"items.key"`. They are never written down and never a value of a flow, and a refusal of such a command is kept by its code alone |
+| `commands[].test` | `true`: your service refuses a pass that says `test` for whatever changes something, so a [test of a flow](../automations.md#test-it-without-changing-anything) may ask the command's plan, or call it where it reads |
+
+Say `test` `true` only where your service does that refusing by its own
+judgement of the call it got, not by what the pass or the descriptor says of it:
+
+```json
+{ "name": "things list", "summary": "lists the things",
+  "method": "GET", "path": "/api/things", "role": "admin",
+  "automation": true, "data": ["title"], "test": true }
+```
+
+Without it a test asks nothing of the command, neither its plan nor a read.
 
 ```json
 { "name": "things sweep", "summary": "sweeps the things that are done",
@@ -45,7 +57,8 @@ A command says `automation` and stays closed all the same where:
 - an input of it is of type `file`, or is `secret`;
 - its call sends back a value of its plan's answer that `secrets` names, or its
   `confirm.done` reads one;
-- one of the five fields is not what the table says.
+- one of `automation`, `key`, `letsGo`, `data` and `secrets` is not what the
+  table says.
 
 Such a command is not on the editor's palette; a step that names it has the
 problem `automations: not open`, or `not a read`.

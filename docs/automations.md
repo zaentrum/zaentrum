@@ -163,6 +163,35 @@ A schedule starts the version from the next minute on. A time missed while the
 platform was down is not made up. While a run a schedule started goes on, the
 schedule starts no other.
 
+## Test it without changing anything
+
+**test** goes through a flow and changes nothing. It is beside **publish** in the
+editor, on a screen at least 768 pixels wide, and on an automation's page, where
+it tests the version shown. It needs no approval.
+
+| In a test | What happens |
+|---|---|
+| a command that reads | is called |
+| a command that changes something | its plan is asked, where there is one; the call is shown, not sent |
+| a command of a service that isn't known to refuse a test's pass | nothing is asked |
+| a notice, a question, another automation | nothing is told, asked or started |
+| a wait for a time | passes at once |
+
+The catalog's and the portal's commands are asked, and an addon's where its
+command says so.
+
+- **Before the press** the form asks for the **start**, where there is more than
+  one, and the **input**: **typed**, or that of a **past run**. With nothing to
+  choose or fill in, one press tests.
+- **A step that wasn't called** takes the answer you typed, else that of the past
+  run. Without either its path ends there, as **not called**.
+- **To give an answer**, open the step on the test's page, type the **answer**, or
+  choose the **exit**, and press **test** again. Answers are kept while the page
+  is open.
+- **The page of the test** is drawn as a run's, marked **test**. It is kept for a
+  day and counts as no run.
+- One test of yours goes on at a time, three in all, each 10 minutes at most.
+
 ## Run it and read the run
 
 On the automation's page press **run now**. The page of the run opens.
@@ -315,4 +344,4 @@ While the server or its database is down, nothing runs and no alert is raised.
 - A page here on writing a script step. The step itself runs:
   [the specification](../spec/portal/operations.md#a-script-step).
 - Asking a model.
-- Trying a flow without changing anything.
+- A test from a terminal.
