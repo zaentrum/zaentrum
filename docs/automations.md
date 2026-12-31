@@ -1,8 +1,9 @@
 # Automations
 
-An automation is a flow the platform runs by itself: by a schedule, or when you
-press **run now**. It looks something up, decides, calls commands and tells the
-admins. You draw it in the portal, or write it as code.
+An automation is a flow the platform runs by itself: by a schedule, when a fact
+comes, or when you press **run now**. It looks something up, decides, calls
+commands, asks the admins and tells them. You draw it in the portal, or write it
+as code.
 
 It may do only what a service has opened to automations, and only after an admin
 has approved what it does. This guide is for admins. The full rules are in
@@ -185,6 +186,27 @@ alerts page and, where [mail is set up](./mail-and-alerts.md), by mail.
 
 Runs are kept for 90 days, or `spec.automations.runsKeptDays` (7 to 365).
 
+## Start by a fact, wait for one, ask
+
+A [fact](./extending/events.md#facts) says what happened, such as that a step
+ended or that a title was matched. In the editor each declared fact is a
+**start** and a **wait** in the group of its service, and **question** is under
+**flow**.
+
+- **where** holds the start or the wait to the fact's fields, a line each.
+- **One fact starts one run** at most. It starts none where it is older than the
+  approval or than 7 days, came during a pause, comes from a run of the same
+  automation, or is about a title that a run of it still goes on about.
+- **20 runs in 24 hours** about one title, 100 about facts that name none. The
+  next is one failed run, **over its limit**.
+- **A wait** takes a fact that happened since the action before it, so one that
+  came while that action ran counts too. After its **limit**, else 30 days, it
+  is late.
+- **A question** shows names and values, as a notice does, with **no** and
+  **yes** on the run's page. It stands first in the bell until it is answered.
+  The first admin's answer counts, and no automation answers one.
+- A fact whose topic isn't there is said as **away**.
+
 ## Every day after
 
 **…** is the menu beside the buttons on the automation's page.
@@ -245,9 +267,7 @@ While the server or its database is down, nothing runs and no alert is raised.
 
 ## Not there yet
 
-- Starts by an event, such as a new title.
 - Scripts.
-- Asking a person, and waiting for the answer.
 - Asking a model.
 - One automation running another.
 - Trying a flow without changing anything.
