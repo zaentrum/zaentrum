@@ -64,6 +64,7 @@ release yet. A fact starts nothing in the pipeline.
 | `catalog.version.verified` | the title | a full check found a version `whole` or `broken` |
 | `catalog.scan.finished` | the scan | a scan ended, `done` or `failed`, with the files `added` and `known` |
 | `catalog.item.matched` | the title | a movie or a series got its first match (`matched`) or another one (`changed`), with the reference ids it has and had, and who made it |
+| `catalog.file.wrong` | the title | an admin said that a title's file is another movie or episode (`other`) or a part of it (`part`), with the reference ids of what is missing and whether the title stays |
 
 - A fact is sent **at least once**: drop repeats by `eventId`.
 - Read a reason you don't know as `other`. An outcome you don't know is neither
@@ -72,9 +73,9 @@ release yet. A fact starts nothing in the pipeline.
   none is written.
 - A fact holds no path, no error text and no person.
 
-katalog-manager declares the five in [`facts[]`](./cli.md#what-a-command-declares)
+katalog-manager declares the six in [`facts[]`](./cli.md#what-a-command-declares)
 of its descriptor (`step ended`, `original deleted or kept`, `version checked`,
-`scan ended`, `title matched`). Each one's schema, in one piece and with examples, is at
+`scan ended`, `title matched`, `file is not its match`). Each one's schema, in one piece and with examples, is at
 `/.well-known/zaentrum-facts/<name>.json` of the service, without a sign-in.
 When each is told, and what it holds:
 [the specification](../../spec/catalog/pipeline.md#facts).
@@ -192,7 +193,7 @@ the instance's prefix, and must let the groups `<groupPrefix>transcoder-extras`,
 then extras wait, `pending`, and are sent again a backoff later; chino-api asks
 every minute whether its topic exists; the item pipeline is unaffected.
 
-Such a broker needs the five [fact topics](#facts) too, under the same prefix,
-`catalog.item.matched` among them, and must let katalog-manager write them and
+Such a broker needs the six [fact topics](#facts) too, under the same prefix,
+`catalog.item.matched` and `catalog.file.wrong` among them, and must let katalog-manager write them and
 the group `<groupPrefix>portal-automations` read them. A topic that is missing
 holds up its own facts alone.

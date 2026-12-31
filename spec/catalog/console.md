@@ -724,9 +724,9 @@ and so no choice.
   with their number alone.
 - **The dialog opened again** has the last answer chosen, with `answered 30
   Dec 2026`.
-- **Meanwhile changed.** Where somebody matched the title or answered while
-  the dialog was open, nothing is written: the banner says `match changed`,
-  with **reload**.
+- **Meanwhile changed.** Where somebody matched the title or answered, or its
+  file became another one, while the dialog was open, nothing is written: the
+  banner says `match changed`, with **reload**.
 - **A match by hand is moved by nothing but another match by hand**: no scan,
   no refresh, no enrichment, no details file, no hand-over of the same file
   and no addon.
@@ -2102,13 +2102,19 @@ As built:
   the other titles of the catalog with that id. It answers none when nothing is
   found. It refuses with `NO_KEY` when the catalog has no key for the metadata
   service, and with `ENRICHMENT_UNAVAILABLE` when the service gives no answer.
-  No answer and no refusal holds the kept name.
+  One limit of 20 seconds holds for all that is asked for one list: one search
+  without an answer refuses them all, and a length that didn't come in time is
+  null, not known. No answer and no refusal holds the kept name.
 - An item answers its **match**: `MATCHED` when it has the metadata service's
   id, `BY_HAND` when an admin described it by hand, else `NOT_MATCHED`. An
   episode's is its series'.
-- `describeByHand` takes a movie's or a series' id and on or off. While it is
-  on, enrichment's sweep and `retryNotFound` leave the item; `identify` still
-  matches it, and a match ends it.
+- `describeByHand` takes a movie's or a series' id and on or off. Turned on,
+  it removes the title's match with all the match gave; what an admin set, what
+  a file beside the title gives and what the video holds stay. While it is on,
+  only `identify` matches the item, and a match ends it: no sweep, retry,
+  hand-over or id of a details file does.
+- Built, in no release yet: the three. The console shows nothing of them yet
+  (K.C9).
 
 **What the catalog keeps of a match** (K.C48), of a movie or a series: a
 `revision`, which rises by one with each new match; who made it, `ADMIN`,
@@ -2135,7 +2141,7 @@ query {
     rows {
       item { id type title year }
       matchCheck {
-        revision by at
+        seen revision by at
         signs { kind file match }
         viewers
         fileMinutes matchMinutes searchedYear
@@ -2150,7 +2156,7 @@ query {
 { "data": { "matchChecks": { "total": 2, "nextCursor": null, "rows": [
   { "item": { "id": "3f0c…", "type": "MOVIE", "title": "Harbour Lights", "year": 2014 },
     "matchCheck": {
-      "revision": 1, "by": "ENRICHMENT", "at": "2026-12-28T19:04:11Z",
+      "seen": "9f2c…", "revision": 1, "by": "ENRICHMENT", "at": "2026-12-28T19:04:11Z",
       "signs": [
         { "kind": "LENGTH", "file": 94, "match": 141 },
         { "kind": "YEAR", "file": 1998, "match": 2014 },
@@ -2163,27 +2169,57 @@ query {
 `matchCheck` is null for a title without a match that nobody reported. It also
 answers `nameDiffers`, true exactly where `NAME` stands in `signs`; an admin's
 match isn't listed for its name alone, with `signs` empty and `nameDiffers`
-false. An automation may read both. Built, in no release yet, all but
-`viewers`, which comes with K.C52, and `answer`, with K.C50.
+false. An episode's `matchCheck` is its series' match, with the episode's own
+answer and no signs. An automation may read both. Built, in no release yet, all
+but `viewers`, which comes with K.C52.
 
-**Putting it right** (K.C49, K.C50):
+**`seen`** is one digest of all an admin decides by, which says nothing itself
+and is sent back as it is. It is another one once the match, the answer or its
+time, described by hand, an episode's numbers or the title's files (their row,
+source, size or time) are another; a file that only moved is the same. An
+episode's covers its own files and answer and its series' match. A scan that
+fills in a file's missing time or source changes it too. `revision` can still be
+read, and no operation takes it.
+
+**Putting it right** (K.C49, K.C50), built, in no release yet:
 
 | Operation | Takes | Does |
 |---|---|---|
-| `identify` | as today, and new: `revision`, the one the caller saw; `fileWrong`, off by default | matches the title as the section A match put right says. With `fileWrong` the movie matched before is missing |
-| `answerMatch` | `id`, `revision`, `answer`: `RIGHT` or `PART` | keeps the answer. With `PART` the movie is missing |
-| `deleteItem` | as today, and new: `fileWrong` with `revision` | removes the title as today; the movie it was matched to is missing |
+| `identify` | as today, and new: `seen`; `fileWrong`, off by default | matches the title as the section A match put right says. With `fileWrong` the movie matched before is missing |
+| `answerMatch` | `id`, `seen`, `answer`: `RIGHT` or `PART` | keeps the answer and answers the `matchCheck` with the next `seen`. With `PART` the movie is missing |
+| `describeByHand` | `id`, `on`, and `seen` | as above |
+| `deleteItem` | as today, and new: `fileWrong` and `seen` | removes the title as today; with `fileWrong` the movie it was matched to is missing |
 
 ```graphql
 mutation {
-  identify(id: "3f0c…", tmdbId: 990211, revision: 1, fileWrong: true) { status message }
+  identify(id: "3f0c…", tmdbId: 990211, seen: "9f2c…", fileWrong: true) { status message }
 }
 ```
 
-- **A revision that is not the title's** is refused with `MATCH_CHANGED`, and
-  nothing is changed. Without one, as today's callers send none, it isn't
-  looked at.
-- **Admins alone.** The three ask for an admin's rights. A run of an automation
+- **When `seen` is compared:** under the locks, right before the first write.
+  `answerMatch` must have it, and so must `fileWrong`. Elsewhere it may be left
+  out, and then nothing is compared, as for today's callers. The same answer
+  sent again with the fresh `seen` changes nothing.
+- **A title without a match** has no `matchCheck` and so no `seen`: it takes
+  `identify`, `describeByHand` and `deleteItem`, without `seen` or `fileWrong`.
+- **A refusal** changes nothing.
+
+| Code | When |
+|---|---|
+| `NOT_FOR_SERIES` | `fileWrong` or `PART` for a series or a season |
+| `SEEN_NEEDED` | `fileWrong` without `seen` |
+| `MATCH_CHANGED` | `seen` is another one by now; the caller reads the title again |
+| `NOT_MATCHED` | no match, or an episode without its numbers |
+| `NO_FILE` | `fileWrong` or `PART` for a title without a file |
+| `SAME_MATCH` | `identify` with `fileWrong` finds the match the title has |
+| `ADMIN_ONLY` | an automation calls `answerMatch` or sends `fileWrong` |
+| `MOVIE_OR_SERIES_ONLY` | `describeByHand`, or `identify` with `seen` or `fileWrong`, on anything else |
+| `NOT_FOUND` | no such title |
+| `CATALOG_BUSY` | others held the title; the same call can be sent again |
+
+  Where several of the first five hold, the first in the table is answered. So
+  a title that lost its match answers an old `seen` with `MATCH_CHANGED`.
+- **Admins alone.** The four ask for an admin's rights. A run of an automation
   is refused `answerMatch` and `fileWrong` with `ADMIN_ONLY`: an automation may
   read the list and start with the facts, and answers for nobody.
 - **The number of viewers** comes from chino-api, with the platform's service
@@ -2387,11 +2423,11 @@ of this chapter is built, or today where the operation is there already:
 
 | Command | Does | Calls |
 |---|---|---|
-| `zae catalog matches <id>` | once K.C8 is built: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, length, in library, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
+| `zae catalog matches <id>` | built, in no release yet: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, length, in library, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
 | `zae catalog checks` | the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, and viewers once K.C52 is built; 50 at a time after a cursor, with the count of all | `matchChecks` |
-| `zae catalog check-match <id>` | once K.C53 is built: one title's check, its match and its last answer; with `--right` or `--part` it gives that answer, and asks first | `item`, its `matchCheck`; `answerMatch`, with the revision its plan read |
-| `zae catalog match <id> --file-wrong`, `zae catalog remove <id> --file-wrong` | once K.C53 is built: as `match` and `remove`, for a file that is another movie than the one that was meant; asks first, with the movie that will be missing | `identify`; `deleteItem`, each with `fileWrong` and the revision |
-| `zae catalog describe <id>` | once K.C8 is built: marks a movie or a series described by hand, which enrichment leaves; asks first | `describeByHand` |
+| `zae catalog check-match <id>` | built, in no release yet: one title's check, its match and its last answer. Once K.C53 is built whole: with `--right` or `--part` it gives that answer, and asks first | `item`, its `matchCheck`; `answerMatch`, with the `seen` its plan read |
+| `zae catalog match <id> --file-wrong`, `zae catalog remove <id> --file-wrong` | once K.C53 is built whole: as `match` and `remove`, for a file that is another movie than the one that was meant; asks first, with the movie that will be missing | `identify`; `deleteItem`, each with `fileWrong` and the `seen` |
+| `zae catalog describe <id>` | built, in no release yet: marks a movie or a series described by hand, which removes its match and which enrichment leaves; `--on=false` gives it back; asks first | `describeByHand`, with the `seen` its plan read |
 | `zae catalog edit <id>` | once K.C31 is built: keeps by hand each field it is given, and no other: `--title`, `--sort-title`, `--original-title`, `--year`, `--tagline`, `--description`, `--genre` and `--tag`, once for each, and `--min-age`, `none` for none; a field given empty is empty by hand; `--give-back`, once for each field, gives a field back to the files and enrichment. `zae catalog unlock` goes; asks first, with the title's fields as they are now, which its plan `item` reads, and each value given | the write of the section A title's fields, and `setMinAgeOverride` |
 | `zae catalog artwork <id>` | once K.C10 is built: for the poster and the backdrop, the picture in use and the other choices, each with its id, its source and its size | the choices of the section Pictures |
 | `zae catalog artwork use <id> <kind> <choice>` | once K.C10 is built: makes a choice the title's poster or backdrop, kept by hand | `setPicture` |
@@ -2407,6 +2443,8 @@ of this chapter is built, or today where the operation is there already:
 | `zae catalog extras add <id> <path>` | takes a file that lies on the storage the platform mounts in as an extra of the title: `--kind`, `--title`, `--language`, `--season`. Once K.C17 is built, `zae catalog extras sources [<path>]` lists one level of the folders an extra can be taken in from | `addExtra`; `extraSources` |
 | `zae catalog extras remove <extra>` | removes an extra; asks first | `removeExtra` |
 | `zae catalog extras package <extra>`, `extras package-all <id>` | packages an extra, or every extra of the title, again | `packageExtra`, `packageExtras` |
+
+`matches`, `describe` and `check-match` are not offered to automations.
 
 Collections, libraries and scans (K.C32), each once the change of
 [the library](./library.md) it rests on is built. Listing the libraries,
@@ -2524,7 +2562,7 @@ that is the owner's, or takes away something the console has today.
 | K.C5 | A title's page: its tabs | Catalog console | ten tabs, overview, Episodes, Steps, assets, Tracks, segments, chapters, trailers, cast, diagnostics; the tab is in no address | today's tabs in the order of the section A title's page and in lowercase, overview named details and assets named files; the tab in the address as `tab`; each new tab takes its place in that order with its own change. A series has no tab episodes: its seasons stand on its page, above its tabs (K.C35) | approved |
 | K.C6 | A title's fields: a source each, kept by hand one by one | Server | one lock for the whole title, which keeps its texts, rating, runtime and credits from enrichment and neither its genres nor its pictures; no field says where its value comes from; `updateItem` can't empty a field; genres set by hand are added to at the next refresh; no original title | katalog-manager does what the section A title's fields sets out: each of nine fields answers its source; a write keeps the fields it names by hand and no others; a field can be emptied, and given back to the files and enrichment; an original title is kept, and the search of `titles` reads it; a title locked today reads its texts as by hand; the order of the sources is [the library](./library.md)'s | built |
 | K.C7 | details: every field, by hand | Catalog console | overview shows the description, runtime, genres, tags and ids and changes nothing; the dialog “edit metadata” changes title, year, tagline and description and locks the whole title; the sort title, genres, tags and an age by hand through the API alone | the form of the section details: nine fields, each with the tag of its source; a field saved is kept by hand, alone; use the catalog's value gives it back; the age rating enrichment found over the field Minimum age (years); save changes, cancel and unsaved changes as the design system's forms have them; the button edit, its dialog and the badge “manual” go. On a series the tab stands under its seasons, and its head says the genres and the age (K.C35) | approved |
-| K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title or an id and a year, the best first, each with its length and the titles of the library that have it; without words, by what the catalog keeps of the search; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched (rewritten 2026-12-30, before it was built) | approved |
+| K.C8 | Matches to choose from, and a title described by hand | Server | `identify` takes a corrected title or an id and takes the best match itself; nothing answers the matches; an item is matched when it has the metadata service's id, and nothing else is kept | katalog-manager answers `matchCandidates`, an item's match and `describeByHand` as the section Matches sets them out: at most ten matches for a title or an id and a year, the best first, each with its length and the titles of the library that have it; without words, by what the catalog keeps of the search; matched, not matched or by hand; a title described by hand is left by enrichment and can still be matched (rewritten 2026-12-30, before it was built) | built |
 | K.C9 | match by hand, and describe by hand | Catalog console | identify: a dialog with a title and a “tmdb id”; the match is taken unseen, and what happened is a line of the server's words; a title that is not matched is told by its missing ids alone | the section Match by hand and describe by hand: identify is named match by hand, and its dialog has the file beside the match, picture, title, year and length, one search by title or id and year, the matches to choose from with their length and whether the library has them, and the toast; describe by hand on the tab details; the banner of a title that is not matched; both reached from a scan's page. Names and values, no sentence (rewritten 2026-12-30, before it was built). The other answers of the dialog are K.C51 | approved |
 | K.C10 | A title's pictures: the choices, one by hand, an upload | Server | one poster and one backdrop for a title, the match's, else a frame of its file; no other choice is kept; the one route that takes a picture is the analyzer's, inside the cluster | katalog-manager offers what the section Pictures sets out: the choices for a poster and a backdrop with their source and size, `setPicture`, `clearPicture`, and an upload under `/api/manage` of a JPEG or PNG of at most 25,000,000 bytes; a picture chosen or uploaded is kept by hand; a collection's pictures the same way | approved |
 | K.C11 | artwork | Catalog console | the poster in the page's head, and no way to change it | the tab artwork of the section artwork: for the poster and the backdrop the picture in use with its source, the choices as a grid with use this, upload, and use the catalog's choice | approved |
@@ -2562,10 +2600,10 @@ that is the owner's, or takes away something the console has today.
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
 | K.C48 | What a match was made by, and what speaks against it | Server | a title keeps the metadata service's id and nothing of how it was found; an equal title is taken whatever the year; the match's length stands in the title and is never compared with the file's | katalog-manager keeps of each match its revision, by whom, when, its length and the cleaned name and year it was searched by, the name in its database alone; it compares them as the section Matches to check says, and answers `Item.matchCheck` and `matchChecks`. Which match is taken stays as it is. For titles from before, the length alone | built |
 | K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | built |
-| K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `revision` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | approved |
+| K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `seen` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | built |
 | K.C51 | matches to check, and the four answers | Catalog console | nothing shows a title that may be matched to the wrong movie | after K.C8, K.C9, K.C48 and K.C50: the third part of needs attention (section Matches to check), and the choice **wrong** with `match`, `file`, `part` and `nothing` in the dialog match by hand (section The dialog match by hand) | approved |
 | K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api with the platform's service account, puts it to 0 with an answer, and katalog-api answers a title's `match` with its revision and its answer (section Matches); the chart gives chino-api that account. With 6.C32 ([the title page](../chino/title-actions.md)) | approved |
-| K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50. Built in part: `checks`; not built: `check-match`, `--file-wrong` | approved |
+| K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50. Built in part: `checks`, `check-match`, and `matches` and `describe` of K.C8; not built: `check-match --right` and `--part`, `match --file-wrong` and `remove --file-wrong`, as `zae` can't ask only with an option | approved |
 
 ## States
 
