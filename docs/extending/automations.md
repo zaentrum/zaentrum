@@ -53,7 +53,7 @@ An admin approves an automation with what its commands declared. An addon's
 command is not called, and the automation waits for approval again, where
 since then its method, its path or its body changed, its `data` or its
 `letsGo`, or whether it changes something; and of a command that says `letsGo`,
-where one of its inputs changed, or its plan with `stop` and `bind`
+where one of its inputs changed, or its plan with `stop`, `done` and `bind`
 ([when a command changes](../../spec/portal/operations.md#when-a-command-changes)).
 
 ## How the call comes
