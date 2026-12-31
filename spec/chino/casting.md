@@ -36,9 +36,9 @@ The layouts are Google's; the figures show their parts in chino's colours. What
 chino draws itself around them is the design system's: the buttons of a
 title's page, the error banner when the TV can't play a title (section 14.5)
 and the toasts. The bar and the full controls become chino's own, one design
-for casts and for the person's own devices (section 14.7): the phone app's bar
-is built (14.C19), in no release yet; the full controls (14.C21) are not. The
-cast button, its chooser and the notification stay Google's.
+for casts and for the person's own devices (section 14.7): the phone app's are
+built (14.C19, 14.C21), in no release yet. The cast button, its chooser and the
+notification stay Google's.
 
 ## 14.2 As deployed
 
@@ -48,14 +48,16 @@ until screenshots of the phone app are taken; how Google's widgets draw the
 button, the bar, the full controls and the notifications hasn't been seen on a
 real Cast device yet. The web, Android TV and the Samsung TV don't cast.
 
-What is built since and in no release yet is not in this section: on a server
-that tells a person's devices of each other, the phone app has chino's own bar
-and list, which show this phone's cast in place of Google's bar (14.C19), the
-web has a bar and a list too (14.C18), and the web, the phone app and Android TV
-do what another device of the person's asks (14.C14 to 14.C16), the phone app
-also for what it casts, the web and Android TV have the full controls of
-another device (14.C20, 14.C22), and the web moves a title between devices and
-starts one elsewhere (14.C24). Section 14.7 describes them.
+What is built since and in no release yet is not in this section: the phone app
+has chino's own full controls, which work this phone's cast in place of Google's
+on every server (14.C21); and on a server that tells a person's devices of each
+other, the phone app has chino's own bar and list, which show this phone's cast
+in place of Google's bar (14.C19), the web has a bar and a list too (14.C18),
+the web, the phone app and Android TV do what another device of the person's
+asks (14.C14 to 14.C16), the phone app also for what it casts, the web, the
+phone app and Android TV have the full controls of another device (14.C20 to
+14.C22), and the web and the phone app move a title between devices and start
+one elsewhere (14.C24, 14.C25). Section 14.7 describes them.
 
 ### 14.2.1 The phone app
 
@@ -200,9 +202,10 @@ Figure 14.2: The cast button on a title's page, on a phone held sideways, at
 
 ## 14.4 While casting
 
-Sections 14.4.1 and 14.4.2 describe Google's bar and full controls. They hold
-until changes 14.C19 and 14.C21 put chino's own in their place
-(sections 14.7.2 and 14.7.4).
+Sections 14.4.1 and 14.4.2 describe Google's bar and full controls. Changes
+14.C19 and 14.C21 put chino's own in their place (sections 14.7.2 and 14.7.4),
+built in no release yet; Google's bar stays on a server that can't tell a
+person's devices of each other.
 
 ### 14.4.1 The bar
 
@@ -352,8 +355,8 @@ the app need not be open there, and nobody need be signed in on it. The TV then
 plays the title with the TV app's own player, so the picture is fitted as
 [chapter 11](./playback.md) says, every subtitle is drawn as
 [chapter 12](./subtitles.md) says, and the TV's remote works as in the app. The
-phone shows the bar and the full controls of section 14.4, and is the remote as
-well. [ADR-0022](../../docs/adr/0022-casting-starts-the-tv-app.md) says why it is
+phone shows the bar and the full controls of section 14.4, or chino's own
+(section 14.7), and is the remote as well. [ADR-0022](../../docs/adr/0022-casting-starts-the-tv-app.md) says why it is
 built on the TV's own system and not on a list the server keeps.
 
 **Which TVs.** A TV or a box with Android TV or Google TV on which chino is
@@ -506,8 +509,8 @@ its subtitles as section 14.2 describes.
 ## 14.7 The person's own devices
 
 The server's part, 14.C11 to 14.C13, is built, and so are 14.C14 to 14.C16,
-14.C18 to 14.C20, 14.C22 and 14.C24, all in no release yet; 14.C17, 14.C21,
-14.C23 and 14.C25 to 14.C29 are approved, not built. What plays on one of a person's devices
+14.C18 to 14.C22, 14.C24 and 14.C25, all in no release yet; 14.C17, 14.C23 and
+14.C26 to 14.C29 are approved, not built. What plays on one of a person's devices
 shows on all of them, and is controlled and moved from there: a title begun on
 the TV with its own remote is in a bar on the phone, which pauses it, goes on
 with the next episode, or takes it along. It works with every device on which
@@ -657,8 +660,10 @@ with the device.
 - **A title that is on the chosen device already.** **play** and **resume** ask
   `play` there; **start over** asks for a `start` at 0.
 - **One `start` at a time.** It goes in the device's one queue (section 14.7.4)
-  and is waited for 20 seconds, by a browser 21. Until it is answered, a second
-  press on any row does nothing.
+  and is waited for 20 seconds, by a browser and the phone app 21. Until it is
+  answered, a second press on any row does nothing.
+- **A connected TV that plays nothing** and that this phone casts to is a row
+  only on this phone: the server knows a cast once it plays.
 
 ### 14.7.4 The full controls
 
@@ -684,7 +689,15 @@ Figure 14.15: The full controls, on a phone held upright, at 360 × 780 dp.
    volume, the level of the chino player on that device, not of the TV itself;
    it is missing where a player has none.
 6. **stop** ends it: the player on the other device closes, and the title keeps
-   its place.
+   its place. For a cast this phone holds it reads **stop casting**.
+
+**This phone's cast** has the same full controls, whether or not the server can
+tell a person's devices of each other. What they ask goes to the TV directly,
+for 3 seconds. A notification, the lock screen or Google's bar open the app with
+them, and they wait 10 seconds for the cast to be found again.
+
+On the phone, the seek bar, the row to steer and the level's bar run from left
+to right in every language.
 
 Figure 14.16 shows them on a phone held sideways, and figure 14.17 on a
 computer.
@@ -840,6 +853,14 @@ and the remote says “Firefox on Linux needs a click first.”
   device, ends it. Once the take is sent (section 14.7.7), a press or a key no
   longer ends it; `stop` does. While a move to this device loads, nothing plays
   the title here.
+- **On the phone**, a failed `start` puts back what was there: the page, or the
+  player at its exact place, playing or paused. After a `stop`, or where the
+  player's stream had been stopped, it stays closed. A move to this phone that
+  the person ends says nothing.
+- **A phone that casts** plays a `start` for the phone on the phone, and that
+  title's next episodes too; the cast stays. A title the person starts there
+  goes to the TV as before.
+- **A phone that isn't in front** answers a `start` with `not_now`.
 - **`handover`** is answered also by a device with a dialog over its player.
   Before its saved place is read it is `not_now`; before the source has loaded
   it answers the saved place. A `stop` sent to the old device during a move
@@ -867,7 +888,9 @@ and the remote says “Firefox on Linux needs a click first.”
   player is there. `seek` while the length isn't known is `not_now`, and so are
   next and previous while the app can't change its screen, as one that is put
   away can't.
-- **A download** plays without a session: every ask is `not_now`.
+- **A download** plays without a session: every ask is `not_now`. One that was
+  moved to the phone has a session for as long as its player is open and the
+  server can be reached, and obeys.
 
 ### 14.7.7 Moving a title
 
@@ -893,8 +916,10 @@ the title stands at its saved place.
 
 A move is one stream for the limit of streams, one viewing in the watch history
 and one place to resume from. A device that has the title downloaded plays its
-download. A title that is cast is moved the same way: once the new device is
-ready, the phone that casts stops the cast.
+download, and a download that plays is moved away like a stream. A title that is
+cast is moved the same way: once the new device is ready, the phone that casts
+stops the cast. A TV out of reach at that moment plays only what it has already
+loaded: its next request is refused.
 
 ### 14.7.8 When nothing plays
 
@@ -937,13 +962,19 @@ So:
 - **What Google asks of an app that casts** and draws its controls itself, the
   bar on every page, the full controls, a volume control, the notification with
   a way to stop ([sender rules](https://developers.google.com/cast/docs/design_checklist/sender)),
-  the parts of this section have. While a cast is what they show, **stop** reads
-  **stop casting**.
+  the parts of this section have. While a cast this phone holds is what they
+  show, **stop** reads **stop casting**.
+- **What a cast can be asked.** The phone and the cast it runs have one `can`,
+  so the cast takes a `start` only while the phone's app is in front. Where the
+  TV's media lacks the app's tag, this phone's controls have play, pause and
+  stop only. Of a cast of another account, nothing the phone keeps of the title
+  is used, so it has no previous, next or skip.
 - **Control from a third device.** A TV on which the cast started chino obeys
   by itself. Where Google's receiver or the receiver page plays, the phone that
   casts passes on what the others ask, for as long as it is connected.
   - A cast's level is the one Google Cast has for the TV, not a level of a
-    player.
+    player. A level above 0 brings a muted TV's sound back. A TV whose level
+    doesn't move says nothing.
   - An ask is answered once the TV has done it; `not_now` where the TV says no,
     or says nothing before the ask's end, 2.5 seconds at most.
   - next and previous are answered `loading` once the load is on its way, and
@@ -1048,11 +1079,11 @@ chapter 11 as well.
 | 14.C18 | The bar and the list on the web | Web | nothing shows what plays elsewhere | figures 14.11 and 14.14, sections 14.7.2 and 14.7.3: the bar with play and pause; the list, where a row that plays turns the bar to it | built |
 | 14.C19 | The bar and the list on a phone | Phone app (Android and iOS) | Google's bar while this phone casts; nothing else | figures 14.9, 14.10, 14.12 and 14.13, the same parts; for this phone's cast too, in place of Google's bar | built |
 | 14.C20 | The full controls on the web | Web | none | figure 14.17, section 14.7.4 | built |
-| 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | approved |
+| 14.C21 | The full controls on a phone | Phone app (Android and iOS) | Google's full controls while this phone casts | figures 14.15 and 14.16, section 14.7.4; for this phone's cast too, in place of Google's | built |
 | 14.C22 | Android TV as the remote | Android TV | none | figures 14.18 and 14.19, section 14.7.5: the button before the bell, the full controls, the list | built |
 | 14.C23 | The Samsung TV as the remote | Samsung TV | none | as 14.C22 | approved |
 | 14.C24 | Moving and starting elsewhere, on the web | Web | none | sections 14.7.3 and 14.7.7: a row moves the title or is chosen, play on a title's page starts on the chosen device; the web takes a title over and hands it over; **devices** in the player | built |
-| 14.C25 | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | a cast alone | as 14.C24 | approved |
+| 14.C25 | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | a cast alone | as 14.C24 | built |
 | 14.C26 | Moving and starting elsewhere, on Android TV | Android TV | none | as 14.C24 | approved |
 | 14.C27 | Moving and starting elsewhere, on the Samsung TV | Samsung TV | none | as 14.C24 | approved |
 | 14.C28 | The bar stays with the title watched last | Web, Phone app | no bar while nothing plays | figure 14.21, section 14.7.8 | approved |

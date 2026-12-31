@@ -905,11 +905,11 @@ and closes the session when it leaves.
 Changes 14.C11 to 14.C13 of [chapter 14](../chino/casting.md) are built in
 chino-api, and in the apps 14.C14 to 14.C16 (the web, the phone app and Android
 TV report and obey) and 14.C18 and 14.C19 (the web and the phone app show what
-plays elsewhere and pause it), 14.C20 (the web's full controls), 14.C22
-(Android TV as the remote) and 14.C24 (the web moves and starts a title
-elsewhere), all in no release yet. No app moves a stream (14.C13)
-yet, and the apps' other parts are not built. Section 14.7 says what the apps
-do with it. chino-api tells each device of a person what plays on the others,
+plays elsewhere and pause it), 14.C20 and 14.C21 (the full controls of the web
+and the phone app), 14.C22 (Android TV as the remote) and 14.C24 and 14.C25
+(the web and the phone app move a stream, 14.C13, and start a title elsewhere),
+all in no release yet. The apps' other parts are not built. Section 14.7 says
+what the apps do with it. chino-api tells each device of a person what plays on the others,
 and carries what one asks of another
 ([ADR-0033](../../docs/adr/0033-a-persons-devices-know-each-other.md)).
 
@@ -1113,7 +1113,8 @@ What a player answers, and shows:
 - **A track.** An ask for a track before the player knows its tracks is
   `not_now`; afterwards, one it doesn't have is `cannot_play`.
 - **A title that has ended** is `paused`, and `play` there is `not_now`.
-- **A download** has no session: every ask is `not_now`.
+- **A download** has no session: every ask is `not_now`. The phone app opens one
+  for a download that was moved to it, and that player obeys.
 - **seek** while the length isn't known is `not_now`, and so are `next` and
   `previous` while the app can't change its screen.
 - **After an ask that leaves the player** (next, previous, stop) it answers
@@ -1131,7 +1132,8 @@ has the answer to the one before. A device does only what is on the list, with
 titles the account may see: an ask is no way around a right, a cap or the limit
 of streams.
 
-**Moving** (14.C13, built in chino-api, in no release yet; no app uses it yet).
+**Moving** (14.C13, built in chino-api; the web and the phone app use it
+(14.C24, 14.C25); all in no release yet).
 An app offers and does it where `/api/config` says `features.device_moves`,
 which is true where `features.devices` is. The remote asks the new device for a
 `start` with `session`, the session to take over.

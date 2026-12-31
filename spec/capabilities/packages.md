@@ -259,7 +259,7 @@ flowchart LR
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
-| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 8 | 11 | 0 |
+| 35 | [A person's own devices](#a-persons-own-devices) | People and what they may do | 19 | 0 | 6 | 13 | 0 |
 | 36 | [The portal and the consoles in the person's language](#the-portal-and-the-consoles-in-the-persons-language) | Every text from the message catalogue, in the person's language, The portal's home page, The catalog console | 3 | 0 | 3 | 0 | 0 |
 | 37 | [What an open product owes](#what-an-open-product-owes) | Groundwork in every repository | 2 | 0 | 1 | 1 | 0 |
 | 38 | [The capability descriptor's version 2](#the-capability-descriptors-version-2) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -1021,7 +1021,7 @@ Rights for each person, the account's code on a shared device, sign-in and secur
 
 ## A person's own devices
 
-What plays on one of a person's devices shows on all, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. Built, in no release yet: 14.C11-C16, C18-C20, C22, C24. After: [People and what they may do](#people-and-what-they-may-do).
+What plays on one of a person's devices shows on all, and is controlled and moved from there (ADR-0033). Of the package before it, it needs P.C7 and P.C9 alone. Built, in no release yet: 14.C11-C16, C18-C22, C24, C25. After: [People and what they may do](#people-and-what-they-may-do).
 
 | No. | Change | Where | Status |
 |---|---|---|---|
@@ -1035,11 +1035,11 @@ What plays on one of a person's devices shows on all, and is controlled and move
 | [14.C18](../chino/casting.md#148-changes) | The bar and the list on the web | Web | built |
 | [14.C19](../chino/casting.md#148-changes) | The bar and the list on a phone | Phone app (Android and iOS) | built |
 | [14.C20](../chino/casting.md#148-changes) | The full controls on the web | Web | built |
-| [14.C21](../chino/casting.md#148-changes) | The full controls on a phone | Phone app (Android and iOS) | approved |
+| [14.C21](../chino/casting.md#148-changes) | The full controls on a phone | Phone app (Android and iOS) | built |
 | [14.C22](../chino/casting.md#148-changes) | Android TV as the remote | Android TV | built |
 | [14.C23](../chino/casting.md#148-changes) | The Samsung TV as the remote | Samsung TV | approved |
 | [14.C24](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the web | Web | built |
-| [14.C25](../chino/casting.md#148-changes) | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | approved |
+| [14.C25](../chino/casting.md#148-changes) | Moving and starting elsewhere, on a phone | Phone app (Android and iOS) | built |
 | [14.C26](../chino/casting.md#148-changes) | Moving and starting elsewhere, on Android TV | Android TV | approved |
 | [14.C27](../chino/casting.md#148-changes) | Moving and starting elsewhere, on the Samsung TV | Samsung TV | approved |
 | [14.C28](../chino/casting.md#148-changes) | The bar stays with the title watched last | Web, Phone app | approved |

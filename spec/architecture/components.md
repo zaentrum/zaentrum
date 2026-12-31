@@ -12,7 +12,7 @@ columns is on the [front page](./README.md#how-to-read-it).
 | Component | Is | Kind | Status | Code | Runs as | Capabilities | Settings | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | `chino-web` | the web app | web | runs | [chino-web](https://github.com/zaentrum/chino-web) | `chino-web` | 91 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
-| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 105 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
+| `chino-mobile` | the phone and tablet app | app | ships | [chino-mobile](https://github.com/zaentrum/chino-mobile) | — | 106 | 26 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-androidtv` | the Android TV app | app | ships | [chino-androidtv](https://github.com/zaentrum/chino-androidtv) | — | 92 | 21 | ADR-0022, ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-tizen` | the Samsung TV app | app | idle | [chino-tizen](https://github.com/zaentrum/chino-tizen) | — | 79 | 21 | ADR-0023, ADR-0016, ADR-0018, ADR-0025, ADR-0026, ADR-0033 |
 | `chino-tvos` | an app for Apple TV | app | missing | — | — | — | — | — |

@@ -523,11 +523,15 @@ constant:chino-mobile:AndroidDownloadsPlatform.NETWORK_SETTLE_MS,constant,chino-
 constant:chino-mobile:ApiErrors.MAX_BODY,constant,chino-mobile,ApiErrors.MAX_BODY,16_384,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:62
 constant:chino-mobile:ApiErrors.MAX_PERSON_MESSAGE,constant,chino-mobile,ApiErrors.MAX_PERSON_MESSAGE,300,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:59
 constant:chino-mobile:ApiErrors.MAX_SERVER_MESSAGE,constant,chino-mobile,ApiErrors.MAX_SERVER_MESSAGE,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ApiErrors.kt:56
-constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1060
-constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1061
-constant:chino-mobile:AskedPlayers.FROM_CARRIED_MS,constant,chino-mobile,AskedPlayers.FROM_CARRIED_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:18
-constant:chino-mobile:AskedPlayers.LEFT_MS,constant,chino-mobile,AskedPlayers.LEFT_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:15
-constant:chino-mobile:AskedPlayers.STEP_MS,constant,chino-mobile,AskedPlayers.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:11
+constant:chino-mobile:AppContainer.REACH_CONNECT_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_CONNECT_TIMEOUT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1113
+constant:chino-mobile:AppContainer.REACH_TIMEOUT_MS,constant,chino-mobile,AppContainer.REACH_TIMEOUT_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/AppContainer.kt:1114
+constant:chino-mobile:AskQueue.LEVEL_EVERY_MS,constant,chino-mobile,AskQueue.LEVEL_EVERY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskQueue.kt:64
+constant:chino-mobile:AskQueue.STEPS_WAITING,constant,chino-mobile,AskQueue.STEPS_WAITING,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskQueue.kt:61
+constant:chino-mobile:AskedPlayers.FROM_CARRIED_MS,constant,chino-mobile,AskedPlayers.FROM_CARRIED_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:20
+constant:chino-mobile:AskedPlayers.LEFT_MS,constant,chino-mobile,AskedPlayers.LEFT_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:17
+constant:chino-mobile:AskedPlayers.LOCAL_START_MS,constant,chino-mobile,AskedPlayers.LOCAL_START_MS,20_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:23
+constant:chino-mobile:AskedPlayers.STEP_MS,constant,chino-mobile,AskedPlayers.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:13
+constant:chino-mobile:AskedPlayers.TITLE_LOOK_MS,constant,chino-mobile,AskedPlayers.TITLE_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/AskedPlayers.kt:26
 constant:chino-mobile:AuthScreenModel.SERVER_CHECK_MS,constant,chino-mobile,AuthScreenModel.SERVER_CHECK_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AuthScreenModel.kt:127
 constant:chino-mobile:AvatarMenu.GAP,constant,chino-mobile,AvatarMenu.GAP,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/AvatarMenu.kt:365
 constant:chino-mobile:BackgroundFailures.MAX_CAUSES,constant,chino-mobile,BackgroundFailures.MAX_CAUSES,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BackgroundFailures.kt:21
@@ -535,11 +539,11 @@ constant:chino-mobile:BrowseOffline.MAX_LISTS,constant,chino-mobile,BrowseOfflin
 constant:chino-mobile:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-mobile,BugReporter.MAX_AUTO_PER_SESSION,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:210
 constant:chino-mobile:BugReporter.MAX_SCREENSHOT_BYTES,constant,chino-mobile,BugReporter.MAX_SCREENSHOT_BYTES,3 * 1024 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:212
 constant:chino-mobile:BugReporter.MAX_STACK_CHARS,constant,chino-mobile,BugReporter.MAX_STACK_CHARS,8 * 1024,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/feedback/BugReporter.kt:214
-constant:chino-mobile:CastAskControls.VOLUME_STEP,constant,chino-mobile,CastAskControls.VOLUME_STEP,0.005,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAskControls.kt:8
-constant:chino-mobile:CastAsks.ANSWER_MARGIN_MS,constant,chino-mobile,CastAsks.ANSWER_MARGIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:16
-constant:chino-mobile:CastAsks.STEP_MS,constant,chino-mobile,CastAsks.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:19
-constant:chino-mobile:CastAsks.TV_ANSWER_MS,constant,chino-mobile,CastAsks.TV_ANSWER_MS,2_500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:15
-constant:chino-mobile:CastExpandedControlsActivity.SKIP_MS,constant,chino-mobile,CastExpandedControlsActivity.SKIP_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastExpandedControlsActivity.kt:156
+constant:chino-mobile:CastAskControls.VOLUME_STEP,constant,chino-mobile,CastAskControls.VOLUME_STEP,0.005,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAskControls.kt:9
+constant:chino-mobile:CastAsks.ANSWER_MARGIN_MS,constant,chino-mobile,CastAsks.ANSWER_MARGIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:17
+constant:chino-mobile:CastAsks.HANDOVER_PAUSE_MS,constant,chino-mobile,CastAsks.HANDOVER_PAUSE_MS,1_200L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:21
+constant:chino-mobile:CastAsks.STEP_MS,constant,chino-mobile,CastAsks.STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:24
+constant:chino-mobile:CastAsks.TV_ANSWER_MS,constant,chino-mobile,CastAsks.TV_ANSWER_MS,2_500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastAsks.kt:16
 constant:chino-mobile:CastFailure.HLS_NETWORK_INVALID_SEGMENT,constant,chino-mobile,CastFailure.HLS_NETWORK_INVALID_SEGMENT,315,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:116
 constant:chino-mobile:CastFailure.HLS_SEGMENT_PARSING,constant,chino-mobile,CastFailure.HLS_SEGMENT_PARSING,316,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:117
 constant:chino-mobile:CastFailure.MEDIAKEYS_UNSUPPORTED,constant,chino-mobile,CastFailure.MEDIAKEYS_UNSUPPORTED,202,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastFailure.kt:115
@@ -556,28 +560,31 @@ constant:chino-mobile:CastMedia.BACKDROP_WIDTH,constant,chino-mobile,CastMedia.B
 constant:chino-mobile:CastMedia.CAST_TEXT_TRACK_FIRST_ID,constant,chino-mobile,CastMedia.CAST_TEXT_TRACK_FIRST_ID,1000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:53
 constant:chino-mobile:CastMedia.POSTER_HEIGHT,constant,chino-mobile,CastMedia.POSTER_HEIGHT,750,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:286
 constant:chino-mobile:CastMedia.POSTER_WIDTH,constant,chino-mobile,CastMedia.POSTER_WIDTH,500,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastMedia.kt:285
-constant:chino-mobile:CastPlaybackService.STOP_GRACE_MS,constant,chino-mobile,CastPlaybackService.STOP_GRACE_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastPlaybackService.kt:151
-constant:chino-mobile:CastProgress.CAST_PROGRESS_INTERVAL_MS,constant,chino-mobile,CastProgress.CAST_PROGRESS_INTERVAL_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:139
-constant:chino-mobile:CastProgress.CAST_STATUS_ASK_MS,constant,chino-mobile,CastProgress.CAST_STATUS_ASK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:147
-constant:chino-mobile:CastProgress.CAST_TICK_GAP_MS,constant,chino-mobile,CastProgress.CAST_TICK_GAP_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:144
+constant:chino-mobile:CastPlaybackService.STOP_GRACE_MS,constant,chino-mobile,CastPlaybackService.STOP_GRACE_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastPlaybackService.kt:148
+constant:chino-mobile:CastProgress.CAST_PROGRESS_INTERVAL_MS,constant,chino-mobile,CastProgress.CAST_PROGRESS_INTERVAL_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:141
+constant:chino-mobile:CastProgress.CAST_STATUS_ASK_MS,constant,chino-mobile,CastProgress.CAST_STATUS_ASK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:149
+constant:chino-mobile:CastProgress.CAST_TICK_GAP_MS,constant,chino-mobile,CastProgress.CAST_TICK_GAP_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastProgress.kt:146
 constant:chino-mobile:CastRemote.PROGRESS_TICK_MS,constant,chino-mobile,CastRemote.PROGRESS_TICK_MS,1_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/CastRemote.kt:133
-constant:chino-mobile:CastTracks.MASTER_AUDIO_ID,constant,chino-mobile,CastTracks.MASTER_AUDIO_ID,-100_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastTracks.kt:262
-constant:chino-mobile:CastTracks.MASTER_TRACK_ID,constant,chino-mobile,CastTracks.MASTER_TRACK_ID,-1L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastTracks.kt:261
+constant:chino-mobile:CastStart.NAMES_WAIT_MS,constant,chino-mobile,CastStart.NAMES_WAIT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastStart.kt:31
+constant:chino-mobile:CastTracks.MASTER_AUDIO_ID,constant,chino-mobile,CastTracks.MASTER_AUDIO_ID,-100_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastTracks.kt:220
+constant:chino-mobile:CastTracks.MASTER_TRACK_ID,constant,chino-mobile,CastTracks.MASTER_TRACK_ID,-1L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/cast/CastTracks.kt:219
 constant:chino-mobile:CatalogueSearch.SEARCH_PEOPLE,constant,chino-mobile,CatalogueSearch.SEARCH_PEOPLE,12,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:36
 constant:chino-mobile:CatalogueSearch.SEARCH_TITLES,constant,chino-mobile,CatalogueSearch.SEARCH_TITLES,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/CatalogueSearch.kt:33
-constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:1053
-constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1343
-constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1350
-constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1366
-constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1340
-constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1356
-constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1357
-constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1365
-constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1361
-constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1362
-constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1353
-constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1346
+constant:chino-mobile:ChinoApi.PLAY_INFO_TIMEOUT_MS,constant,chino-mobile,ChinoApi.PLAY_INFO_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/ChinoApi.kt:1065
+constant:chino-mobile:ChinoCast.ASK_SOON_MS,constant,chino-mobile,ChinoCast.ASK_SOON_MS,1_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1611
+constant:chino-mobile:ChinoCast.ERROR_SETTLE_MS,constant,chino-mobile,ChinoCast.ERROR_SETTLE_MS,400L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1588
+constant:chino-mobile:ChinoCast.LEAVE_WRITE_WAIT_MS,constant,chino-mobile,ChinoCast.LEAVE_WRITE_WAIT_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1595
+constant:chino-mobile:ChinoCast.LOAD_ID_BYTES,constant,chino-mobile,ChinoCast.LOAD_ID_BYTES,8,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1615
+constant:chino-mobile:ChinoCast.LOAD_TIMEOUT_MS,constant,chino-mobile,ChinoCast.LOAD_TIMEOUT_MS,60_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1585
+constant:chino-mobile:ChinoCast.MASTER_CONNECT_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_CONNECT_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1601
+constant:chino-mobile:ChinoCast.MASTER_TIMEOUT_MS,constant,chino-mobile,ChinoCast.MASTER_TIMEOUT_MS,30_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1602
+constant:chino-mobile:ChinoCast.OWNER_ID_BYTES,constant,chino-mobile,ChinoCast.OWNER_ID_BYTES,16,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1614
+constant:chino-mobile:ChinoCast.START_RETRIES,constant,chino-mobile,ChinoCast.START_RETRIES,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1606
+constant:chino-mobile:ChinoCast.START_RETRY_MS,constant,chino-mobile,ChinoCast.START_RETRY_MS,5_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1607
+constant:chino-mobile:ChinoCast.TRACKS_TIMEOUT_MS,constant,chino-mobile,ChinoCast.TRACKS_TIMEOUT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1598
+constant:chino-mobile:ChinoCast.WRITER_WAIT_MS,constant,chino-mobile,ChinoCast.WRITER_WAIT_MS,10_000L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/cast/ChinoCast.kt:1591
 constant:chino-mobile:ChinoDownloadService.NOTIFICATION_ID,constant,chino-mobile,ChinoDownloadService.NOTIFICATION_ID,7301,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/downloads/ChinoDownloadService.kt:73
+constant:chino-mobile:ChosenTitle.TRACKS_WAIT_MS,constant,chino-mobile,ChosenTitle.TRACKS_WAIT_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/ChosenTitle.kt:26
 constant:chino-mobile:CodeField.CODE_MAX,constant,chino-mobile,CodeField.CODE_MAX,8,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:173
 constant:chino-mobile:CodeField.CODE_MIN,constant,chino-mobile,CodeField.CODE_MIN,4,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/CodeField.kt:176
 constant:chino-mobile:ContributionActions.ACTION_TIMEOUT_MS,constant,chino-mobile,ContributionActions.ACTION_TIMEOUT_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/ContributionActions.kt:77
@@ -621,15 +628,21 @@ constant:chino-mobile:ContributionProgress.SHARE,constant,chino-mobile,Contribut
 constant:chino-mobile:ContributionProgress.TEXT,constant,chino-mobile,ContributionProgress.TEXT,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/ContributionProgress.kt:33
 constant:chino-mobile:Contributions.CONTRIBUTIONS_SCHEMA,constant,chino-mobile,Contributions.CONTRIBUTIONS_SCHEMA,1,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/Contributions.kt:26
 constant:chino-mobile:Contributions.LIST_TITLE_LIMIT,constant,chino-mobile,Contributions.LIST_TITLE_LIMIT,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/Contributions.kt:102
+constant:chino-mobile:ControlsView.STEP_SECONDS,constant,chino-mobile,ControlsView.STEP_SECONDS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/ControlsView.kt:16
 constant:chino-mobile:DatedViewings.PRESS_WAIT_MS,constant,chino-mobile,DatedViewings.PRESS_WAIT_MS,2_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/DatedViewings.kt:14
-constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:776
-constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:773
+constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:803
+constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:800
+constant:chino-mobile:DeviceBar.CAST_FOUND_MS,constant,chino-mobile,DeviceBar.CAST_FOUND_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceBar.kt:443
+constant:chino-mobile:DeviceStart.SAME_PLACE_MS,constant,chino-mobile,DeviceStart.SAME_PLACE_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:61
+constant:chino-mobile:DeviceStart.SAVE_WAIT_MS,constant,chino-mobile,DeviceStart.SAVE_WAIT_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:64
+constant:chino-mobile:DeviceStart.START_LOOK_MS,constant,chino-mobile,DeviceStart.START_LOOK_MS,100L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:58
+constant:chino-mobile:DeviceStart.TAKE_ROOM_MS,constant,chino-mobile,DeviceStart.TAKE_ROOM_MS,4_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:55
 constant:chino-mobile:DevicesFollow.PAUSED_KEPT_MS,constant,chino-mobile,DevicesFollow.PAUSED_KEPT_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:23
 constant:chino-mobile:DevicesFollow.PLAYED_LATELY_MS,constant,chino-mobile,DevicesFollow.PLAYED_LATELY_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:18
 constant:chino-mobile:DevicesFollow.PLAYING_LOOK_MS,constant,chino-mobile,DevicesFollow.PLAYING_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:19
-constant:chino-mobile:DevicesServer.CONNECTION_SOCKET_MS,constant,chino-mobile,DevicesServer.CONNECTION_SOCKET_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesServer.kt:19
-constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:436
-constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:435
+constant:chino-mobile:DevicesServer.CONNECTION_SOCKET_MS,constant,chino-mobile,DevicesServer.CONNECTION_SOCKET_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesServer.kt:21
+constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:482
+constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:481
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:16
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:13
 constant:chino-mobile:DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,constant,chino-mobile,DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:23
@@ -666,8 +679,8 @@ constant:chino-mobile:HeroPool.HERO_POOL_SIZE,constant,chino-mobile,HeroPool.HER
 constant:chino-mobile:HttpClientFactory.API_CONNECT_TIMEOUT_MS,constant,chino-mobile,HttpClientFactory.API_CONNECT_TIMEOUT_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:81
 constant:chino-mobile:HttpClientFactory.API_SOCKET_TIMEOUT_MS,constant,chino-mobile,HttpClientFactory.API_SOCKET_TIMEOUT_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:82
 constant:chino-mobile:HttpClientFactory.SIGN_IN_ANSWER_MS,constant,chino-mobile,HttpClientFactory.SIGN_IN_ANSWER_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/HttpClientFactory.kt:85
-constant:chino-mobile:IosPlaybackController.STARTUP_DEADLINE_MS,constant,chino-mobile,IosPlaybackController.STARTUP_DEADLINE_MS,20_000L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlaybackController.kt:38
-constant:chino-mobile:IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,constant,chino-mobile,IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,4.0,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlayerChrome.kt:476
+constant:chino-mobile:IosPlaybackController.STARTUP_DEADLINE_MS,constant,chino-mobile,IosPlaybackController.STARTUP_DEADLINE_MS,20_000L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlaybackController.kt:42
+constant:chino-mobile:IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,constant,chino-mobile,IosPlayerChrome.AIRPLAY_GLYPH_INSET_PT,4.0,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/ui/player/IosPlayerChrome.kt:505
 constant:chino-mobile:IosSignInLauncher.CANCELED_LOGIN_CODE,constant,chino-mobile,IosSignInLauncher.CANCELED_LOGIN_CODE,1L,,shared/src/iosMain/kotlin/cloud/nalet/chino/mobile/data/auth/IosSignInLauncher.kt:189
 constant:chino-mobile:LockAndCap.LOCK_ANSWER_MS,constant,chino-mobile,LockAndCap.LOCK_ANSWER_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/auth/LockAndCap.kt:63
 constant:chino-mobile:LockAnswer.LOCKED_FOR_SECONDS,constant,chino-mobile,LockAnswer.LOCKED_FOR_SECONDS,15 * 60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/api/LockAnswer.kt:85
@@ -684,18 +697,19 @@ constant:chino-mobile:MediaLoading.SESSION_UNCHECKED_RETRY_MS,constant,chino-mob
 constant:chino-mobile:MetaStrip.CAST_PREVIEW,constant,chino-mobile,MetaStrip.CAST_PREVIEW,6,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/MetaStrip.kt:40
 constant:chino-mobile:Notices.MINUTE,constant,chino-mobile,Notices.MINUTE,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:246
 constant:chino-mobile:Notices.NOTICE_POLL_MS,constant,chino-mobile,Notices.NOTICE_POLL_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/notices/Notices.kt:60
-constant:chino-mobile:OwnDevices.ANSWER_MS,constant,chino-mobile,OwnDevices.ANSWER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:37
-constant:chino-mobile:OwnDevices.DEVICES_LOST_MS,constant,chino-mobile,OwnDevices.DEVICES_LOST_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:31
-constant:chino-mobile:OwnDevices.DEVICE_ASK_MS,constant,chino-mobile,OwnDevices.DEVICE_ASK_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:34
-constant:chino-mobile:OwnDevices.DEVICE_SILENCE_MS,constant,chino-mobile,OwnDevices.DEVICE_SILENCE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:28
-constant:chino-mobile:OwnDevices.FIRST_PAUSE_MS,constant,chino-mobile,OwnDevices.FIRST_PAUSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:42
-constant:chino-mobile:OwnDevices.LONGEST_PAUSE_MS,constant,chino-mobile,OwnDevices.LONGEST_PAUSE_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:43
-constant:chino-mobile:OwnDevices.LONGEST_REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.LONGEST_REFUSED_PAUSE_S,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:50
-constant:chino-mobile:OwnDevices.REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.REFUSED_PAUSE_S,60L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:49
-constant:chino-mobile:OwnDevices.RENEW_AGAIN_MS,constant,chino-mobile,OwnDevices.RENEW_AGAIN_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:55
-constant:chino-mobile:OwnDevices.RENEW_BEFORE_MS,constant,chino-mobile,OwnDevices.RENEW_BEFORE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:54
-constant:chino-mobile:OwnDevices.SIGN_IN_OVER_MS,constant,chino-mobile,OwnDevices.SIGN_IN_OVER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:59
-constant:chino-mobile:OwnDevices.STOOD_MS,constant,chino-mobile,OwnDevices.STOOD_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:44
+constant:chino-mobile:OwnDevices.ANSWER_MS,constant,chino-mobile,OwnDevices.ANSWER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:41
+constant:chino-mobile:OwnDevices.DEVICES_LOST_MS,constant,chino-mobile,OwnDevices.DEVICES_LOST_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:32
+constant:chino-mobile:OwnDevices.DEVICE_ASK_MS,constant,chino-mobile,OwnDevices.DEVICE_ASK_MS,3_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:35
+constant:chino-mobile:OwnDevices.DEVICE_SILENCE_MS,constant,chino-mobile,OwnDevices.DEVICE_SILENCE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:29
+constant:chino-mobile:OwnDevices.DEVICE_START_MS,constant,chino-mobile,OwnDevices.DEVICE_START_MS,21_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:38
+constant:chino-mobile:OwnDevices.FIRST_PAUSE_MS,constant,chino-mobile,OwnDevices.FIRST_PAUSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:46
+constant:chino-mobile:OwnDevices.LONGEST_PAUSE_MS,constant,chino-mobile,OwnDevices.LONGEST_PAUSE_MS,8_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:47
+constant:chino-mobile:OwnDevices.LONGEST_REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.LONGEST_REFUSED_PAUSE_S,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:54
+constant:chino-mobile:OwnDevices.REFUSED_PAUSE_S,constant,chino-mobile,OwnDevices.REFUSED_PAUSE_S,60L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:53
+constant:chino-mobile:OwnDevices.RENEW_AGAIN_MS,constant,chino-mobile,OwnDevices.RENEW_AGAIN_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:59
+constant:chino-mobile:OwnDevices.RENEW_BEFORE_MS,constant,chino-mobile,OwnDevices.RENEW_BEFORE_MS,45_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:58
+constant:chino-mobile:OwnDevices.SIGN_IN_OVER_MS,constant,chino-mobile,OwnDevices.SIGN_IN_OVER_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:63
+constant:chino-mobile:OwnDevices.STOOD_MS,constant,chino-mobile,OwnDevices.STOOD_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/OwnDevices.kt:48
 constant:chino-mobile:PauseTask.PAUSE_TASK_CLOSE_MS,constant,chino-mobile,PauseTask.PAUSE_TASK_CLOSE_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/PauseTask.kt:14
 constant:chino-mobile:PauseTask.PAUSE_TASK_MS,constant,chino-mobile,PauseTask.PAUSE_TASK_MS,23_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/PauseTask.kt:13
 constant:chino-mobile:PendingReportStore.MAX_PENDING,constant,chino-mobile,PendingReportStore.MAX_PENDING,5,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/feedback/PendingReportStore.android.kt:61
@@ -711,15 +725,16 @@ constant:chino-mobile:PictureFit.PINCH_DECIDES,constant,chino-mobile,PictureFit.
 constant:chino-mobile:PictureFit.PINCH_GIVE,constant,chino-mobile,PictureFit.PINCH_GIVE,0.08f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFit.kt:225
 constant:chino-mobile:PictureFitter.FRAME_SHAPE_SLACK,constant,chino-mobile,PictureFitter.FRAME_SHAPE_SLACK,0.02f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PictureFitter.kt:14
 constant:chino-mobile:PlainWatchHistory.WATCHED_ROWS,constant,chino-mobile,PlainWatchHistory.WATCHED_ROWS,60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/profile/PlainWatchHistory.kt:56
-constant:chino-mobile:PlaySession.CHANGE_BEAT_GAP_MS,constant,chino-mobile,PlaySession.CHANGE_BEAT_GAP_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:52
-constant:chino-mobile:PlaySession.LOADING_SAID_MS,constant,chino-mobile,PlaySession.LOADING_SAID_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:56
-constant:chino-mobile:PlaySession.MOVED_SEC,constant,chino-mobile,PlaySession.MOVED_SEC,2.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:59
+constant:chino-mobile:PlaySession.CHANGE_BEAT_GAP_MS,constant,chino-mobile,PlaySession.CHANGE_BEAT_GAP_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:55
+constant:chino-mobile:PlaySession.LOADING_SAID_MS,constant,chino-mobile,PlaySession.LOADING_SAID_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:59
+constant:chino-mobile:PlaySession.MOVED_SEC,constant,chino-mobile,PlaySession.MOVED_SEC,2.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:62
 constant:chino-mobile:PlaySession.PLAY_BEAT_SECONDS,constant,chino-mobile,PlaySession.PLAY_BEAT_SECONDS,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:30
 constant:chino-mobile:PlaySession.PLAY_LOST_RETRY_MAX_MS,constant,chino-mobile,PlaySession.PLAY_LOST_RETRY_MAX_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:41
 constant:chino-mobile:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-mobile,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:34
 constant:chino-mobile:PlaySession.PLAY_QUICK_RETRIES,constant,chino-mobile,PlaySession.PLAY_QUICK_RETRIES,3,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:45
 constant:chino-mobile:PlaySession.PLAY_RETRY_MS,constant,chino-mobile,PlaySession.PLAY_RETRY_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:38
 constant:chino-mobile:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-mobile,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:49
+constant:chino-mobile:PlaySession.TAKE_LIMIT_MS,constant,chino-mobile,PlaySession.TAKE_LIMIT_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/play/PlaySession.kt:52
 constant:chino-mobile:PlaybackProgress.FINISHED_MARGIN_SEC,constant,chino-mobile,PlaybackProgress.FINISHED_MARGIN_SEC,60,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:25
 constant:chino-mobile:PlaybackProgress.RESUME_FLOOR_SEC,constant,chino-mobile,PlaybackProgress.RESUME_FLOOR_SEC,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:21
 constant:chino-mobile:PlaybackProgress.SEEK_LANDING_SLACK_SEC,constant,chino-mobile,PlaybackProgress.SEEK_LANDING_SLACK_SEC,10.0,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackProgress.kt:31
@@ -727,21 +742,24 @@ constant:chino-mobile:PlaybackRecovery.IN_PLACE_TRIES,constant,chino-mobile,Play
 constant:chino-mobile:PlaybackRecovery.RECOVERED_AFTER_MS,constant,chino-mobile,PlaybackRecovery.RECOVERED_AFTER_MS,30_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlaybackRecovery.kt:110
 constant:chino-mobile:PlayerRecovery.SESSION_REBUILD_GAP_MS,constant,chino-mobile,PlayerRecovery.SESSION_REBUILD_GAP_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRecovery.kt:16
 constant:chino-mobile:PlayerRecovery.UNCHECKED_RETRY_MS,constant,chino-mobile,PlayerRecovery.UNCHECKED_RETRY_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRecovery.kt:13
-constant:chino-mobile:PlayerRules.SEEK_STEP_MS,constant,chino-mobile,PlayerRules.SEEK_STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRules.kt:241
-constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:1129
-constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:4186
+constant:chino-mobile:PlayerRules.SEEK_STEP_MS,constant,chino-mobile,PlayerRules.SEEK_STEP_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerRules.kt:242
+constant:chino-mobile:PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,constant,chino-mobile,PlayerScreen.DOWNLOAD_LANGUAGES_WAIT_MS,1_500L,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:1267
+constant:chino-mobile:PlayerScreen.MORE_LANGUAGES_IN_VIEW,constant,chino-mobile,PlayerScreen.MORE_LANGUAGES_IN_VIEW,3,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerScreen.android.kt:4423
 constant:chino-mobile:PlayerSession.SESSION_RELOADS,constant,chino-mobile,PlayerSession.SESSION_RELOADS,2,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerSession.kt:15
 constant:chino-mobile:PlayerStand.HELD_WITHIN_DEGREES,constant,chino-mobile,PlayerStand.HELD_WITHIN_DEGREES,30,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:129
 constant:chino-mobile:PlayerStand.LARGE_SCREEN_FROM_DP,constant,chino-mobile,PlayerStand.LARGE_SCREEN_FROM_DP,600,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/PlayerStand.kt:16
 constant:chino-mobile:PosterImage.MONO_ADVANCE,constant,chino-mobile,PosterImage.MONO_ADVANCE,0.6f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/theme/PosterImage.kt:132
-constant:chino-mobile:ProgressQueue.MAX_ATTEMPTS,constant,chino-mobile,ProgressQueue.MAX_ATTEMPTS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ProgressQueue.kt:102
+constant:chino-mobile:ProgressQueue.MAX_ATTEMPTS,constant,chino-mobile,ProgressQueue.MAX_ATTEMPTS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ProgressQueue.kt:109
 constant:chino-mobile:QuestionDialog.DISABLED_ALPHA,constant,chino-mobile,QuestionDialog.DISABLED_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/QuestionDialog.kt:332
+constant:chino-mobile:RemoteControls.LEVEL_STEP,constant,chino-mobile,RemoteControls.LEVEL_STEP,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/RemoteControls.kt:813
+constant:chino-mobile:RemoteControls.OFF_ALPHA,constant,chino-mobile,RemoteControls.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/RemoteControls.kt:812
+constant:chino-mobile:RemoteControls.TICK_MS,constant,chino-mobile,RemoteControls.TICK_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/RemoteControls.kt:811
 constant:chino-mobile:SearchGroups.GROUP_AFTER_KEY_MS,constant,chino-mobile,SearchGroups.GROUP_AFTER_KEY_MS,250L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:28
 constant:chino-mobile:SearchGroups.GROUP_FROM_CHARACTERS,constant,chino-mobile,SearchGroups.GROUP_FROM_CHARACTERS,2,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:25
 constant:chino-mobile:SearchGroups.SEARCH_POSTER_GAP_DP,constant,chino-mobile,SearchGroups.SEARCH_POSTER_GAP_DP,16,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:139
 constant:chino-mobile:SearchGroups.SEARCH_POSTER_MIN_DP,constant,chino-mobile,SearchGroups.SEARCH_POSTER_MIN_DP,168,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:136
 constant:chino-mobile:SearchGroups.SEARCH_WORDS_LIMIT,constant,chino-mobile,SearchGroups.SEARCH_WORDS_LIMIT,200,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/SearchGroups.kt:31
-constant:chino-mobile:ServerReach.SERVER_LOOK_MS,constant,chino-mobile,ServerReach.SERVER_LOOK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ServerReach.kt:183
+constant:chino-mobile:ServerReach.SERVER_LOOK_MS,constant,chino-mobile,ServerReach.SERVER_LOOK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/downloads/ServerReach.kt:186
 constant:chino-mobile:SubtitleLook.HD_PLANE_TOLERANCE,constant,chino-mobile,SubtitleLook.HD_PLANE_TOLERANCE,0.02f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:114
 constant:chino-mobile:SubtitleLook.RUBY_SIZE,constant,chino-mobile,SubtitleLook.RUBY_SIZE,0.5f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:178
 constant:chino-mobile:SubtitleLook.SUBTITLE_WIDTH_FRACTION,constant,chino-mobile,SubtitleLook.SUBTITLE_WIDTH_FRACTION,0.8f,,shared/src/androidMain/kotlin/cloud/nalet/chino/mobile/ui/player/SubtitleLook.kt:60
@@ -1775,7 +1793,7 @@ constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,Backu
 constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:53
 constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:54
 constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:79
-constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:47
+constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:48
 constant:zaentrum-portal:FrameHead.GAP,constant,zaentrum-portal,FrameHead.GAP,8,,src/automations/editor/FrameHead.tsx:9
 constant:zaentrum-portal:FrameHead.ICON_GAP,constant,zaentrum-portal,FrameHead.ICON_GAP,6,,src/automations/editor/FrameHead.tsx:11
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
@@ -1839,6 +1857,7 @@ constant:zaentrum-portal:appscall.readsAMinute,constant,zaentrum-portal,appscall
 constant:zaentrum-portal:appscall.searchReadBound,constant,zaentrum-portal,appscall.searchReadBound,3 * time.Second,,server/internal/api/appscall.go:33
 constant:zaentrum-portal:appsshow.maxCards,constant,zaentrum-portal,appsshow.maxCards,20,,server/internal/api/appsshow.go:27
 constant:zaentrum-portal:appsshow.maxListRows,constant,zaentrum-portal,appsshow.maxListRows,50,,server/internal/api/appsshow.go:28
+constant:zaentrum-portal:arch_linux_arm64.threadsData,constant,zaentrum-portal,arch_linux_arm64.threadsData,0,,server/internal/script/arch_linux_arm64.go:8
 constant:zaentrum-portal:automation.automationLeeway,constant,zaentrum-portal,automation.automationLeeway,5 * time.Second,,server/internal/pass/automation.go:29
 constant:zaentrum-portal:automationRuns.AGAIN_MS,constant,zaentrum-portal,automationRuns.AGAIN_MS,5_000,,src/lib/automationRuns.ts:168
 constant:zaentrum-portal:automationRuns.LABELLED,constant,zaentrum-portal,automationRuns.LABELLED,4,,src/lib/automationRuns.ts:299
@@ -1869,8 +1888,8 @@ constant:zaentrum-portal:automationrunread.mostStepsShown,constant,zaentrum-port
 constant:zaentrum-portal:automationrunread.runsShown,constant,zaentrum-portal,automationrunread.runsShown,50,,server/internal/api/automationrunread.go:30
 constant:zaentrum-portal:automationrunread.stepsShown,constant,zaentrum-portal,automationrunread.stepsShown,50,,server/internal/api/automationrunread.go:32
 constant:zaentrum-portal:automationruns.Places,constant,zaentrum-portal,automationruns.Places,10,,server/internal/store/automationruns.go:23
-constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:351
-constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:350
+constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.LINES,6,,src/lib/automations.ts:353
+constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:352
 constant:zaentrum-portal:automations.Silent,constant,zaentrum-portal,automations.Silent,3 * time.Minute,,server/internal/alerts/automations.go:26
 constant:zaentrum-portal:automations.otherMost,constant,zaentrum-portal,automations.otherMost,100,,server/internal/alerts/automations.go:210
 constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:621
@@ -1891,8 +1910,9 @@ constant:zaentrum-portal:bus.held,constant,zaentrum-portal,bus.held,32,,server/i
 constant:zaentrum-portal:bus.mostAtOnce,constant,zaentrum-portal,bus.mostAtOnce,200,,server/internal/factbus/bus.go:61
 constant:zaentrum-portal:bus.within,constant,zaentrum-portal,bus.within,30 * time.Second,,server/internal/factbus/bus.go:69
 constant:zaentrum-portal:capability.capabilityVersion,constant,zaentrum-portal,capability.capabilityVersion,2,,server/internal/api/capability.go:43
-constant:zaentrum-portal:check.MOST_DEEP,constant,zaentrum-portal,check.MOST_DEEP,4,,src/lib/flow/check.ts:43
-constant:zaentrum-portal:check.MOST_STEPS,constant,zaentrum-portal,check.MOST_STEPS,200,,src/lib/flow/check.ts:42
+constant:zaentrum-portal:cgo.withC,constant,zaentrum-portal,cgo.withC,true,,server/internal/script/cgo.go:5
+constant:zaentrum-portal:check.MOST_DEEP,constant,zaentrum-portal,check.MOST_DEEP,4,,src/lib/flow/check.ts:47
+constant:zaentrum-portal:check.MOST_STEPS,constant,zaentrum-portal,check.MOST_STEPS,200,,src/lib/flow/check.ts:46
 constant:zaentrum-portal:check.mostDeep,constant,zaentrum-portal,check.mostDeep,4,,server/internal/flow/check.go:92
 constant:zaentrum-portal:check.mostSteps,constant,zaentrum-portal,check.mostSteps,200,,server/internal/flow/check.go:91
 constant:zaentrum-portal:check.mostWritten,constant,zaentrum-portal,check.mostWritten,256 * 1024,,server/internal/flow/check.go:93
@@ -1968,18 +1988,30 @@ constant:zaentrum-portal:facts.begunAtOnce,constant,zaentrum-portal,facts.begunA
 constant:zaentrum-portal:facts.factsAtOnce,constant,zaentrum-portal,facts.factsAtOnce,200,,server/internal/runner/facts.go:25
 constant:zaentrum-portal:facts.mostOfNeither,constant,zaentrum-portal,facts.mostOfNeither,100,,server/internal/runner/facts.go:30
 constant:zaentrum-portal:facts.mostOfTitle,constant,zaentrum-portal,facts.mostOfTitle,20,,server/internal/runner/facts.go:29
+constant:zaentrum-portal:filter_linux.atArch,constant,zaentrum-portal,filter_linux.atArch,4,,server/internal/script/filter_linux.go:48
+constant:zaentrum-portal:filter_linux.atArgs,constant,zaentrum-portal,filter_linux.atArgs,16,,server/internal/script/filter_linux.go:49
+constant:zaentrum-portal:filter_linux.atNumber,constant,zaentrum-portal,filter_linux.atNumber,0,,server/internal/script/filter_linux.go:47
 constant:zaentrum-portal:form.MOST_WRITTEN,constant,zaentrum-portal,form.MOST_WRITTEN,256 * 1024,,src/lib/flow/form.ts:131
 constant:zaentrum-portal:frames.mostAtOnce,constant,zaentrum-portal,frames.mostAtOnce,20,,server/internal/runner/frames.go:529
 constant:zaentrum-portal:frames.mostItems,constant,zaentrum-portal,frames.mostItems,10_000,,server/internal/runner/frames.go:530
 constant:zaentrum-portal:frames.mostLines,constant,zaentrum-portal,frames.mostLines,200,,server/internal/runner/frames.go:31
 constant:zaentrum-portal:history.HISTORY_LIMIT,constant,zaentrum-portal,history.HISTORY_LIMIT,200,,src/lib/flow/history.ts:6
+constant:zaentrum-portal:host.between,constant,zaentrum-portal,host.between,50 * time.Millisecond,,server/internal/script/host.go:25
+constant:zaentrum-portal:host.mostStart,constant,zaentrum-portal,host.mostStart,10 * time.Second,,server/internal/script/host.go:23
 constant:zaentrum-portal:invites.inviteKept,constant,zaentrum-portal,invites.inviteKept,90 * 24 * time.Hour,,server/internal/store/invites.go:25
 constant:zaentrum-portal:invites.useEndTimeout,constant,zaentrum-portal,invites.useEndTimeout,5 * time.Second,,server/internal/store/invites.go:108
 constant:zaentrum-portal:katalog/client.callTimeout,constant,zaentrum-portal,katalog/client.callTimeout,6 * time.Second,,server/internal/katalog/client.go:36
 constant:zaentrum-portal:keycloak/client.callTimeout,constant,zaentrum-portal,keycloak/client.callTimeout,10 * time.Second,,server/internal/keycloak/client.go:33
 constant:zaentrum-portal:lanes.mostAllCalls,constant,zaentrum-portal,lanes.mostAllCalls,40,,server/internal/runner/lanes.go:23
 constant:zaentrum-portal:lanes.mostCalls,constant,zaentrum-portal,lanes.mostCalls,20,,server/internal/runner/lanes.go:22
+constant:zaentrum-portal:limits.mostAsks,constant,zaentrum-portal,limits.mostAsks,20,,server/internal/script/limits.go:25
+constant:zaentrum-portal:limits.mostDeep,constant,zaentrum-portal,limits.mostDeep,20,,server/internal/script/limits.go:26
+constant:zaentrum-portal:limits.mostSteps,constant,zaentrum-portal,limits.mostSteps,1_000_000,,server/internal/script/limits.go:15
+constant:zaentrum-portal:limits.mostThreads,constant,zaentrum-portal,limits.mostThreads,16,,server/internal/script/limits.go:18
+constant:zaentrum-portal:limits.mostTime,constant,zaentrum-portal,limits.mostTime,5 * time.Second,,server/internal/script/limits.go:16
 constant:zaentrum-portal:loadedAnew.AGAIN_MS,constant,zaentrum-portal,loadedAnew.AGAIN_MS,60_000,,src/lib/loadedAnew.ts:4
+constant:zaentrum-portal:lock_never.unlocked,constant,zaentrum-portal,lock_never.unlocked,false,,server/internal/script/lock_never.go:5
+constant:zaentrum-portal:lock_tests.unlocked,constant,zaentrum-portal,lock_tests.unlocked,true,,server/internal/script/lock_tests.go:5
 constant:zaentrum-portal:loop.longest,constant,zaentrum-portal,loop.longest,30 * time.Second,,server/internal/runner/loop.go:75
 constant:zaentrum-portal:loop.mostFaults,constant,zaentrum-portal,loop.mostFaults,3,,server/internal/runner/loop.go:131
 constant:zaentrum-portal:loop.mostLooks,constant,zaentrum-portal,loop.mostLooks,10,,server/internal/runner/loop.go:120
@@ -1997,6 +2029,7 @@ constant:zaentrum-portal:message.MaxAddress,constant,zaentrum-portal,message.Max
 constant:zaentrum-portal:message.foldAt,constant,zaentrum-portal,message.foldAt,78,,server/internal/mail/message.go:169
 constant:zaentrum-portal:message.lineMax,constant,zaentrum-portal,message.lineMax,998,,server/internal/mail/message.go:170
 constant:zaentrum-portal:message.wordMax,constant,zaentrum-portal,message.wordMax,75,,server/internal/mail/message.go:171
+constant:zaentrum-portal:nocgo.withC,constant,zaentrum-portal,nocgo.withC,false,,server/internal/script/nocgo.go:5
 constant:zaentrum-portal:notices.MINUTE,constant,zaentrum-portal,notices.MINUTE,60_000,,src/lib/notices.ts:84
 constant:zaentrum-portal:notices.NOTICE_POLL_MS,constant,zaentrum-portal,notices.NOTICE_POLL_MS,60_000,,src/lib/notices.ts:33
 constant:zaentrum-portal:notices.NoticesKept,constant,zaentrum-portal,notices.NoticesKept,100,,server/internal/store/notices.go:24
@@ -2420,24 +2453,24 @@ field:zaentrum-operator:Zaentrum.spec.backup.retention,field,zaentrum-operator,Z
 field:zaentrum-operator:Zaentrum.spec.backup.schedule,field,zaentrum-operator,Zaentrum.spec.backup.schedule,@daily,"Schedule is when a backup runs, as a CronJob schedule, read in TimeZone; without one, in the time zone of the cluster's controller manager.",operator/api/v1alpha1/zaentrum_types.go:290
 field:zaentrum-operator:Zaentrum.spec.backup.size,field,zaentrum-operator,Zaentrum.spec.backup.size,5Gi,"Size of the claim backups, ReadWriteOnce.",operator/api/v1alpha1/zaentrum_types.go:312
 field:zaentrum-operator:Zaentrum.spec.backup.timeZone,field,zaentrum-operator,Zaentrum.spec.backup.timeZone,,"TimeZone is the zone the schedule is read in, a name of the time zone database such as Europe/Zurich; it is written to the CronJob.",operator/api/v1alpha1/zaentrum_types.go:298
-field:zaentrum-operator:Zaentrum.spec.channel,field,zaentrum-operator,Zaentrum.spec.channel,stable,Channel selects the release train (consumed by Stage-2 auto-update).,operator/api/v1alpha1/zaentrum_types.go:836
-field:zaentrum-operator:Zaentrum.spec.databases.chino,field,zaentrum-operator,Zaentrum.spec.databases.chino,chino,,operator/api/v1alpha1/zaentrum_types.go:751
-field:zaentrum-operator:Zaentrum.spec.databases.external.host,field,zaentrum-operator,Zaentrum.spec.databases.external.host,,"Host of the shared cluster, e.g.",operator/api/v1alpha1/zaentrum_types.go:788
-field:zaentrum-operator:Zaentrum.spec.databases.external.port,field,zaentrum-operator,Zaentrum.spec.databases.external.port,5432,,operator/api/v1alpha1/zaentrum_types.go:791
-field:zaentrum-operator:Zaentrum.spec.databases.external.sslmode,field,zaentrum-operator,Zaentrum.spec.databases.external.sslmode,require,"One of: """", disable, allow, prefer, require, verify-ca, verify-full.",operator/api/v1alpha1/zaentrum_types.go:795
-field:zaentrum-operator:Zaentrum.spec.databases.katalog,field,zaentrum-operator,Zaentrum.spec.databases.katalog,katalog,,operator/api/v1alpha1/zaentrum_types.go:756
-field:zaentrum-operator:Zaentrum.spec.databases.keycloak,field,zaentrum-operator,Zaentrum.spec.databases.keycloak,keycloak,Keycloak is the name of Keycloak's database.,operator/api/v1alpha1/zaentrum_types.go:765
-field:zaentrum-operator:Zaentrum.spec.databases.mode,field,zaentrum-operator,Zaentrum.spec.databases.mode,perApp,"Mode is ""perApp"" (a DB per service), ""single"", or ""external"" (shared cluster).",operator/api/v1alpha1/zaentrum_types.go:746
-field:zaentrum-operator:Zaentrum.spec.databases.portal,field,zaentrum-operator,Zaentrum.spec.databases.portal,portal,Portal is the name of the portal's database.,operator/api/v1alpha1/zaentrum_types.go:773
+field:zaentrum-operator:Zaentrum.spec.channel,field,zaentrum-operator,Zaentrum.spec.channel,stable,Channel selects the release train (consumed by Stage-2 auto-update).,operator/api/v1alpha1/zaentrum_types.go:837
+field:zaentrum-operator:Zaentrum.spec.databases.chino,field,zaentrum-operator,Zaentrum.spec.databases.chino,chino,,operator/api/v1alpha1/zaentrum_types.go:752
+field:zaentrum-operator:Zaentrum.spec.databases.external.host,field,zaentrum-operator,Zaentrum.spec.databases.external.host,,"Host of the shared cluster, e.g.",operator/api/v1alpha1/zaentrum_types.go:789
+field:zaentrum-operator:Zaentrum.spec.databases.external.port,field,zaentrum-operator,Zaentrum.spec.databases.external.port,5432,,operator/api/v1alpha1/zaentrum_types.go:792
+field:zaentrum-operator:Zaentrum.spec.databases.external.sslmode,field,zaentrum-operator,Zaentrum.spec.databases.external.sslmode,require,"One of: """", disable, allow, prefer, require, verify-ca, verify-full.",operator/api/v1alpha1/zaentrum_types.go:796
+field:zaentrum-operator:Zaentrum.spec.databases.katalog,field,zaentrum-operator,Zaentrum.spec.databases.katalog,katalog,,operator/api/v1alpha1/zaentrum_types.go:757
+field:zaentrum-operator:Zaentrum.spec.databases.keycloak,field,zaentrum-operator,Zaentrum.spec.databases.keycloak,keycloak,Keycloak is the name of Keycloak's database.,operator/api/v1alpha1/zaentrum_types.go:766
+field:zaentrum-operator:Zaentrum.spec.databases.mode,field,zaentrum-operator,Zaentrum.spec.databases.mode,perApp,"Mode is ""perApp"" (a DB per service), ""single"", or ""external"" (shared cluster).",operator/api/v1alpha1/zaentrum_types.go:747
+field:zaentrum-operator:Zaentrum.spec.databases.portal,field,zaentrum-operator,Zaentrum.spec.databases.portal,portal,Portal is the name of the portal's database.,operator/api/v1alpha1/zaentrum_types.go:774
 field:zaentrum-operator:Zaentrum.spec.eventStreaming.bootstrap,field,zaentrum-operator,Zaentrum.spec.eventStreaming.bootstrap,,"Bootstrap is the external bootstrap server list, e.g.",operator/api/v1alpha1/zaentrum_types.go:705
 field:zaentrum-operator:Zaentrum.spec.eventStreaming.certSecret,field,zaentrum-operator,Zaentrum.spec.eventStreaming.certSecret,,CertSecret names a secret IN THIS NAMESPACE holding user.crt/user.key/ ca.crt (a copied KafkaUser secret) for mTLS; empty = plaintext.,operator/api/v1alpha1/zaentrum_types.go:710
-field:zaentrum-operator:Zaentrum.spec.eventStreaming.groupPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.groupPrefix,,GroupPrefix is the per-instance consumer-group namespace on a shared broker (e.g.,operator/api/v1alpha1/zaentrum_types.go:727
+field:zaentrum-operator:Zaentrum.spec.eventStreaming.groupPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.groupPrefix,,GroupPrefix is the per-instance consumer-group namespace on a shared broker (e.g.,operator/api/v1alpha1/zaentrum_types.go:728
 field:zaentrum-operator:Zaentrum.spec.eventStreaming.mode,field,zaentrum-operator,Zaentrum.spec.eventStreaming.mode,bundled,"Mode is ""bundled"" (default) or ""external"". One of: bundled, external.",operator/api/v1alpha1/zaentrum_types.go:700
 field:zaentrum-operator:Zaentrum.spec.eventStreaming.topicPrefix,field,zaentrum-operator,Zaentrum.spec.eventStreaming.topicPrefix,"""stube.""",TopicPrefix is the per-tenant topic namespace on a shared cluster (e.g.,operator/api/v1alpha1/zaentrum_types.go:716
 field:zaentrum-operator:Zaentrum.spec.features.gpu,field,zaentrum-operator,Zaentrum.spec.features.gpu,false,GPU enables hardware (NVENC) transcoding on the stream plane.,operator/api/v1alpha1/zaentrum_types.go:468
 field:zaentrum-operator:Zaentrum.spec.features.kafka,field,zaentrum-operator,Zaentrum.spec.features.kafka,true,Kafka enables the bundled single-node event-stream broker.,operator/api/v1alpha1/zaentrum_types.go:473
 field:zaentrum-operator:Zaentrum.spec.features.pipeline,field,zaentrum-operator,Zaentrum.spec.features.pipeline,false,Pipeline enables the media pipeline (analyzer/packager/transcoder/katalog-ingest).,operator/api/v1alpha1/zaentrum_types.go:478
-field:zaentrum-operator:Zaentrum.spec.hostname,field,zaentrum-operator,Zaentrum.spec.hostname,zaentrum.localhost,Hostname is the public host: issuer host + ingress host + KC_HOSTNAME.,operator/api/v1alpha1/zaentrum_types.go:846
+field:zaentrum-operator:Zaentrum.spec.hostname,field,zaentrum-operator,Zaentrum.spec.hostname,zaentrum.localhost,Hostname is the public host: issuer host + ingress host + KC_HOSTNAME.,operator/api/v1alpha1/zaentrum_types.go:847
 field:zaentrum-operator:Zaentrum.spec.identity.audience,field,zaentrum-operator,Zaentrum.spec.identity.audience,chino,Audience is the expected token audience services validate against.,operator/api/v1alpha1/zaentrum_types.go:93
 field:zaentrum-operator:Zaentrum.spec.identity.clientId,field,zaentrum-operator,Zaentrum.spec.identity.clientId,chino-web,ClientID is the public OIDC client id the web SPA authenticates as.,operator/api/v1alpha1/zaentrum_types.go:59
 field:zaentrum-operator:Zaentrum.spec.identity.exposeAdminConsole,field,zaentrum-operator,Zaentrum.spec.identity.exposeAdminConsole,,"ExposeAdminConsole publishes the bundled Keycloak's admin console and its admin API on the public host, under /auth/admin.",operator/api/v1alpha1/zaentrum_types.go:115
@@ -2448,8 +2481,8 @@ field:zaentrum-operator:Zaentrum.spec.identity.mobileClientId,field,zaentrum-ope
 field:zaentrum-operator:Zaentrum.spec.identity.mobileRedirectUris,field,zaentrum-operator,Zaentrum.spec.identity.mobileRedirectUris,,"MobileRedirectURIs are redirect URIs of phone and tablet apps, each an app's id and "":/oauth/callback"", which chino-api names in /api/config: an app signs in…",operator/api/v1alpha1/zaentrum_types.go:88
 field:zaentrum-operator:Zaentrum.spec.identity.mode,field,zaentrum-operator,Zaentrum.spec.identity.mode,bundled,"Mode is ""bundled"" (ship Keycloak) or ""external"" (federate).",operator/api/v1alpha1/zaentrum_types.go:49
 field:zaentrum-operator:Zaentrum.spec.identity.tvClientId,field,zaentrum-operator,Zaentrum.spec.identity.tvClientId,,"TVClientID is the public client the TV apps sign in through, with the device authorization grant and PKCE (S256); chino-api advertises it in /api/config.",operator/api/v1alpha1/zaentrum_types.go:66
-field:zaentrum-operator:Zaentrum.spec.imagePullSecrets,field,zaentrum-operator,Zaentrum.spec.imagePullSecrets,,ImagePullSecrets are added to every workload (private registries).,operator/api/v1alpha1/zaentrum_types.go:946
-field:zaentrum-operator:Zaentrum.spec.keycloak.image,field,zaentrum-operator,Zaentrum.spec.keycloak.image,"""quay.io/keycloak/keycloak:26.0.7""",Image is the bundled Keycloak container image.,operator/api/v1alpha1/zaentrum_types.go:803
+field:zaentrum-operator:Zaentrum.spec.imagePullSecrets,field,zaentrum-operator,Zaentrum.spec.imagePullSecrets,,ImagePullSecrets are added to every workload (private registries).,operator/api/v1alpha1/zaentrum_types.go:947
+field:zaentrum-operator:Zaentrum.spec.keycloak.image,field,zaentrum-operator,Zaentrum.spec.keycloak.image,"""quay.io/keycloak/keycloak:26.0.7""",Image is the bundled Keycloak container image.,operator/api/v1alpha1/zaentrum_types.go:804
 field:zaentrum-operator:Zaentrum.spec.liveWorker.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.enabled,false,"Enabled renders the live worker: the Deployment and the Service live-worker, and chino-stream's LIVE_WORKER_URL and LIVE_WORKER_MODE.",operator/api/v1alpha1/zaentrum_types.go:552
 field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.enabled,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.enabled,,"Enabled asks for the GPU, the default: nvidia.com/gpu, the toleration and the node selector below, the worker's CUDA backend and NVIDIA_DRIVER_CAPABILITIES=a…",operator/api/v1alpha1/zaentrum_types.go:610
 field:zaentrum-operator:Zaentrum.spec.liveWorker.gpu.nodeSelector,field,zaentrum-operator,Zaentrum.spec.liveWorker.gpu.nodeSelector,"the transcoder's, nvidia",NodeSelector picks the nodes the worker runs on.,operator/api/v1alpha1/zaentrum_types.go:615
@@ -2467,7 +2500,7 @@ field:zaentrum-operator:Zaentrum.spec.mail.port,field,zaentrum-operator,Zaentrum
 field:zaentrum-operator:Zaentrum.spec.mail.secretName,field,zaentrum-operator,Zaentrum.spec.mail.secretName,,"SecretName names a Secret in the platform's namespace with the key password, the password of user: a name a Secret can have, lowercase letters, digits, hyphe…",operator/api/v1alpha1/zaentrum_types.go:394
 field:zaentrum-operator:Zaentrum.spec.mail.user,field,zaentrum-operator,Zaentrum.spec.mail.user,the platform does not sign in,User is the name the platform signs in to the server with.,operator/api/v1alpha1/zaentrum_types.go:384
 field:zaentrum-operator:Zaentrum.spec.network.issuerHostAliasIP,field,zaentrum-operator,Zaentrum.spec.network.issuerHostAliasIP,,IssuerHostAliasIP adds a hostAliases entry (this IP → the public host) to the OIDC validators so in-cluster token validation reaches an edge-terminated HTTPS…,operator/api/v1alpha1/zaentrum_types.go:629
-field:zaentrum-operator:Zaentrum.spec.partOf,field,zaentrum-operator,Zaentrum.spec.partOf,the namespace,PartOf sets the app.kubernetes.io/part-of label value (default: the namespace).,operator/api/v1alpha1/zaentrum_types.go:950
+field:zaentrum-operator:Zaentrum.spec.partOf,field,zaentrum-operator,Zaentrum.spec.partOf,the namespace,PartOf sets the app.kubernetes.io/part-of label value (default: the namespace).,operator/api/v1alpha1/zaentrum_types.go:951
 field:zaentrum-operator:Zaentrum.spec.pipeline.encoder,field,zaentrum-operator,Zaentrum.spec.pipeline.encoder,gpu,"Encoder is where the transcoder encodes. One of: gpu, cpu.",operator/api/v1alpha1/zaentrum_types.go:494
 field:zaentrum-operator:Zaentrum.spec.pipeline.extraLadder,field,zaentrum-operator,Zaentrum.spec.pipeline.extraLadder,,"ExtraLadder is the ladder for a title's extras (trailers, featurettes) (EXTRA_LADDER); empty: the transcoder's default, 720p and 480p H.264.",operator/api/v1alpha1/zaentrum_types.go:510
 field:zaentrum-operator:Zaentrum.spec.pipeline.hlsSubtitles,field,zaentrum-operator,Zaentrum.spec.pipeline.hlsSubtitles,,HLSSubtitles names the WebVTT subtitle renditions in the HLS master playlist (the packager's HLS_SUBTITLES).,operator/api/v1alpha1/zaentrum_types.go:531
@@ -2475,12 +2508,12 @@ field:zaentrum-operator:Zaentrum.spec.pipeline.ladder,field,zaentrum-operator,Za
 field:zaentrum-operator:Zaentrum.spec.pipeline.preferredLanguages,field,zaentrum-operator,Zaentrum.spec.pipeline.preferredLanguages,the order of the catalog's language list,"PreferredLanguages orders which audio language is the default, e.g.",operator/api/v1alpha1/zaentrum_types.go:537
 field:zaentrum-operator:Zaentrum.spec.pipeline.segmentSeconds,field,zaentrum-operator,Zaentrum.spec.pipeline.segmentSeconds,"theirs, 6","SegmentSeconds is the length of an HLS segment, and so the transcoder's keyframe interval: SEGMENT_SECONDS of both workers.",operator/api/v1alpha1/zaentrum_types.go:517
 field:zaentrum-operator:Zaentrum.spec.pipeline.surroundAudio,field,zaentrum-operator,Zaentrum.spec.pipeline.surroundAudio,off,"SurroundAudio adds a 5.1 rendition of each surround track beside its stereo one (the packager's SURROUND_AUDIO): off, eac3 or ac3. One of: off, eac3, ac3.",operator/api/v1alpha1/zaentrum_types.go:525
-field:zaentrum-operator:Zaentrum.spec.replicas,field,zaentrum-operator,Zaentrum.spec.replicas,,"Replicas overrides the replica count of individual app-tier Deployments by name, e.g.",operator/api/v1alpha1/zaentrum_types.go:958
+field:zaentrum-operator:Zaentrum.spec.replicas,field,zaentrum-operator,Zaentrum.spec.replicas,,"Replicas overrides the replica count of individual app-tier Deployments by name, e.g.",operator/api/v1alpha1/zaentrum_types.go:959
 field:zaentrum-operator:Zaentrum.spec.routing.hosts.chino,field,zaentrum-operator,Zaentrum.spec.routing.hosts.chino,,"Chino is the host serving the chino SPA at ""/"", e.g.",operator/api/v1alpha1/zaentrum_types.go:689
 field:zaentrum-operator:Zaentrum.spec.routing.mode,field,zaentrum-operator,Zaentrum.spec.routing.mode,pathRouted,"Mode is ""pathRouted"" (everything on Hostname — profile B1, the default) or ""subdomains"" (chino gets its own host serving the SPA at /; additive — the path-ro…",operator/api/v1alpha1/zaentrum_types.go:678
 field:zaentrum-operator:Zaentrum.spec.routing.provisionIngress,field,zaentrum-operator,Zaentrum.spec.routing.provisionIngress,true,ProvisionIngress renders a plain-Kubernetes Ingress.,operator/api/v1alpha1/zaentrum_types.go:666
 field:zaentrum-operator:Zaentrum.spec.routing.provisionRoutes,field,zaentrum-operator,Zaentrum.spec.routing.provisionRoutes,false,ProvisionRoutes renders OpenShift Routes (single-origin paths).,operator/api/v1alpha1/zaentrum_types.go:670
-field:zaentrum-operator:Zaentrum.spec.secrets.external,field,zaentrum-operator,Zaentrum.spec.secrets.external,,External means the platform's Secrets are pre-created (e.g.,operator/api/v1alpha1/zaentrum_types.go:738
+field:zaentrum-operator:Zaentrum.spec.secrets.external,field,zaentrum-operator,Zaentrum.spec.secrets.external,,External means the platform's Secrets are pre-created (e.g.,operator/api/v1alpha1/zaentrum_types.go:739
 field:zaentrum-operator:Zaentrum.spec.storage.className,field,zaentrum-operator,Zaentrum.spec.storage.className,,ClassName is an optional StorageClass for all platform PVCs.,operator/api/v1alpha1/zaentrum_types.go:127
 field:zaentrum-operator:Zaentrum.spec.storage.kafkaNode,field,zaentrum-operator,Zaentrum.spec.storage.kafkaNode,,"KafkaNode pins the bundled Kafka broker to a node (kubernetes.io/hostname), required when KafkaPVC is a node-local volume.",operator/api/v1alpha1/zaentrum_types.go:152
 field:zaentrum-operator:Zaentrum.spec.storage.kafkaPvc,field,zaentrum-operator,Zaentrum.spec.storage.kafkaPvc,,KafkaPVC names a pre-created PVC to back the bundled Kafka broker's log dir so topics survive a pod restart/reschedule.,operator/api/v1alpha1/zaentrum_types.go:147
@@ -2493,14 +2526,14 @@ field:zaentrum-operator:Zaentrum.spec.storage.postgres.className,field,zaentrum-
 field:zaentrum-operator:Zaentrum.spec.storage.postgres.migrate,field,zaentrum-operator,Zaentrum.spec.storage.postgres.migrate,,"Migrate moves a database that lives anywhere else — on emptyDir, where the bundled Postgres kept it before it was persistent, or on another claim — onto the…",operator/api/v1alpha1/zaentrum_types.go:220
 field:zaentrum-operator:Zaentrum.spec.storage.postgres.size,field,zaentrum-operator,Zaentrum.spec.storage.postgres.size,"""10Gi""","Size of the claim created for it, postgres-data.",operator/api/v1alpha1/zaentrum_types.go:201
 field:zaentrum-operator:Zaentrum.spec.storage.provisionMedia,field,zaentrum-operator,Zaentrum.spec.storage.provisionMedia,true,ProvisionMedia controls whether the chart creates the media PVC.,operator/api/v1alpha1/zaentrum_types.go:141
-field:zaentrum-operator:Zaentrum.spec.timeZone,field,zaentrum-operator,Zaentrum.spec.timeZone,UTC,"TimeZone is the platform's time zone, a name of the time zone database such as Europe/Zurich: portal-api reads a schedule and a time of day in it, and judges…",operator/api/v1alpha1/zaentrum_types.go:908
+field:zaentrum-operator:Zaentrum.spec.timeZone,field,zaentrum-operator,Zaentrum.spec.timeZone,UTC,"TimeZone is the platform's time zone, a name of the time zone database such as Europe/Zurich: portal-api reads a schedule and a time of day in it, and judges…",operator/api/v1alpha1/zaentrum_types.go:909
 field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.group,field,zaentrum-operator,Zaentrum.spec.tls.issuerRef.group,cert-manager,"Group is the issuer's API group, for an external issuer.",operator/api/v1alpha1/zaentrum_types.go:256
 field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.kind,field,zaentrum-operator,Zaentrum.spec.tls.issuerRef.kind,Issuer,"Kind is Issuer or ClusterIssuer. One of: Issuer, ClusterIssuer.",operator/api/v1alpha1/zaentrum_types.go:251
 field:zaentrum-operator:Zaentrum.spec.tls.issuerRef.name,field,zaentrum-operator,Zaentrum.spec.tls.issuerRef.name,,Name of the Issuer (in the platform's namespace) or ClusterIssuer.,operator/api/v1alpha1/zaentrum_types.go:246
 field:zaentrum-operator:Zaentrum.spec.tls.secretName,field,zaentrum-operator,Zaentrum.spec.tls.secretName,zaentrum-tls,"SecretName is a kubernetes.io/tls Secret in the platform's namespace, with tls.crt (the certificate and its chain) and tls.key, for hostname and, in subdomai…",operator/api/v1alpha1/zaentrum_types.go:233
-field:zaentrum-operator:Zaentrum.spec.update.mode,field,zaentrum-operator,Zaentrum.spec.update.mode,manual,"Mode is ""manual"" (default) or ""auto"".",operator/api/v1alpha1/zaentrum_types.go:811
-field:zaentrum-operator:Zaentrum.spec.verification.enabled,field,zaentrum-operator,Zaentrum.spec.verification.enabled,true,"Enabled runs the checks after every update that leaves the platform Ready, and whenever the zaentrum.io/verify-request annotation changes.",operator/api/v1alpha1/zaentrum_types.go:828
-field:zaentrum-operator:Zaentrum.spec.version,field,zaentrum-operator,Zaentrum.spec.version,latest,Version is the image tag applied to every ghcr.io/zaentrum/* image.,operator/api/v1alpha1/zaentrum_types.go:841
+field:zaentrum-operator:Zaentrum.spec.update.mode,field,zaentrum-operator,Zaentrum.spec.update.mode,manual,"Mode is ""manual"" (default) or ""auto"".",operator/api/v1alpha1/zaentrum_types.go:812
+field:zaentrum-operator:Zaentrum.spec.verification.enabled,field,zaentrum-operator,Zaentrum.spec.verification.enabled,true,"Enabled runs the checks after every update that leaves the platform Ready, and whenever the zaentrum.io/verify-request annotation changes.",operator/api/v1alpha1/zaentrum_types.go:829
+field:zaentrum-operator:Zaentrum.spec.version,field,zaentrum-operator,Zaentrum.spec.version,latest,Version is the image tag applied to every ghcr.io/zaentrum/* image.,operator/api/v1alpha1/zaentrum_types.go:842
 field:zaentrum-operator:Zaentrum.spec.vpn.clusterCIDRs,field,zaentrum-operator,Zaentrum.spec.vpn.clusterCIDRs,,"ClusterCIDRs are the cluster's pod and service networks, e.g.",operator/api/v1alpha1/zaentrum_types.go:659
 field:zaentrum-operator:Zaentrum.spec.vpn.proxy,field,zaentrum-operator,Zaentrum.spec.vpn.proxy,,"Proxy is the VPN's SOCKS5 proxy: a socks5:// or socks5h:// URL with a host — a DNS name, an IPv4 address or an IPv6 one in brackets — and a port, and nothing…",operator/api/v1alpha1/zaentrum_types.go:650
 field:zaentrum-operator:ZaentrumAddon.spec.chart.digest,field,zaentrum-operator,ZaentrumAddon.spec.chart.digest,,Digest pins the exact chart archive; a fetched archive that does not match is refused.,operator/api/v1alpha1/zaentrumaddon_types.go:42
@@ -3001,8 +3034,8 @@ route:zaentrum-portal:DELETE /api/portal/spaces/{key},route,zaentrum-portal,DELE
 route:zaentrum-portal:DELETE /api/portal/tiles/{key},route,zaentrum-portal,DELETE /api/portal/tiles/{key},,,server/internal/api/api.go:339
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+},,,server/internal/api/automations.go:48
 route:zaentrum-portal:DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route,zaentrum-portal,DELETE /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,,,server/internal/api/automations.go:51
-route:zaentrum-portal:GET /actuator/health/liveness,route,zaentrum-portal,GET /actuator/health/liveness,,,server/cmd/server/main.go:129
-route:zaentrum-portal:GET /actuator/health/readiness,route,zaentrum-portal,GET /actuator/health/readiness,,,server/cmd/server/main.go:130
+route:zaentrum-portal:GET /actuator/health/liveness,route,zaentrum-portal,GET /actuator/health/liveness,,,server/cmd/server/main.go:139
+route:zaentrum-portal:GET /actuator/health/readiness,route,zaentrum-portal,GET /actuator/health/readiness,,,server/cmd/server/main.go:140
 route:zaentrum-portal:GET /api/portal/accounts/{sub},route,zaentrum-portal,GET /api/portal/accounts/{sub},,,server/internal/api/api.go:259
 route:zaentrum-portal:GET /api/portal/addon-charts,route,zaentrum-portal,GET /api/portal/addon-charts,,,server/internal/api/api.go:319
 route:zaentrum-portal:GET /api/portal/addon-charts/{name},route,zaentrum-portal,GET /api/portal/addon-charts/{name},,,server/internal/api/api.go:321
@@ -3052,7 +3085,7 @@ route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/draft,route
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs,route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/runs,,,server/internal/api/automations.go:65
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions,,,server/internal/api/automations.go:52
 route:zaentrum-portal:GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},route,zaentrum-portal,GET /automations/{name:[a-z0-9-]+\.[a-z0-9-]+}/versions/{number:[0-9]+},,,server/internal/api/automations.go:53
-route:zaentrum-portal:GET /healthz,route,zaentrum-portal,GET /healthz,,,server/cmd/server/main.go:128
+route:zaentrum-portal:GET /healthz,route,zaentrum-portal,GET /healthz,,,server/cmd/server/main.go:138
 route:zaentrum-portal:PATCH /api/portal/addon-charts/{name},route,zaentrum-portal,PATCH /api/portal/addon-charts/{name},,,server/internal/api/api.go:322
 route:zaentrum-portal:PATCH /api/portal/addons/{addon}/contributions/{key},route,zaentrum-portal,PATCH /api/portal/addons/{addon}/contributions/{key},,,server/internal/api/api.go:313
 route:zaentrum-portal:PATCH /api/portal/alerts/settings,route,zaentrum-portal,PATCH /api/portal/alerts/settings,,,server/internal/api/api.go:411
@@ -3138,6 +3171,7 @@ screen:chino-mobile:AddServerScreen,screen,chino-mobile,AddServerScreen,,,shared
 screen:chino-mobile:AddonPageScreen,screen,chino-mobile,AddonPageScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/addons/AddonPageScreen.kt:1
 screen:chino-mobile:AuthScreen,screen,chino-mobile,AuthScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AuthScreen.kt:1
 screen:chino-mobile:BrowseSection,screen,chino-mobile,BrowseSection,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/browse/BrowseSection.kt:1
+screen:chino-mobile:ControlsView,screen,chino-mobile,ControlsView,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/ControlsView.kt:1
 screen:chino-mobile:DetailScreen,screen,chino-mobile,DetailScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:1
 screen:chino-mobile:DownloadsSection,screen,chino-mobile,DownloadsSection,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/downloads/DownloadsSection.kt:1
 screen:chino-mobile:GroupCard,screen,chino-mobile,GroupCard,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/components/GroupCard.kt:1
@@ -3151,6 +3185,7 @@ screen:chino-mobile:ProfileScreen,screen,chino-mobile,ProfileScreen,,,shared/src
 screen:chino-mobile:SearchResultsSection,screen,chino-mobile,SearchResultsSection,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/search/SearchResultsSection.kt:1
 screen:chino-mobile:SettingsScreen,screen,chino-mobile,SettingsScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/settings/SettingsScreen.kt:1
 screen:chino-mobile:ShellView,screen,chino-mobile,ShellView,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/shell/ShellView.kt:1
+screen:chino-mobile:TracksPanel,screen,chino-mobile,TracksPanel,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/TracksPanel.kt:1
 screen:chino-mobile:WatchHistoryScreen,screen,chino-mobile,WatchHistoryScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/profile/WatchHistoryScreen.kt:1
 screen:chino-mobile:WatchlistScreen,screen,chino-mobile,WatchlistScreen,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/watchlist/WatchlistScreen.kt:1
 screen:chino-mobile:ZapFirstCard,screen,chino-mobile,ZapFirstCard,,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/zap/ZapFirstCard.kt:1

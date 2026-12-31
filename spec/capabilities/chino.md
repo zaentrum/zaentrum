@@ -539,31 +539,31 @@ Playing on a TV from a phone or a computer. Specified in [chapter 14](../chino/c
 | Capability | Who | Web | Phone | Android TV | Samsung TV | Spec |
 |---|---|---|---|---|---|---|
 | Cast a title to a TV on the network, going on where the phone was | person | no | partial | — | — | [14.3](../chino/casting.md#143-the-cast-button), [14.4.4](../chino/casting.md#1444-handing-over), [11.12](../chino/playback.md#1112-picture-in-picture-airplay-and-the-lock-screen) |
-| Control the TV from the phone while casting, also from the lock screen | person | — | partial | — | — | [14.4.1](../chino/casting.md#1441-the-bar), [14.4.2](../chino/casting.md#1442-the-full-controls), [14.4.3](../chino/casting.md#1443-outside-the-app) |
+| Control the TV from the phone while casting, also from the lock screen | person | — | partial | — | — | [14.4.1](../chino/casting.md#1441-the-bar), [14.4.2](../chino/casting.md#1442-the-full-controls), [14.4.3](../chino/casting.md#1443-outside-the-app), [14.7.4](../chino/casting.md#1474-the-full-controls) |
 | Show the title's subtitles on the TV while casting, every kind | system | — | partial | — | — | [14.4.2](../chino/casting.md#1442-the-full-controls) |
 | Say when the TV can't play a title, after one more try where that can help | system | — | partial | — | — | [14.5](../chino/casting.md#145-when-the-tv-cant-play-a-title) |
 | Stop casting when the account signs out or changes, keeping its place | system | — | partial | — | — | [14.4.5](../chino/casting.md#1445-changing-accounts) |
 | Start chino on a TV on the same network from a phone, playing as the person who sent it | person | no | no | no | no | [14.6](../chino/casting.md#146-starting-chino-on-a-tv), [14.6.1](../chino/casting.md#1461-the-request), [14.6.2](../chino/casting.md#1462-which-server-the-tv-asks), [14.6.3](../chino/casting.md#1463-where-the-receiver-page-is-served) |
 | See on each of one's devices what plays on the others | person | built | built | built | no | [14.7.1](../chino/casting.md#1471-which-devices), [14.7.2](../chino/casting.md#1472-the-bar), [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.8](../chino/casting.md#1478-when-nothing-plays), [portal people](../portal/people.md) |
-| Control what plays on another of one's devices | person | built | partial | built | no | [14.7.4](../chino/casting.md#1474-the-full-controls), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.6](../chino/casting.md#1476-a-tv-that-is-controlled), [14.7.10](../chino/casting.md#14710-outside-the-app), [14.7.11](../chino/casting.md#14711-when-a-device-or-the-server-doesnt-answer), [portal people](../portal/people.md) |
-| Move what plays to another of one's devices, or start a title there | person | built | no | no | no | [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.7](../chino/casting.md#1477-moving-a-title), [portal people](../portal/people.md) |
+| Control what plays on another of one's devices | person | built | built | built | no | [14.7.4](../chino/casting.md#1474-the-full-controls), [14.7.5](../chino/casting.md#1475-a-tv-as-the-remote), [14.7.6](../chino/casting.md#1476-a-tv-that-is-controlled), [14.7.10](../chino/casting.md#14710-outside-the-app), [14.7.11](../chino/casting.md#14711-when-a-device-or-the-server-doesnt-answer), [portal people](../portal/people.md) |
+| Move what plays to another of one's devices, or start a title there | person | built | built | no | no | [14.7.3](../chino/casting.md#1473-the-list-of-devices), [14.7.7](../chino/casting.md#1477-moving-a-title), [portal people](../portal/people.md) |
 | Leave a device out of what one's other devices show | person | built | built | built | no | [14.7.1](../chino/casting.md#1471-which-devices), [16.3](../chino/settings.md#163-settings) |
 
 - Cast a title to a TV on the network, going on where the phone was: the Android app with Google Cast, not yet tried on a real Cast device; iOS sends to a screen with AirPlay from the player
-- Control the TV from the phone while casting, also from the lock screen: the Android app only: the bar, the full controls, the notification; the TV's audio tracks by the stream's names
+- Control the TV from the phone while casting, also from the lock screen: the Android app only: chino's bar and full controls (14.C19, C21, in no release yet), Google's notification
 - Show the title's subtitles on the TV while casting, every kind: text subtitles only, as WebVTT: picture subtitles are left out, and a styled one goes as its plain copy
 - Say when the TV can't play a title, after one more try where that can help: the Android app only; a warning in the bar's place, with details; casting stops, the title stays paused on the phone
 - Stop casting when the account signs out or changes, keeping its place: the Android app only; the questions before signing out say casting stops; a switch says so after, in a toast
 - Start chino on a TV on the same network from a phone, playing as the person who sent it: the TV is on; chino need not be open or signed in there; none of it: a phone finds Google Cast devices and AirPlay screens alone
 - See on each of one's devices what plays on the others: web, phone, Android TV: 14.C18, C19, C22, in no release yet; the Samsung TV shows nothing yet (14.C23)
-- Control what plays on another of one's devices: in no release yet: full controls on web and Android TV (14.C20, C22); the phone only plays and pauses; all three obey (14.C14-C16)
-- Move what plays to another of one's devices, or start a title there: in no release yet: the web moves and starts (14.C13, C24); the other apps don't; both devices have chino open
+- Control what plays on another of one's devices: in no release yet: full controls on web, phone, Android TV (14.C20-C22), all obey; no lock screen for another device (14.C29)
+- Move what plays to another of one's devices, or start a title there: in no release yet: web and phone move and start (14.C13, C24, C25); the TVs don't; both devices have chino open
 - Leave a device out of what one's other devices show: a switch in the device's settings, in no release yet; not on the Samsung TV (14.C17)
 
 | Key | Changes | Next | Served by | Settings |
 |---|---|---|---|---|
 | `cast-title` | 11.C10, 14.C1, 14.C8, 14.C9 | build | `chino-api POST /api/v1/me/stream-token`, `chino-api GET /api/v1/items/{id}/play/master.m3u8`, `chino-api GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/*` and 1 more | `stream-token-lifetime` |
-| `control-cast` | 14.C2, 14.C8 | build | `chino-api POST /api/v1/items/{id}/progress` | `progress-save-interval`, `seek-step` |
+| `control-cast` | 14.C2, 14.C8, 14.C19, 14.C21 | build | `chino-api POST /api/v1/items/{id}/progress` | `progress-save-interval`, `seek-step` |
 | `show-cast-subtitles` | 14.C4 | build | `chino-api GET /api/v1/play/subs/{id}.vtt`, `chino-api GET /cast/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt`, `chino-api GET /cast/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8` and 6 more | — |
 | `report-cast-failure` | 14.C3 | build | — | — |
 | `stop-cast-on-account-change` | 13.C5, 16.C14 | build | `chino-api POST /api/v1/items/{id}/progress` | — |
