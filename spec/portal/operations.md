@@ -3369,34 +3369,73 @@ reached, under `points`:
 
 A script stands in its step, as `code`, in Starlark, a language made to be
 embedded, that reads as Python does. The step's `calls[]` names the commands it
-calls. It defines `run(input)` and returns the step's answer.
+calls. It defines `run(input)` and returns the step's answer: a map of plain
+JSON.
 
-- **Given:** what started the run, the parameters, the answers of the steps
-  before by their ids, in an `each` the `item` and its `index`, and `run`, with
-  the run's `id` and when it `began`. Nothing else.
+Built, in no release yet.
+
+- **Given:** what started the run, `start`; the parameters, `setting`; the
+  answers of the steps before by their ids; in an `each` the `item` and its
+  `index`; and `run`, with the run's `id` and when it `began`, in UTC. Nothing
+  else.
 - **Two functions beside the language's own:** `plan(command, params)` and
   `call(command, params)`, for the commands of `calls[]` alone, with inputs they
-  declare and none empty. A command
-  that declares a plan is refused where its plan was not asked for before, in
-  the same run and with the same inputs; one plan is good for one call. The
-  runner writes each into the run log as a step's.
+  declare and none empty. A command that declares a plan is refused where the
+  script did not ask for that plan first, with the same inputs; one plan is good
+  for one call. A plan has no age, as for any other step: after a pause the call
+  goes by it, and what was sent is sent again for 6 days. The runner writes each
+  ask into the run log as a step's, and each counts as a step of the run.
+- **One ask at a time.** At a plan or a call the script's process ends, and once
+  the answer is there the script begins again with the answers so far. A script
+  that begins again and asks for something else than the log holds, or for less,
+  ends as `script-error`.
 - **Nothing else reaches out:** no network, no file, no clock, no random
   number, no process, no module, and nothing kept from one run to the next.
 - **It runs in a process of its own**, which starts with an empty environment
-  and nothing open but the pipe to portal-api: neither the portal's database
+  and nothing open but the pipes to portal-api: neither the portal's database
   sign-in nor its key is in it. The system refuses it every file, every
   connection and every further process.
-- **Its limits:** 1,000,000 steps of the language, 5 seconds of its own time,
-  not counting an action's, 64 MiB of memory, 256 KiB given and 64 KiB
-  returned. portal-api holds the time and the memory from outside the process,
-  and ends it past either.
+- **Its limits:** 1,000,000 steps of the language, 5 seconds by the clock, not
+  counting an action's, 64 MiB of memory, 256 KiB given, 20 asks, an answer of
+  at most 256 KiB to one and 1 MiB to all together, and 64 KiB returned, at
+  most 20 levels deep. portal-api holds the time and the memory from outside
+  the process, and ends it past either. Past a limit the reason is `over-limit`;
+  an answer that is no map of plain JSON, or deeper than 20 levels, is
+  `not-declared`. Near the limit of memory or of time, the same input may be
+  over it once and not the next time.
 - **An error, a limit reached, or an answer that was not declared** is no
   answer: the exit `failed` follows.
+- **One script runs at a time** in a portal-api. The runs take turns. A code
+  that is only read goes before them, but not twice in a row before one that
+  waits.
+- **It needs** Linux 5.9 or later on amd64 or arm64, and 352 MiB for portal-api.
+  Where no script can run, a step with one fails with its reason, and all else
+  works.
+
+**A code the language can't read** is a draft's problem `code`, at its line.
+While a code could not be read, **publish** and **approve** answer
+`unavailable`, and one that ships is left out, `code: not read`, and tried
+again.
 
 **try** runs a script again with what a past run gave it. The answers of its
-actions come from that run's log and nothing is called; an action the past run
-didn't call ends the try. The dialog shows what the past run answered and what
-the script answers now, with `same` or `different`.
+actions come from that run's log and nothing is called or planned; an ask the
+past run has no answer to ends the try. The dialog shows what the past run
+answered and what the script answers now, with `same` or `different`.
+
+- **The route** `POST /api/portal/automations/{name}/try` takes `{run, step,
+  text?}` and answers `{run, step, result, past, now}`; `result` is absent where
+  one side has no end. With a `text`, for one of the installation's own, the
+  draft's `calls` hold, else the run's.
+- **Refused:** `body` or `nul`, 400; `no-automation`, `no-run` or `no-step`,
+  404; `not-own`, `no-input` or `cut`, 409; `unavailable`, 503.
+
+**The form** has the code with numbered lines, a problem at its line. Below 768
+pixels **try** is on the run's page alone. From a run's page, one of the
+installation's own tries the draft's code; another is read only. A text typed
+and not taken is kept with its step and goes with it. Where the draft's code
+changed meanwhile, `draft: changed`, with **take theirs** and **keep mine**.
+The digits of an answer stand as they were sent. A step the run never reached
+reads `not reached`.
 
 ### A step that asks a model
 
@@ -3579,7 +3618,8 @@ The editor is built, in no release yet. A kind the platform doesn't run yet is
 not on the palette and has no form: it is read, with its **id**, **title**,
 **exits** and **remark**, and the rest as the code has it. Its form comes with
 the change that brings the kind: `measured` (R.C42), `point` and `answer`
-(R.C34), `script` (R.C35), `model` (R.C36), `flow` (R.C48), `failed` (R.C50).
+(R.C34), `model` (R.C36), `flow` (R.C48), `failed` (R.C50). `script` has its
+form (section A script step).
 **test** comes with R.C51.
 
 ![Figure 6: the editor with the free-space floor drawn, on a computer at 1280 × 860](./img/flow-editor-computer.png)
@@ -3615,7 +3655,7 @@ change that brings them. Code that names one is read, and has the problem `not
 available yet`.
 
 Built: the starts by hand, by a schedule and by a fact; the flow's kinds choice,
-for each, side by side, wait, question, notice and end; a step for each command
+for each, side by side, wait, question, notice, script and end; a step for each command
 open to automations; a start and a wait for each declared fact, in the group of
 its service, found by the search by label, name and service. A new for each is an empty frame, a new side by side has two empty
 branches. A step let go in a frame stands in it, and one pressed on the palette
@@ -3903,7 +3943,8 @@ that goes from item to item, `item 15 of 20`; at first it shows the first item
 that failed, else the one that began last. A side by side shows its time. In
 **steps** each step has its item or its branch under its name; on a phone the
 counts stand at the loop's row, with the field under it.
-**try** and **run again** come with R.C35 and R.C50.
+**try** is built, in no release yet, at a script step's row; **run again** comes
+with R.C50.
 
 A run that a fact began says **started by**, the fact with its label and when it
 occurred, and a run that waits says **waits for**, a fact or an answer.
@@ -4078,10 +4119,10 @@ R.C42.
 | `POST /api/portal/automations/{name}/copy` | takes `title` and `key`; answers the copy |
 | `DELETE /api/portal/automations/{name}` | removes one of the installation's own. Refused for any other |
 | `POST /api/portal/automations/{name}/test` | takes `version`, or none for the draft, `start`, `input` or `run`, and `answers` by step; answers the test, which is read as a run is |
-| `POST /api/portal/automations/{name}/try` | takes `step`, `run`, and `text` where the script changed; calls nothing |
+| `POST /api/portal/automations/{name}/try` | takes `run`, `step`, and `text` where the script changed; answers `run`, `step`, `result`, `past` and `now`; calls and plans nothing (section A script step) |
 | `GET /api/portal/automation-steps` | the palette: every start, step and value the installation offers, with its form, by service; `facts[]`, each with its `fields[]`, and `factsUnread[]`, those a service declares that aren't read, with why |
 | `GET /api/portal/automations/{name}/runs` | the runs, the newest first, with `limit`, 50 or up to 200, and `offset`; `total` |
-| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, the newest first, each with where in the flow it is; `limit`, 50 or up to 100, `offset` and `total` count how often a step began, and `next` is the offset that follows, left out on the last page; with `step`, a step's path, that one time alone, its texts up to 64 KiB; with `drawing=1` also `definition`, the flow this run runs, null where it can't be read any more, and `marks[]`: for each step of it that began, how often, `times`, and of the last time `path`, `state`, `began`, `ended`, `until` and `reason`, with every exit it took at any time, `exits[]`; with `drawing=marks` the marks alone. A step in a frame has `items[]`, `{frame, n, of}` from outside in; the mark of an `each` or a `parallel` has `total`, `done`, `failed`, `left`, `running` and, of an `each`, `shown`, the item the marks inside it are of; `item=<frame's id>:<n>`, with `drawing`, asks for another. A run that a fact began has `fact`, with `name`, `eventId` and `occurredAt`, and `about`, its `itemId` or `extraId`. For an admin the answer has `questions[]`, the open ones, the oldest first, at most 100, each with `path`, `step`, `items`, `shows`, `since` and `until`, and `questionsTotal`; an answer the log doesn't hold yet stands on the question's row. Stops it, refused as `run-ended` where it ended |
+| `GET /api/portal/automation-runs/{id}`, `POST /api/portal/automation-runs/{id}/stop` | one run with its version and its steps, the newest first, each with where in the flow it is; `limit`, 50 or up to 100, `offset` and `total` count how often a step began, a row of a script's plan or call has `asked`, one of a script that failed has `line`, and `next` is the offset that follows, left out on the last page; with `step`, a step's path, that one time alone, its texts up to 64 KiB; with `drawing=1` also `definition`, the flow this run runs, null where it can't be read any more, and `marks[]`: for each step of it that began, how often, `times`, and of the last time `path`, `state`, `began`, `ended`, `until` and `reason`, with every exit it took at any time, `exits[]`; with `drawing=marks` the marks alone. A step in a frame has `items[]`, `{frame, n, of}` from outside in; the mark of an `each` or a `parallel` has `total`, `done`, `failed`, `left`, `running` and, of an `each`, `shown`, the item the marks inside it are of; `item=<frame's id>:<n>`, with `drawing`, asks for another. A run that a fact began has `fact`, with `name`, `eventId` and `occurredAt`, and `about`, its `itemId` or `extraId`. For an admin the answer has `questions[]`, the open ones, the oldest first, at most 100, each with `path`, `step`, `items`, `shows`, `since` and `until`, and `questionsTotal`; an answer the log doesn't hold yet stands on the question's row. Stops it, refused as `run-ended` where it ended |
 | `POST /api/portal/automation-runs/{id}/again` | takes `step`, `version`, `its-own` or `now`, and `unknown`, `true` where a call past its 6 days is made as a new one; answers the new run |
 | `POST /api/portal/automation-runs/{id}/answer` | takes `step`, the question's `path`, needed where the run has asked more than one, and `yes`, `true` or `false`, or `"yes"` or `"no"`; answers the run. Refused as `answered`, with `by`, `answer` and `at`, where another answered first; `step-needed`, with `steps`; `run-ended`; `not-asked`. An admin's bearer alone |
 | `GET /api/portal/automation-notices`, `POST …/{id}/read`, `POST …/read-all` | what automations told, the newest first, each with `id`, `automation`, `title`, `step`, `shows[]`, `run`, `at`, `count` and `seen`, and `unseen`, which counts the notices alone; 500 at most and 1 MiB, with `more` where there are more; beside them `questions[]`, the open questions, the oldest first, at most 100, each with `automation`, `title`, `step`, `shows`, `run`, `path`, `items` with `title` and `branch`, `since` and `until`, and `questionsTotal`; marks one, or all, seen by the admin who asks |
@@ -4213,7 +4254,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C32 | An automation acts as itself, on an admin's approval | Server, Docs | built in part: the approval, the withdrawal and the pauses, the pass, which portal-api and katalog-manager take for their open commands alone, and holds that say who set them; not built: the batch that retires, `catalog retire due`, and the question it asks before each original | section Automations, Approving one and What an automation acts as: an admin approves what the question showed, kept by the hash of the meaning, which leaves out the paths the section lists and no other, and by what each command declared; a command declared otherwise since is not called, and the automation waits for approval; a withdrawal covers every version; an addon's new version waits, the platform's own goes on after an update; portal-api signs a pass of a type of its own for each call, good for that one request by its hash, after it has checked the switch, the approval of the version the run began with, the install, the pauses, each kept with who set it, the command's declaration and the number of the hold on the run; no pass pauses or resumes the free-space floor, and a pause or a resume with nothing to do is no failure; a pass for a test is refused for every command that changes something; `catalog hold` and `catalog unhold` open once a hold says who set it; a batch that retires holds 50 originals at most, keeps to one rate for all callers, and ends before its next original at a stop, a pause, a withdrawal or the switch; portal-api and katalog-manager take it, chino-api with the first command it declares, and an addon that wants its commands called; each refuses it for every command that doesn't say `automation` `true`, and its tests hold the list, and that a pass is refused for another request, `unhold` with the pass of `hold` among them. The extending documentation describes the pass for an addon's author. The choices not taken: an account for each automation at the identity provider, which an external provider's admin would have to make by hand; and that the platform's own wait after each update too (ADR-0027, points 4, 6 and 7; ADR-0031, point 2) | approved |
 | R.C33 | The runner and its log | Server | nothing on the installation runs an automation; portal-api reads the bus for the events page alone, each pod for itself | section Automations, The runner and The run log: a part of portal-api that runs the version that is approved, with its runs, steps and waits in the portal's database, a run's state being its log; first the starts `hand` and `schedule` and the kinds `action`, `choose`, `wait` for a time, `tell` and `end`, with an exit for failure, `retry` and `limit`; one run for one start, a schedule's time as one row, with the next time of a schedule computed, which portal-api can only check today; `at-once` and the 10 places; the key made of the run, the step's path and the number, written with the plan's answer and the request before it is sent; the same key and no new plan where there was no answer, a new number and a new plan where the answer was a failure, nothing sent again after 6 days; a rising number for each hold on a run; a value that isn't there or is empty, an input the command doesn't declare and a value that may not go to a service refused before the call; a command's `timeout` for one call and `limit` for the whole step; answers kept whole while the run goes on; a run that goes on after a restart and after a pause; a restore told by the database's own numbers, with an operator and without, and every automation then paused until an admin resumes them; what `tell` says kept for the admins, with who has seen it, and its routes; tests hold each, one of them ending the process between every two writes; the log kept 90 days; the routes of The automations' interface for the runs; with the runner off the platform does what it does today, and a test holds that. The starts and kinds that need more come with R.C34, R.C35, R.C36, R.C42, R.C48, R.C49 and R.C50, and until then a definition that names one can't be published. The choice not taken is a service of its own, with a sign-in, a database and a part in the chart of its own (ADR-0027, point 10; ADR-0031, point 6) | built |
 | R.C34 | A decision point is handed to an automation | Server | what follows a step is code; no service has a point that asks | section Automations, Handing a decision point over: the start `point` and the kind `answer`; a service says in its descriptor how its points are read, handed over and answered; portal-api reads them and has the service set who one is handed to; a question starts a run, which answers within the deadline, in places apart from the 10; a point has 10 open questions at most, and the runner takes no more; what is held there is freed at a withdrawal, a removal or the switch. Each service's points, their defaults and their deadlines are changes of that service's chapter, the catalog's S.C10 (ADR-0027, point 5) | approved |
-| R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: the kind `script` in Starlark, `plan` and `call` for the commands the step names alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | approved |
+| R.C35 | Script steps | Server | no script runs in the platform | section Automations, A script step: the kind `script` in Starlark, `plan` and `call` for the commands the step names alone, nothing else that reaches out, the limits, a process of its own with an empty environment, held from outside, and **try** against a past run's input; tests hold each limit and that the same input gives the same answer (ADR-0027, point 8) | built |
 | R.C36 | Steps that ask a model | Server | nothing asks a model | section Automations, A step that asks a model: the question and the answer within their limits, the answer checked against its shape, the four kinds of data as the commands declare them, nothing sent that isn't declared and approved, no command that lets something go in a flow with such a step, data about a person only where an admin approved exactly that, a text answer in no action's input, the question and the answer kept in the run log and shown there alone; no answer without an adapter (ADR-0027, point 9) | approved |
 | R.C37 | A model adapter is an addon | Server, Portal, Docs | an addon cannot say that it reaches a model | section Automations, Connecting a model adapter: `extends.adapters`, `connected` on an admin's word, `outside` said at its install and in the question, and counted so where its address can be set and may lie off the installation, disconnected where `outside`, `address` or `connects` changes, a pass with each question, the questions an hour, one default; the extending documentation describes it for an adapter's author; the platform ships and names none (ADR-0027, point 9) | approved |
 | R.C38 | The automations' pages | Portal | the settings group has no tile and no page for automations | section Automations, from The automations page to The model adapters' page but for the editor, publishing, comparing and the run's drawing (R.C46, R.C52, R.C53): the tile and `/portal/automations`, an automation's page, a run's page with its steps, the questions for approving, withdrawing, copying, resuming a copy and connecting, the full name beside every title, what an automation told in the bell under **notices**, figures 1, 2, 4, 5, 13 to 20, and on the backups page what a restore paused, each with its approval, and **resume automations**, with the states and the words of the sections States and Words. A tab and a dialog come with the change that gives them something to show: the decision points with R.C34, the script's dialog with R.C35, the model adapters with R.C37 (ADR-0027, point 7) | built |
@@ -4385,6 +4426,9 @@ ends after 30 seconds as one that failed.
 | **try**, the same answer | `same` |
 | **try**, another answer | `different`, both answers |
 | **try**, an action the past run didn't call | `no answer`, with the command's name |
+| **try**, a step the run never reached | `not reached` |
+| **try**, refused | `try: failed`, the code under **details** |
+| **try**, the draft's code changed under a text not taken | the banner `draft: changed`, with **take theirs** and **keep mine** |
 | The editor, loading | grey blocks in the shape of the palette and the drawing |
 | The editor, couldn't load | the empty state of its error kind, couldn't load the automation, with **try again** |
 | The editor, a new flow | the kinds of start, on the drawing; no problem named; **test** and **publish** off |
@@ -4738,7 +4782,7 @@ are written as they come there.
 | `automations.failed`, `.failed-one` | couldn't load the automations · couldn't load the automation |
 | `automations.approve.title` | approve {title} |
 | `automations.approve.*` | `actions`: actions · `points`: decision points · `sent`: sent to a model · `where`: where · `fills`: fills the library · `starts`: starts · `defaults`: default · `facts`: facts · `runs`: automations run · `flow`: flow · `changes`: changes · `lets-go`: lets go · `yes`: yes · `no`: no · `changed`: changed · `old`: old · `new`: new · `gone`: gone · `order`: order · `script`: script · `action`: action · `service`: service · `command`: command · `data`: data · `method`: method · `path`: path · `document`: document · `inputs`: inputs · `plan`: plan · `none`: none · `inside`: on the installation · `outside`: outside |
-| `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
+| `automations.left-out.*` | `name`: name: not allowed · `twice`: name: twice · `path`: path: not allowed · `unreadable`: file: not readable · `checksum`: checksum: different · `unread`: code: not read · `too-large`: flow: too large · a fault and the problems: as in the editor, with the line |
 | `automations.approve.person` | data about a person: send |
 | `automations.approve.outdated` | question: outdated |
 | `automations.withdraw.*` | `title`: withdraw approval of {title} · `runs`: runs: stopped · `questions`: open questions: default or hold · `holds`: holds: stay · `begun`: begun actions: continue · `retiring`: retiring: stops |
@@ -4750,7 +4794,7 @@ are written as they come there.
 | `automations.edit.*` | `saved`: saved · `unsaved`: not saved · `problems`: problems · `hint`: hint · `undo`: undo · `redo`: redo · `test`: test · `start`: start · `steps`: steps · `search`: search steps · `exits`: exits · `new-step`: new step · `value`: value · `run`: run · `began`: began · `left`: left · `required`: required · `tidy`: tidy · `all`: all in view · `zoom`: zoom · `drop`: drop draft · `line`: line {n} · `save-failed`: draft: not saved · `changed`: draft: changed · `close`: close |
 | `automations.edit.fault` | fault |
 | `automations.edit.fault.*` | `tab`: tab: not allowed · `open-quote`: quote: not closed · `text`: text: not readable · `number`: number: not readable · `quote`: quotes: missing · `not-taken`: notation: not allowed · `list`: list: not readable · `indent`: indent: not allowed · `key`: field: no name · `unknown-key`: field: unknown · `twice`: name: twice · `no-value`: value: missing · `one-value`: value: not a list · `name-first`: first field: id or name · `name`: name: not allowed · `reserved`: name: reserved · `position`: place: not readable · `version`: form: not allowed · `too-large`: flow: too large |
-| `automations.edit.problem.*` | `missing`: value: missing · `no-case`: case: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause · `no-answer`: no answer |
+| `automations.edit.problem.*` | `missing`: value: missing · `no-case`: case: missing · `form`: value: not allowed · `hidden-sign`: sign: hidden · `fixed`: value: not fixed · `range`: value: out of range · `several`: fields: more than one · `not-here`: field: not used · `name`: name: not allowed · `later`: value from: later step · `inside`: value from: loop · `no-item`: item: no loop · `no-such-input`: input: unknown · `no-setting`: parameter: unknown · `not-offered`: not offered · `not-open`: automations: not open · `not-a-read`: not a read · `no-point`: decision point: unknown · `no-outcome`: outcome: unknown · `no-automation`: automation: unknown · `no-step`: step: unknown · `level`: step: other frame · `other-service`: value for: other service · `secret`: value: secret · `model-text`: value from: model text · `lets-go`: lets go: model in the flow · `no-start`: start: missing · `no-steps`: steps: missing · `too-large`: flow: too large · `not-yet`: not available yet · `not-reached`: not reached · `short-limit`: limit: under first pause · `no-answer`: no answer · `code`: code: not readable |
 | `automations.edit.other.*` | `by`: changed by · `theirs`: take theirs · `mine`: keep mine |
 | `automations.edit.field.*` | `id`: id · `title`: title · `remark`: remark · `command`: command · `service`: service · `changes`: changes · `inputs`: inputs · `until-done`: until done · `value`: value · `cases`: cases · `name`: name · `in`: list · `at-once`: at once · `most`: most · `on-failure`: after a failure · `stop`: stop · `go-on`: go on · `gives`: keeps · `waits`: until · `for`: after · `until`: time of day · `fact`: fact · `where`: where · `show`: shows · `calls`: commands · `code`: code · `question`: question · `answer`: answer · `adapter`: adapter · `outcome`: outcome · `reason`: reason · `progress`: progress · `done`: done · `of`: of · `retry`: try again · `times`: times · `wait`: first pause · `longest`: longest pause · `limit`: limit · `first`: first step · `branches`: branches · `flow`: automation · `point`: decision point · `automations`: automations · `takes`: takes · `page`: page · `paged`: {n} of {total} · `campaign`: campaign · `fills`: fills the library · `runs`: runs at once · `parameters`: parameters · `titles`: titles · `labels`: labels |
 | `automations.edit.case.*` | `is`: is · `not`: is not · `least`: at least · `most`: at most · `set`: is there · `unset`: is missing |
@@ -4775,6 +4819,7 @@ are written as they come there.
 | `automations.run.stop`, `.stop-title`, `.stop-begun`, `.stop-retiring` | stop · stop run · begun actions: continue · retiring: stops |
 | `automations.run.none`, `.failed`, `.runs-failed`, `.gone` | no steps yet · couldn't load the run · couldn't load the runs · no such run |
 | `automations.script.*` | `try`: try · `run`: run · `then`: past answer · `now`: answer now · `same`: same · `different`: different · `steps`: steps of the script · `take`: take |
+| a **try** refused | `no-automation`: automation: unknown · `no-step`: step: unknown, or not reached where the draft has the step · any other: try: failed, the code under **details** |
 | `automations.points.*` | `point`: point · `handed-to`: handed to · `default`: default · `outcomes`: outcomes · `deadline`: deadline · `waiting`: waiting · `none`: no decision points · `failed`: couldn't load the decision points · `service`: service: {service}, no answer |
 | `automations.adapters.*` | `adapter`: adapter · `questions`: questions go · `hour`: questions an hour · `last-hour`: last hour · `default`: default · `setup`: setup · `connect`: connect · `disconnect`: disconnect · `none`: no model adapters · `failed`: couldn't load the model adapters |
 | `automations.adapters.state.*` | `connected`: connected · `waiting`: waits for approval · `setup`: needs setup · `unreachable`: unreachable |

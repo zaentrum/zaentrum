@@ -267,7 +267,8 @@ While the server or its database is down, nothing runs and no alert is raised.
 
 ## Not there yet
 
-- Scripts.
+- A page here on writing a script step. The step itself runs:
+  [the specification](../spec/portal/operations.md#a-script-step).
 - Asking a model.
 - One automation running another.
 - Trying a flow without changing anything.
