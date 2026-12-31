@@ -2162,9 +2162,13 @@ descriptor's, and `zae` knows none of them.
   service refuses such a call by itself too. `done`, a `when`: where it holds
   there is nothing to do: the plan is shown, nothing is asked and nothing sent,
   with `--yes` too, no id is asked of the answer for `bind`, and the command
-  ends with exit 0; with `--json` the plan's answer is all that stdout holds. A
-  descriptor names the values that say so with `is`, so that an answer that
-  doesn't say is asked about. Without a terminal and without `--yes` the
+  ends with exit 0; with `--json` the plan's answer is all that stdout holds.
+  `done` goes by `is` alone, with at least one value and none of them `null`, no
+  `not` and no `set`, and never holds where the answer has no value or `null` at
+  its path: an answer that doesn't say is asked about and the call sent. It
+  stands beside a `plan` and no `wait`. `zae` runs no command that declares it
+  otherwise, and portal-api leaves such a descriptor out. A command whose `done`
+  reads what its `secrets` name is closed to automations. Without a terminal and without `--yes` the
   command exits 2 as any that asks, before the plan is read. A `zae` that
   doesn't know `done` asks and sends, so the service answers such a call as one
   that changed nothing. Where an automation makes the call and `done` holds,
