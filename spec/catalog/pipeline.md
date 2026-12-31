@@ -110,7 +110,7 @@ flowchart TD
 |---|---|---|---|
 | Scan, `scan` | katalog-manager | makes a title of a new file | done; failed, when a later run of the analysis breaks as a whole (decision 8) |
 | Enrich, `tmdb` | katalog-manager | matches the title with the reference database; texts, pictures, cast | done; skipped when nothing matches; failed |
-| Intro times, `tidb` | analyzer | asks an outside database for the times of intro and credits | done; skipped; failed |
+| Intro times, `tidb` | analyzer | asks an outside database for the times of intro and credits, by the title's match ([The end of a step](#the-end-of-a-step)) | done; skipped; failed |
 | Chapters, `chapter` | analyzer | reads the file's chapters into the catalog | done; skipped; failed |
 | Fingerprints, `chromaprint` | analyzer | compares an episode's sound with up to five of its siblings, for the intro and the credits; not run where there is none | done; skipped; failed |
 | Black frames, `blackframe` | analyzer | finds dark passages, for the credits | done; skipped; failed |
@@ -292,6 +292,13 @@ the title, or by the extra. A failed run that is retried is no end and no fact.
   packaged all the same. Before, the step was skipped for good. An
   installation whose analyzer has no way out sees a failed `tidb` step on every
   title until `TIDB_ENABLED` is `false`.
+- **The end of the step `tidb` says which match** it looked up by, in
+  `matchRevision`, an episode's by its series'. Of a match the title no longer
+  has, neither the marks nor that end count, also an end that found nothing or
+  failed: the step waits to run once more. The other passes' marks are of the
+  file and are taken. A worker that names no match ends the step as before; its
+  marks of intro times are left out where the step began before the title's
+  match was made. Built, in no release yet (K.C49).
 - **While an update runs**, the older server on the updated database may write
   facts of ends that are none: the scan step a retry claims, a step put back, an
   original the gate keeps, a covered episode's transcode, the passes of a broken
@@ -333,8 +340,11 @@ failed, and a reason it doesn't know is `other`.
 | `catalog.point.asked` | a decision point asks its automation | none | `questionId`, `point`, `automation`, the one it is asked of, `outcomes`, `answerBy`, `input` |
 
 With S.C20 two more, on what a title is. Their schemas are in
-[zaentrum/schemas](https://github.com/zaentrum/schemas/tree/main/facts/v1);
-nothing sends them yet:
+[zaentrum/schemas](https://github.com/zaentrum/schemas/tree/main/facts/v1).
+katalog-manager sends `catalog.item.matched`, in no release yet, and declares it
+in `facts[]`; nothing sends `catalog.file.wrong` yet. A match by the second
+source alone sends none, and the same first id again tells nothing. Where the
+fact can't be written the match is made all the same, and the log says so.
 
 | Topic after the prefix | Published when | `outcome` | Beside the envelope |
 |---|---|---|---|
@@ -890,7 +900,7 @@ other choice last. A change that brings a topic names it in
 | S.C17 | An addon tells the catalog what a new file is before it has a place | Server, Docs | `takePlace` is told a new title's kind and size alone, and always answers at once; which place a handed-over file had is found by its size | section The storage of a new title, The addon's side, after L.C21: `about`, the answer `DECISION` with `askAgain`, and `place` in `POST /api/ingest`. `docs/extending/ingest.md` says how an addon asks, and asks again. While the point isn't there or isn't handed over, `about` changes no answer; a request without it is answered as today | approved |
 | S.C18 | The point before a title gets its storage | Server | a setting of the storages alone says where a new title goes | Recommended: section The storage of a new title, after S.C10, S.C17 and zaentrum/zaentrum#946: the point `before-storage`, offered with several storages alone, the storages' names as its outcomes, today's rule by default, 30 seconds. A storage that is away or full is no answer, and today's rule follows. Tests: with nobody it is handed to every place is as before; each row of the section's tables; an automation that is paused, late or wrong, and the eleventh file, hold no file longer than the deadline; two files of one size asked for at once. The other choice is that a title waits for the storage the automation named until that has room, which can hold it for good | approved |
 | S.C19 | A title says what chose its storage | Server, Catalog console, CLI | a title says which storage it is on, and not why | the same section, after S.C18, and Words: `Item.storageChoice` with the storage, what chose it and the reason; the tab steps shows them, and so does what `zae` prints of a title. A title from before says nothing | approved |
-| S.C20 | Facts of a match and of a wrong file | Server, Docs | built in part: the schemas of `catalog.item.matched` and `catalog.file.wrong` are in zaentrum/schemas, with examples; not built: katalog-manager sends neither, and `docs/extending/events.md` names neither topic; a match leaves no trace on the bus: `item.enriched` says that a title was enriched, not to what it was matched before; a file that is another movie is told to nobody | section Facts, The other facts: `catalog.item.matched` and `catalog.file.wrong`, their schemas in zaentrum/schemas first, with an example each; katalog-manager sends the first with K.C49 and the second with K.C50 ([the catalog console](./console.md)). `docs/extending/events.md` names both topics | approved |
+| S.C20 | Facts of a match and of a wrong file | Server, Docs | built in part: the schemas of `catalog.item.matched` and `catalog.file.wrong` are in zaentrum/schemas, with examples, katalog-manager sends `catalog.item.matched`, and `docs/extending/events.md` names it; not built: `catalog.file.wrong`, sent with K.C50; before it a match left no trace on the bus: `item.enriched` says that a title was enriched, not to what it was matched before; a file that is another movie is told to nobody | section Facts, The other facts: `catalog.item.matched` and `catalog.file.wrong`, their schemas in zaentrum/schemas first, with an example each; katalog-manager sends the first with K.C49 and the second with K.C50 ([the catalog console](./console.md)). `docs/extending/events.md` names both topics | approved |
 
 ## States
 

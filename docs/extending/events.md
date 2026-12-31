@@ -63,6 +63,7 @@ release yet. A fact starts nothing in the pipeline.
 | `catalog.original.settled` | the title or the extra | an original was deleted (`retired`), held (`held`), let go (`released`), or is kept by the deletion gate (`kept`, with its codes) |
 | `catalog.version.verified` | the title | a full check found a version `whole` or `broken` |
 | `catalog.scan.finished` | the scan | a scan ended, `done` or `failed`, with the files `added` and `known` |
+| `catalog.item.matched` | the title | a movie or a series got its first match (`matched`) or another one (`changed`), with the reference ids it has and had, and who made it |
 
 - A fact is sent **at least once**: drop repeats by `eventId`.
 - Read a reason you don't know as `other`. An outcome you don't know is neither
@@ -71,12 +72,17 @@ release yet. A fact starts nothing in the pipeline.
   none is written.
 - A fact holds no path, no error text and no person.
 
-katalog-manager declares the four in [`facts[]`](./cli.md#what-a-command-declares)
+katalog-manager declares the five in [`facts[]`](./cli.md#what-a-command-declares)
 of its descriptor (`step ended`, `original deleted or kept`, `version checked`,
-`scan ended`). Each one's schema, in one piece and with examples, is at
+`scan ended`, `title matched`). Each one's schema, in one piece and with examples, is at
 `/.well-known/zaentrum-facts/<name>.json` of the service, without a sign-in.
 When each is told, and what it holds:
 [the specification](../../spec/catalog/pipeline.md#facts).
+
+portal-api reads the facts that [automations](../automations.md) start by or
+wait for, in the consumer group `portal-automations`: it is told them by their
+names in `facts[]`. A fact is the topic's name after the prefix, a JSON object
+of 64 KiB at most with `occurredAt`.
 
 ### A title's extras
 
@@ -161,8 +167,11 @@ The CR declares everything a client needs:
 - `eventStreaming.topicPrefix` — the tenant prefix above.
 - `eventStreaming.groupPrefix` — the prefix of the instance's consumer groups:
   the pipeline workers' (`analyzer-workers`, `transcoder-workers`,
-  `packager-workers`, `transcoder-extras`, `packager-extras`) and the catalog
-  enricher's (`katalog-enricher`). Empty (the default), they keep those names.
+  `packager-workers`, `transcoder-extras`, `packager-extras`), the catalog
+  enricher's (`katalog-enricher`) and, in no release yet, portal-api's for
+  automations (`portal-automations`). Empty (the default), they keep those names.
+  The operator hands portal-api its group's name in `PORTAL_AUTOMATIONS_GROUP`.
+  portal-api's view of the events, `portal-event-tap-<pod>`, takes no prefix.
 
 **Two instances on one broker need a `groupPrefix` each** (one may keep the
 empty one). A group two instances share is led by one of them; where the
@@ -183,6 +192,7 @@ the instance's prefix, and must let the groups `<groupPrefix>transcoder-extras`,
 then extras wait, `pending`, and are sent again a backoff later; chino-api asks
 every minute whether its topic exists; the item pipeline is unaffected.
 
-Such a broker needs the four [fact topics](#facts) too, under the same prefix,
-and must let katalog-manager write them. A topic that is missing holds up its
-own facts alone.
+Such a broker needs the five [fact topics](#facts) too, under the same prefix,
+`catalog.item.matched` among them, and must let katalog-manager write them and
+the group `<groupPrefix>portal-automations` read them. A topic that is missing
+holds up its own facts alone.

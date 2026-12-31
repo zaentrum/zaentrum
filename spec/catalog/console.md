@@ -749,13 +749,15 @@ saving changes nothing.
 
 #### A match put right
 
-With K.C49. What the wrong movie brought goes with it, and what does not
-depend on the match stays.
+With K.C49, built in no release yet. What the wrong movie brought goes with it,
+and what does not depend on the match stays. A title is wholly the one match or
+wholly the other, whenever the service stops.
 
 **First the reference database is asked** for the new match's details and age
 ratings. Without an answer nothing is changed, and the match is refused with
-`ENRICHMENT_UNAVAILABLE`. Then one transaction does all of this, the age
-rating first:
+`ENRICHMENT_UNAVAILABLE`. A match that finds nothing changes nothing either.
+Then one transaction does all of this, the age rating first, and `identify`
+answers once it stands:
 
 | What | Came from | Becomes |
 |---|---|---|
@@ -763,18 +765,34 @@ rating first:
 | every id | the match, or a look-up by it | the new match's ids alone: an id the new one lacks goes |
 | description, tagline, original title, year, genres, rating, original language, the match's length | the match | the new match's; empty where it has none |
 | the series of films and its collection | the match | the title leaves the old series' collection; it joins the new one's as [the library](./library.md#the-collections-the-catalog-makes) says |
-| cast and crew | the match | gone |
-| links to trailers | the match | gone, and so is a copy the catalog holds of one |
+| cast and crew | the match | gone, also of a locked title, unless its credits are locked themselves |
+| links to trailers | the match | gone, and so is a copy the catalog holds of one, with no trash to take it back from |
 | poster, backdrop, logo | the match | gone; the frame of the file stands in |
 | chapters, and marks for intro, recap and credits, that were looked up | a look-up by the match | gone; those found in the file itself stay |
 | the episode list, and each episode's texts and picture, of a series | the match | gone, read again |
 | the search's name and year, the answer, the viewers' number | the old match | the new match's; no answer; 0 |
 | the facts | | written ([the pipeline](./pipeline.md), section The other facts) |
 
-After it, each tried again until it is done: the new match's pictures, cast,
-trailers and collection; the look-up of chapters and marks; the records in the
-title's folder, written whole from the catalog. Until then the title has none
-of these, rather than another movie's.
+After it, each tried again until it is there, once an hour after the tenth try
+at the latest: the new match's pictures, cast, trailers and chapters, and a
+series' episodes. Each is written only while the title still has that match. The
+collections are settled, the records in the title's folder written whole from
+the catalog, and the marks looked up by the analyzer
+([the pipeline](./pipeline.md), section The end of a step). Until then the title
+has none of these, rather than another movie's; an answer of the interface that
+is read across the moment of the change may still mix the two.
+
+- **Marks are looked up again** only where the title has its original and it is
+  no disc image; else the step `tidb` ends `skipped`, with the reason.
+- **An episode** is called what its file says until the new match's name is
+  there, and one in another episode's file is called what that file says. An
+  episode without an answer has failed and is retried, once an hour after its
+  runs are used up. It stays due until its text and its still are there.
+- **A match by the second source alone**, for a movie or a series the reference
+  database does not know, has no revision and sends no fact.
+- **A file handed over with other ids** changes the title's ids at once. The old
+  texts and pictures stay until the title is looked up: seconds as a rule, else
+  until the reference database answers.
 
 | Stays | Why |
 |---|---|
@@ -2543,7 +2561,7 @@ that is the owner's, or takes away something the console has today.
 | K.C42 | Missing episodes from the CLI | CLI, Server | `zae catalog series --missing` picks the series with a file that is gone; nothing lists the episodes a series lacks | section From a terminal, The titles: `zae catalog missing` and `missing csv`, and `series`, `series csv` and `title` with the number, in the capability descriptor (ADR-0025) | built |
 | K.C43 | files: what is in each file | Catalog console, CLI, Server | the table files on disk shows the first sound track of a package and none of an original, no subtitle, the codec as the players' code and whether a version was checked nowhere; a subtitle added later is on no tab | section What is in a file, on the answers of the section What a title's files hold: every sound track and subtitle of the original and of the package, codecs by name, how a package was checked, and `zae catalog files` | built |
 | K.C48 | What a match was made by, and what speaks against it | Server | a title keeps the metadata service's id and nothing of how it was found; an equal title is taken whatever the year; the match's length stands in the title and is never compared with the file's | katalog-manager keeps of each match its revision, by whom, when, its length and the cleaned name and year it was searched by, the name in its database alone; it compares them as the section Matches to check says, and answers `Item.matchCheck` and `matchChecks`. Which match is taken stays as it is. For titles from before, the length alone | built |
-| K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | approved |
+| K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | built |
 | K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `revision` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | approved |
 | K.C51 | matches to check, and the four answers | Catalog console | nothing shows a title that may be matched to the wrong movie | after K.C8, K.C9, K.C48 and K.C50: the third part of needs attention (section Matches to check), and the choice **wrong** with `match`, `file`, `part` and `nothing` in the dialog match by hand (section The dialog match by hand) | approved |
 | K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api with the platform's service account, puts it to 0 with an answer, and katalog-api answers a title's `match` with its revision and its answer (section Matches); the chart gives chino-api that account. With 6.C32 ([the title page](../chino/title-actions.md)) | approved |
