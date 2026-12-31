@@ -66,7 +66,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which titles may be matched to the wrong movie, and answer: match, file, part or right: in no release yet: zae reads the checks (K.C48, K.C53 in part); the server takes answers (K.C50), which no face gives
+- See which titles may be matched to the wrong movie, and answer: match, file, part or right: in no release yet: zae reads the checks and viewers (K.C48, K.C52, K.C53 in part); the server takes answers (K.C50), which no face gives
 - See which episodes of a series the library lacks, and list every one of them: Since v0.8.0
 - Move a title into another library: API only
 
@@ -95,7 +95,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | `katalog-manager mutation createCollection`, `katalog-manager mutation updateCollection`, `katalog-manager mutation deleteCollection` and 8 more | — |
 | `add-own-subtitle` | K.C15, K.C16, K.C31 | build | — | — |
 | `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | `katalog-manager mutation describeByHand` | — |
-| `check-matches` | K.C48, K.C50, K.C51, K.C52, K.C53, S.C20 | build | `katalog-manager query matchChecks`, `katalog-manager mutation answerMatch` | — |
+| `check-matches` | K.C48, K.C50, K.C51, K.C52, K.C53, S.C20 | build | `katalog-manager query matchChecks`, `katalog-manager mutation answerMatch`, `katalog-manager GET /api/library/wrong` and 1 more | — |
 | `find-missing-episodes` | K.C40, K.C41, K.C42 | — | `katalog-manager query episodeGaps`, `katalog-manager GET /api/manage/gaps.csv`, `katalog-manager GET /gaps.csv` | `episode-list-refresh` |
 | `move-title-library` | L.C3, K.C7, K.C32 | build | `katalog-manager mutation moveTitles`, `katalog-manager query titlesFingerprint` | — |
 

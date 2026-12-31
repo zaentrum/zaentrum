@@ -149,12 +149,12 @@ capability, the face that has it and the face that lacks it.
 <!-- generated: overview -->
 | Part | Capabilities | In a chapter | Only in the docs | Nowhere | With a change | Served by nothing |
 |---|---|---|---|---|---|---|
-| [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 14 |
+| [chino](./chino.md) | 167 | 153 | 3 | 11 | 161 | 13 |
 | [the portal](./portal.md) | 74 | 55 | 9 | 10 | 53 | 13 |
 | [the catalog and the pipeline](./catalog.md) | 62 | 44 | 10 | 8 | 41 | 9 |
 | [the platform](./platform.md) | 37 | 22 | 13 | 2 | 26 | 7 |
 | [later products](./platform.md) | 3 | 2 | 0 | 1 | 2 | 1 |
-| all | 343 | 276 | 35 | 32 | 283 | 44 |
+| all | 343 | 276 | 35 | 32 | 283 | 43 |
 
 | App or face | built | partial | no | — | ? |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ capability, the face that has it and the face that lacks it.
 
 | Numbered changes | Named by a capability | Not yet | Proposed | Approved | Built | Verified |
 |---|---|---|---|---|---|---|
-| 633 | 597 | 36 | 27 | 390 | 212 | 0 |
+| 633 | 597 | 36 | 27 | 388 | 214 | 0 |
 <!-- end: overview -->
 
 ## What is expected of it
@@ -194,7 +194,7 @@ a decision record rules it out.
 | [Trust it](./expectations.md#trust-it) | 4 | 4 | 0 | 0 | 0 | 0 |
 | all | 62 | 11 | 35 | 14 | 1 | 1 |
 
-Nothing serves 44 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
+Nothing serves 43 of the 343 capabilities yet: no app or face has them, and no screen, route, command, field or setting is theirs.
 <!-- end: expected -->
 
 ## What the code offers
@@ -202,15 +202,15 @@ Nothing serves 44 of the 343 capabilities yet: no app or face has them, and no s
 <!-- generated: inventory -->
 | What the code offers | Rows | Claimed by |  |
 |---|---|---|---|
-| HTTP routes | 435 | a capability |  |
+| HTTP routes | 439 | a capability |  |
 | GraphQL operations | 123 | a capability |  |
 | screens | 118 | a capability |  |
 | tabs | 23 | a capability |  |
 | CLI commands | 32 | a capability |  |
 | fields of the operator's resources | 107 | a setting |  |
-| environment variables | 326 | a setting |  |
+| environment variables | 327 | a setting |  |
 | the catalog's settings | 55 | a setting |  |
-| constants in the code | 2088 | listed | 290 in a setting |
+| constants in the code | 2109 | listed | 290 in a setting |
 
 From the main branch of 19 repositories, as [inventory-sources.csv](./inventory-sources.csv) names them; the organisation has 33, each listed as well.
 <!-- end: inventory -->

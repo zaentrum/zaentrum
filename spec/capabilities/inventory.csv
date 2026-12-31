@@ -200,10 +200,11 @@ constant:analyzer:worker.SERVER_ERROR_WAIT_SECONDS,constant,analyzer,worker.SERV
 constant:analyzer:worker.SEVERAL_EPISODES,constant,analyzer,worker.SEVERAL_EPISODES,1.5,,src/analyzer/worker.py:74
 constant:chino-androidtv:AccountDeleted.CODE_BYTES,constant,chino-androidtv,AccountDeleted.CODE_BYTES,4_096L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/api/AccountDeleted.kt:14
 constant:chino-androidtv:AccountDeletion.MAX_MESSAGE,constant,chino-androidtv,AccountDeletion.MAX_MESSAGE,300,,app/src/main/kotlin/cloud/nalet/chino/tv/data/AccountDeletion.kt:72
-constant:chino-androidtv:AddonActions.SAID_AGAIN_AFTER_MS,constant,chino-androidtv,AddonActions.SAID_AGAIN_AFTER_MS,250L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonActions.kt:257
+constant:chino-androidtv:AddonActions.SAID_AGAIN_AFTER_MS,constant,chino-androidtv,AddonActions.SAID_AGAIN_AFTER_MS,250L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonActions.kt:259
 constant:chino-androidtv:AddonPageScreen.RETURN_FRAMES,constant,chino-androidtv,AddonPageScreen.RETURN_FRAMES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/addons/AddonPageScreen.kt:749
 constant:chino-androidtv:AskQueue.LEVEL_EVERY_MS,constant,chino-androidtv,AskQueue.LEVEL_EVERY_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/AskQueue.kt:64
 constant:chino-androidtv:AskQueue.STEPS_WAITING,constant,chino-androidtv,AskQueue.STEPS_WAITING,10,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/AskQueue.kt:61
+constant:chino-androidtv:AskedPlayers.TITLE_LOOK_MS,constant,chino-androidtv,AskedPlayers.TITLE_LOOK_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/AskedPlayers.kt:10
 constant:chino-androidtv:AutoAdvance.MIN_PLAYED_MS,constant,chino-androidtv,AutoAdvance.MIN_PLAYED_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/AutoAdvance.kt:21
 constant:chino-androidtv:BrowseViewModel.PAGE_SIZE,constant,chino-androidtv,BrowseViewModel.PAGE_SIZE,48,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/browse/BrowseViewModel.kt:322
 constant:chino-androidtv:BugReporter.MAX_AUTO_PER_SESSION,constant,chino-androidtv,BugReporter.MAX_AUTO_PER_SESSION,3,,app/src/main/kotlin/cloud/nalet/chino/tv/feedback/BugReporter.kt:231
@@ -253,20 +254,24 @@ constant:chino-androidtv:Contributions.LIST_TITLE_LIMIT,constant,chino-androidtv
 constant:chino-androidtv:ContributionsHttp.CONTRIBUTION_CALL_MS,constant,chino-androidtv,ContributionsHttp.CONTRIBUTION_CALL_MS,15_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/addons/ContributionsHttp.kt:110
 constant:chino-androidtv:ControlsView.LEVEL_STEP,constant,chino-androidtv,ControlsView.LEVEL_STEP,10,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/ControlsView.kt:16
 constant:chino-androidtv:ControlsView.STEP_SECONDS,constant,chino-androidtv,ControlsView.STEP_SECONDS,10,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/devices/ControlsView.kt:15
-constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1503
-constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1507
+constant:chino-androidtv:DetailScreen.OVERVIEW_LINES,constant,chino-androidtv,DetailScreen.OVERVIEW_LINES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1509
+constant:chino-androidtv:DetailScreen.SUBTITLE_LINES,constant,chino-androidtv,DetailScreen.SUBTITLE_LINES,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailScreen.kt:1513
 constant:chino-androidtv:DetailViewModel.VIEWINGS_WAIT_MS,constant,chino-androidtv,DetailViewModel.VIEWINGS_WAIT_MS,2_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/DetailViewModel.kt:809
 constant:chino-androidtv:DeviceConnection.ANSWER_LIMIT_MS,constant,chino-androidtv,DeviceConnection.ANSWER_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:36
 constant:chino-androidtv:DeviceConnection.DEVICE_SILENCE_MS,constant,chino-androidtv,DeviceConnection.DEVICE_SILENCE_MS,45_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:20
 constant:chino-androidtv:DeviceConnection.DEVICE_SPREAD,constant,chino-androidtv,DeviceConnection.DEVICE_SPREAD,0.25,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:33
 constant:chino-androidtv:DeviceConnection.DEVICE_STOOD_MS,constant,chino-androidtv,DeviceConnection.DEVICE_STOOD_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceConnection.kt:29
+constant:chino-androidtv:DeviceStart.SAME_PLACE_MS,constant,chino-androidtv,DeviceStart.SAME_PLACE_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceStart.kt:59
+constant:chino-androidtv:DeviceStart.SAVE_WAIT_MS,constant,chino-androidtv,DeviceStart.SAVE_WAIT_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceStart.kt:62
+constant:chino-androidtv:DeviceStart.START_LOOK_MS,constant,chino-androidtv,DeviceStart.START_LOOK_MS,100L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceStart.kt:56
+constant:chino-androidtv:DeviceStart.TAKE_ROOM_MS,constant,chino-androidtv,DeviceStart.TAKE_ROOM_MS,4_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/DeviceStart.kt:53
 constant:chino-androidtv:Devices.ASK_AGAIN_MAX_MS,constant,chino-androidtv,Devices.ASK_AGAIN_MAX_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:13
 constant:chino-androidtv:Devices.ASK_AGAIN_MS,constant,chino-androidtv,Devices.ASK_AGAIN_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:12
 constant:chino-androidtv:Devices.BEARER_AHEAD_MS,constant,chino-androidtv,Devices.BEARER_AHEAD_MS,45_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:17
 constant:chino-androidtv:Devices.BEARER_SOONEST_MS,constant,chino-androidtv,Devices.BEARER_SOONEST_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/devices/Devices.kt:21
 constant:chino-androidtv:EventQueue.QUEUE_FLUSH_MS,constant,chino-androidtv,EventQueue.QUEUE_FLUSH_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/telemetry/EventQueue.kt:7
-constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:493
-constant:chino-androidtv:Focus.RESTORE_FRAMES,constant,chino-androidtv,Focus.RESTORE_FRAMES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:676
+constant:chino-androidtv:Focus.DISABLED_ALPHA,constant,chino-androidtv,Focus.DISABLED_ALPHA,0.45f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:494
+constant:chino-androidtv:Focus.RESTORE_FRAMES,constant,chino-androidtv,Focus.RESTORE_FRAMES,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/theme/Focus.kt:701
 constant:chino-androidtv:HistoryViewModel.LISTED_LIMIT,constant,chino-androidtv,HistoryViewModel.LISTED_LIMIT,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:45
 constant:chino-androidtv:HistoryViewModel.MONTH_PAGE,constant,chino-androidtv,HistoryViewModel.MONTH_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:38
 constant:chino-androidtv:HistoryViewModel.RANKED_PAGE,constant,chino-androidtv,HistoryViewModel.RANKED_PAGE,60,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/history/HistoryViewModel.kt:41
@@ -278,7 +283,7 @@ constant:chino-androidtv:InTheBackground.SAVE_EVERY_MS,constant,chino-androidtv,
 constant:chino-androidtv:LibraryViewModel.HERO_POOL_SIZE,constant,chino-androidtv,LibraryViewModel.HERO_POOL_SIZE,8,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:512
 constant:chino-androidtv:LibraryViewModel.HERO_ROTATE_MS,constant,chino-androidtv,LibraryViewModel.HERO_ROTATE_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:513
 constant:chino-androidtv:LibraryViewModel.HOME_RAIL_SIZE,constant,chino-androidtv,LibraryViewModel.HOME_RAIL_SIZE,20,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/library/LibraryViewModel.kt:508
-constant:chino-androidtv:MarkDay.FIRST_YEAR,constant,chino-androidtv,MarkDay.FIRST_YEAR,1900,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/MarkDay.kt:65
+constant:chino-androidtv:MarkDay.FIRST_YEAR,constant,chino-androidtv,MarkDay.FIRST_YEAR,1900,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/detail/MarkDay.kt:66
 constant:chino-androidtv:Notices.MINUTE,constant,chino-androidtv,Notices.MINUTE,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/Notices.kt:196
 constant:chino-androidtv:Notices.NOTICE_POLL_MS,constant,chino-androidtv,Notices.NOTICE_POLL_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/Notices.kt:63
 constant:chino-androidtv:NoticesRepository.MIN_REFRESH_MS,constant,chino-androidtv,NoticesRepository.MIN_REFRESH_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/NoticesRepository.kt:169
@@ -290,7 +295,7 @@ constant:chino-androidtv:PersonScreen.BIOGRAPHY_LINES,constant,chino-androidtv,P
 constant:chino-androidtv:PersonScreen.BIOGRAPHY_SCROLL_PX,constant,chino-androidtv,PersonScreen.BIOGRAPHY_SCROLL_PX,260f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/person/PersonScreen.kt:380
 constant:chino-androidtv:PlaySession.PLAY_ANSWER_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_ANSWER_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:34
 constant:chino-androidtv:PlaySession.PLAY_BEAT_SECONDS,constant,chino-androidtv,PlaySession.PLAY_BEAT_SECONDS,30,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:28
-constant:chino-androidtv:PlaySession.PLAY_CHANGE_MS,constant,chino-androidtv,PlaySession.PLAY_CHANGE_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:60
+constant:chino-androidtv:PlaySession.PLAY_CHANGE_MS,constant,chino-androidtv,PlaySession.PLAY_CHANGE_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:63
 constant:chino-androidtv:PlaySession.PLAY_EARLY_BEATS,constant,chino-androidtv,PlaySession.PLAY_EARLY_BEATS,3,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:40
 constant:chino-androidtv:PlaySession.PLAY_OPEN_LIMIT_MS,constant,chino-androidtv,PlaySession.PLAY_OPEN_LIMIT_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:31
 constant:chino-androidtv:PlaySession.PLAY_REOPEN_MAX_MS,constant,chino-androidtv,PlaySession.PLAY_REOPEN_MAX_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:50
@@ -298,7 +303,8 @@ constant:chino-androidtv:PlaySession.PLAY_REOPEN_MS,constant,chino-androidtv,Pla
 constant:chino-androidtv:PlaySession.PLAY_RETRY_MS,constant,chino-androidtv,PlaySession.PLAY_RETRY_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:37
 constant:chino-androidtv:PlaySession.PLAY_SHORT_LIVED_MS,constant,chino-androidtv,PlaySession.PLAY_SHORT_LIVED_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:44
 constant:chino-androidtv:PlaySession.RETRY_AFTER_MAX_SEC,constant,chino-androidtv,PlaySession.RETRY_AFTER_MAX_SEC,10,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:53
-constant:chino-androidtv:PlaySession.TICK_MS,constant,chino-androidtv,PlaySession.TICK_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:57
+constant:chino-androidtv:PlaySession.TAKE_LIMIT_MS,constant,chino-androidtv,PlaySession.TAKE_LIMIT_MS,10_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:56
+constant:chino-androidtv:PlaySession.TICK_MS,constant,chino-androidtv,PlaySession.TICK_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/play/PlaySession.kt:60
 constant:chino-androidtv:PlaySigning.SESSION_RELOAD_GAP_MS,constant,chino-androidtv,PlaySigning.SESSION_RELOAD_GAP_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaySigning.kt:191
 constant:chino-androidtv:PlaybackQuality.BANDWIDTH_EVERY_MS,constant,chino-androidtv,PlaybackQuality.BANDWIDTH_EVERY_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackQuality.kt:173
 constant:chino-androidtv:PlaybackQuality.RESUME_FROM_MS,constant,chino-androidtv,PlaybackQuality.RESUME_FROM_MS,1_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackQuality.kt:63
@@ -306,13 +312,13 @@ constant:chino-androidtv:PlaybackRecovery.IN_PLACE_TRIES,constant,chino-androidt
 constant:chino-androidtv:PlaybackRecovery.NUDGE_BUFFERED_MS,constant,chino-androidtv,PlaybackRecovery.NUDGE_BUFFERED_MS,500L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:62
 constant:chino-androidtv:PlaybackRecovery.RELOADS_PER_SPOT,constant,chino-androidtv,PlaybackRecovery.RELOADS_PER_SPOT,1,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:56
 constant:chino-androidtv:PlaybackRecovery.SPOT_PASSED_MS,constant,chino-androidtv,PlaybackRecovery.SPOT_PASSED_MS,30_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlaybackRecovery.kt:59
-constant:chino-androidtv:PlayerAsks.FROM_CARRIED_MS,constant,chino-androidtv,PlayerAsks.FROM_CARRIED_MS,20_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:111
-constant:chino-androidtv:PlayerAsks.NAME_SHOWN,constant,chino-androidtv,PlayerAsks.NAME_SHOWN,32,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:107
+constant:chino-androidtv:PlayerAsks.FROM_CARRIED_MS,constant,chino-androidtv,PlayerAsks.FROM_CARRIED_MS,20_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:194
+constant:chino-androidtv:PlayerAsks.NAME_SHOWN,constant,chino-androidtv,PlayerAsks.NAME_SHOWN,32,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerAsks.kt:190
 constant:chino-androidtv:PlayerErrorReport.MAX_PLAYED_BETWEEN_LOOKS_MS,constant,chino-androidtv,PlayerErrorReport.MAX_PLAYED_BETWEEN_LOOKS_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:43
 constant:chino-androidtv:PlayerErrorReport.MAX_STEPS,constant,chino-androidtv,PlayerErrorReport.MAX_STEPS,16,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:46
 constant:chino-androidtv:PlayerErrorReport.REPORT_LIMIT_MS,constant,chino-androidtv,PlayerErrorReport.REPORT_LIMIT_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:37
 constant:chino-androidtv:PlayerErrorReport.WENT_ON_MS,constant,chino-androidtv,PlayerErrorReport.WENT_ON_MS,5_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerErrorReport.kt:40
-constant:chino-androidtv:PlayerScreen.REBUFFER_FALLBACK_MS,constant,chino-androidtv,PlayerScreen.REBUFFER_FALLBACK_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerScreen.kt:141
+constant:chino-androidtv:PlayerScreen.REBUFFER_FALLBACK_MS,constant,chino-androidtv,PlayerScreen.REBUFFER_FALLBACK_MS,12_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/PlayerScreen.kt:153
 constant:chino-androidtv:PrivacyScreen.STEP,constant,chino-androidtv,PrivacyScreen.STEP,0.6f,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/settings/PrivacyScreen.kt:61
 constant:chino-androidtv:ProgressSaves.WAIT_AT_MOST_MS,constant,chino-androidtv,ProgressSaves.WAIT_AT_MOST_MS,3_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/data/ProgressSaves.kt:88
 constant:chino-androidtv:QoeAnalytics.MAX_REQUESTS,constant,chino-androidtv,QoeAnalytics.MAX_REQUESTS,64,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/player/QoeAnalytics.kt:186
@@ -379,8 +385,8 @@ constant:chino-androidtv:ZapPrefetcher.MAX_SEGMENTS_PER_PLAYLIST,constant,chino-
 constant:chino-androidtv:ZapPrefetcher.WINDOW_SEC,constant,chino-androidtv,ZapPrefetcher.WINDOW_SEC,12,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapPrefetcher.kt:244
 constant:chino-androidtv:ZapScreen.MAX_DEAD_CHANNELS_IN_A_ROW,constant,chino-androidtv,ZapScreen.MAX_DEAD_CHANNELS_IN_A_ROW,6,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapScreen.kt:77
 constant:chino-androidtv:ZapScreen.OVERLAY_LINGER_MS,constant,chino-androidtv,ZapScreen.OVERLAY_LINGER_MS,60_000L,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapScreen.kt:73
-constant:chino-androidtv:ZapViewModel.MAX_UNSEEN,constant,chino-androidtv,ZapViewModel.MAX_UNSEEN,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapViewModel.kt:624
-constant:chino-androidtv:ZapViewModel.PREFETCH_QUEUE_LOOKAHEAD,constant,chino-androidtv,ZapViewModel.PREFETCH_QUEUE_LOOKAHEAD,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapViewModel.kt:629
+constant:chino-androidtv:ZapViewModel.MAX_UNSEEN,constant,chino-androidtv,ZapViewModel.MAX_UNSEEN,3,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapViewModel.kt:625
+constant:chino-androidtv:ZapViewModel.PREFETCH_QUEUE_LOOKAHEAD,constant,chino-androidtv,ZapViewModel.PREFETCH_QUEUE_LOOKAHEAD,4,,app/src/main/kotlin/cloud/nalet/chino/tv/ui/zap/ZapViewModel.kt:630
 constant:chino-api:account.deletionEnd,constant,chino-api,account.deletionEnd,15 * time.Second,,internal/http/account.go:63
 constant:chino-api:asks.AskFresh,constant,chino-api,asks.AskFresh,3 * time.Second,,internal/devices/asks.go:24
 constant:chino-api:asks.clockRound,constant,chino-api,asks.clockRound,time.Second,,internal/devices/asks.go:27
@@ -455,9 +461,9 @@ constant:chino-api:moves.PlayWait,constant,chino-api,moves.PlayWait,20 * time.Se
 constant:chino-api:moves.playTakeRoom,constant,chino-api,moves.playTakeRoom,5 * time.Second,,internal/store/moves.go:40
 constant:chino-api:moves.takeLimit,constant,chino-api,moves.takeLimit,10 * time.Second,,internal/http/moves.go:35
 constant:chino-api:moves.takeLook,constant,chino-api,moves.takeLook,100 * time.Millisecond,,internal/http/moves.go:38
-constant:chino-api:oidc.discoveryLogEvery,constant,chino-api,oidc.discoveryLogEvery,time.Minute,,internal/auth/oidc.go:71
-constant:chino-api:oidc.discoveryRetry,constant,chino-api,oidc.discoveryRetry,time.Second,,internal/auth/oidc.go:68
-constant:chino-api:oidc.issuerTimeout,constant,chino-api,oidc.issuerTimeout,10 * time.Second,,internal/auth/oidc.go:65
+constant:chino-api:oidc.discoveryLogEvery,constant,chino-api,oidc.discoveryLogEvery,time.Minute,,internal/auth/oidc.go:72
+constant:chino-api:oidc.discoveryRetry,constant,chino-api,oidc.discoveryRetry,time.Second,,internal/auth/oidc.go:69
+constant:chino-api:oidc.issuerTimeout,constant,chino-api,oidc.issuerTimeout,10 * time.Second,,internal/auth/oidc.go:66
 constant:chino-api:own_deletion.ownDeletionsEvery,constant,chino-api,own_deletion.ownDeletionsEvery,time.Minute,,internal/http/own_deletion.go:29
 constant:chino-api:own_deletions.OwnDeletionEnds,constant,chino-api,own_deletions.OwnDeletionEnds,10 * time.Minute,,internal/store/own_deletions.go:30
 constant:chino-api:own_deletions.ownDeletionAhead,constant,chino-api,own_deletions.ownDeletionAhead,2 * time.Hour,,internal/store/own_deletions.go:37
@@ -488,7 +494,7 @@ constant:chino-api:search.maxSearchLimit,constant,chino-api,search.maxSearchLimi
 constant:chino-api:search.maxSearchPeople,constant,chino-api,search.maxSearchPeople,50,,internal/http/search.go:20
 constant:chino-api:search.searchLimit,constant,chino-api,search.searchLimit,30,,internal/http/search.go:17
 constant:chino-api:search.searchPeopleN,constant,chino-api,search.searchPeopleN,12,,internal/http/search.go:19
-constant:chino-api:series.fileDurationWait,constant,chino-api,series.fileDurationWait,3 * time.Second,,internal/http/series.go:71
+constant:chino-api:series.fileDurationWait,constant,chino-api,series.fileDurationWait,3 * time.Second,,internal/http/series.go:76
 constant:chino-api:settings.maxCountdown,constant,chino-api,settings.maxCountdown,15,,internal/http/settings.go:69
 constant:chino-api:settings.maxLanguageTag,constant,chino-api,settings.maxLanguageTag,35,,internal/http/settings.go:41
 constant:chino-api:settings.maxSettingsBody,constant,chino-api,settings.maxSettingsBody,4096,,internal/http/settings.go:38
@@ -509,6 +515,18 @@ constant:chino-api:watchlists.MaxListsPerUser,constant,chino-api,watchlists.MaxL
 constant:chino-api:watchlists.maxListName,constant,chino-api,watchlists.maxListName,60,,internal/http/watchlists.go:30
 constant:chino-api:watchlists.maxMembershipID,constant,chino-api,watchlists.maxMembershipID,100,,internal/http/watchlists.go:31
 constant:chino-api:watchlists.minListName,constant,chino-api,watchlists.minListName,1,,internal/http/watchlists.go:29
+constant:chino-api:wrong.WrongKept,constant,chino-api,wrong.WrongKept,30 * 24 * time.Hour,,internal/store/wrong.go:25
+constant:chino-api:wrong.WrongPresses,constant,chino-api,wrong.WrongPresses,20,,internal/store/wrong.go:22
+constant:chino-api:wrong.WrongPressesIn,constant,chino-api,wrong.WrongPressesIn,10 * time.Minute,,internal/store/wrong.go:23
+constant:chino-api:wrong.wrongRetry,constant,chino-api,wrong.wrongRetry,time.Minute,,internal/store/wrong.go:27
+constant:chino-api:wrongcounts.againEvery,constant,chino-api,wrongcounts.againEvery,time.Hour,,internal/wrongcounts/wrongcounts.go:37
+constant:chino-api:wrongcounts.againMost,constant,chino-api,wrongcounts.againMost,20,,internal/wrongcounts/wrongcounts.go:38
+constant:chino-api:wrongcounts.againPause,constant,chino-api,wrongcounts.againPause,2 * time.Second,,internal/wrongcounts/wrongcounts.go:39
+constant:chino-api:wrongcounts.askedEvery,constant,chino-api,wrongcounts.askedEvery,time.Minute,,internal/wrongcounts/wrongcounts.go:30
+constant:chino-api:wrongcounts.askedRetry,constant,chino-api,wrongcounts.askedRetry,5 * time.Second,,internal/wrongcounts/wrongcounts.go:31
+constant:chino-api:wrongcounts.sweepEvery,constant,chino-api,wrongcounts.sweepEvery,time.Minute,,internal/wrongcounts/wrongcounts.go:41
+constant:chino-api:wrongcounts.unsentEvery,constant,chino-api,wrongcounts.unsentEvery,time.Minute,,internal/wrongcounts/wrongcounts.go:33
+constant:chino-api:wrongcounts.wait,constant,chino-api,wrongcounts.wait,5 * time.Second,,internal/wrongcounts/wrongcounts.go:27
 constant:chino-api:zap.zapFeedMax,constant,chino-api,zap.zapFeedMax,8,,internal/http/zap.go:24
 constant:chino-api:zap.zapTooShort,constant,chino-api,zap.zapTooShort,150 * time.Second,,internal/http/zap.go:34
 constant:chino-mobile:AccountOpening.BUSY_RETRY_MS,constant,chino-mobile,AccountOpening.BUSY_RETRY_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/auth/AccountOpening.kt:229
@@ -630,9 +648,10 @@ constant:chino-mobile:Contributions.CONTRIBUTIONS_SCHEMA,constant,chino-mobile,C
 constant:chino-mobile:Contributions.LIST_TITLE_LIMIT,constant,chino-mobile,Contributions.LIST_TITLE_LIMIT,40,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/addons/Contributions.kt:102
 constant:chino-mobile:ControlsView.STEP_SECONDS,constant,chino-mobile,ControlsView.STEP_SECONDS,10,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/ControlsView.kt:16
 constant:chino-mobile:DatedViewings.PRESS_WAIT_MS,constant,chino-mobile,DatedViewings.PRESS_WAIT_MS,2_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/DatedViewings.kt:14
-constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:803
-constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:800
-constant:chino-mobile:DeviceBar.CAST_FOUND_MS,constant,chino-mobile,DeviceBar.CAST_FOUND_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceBar.kt:443
+constant:chino-mobile:DetailScreen.OFFLINE_RECHECK_MS,constant,chino-mobile,DetailScreen.OFFLINE_RECHECK_MS,15_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:810
+constant:chino-mobile:DetailScreen.REFRESH_ON_RETURN_DELAY_MS,constant,chino-mobile,DetailScreen.REFRESH_ON_RETURN_DELAY_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/detail/DetailScreen.kt:807
+constant:chino-mobile:DeviceBar.CAST_FOUND_MS,constant,chino-mobile,DeviceBar.CAST_FOUND_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceBar.kt:490
+constant:chino-mobile:DeviceBar.LIST_WAIT_MS,constant,chino-mobile,DeviceBar.LIST_WAIT_MS,2_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceBar.kt:487
 constant:chino-mobile:DeviceStart.SAME_PLACE_MS,constant,chino-mobile,DeviceStart.SAME_PLACE_MS,500L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:61
 constant:chino-mobile:DeviceStart.SAVE_WAIT_MS,constant,chino-mobile,DeviceStart.SAVE_WAIT_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:64
 constant:chino-mobile:DeviceStart.START_LOOK_MS,constant,chino-mobile,DeviceStart.START_LOOK_MS,100L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DeviceStart.kt:58
@@ -641,8 +660,8 @@ constant:chino-mobile:DevicesFollow.PAUSED_KEPT_MS,constant,chino-mobile,Devices
 constant:chino-mobile:DevicesFollow.PLAYED_LATELY_MS,constant,chino-mobile,DevicesFollow.PLAYED_LATELY_MS,10_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:18
 constant:chino-mobile:DevicesFollow.PLAYING_LOOK_MS,constant,chino-mobile,DevicesFollow.PLAYING_LOOK_MS,5_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesFollow.kt:19
 constant:chino-mobile:DevicesServer.CONNECTION_SOCKET_MS,constant,chino-mobile,DevicesServer.CONNECTION_SOCKET_MS,60_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/data/devices/DevicesServer.kt:21
-constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:482
-constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:481
+constant:chino-mobile:DevicesViews.OFF_ALPHA,constant,chino-mobile,DevicesViews.OFF_ALPHA,0.45f,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:483
+constant:chino-mobile:DevicesViews.PROGRESS_TICK_MS,constant,chino-mobile,DevicesViews.PROGRESS_TICK_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/devices/DevicesViews.kt:482
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_ADDS_WITHIN_MS,600L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:16
 constant:chino-mobile:DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,constant,chino-mobile,DoubleTapSkip.DOUBLE_TAP_WITHIN_MS,300L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:13
 constant:chino-mobile:DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,constant,chino-mobile,DoubleTapSkip.SKIP_KEEPS_FROM_END_MS,1_000L,,shared/src/commonMain/kotlin/cloud/nalet/chino/mobile/ui/player/DoubleTapSkip.kt:23
@@ -1188,10 +1207,10 @@ constant:katalog-api:auth/libraries.librariesKey,constant,katalog-api,auth/libra
 constant:katalog-api:collections.minTitles,constant,katalog-api,collections.minTitles,2,,internal/store/collections.go:24
 constant:katalog-api:holdings.defaultHoldingsPageSize,constant,katalog-api,holdings.defaultHoldingsPageSize,200,,internal/http/holdings.go:32
 constant:katalog-api:holdings.maxHoldingsPageSize,constant,katalog-api,holdings.maxHoldingsPageSize,1000,,internal/http/holdings.go:33
-constant:katalog-api:items.maxListGenres,constant,katalog-api,items.maxListGenres,64,,internal/http/items.go:214
-constant:katalog-api:items.maxTitleContains,constant,katalog-api,items.maxTitleContains,200,,internal/http/items.go:215
-constant:katalog-api:queries.actorCap,constant,katalog-api,queries.actorCap,20,,internal/store/queries.go:830
-constant:katalog-api:queries.crewCap,constant,katalog-api,queries.crewCap,10,,internal/store/queries.go:831
+constant:katalog-api:items.maxListGenres,constant,katalog-api,items.maxListGenres,64,,internal/http/items.go:226
+constant:katalog-api:items.maxTitleContains,constant,katalog-api,items.maxTitleContains,200,,internal/http/items.go:227
+constant:katalog-api:queries.actorCap,constant,katalog-api,queries.actorCap,20,,internal/store/queries.go:836
+constant:katalog-api:queries.crewCap,constant,katalog-api,queries.crewCap,10,,internal/store/queries.go:837
 constant:katalog-api:queries.maxRankedList,constant,katalog-api,queries.maxRankedList,400,,internal/store/queries.go:318
 constant:katalog-api:rating.maxRatingKey,constant,katalog-api,rating.maxRatingKey,0,,internal/auth/rating.go:24
 constant:katalog-api:ratings.maxAgeKey,constant,katalog-api,ratings.maxAgeKey,0,,internal/store/ratings.go:25
@@ -1338,7 +1357,7 @@ constant:katalog-manager:library.recordContract,constant,katalog-manager,library
 constant:katalog-manager:libraryops.MaxLibraries,constant,katalog-manager,libraryops.MaxLibraries,50,,internal/store/libraryops.go:26
 constant:katalog-manager:libraryops.MaxMovedTitles,constant,katalog-manager,libraryops.MaxMovedTitles,500,,internal/store/libraryops.go:27
 constant:katalog-manager:look.atATime,constant,katalog-manager,look.atATime,200,,internal/library/look.go:371
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:832
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:838
 constant:katalog-manager:matchwhole.matchDueTries,constant,katalog-manager,matchwhole.matchDueTries,10,,internal/store/matchwhole.go:172
 constant:katalog-manager:met.askedAtOnce,constant,katalog-manager,met.askedAtOnce,1000,,internal/scanner/met.go:36
 constant:katalog-manager:met.clockApart,constant,katalog-manager,met.clockApart,time.Minute,,internal/scanner/met.go:41
@@ -1493,6 +1512,8 @@ constant:katalog-manager:wholeseries.episodeFailures,constant,katalog-manager,wh
 constant:katalog-manager:words.gigabyte,constant,katalog-manager,words.gigabyte,1_000_000_000,,internal/compliance/words.go:41
 constant:katalog-manager:words.megabyte,constant,katalog-manager,words.megabyte,1_000_000,,internal/compliance/words.go:40
 constant:katalog-manager:written.writtenDepth,constant,katalog-manager,written.writtenDepth,64,,internal/library/written.go:39
+constant:katalog-manager:wrongcounts.WrongCountMost,constant,katalog-manager,wrongcounts.WrongCountMost,1_000_000,,internal/store/wrongcounts.go:26
+constant:katalog-manager:wrongsign.wrongSignFor,constant,katalog-manager,wrongsign.wrongSignFor,5 * time.Minute,,internal/auth/wrongsign.go:38
 constant:katalog-manager-ui:ActivityView.POLL_MS,constant,katalog-manager-ui,ActivityView.POLL_MS,30_000,,src/katalog/ActivityView.tsx:33
 constant:katalog-manager-ui:ProcessingView.LIMIT,constant,katalog-manager-ui,ProcessingView.LIMIT,100,,src/katalog/ProcessingView.tsx:44
 constant:katalog-manager-ui:ProcessingView.POLL_MS,constant,katalog-manager-ui,ProcessingView.POLL_MS,30_000,,src/katalog/ProcessingView.tsx:61
@@ -1721,7 +1742,7 @@ constant:zae:addon.defaultTimeout,constant,zae,addon.defaultTimeout,5 * time.Min
 constant:zae:backup.defaultTimeout,constant,zae,backup.defaultTimeout,30 * time.Minute,,internal/backup/backup.go:49
 constant:zae:backups.listedMost,constant,zae,backups.listedMost,30,,internal/setup/backups.go:22
 constant:zae:bundle.bundleTimeout,constant,zae,bundle.bundleTimeout,2 * time.Minute,,internal/debug/bundle.go:35
-constant:zae:capability.SchemaVersion,constant,zae,capability.SchemaVersion,2,,internal/capability/capability.go:32
+constant:zae:capability.SchemaVersion,constant,zae,capability.SchemaVersion,2,,internal/capability/capability.go:33
 constant:zae:credential.minCredential,constant,zae,credential.minCredential,6,,internal/invoke/credential.go:23
 constant:zae:creds.Version,constant,zae,creds.Version,1,,internal/creds/creds.go:31
 constant:zae:deep.maxGone,constant,zae,deep.maxGone,3,,internal/doctor/deep.go:709
@@ -1798,7 +1819,7 @@ constant:zaentrum-portal:BackupsPage.LOOK_POLL_MS,constant,zaentrum-portal,Backu
 constant:zaentrum-portal:BackupsPage.RESTORE_POLL_MS,constant,zaentrum-portal,BackupsPage.RESTORE_POLL_MS,10_000,,src/backups/BackupsPage.tsx:53
 constant:zaentrum-portal:BackupsPage.RUNNING_POLL_MS,constant,zaentrum-portal,BackupsPage.RUNNING_POLL_MS,10_000,,src/backups/BackupsPage.tsx:54
 constant:zaentrum-portal:BackupsPage.SAY_AFTER_MS,constant,zaentrum-portal,BackupsPage.SAY_AFTER_MS,100,,src/backups/BackupsPage.tsx:79
-constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:48
+constant:zaentrum-portal:EditorPage.POLL_MS,constant,zaentrum-portal,EditorPage.POLL_MS,5000,,src/automations/editor/EditorPage.tsx:53
 constant:zaentrum-portal:FrameHead.GAP,constant,zaentrum-portal,FrameHead.GAP,8,,src/automations/editor/FrameHead.tsx:9
 constant:zaentrum-portal:FrameHead.ICON_GAP,constant,zaentrum-portal,FrameHead.ICON_GAP,6,,src/automations/editor/FrameHead.tsx:11
 constant:zaentrum-portal:KafkaConsole.LIVE_MS,constant,zaentrum-portal,KafkaConsole.LIVE_MS,4000,,src/debug/KafkaConsole.tsx:12
@@ -1873,8 +1894,8 @@ constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,auto
 constant:zaentrum-portal:automationSwitch.SWITCH_LIMIT_MS,constant,zaentrum-portal,automationSwitch.SWITCH_LIMIT_MS,120_000,,src/lib/automationSwitch.ts:10
 constant:zaentrum-portal:automationapprove.mostNote,constant,zaentrum-portal,automationapprove.mostNote,120,,server/internal/api/automationapprove.go:21
 constant:zaentrum-portal:automationbody.pageSize,constant,zaentrum-portal,automationbody.pageSize,50,,server/internal/api/automationbody.go:92
-constant:zaentrum-portal:automationcall.defaultCallTimeout,constant,zaentrum-portal,automationcall.defaultCallTimeout,time.Minute,,server/internal/api/automationcall.go:452
-constant:zaentrum-portal:automationcall.mostCallTimeout,constant,zaentrum-portal,automationcall.mostCallTimeout,10 * time.Minute,,server/internal/api/automationcall.go:453
+constant:zaentrum-portal:automationcall.defaultCallTimeout,constant,zaentrum-portal,automationcall.defaultCallTimeout,time.Minute,,server/internal/api/automationcall.go:471
+constant:zaentrum-portal:automationcall.mostCallTimeout,constant,zaentrum-portal,automationcall.mostCallTimeout,10 * time.Minute,,server/internal/api/automationcall.go:472
 constant:zaentrum-portal:automationfacts.mostFactWord,constant,zaentrum-portal,automationfacts.mostFactWord,200,,server/internal/api/automationfacts.go:47
 constant:zaentrum-portal:automationfacts.mostFacts,constant,zaentrum-portal,automationfacts.mostFacts,100,,server/internal/api/automationfacts.go:46
 constant:zaentrum-portal:automationfacts.schemasAtOnce,constant,zaentrum-portal,automationfacts.schemasAtOnce,8,,server/internal/api/automationfacts.go:48
@@ -2152,39 +2173,40 @@ env:analyzer:TIDB_ENABLED,env,analyzer,TIDB_ENABLED,true,,src/analyzer/pipelines
 env:analyzer:WHISPER_COMPUTE_TYPE,env,analyzer,WHISPER_COMPUTE_TYPE,float16,,src/analyzer/config.py:61
 env:analyzer:WHISPER_DEVICE,env,analyzer,WHISPER_DEVICE,cuda,,src/analyzer/config.py:60
 env:analyzer:WHISPER_MODEL,env,analyzer,WHISPER_MODEL,medium,,src/analyzer/config.py:59
-env:chino-api:ACCOUNT_DELETION_TOKEN,env,chino-api,ACCOUNT_DELETION_TOKEN,,,internal/config/config.go:225
-env:chino-api:ADDR,env,chino-api,ADDR,:8080,,internal/config/config.go:189
-env:chino-api:ADMIN_ROLE,env,chino-api,ADMIN_ROLE,,,internal/config/config.go:198
-env:chino-api:ADMIN_SUBJECTS,env,chino-api,ADMIN_SUBJECTS,,,internal/config/config.go:199
-env:chino-api:ANALYZER_BASE_URL,env,chino-api,ANALYZER_BASE_URL,,,internal/config/config.go:196
-env:chino-api:ARTWORK_BASE_URL,env,chino-api,ARTWORK_BASE_URL,http://katalog-manager-api.stube.svc.cluster.local,,internal/config/config.go:195
-env:chino-api:DOWNLOADS_ENABLED,env,chino-api,DOWNLOADS_ENABLED,true,,internal/config/config.go:218
-env:chino-api:EXTENSIONS_ENABLED,env,chino-api,EXTENSIONS_ENABLED,true,,internal/config/config.go:219
-env:chino-api:FEEDBACK_KIND,env,chino-api,FEEDBACK_KIND,,,internal/config/config.go:215
-env:chino-api:FEEDBACK_PROJECT,env,chino-api,FEEDBACK_PROJECT,,,internal/config/config.go:216
-env:chino-api:KAFKA_BROKERS,env,chino-api,KAFKA_BROKERS,,,internal/config/config.go:221
-env:chino-api:KAFKA_CERT_DIR,env,chino-api,KAFKA_CERT_DIR,,,internal/config/config.go:222
-env:chino-api:KAFKA_TOPIC_PREFIX,env,chino-api,KAFKA_TOPIC_PREFIX,stube.,,internal/config/config.go:223
-env:chino-api:KATALOG_BASE_URL,env,chino-api,KATALOG_BASE_URL,http://katalog-api.stube.svc.cluster.local,,internal/config/config.go:193
-env:chino-api:KATALOG_MANAGER_URL,env,chino-api,KATALOG_MANAGER_URL,,,internal/config/config.go:196
-env:chino-api:OIDC_AUDIENCE,env,chino-api,OIDC_AUDIENCE,chino-web,,internal/config/config.go:191
-env:chino-api:OIDC_CLIENT_ID_MOBILE,env,chino-api,OIDC_CLIENT_ID_MOBILE,chino,,internal/config/config.go:204
-env:chino-api:OIDC_CLIENT_ID_PORTAL,env,chino-api,OIDC_CLIENT_ID_PORTAL,zaentrum-web,,internal/config/config.go:206
-env:chino-api:OIDC_CLIENT_ID_TV,env,chino-api,OIDC_CLIENT_ID_TV,chino,,internal/config/config.go:203
-env:chino-api:OIDC_CLIENT_ID_WEB,env,chino-api,OIDC_CLIENT_ID_WEB,chino,,internal/config/config.go:205
-env:chino-api:OIDC_ENABLED,env,chino-api,OIDC_ENABLED,true,,internal/config/config.go:192
-env:chino-api:OIDC_ISSUER,env,chino-api,OIDC_ISSUER,https://sso.example/realms/zaentrum,,internal/config/config.go:190
-env:chino-api:OIDC_REDIRECT_URIS_MOBILE,env,chino-api,OIDC_REDIRECT_URIS_MOBILE,,,internal/config/config.go:209
-env:chino-api:OPENPROJECT_BUG_TYPE_ID,env,chino-api,OPENPROJECT_BUG_TYPE_ID,7,,internal/config/config.go:214
-env:chino-api:OPENPROJECT_PROJECT_ID,env,chino-api,OPENPROJECT_PROJECT_ID,36,,internal/config/config.go:213
-env:chino-api:OPENPROJECT_TOKEN,env,chino-api,OPENPROJECT_TOKEN,,,internal/config/config.go:212
-env:chino-api:OPENPROJECT_URL,env,chino-api,OPENPROJECT_URL,https://openproject.example,,internal/config/config.go:211
-env:chino-api:PG_LISTEN_URL,env,chino-api,PG_LISTEN_URL,,,internal/config/config.go:201
-env:chino-api:PG_URL,env,chino-api,PG_URL,,,internal/config/config.go:200
-env:chino-api:PORTAL_BASE_URL,env,chino-api,PORTAL_BASE_URL,http://portal-api,,internal/config/config.go:197
-env:chino-api:PUBLIC_BASE_URL,env,chino-api,PUBLIC_BASE_URL,,,internal/config/config.go:207
-env:chino-api:STREAM_BASE_URL,env,chino-api,STREAM_BASE_URL,http://chino-stream.stube.svc.cluster.local,,internal/config/config.go:194
-env:chino-api:STREAM_SIGNING_KEY,env,chino-api,STREAM_SIGNING_KEY,,,internal/config/config.go:202
+env:chino-api:ACCOUNT_DELETION_TOKEN,env,chino-api,ACCOUNT_DELETION_TOKEN,,,internal/config/config.go:236
+env:chino-api:ADDON_ROLE,env,chino-api,ADDON_ROLE,,,internal/config/config.go:209
+env:chino-api:ADDR,env,chino-api,ADDR,:8080,,internal/config/config.go:199
+env:chino-api:ADMIN_ROLE,env,chino-api,ADMIN_ROLE,,,internal/config/config.go:208
+env:chino-api:ADMIN_SUBJECTS,env,chino-api,ADMIN_SUBJECTS,,,internal/config/config.go:210
+env:chino-api:ANALYZER_BASE_URL,env,chino-api,ANALYZER_BASE_URL,,,internal/config/config.go:206
+env:chino-api:ARTWORK_BASE_URL,env,chino-api,ARTWORK_BASE_URL,http://katalog-manager-api.stube.svc.cluster.local,,internal/config/config.go:205
+env:chino-api:DOWNLOADS_ENABLED,env,chino-api,DOWNLOADS_ENABLED,true,,internal/config/config.go:229
+env:chino-api:EXTENSIONS_ENABLED,env,chino-api,EXTENSIONS_ENABLED,true,,internal/config/config.go:230
+env:chino-api:FEEDBACK_KIND,env,chino-api,FEEDBACK_KIND,,,internal/config/config.go:226
+env:chino-api:FEEDBACK_PROJECT,env,chino-api,FEEDBACK_PROJECT,,,internal/config/config.go:227
+env:chino-api:KAFKA_BROKERS,env,chino-api,KAFKA_BROKERS,,,internal/config/config.go:232
+env:chino-api:KAFKA_CERT_DIR,env,chino-api,KAFKA_CERT_DIR,,,internal/config/config.go:233
+env:chino-api:KAFKA_TOPIC_PREFIX,env,chino-api,KAFKA_TOPIC_PREFIX,stube.,,internal/config/config.go:234
+env:chino-api:KATALOG_BASE_URL,env,chino-api,KATALOG_BASE_URL,http://katalog-api.stube.svc.cluster.local,,internal/config/config.go:203
+env:chino-api:KATALOG_MANAGER_URL,env,chino-api,KATALOG_MANAGER_URL,,,internal/config/config.go:206
+env:chino-api:OIDC_AUDIENCE,env,chino-api,OIDC_AUDIENCE,chino-web,,internal/config/config.go:201
+env:chino-api:OIDC_CLIENT_ID_MOBILE,env,chino-api,OIDC_CLIENT_ID_MOBILE,chino,,internal/config/config.go:215
+env:chino-api:OIDC_CLIENT_ID_PORTAL,env,chino-api,OIDC_CLIENT_ID_PORTAL,zaentrum-web,,internal/config/config.go:217
+env:chino-api:OIDC_CLIENT_ID_TV,env,chino-api,OIDC_CLIENT_ID_TV,chino,,internal/config/config.go:214
+env:chino-api:OIDC_CLIENT_ID_WEB,env,chino-api,OIDC_CLIENT_ID_WEB,chino,,internal/config/config.go:216
+env:chino-api:OIDC_ENABLED,env,chino-api,OIDC_ENABLED,true,,internal/config/config.go:202
+env:chino-api:OIDC_ISSUER,env,chino-api,OIDC_ISSUER,https://sso.example/realms/zaentrum,,internal/config/config.go:200
+env:chino-api:OIDC_REDIRECT_URIS_MOBILE,env,chino-api,OIDC_REDIRECT_URIS_MOBILE,,,internal/config/config.go:220
+env:chino-api:OPENPROJECT_BUG_TYPE_ID,env,chino-api,OPENPROJECT_BUG_TYPE_ID,7,,internal/config/config.go:225
+env:chino-api:OPENPROJECT_PROJECT_ID,env,chino-api,OPENPROJECT_PROJECT_ID,36,,internal/config/config.go:224
+env:chino-api:OPENPROJECT_TOKEN,env,chino-api,OPENPROJECT_TOKEN,,,internal/config/config.go:223
+env:chino-api:OPENPROJECT_URL,env,chino-api,OPENPROJECT_URL,https://openproject.example,,internal/config/config.go:222
+env:chino-api:PG_LISTEN_URL,env,chino-api,PG_LISTEN_URL,,,internal/config/config.go:212
+env:chino-api:PG_URL,env,chino-api,PG_URL,,,internal/config/config.go:211
+env:chino-api:PORTAL_BASE_URL,env,chino-api,PORTAL_BASE_URL,http://portal-api,,internal/config/config.go:207
+env:chino-api:PUBLIC_BASE_URL,env,chino-api,PUBLIC_BASE_URL,,,internal/config/config.go:218
+env:chino-api:STREAM_BASE_URL,env,chino-api,STREAM_BASE_URL,http://chino-stream.stube.svc.cluster.local,,internal/config/config.go:204
+env:chino-api:STREAM_SIGNING_KEY,env,chino-api,STREAM_SIGNING_KEY,,,internal/config/config.go:213
 env:chino-stream:AUTH_ENABLED,env,chino-stream,AUTH_ENABLED,true,,cmd/chino-stream/main.go:125
 env:chino-stream:FFMPEG_BIN,env,chino-stream,FFMPEG_BIN,ffmpeg,,cmd/chino-stream/main.go:126
 env:chino-stream:FFMPEG_MAX_CONCURRENT,env,chino-stream,FFMPEG_MAX_CONCURRENT,,,internal/play/hls.go:1666
@@ -2552,129 +2574,129 @@ field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].name,field,zaentrum-oper
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].optional,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].optional,,Optional tolerates a missing object or key.,operator/api/v1alpha1/zaentrumaddon_types.go:72
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].targetPath,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].targetPath,,TargetPath sets this dotted values path (e.g.,operator/api/v1alpha1/zaentrumaddon_types.go:68
 field:zaentrum-operator:ZaentrumAddon.spec.valuesFrom[].valuesKey,field,zaentrum-operator,ZaentrumAddon.spec.valuesFrom[].valuesKey,values,ValuesKey is the data key to read.,operator/api/v1alpha1/zaentrumaddon_types.go:62
-graphql:katalog-manager:mutation acceptChapterReads,graphql,katalog-manager,mutation acceptChapterReads,,,internal/graph/schema.graphql:2674
-graphql:katalog-manager:mutation addExtra,graphql,katalog-manager,mutation addExtra,,,internal/graph/schema.graphql:2035
-graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3676
-graphql:katalog-manager:mutation addStorage,graphql,katalog-manager,mutation addStorage,,,internal/graph/schema.graphql:3455
-graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3792
-graphql:katalog-manager:mutation answerMatch,graphql,katalog-manager,mutation answerMatch,,,internal/graph/schema.graphql:1737
-graphql:katalog-manager:mutation backfillEpisodeBackdrops,graphql,katalog-manager,mutation backfillEpisodeBackdrops,,,internal/graph/schema.graphql:1788
-graphql:katalog-manager:mutation backfillRatings,graphql,katalog-manager,mutation backfillRatings,,,internal/graph/schema.graphql:1770
-graphql:katalog-manager:mutation backfillSourceProbes,graphql,katalog-manager,mutation backfillSourceProbes,,,internal/graph/schema.graphql:1795
-graphql:katalog-manager:mutation backfillSourceSizes,graphql,katalog-manager,mutation backfillSourceSizes,,,internal/graph/schema.graphql:1801
-graphql:katalog-manager:mutation backfillSourceTracks,graphql,katalog-manager,mutation backfillSourceTracks,,,internal/graph/schema.graphql:1807
-graphql:katalog-manager:mutation clearReencodeQueue,graphql,katalog-manager,mutation clearReencodeQueue,,,internal/graph/schema.graphql:1837
-graphql:katalog-manager:mutation clearSecretSetting,graphql,katalog-manager,mutation clearSecretSetting,,,internal/graph/schema.graphql:2016
-graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3783
-graphql:katalog-manager:mutation createItem,graphql,katalog-manager,mutation createItem,,,internal/graph/schema.graphql:1927
-graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3665
-graphql:katalog-manager:mutation createSetting,graphql,katalog-manager,mutation createSetting,,,internal/graph/schema.graphql:2006
-graphql:katalog-manager:mutation decideSupersededOriginal,graphql,katalog-manager,mutation decideSupersededOriginal,,,internal/graph/schema.graphql:1699
-graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3805
-graphql:katalog-manager:mutation deleteItem,graphql,katalog-manager,mutation deleteItem,,,internal/graph/schema.graphql:1992
-graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3697
-graphql:katalog-manager:mutation deleteSetting,graphql,katalog-manager,mutation deleteSetting,,,internal/graph/schema.graphql:2008
-graphql:katalog-manager:mutation describeByHand,graphql,katalog-manager,mutation describeByHand,,,internal/graph/schema.graphql:1750
-graphql:katalog-manager:mutation endMove,graphql,katalog-manager,mutation endMove,,,internal/graph/schema.graphql:3627
-graphql:katalog-manager:mutation enrichOne,graphql,katalog-manager,mutation enrichOne,,,internal/graph/schema.graphql:1708
-graphql:katalog-manager:mutation enrichPending,graphql,katalog-manager,mutation enrichPending,,,internal/graph/schema.graphql:1751
-graphql:katalog-manager:mutation holdOriginal,graphql,katalog-manager,mutation holdOriginal,,,internal/graph/schema.graphql:1695
-graphql:katalog-manager:mutation identify,graphql,katalog-manager,mutation identify,,,internal/graph/schema.graphql:1723
-graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3798
-graphql:katalog-manager:mutation moveTitle,graphql,katalog-manager,mutation moveTitle,,,internal/graph/schema.graphql:3623
-graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3707
-graphql:katalog-manager:mutation packageExtra,graphql,katalog-manager,mutation packageExtra,,,internal/graph/schema.graphql:2050
-graphql:katalog-manager:mutation packageExtras,graphql,katalog-manager,mutation packageExtras,,,internal/graph/schema.graphql:2052
-graphql:katalog-manager:mutation packageItem,graphql,katalog-manager,mutation packageItem,,,internal/graph/schema.graphql:1921
-graphql:katalog-manager:mutation queueRework,graphql,katalog-manager,mutation queueRework,,,internal/graph/schema.graphql:2369
-graphql:katalog-manager:mutation queueReworkMatching,graphql,katalog-manager,mutation queueReworkMatching,,,internal/graph/schema.graphql:2381
-graphql:katalog-manager:mutation reencodeItem,graphql,katalog-manager,mutation reencodeItem,,,internal/graph/schema.graphql:1833
-graphql:katalog-manager:mutation refreshCompliance,graphql,katalog-manager,mutation refreshCompliance,,,internal/graph/schema.graphql:2385
-graphql:katalog-manager:mutation refreshPeople,graphql,katalog-manager,mutation refreshPeople,,,internal/graph/schema.graphql:1762
-graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3802
-graphql:katalog-manager:mutation removeExtra,graphql,katalog-manager,mutation removeExtra,,,internal/graph/schema.graphql:2042
-graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3795
-graphql:katalog-manager:mutation removeLeftovers,graphql,katalog-manager,mutation removeLeftovers,,,internal/graph/schema.graphql:1999
-graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3682
-graphql:katalog-manager:mutation removeStorage,graphql,katalog-manager,mutation removeStorage,,,internal/graph/schema.graphql:3470
-graphql:katalog-manager:mutation replaceSource,graphql,katalog-manager,mutation replaceSource,,,internal/graph/schema.graphql:1919
-graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3831
-graphql:katalog-manager:mutation retireOriginals,graphql,katalog-manager,mutation retireOriginals,,,internal/graph/schema.graphql:2503
-graphql:katalog-manager:mutation retryCaptionScans,graphql,katalog-manager,mutation retryCaptionScans,,,internal/graph/schema.graphql:2791
-graphql:katalog-manager:mutation retryFailed,graphql,katalog-manager,mutation retryFailed,,,internal/graph/schema.graphql:1819
-graphql:katalog-manager:mutation retryNotFound,graphql,katalog-manager,mutation retryNotFound,,,internal/graph/schema.graphql:1808
-graphql:katalog-manager:mutation retryStep,graphql,katalog-manager,mutation retryStep,,,internal/graph/schema.graphql:1816
-graphql:katalog-manager:mutation revertChapterReplacement,graphql,katalog-manager,mutation revertChapterReplacement,,,internal/graph/schema.graphql:2679
-graphql:katalog-manager:mutation scanLibraries,graphql,katalog-manager,mutation scanLibraries,,,internal/graph/schema.graphql:3323
-graphql:katalog-manager:mutation scanLibrary,graphql,katalog-manager,mutation scanLibrary,,,internal/graph/schema.graphql:3320
-graphql:katalog-manager:mutation setItemGenres,graphql,katalog-manager,mutation setItemGenres,,,internal/graph/schema.graphql:2000
-graphql:katalog-manager:mutation setItemTags,graphql,katalog-manager,mutation setItemTags,,,internal/graph/schema.graphql:2001
-graphql:katalog-manager:mutation setMinAgeOverride,graphql,katalog-manager,mutation setMinAgeOverride,,,internal/graph/schema.graphql:1774
-graphql:katalog-manager:mutation setSecretSetting,graphql,katalog-manager,mutation setSecretSetting,,,internal/graph/schema.graphql:2013
-graphql:katalog-manager:mutation setTrackLanguage,graphql,katalog-manager,mutation setTrackLanguage,,,internal/graph/schema.graphql:1787
-graphql:katalog-manager:mutation stopRetireRun,graphql,katalog-manager,mutation stopRetireRun,,,internal/graph/schema.graphql:2506
-graphql:katalog-manager:mutation takePlace,graphql,katalog-manager,mutation takePlace,,,internal/graph/schema.graphql:3480
-graphql:katalog-manager:mutation triggerScan,graphql,katalog-manager,mutation triggerScan,,,internal/graph/schema.graphql:1707
-graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3788
-graphql:katalog-manager:mutation updateItem,graphql,katalog-manager,mutation updateItem,,,internal/graph/schema.graphql:1932
-graphql:katalog-manager:mutation updateItemFields,graphql,katalog-manager,mutation updateItemFields,,,internal/graph/schema.graphql:1950
-graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3685
-graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation updateSetting,,,internal/graph/schema.graphql:2007
-graphql:katalog-manager:mutation updateStorage,graphql,katalog-manager,mutation updateStorage,,,internal/graph/schema.graphql:3465
-graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1922
-graphql:katalog-manager:query activity,graphql,katalog-manager,query activity,,,internal/graph/schema.graphql:1574
-graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,internal/graph/schema.graphql:1562
-graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2767
-graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1567
-graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2665
-graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3766
-graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3765
-graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3636
-graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1591
-graphql:katalog-manager:query enrichStatus,graphql,katalog-manager,query enrichStatus,,,internal/graph/schema.graphql:1586
-graphql:katalog-manager:query enrichmentStatusCodes,graphql,katalog-manager,query enrichmentStatusCodes,,,internal/graph/schema.graphql:1587
-graphql:katalog-manager:query episodeGaps,graphql,katalog-manager,query episodeGaps,,,internal/graph/schema.graphql:1557
-graphql:katalog-manager:query episodes,graphql,katalog-manager,query episodes,,,internal/graph/schema.graphql:1561
-graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3823
-graphql:katalog-manager:query extra,graphql,katalog-manager,query extra,,,internal/graph/schema.graphql:1583
-graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3645
-graphql:katalog-manager:query genres,graphql,katalog-manager,query genres,,,internal/graph/schema.graphql:1581
+graphql:katalog-manager:mutation acceptChapterReads,graphql,katalog-manager,mutation acceptChapterReads,,,internal/graph/schema.graphql:2677
+graphql:katalog-manager:mutation addExtra,graphql,katalog-manager,mutation addExtra,,,internal/graph/schema.graphql:2038
+graphql:katalog-manager:mutation addLibraryFolder,graphql,katalog-manager,mutation addLibraryFolder,,,internal/graph/schema.graphql:3682
+graphql:katalog-manager:mutation addStorage,graphql,katalog-manager,mutation addStorage,,,internal/graph/schema.graphql:3461
+graphql:katalog-manager:mutation addToCollection,graphql,katalog-manager,mutation addToCollection,,,internal/graph/schema.graphql:3798
+graphql:katalog-manager:mutation answerMatch,graphql,katalog-manager,mutation answerMatch,,,internal/graph/schema.graphql:1740
+graphql:katalog-manager:mutation backfillEpisodeBackdrops,graphql,katalog-manager,mutation backfillEpisodeBackdrops,,,internal/graph/schema.graphql:1791
+graphql:katalog-manager:mutation backfillRatings,graphql,katalog-manager,mutation backfillRatings,,,internal/graph/schema.graphql:1773
+graphql:katalog-manager:mutation backfillSourceProbes,graphql,katalog-manager,mutation backfillSourceProbes,,,internal/graph/schema.graphql:1798
+graphql:katalog-manager:mutation backfillSourceSizes,graphql,katalog-manager,mutation backfillSourceSizes,,,internal/graph/schema.graphql:1804
+graphql:katalog-manager:mutation backfillSourceTracks,graphql,katalog-manager,mutation backfillSourceTracks,,,internal/graph/schema.graphql:1810
+graphql:katalog-manager:mutation clearReencodeQueue,graphql,katalog-manager,mutation clearReencodeQueue,,,internal/graph/schema.graphql:1840
+graphql:katalog-manager:mutation clearSecretSetting,graphql,katalog-manager,mutation clearSecretSetting,,,internal/graph/schema.graphql:2019
+graphql:katalog-manager:mutation createCollection,graphql,katalog-manager,mutation createCollection,,,internal/graph/schema.graphql:3789
+graphql:katalog-manager:mutation createItem,graphql,katalog-manager,mutation createItem,,,internal/graph/schema.graphql:1930
+graphql:katalog-manager:mutation createLibrary,graphql,katalog-manager,mutation createLibrary,,,internal/graph/schema.graphql:3671
+graphql:katalog-manager:mutation createSetting,graphql,katalog-manager,mutation createSetting,,,internal/graph/schema.graphql:2009
+graphql:katalog-manager:mutation decideSupersededOriginal,graphql,katalog-manager,mutation decideSupersededOriginal,,,internal/graph/schema.graphql:1701
+graphql:katalog-manager:mutation deleteCollection,graphql,katalog-manager,mutation deleteCollection,,,internal/graph/schema.graphql:3811
+graphql:katalog-manager:mutation deleteItem,graphql,katalog-manager,mutation deleteItem,,,internal/graph/schema.graphql:1995
+graphql:katalog-manager:mutation deleteLibrary,graphql,katalog-manager,mutation deleteLibrary,,,internal/graph/schema.graphql:3703
+graphql:katalog-manager:mutation deleteSetting,graphql,katalog-manager,mutation deleteSetting,,,internal/graph/schema.graphql:2011
+graphql:katalog-manager:mutation describeByHand,graphql,katalog-manager,mutation describeByHand,,,internal/graph/schema.graphql:1753
+graphql:katalog-manager:mutation endMove,graphql,katalog-manager,mutation endMove,,,internal/graph/schema.graphql:3633
+graphql:katalog-manager:mutation enrichOne,graphql,katalog-manager,mutation enrichOne,,,internal/graph/schema.graphql:1710
+graphql:katalog-manager:mutation enrichPending,graphql,katalog-manager,mutation enrichPending,,,internal/graph/schema.graphql:1754
+graphql:katalog-manager:mutation holdOriginal,graphql,katalog-manager,mutation holdOriginal,,,internal/graph/schema.graphql:1697
+graphql:katalog-manager:mutation identify,graphql,katalog-manager,mutation identify,,,internal/graph/schema.graphql:1725
+graphql:katalog-manager:mutation moveInCollection,graphql,katalog-manager,mutation moveInCollection,,,internal/graph/schema.graphql:3804
+graphql:katalog-manager:mutation moveTitle,graphql,katalog-manager,mutation moveTitle,,,internal/graph/schema.graphql:3629
+graphql:katalog-manager:mutation moveTitles,graphql,katalog-manager,mutation moveTitles,,,internal/graph/schema.graphql:3713
+graphql:katalog-manager:mutation packageExtra,graphql,katalog-manager,mutation packageExtra,,,internal/graph/schema.graphql:2053
+graphql:katalog-manager:mutation packageExtras,graphql,katalog-manager,mutation packageExtras,,,internal/graph/schema.graphql:2055
+graphql:katalog-manager:mutation packageItem,graphql,katalog-manager,mutation packageItem,,,internal/graph/schema.graphql:1924
+graphql:katalog-manager:mutation queueRework,graphql,katalog-manager,mutation queueRework,,,internal/graph/schema.graphql:2372
+graphql:katalog-manager:mutation queueReworkMatching,graphql,katalog-manager,mutation queueReworkMatching,,,internal/graph/schema.graphql:2384
+graphql:katalog-manager:mutation reencodeItem,graphql,katalog-manager,mutation reencodeItem,,,internal/graph/schema.graphql:1836
+graphql:katalog-manager:mutation refreshCompliance,graphql,katalog-manager,mutation refreshCompliance,,,internal/graph/schema.graphql:2388
+graphql:katalog-manager:mutation refreshPeople,graphql,katalog-manager,mutation refreshPeople,,,internal/graph/schema.graphql:1765
+graphql:katalog-manager:mutation releaseCollection,graphql,katalog-manager,mutation releaseCollection,,,internal/graph/schema.graphql:3808
+graphql:katalog-manager:mutation removeExtra,graphql,katalog-manager,mutation removeExtra,,,internal/graph/schema.graphql:2045
+graphql:katalog-manager:mutation removeFromCollection,graphql,katalog-manager,mutation removeFromCollection,,,internal/graph/schema.graphql:3801
+graphql:katalog-manager:mutation removeLeftovers,graphql,katalog-manager,mutation removeLeftovers,,,internal/graph/schema.graphql:2002
+graphql:katalog-manager:mutation removeLibraryFolder,graphql,katalog-manager,mutation removeLibraryFolder,,,internal/graph/schema.graphql:3688
+graphql:katalog-manager:mutation removeStorage,graphql,katalog-manager,mutation removeStorage,,,internal/graph/schema.graphql:3476
+graphql:katalog-manager:mutation replaceSource,graphql,katalog-manager,mutation replaceSource,,,internal/graph/schema.graphql:1922
+graphql:katalog-manager:mutation requestExport,graphql,katalog-manager,mutation requestExport,,,internal/graph/schema.graphql:3837
+graphql:katalog-manager:mutation retireOriginals,graphql,katalog-manager,mutation retireOriginals,,,internal/graph/schema.graphql:2506
+graphql:katalog-manager:mutation retryCaptionScans,graphql,katalog-manager,mutation retryCaptionScans,,,internal/graph/schema.graphql:2794
+graphql:katalog-manager:mutation retryFailed,graphql,katalog-manager,mutation retryFailed,,,internal/graph/schema.graphql:1822
+graphql:katalog-manager:mutation retryNotFound,graphql,katalog-manager,mutation retryNotFound,,,internal/graph/schema.graphql:1811
+graphql:katalog-manager:mutation retryStep,graphql,katalog-manager,mutation retryStep,,,internal/graph/schema.graphql:1819
+graphql:katalog-manager:mutation revertChapterReplacement,graphql,katalog-manager,mutation revertChapterReplacement,,,internal/graph/schema.graphql:2682
+graphql:katalog-manager:mutation scanLibraries,graphql,katalog-manager,mutation scanLibraries,,,internal/graph/schema.graphql:3329
+graphql:katalog-manager:mutation scanLibrary,graphql,katalog-manager,mutation scanLibrary,,,internal/graph/schema.graphql:3326
+graphql:katalog-manager:mutation setItemGenres,graphql,katalog-manager,mutation setItemGenres,,,internal/graph/schema.graphql:2003
+graphql:katalog-manager:mutation setItemTags,graphql,katalog-manager,mutation setItemTags,,,internal/graph/schema.graphql:2004
+graphql:katalog-manager:mutation setMinAgeOverride,graphql,katalog-manager,mutation setMinAgeOverride,,,internal/graph/schema.graphql:1777
+graphql:katalog-manager:mutation setSecretSetting,graphql,katalog-manager,mutation setSecretSetting,,,internal/graph/schema.graphql:2016
+graphql:katalog-manager:mutation setTrackLanguage,graphql,katalog-manager,mutation setTrackLanguage,,,internal/graph/schema.graphql:1790
+graphql:katalog-manager:mutation stopRetireRun,graphql,katalog-manager,mutation stopRetireRun,,,internal/graph/schema.graphql:2509
+graphql:katalog-manager:mutation takePlace,graphql,katalog-manager,mutation takePlace,,,internal/graph/schema.graphql:3486
+graphql:katalog-manager:mutation triggerScan,graphql,katalog-manager,mutation triggerScan,,,internal/graph/schema.graphql:1709
+graphql:katalog-manager:mutation updateCollection,graphql,katalog-manager,mutation updateCollection,,,internal/graph/schema.graphql:3794
+graphql:katalog-manager:mutation updateItem,graphql,katalog-manager,mutation updateItem,,,internal/graph/schema.graphql:1935
+graphql:katalog-manager:mutation updateItemFields,graphql,katalog-manager,mutation updateItemFields,,,internal/graph/schema.graphql:1953
+graphql:katalog-manager:mutation updateLibrary,graphql,katalog-manager,mutation updateLibrary,,,internal/graph/schema.graphql:3691
+graphql:katalog-manager:mutation updateSetting,graphql,katalog-manager,mutation updateSetting,,,internal/graph/schema.graphql:2010
+graphql:katalog-manager:mutation updateStorage,graphql,katalog-manager,mutation updateStorage,,,internal/graph/schema.graphql:3471
+graphql:katalog-manager:mutation validateItem,graphql,katalog-manager,mutation validateItem,,,internal/graph/schema.graphql:1925
+graphql:katalog-manager:query activity,graphql,katalog-manager,query activity,,,internal/graph/schema.graphql:1576
+graphql:katalog-manager:query albums,graphql,katalog-manager,query albums,,,internal/graph/schema.graphql:1564
+graphql:katalog-manager:query captionReads,graphql,katalog-manager,query captionReads,,,internal/graph/schema.graphql:2770
+graphql:katalog-manager:query catalogStats,graphql,katalog-manager,query catalogStats,,,internal/graph/schema.graphql:1569
+graphql:katalog-manager:query chapterReads,graphql,katalog-manager,query chapterReads,,,internal/graph/schema.graphql:2668
+graphql:katalog-manager:query collection,graphql,katalog-manager,query collection,,,internal/graph/schema.graphql:3772
+graphql:katalog-manager:query collections,graphql,katalog-manager,query collections,,,internal/graph/schema.graphql:3771
+graphql:katalog-manager:query defaultFolder,graphql,katalog-manager,query defaultFolder,,,internal/graph/schema.graphql:3642
+graphql:katalog-manager:query deletedItems,graphql,katalog-manager,query deletedItems,,,internal/graph/schema.graphql:1593
+graphql:katalog-manager:query enrichStatus,graphql,katalog-manager,query enrichStatus,,,internal/graph/schema.graphql:1588
+graphql:katalog-manager:query enrichmentStatusCodes,graphql,katalog-manager,query enrichmentStatusCodes,,,internal/graph/schema.graphql:1589
+graphql:katalog-manager:query episodeGaps,graphql,katalog-manager,query episodeGaps,,,internal/graph/schema.graphql:1559
+graphql:katalog-manager:query episodes,graphql,katalog-manager,query episodes,,,internal/graph/schema.graphql:1563
+graphql:katalog-manager:query exportOptions,graphql,katalog-manager,query exportOptions,,,internal/graph/schema.graphql:3829
+graphql:katalog-manager:query extra,graphql,katalog-manager,query extra,,,internal/graph/schema.graphql:1585
+graphql:katalog-manager:query folderChoices,graphql,katalog-manager,query folderChoices,,,internal/graph/schema.graphql:3651
+graphql:katalog-manager:query genres,graphql,katalog-manager,query genres,,,internal/graph/schema.graphql:1583
 graphql:katalog-manager:query item,graphql,katalog-manager,query item,,,internal/graph/schema.graphql:1496
 graphql:katalog-manager:query items,graphql,katalog-manager,query items,,,internal/graph/schema.graphql:1504
 graphql:katalog-manager:query leftovers,graphql,katalog-manager,query leftovers,,,internal/graph/schema.graphql:1495
-graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3632
-graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3634
-graphql:katalog-manager:query libraryCompliance,graphql,katalog-manager,query libraryCompliance,,,internal/graph/schema.graphql:2357
-graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3633
-graphql:katalog-manager:query libraryStorage,graphql,katalog-manager,query libraryStorage,,,internal/graph/schema.graphql:1667
-graphql:katalog-manager:query matchCandidates,graphql,katalog-manager,query matchCandidates,,,internal/graph/schema.graphql:1547
-graphql:katalog-manager:query matchChecks,graphql,katalog-manager,query matchChecks,,,internal/graph/schema.graphql:1534
-graphql:katalog-manager:query movePlan,graphql,katalog-manager,query movePlan,,,internal/graph/schema.graphql:3607
-graphql:katalog-manager:query movies,graphql,katalog-manager,query movies,,,internal/graph/schema.graphql:1559
-graphql:katalog-manager:query people,graphql,katalog-manager,query people,,,internal/graph/schema.graphql:1584
-graphql:katalog-manager:query person,graphql,katalog-manager,query person,,,internal/graph/schema.graphql:1585
-graphql:katalog-manager:query pictureAreas,graphql,katalog-manager,query pictureAreas,,,internal/graph/schema.graphql:2591
-graphql:katalog-manager:query pipelineRules,graphql,katalog-manager,query pipelineRules,,,internal/graph/schema.graphql:2351
-graphql:katalog-manager:query processingOverview,graphql,katalog-manager,query processingOverview,,,internal/graph/schema.graphql:1600
-graphql:katalog-manager:query referenceSync,graphql,katalog-manager,query referenceSync,,,internal/graph/schema.graphql:1595
+graphql:katalog-manager:query libraries,graphql,katalog-manager,query libraries,,,internal/graph/schema.graphql:3638
+graphql:katalog-manager:query library,graphql,katalog-manager,query library,,,internal/graph/schema.graphql:3640
+graphql:katalog-manager:query libraryCompliance,graphql,katalog-manager,query libraryCompliance,,,internal/graph/schema.graphql:2360
+graphql:katalog-manager:query libraryCount,graphql,katalog-manager,query libraryCount,,,internal/graph/schema.graphql:3639
+graphql:katalog-manager:query libraryStorage,graphql,katalog-manager,query libraryStorage,,,internal/graph/schema.graphql:1669
+graphql:katalog-manager:query matchCandidates,graphql,katalog-manager,query matchCandidates,,,internal/graph/schema.graphql:1549
+graphql:katalog-manager:query matchChecks,graphql,katalog-manager,query matchChecks,,,internal/graph/schema.graphql:1536
+graphql:katalog-manager:query movePlan,graphql,katalog-manager,query movePlan,,,internal/graph/schema.graphql:3613
+graphql:katalog-manager:query movies,graphql,katalog-manager,query movies,,,internal/graph/schema.graphql:1561
+graphql:katalog-manager:query people,graphql,katalog-manager,query people,,,internal/graph/schema.graphql:1586
+graphql:katalog-manager:query person,graphql,katalog-manager,query person,,,internal/graph/schema.graphql:1587
+graphql:katalog-manager:query pictureAreas,graphql,katalog-manager,query pictureAreas,,,internal/graph/schema.graphql:2594
+graphql:katalog-manager:query pipelineRules,graphql,katalog-manager,query pipelineRules,,,internal/graph/schema.graphql:2354
+graphql:katalog-manager:query processingOverview,graphql,katalog-manager,query processingOverview,,,internal/graph/schema.graphql:1602
+graphql:katalog-manager:query referenceSync,graphql,katalog-manager,query referenceSync,,,internal/graph/schema.graphql:1597
 graphql:katalog-manager:query removalPreview,graphql,katalog-manager,query removalPreview,,,internal/graph/schema.graphql:1490
 graphql:katalog-manager:query replaceSourceDone,graphql,katalog-manager,query replaceSourceDone,,,internal/graph/schema.graphql:1483
-graphql:katalog-manager:query retireRun,graphql,katalog-manager,query retireRun,,,internal/graph/schema.graphql:2485
-graphql:katalog-manager:query retryPolicy,graphql,katalog-manager,query retryPolicy,,,internal/graph/schema.graphql:1603
-graphql:katalog-manager:query scanFiles,graphql,katalog-manager,query scanFiles,,,internal/graph/schema.graphql:3314
-graphql:katalog-manager:query scanJob,graphql,katalog-manager,query scanJob,,,internal/graph/schema.graphql:1569
-graphql:katalog-manager:query scanJobs,graphql,katalog-manager,query scanJobs,,,internal/graph/schema.graphql:1570
-graphql:katalog-manager:query scans,graphql,katalog-manager,query scans,,,internal/graph/schema.graphql:3309
-graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchItems,,,internal/graph/schema.graphql:1564
-graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1560
-graphql:katalog-manager:query setting,graphql,katalog-manager,query setting,,,internal/graph/schema.graphql:1580
-graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1578
-graphql:katalog-manager:query storage,graphql,katalog-manager,query storage,,,internal/graph/schema.graphql:3446
-graphql:katalog-manager:query storageMoves,graphql,katalog-manager,query storageMoves,,,internal/graph/schema.graphql:3612
-graphql:katalog-manager:query storages,graphql,katalog-manager,query storages,,,internal/graph/schema.graphql:3444
+graphql:katalog-manager:query retireRun,graphql,katalog-manager,query retireRun,,,internal/graph/schema.graphql:2488
+graphql:katalog-manager:query retryPolicy,graphql,katalog-manager,query retryPolicy,,,internal/graph/schema.graphql:1605
+graphql:katalog-manager:query scanFiles,graphql,katalog-manager,query scanFiles,,,internal/graph/schema.graphql:3320
+graphql:katalog-manager:query scanJob,graphql,katalog-manager,query scanJob,,,internal/graph/schema.graphql:1571
+graphql:katalog-manager:query scanJobs,graphql,katalog-manager,query scanJobs,,,internal/graph/schema.graphql:1572
+graphql:katalog-manager:query scans,graphql,katalog-manager,query scans,,,internal/graph/schema.graphql:3315
+graphql:katalog-manager:query searchItems,graphql,katalog-manager,query searchItems,,,internal/graph/schema.graphql:1566
+graphql:katalog-manager:query series,graphql,katalog-manager,query series,,,internal/graph/schema.graphql:1562
+graphql:katalog-manager:query setting,graphql,katalog-manager,query setting,,,internal/graph/schema.graphql:1582
+graphql:katalog-manager:query settings,graphql,katalog-manager,query settings,,,internal/graph/schema.graphql:1580
+graphql:katalog-manager:query storage,graphql,katalog-manager,query storage,,,internal/graph/schema.graphql:3452
+graphql:katalog-manager:query storageMoves,graphql,katalog-manager,query storageMoves,,,internal/graph/schema.graphql:3618
+graphql:katalog-manager:query storages,graphql,katalog-manager,query storages,,,internal/graph/schema.graphql:3450
 graphql:katalog-manager:query supersededOriginals,graphql,katalog-manager,query supersededOriginals,,,internal/graph/schema.graphql:1488
 graphql:katalog-manager:query titles,graphql,katalog-manager,query titles,,,internal/graph/schema.graphql:1526
-graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3639
+graphql:katalog-manager:query titlesFingerprint,graphql,katalog-manager,query titlesFingerprint,,,internal/graph/schema.graphql:3645
 path:zaentrum-operator:/,path,zaentrum-operator,/,zaentrum-portal,"service zaentrum-portal:80, Prefix; OpenShift Route zaentrum-root, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api,path,zaentrum-operator,/api,chino-api,"service chino-api:80, Prefix; OpenShift Route zaentrum-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
 path:zaentrum-operator:/api/manage,path,zaentrum-operator,/api/manage,katalog-manager-api,"service katalog-manager-api:80, Prefix; OpenShift Route zaentrum-manage-api, with routing.provisionRoutes true",operator/platform/chart/templates/ingress.yaml:27
@@ -2719,102 +2741,103 @@ repo:zaentrum:zaentrum,repo,zaentrum,zaentrum,active,"Zaentrum — install, rele
 repo:zaentrum-operator:zaentrum-operator,repo,zaentrum-operator,zaentrum-operator,active,Self-hosted media platform — neutral media server + clients (chino video; musig/tv planned).,
 repo:zaentrum-portal:zaentrum-portal,repo,zaentrum-portal,zaentrum-portal,active,zaentrum — launchpad shell for the neutral self-hosted media platform (React + Vite + @nalet/design-system). Bring your own server.,
 repo:zaentrum.github.io:zaentrum.github.io,repo,zaentrum.github.io,zaentrum.github.io,active,"The zaentrum site: the product page, and the docs built from zaentrum/zaentrum's docs/ folder",
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/data,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/data,,,internal/http/router.go:316
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/deleted,,,internal/http/router.go:319
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/gone,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/gone,,,internal/http/router.go:312
-route:chino-api:DELETE /api/v1/admin/accounts/{sub}/lock,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:323
-route:chino-api:DELETE /api/v1/admin/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/admin/play/sessions/{sessionId},,,internal/http/router.go:327
-route:chino-api:DELETE /api/v1/me,route,chino-api,DELETE /api/v1/me,,,internal/http/router.go:150
-route:chino-api:DELETE /api/v1/me/cast-sessions,route,chino-api,DELETE /api/v1/me/cast-sessions,,,internal/http/router.go:175
-route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:207
-route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:287
-route:chino-api:DELETE /api/v1/me/viewings/{viewingId},route,chino-api,DELETE /api/v1/me/viewings/{viewingId},,,internal/http/router.go:219
-route:chino-api:DELETE /api/v1/me/watchlist/{id},route,chino-api,DELETE /api/v1/me/watchlist/{id},,,internal/http/router.go:281
-route:chino-api:DELETE /api/v1/me/watchlists/{listId},route,chino-api,DELETE /api/v1/me/watchlists/{listId},,,internal/http/router.go:271
-route:chino-api:DELETE /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,DELETE /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:273
-route:chino-api:DELETE /api/v1/notices/{noticeId},route,chino-api,DELETE /api/v1/notices/{noticeId},,,internal/http/router.go:248
-route:chino-api:DELETE /api/v1/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/play/sessions/{sessionId},,,internal/http/router.go:184
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/data,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/data,,,internal/http/router.go:337
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/deleted,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/deleted,,,internal/http/router.go:340
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/gone,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/gone,,,internal/http/router.go:333
+route:chino-api:DELETE /api/v1/admin/accounts/{sub}/lock,route,chino-api,DELETE /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:344
+route:chino-api:DELETE /api/v1/admin/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/admin/play/sessions/{sessionId},,,internal/http/router.go:348
+route:chino-api:DELETE /api/v1/items/{id}/wrong,route,chino-api,DELETE /api/v1/items/{id}/wrong,,,internal/http/router.go:224
+route:chino-api:DELETE /api/v1/me,route,chino-api,DELETE /api/v1/me,,,internal/http/router.go:167
+route:chino-api:DELETE /api/v1/me/cast-sessions,route,chino-api,DELETE /api/v1/me/cast-sessions,,,internal/http/router.go:192
+route:chino-api:DELETE /api/v1/me/items/{id}/watched,route,chino-api,DELETE /api/v1/me/items/{id}/watched,,,internal/http/router.go:228
+route:chino-api:DELETE /api/v1/me/likes/{id},route,chino-api,DELETE /api/v1/me/likes/{id},,,internal/http/router.go:308
+route:chino-api:DELETE /api/v1/me/viewings/{viewingId},route,chino-api,DELETE /api/v1/me/viewings/{viewingId},,,internal/http/router.go:240
+route:chino-api:DELETE /api/v1/me/watchlist/{id},route,chino-api,DELETE /api/v1/me/watchlist/{id},,,internal/http/router.go:302
+route:chino-api:DELETE /api/v1/me/watchlists/{listId},route,chino-api,DELETE /api/v1/me/watchlists/{listId},,,internal/http/router.go:292
+route:chino-api:DELETE /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,DELETE /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:294
+route:chino-api:DELETE /api/v1/notices/{noticeId},route,chino-api,DELETE /api/v1/notices/{noticeId},,,internal/http/router.go:269
+route:chino-api:DELETE /api/v1/play/sessions/{sessionId},route,chino-api,DELETE /api/v1/play/sessions/{sessionId},,,internal/http/router.go:201
 route:chino-api:DELETE /cast/session,route,chino-api,DELETE /cast/session,,,internal/http/cast.go:1014
-route:chino-api:GET /.well-known/zaentrum-capability-v2.json,route,chino-api,GET /.well-known/zaentrum-capability-v2.json,,,internal/http/router.go:90
-route:chino-api:GET /api/config,route,chino-api,GET /api/config,,,internal/http/router.go:86
-route:chino-api:GET /api/healthz,route,chino-api,GET /api/healthz,,,internal/http/router.go:71
-route:chino-api:GET /api/openapi.yaml,route,chino-api,GET /api/openapi.yaml,,,internal/http/router.go:78
-route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:309
-route:chino-api:GET /api/v1/admin/accounts/{sub}/lock,route,chino-api,GET /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:322
-route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:305
-route:chino-api:GET /api/v1/admin/play/sessions,route,chino-api,GET /api/v1/admin/play/sessions,,,internal/http/router.go:326
-route:chino-api:GET /api/v1/collections,route,chino-api,GET /api/v1/collections,,,internal/http/router.go:197
-route:chino-api:GET /api/v1/collections/{id},route,chino-api,GET /api/v1/collections/{id},,,internal/http/router.go:198
-route:chino-api:GET /api/v1/collections/{id}/backdrop,route,chino-api,GET /api/v1/collections/{id}/backdrop,,,internal/http/router.go:402
-route:chino-api:GET /api/v1/collections/{id}/poster,route,chino-api,GET /api/v1/collections/{id}/poster,,,internal/http/router.go:401
-route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:349
-route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:239
-route:chino-api:GET /api/v1/genres,route,chino-api,GET /api/v1/genres,,,internal/http/router.go:229
-route:chino-api:GET /api/v1/items,route,chino-api,GET /api/v1/items,,,internal/http/router.go:194
-route:chino-api:GET /api/v1/items/{id},route,chino-api,GET /api/v1/items/{id},,,internal/http/router.go:203
-route:chino-api:GET /api/v1/items/{id}/backdrop,route,chino-api,GET /api/v1/items/{id}/backdrop,,,internal/http/router.go:397
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:486
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:487
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:488
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/info,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/info,,,internal/http/router.go:470
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,,,internal/http/router.go:469
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,,,internal/http/router.go:483
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,,,internal/http/router.go:484
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,,,internal/http/router.go:485
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:472
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:473
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:474
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,,,internal/http/router.go:471
-route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:475
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:436
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:437
-route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:438
-route:chino-api:GET /api/v1/items/{id}/play/info,route,chino-api,GET /api/v1/items/{id}/play/info,,,internal/http/router.go:407
-route:chino-api:GET /api/v1/items/{id}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/play/master.m3u8,,,internal/http/router.go:413
-route:chino-api:GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,,,internal/http/router.go:493
-route:chino-api:GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,route,chino-api,GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,,,internal/http/router.go:458
-route:chino-api:GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,route,chino-api,GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,,,internal/http/router.go:457
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{quality}/index.m3u8,,,internal/http/router.go:432
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{quality}/init.mp4,,,internal/http/router.go:433
-route:chino-api:GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,,,internal/http/router.go:434
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:445
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:446
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,,,internal/http/router.go:444
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:447
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,,,internal/http/router.go:452
-route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:453
-route:chino-api:GET /api/v1/items/{id}/poster,route,chino-api,GET /api/v1/items/{id}/poster,,,internal/http/router.go:396
-route:chino-api:GET /api/v1/items/{id}/progress,route,chino-api,GET /api/v1/items/{id}/progress,,,internal/http/router.go:254
-route:chino-api:GET /api/v1/items/{id}/segments,route,chino-api,GET /api/v1/items/{id}/segments,,,internal/http/router.go:220
-route:chino-api:GET /api/v1/items/{id}/similar,route,chino-api,GET /api/v1/items/{id}/similar,,,internal/http/router.go:221
-route:chino-api:GET /api/v1/items/{id}/subtitles,route,chino-api,GET /api/v1/items/{id}/subtitles,,,internal/http/router.go:230
-route:chino-api:GET /api/v1/me,route,chino-api,GET /api/v1/me,,,internal/http/router.go:147
-route:chino-api:GET /api/v1/me/continue-watching,route,chino-api,GET /api/v1/me/continue-watching,,,internal/http/router.go:161
-route:chino-api:GET /api/v1/me/items/{id}/viewings,route,chino-api,GET /api/v1/me/items/{id}/viewings,,,internal/http/router.go:209
-route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:285
-route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:153
-route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:213
-route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:212
-route:chino-api:GET /api/v1/me/viewings/most-watched,route,chino-api,GET /api/v1/me/viewings/most-watched,,,internal/http/router.go:216
-route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:210
-route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:279
-route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:266
-route:chino-api:GET /api/v1/me/watchlists/memberships,route,chino-api,GET /api/v1/me/watchlists/memberships,,,internal/http/router.go:268
-route:chino-api:GET /api/v1/me/watchlists/{listId},route,chino-api,GET /api/v1/me/watchlists/{listId},,,internal/http/router.go:269
-route:chino-api:GET /api/v1/notices,route,chino-api,GET /api/v1/notices,,,internal/http/router.go:245
-route:chino-api:GET /api/v1/people,route,chino-api,GET /api/v1/people,,,internal/http/router.go:225
-route:chino-api:GET /api/v1/people/{id},route,chino-api,GET /api/v1/people/{id},,,internal/http/router.go:226
-route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/people/{id}/profile,,,internal/http/router.go:404
-route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:509
-route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:424
-route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:504
-route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:507
-route:chino-api:GET /api/v1/play/subs/{id}.vtt,route,chino-api,GET /api/v1/play/subs/{id}.vtt,,,internal/http/router.go:498
-route:chino-api:GET /api/v1/play/zap-feed,route,chino-api,GET /api/v1/play/zap-feed,,,internal/http/router.go:431
-route:chino-api:GET /api/v1/search,route,chino-api,GET /api/v1/search,,,internal/http/router.go:202
-route:chino-api:GET /api/v1/series/{id}/episodes,route,chino-api,GET /api/v1/series/{id}/episodes,,,internal/http/router.go:227
-route:chino-api:GET /api/v1/series/{id}/next-episode,route,chino-api,GET /api/v1/series/{id}/next-episode,,,internal/http/router.go:228
-route:chino-api:GET /api/v1/subtitles/languages,route,chino-api,GET /api/v1/subtitles/languages,,,internal/http/router.go:234
+route:chino-api:GET /.well-known/zaentrum-capability-v2.json,route,chino-api,GET /.well-known/zaentrum-capability-v2.json,,,internal/http/router.go:106
+route:chino-api:GET /api/config,route,chino-api,GET /api/config,,,internal/http/router.go:102
+route:chino-api:GET /api/healthz,route,chino-api,GET /api/healthz,,,internal/http/router.go:87
+route:chino-api:GET /api/openapi.yaml,route,chino-api,GET /api/openapi.yaml,,,internal/http/router.go:94
+route:chino-api:GET /api/v1/admin/accounts/gone,route,chino-api,GET /api/v1/admin/accounts/gone,,,internal/http/router.go:330
+route:chino-api:GET /api/v1/admin/accounts/{sub}/lock,route,chino-api,GET /api/v1/admin/accounts/{sub}/lock,,,internal/http/router.go:343
+route:chino-api:GET /api/v1/admin/items/{id}/package,route,chino-api,GET /api/v1/admin/items/{id}/package,,,internal/http/router.go:326
+route:chino-api:GET /api/v1/admin/play/sessions,route,chino-api,GET /api/v1/admin/play/sessions,,,internal/http/router.go:347
+route:chino-api:GET /api/v1/collections,route,chino-api,GET /api/v1/collections,,,internal/http/router.go:214
+route:chino-api:GET /api/v1/collections/{id},route,chino-api,GET /api/v1/collections/{id},,,internal/http/router.go:215
+route:chino-api:GET /api/v1/collections/{id}/backdrop,route,chino-api,GET /api/v1/collections/{id}/backdrop,,,internal/http/router.go:423
+route:chino-api:GET /api/v1/collections/{id}/poster,route,chino-api,GET /api/v1/collections/{id}/poster,,,internal/http/router.go:422
+route:chino-api:GET /api/v1/events,route,chino-api,GET /api/v1/events,,,internal/http/router.go:370
+route:chino-api:GET /api/v1/extensions,route,chino-api,GET /api/v1/extensions,,,internal/http/router.go:260
+route:chino-api:GET /api/v1/genres,route,chino-api,GET /api/v1/genres,,,internal/http/router.go:250
+route:chino-api:GET /api/v1/items,route,chino-api,GET /api/v1/items,,,internal/http/router.go:211
+route:chino-api:GET /api/v1/items/{id},route,chino-api,GET /api/v1/items/{id},,,internal/http/router.go:220
+route:chino-api:GET /api/v1/items/{id}/backdrop,route,chino-api,GET /api/v1/items/{id}/backdrop,,,internal/http/router.go:418
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:507
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:508
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:509
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/info,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/info,,,internal/http/router.go:491
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/master.m3u8,,,internal/http/router.go:490
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/index.m3u8,,,internal/http/router.go:504
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/init.mp4,,,internal/http/router.go:505
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{quality:(high|medium|low)}/{seg:[0-9]+}.m4s,,,internal/http/router.go:506
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:493
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:494
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:495
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:[vas][0-9]+}/playlist.m3u8,,,internal/http/router.go:492
+route:chino-api:GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/extras/{extraId}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:496
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/router.go:457
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/init.mp4,,,internal/http/router.go:458
+route:chino-api:GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/audio/{audioIdx:[0-9]+}/{seg:[0-9]+}.m4s,,,internal/http/router.go:459
+route:chino-api:GET /api/v1/items/{id}/play/info,route,chino-api,GET /api/v1/items/{id}/play/info,,,internal/http/router.go:428
+route:chino-api:GET /api/v1/items/{id}/play/master.m3u8,route,chino-api,GET /api/v1/items/{id}/play/master.m3u8,,,internal/http/router.go:434
+route:chino-api:GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/subtitles/{streamIndex:[0-9]+}.vtt,,,internal/http/router.go:514
+route:chino-api:GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,route,chino-api,GET /api/v1/items/{id}/play/trickplay/sprite-{n:[0-9]+}.jpg,,,internal/http/router.go:479
+route:chino-api:GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,route,chino-api,GET /api/v1/items/{id}/play/trickplay/thumbnails.vtt,,,internal/http/router.go:478
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/index.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{quality}/index.m3u8,,,internal/http/router.go:453
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{quality}/init.mp4,,,internal/http/router.go:454
+route:chino-api:GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{quality}/{seg:[0-9]+}.m4s,,,internal/http/router.go:455
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/iframes.m3u8,,,internal/http/router.go:466
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/init.mp4,,,internal/http/router.go:467
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/playlist.m3u8,,,internal/http/router.go:465
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,route,chino-api,GET /api/v1/items/{id}/play/{rendId:[va][0-9]+}/seg-{seg:[0-9]+}.m4s,,,internal/http/router.go:468
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/playlist.m3u8,,,internal/http/router.go:473
+route:chino-api:GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,route,chino-api,GET /api/v1/items/{id}/play/{rendId:s[0-9]+}/seg-{seg:[0-9]+}.vtt,,,internal/http/router.go:474
+route:chino-api:GET /api/v1/items/{id}/poster,route,chino-api,GET /api/v1/items/{id}/poster,,,internal/http/router.go:417
+route:chino-api:GET /api/v1/items/{id}/progress,route,chino-api,GET /api/v1/items/{id}/progress,,,internal/http/router.go:275
+route:chino-api:GET /api/v1/items/{id}/segments,route,chino-api,GET /api/v1/items/{id}/segments,,,internal/http/router.go:241
+route:chino-api:GET /api/v1/items/{id}/similar,route,chino-api,GET /api/v1/items/{id}/similar,,,internal/http/router.go:242
+route:chino-api:GET /api/v1/items/{id}/subtitles,route,chino-api,GET /api/v1/items/{id}/subtitles,,,internal/http/router.go:251
+route:chino-api:GET /api/v1/me,route,chino-api,GET /api/v1/me,,,internal/http/router.go:164
+route:chino-api:GET /api/v1/me/continue-watching,route,chino-api,GET /api/v1/me/continue-watching,,,internal/http/router.go:178
+route:chino-api:GET /api/v1/me/items/{id}/viewings,route,chino-api,GET /api/v1/me/items/{id}/viewings,,,internal/http/router.go:230
+route:chino-api:GET /api/v1/me/likes,route,chino-api,GET /api/v1/me/likes,,,internal/http/router.go:306
+route:chino-api:GET /api/v1/me/settings,route,chino-api,GET /api/v1/me/settings,,,internal/http/router.go:170
+route:chino-api:GET /api/v1/me/viewings,route,chino-api,GET /api/v1/me/viewings,,,internal/http/router.go:234
+route:chino-api:GET /api/v1/me/viewings/months,route,chino-api,GET /api/v1/me/viewings/months,,,internal/http/router.go:233
+route:chino-api:GET /api/v1/me/viewings/most-watched,route,chino-api,GET /api/v1/me/viewings/most-watched,,,internal/http/router.go:237
+route:chino-api:GET /api/v1/me/watched,route,chino-api,GET /api/v1/me/watched,,,internal/http/router.go:231
+route:chino-api:GET /api/v1/me/watchlist,route,chino-api,GET /api/v1/me/watchlist,,,internal/http/router.go:300
+route:chino-api:GET /api/v1/me/watchlists,route,chino-api,GET /api/v1/me/watchlists,,,internal/http/router.go:287
+route:chino-api:GET /api/v1/me/watchlists/memberships,route,chino-api,GET /api/v1/me/watchlists/memberships,,,internal/http/router.go:289
+route:chino-api:GET /api/v1/me/watchlists/{listId},route,chino-api,GET /api/v1/me/watchlists/{listId},,,internal/http/router.go:290
+route:chino-api:GET /api/v1/notices,route,chino-api,GET /api/v1/notices,,,internal/http/router.go:266
+route:chino-api:GET /api/v1/people,route,chino-api,GET /api/v1/people,,,internal/http/router.go:246
+route:chino-api:GET /api/v1/people/{id},route,chino-api,GET /api/v1/people/{id},,,internal/http/router.go:247
+route:chino-api:GET /api/v1/people/{id}/profile,route,chino-api,GET /api/v1/people/{id}/profile,,,internal/http/router.go:425
+route:chino-api:GET /api/v1/play/fonts/{id}.,route,chino-api,GET /api/v1/play/fonts/{id}.,,,internal/http/router.go:530
+route:chino-api:GET /api/v1/play/packaged-ids,route,chino-api,GET /api/v1/play/packaged-ids,,,internal/http/router.go:445
+route:chino-api:GET /api/v1/play/subs/{id}.ass,route,chino-api,GET /api/v1/play/subs/{id}.ass,,,internal/http/router.go:525
+route:chino-api:GET /api/v1/play/subs/{id}.sub,route,chino-api,GET /api/v1/play/subs/{id}.sub,,,internal/http/router.go:528
+route:chino-api:GET /api/v1/play/subs/{id}.vtt,route,chino-api,GET /api/v1/play/subs/{id}.vtt,,,internal/http/router.go:519
+route:chino-api:GET /api/v1/play/zap-feed,route,chino-api,GET /api/v1/play/zap-feed,,,internal/http/router.go:452
+route:chino-api:GET /api/v1/search,route,chino-api,GET /api/v1/search,,,internal/http/router.go:219
+route:chino-api:GET /api/v1/series/{id}/episodes,route,chino-api,GET /api/v1/series/{id}/episodes,,,internal/http/router.go:248
+route:chino-api:GET /api/v1/series/{id}/next-episode,route,chino-api,GET /api/v1/series/{id}/next-episode,,,internal/http/router.go:249
+route:chino-api:GET /api/v1/subtitles/languages,route,chino-api,GET /api/v1/subtitles/languages,,,internal/http/router.go:255
 route:chino-api:GET /cast/items/{id},route,chino-api,GET /cast/items/{id},,,internal/http/cast.go:1015
 route:chino-api:GET /cast/items/{id}/backdrop,route,chino-api,GET /cast/items/{id}/backdrop,,,internal/http/cast.go:1043
 route:chino-api:GET /cast/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,route,chino-api,GET /cast/items/{id}/play/audio/{audioIdx:[0-9]+}/index.m3u8,,,internal/http/cast.go:1049
@@ -2843,36 +2866,37 @@ route:chino-api:GET /cast/play/subs/{id}.ass,route,chino-api,GET /cast/play/subs
 route:chino-api:GET /cast/play/subs/{id}.sub,route,chino-api,GET /cast/play/subs/{id}.sub,,,internal/http/cast.go:1071
 route:chino-api:GET /cast/play/subs/{id}.vtt,route,chino-api,GET /cast/play/subs/{id}.vtt,,,internal/http/cast.go:1067
 route:chino-api:GET /cast/session,route,chino-api,GET /cast/session,,,internal/http/cast.go:1013
-route:chino-api:GET /metrics,route,chino-api,GET /metrics,,,internal/http/router.go:95
-route:chino-api:PATCH /api/v1/me/settings,route,chino-api,PATCH /api/v1/me/settings,,,internal/http/router.go:154
-route:chino-api:PATCH /api/v1/me/viewings/{viewingId},route,chino-api,PATCH /api/v1/me/viewings/{viewingId},,,internal/http/router.go:218
-route:chino-api:PATCH /api/v1/me/watchlists/{listId},route,chino-api,PATCH /api/v1/me/watchlists/{listId},,,internal/http/router.go:270
-route:chino-api:POST /api/v1/admin/items/{id}/package,route,chino-api,POST /api/v1/admin/items/{id}/package,,,internal/http/router.go:304
-route:chino-api:POST /api/v1/feedback,route,chino-api,POST /api/v1/feedback,,,internal/http/router.go:295
-route:chino-api:POST /api/v1/items/{id}/play/prewarm,route,chino-api,POST /api/v1/items/{id}/play/prewarm,,,internal/http/router.go:417
-route:chino-api:POST /api/v1/items/{id}/progress,route,chino-api,POST /api/v1/items/{id}/progress,,,internal/http/router.go:255
-route:chino-api:POST /api/v1/me/available,route,chino-api,POST /api/v1/me/available,,,internal/http/router.go:193
-route:chino-api:POST /api/v1/me/devices/asks/{askId},route,chino-api,POST /api/v1/me/devices/asks/{askId},,,internal/http/router.go:189
-route:chino-api:POST /api/v1/me/devices/connect,route,chino-api,POST /api/v1/me/devices/connect,,,internal/http/router.go:358
-route:chino-api:POST /api/v1/me/devices/{ref}/ask,route,chino-api,POST /api/v1/me/devices/{ref}/ask,,,internal/http/router.go:188
-route:chino-api:POST /api/v1/me/items/{id}/cast-pass,route,chino-api,POST /api/v1/me/items/{id}/cast-pass,,,internal/http/router.go:171
-route:chino-api:POST /api/v1/me/items/{id}/watched,route,chino-api,POST /api/v1/me/items/{id}/watched,,,internal/http/router.go:206
-route:chino-api:POST /api/v1/me/lock/check,route,chino-api,POST /api/v1/me/lock/check,,,internal/http/router.go:160
-route:chino-api:POST /api/v1/me/stream-token,route,chino-api,POST /api/v1/me/stream-token,,,internal/http/router.go:165
-route:chino-api:POST /api/v1/me/watchlists,route,chino-api,POST /api/v1/me/watchlists,,,internal/http/router.go:267
-route:chino-api:POST /api/v1/notices/read-all,route,chino-api,POST /api/v1/notices/read-all,,,internal/http/router.go:246
-route:chino-api:POST /api/v1/notices/{noticeId}/read,route,chino-api,POST /api/v1/notices/{noticeId}/read,,,internal/http/router.go:247
-route:chino-api:POST /api/v1/play/events,route,chino-api,POST /api/v1/play/events,,,internal/http/router.go:371
-route:chino-api:POST /api/v1/play/sessions,route,chino-api,POST /api/v1/play/sessions,,,internal/http/router.go:180
-route:chino-api:POST /api/v1/play/sessions/{sessionId}/beat,route,chino-api,POST /api/v1/play/sessions/{sessionId}/beat,,,internal/http/router.go:181
-route:chino-api:POST /api/v1/play/sessions/{sessionId}/take,route,chino-api,POST /api/v1/play/sessions/{sessionId}/take,,,internal/http/router.go:183
+route:chino-api:GET /metrics,route,chino-api,GET /metrics,,,internal/http/router.go:111
+route:chino-api:PATCH /api/v1/me/settings,route,chino-api,PATCH /api/v1/me/settings,,,internal/http/router.go:171
+route:chino-api:PATCH /api/v1/me/viewings/{viewingId},route,chino-api,PATCH /api/v1/me/viewings/{viewingId},,,internal/http/router.go:239
+route:chino-api:PATCH /api/v1/me/watchlists/{listId},route,chino-api,PATCH /api/v1/me/watchlists/{listId},,,internal/http/router.go:291
+route:chino-api:POST /api/v1/admin/items/{id}/package,route,chino-api,POST /api/v1/admin/items/{id}/package,,,internal/http/router.go:325
+route:chino-api:POST /api/v1/feedback,route,chino-api,POST /api/v1/feedback,,,internal/http/router.go:316
+route:chino-api:POST /api/v1/items/{id}/play/prewarm,route,chino-api,POST /api/v1/items/{id}/play/prewarm,,,internal/http/router.go:438
+route:chino-api:POST /api/v1/items/{id}/progress,route,chino-api,POST /api/v1/items/{id}/progress,,,internal/http/router.go:276
+route:chino-api:POST /api/v1/me/available,route,chino-api,POST /api/v1/me/available,,,internal/http/router.go:210
+route:chino-api:POST /api/v1/me/devices/asks/{askId},route,chino-api,POST /api/v1/me/devices/asks/{askId},,,internal/http/router.go:206
+route:chino-api:POST /api/v1/me/devices/connect,route,chino-api,POST /api/v1/me/devices/connect,,,internal/http/router.go:379
+route:chino-api:POST /api/v1/me/devices/{ref}/ask,route,chino-api,POST /api/v1/me/devices/{ref}/ask,,,internal/http/router.go:205
+route:chino-api:POST /api/v1/me/items/{id}/cast-pass,route,chino-api,POST /api/v1/me/items/{id}/cast-pass,,,internal/http/router.go:188
+route:chino-api:POST /api/v1/me/items/{id}/watched,route,chino-api,POST /api/v1/me/items/{id}/watched,,,internal/http/router.go:227
+route:chino-api:POST /api/v1/me/lock/check,route,chino-api,POST /api/v1/me/lock/check,,,internal/http/router.go:177
+route:chino-api:POST /api/v1/me/stream-token,route,chino-api,POST /api/v1/me/stream-token,,,internal/http/router.go:182
+route:chino-api:POST /api/v1/me/watchlists,route,chino-api,POST /api/v1/me/watchlists,,,internal/http/router.go:288
+route:chino-api:POST /api/v1/notices/read-all,route,chino-api,POST /api/v1/notices/read-all,,,internal/http/router.go:267
+route:chino-api:POST /api/v1/notices/{noticeId}/read,route,chino-api,POST /api/v1/notices/{noticeId}/read,,,internal/http/router.go:268
+route:chino-api:POST /api/v1/play/events,route,chino-api,POST /api/v1/play/events,,,internal/http/router.go:392
+route:chino-api:POST /api/v1/play/sessions,route,chino-api,POST /api/v1/play/sessions,,,internal/http/router.go:197
+route:chino-api:POST /api/v1/play/sessions/{sessionId}/beat,route,chino-api,POST /api/v1/play/sessions/{sessionId}/beat,,,internal/http/router.go:198
+route:chino-api:POST /api/v1/play/sessions/{sessionId}/take,route,chino-api,POST /api/v1/play/sessions/{sessionId}/take,,,internal/http/router.go:200
 route:chino-api:POST /cast/items/{id}/progress,route,chino-api,POST /cast/items/{id}/progress,,,internal/http/cast.go:1019
 route:chino-api:POST /cast/play/events,route,chino-api,POST /cast/play/events,,,internal/http/cast.go:1020
 route:chino-api:POST /cast/session,route,chino-api,POST /cast/session,,,internal/http/cast.go:1008
-route:chino-api:PUT /api/v1/me/likes/{id},route,chino-api,PUT /api/v1/me/likes/{id},,,internal/http/router.go:286
-route:chino-api:PUT /api/v1/me/lock,route,chino-api,PUT /api/v1/me/lock,,,internal/http/router.go:159
-route:chino-api:PUT /api/v1/me/watchlist/{id},route,chino-api,PUT /api/v1/me/watchlist/{id},,,internal/http/router.go:280
-route:chino-api:PUT /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,PUT /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:272
+route:chino-api:PUT /api/v1/items/{id}/wrong,route,chino-api,PUT /api/v1/items/{id}/wrong,,,internal/http/router.go:223
+route:chino-api:PUT /api/v1/me/likes/{id},route,chino-api,PUT /api/v1/me/likes/{id},,,internal/http/router.go:307
+route:chino-api:PUT /api/v1/me/lock,route,chino-api,PUT /api/v1/me/lock,,,internal/http/router.go:176
+route:chino-api:PUT /api/v1/me/watchlist/{id},route,chino-api,PUT /api/v1/me/watchlist/{id},,,internal/http/router.go:301
+route:chino-api:PUT /api/v1/me/watchlists/{listId}/items/{itemId},route,chino-api,PUT /api/v1/me/watchlists/{listId}/items/{itemId},,,internal/http/router.go:293
 route:chino-stream:GET /api/play/fonts/{fontID}.,route,chino-stream,GET /api/play/fonts/{fontID}.,,,internal/http/router.go:223
 route:chino-stream:GET /api/play/packaged-ids,route,chino-stream,GET /api/play/packaged-ids,,,internal/http/router.go:188
 route:chino-stream:GET /api/play/subs/{subID}.ass,route,chino-stream,GET /api/play/subs/{subID}.ass,,,internal/http/router.go:221
@@ -2917,46 +2941,46 @@ route:chino-stream:GET /{track:surround[0-9]+}/index.m3u8,route,chino-stream,GET
 route:chino-stream:GET /{track:surround[0-9]+}/init.mp4,route,chino-stream,GET /{track:surround[0-9]+}/init.mp4,,,internal/play/hls.go:210
 route:chino-stream:GET /{track:surround[0-9]+}/{seg:[0-9]+}.m4s,route,chino-stream,GET /{track:surround[0-9]+}/{seg:[0-9]+}.m4s,,,internal/play/hls.go:211
 route:chino-stream:POST /prewarm,route,chino-stream,POST /prewarm,,,internal/play/hls.go:187
-route:katalog-api:ANY /api/v1,route,katalog-api,ANY /api/v1,,,internal/http/router.go:145
-route:katalog-api:ANY /metrics,route,katalog-api,ANY /metrics,,,internal/http/router.go:36
-route:katalog-api:GET /albums,route,katalog-api,GET /albums,,,internal/http/router.go:101
-route:katalog-api:GET /api/v1/extras/{extraId}/playback,route,katalog-api,GET /api/v1/extras/{extraId}/playback,,,internal/http/router.go:65
-route:katalog-api:GET /api/v1/fonts/{id}/asset,route,katalog-api,GET /api/v1/fonts/{id}/asset,,,internal/http/router.go:56
-route:katalog-api:GET /api/v1/holdings,route,katalog-api,GET /api/v1/holdings,,,internal/http/router.go:143
-route:katalog-api:GET /api/v1/items/{id}/asset,route,katalog-api,GET /api/v1/items/{id}/asset,,,internal/http/router.go:47
-route:katalog-api:GET /api/v1/items/{id}/playback,route,katalog-api,GET /api/v1/items/{id}/playback,,,internal/http/router.go:64
-route:katalog-api:GET /api/v1/packaged-ids,route,katalog-api,GET /api/v1/packaged-ids,,,internal/http/router.go:66
-route:katalog-api:GET /api/v1/subtitles/{id}/asset,route,katalog-api,GET /api/v1/subtitles/{id}/asset,,,internal/http/router.go:52
-route:katalog-api:GET /api/v1/visible,route,katalog-api,GET /api/v1/visible,,,internal/http/router.go:71
-route:katalog-api:GET /collections,route,katalog-api,GET /collections,,,internal/http/router.go:123
-route:katalog-api:GET /collections/{id},route,katalog-api,GET /collections/{id},,,internal/http/router.go:124
-route:katalog-api:GET /episodes,route,katalog-api,GET /episodes,,,internal/http/router.go:100
-route:katalog-api:GET /genres,route,katalog-api,GET /genres,,,internal/http/router.go:108
-route:katalog-api:GET /healthz,route,katalog-api,GET /healthz,,,internal/http/router.go:30
-route:katalog-api:GET /items,route,katalog-api,GET /items,,,internal/http/router.go:94
-route:katalog-api:GET /items/{id},route,katalog-api,GET /items/{id},,,internal/http/router.go:120
-route:katalog-api:GET /items/{id}/segments,route,katalog-api,GET /items/{id}/segments,,,internal/http/router.go:129
-route:katalog-api:GET /items/{id}/similar,route,katalog-api,GET /items/{id}/similar,,,internal/http/router.go:133
-route:katalog-api:GET /movies,route,katalog-api,GET /movies,,,internal/http/router.go:98
-route:katalog-api:GET /people,route,katalog-api,GET /people,,,internal/http/router.go:114
-route:katalog-api:GET /people/{id},route,katalog-api,GET /people/{id},,,internal/http/router.go:115
-route:katalog-api:GET /search,route,katalog-api,GET /search,,,internal/http/router.go:89
-route:katalog-api:GET /series,route,katalog-api,GET /series,,,internal/http/router.go:99
-route:katalog-api:GET /series/{id}/episodes,route,katalog-api,GET /series/{id}/episodes,,,internal/http/router.go:127
-route:katalog-api:POST /movies,route,katalog-api,POST /movies,,,internal/http/router.go:104
-route:katalog-api:POST /series,route,katalog-api,POST /series,,,internal/http/router.go:105
+route:katalog-api:ANY /api/v1,route,katalog-api,ANY /api/v1,,,internal/http/router.go:146
+route:katalog-api:ANY /metrics,route,katalog-api,ANY /metrics,,,internal/http/router.go:37
+route:katalog-api:GET /albums,route,katalog-api,GET /albums,,,internal/http/router.go:102
+route:katalog-api:GET /api/v1/extras/{extraId}/playback,route,katalog-api,GET /api/v1/extras/{extraId}/playback,,,internal/http/router.go:66
+route:katalog-api:GET /api/v1/fonts/{id}/asset,route,katalog-api,GET /api/v1/fonts/{id}/asset,,,internal/http/router.go:57
+route:katalog-api:GET /api/v1/holdings,route,katalog-api,GET /api/v1/holdings,,,internal/http/router.go:144
+route:katalog-api:GET /api/v1/items/{id}/asset,route,katalog-api,GET /api/v1/items/{id}/asset,,,internal/http/router.go:48
+route:katalog-api:GET /api/v1/items/{id}/playback,route,katalog-api,GET /api/v1/items/{id}/playback,,,internal/http/router.go:65
+route:katalog-api:GET /api/v1/packaged-ids,route,katalog-api,GET /api/v1/packaged-ids,,,internal/http/router.go:67
+route:katalog-api:GET /api/v1/subtitles/{id}/asset,route,katalog-api,GET /api/v1/subtitles/{id}/asset,,,internal/http/router.go:53
+route:katalog-api:GET /api/v1/visible,route,katalog-api,GET /api/v1/visible,,,internal/http/router.go:72
+route:katalog-api:GET /collections,route,katalog-api,GET /collections,,,internal/http/router.go:124
+route:katalog-api:GET /collections/{id},route,katalog-api,GET /collections/{id},,,internal/http/router.go:125
+route:katalog-api:GET /episodes,route,katalog-api,GET /episodes,,,internal/http/router.go:101
+route:katalog-api:GET /genres,route,katalog-api,GET /genres,,,internal/http/router.go:109
+route:katalog-api:GET /healthz,route,katalog-api,GET /healthz,,,internal/http/router.go:31
+route:katalog-api:GET /items,route,katalog-api,GET /items,,,internal/http/router.go:95
+route:katalog-api:GET /items/{id},route,katalog-api,GET /items/{id},,,internal/http/router.go:121
+route:katalog-api:GET /items/{id}/segments,route,katalog-api,GET /items/{id}/segments,,,internal/http/router.go:130
+route:katalog-api:GET /items/{id}/similar,route,katalog-api,GET /items/{id}/similar,,,internal/http/router.go:134
+route:katalog-api:GET /movies,route,katalog-api,GET /movies,,,internal/http/router.go:99
+route:katalog-api:GET /people,route,katalog-api,GET /people,,,internal/http/router.go:115
+route:katalog-api:GET /people/{id},route,katalog-api,GET /people/{id},,,internal/http/router.go:116
+route:katalog-api:GET /search,route,katalog-api,GET /search,,,internal/http/router.go:90
+route:katalog-api:GET /series,route,katalog-api,GET /series,,,internal/http/router.go:100
+route:katalog-api:GET /series/{id}/episodes,route,katalog-api,GET /series/{id}/episodes,,,internal/http/router.go:128
+route:katalog-api:POST /movies,route,katalog-api,POST /movies,,,internal/http/router.go:105
+route:katalog-api:POST /series,route,katalog-api,POST /series,,,internal/http/router.go:106
 route:katalog-ingest:ANY /metrics,route,katalog-ingest,ANY /metrics,,,cmd/server/main.go:57
 route:katalog-ingest:GET /healthz,route,katalog-ingest,GET /healthz,,,cmd/server/main.go:54
-route:katalog-manager:ANY /api/manage/graphql,route,katalog-manager,ANY /api/manage/graphql,,,cmd/server/routes.go:46
-route:katalog-manager:ANY /api/manage/query,route,katalog-manager,ANY /api/manage/query,,,cmd/server/routes.go:45
-route:katalog-manager:ANY /graphql,route,katalog-manager,ANY /graphql,,,cmd/server/routes.go:42
-route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/routes.go:41
+route:katalog-manager:ANY /api/manage/graphql,route,katalog-manager,ANY /api/manage/graphql,,,cmd/server/routes.go:49
+route:katalog-manager:ANY /api/manage/query,route,katalog-manager,ANY /api/manage/query,,,cmd/server/routes.go:48
+route:katalog-manager:ANY /graphql,route,katalog-manager,ANY /graphql,,,cmd/server/routes.go:45
+route:katalog-manager:ANY /query,route,katalog-manager,ANY /query,,,cmd/server/routes.go:44
 route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,DELETE /api/chapters/items/{itemId},,,internal/rest/rest.go:153
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:256
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:147
 route:katalog-manager:DELETE /api/segments/items/{itemId}/byhand/{kind},route,katalog-manager,DELETE /api/segments/items/{itemId}/byhand/{kind},,,internal/rest/rest.go:208
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:655
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:656
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:661
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:662
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:161
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:134
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:139
@@ -2968,13 +2992,14 @@ route:katalog-manager:GET /api/chapters/items/{itemId},route,katalog-manager,GET
 route:katalog-manager:GET /api/library/items/{itemId}/subtitles,route,katalog-manager,GET /api/library/items/{itemId}/subtitles,,,internal/rest/rest.go:254
 route:katalog-manager:GET /api/library/reencode,route,katalog-manager,GET /api/library/reencode,,,internal/rest/rest.go:187
 route:katalog-manager:GET /api/library/subtitles/languages,route,katalog-manager,GET /api/library/subtitles/languages,,,internal/rest/rest.go:246
+route:katalog-manager:GET /api/library/wrong,route,katalog-manager,GET /api/library/wrong,,,internal/rest/wrongcounts.go:63
 route:katalog-manager:GET /api/manage/artwork/collection/{collectionId}/{kind},route,katalog-manager,GET /api/manage/artwork/collection/{collectionId}/{kind},,,internal/rest/rest.go:120
 route:katalog-manager:GET /api/manage/artwork/person/{personId}/profile,route,katalog-manager,GET /api/manage/artwork/person/{personId}/profile,,,internal/rest/rest.go:117
 route:katalog-manager:GET /api/manage/artwork/{itemId}/{kind},route,katalog-manager,GET /api/manage/artwork/{itemId}/{kind},,,internal/rest/rest.go:114
 route:katalog-manager:GET /api/manage/compliance.csv,route,katalog-manager,GET /api/manage/compliance.csv,,,internal/rest/rest.go:220
 route:katalog-manager:GET /api/manage/gaps.csv,route,katalog-manager,GET /api/manage/gaps.csv,,,internal/rest/rest.go:228
 route:katalog-manager:GET /api/manage/scans/{id}/files.csv,route,katalog-manager,GET /api/manage/scans/{id}/files.csv,,,internal/rest/rest.go:231
-route:katalog-manager:GET /api/manage/stream,route,katalog-manager,GET /api/manage/stream,,,cmd/server/routes.go:48
+route:katalog-manager:GET /api/manage/stream,route,katalog-manager,GET /api/manage/stream,,,cmd/server/routes.go:51
 route:katalog-manager:GET /api/manage/titles.csv,route,katalog-manager,GET /api/manage/titles.csv,,,internal/rest/rest.go:224
 route:katalog-manager:GET /api/picture/extras/{id},route,katalog-manager,GET /api/picture/extras/{id},,,internal/rest/rest.go:194
 route:katalog-manager:GET /api/picture/items/{id},route,katalog-manager,GET /api/picture/items/{id},,,internal/rest/rest.go:192
@@ -2984,7 +3009,7 @@ route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GE
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:123
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:221
 route:katalog-manager:GET /gaps.csv,route,katalog-manager,GET /gaps.csv,,,internal/rest/rest.go:229
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:654
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:660
 route:katalog-manager:GET /scans/{id}/files.csv,route,katalog-manager,GET /scans/{id}/files.csv,,,internal/rest/rest.go:232
 route:katalog-manager:GET /titles.csv,route,katalog-manager,GET /titles.csv,,,internal/rest/rest.go:225
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:138
@@ -3014,6 +3039,7 @@ route:katalog-manager:PUT /api/analyze/rules/{worker},route,katalog-manager,PUT 
 route:katalog-manager:PUT /api/artwork/{itemId}/{kind},route,katalog-manager,PUT /api/artwork/{itemId}/{kind},,,internal/rest/rest.go:129
 route:katalog-manager:PUT /api/captions/sources/{sourceId},route,katalog-manager,PUT /api/captions/sources/{sourceId},,,internal/rest/rest.go:202
 route:katalog-manager:PUT /api/chapters/items/{itemId},route,katalog-manager,PUT /api/chapters/items/{itemId},,,internal/rest/rest.go:151
+route:katalog-manager:PUT /api/library/items/{itemId}/wrong,route,katalog-manager,PUT /api/library/items/{itemId}/wrong,,,internal/rest/wrongcounts.go:70
 route:katalog-manager:PUT /api/picture/extras/{id},route,katalog-manager,PUT /api/picture/extras/{id},,,internal/rest/rest.go:195
 route:katalog-manager:PUT /api/picture/items/{id},route,katalog-manager,PUT /api/picture/items/{id},,,internal/rest/rest.go:193
 route:katalog-manager:PUT /api/segments/items/{itemId},route,katalog-manager,PUT /api/segments/items/{itemId},,,internal/rest/rest.go:146
@@ -3361,8 +3387,8 @@ tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail
 tab:zaentrum-portal:PersonPage account,tab,zaentrum-portal,PersonPage account,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage rights,tab,zaentrum-portal,PersonPage rights,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage security,tab,zaentrum-portal,PersonPage security,,,src/people/PersonPage.tsx:59
-tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:220
-tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:221
+tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:229
+tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:230
 tab:zaentrum-portal:SettingsConsole addons,tab,zaentrum-portal,SettingsConsole addons,,,src/settings/SettingsConsole.tsx:79
 tab:zaentrum-portal:SettingsConsole apps,tab,zaentrum-portal,SettingsConsole apps,,,src/settings/SettingsConsole.tsx:80
 tab:zaentrum-portal:SettingsConsole extensions,tab,zaentrum-portal,SettingsConsole extensions,,,src/settings/SettingsConsole.tsx:83

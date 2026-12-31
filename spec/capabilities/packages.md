@@ -276,7 +276,7 @@ flowchart LR
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 3 | 2 | 0 |
-| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 6 | 4 | 0 |
+| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 4 | 6 | 0 |
 | 53 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 54 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 55 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -1216,12 +1216,12 @@ The catalog says what speaks against a match, a viewer says wrong movie, an admi
 | No. | Change | Where | Status |
 |---|---|---|---|
 | [6.C31](../chino/title-actions.md#69-changes) | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | approved |
-| [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | approved |
+| [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | built |
 | [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | built |
 | [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | built |
 | [K.C50](../catalog/console.md#changes) | The answers to a match | Server | built |
 | [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | approved |
-| [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | approved |
+| [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | built |
 | [K.C53](../catalog/console.md#changes) | The matches to check from the CLI | CLI, Server | approved |
 | [L.C46](../catalog/library.md#changes) | A sort title by hand keeps two shows apart | Server | approved |
 | [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | built |

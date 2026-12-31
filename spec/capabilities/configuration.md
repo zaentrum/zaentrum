@@ -626,7 +626,7 @@ apps fix the same thing, the default names each app's value.
 | The client ids the web, TV, phone, portal and CLI sign in through `sign-in-clients` | resource | `Zaentrum.spec.identity.clientId`, `Zaentrum.spec.identity.tvClientId`, `Zaentrum.spec.identity.mobileClientId`, `OIDC_CLIENT_ID_WEB` and 5 more |
 | The client credentials the workers sign in with `service-clients` | env | `KEYCLOAK_KATALOG_CLIENT_ID`, `KATALOG_SERVICE_CLIENTS`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and 8 more |
 | How the portal's People page reaches the realm's accounts `people-admin-client` | code | `PORTAL_PEOPLE_KEYCLOAK_URL`, `PORTAL_PEOPLE_REALM`, `PORTAL_PEOPLE_CLIENT_ID`, `PORTAL_PEOPLE_CLIENT_SECRET` and 1 more |
-| The realm roles, and the token claim, services take admins, addons and people from `role-names` | env | `ADMIN_ROLE`, `KATALOG_ADMIN_ROLE`, `KATALOG_ADDON_ROLE`, `KATALOG_ROLES_CLAIM` and 1 more |
+| The realm roles, and the token claim, services take admins, addons and people from `role-names` | env | `ADMIN_ROLE`, `ADDON_ROLE`, `KATALOG_ADMIN_ROLE`, `KATALOG_ADDON_ROLE` and 2 more |
 | The address the token-checking pods resolve the public host to `issuer-host-alias` | resource | `Zaentrum.spec.network.issuerHostAliasIP` |
 | The realm's password policy the invite page states `password-policy-hint` | code | `PORTAL_PASSWORD_POLICY` |
 | The public host people reach the platform at `public-host` | resource | `Zaentrum.spec.hostname`, `PUBLIC_BASE_URL` |
