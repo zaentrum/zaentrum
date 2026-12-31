@@ -1755,7 +1755,7 @@ descriptor of version 1 stays readable, and runs as it does today.
 | `commands[].role` | as in version 1, `user` or `admin`; or `none`, for a route that takes no sign-in, such as the first-run page's: `zae` then sends no bearer and asks for no sign-in |
 | `commands[].params[]` | the command's inputs: `name`, in camelCase; `in`, where it goes, `path`, `query` or `body`; `type`, `string`, `int`, `bool`, `list` or `file`; `required`; `summary`, its line in the help; `values`, where only some are taken: a list of them, or a map from the word typed to the value sent (section How an answer is shown); `default`, never for a `file` input or a `secret` one; `positional`, an argument in place of a flag, in the order declared, a `list` only as the last, which takes every argument left; `secret`, a value that never goes on the command line; `clear`, the value that empties it (section The body) |
 | `commands[].body` | the request's body as JSON, with `"{name}"` where an input's value goes and `"{plan.<path>}"` where a value of the plan's answer goes. For katalog-manager a GraphQL operation: its `query` fixed in the descriptor, its `variables` filled the same way, and `result`, the path to the answer under `data`; a GraphQL error is the service's refusal |
-| `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]”; `typeIf`, `stop` and `bind`, which go by the plan's answer (section How zae runs a declared command) |
+| `commands[].confirm` | that the command changes something, so `zae` shows its plan and asks: `plan`, a read whose answer is shown as the plan where the inputs say too little, such as what a delete takes with it, with an `output` of its own or `as` (section How an answer is shown); `type`, what has to be typed to go on, for what can't be got back: an input's value, `{"input": "username"}`, or a value of the plan's answer, `{"plan": "title"}`; `typeWhen`, a `bool` input: the value is typed only while it is given, and otherwise the question is “go on? [y/N]”; `typeIf`, `stop`, `done` and `bind`, which go by the plan's answer (section How zae runs a declared command) |
 | `commands[].output` | how the answer is shown (section How an answer is shown): `items`, the path to the rows, with `columns`, each a heading and a path; `fields`, the lines for one thing, each a label and a path; `lines`, sentences, each printed where its `when` holds; `sections`, several of these one after another; `file`, an answer to write to a file; `follow`, what `--follow` follows: `stream`, a path at the service that sends server-sent events, and `key`, the path, or a list of paths, whose values together are a row's key in the command's own answer; `refusal`, `"full"` where a refusal of the command is printed in full (section How zae runs a declared command) |
 | `commands[].page` | how a list is paged: `size`, the input that carries how many, with `default`, 50 where it names none, and `max`, the most `--limit` takes, 500 where it names none and never more; `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all, where the service gives one. The inputs it names are filled by `zae`, from `--limit` and `--all`, and take no flag of their own, so they may carry any name, `limit` and `offset` included |
 | `commands[].wait` | what `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `when` (section How an answer is shown), its `path` in the read's answer and in `is` the values that end the wait, one of which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `when` of the values that end it as failed, read only on the read where `until` holds; `output` or `as`, what is printed of the read where the wait ends or its time is up, with a `when` that may name `"{answer.<path>}"` as `until` does (section How an answer is shown); `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
@@ -2151,7 +2151,7 @@ descriptor's, and `zae` knows none of them.
   that value to be typed instead, and with `typeWhen` only while that input is
   given. `--yes` goes on without asking. Without a terminal to ask on, such a
   command needs `--yes`, and exits 2 before anything is sent.
-- **A question can go by its plan's answer**, with three members of `confirm`.
+- **A question can go by its plan's answer**, with four members of `confirm`.
   `typeIf`, a `when`: the value of `type` is typed only where it holds, and
   where the answer holds nothing at its path, so that an answer that doesn't
   say never makes the question the weaker one. `stop`, a `when`: where it
@@ -2159,14 +2159,23 @@ descriptor's, and `zae` knows none of them.
   nothing sent, with `--yes` too; one with `set` `true` or `is` doesn't hold
   on a missing value and lets the call through, so a descriptor names what is
   there when the command may go on, with `set` `false` or `not`, and the
-  service refuses such a call by itself too. `bind`: an id at the path `plan`
+  service refuses such a call by itself too. `done`, a `when`: where it holds
+  there is nothing to do: the plan is shown, nothing is asked and nothing sent,
+  with `--yes` too, no id is asked of the answer for `bind`, and the command
+  ends with exit 0; with `--json` the plan's answer is all that stdout holds. A
+  descriptor names the values that say so with `is`, so that an answer that
+  doesn't say is asked about. Without a terminal and without `--yes` the
+  command exits 2 as any that asks, before the plan is read. A `zae` that
+  doesn't know `done` asks and sends, so the service answers such a call as one
+  that changed nothing. Where an automation makes the call and `done` holds,
+  nothing is sent, the call succeeds and it answers nothing. `bind`: an id at the path `plan`
   of the answer goes with the command's call as the query parameter `query`,
   and the service answers 409, nothing changed, where the call's words, such
   as a username, stand for another by then; where the answer holds no id
   there, the command ends with exit 1 and sends nothing, and a call without
   the parameter, from a `zae` that doesn't know `bind`, is the service's to
   take by its words alone or to refuse. Where a command declares one of the
-  three and its plan's answer is no JSON object, it ends with exit 1 and sends
+  four and its plan's answer is no JSON object, it ends with exit 1 and sends
   nothing, with `--yes` too.
 - **A refusal** is printed on one line, cut at 200 characters. With
   `output.refusal` `"full"` the service's own sentence is printed whole, to
@@ -2910,7 +2919,7 @@ approval keeps, for each command the version names:
 | the kinds of data it answers | held | held |
 | whether it lets something go | held | held |
 | its method, its path and its document | may change with a release, which answers for them | held |
-| where it lets something go: its inputs, without the line that explains each, and its plan with what stops it and what it binds | may change with a release | held |
+| where it lets something go: its inputs, without the line that explains each, and its plan with what stops it, what says there is nothing to do and what it binds | may change with a release | held |
 
 What stands in no row may change without a new approval: an input's default of a
 command that lets nothing go, or what a command calls a secret. An addon's

@@ -298,7 +298,7 @@ what changes for an addon a release ahead.
 | `commands[].params[]` | The command's inputs — [below](#inputs) |
 | `commands[].body` | The request's body as JSON — [below](#the-body) |
 | `commands[].needsOption` | Whether a line that gives none of the command's options is refused; an option is an input a line may leave out: not required, no part of the path and not one a `page` fills. `true`: it is refused; `false`: it runs. Left out, a `PATCH` whose call would hold nothing is refused — its body and the query of its path have no fixed value, and no input is sent by default or because it is required — and every other command runs. The refusal names the options and exits `2`, before anything is read, asked or sent. A portal-api or a `zae` that does not know the word takes no notice of it |
-| `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `typeIf`, `stop` and `bind` go by what the plan answered — [below](#a-question-that-goes-by-its-plan). `"confirm": {}` asks with nothing more |
+| `commands[].confirm` | That the command changes something, so `zae` shows its plan and asks. `plan`: a read whose answer is shown as the plan, with an `output` of its own or `as`. `type`: what has to be typed to go on, for what can't be got back — an input's value, `{"input": "title"}`, or a value of the plan's answer, `{"plan": "title"}`. `typeWhen`: a `bool` input; the value is typed only while it is given, and otherwise the question is *go on? [y/N]*. `typeIf`, `stop`, `done` and `bind` go by what the plan answered — [below](#a-question-that-goes-by-its-plan). `"confirm": {}` asks with nothing more |
 | `commands[].output` | [How the answer is shown](#how-an-answer-is-shown) |
 | `commands[].page` | How a list is paged: `size`, the input that carries how many, with `default` (50 where it names none) and `max`, the most `--limit` takes (500 where it names none, and never more); `offset` or `cursor`, the input that carries where the next page starts; `next`, the path to the next cursor in the answer; `total`, the path to the count of all. `zae` fills the inputs it names, from `--limit` and `--all`; they take no flag of their own. A service answers as many rows as `size` asks, where it has them, up to `max`; a page with neither `next` nor `total` takes one more than `max`, which `--limit <max>` asks for, as a shorter page is taken for the last |
 | `commands[].wait` | What `--wait` follows once the call is answered: `read`, a read made every 5 seconds; `until`, a `path` in its answer and, in `is`, the value that ends the wait, which may be `"{answer.<path>}"`, a value of the call's own answer; `failed`, a `path` and in `is` the values that end it as failed; `output` or `as`, what is printed of the read where the wait ends or its time is up, with a `when` that [may name the call's answer](#how-an-answer-is-shown); `limit`, how long it waits where `--timeout` says nothing, 60 minutes at most |
@@ -401,9 +401,10 @@ that takes an account by its username, and its files only with `--files`:
 
 | Member | Says | A `zae` built before it |
 |---|---|---|
-| `with`, in any `when` | A `bool` input that has to be given, as true, beside what the `when` asks of the answer. With nothing else in the `when`, the input alone decides, except in `wait.failed`, which then never holds, and in `typeIf` and `stop`, which need a `path` | shows the part without the input too: more than it needs to, never less |
+| `with`, in any `when` | A `bool` input that has to be given, as true, beside what the `when` asks of the answer. With nothing else in the `when`, the input alone decides, except in `wait.failed`, which then never holds, and in `typeIf`, `stop` and `done`, which need a `path` | shows the part without the input too: more than it needs to, never less |
 | `confirm.typeIf` | A `when` on the plan's answer: the value of `type` is typed only where it holds, and otherwise the question is *go on? [y/N]*. With `typeWhen`, both have to hold. Where the answer holds nothing at the path, or `null`, the value is typed: an answer that doesn't say is not one that says no | asks for the value wherever `typeWhen` does: the stronger question |
 | `confirm.stop` | A `when` on the plan's answer: where it holds, the plan is shown and the command ends with exit `1`. Nothing is asked and nothing sent, with `--yes` too. What it does on a missing value is its declarer's to choose, below | shows the plan, asks, and sends the call. **The service refuses it itself**, whatever its plan said |
+| `confirm.done` | A `when` on the plan's answer: where it holds there is nothing to do. The plan is shown, nothing is asked and nothing sent, with `--yes` too, and the command ends with exit `0`. Where `stop` holds too, `stop` goes first | shows the plan, asks, and sends the call. **The service answers it as a call that changed nothing** |
 | `confirm.bind` | An id in the plan's answer that goes with the command's own call: `plan`, the path to it, and `query`, the parameter that carries it. Where the call's own words stand for something else by then, the service changes nothing and answers `409` with its sentence | sends the call without the parameter |
 | `output.refusal`: `"full"` | The service's sentence is printed in full, on one line, where it refuses the command, and not cut at 200 characters: for a refusal that lists what is gone or left | cuts it |
 
@@ -415,6 +416,12 @@ that takes an account by its username, and its files only with `--files`:
   `{"path": "removable", "not": [true]}`. Both stop on a missing value, and
   the latter on every other value too. A member that is `null` when the command
   may go on can't be used so: a missing value reads as `null`.
+- **A `done` names the values that say there is nothing to do, with `is`**,
+  such as `{"path": "security.lock.set", "is": [false]}`: an answer that doesn't
+  hold the value, or says something else, is asked about. One with `"set": false`
+  would take a missing value for nothing to do. With `--json` stdout holds the
+  plan's answer alone, as no call is made. An automation whose call's `done`
+  holds sends nothing: the call succeeds and answers nothing.
 - **`bind` is for a command that names its target by a word that can move**,
   such as a username: the word is looked up once for the question and once for
   the change. The service compares the id with the one it is about to change,
@@ -431,10 +438,10 @@ that takes an account by its username, and its files only with `--files`:
 - **`query` is a name of letters and digits** that starts with a letter, at most
   64 of them, and no name an input or the path's own query has.
 - **A plan that can't be read is never taken for one that says nothing.** Where
-  a command declares `typeIf`, `stop` or `bind` and the plan's answer is no JSON
+  a command declares `typeIf`, `stop`, `done` or `bind` and the plan's answer is no JSON
   object, the command ends with exit `1`, and nothing is sent, with `--yes` too.
 - **`--yes`** answers the question, the stronger one too. It passes neither
-  `stop` nor `bind`.
+  `stop` nor `bind`, and doesn't send where `done` holds.
 - **A refusal in full** is the sentence a JSON answer holds, or a GraphQL
   error's message in a 2xx answer. Anything else that came back, such as a
   proxy's page, is cut as before; so is an answer over 1 MiB, as any other. A
@@ -671,9 +678,9 @@ exit `1`, where the command:
   type: the plan's answer does not hold it, or the input is not given or is
   a secret. The question does not become one that *y* answers;
 - declares something of its question that can't be held to: a `typeWhen` that
-  names no `bool` input of the command, `typeIf`, `stop` or
-  `bind` without a `plan`, `typeIf` without a `type`, `typeIf` or `stop` without
-  a `path` and one of `is`, `not` and `set`, a `bind` whose `plan` is empty or
+  names no `bool` input of the command, `typeIf`, `stop`, `done` or
+  `bind` without a `plan`, `typeIf` without a `type`, `typeIf`, `stop` or `done`
+  without a `path` and one of `is`, `not` and `set`, a `bind` whose `plan` is empty or
   whose `query` breaks its rule, or a `with` that names no `bool` input of the
   command, in an output it borrows with `as` too.
 
@@ -1542,7 +1549,7 @@ What makes it safe to script:
 | Executing discovered commands + the exit-code contract + `zae require` | ✅ zae v0.2 |
 | Descriptor schema v2: read by portal-api at its own path, the document in both versions, the rules of whose descriptor it is | ✅ shipped in portal-api in `v0.6.6` |
 | Running commands of version 2 (inputs, the plan and its question, tables and pages, files, secrets, `--follow`, `--wait`) | 🔶 built in zae; needs a portal-api that answers version 2 |
-| A question that goes by its plan (`with`, `typeIf`, `stop`, `bind`) and a refusal in full | 🔶 built in zae. portal-api declares `bind` for `zae portal people set`, `invite`, `remove`, `clear-code` and `remove-second-factor`. katalog-manager declares `stop` for `zae catalog libraries set`, `remove`, `add-folder` and `remove-folder` and for `zae catalog move`, and a refusal in full for `libraries add-folder`. No platform service declares `with` or `typeIf` yet |
+| A question that goes by its plan (`with`, `typeIf`, `stop`, `done`, `bind`) and a refusal in full | 🔶 built in zae. portal-api declares `bind` for `zae portal people set`, `invite`, `remove`, `clear-code` and `remove-second-factor`, and `done` for `clear-code` and `remove-second-factor`. katalog-manager declares `stop` for `zae catalog libraries set`, `remove`, `add-folder` and `remove-folder` and for `zae catalog move`, and a refusal in full for `libraries add-folder`. No platform service declares `with` or `typeIf` yet |
 | A platform service's own commands (`zae portal …`, `zae catalog …`, `zae chino …`) | 🔶 portal-api declares `zae portal`'s people, mail and registry commands, katalog-manager `zae catalog`'s title, rules, processing and activity commands, chino-api `zae chino accounts gone` and `accounts gone delete` (since `v0.7.0`); the others come with the changes that declare them |
 | `zae addon add`, `list`, `status`, `upgrade`, `remove` | 🔶 built in zae against the [addon chart](./charts.md) API; needs a portal-api and operator that ship it |
 | `zae platform status`, `update`, `restart`, `scale` | 🔶 built in zae against the portal's operator console; needs an operator-managed instance. The controller's own image stays out of scope — that is its [install bundle](../operator.md#install) |
