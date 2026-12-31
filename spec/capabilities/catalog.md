@@ -66,7 +66,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 - Choose a title's poster and backdrop, or give it one's own: a title shows the artwork enrichment found
 - Put titles into a collection everyone sees: API and CLI only: no page makes or changes a collection, and no app shows one
 - Add a subtitle file to a title from the console: a subtitle file beside the video is taken in by a scan; an addon can attach one
-- See which titles may be matched to the wrong movie, and answer: match, file, part or right: in no release yet: zae catalog checks lists them (K.C48); none can be answered
+- See which titles may be matched to the wrong movie, and answer: match, file, part or right: in no release yet: zae reads the checks (K.C48, K.C53 in part); the server takes answers (K.C50), which no face gives
 - See which episodes of a series the library lacks, and list every one of them: Since v0.8.0
 - Move a title into another library: API only
 
@@ -77,7 +77,7 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `manage-extras` | K.C17, K.C18, K.C31 | build | `katalog-manager mutation addExtra`, `katalog-manager POST /api/extras`, `katalog-manager mutation removeExtra` and 3 more | `removed-extra-grace`, `extras-scan` |
 | `set-metadata-key` | — | — | `katalog-manager mutation setSecretSetting`, `katalog-manager mutation clearSecretSetting`, `zaentrum-portal POST /api/portal/setup/metadata` and 1 more | `metadata-key`, `key-check-timeout` |
 | `enrich-titles` | 12.C10, K.C28, S.C10, S.C11, S.C16 | build | `katalog-manager mutation enrichOne`, `katalog-manager mutation enrichPending`, `katalog-manager mutation retryNotFound` and 9 more | `ratings-countries`, `credit-roles`, `metadata-language`, `metadata-refresh`, `keyframe-artwork`, `fallback-metadata-key`, `artwork-source-keys`, `credit-caps`, `metadata-key`, `catalog-events` |
-| `match-title` | K.C8, K.C9, K.C28, K.C49, L.C46, S.C20 | build | `katalog-manager mutation identify` | — |
+| `match-title` | K.C8, K.C9, K.C28, K.C49, L.C46, S.C20 | build | `katalog-manager mutation identify`, `katalog-manager query matchCandidates` | — |
 | `edit-title` | K.C6, K.C7, K.C8, K.C9, K.C28 | build | `katalog-manager mutation updateItem`, `katalog-manager mutation createItem`, `katalog-manager mutation setItemGenres` and 3 more | `ratings-countries` |
 | `remove-title` | K.C28 | — | `katalog-manager mutation deleteItem`, `katalog-manager query deletedItems`, `katalog-manager mutation removeLeftovers` and 2 more | — |
 | `set-track-language` | K.C28 | — | `katalog-manager mutation setTrackLanguage` | — |
@@ -94,8 +94,8 @@ What the library holds, as the catalog knows it: scanning, details, metadata, th
 | `choose-artwork` | K.C10, K.C11, K.C31 | build | — | — |
 | `curate-collections` | L.C12, L.C13, K.C10, K.C19, K.C32 | build | `katalog-manager mutation createCollection`, `katalog-manager mutation updateCollection`, `katalog-manager mutation deleteCollection` and 8 more | — |
 | `add-own-subtitle` | K.C15, K.C16, K.C31 | build | — | — |
-| `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | — | — |
-| `check-matches` | K.C48, K.C50, K.C51, K.C52, K.C53, S.C20 | build | `katalog-manager query matchChecks` | — |
+| `find-unmatched-titles` | K.C3, K.C4, K.C8, K.C9, K.C28, K.C31 | build | `katalog-manager mutation describeByHand` | — |
+| `check-matches` | K.C48, K.C50, K.C51, K.C52, K.C53, S.C20 | build | `katalog-manager query matchChecks`, `katalog-manager mutation answerMatch` | — |
 | `find-missing-episodes` | K.C40, K.C41, K.C42 | — | `katalog-manager query episodeGaps`, `katalog-manager GET /api/manage/gaps.csv`, `katalog-manager GET /gaps.csv` | `episode-list-refresh` |
 | `move-title-library` | L.C3, K.C7, K.C32 | build | `katalog-manager mutation moveTitles`, `katalog-manager query titlesFingerprint` | — |
 

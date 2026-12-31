@@ -255,7 +255,7 @@ flowchart LR
 | 28 | [Running the platform: mail, alerts, backups, storage](#running-the-platform-mail-alerts-backups-storage) | Groundwork in every repository | 24 | 0 | 2 | 22 | 0 |
 | 29 | [A restore at the first run, and backups off one machine](#a-restore-at-the-first-run-and-backups-off-one-machine) | Running the platform: mail, alerts, backups, storage, The household's machine: installing and updating | 2 | 0 | 2 | 0 | 0 |
 | 30 | [The library](#the-library) | Groundwork in every repository | 13 | 0 | 1 | 12 | 0 |
-| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 19 | 11 | 0 |
+| 31 | [The catalog console](#the-catalog-console) | The library, The design system's missing parts | 30 | 0 | 18 | 12 | 0 |
 | 32 | [Details and artwork beside the files](#details-and-artwork-beside-the-files) | The catalog console | 3 | 0 | 1 | 2 | 0 |
 | 33 | [Collections in the apps](#collections-in-the-apps) | The library, Movies and shows, The title page | 5 | 0 | 3 | 2 | 0 |
 | 34 | [People and what they may do](#people-and-what-they-may-do) | Running the platform: mail, alerts, backups, storage, The library, The portal's home page, Getting started, Settings and account | 22 | 1 | 14 | 7 | 0 |
@@ -276,7 +276,7 @@ flowchart LR
 | 49 | [Everything an admin does, also from a terminal](#everything-an-admin-does-also-from-a-terminal) | The capability descriptor's version 2 | 11 | 0 | 5 | 6 | 0 |
 | 50 | [Backups, storage and alerts, also from a terminal](#backups-storage-and-alerts-also-from-a-terminal) | Running the platform: mail, alerts, backups, storage, The capability descriptor's version 2 | 2 | 0 | 1 | 1 | 0 |
 | 51 | [The pipeline's facts and triggers](#the-pipelines-facts-and-triggers) | Groundwork in every repository | 5 | 0 | 3 | 2 | 0 |
-| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 8 | 2 | 0 |
+| 52 | [A wrong movie noticed, reported and put right](#a-wrong-movie-noticed-reported-and-put-right) | The catalog console, The capability descriptor's version 2, The pipeline's facts and triggers | 10 | 0 | 6 | 4 | 0 |
 | 53 | [The pipeline's profile](#the-pipelines-profile) | Groundwork in every repository, The capability descriptor's version 2 | 4 | 4 | 0 | 0 | 0 |
 | 54 | [The pipeline's decision points](#the-pipelines-decision-points) | The pipeline's facts and triggers, The capability descriptor's version 2 | 6 | 1 | 5 | 0 | 0 |
 | 55 | [What a face lacks](#what-a-face-lacks) | Groundwork in every repository | 1 | 0 | 0 | 1 | 0 |
@@ -285,7 +285,7 @@ flowchart LR
 | 58 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 | 59 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
 | 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 0 | 5 | 0 |
-| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 5 | 1 | 0 |
+| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 4 | 2 | 0 |
 | 62 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 63 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
 | 64 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
@@ -944,7 +944,7 @@ The console's screens: titles and a title's page, collections, libraries, scans,
 | [K.C5](../catalog/console.md#changes) | A title's page: its tabs | Catalog console | approved |
 | [K.C6](../catalog/console.md#changes) | A title's fields: a source each, kept by hand one by one | Server | built |
 | [K.C7](../catalog/console.md#changes) | details: every field, by hand | Catalog console | approved |
-| [K.C8](../catalog/console.md#changes) | Matches to choose from, and a title described by hand | Server | approved |
+| [K.C8](../catalog/console.md#changes) | Matches to choose from, and a title described by hand | Server | built |
 | [K.C9](../catalog/console.md#changes) | match by hand, and describe by hand | Catalog console | approved |
 | [K.C10](../catalog/console.md#changes) | A title's pictures: the choices, one by hand, an upload | Server | approved |
 | [K.C11](../catalog/console.md#changes) | artwork | Catalog console | approved |
@@ -1219,12 +1219,12 @@ The catalog says what speaks against a match, a viewer says wrong movie, an admi
 | [6.C32](../chino/title-actions.md#69-changes) | chino-api keeps who said it and tells the catalog how many | the server | approved |
 | [K.C48](../catalog/console.md#changes) | What a match was made by, and what speaks against it | Server | built |
 | [K.C49](../catalog/console.md#changes) | A match put right, whole | Server | built |
-| [K.C50](../catalog/console.md#changes) | The answers to a match | Server | approved |
+| [K.C50](../catalog/console.md#changes) | The answers to a match | Server | built |
 | [K.C51](../catalog/console.md#changes) | matches to check, and the four answers | Catalog console | approved |
 | [K.C52](../catalog/console.md#changes) | How many viewers say it | Server, Operator | approved |
 | [K.C53](../catalog/console.md#changes) | The matches to check from the CLI | CLI, Server | approved |
 | [L.C46](../catalog/library.md#changes) | A sort title by hand keeps two shows apart | Server | approved |
-| [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | approved |
+| [S.C20](../catalog/pipeline.md#changes) | Facts of a match and of a wrong file | Server, Docs | built |
 
 ## The pipeline's profile
 
@@ -1333,7 +1333,7 @@ Loops over a list, paths side by side, an automation inside another, facts, a pe
 
 | No. | Change | Where | Status |
 |---|---|---|---|
-| [R.C35](../portal/operations.md#changes) | Script steps | Server | approved |
+| [R.C35](../portal/operations.md#changes) | Script steps | Server | built |
 | [R.C43](../portal/operations.md#changes) | The documentation of automations | Docs | approved |
 | [R.C48](../portal/operations.md#changes) | Frames and flows in flows | Server, Portal | approved |
 | [R.C49](../portal/operations.md#changes) | Facts and people's answers in a flow | Server, Portal | built |
