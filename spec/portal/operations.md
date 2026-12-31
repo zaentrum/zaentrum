@@ -3637,8 +3637,13 @@ Built, in no release yet.
   declare and none empty. A command that declares a plan is refused where the
   script did not ask for that plan first, with the same inputs; one plan is good
   for one call. A plan has no age, as for any other step: after a pause the call
-  goes by it, and what was sent is sent again for 6 days. The runner writes each
-  ask into the run log as a step's, and each counts as a step of the run.
+  goes by it, and what was sent is sent again for 6 days. A change of the
+  script's own is another matter: once the script has sent a call of a command
+  that changes something, a plan it was given before that no longer counts for
+  `done` or `stop`. A call that such a plan's `done` or `stop` would end is
+  refused as one whose plan the script did not ask for, and nothing is sent: the
+  script asks for the plan after its change (R.C54). The runner writes each ask
+  into the run log as a step's, and each counts as a step of the run.
 - **One ask at a time.** At a plan or a call the script's process ends, and once
   the answer is there the script begins again with the answers so far. A script
   that begins again and asks for something else than the log holds, or for less,
@@ -4577,6 +4582,7 @@ starts with “Recommended” holds a choice that is the owner's.
 | R.C51 | A flow is tested without changing anything | Server, Portal | portal-api and katalog-manager refused a pass that says `test` for whatever changes something; no route or page tested a flow | section Automations, Testing a flow: **test** in the editor, with a past run's input or a typed one, reads called, plans asked for, nothing changed, nobody told, no model asked and no other automation started; a pass that says `test`, signed for the draft's own text on an admin's word, for plans and reads alone, which each service refuses for whatever changes something by its own judgement, and its tests hold it (ADR-0031, point 6) | built |
 | R.C52 | A run drawn on the flow | Portal, Server | the run on its flow with each step's state, the connections taken and the step that failed, on a phone the list with the same marks, without a frame's items | section Automations, A run's page, figure 12: the run on the flow of its version, each step's state, the connections it took, a frame's items, and the step that failed with what it was given and answered; read again every 5 seconds while it goes on; on a phone the list with the same marks (ADR-0031, points 6 and 9) | built |
 | R.C53 | Versions compared, exported and brought back | Portal, Server | — | section Automations, Versions and comparing: two versions or the draft side by side as code without `layout`, the steps marked on the drawing, an older version taken as the draft, **export** and **import** (ADR-0031, points 1 and 4) | built |
+| R.C54 | A script's plan from before its own change | Server | a script's call goes by a plan the script was given for the same inputs, also one from before a change it has made since: where that plan's `done` holds, nothing is sent and the call succeeds, though there may be something to do by now; where its `stop` holds, the call is refused for what may no longer stand | section Automations, A script step: once the script has sent a call of a command that changes something, a plan from before no longer counts for `done` or `stop`; a call that it would end is refused as one whose plan was not asked for, and nothing is sent | approved |
 
 ## States
 

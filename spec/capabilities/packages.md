@@ -285,7 +285,7 @@ flowchart LR
 | 58 | [Addons in the apps: a row on home, and suggestions](#addons-in-the-apps-a-row-on-home-and-suggestions) | Addons in the apps: the phone and the TVs | 2 | 2 | 0 | 0 | 0 |
 | 59 | [Automations: the definition, its code, the runner and its switch](#automations-the-definition-its-code-the-runner-and-its-switch) | The capability descriptor's version 2, Addons in the apps: the server and the web, Everything an admin does, also from a terminal | 7 | 0 | 5 | 2 | 0 |
 | 60 | [Automations drawn and as code, in the portal](#automations-drawn-and-as-code-in-the-portal) | Automations: the definition, its code, the runner and its switch, Running the platform: mail, alerts, backups, storage, The design system's missing parts | 5 | 0 | 0 | 5 | 0 |
-| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 6 | 0 | 1 | 5 | 0 |
+| 61 | [Automations: the whole engine](#automations-the-whole-engine) | Automations drawn and as code, in the portal, The pipeline's facts and triggers | 7 | 0 | 2 | 5 | 0 |
 | 62 | [Decisions handed to an automation](#decisions-handed-to-an-automation) | Automations: the whole engine, The pipeline's decision points | 1 | 0 | 1 | 0 | 0 |
 | 63 | [A new title's storage chosen by an automation](#a-new-titles-storage-chosen-by-an-automation) | New titles on another storage, Decisions handed to an automation | 3 | 0 | 3 | 0 | 0 |
 | 64 | [Automations: steps that ask a model, and the adapters](#automations-steps-that-ask-a-model-and-the-adapters) | Automations: the whole engine | 2 | 0 | 2 | 0 | 0 |
@@ -1340,6 +1340,7 @@ Loops over a list, paths side by side, an automation inside another, facts, a pe
 | [R.C49](../portal/operations.md#changes) | Facts and people's answers in a flow | Server, Portal | built |
 | [R.C50](../portal/operations.md#changes) | A run that failed | Server, Portal | built |
 | [R.C51](../portal/operations.md#changes) | A flow is tested without changing anything | Server, Portal | built |
+| [R.C54](../portal/operations.md#changes) | A script's plan from before its own change | Server | approved |
 
 ## Decisions handed to an automation
 
