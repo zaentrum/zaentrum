@@ -663,19 +663,23 @@ a phone, on a TV.
 
 | State | When | Pressing it |
 |---|---|---|
-| none | nothing was said, or 30 days have passed since the answer | reports it |
+| none | nothing was said, or the word ended 30 days ago | reports it |
 | `reported` | this person said it, and nobody has answered | takes it back |
-| `corrected` | the title was matched anew since | reports the new match |
+| `corrected` | since then the title was matched anew or described by hand, or the episode was put under another series | reports the new match |
 | `checked` | an admin said the match is right, or that the file is a part | reports it again |
 
+- **An episode** follows its series' match. An answer is the episode's own:
+  one given to its series changes nothing on the episode.
 - **No message.** Nothing else tells of it: no toast, no notification, no
   number and no name. Nobody sees that somebody else reported a title.
 - **Once for each person, title and match.** A title they reported on one
   device is reported on all of them.
 - **Where it isn't there.** The item is offered where `GET /api/config` says
-  `features.wrongTitle`, which needs chino-api's database and a catalog that
-  takes the number. Without it the menu and its button are not drawn. It isn't
-  offered on a downloaded title while the server can't be reached.
+  `features.wrongTitle`, which needs chino-api's database, sign-in on,
+  `STREAM_SIGNING_KEY`, a catalog that takes the number with the same key, and
+  a katalog-api that says a title's match. Without it the menu and its button
+  are not drawn. It isn't offered on a downloaded title while the server can't
+  be reached.
 - **Everyone may say it**, a child's profile and a person with an age limit
   too, of every title they may see. That matters most for them: a wrong match
   brings a wrong age rating. Once a title is put right and its new age is over
@@ -687,23 +691,39 @@ a phone, on a TV.
 - **It couldn't be sent.** The item keeps the state it had and says `not
   sent`; pressing it tries again.
 
-**The server** (6.C32). chino-api keeps who said it, and tells the catalog how
-many:
+**The server** (6.C32), built, in no release yet. chino-api keeps who said it,
+and tells the catalog how many:
 
 | Route | Does |
 |---|---|
-| `PUT /api/v1/items/{id}/wrong` | keeps the word of the account for the title's match of now; 200 with `{"state": "reported"}`, also when it was said before; 404 for a title the account may not see; 429 after 20 in 10 minutes |
-| `DELETE /api/v1/items/{id}/wrong` | takes it back; 200 with `{"state": null}` |
-| `GET /api/v1/items/{id}` | as today, and new: `wrong`: `null`, `"reported"`, `"corrected"` or `"checked"`; on each episode of a show too |
+| `PUT /api/v1/items/{id}/wrong` | keeps the word of the account for the title's match of now; 200 with `{"state": "reported"}`, also when it was said before; 404 for a title the account may not see, and for a season; 503 `wrong_title_off` without `features.wrongTitle` |
+| `DELETE /api/v1/items/{id}/wrong` | takes it back, also without `features.wrongTitle`; 200 with `{"state": null}` |
+| `GET /api/v1/items/{id}` | as today, and new, with `features.wrongTitle`: `wrong`: `null`, `"reported"`, `"corrected"` or `"checked"`; on each episode of a show too |
 
-- **Kept**: the account's id, the title's id, the revision of the match, and
-  when. Nothing else: no device, no text, no picture.
-- **For how long**: until it is taken back, until 30 days after the answer, or
-  until the title or the account is deleted, whichever is first.
-- **The catalog gets the number alone**, whole each time, over HTTP and with
-  the platform's service account; it needs no event bus. A number that couldn't be sent is sent again
-  every minute. After an answer the catalog refuses the number of the old
-  match, and chino-api then asks for the title's match again.
+The two routes are a person's: an addon and a service get 403 `person_only`.
+Together they take 20 presses of an account in 10 minutes, then answer 429.
+
+- **Kept**: the account's id, the title's id, whose match it was said of (the
+  title's, an episode's series'), its revision and when it was last answered,
+  when it was said, and when the word ended; for the limit, the times of an
+  account's last presses, without a title, for 10 minutes. No device, no text,
+  no picture.
+- **For how long**: until it is taken back, until 30 days after it ended (an
+  answer or a new match ends it), or until the title or the account is deleted,
+  whichever is first. An account's words go with it at once; a title's once the
+  catalog answers that it has no such title. The 30 days run also where the
+  key is gone, though no new end is learned of then.
+- **The catalog gets the number alone**, whole each time, over HTTP; it needs
+  no event bus. chino-api has no account at the catalog: it signs this one
+  request with a key derived from `STREAM_SIGNING_KEY` for this use alone, as
+  the services' account opens far more than this one number.
+- **When**: at once after a change, every minute while it was not taken, and
+  every number again once an hour. The catalog counts one for a day after it
+  was last told, and only while its match and answer are the title's
+  ([the catalog console](../catalog/console.md), section Matches). Where they
+  are not, it refuses the number and says what they are now.
+- **A title without a match** keeps the word too, but isn't listed among the
+  matches to check.
 - **Who may read it.** The number: the catalog's admins, in needs attention
   ([the catalog console](../catalog/console.md), section Matches to check).
   Who said it: nobody. No route answers it, to an admin neither.
@@ -912,7 +932,7 @@ has today. The frame itself, the top bar, the tabs and the rail, belongs to
 | 6.C29 | The total of every account on a title's page | Web, Phone app, Android TV, the server | a title's page and its episode rows show only this account's count (6.C27); the viewings of all accounts show as a number only on cards while **most watched here** orders them (5.C23). Samsung TV is left out of this row | Recommended: a movie's page (section 6.3), a show's page (section 6.4) and each episode row (section 6.7.2) also say how often the title was watched by all accounts, “all accounts: 5 times”, “all accounts: 1 time”, on a line of its own under this account's “watched …” line (6.C27) and above the days of its viewings; where this account has none, the line stands where its own would. A movie and an episode count their viewings. A show's page says the number that **most watched here** ranks it by (5.C23): its episodes' viewings divided by its number of episodes, the specials left out of both, only episodes the viewer may see, always to one decimal, “all accounts: 1.5 times”, “all accounts: 1.0 times”. The line shows from the first viewing of any account on, also when every viewing is this account's own; without one, nothing is said. A show with a viewing whose number rounds to nothing says “all accounts: 0.0 times”, as its card does. Everyone signed in sees it. No name, no date and no number of accounts of another account is shown, and no number of accounts is needed before the line shows. The server counts; no app does | built |
 | 6.C30 | A long list of viewing days | Web, Phone app, Android TV | a title's page and its episode rows list the day of every viewing or completed run-through (6.C27), so a title watched many times makes a long list; in the phone app one line a day. Samsung TV is left out of this row | Recommended: a movie's page (section 6.3) and a show's page (section 6.4, the days of its run-throughs) show the 3 newest days and then “and 12 more”, the number of the rest; with 3 or fewer days nothing changes. The 3 days stand side by side, wrapping, the same in every app. Selecting “and 12 more” opens, in the same place, a small box of limited height that holds all the days, newest first, and scrolls inside itself; “show less” closes it again. The page never shows the whole list at full height. On Android TV the remote reaches “and 12 more”, up and down scroll the box, and the focus can leave it. An episode row (section 6.7.2) shows its 3 newest days and “and 12 more” as text alone, which can't be selected; the account's watch history ([section 16.5](./settings.md#165-the-account)) lists every viewing. The count lines (6.C27, 6.C29) don't change | built |
 | 6.C31 | wrong movie, wrong show, wrong episode | Web, Phone app, Android TV, Samsung TV | nobody but an admin can say that a title is the wrong movie, and an admin only by a bug report in words; no title's page has a menu | section 6.5.5: a menu button at the end of the title row and of an episode's actions line, the same in all four apps, with one item, one press, and the states reported, corrected and checked in it. After 6.C32 | approved |
-| 6.C32 | chino-api keeps who said it and tells the catalog how many | the server | none | section 6.5.5, The server: `PUT` and `DELETE /api/v1/items/{id}/wrong`, `wrong` on a title and on its episodes, `features.wrongTitle`; the account, the title, the match and the time kept until 30 days after the answer, and deleted with the account; the number sent to katalog-manager over HTTP. After K.C52 ([the catalog console](../catalog/console.md)) | approved |
+| 6.C32 | chino-api keeps who said it and tells the catalog how many | the server | none | section 6.5.5, The server: `PUT` and `DELETE /api/v1/items/{id}/wrong`, `wrong` on a title and on its episodes, `features.wrongTitle`; the account, the title, the match, its last answer and the times kept until 30 days after the word ended, and deleted with the account; the number sent to katalog-manager over HTTP, signed. After K.C52 ([the catalog console](../catalog/console.md)) | built |
 
 ## 6.10 States
 

@@ -306,7 +306,8 @@ today, `processingOverview` and `libraryCompliance`, and the third with
 #### Matches to check
 
 With K.C51, on the list of K.C48. A title is in the list while something says
-that its match is wrong and no admin has answered it. Figure 1 shows it. The
+that its match is wrong and no admin has answered it; a title without a match
+isn't listed, whoever reports it. Figure 1 shows it. The
 list is built in katalog-manager and in `zae catalog checks`, in no release
 yet; the console doesn't show it, and nobody can answer it yet.
 
@@ -2166,12 +2167,11 @@ query {
 ```
 
 `matchChecks` takes `first`, 1 to 200, else 50, and `after`, a cursor.
-`matchCheck` is null for a title without a match that nobody reported. It also
+`matchCheck` is null for a title without a match, reported or not. It also
 answers `nameDiffers`, true exactly where `NAME` stands in `signs`; an admin's
 match isn't listed for its name alone, with `signs` empty and `nameDiffers`
 false. An episode's `matchCheck` is its series' match, with the episode's own
-answer and no signs. An automation may read both. Built, in no release yet, all
-but `viewers`, which comes with K.C52.
+answer and no signs. An automation may read both. Built, in no release yet.
 
 **`seen`** is one digest of all an admin decides by, which says nothing itself
 and is sent back as it is. It is another one once the match, the answer or its
@@ -2199,7 +2199,8 @@ mutation {
 - **When `seen` is compared:** under the locks, right before the first write.
   `answerMatch` must have it, and so must `fileWrong`. Elsewhere it may be left
   out, and then nothing is compared, as for today's callers. The same answer
-  sent again with the fresh `seen` changes nothing.
+  sent again with the fresh `seen` changes nothing, unless people say since
+  that the title is the wrong one: then it is a new answer, with a new time.
 - **A title without a match** has no `matchCheck` and so no `seen`: it takes
   `identify`, `describeByHand` and `deleteItem`, without `seen` or `fileWrong`.
 - **A refusal** changes nothing.
@@ -2209,7 +2210,7 @@ mutation {
 | `NOT_FOR_SERIES` | `fileWrong` or `PART` for a series or a season |
 | `SEEN_NEEDED` | `fileWrong` without `seen` |
 | `MATCH_CHANGED` | `seen` is another one by now; the caller reads the title again |
-| `NOT_MATCHED` | no match, or an episode without its numbers |
+| `NOT_MATCHED` | no match; for `PART` or `fileWrong` also an episode without its numbers, which takes `RIGHT` |
 | `NO_FILE` | `fileWrong` or `PART` for a title without a file |
 | `SAME_MATCH` | `identify` with `fileWrong` finds the match the title has |
 | `ADMIN_ONLY` | an automation calls `answerMatch` or sends `fileWrong` |
@@ -2222,16 +2223,44 @@ mutation {
 - **Admins alone.** The four ask for an admin's rights. A run of an automation
   is refused `answerMatch` and `fileWrong` with `ADMIN_ONLY`: an automation may
   read the list and start with the facts, and answers for nobody.
-- **The number of viewers** comes from chino-api, with the platform's service
-  account (K.C52): `PUT /api/library/items/{itemId}/wrong` with `{"count": 3,
-  "revision": 1}`, the whole number each time, so that one sent twice counts
-  once. 204; 404 for a title there is not; 409 `MATCH_CHANGED` with the
-  title's `revision`, where the match was answered or changed since. No person
-  is in it.
+- **The number of viewers** comes from chino-api (K.C52), built, in no release
+  yet: `PUT /api/library/items/{itemId}/wrong`, the whole number each time, so
+  that one sent twice counts once. No person is in it.
+
+```json
+{ "count": 3, "of": "3f0c…", "revision": 1, "at": null, "seq": 7 }
+```
+
+  `of` is whose match it is: the title, an episode's series. `at` is when the
+  title was last answered or described by hand, or null. `seq` is the title's
+  own order of its numbers, so that an earlier one never replaces a later one.
+  The number counts for a day after it was last told, and only while `of`,
+  `revision` and `at` are the title's: an answer, a new match or another series
+  ends it, and nobody puts it to 0.
+
+| Answer | When |
+|---|---|
+| 204 | it is the title's number |
+| 400 `BAD_REQUEST` | the body can't be read, or a value is out of range |
+| 401 `NOT_SIGNED` | the signature is missing, wrong, or more than five minutes off |
+| 404 `NOT_FOUND` | no movie, series or episode of this id |
+| 409 `MATCH_CHANGED` | the match or its answer is another one: `of`, `revision` and `at` as they are now |
+| 409 `NUMBER_OLDER` | the title has a number with a higher `seq`, which the answer names |
+| 503 `CATALOG_BUSY` | others held the title; sent again later |
+| 503 `OFF` | the catalog takes no numbers |
+
+- **Signed, not signed in.** The route, and `GET /api/library/wrong`, which
+  says whether the catalog takes numbers, open to chino-api's signature alone,
+  no bearer. The key is derived from `STREAM_SIGNING_KEY` for this use alone;
+  the signature covers method, path, body and time, five minutes either way.
+  chino-api has no account at the catalog: the services' account opens far more
+  than this one number.
 - **What chino needs of it** katalog-api answers with a title's details, under
-  the title's own rights: `match`: `{"revision": 1, "answered": null}`, and
-  after an answer `{"revision": 2, "answered": "corrected", "at": "…"}` or
-  `"checked"`. Nothing else of the check leaves the console.
+  the title's own rights: `match`: `{"of": "3f0c…", "revision": 1, "answered":
+  null, "at": null}`. After an answer `answered` is `checked`, or `corrected`
+  once the title is described by hand, with its time in `at`. `revision` says
+  which match the title has, higher with each new one; an answer does not
+  raise it. Nothing else of the check leaves the console.
 
 ### Pictures
 
@@ -2424,7 +2453,7 @@ of this chapter is built, or today where the operation is there already:
 | Command | Does | Calls |
 |---|---|---|
 | `zae catalog matches <id>` | built, in no release yet: the matches for the title, at most ten, the best first: TMDB id, title, original title, year, length, in library, the start of the description; `--title` and `--year` search for others. `zae catalog match <id> --tmdb-id` takes one | `matchCandidates` |
-| `zae catalog checks` | the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, and viewers once K.C52 is built; 50 at a time after a cursor, with the count of all | `matchChecks` |
+| `zae catalog checks` | the matches to check, as needs attention has them: id, title, year, length and movie length, year searched, name, “differs” or none, and viewers; 50 at a time after a cursor, with the count of all | `matchChecks` |
 | `zae catalog check-match <id>` | built, in no release yet: one title's check, its match and its last answer. Once K.C53 is built whole: with `--right` or `--part` it gives that answer, and asks first | `item`, its `matchCheck`; `answerMatch`, with the `seen` its plan read |
 | `zae catalog match <id> --file-wrong`, `zae catalog remove <id> --file-wrong` | once K.C53 is built whole: as `match` and `remove`, for a file that is another movie than the one that was meant; asks first, with the movie that will be missing | `identify`; `deleteItem`, each with `fileWrong` and the `seen` |
 | `zae catalog describe <id>` | built, in no release yet: marks a movie or a series described by hand, which removes its match and which enrichment leaves; `--on=false` gives it back; asks first | `describeByHand`, with the `seen` its plan read |
@@ -2602,7 +2631,7 @@ that is the owner's, or takes away something the console has today.
 | K.C49 | A match put right, whole | Server | a new match writes its texts, the age rating, the credits, the links and the pictures one after another: one that fails leaves the old one's, the age rating too; a description, a rating, a year or an id the new match lacks stays the old one's, and so do chapters and marks looked up | section A match put right: the reference database asked first, then the age rating, the ids, the texts, the film series and all that goes in one transaction, the new pictures and people after it; what is by hand, beside the file or of the file stays. A test for each row of its two tables. The same for a match moved by a details file's id | built |
 | K.C50 | The answers to a match | Server | a match can be replaced and nothing else be said of it | after K.C48, K.C49 and S.C20: `answerMatch`, and `fileWrong` and `seen` on `identify` and `deleteItem`, as the section Matches sets them out: an answer kept with the match and the file; the movie that is missing said on the bus; refused to an automation | built |
 | K.C51 | matches to check, and the four answers | Catalog console | nothing shows a title that may be matched to the wrong movie | after K.C8, K.C9, K.C48 and K.C50: the third part of needs attention (section Matches to check), and the choice **wrong** with `match`, `file`, `part` and `nothing` in the dialog match by hand (section The dialog match by hand) | approved |
-| K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api with the platform's service account, puts it to 0 with an answer, and katalog-api answers a title's `match` with its revision and its answer (section Matches); the chart gives chino-api that account. With 6.C32 ([the title page](../chino/title-actions.md)) | approved |
+| K.C52 | How many viewers say it | Server, Operator | nothing takes it | katalog-manager takes the number of a title from chino-api by its signature, counts it for a day and only of the match and answer the title has, and katalog-api answers a title's `match` (section Matches); the chart gives both the key. With 6.C32 ([the title page](../chino/title-actions.md)) | built |
 | K.C53 | The matches to check from the CLI | CLI, Server | none | section From a terminal, A title's pages: `zae catalog checks`, `check-match`, and `--file-wrong` on `match` and `remove`, in the capability descriptor (ADR-0025); after K.C50. Built in part: `checks`, `check-match`, and `matches` and `describe` of K.C8; not built: `check-match --right` and `--part`, `match --file-wrong` and `remove --file-wrong`, as `zae` can't ask only with an option | approved |
 
 ## States

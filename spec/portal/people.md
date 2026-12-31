@@ -802,8 +802,9 @@ of them:
 | What | Is |
 |---|---|
 | Kept by | chino-api, in its own database |
-| Holds | the account's id, the title's id, the match it was said of, and when |
-| Kept | until the person takes it back, until 30 days after an admin answered, or until the title is deleted |
+| Holds | the account's id, the title's id, the match it was said of and whose it is, when that was last answered, when it was said and when it ended |
+| For the limit | the times of an account's last presses, without a title, for 10 minutes |
+| Kept | until the person takes it back, until 30 days after it ended by an answer or a new match, or until the title is deleted |
 | Account deleted | deleted with it, by whichever way the account goes; the catalog then gets the lower number |
 | Read by | the person, as a state in the title's menu. No admin, no other service, no list, no notice |
 | The catalog holds | how many people said it, a number without anybody in it |
