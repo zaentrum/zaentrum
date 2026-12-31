@@ -898,13 +898,13 @@ constant:chino-stream:zappool.zapRecentlyWarmedTTL,constant,chino-stream,zappool
 constant:chino-stream:zappool.zapTailBufferSec,constant,chino-stream,zappool.zapTailBufferSec,90.0,,internal/play/zappool.go:92
 constant:chino-tizen:AccountAvatar.LEAST_LETTERS,constant,chino-tizen,AccountAvatar.LEAST_LETTERS,28 / 22,,src/components/AccountAvatar.tsx:18
 constant:chino-tizen:AddonActions.SAID_AGAIN_AFTER_MS,constant,chino-tizen,AddonActions.SAID_AGAIN_AFTER_MS,250,,src/components/addons/AddonActions.tsx:90
-constant:chino-tizen:BrowseScreen.LIMIT,constant,chino-tizen,BrowseScreen.LIMIT,60,,src/screens/BrowseScreen.tsx:50
+constant:chino-tizen:BrowseScreen.LIMIT,constant,chino-tizen,BrowseScreen.LIMIT,60,,src/screens/BrowseScreen.tsx:53
 constant:chino-tizen:DetailScreen.EPISODE_WAIT_MS,constant,chino-tizen,DetailScreen.EPISODE_WAIT_MS,2000,,src/screens/DetailScreen.tsx:64
-constant:chino-tizen:HomeScreen.GENRE_RAIL_COUNT,constant,chino-tizen,HomeScreen.GENRE_RAIL_COUNT,3,,src/screens/HomeScreen.tsx:57
-constant:chino-tizen:HomeScreen.GENRE_RAIL_SIZE,constant,chino-tizen,HomeScreen.GENRE_RAIL_SIZE,20,,src/screens/HomeScreen.tsx:58
-constant:chino-tizen:HomeScreen.HERO_POOL_SIZE,constant,chino-tizen,HomeScreen.HERO_POOL_SIZE,8,,src/screens/HomeScreen.tsx:53
-constant:chino-tizen:HomeScreen.HERO_ROTATE_MS,constant,chino-tizen,HomeScreen.HERO_ROTATE_MS,12_000,,src/screens/HomeScreen.tsx:54
-constant:chino-tizen:HomeScreen.HOME_RAIL_SIZE,constant,chino-tizen,HomeScreen.HOME_RAIL_SIZE,20,,src/screens/HomeScreen.tsx:50
+constant:chino-tizen:HomeScreen.GENRE_RAIL_COUNT,constant,chino-tizen,HomeScreen.GENRE_RAIL_COUNT,3,,src/screens/HomeScreen.tsx:59
+constant:chino-tizen:HomeScreen.GENRE_RAIL_SIZE,constant,chino-tizen,HomeScreen.GENRE_RAIL_SIZE,20,,src/screens/HomeScreen.tsx:60
+constant:chino-tizen:HomeScreen.HERO_POOL_SIZE,constant,chino-tizen,HomeScreen.HERO_POOL_SIZE,8,,src/screens/HomeScreen.tsx:55
+constant:chino-tizen:HomeScreen.HERO_ROTATE_MS,constant,chino-tizen,HomeScreen.HERO_ROTATE_MS,12_000,,src/screens/HomeScreen.tsx:56
+constant:chino-tizen:HomeScreen.HOME_RAIL_SIZE,constant,chino-tizen,HomeScreen.HOME_RAIL_SIZE,20,,src/screens/HomeScreen.tsx:52
 constant:chino-tizen:PlayerScreen.CHROME_HIDE_MS,constant,chino-tizen,PlayerScreen.CHROME_HIDE_MS,3_500,,src/screens/PlayerScreen.tsx:134
 constant:chino-tizen:PlayerScreen.FF_STEP_SEC,constant,chino-tizen,PlayerScreen.FF_STEP_SEC,30,,src/screens/PlayerScreen.tsx:141
 constant:chino-tizen:PlayerScreen.NETWORK_STALL_MS,constant,chino-tizen,PlayerScreen.NETWORK_STALL_MS,6_000,,src/screens/PlayerScreen.tsx:162
@@ -916,7 +916,7 @@ constant:chino-tizen:ReportDialog.CATEGORY_AFTER_MS,constant,chino-tizen,ReportD
 constant:chino-tizen:SearchScreen.DEBOUNCE_MS,constant,chino-tizen,SearchScreen.DEBOUNCE_MS,250,,src/screens/SearchScreen.tsx:66
 constant:chino-tizen:SearchScreen.PAGE_SIZE,constant,chino-tizen,SearchScreen.PAGE_SIZE,60,,src/screens/SearchScreen.tsx:60
 constant:chino-tizen:SearchScreen.PEOPLE_LIMIT,constant,chino-tizen,SearchScreen.PEOPLE_LIMIT,12,,src/screens/SearchScreen.tsx:62
-constant:chino-tizen:WatchlistScreen.HUB_SHELF_CAP,constant,chino-tizen,WatchlistScreen.HUB_SHELF_CAP,12,,src/screens/WatchlistScreen.tsx:1028
+constant:chino-tizen:WatchlistScreen.HUB_SHELF_CAP,constant,chino-tizen,WatchlistScreen.HUB_SHELF_CAP,12,,src/screens/WatchlistScreen.tsx:1078
 constant:chino-tizen:ZapScreen.DEFAULT_RATIO,constant,chino-tizen,ZapScreen.DEFAULT_RATIO,0.4,,src/screens/ZapScreen.tsx:65
 constant:chino-tizen:ZapScreen.MAX_DEAD_CHANNELS_IN_A_ROW,constant,chino-tizen,ZapScreen.MAX_DEAD_CHANNELS_IN_A_ROW,6,,src/screens/ZapScreen.tsx:50
 constant:chino-tizen:ZapScreen.MIN_SEEK_SEC,constant,chino-tizen,ZapScreen.MIN_SEEK_SEC,60,,src/screens/ZapScreen.tsx:63
@@ -991,6 +991,11 @@ constant:chino-tizen:searchGroups.GROUP_FROM_CHARACTERS,constant,chino-tizen,sea
 constant:chino-tizen:searchGroups.SEARCH_WORDS_LIMIT,constant,chino-tizen,searchGroups.SEARCH_WORDS_LIMIT,200,,src/lib/searchGroups.ts:34
 constant:chino-tizen:seek.SEEK_LANDED_SEC,constant,chino-tizen,seek.SEEK_LANDED_SEC,1.5,,src/lib/seek.ts:16
 constant:chino-tizen:seek.SEEK_PENDING_MS,constant,chino-tizen,seek.SEEK_PENDING_MS,3_000,,src/lib/seek.ts:19
+constant:chino-tizen:seekQueue.SEEK_AGAIN_MS,constant,chino-tizen,seekQueue.SEEK_AGAIN_MS,500,,src/lib/seekQueue.ts:17
+constant:chino-tizen:seekQueue.SEEK_ANSWER_MS,constant,chino-tizen,seekQueue.SEEK_ANSWER_MS,8_000,,src/lib/seekQueue.ts:13
+constant:chino-tizen:seekQueue.SEEK_PLAYED_MS,constant,chino-tizen,seekQueue.SEEK_PLAYED_MS,1_500,,src/lib/seekQueue.ts:22
+constant:chino-tizen:seekQueue.SEEK_PLAYED_WITHIN_MS,constant,chino-tizen,seekQueue.SEEK_PLAYED_WITHIN_MS,8_000,,src/lib/seekQueue.ts:23
+constant:chino-tizen:seekQueue.SEEK_TRIES,constant,chino-tizen,seekQueue.SEEK_TRIES,120,,src/lib/seekQueue.ts:18
 constant:chino-tizen:session.REFRESH_SLACK_MS,constant,chino-tizen,session.REFRESH_SLACK_MS,60_000,,src/auth/session.tsx:24
 constant:chino-tizen:uncheckedLoader.MAX_WAITS,constant,chino-tizen,uncheckedLoader.MAX_WAITS,10,,src/player/uncheckedLoader.ts:15
 constant:chino-tizen:watchHistory.LOAD_AHEAD,constant,chino-tizen,watchHistory.LOAD_AHEAD,5,,src/lib/watchHistory.ts:32
@@ -1268,14 +1273,14 @@ constant:katalog-manager:disk.Every,constant,katalog-manager,disk.Every,15 * tim
 constant:katalog-manager:disk.mostBlocked,constant,katalog-manager,disk.mostBlocked,16,,internal/storage/disk.go:23
 constant:katalog-manager:enrichgate.askTimeout,constant,katalog-manager,enrichgate.askTimeout,5 * time.Second,,internal/enrichgate/enrichgate.go:19
 constant:katalog-manager:episodegaplist.gapCursorV,constant,katalog-manager,episodegaplist.gapCursorV,1,,internal/store/episodegaplist.go:186
-constant:katalog-manager:episodelists.episodeListAge,constant,katalog-manager,episodelists.episodeListAge,24 * time.Hour,,internal/store/episodelists.go:69
-constant:katalog-manager:episodelists.episodeListEndedAge,constant,katalog-manager,episodelists.episodeListEndedAge,30 * 24 * time.Hour,,internal/store/episodelists.go:70
+constant:katalog-manager:episodelists.episodeListAge,constant,katalog-manager,episodelists.episodeListAge,24 * time.Hour,,internal/store/episodelists.go:70
+constant:katalog-manager:episodelists.episodeListEndedAge,constant,katalog-manager,episodelists.episodeListEndedAge,30 * 24 * time.Hour,,internal/store/episodelists.go:71
 constant:katalog-manager:episodelists.episodeListFailures,constant,katalog-manager,episodelists.episodeListFailures,5,,internal/tmdb/episodelists.go:199
 constant:katalog-manager:errors.MaxErrorLength,constant,katalog-manager,errors.MaxErrorLength,500,,internal/processing/errors.go:11
 constant:katalog-manager:evaluate.tolerance,constant,katalog-manager,evaluate.tolerance,0.03,,internal/compliance/evaluate.go:34
-constant:katalog-manager:events.FactBatch,constant,katalog-manager,events.FactBatch,500,,internal/events/events.go:246
-constant:katalog-manager:events.FactWriteTimeout,constant,katalog-manager,events.FactWriteTimeout,20 * time.Second,,internal/events/events.go:249
-constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:315
+constant:katalog-manager:events.FactBatch,constant,katalog-manager,events.FactBatch,500,,internal/events/events.go:249
+constant:katalog-manager:events.FactWriteTimeout,constant,katalog-manager,events.FactWriteTimeout,20 * time.Second,,internal/events/events.go:252
+constant:katalog-manager:events.emitAttempts,constant,katalog-manager,events.emitAttempts,6,,internal/events/events.go:318
 constant:katalog-manager:export.Idle,constant,katalog-manager,export.Idle,5 * time.Minute,,internal/export/export.go:43
 constant:katalog-manager:export.Joins,constant,katalog-manager,export.Joins,2,,internal/export/export.go:42
 constant:katalog-manager:export.RetryAfter,constant,katalog-manager,export.RetryAfter,60,,internal/export/export.go:45
@@ -1310,7 +1315,8 @@ constant:katalog-manager:library.recordContract,constant,katalog-manager,library
 constant:katalog-manager:libraryops.MaxLibraries,constant,katalog-manager,libraryops.MaxLibraries,50,,internal/store/libraryops.go:26
 constant:katalog-manager:libraryops.MaxMovedTitles,constant,katalog-manager,libraryops.MaxMovedTitles,500,,internal/store/libraryops.go:27
 constant:katalog-manager:look.atATime,constant,katalog-manager,look.atATime,200,,internal/library/look.go:371
-constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:812
+constant:katalog-manager:main.catalogSearchRetry,constant,katalog-manager,main.catalogSearchRetry,10 * time.Minute,,cmd/server/main.go:821
+constant:katalog-manager:matchwhole.matchDueTries,constant,katalog-manager,matchwhole.matchDueTries,10,,internal/store/matchwhole.go:172
 constant:katalog-manager:met.askedAtOnce,constant,katalog-manager,met.askedAtOnce,1000,,internal/scanner/met.go:36
 constant:katalog-manager:met.clockApart,constant,katalog-manager,met.clockApart,time.Minute,,internal/scanner/met.go:41
 constant:katalog-manager:met.marksAtOnce,constant,katalog-manager,met.marksAtOnce,500,,internal/scanner/met.go:35
@@ -1351,11 +1357,11 @@ constant:katalog-manager:progress.maxScanProblems,constant,katalog-manager,progr
 constant:katalog-manager:project.ProjectorInterval,constant,katalog-manager,project.ProjectorInterval,15 * time.Second,,internal/library/project.go:45
 constant:katalog-manager:project.projectorBatch,constant,katalog-manager,project.projectorBatch,200,,internal/library/project.go:52
 constant:katalog-manager:project.projectorRetry,constant,katalog-manager,project.projectorRetry,time.Minute,,internal/library/project.go:49
-constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:837
+constant:katalog-manager:project.refreshWait,constant,katalog-manager,project.refreshWait,30 * time.Second,,internal/library/project.go:873
 constant:katalog-manager:querylimit.MaxErrors,constant,katalog-manager,querylimit.MaxErrors,100,,internal/querylimit/querylimit.go:130
 constant:katalog-manager:ratings.MaxAge,constant,katalog-manager,ratings.MaxAge,21,,internal/ratings/ratings.go:32
-constant:katalog-manager:ratings.releaseDigital,constant,katalog-manager,ratings.releaseDigital,4,,internal/tmdb/ratings.go:29
-constant:katalog-manager:ratings.releaseTheatrical,constant,katalog-manager,ratings.releaseTheatrical,3,,internal/tmdb/ratings.go:28
+constant:katalog-manager:ratings.releaseDigital,constant,katalog-manager,ratings.releaseDigital,4,,internal/tmdb/ratings.go:28
+constant:katalog-manager:ratings.releaseTheatrical,constant,katalog-manager,ratings.releaseTheatrical,3,,internal/tmdb/ratings.go:27
 constant:katalog-manager:ratings.unratedEvery,constant,katalog-manager,ratings.unratedEvery,30 * time.Second,,internal/rest/ratings.go:27
 constant:katalog-manager:reach.linksAtMost,constant,katalog-manager,reach.linksAtMost,40,,internal/library/reach.go:41
 constant:katalog-manager:reach.lookWait,constant,katalog-manager,reach.lookWait,5 * time.Second,,internal/library/reach.go:35
@@ -1420,11 +1426,11 @@ constant:katalog-manager:schedule.lockPatience,constant,katalog-manager,schedule
 constant:katalog-manager:schedule.scheduleEvery,constant,katalog-manager,schedule.scheduleEvery,15 * time.Second,,internal/scanner/schedule.go:29
 constant:katalog-manager:search.searchEvery,constant,katalog-manager,search.searchEvery,24 * time.Hour,,internal/moves/search.go:32
 constant:katalog-manager:search.searchLeast,constant,katalog-manager,search.searchLeast,time.Hour,,internal/moves/search.go:33
-constant:katalog-manager:sender.keepFor,constant,katalog-manager,sender.keepFor,7 * 24 * time.Hour,,internal/facts/sender.go:36
+constant:katalog-manager:sender.keepFor,constant,katalog-manager,sender.keepFor,7 * 24 * time.Hour,,internal/facts/sender.go:38
 constant:katalog-manager:service.leaveFree,constant,katalog-manager,service.leaveFree,5,,internal/storageops/service.go:33
 constant:katalog-manager:service.leaveFreeFirst,constant,katalog-manager,service.leaveFreeFirst,1,,internal/storageops/service.go:34
-constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:263
-constant:katalog-manager:service.rematch,constant,katalog-manager,service.rematch,true,,internal/tmdb/service.go:264
+constant:katalog-manager:service.refresh,constant,katalog-manager,service.refresh,false,,internal/tmdb/service.go:276
+constant:katalog-manager:service.rematch,constant,katalog-manager,service.rematch,true,,internal/tmdb/service.go:277
 constant:katalog-manager:settings.DefaultScanSettle,constant,katalog-manager,settings.DefaultScanSettle,60 * time.Second,,internal/library/settings.go:155
 constant:katalog-manager:settings.MaxScanSettle,constant,katalog-manager,settings.MaxScanSettle,time.Hour,,internal/library/settings.go:156
 constant:katalog-manager:settings.defaultMoveRate,constant,katalog-manager,settings.defaultMoveRate,40,,internal/library/settings.go:119
@@ -1458,6 +1464,9 @@ constant:katalog-manager:watch.lossForgotten,constant,katalog-manager,watch.loss
 constant:katalog-manager:watch.lossWait,constant,katalog-manager,watch.lossWait,time.Minute,,internal/scanner/watch.go:50
 constant:katalog-manager:watch.watchAgain,constant,katalog-manager,watch.watchAgain,time.Hour,,internal/scanner/watch.go:43
 constant:katalog-manager:watch.watchKnown,constant,katalog-manager,watch.watchKnown,time.Minute,,internal/scanner/watch.go:78
+constant:katalog-manager:whole.matchDueBatch,constant,katalog-manager,whole.matchDueBatch,20,,internal/tmdb/whole.go:1033
+constant:katalog-manager:whole.matchDueInterval,constant,katalog-manager,whole.matchDueInterval,time.Minute,,internal/tmdb/whole.go:1032
+constant:katalog-manager:wholeseries.episodeFailures,constant,katalog-manager,wholeseries.episodeFailures,5,,internal/tmdb/wholeseries.go:187
 constant:katalog-manager:words.gigabyte,constant,katalog-manager,words.gigabyte,1_000_000_000,,internal/compliance/words.go:41
 constant:katalog-manager:words.megabyte,constant,katalog-manager,words.megabyte,1_000_000,,internal/compliance/words.go:40
 constant:katalog-manager:written.writtenDepth,constant,katalog-manager,written.writtenDepth,64,,internal/library/written.go:39
@@ -1777,6 +1786,7 @@ constant:zaentrum-portal:MailPage.APPLY_POLL_MS,constant,zaentrum-portal,MailPag
 constant:zaentrum-portal:OperatorConsole.ADDONS_REFRESH_MS,constant,zaentrum-portal,OperatorConsole.ADDONS_REFRESH_MS,30000,,src/operator/OperatorConsole.tsx:66
 constant:zaentrum-portal:OperatorConsole.REFRESH_MS,constant,zaentrum-portal,OperatorConsole.REFRESH_MS,5000,,src/operator/OperatorConsole.tsx:64
 constant:zaentrum-portal:Question.NOTE_MOST,constant,zaentrum-portal,Question.NOTE_MOST,120,,src/automations/Question.tsx:49
+constant:zaentrum-portal:Questions.HOLD_MS,constant,zaentrum-portal,Questions.HOLD_MS,600,,src/automations/Questions.tsx:51
 constant:zaentrum-portal:SetupCard.POLL_MS,constant,zaentrum-portal,SetupCard.POLL_MS,2500,,src/setup/SetupCard.tsx:43
 constant:zaentrum-portal:StoragePage.POLL_TIMEOUT_MS,constant,zaentrum-portal,StoragePage.POLL_TIMEOUT_MS,8_000,,src/storage/StoragePage.tsx:32
 constant:zaentrum-portal:addoncharts.maxAddonName,constant,zaentrum-portal,addoncharts.maxAddonName,40,,server/internal/api/addoncharts.go:66
@@ -1830,12 +1840,12 @@ constant:zaentrum-portal:appscall.searchReadBound,constant,zaentrum-portal,appsc
 constant:zaentrum-portal:appsshow.maxCards,constant,zaentrum-portal,appsshow.maxCards,20,,server/internal/api/appsshow.go:27
 constant:zaentrum-portal:appsshow.maxListRows,constant,zaentrum-portal,appsshow.maxListRows,50,,server/internal/api/appsshow.go:28
 constant:zaentrum-portal:automation.automationLeeway,constant,zaentrum-portal,automation.automationLeeway,5 * time.Second,,server/internal/pass/automation.go:29
-constant:zaentrum-portal:automationRuns.AGAIN_MS,constant,zaentrum-portal,automationRuns.AGAIN_MS,5_000,,src/lib/automationRuns.ts:146
-constant:zaentrum-portal:automationRuns.LABELLED,constant,zaentrum-portal,automationRuns.LABELLED,4,,src/lib/automationRuns.ts:277
-constant:zaentrum-portal:automationRuns.MOST_STEPS,constant,zaentrum-portal,automationRuns.MOST_STEPS,100,,src/lib/automationRuns.ts:144
-constant:zaentrum-portal:automationRuns.PAGE,constant,zaentrum-portal,automationRuns.PAGE,50,,src/lib/automationRuns.ts:143
-constant:zaentrum-portal:automationRuns.RUNNING,constant,zaentrum-portal,automationRuns.RUNNING,5,,src/lib/automationRuns.ts:459
-constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,automationRuns.RUNNING_MS,2_000,,src/lib/automationRuns.ts:460
+constant:zaentrum-portal:automationRuns.AGAIN_MS,constant,zaentrum-portal,automationRuns.AGAIN_MS,5_000,,src/lib/automationRuns.ts:168
+constant:zaentrum-portal:automationRuns.LABELLED,constant,zaentrum-portal,automationRuns.LABELLED,4,,src/lib/automationRuns.ts:299
+constant:zaentrum-portal:automationRuns.MOST_STEPS,constant,zaentrum-portal,automationRuns.MOST_STEPS,100,,src/lib/automationRuns.ts:166
+constant:zaentrum-portal:automationRuns.PAGE,constant,zaentrum-portal,automationRuns.PAGE,50,,src/lib/automationRuns.ts:165
+constant:zaentrum-portal:automationRuns.RUNNING,constant,zaentrum-portal,automationRuns.RUNNING,5,,src/lib/automationRuns.ts:481
+constant:zaentrum-portal:automationRuns.RUNNING_MS,constant,zaentrum-portal,automationRuns.RUNNING_MS,2_000,,src/lib/automationRuns.ts:482
 constant:zaentrum-portal:automationSwitch.SWITCH_LIMIT_MS,constant,zaentrum-portal,automationSwitch.SWITCH_LIMIT_MS,120_000,,src/lib/automationSwitch.ts:10
 constant:zaentrum-portal:automationapprove.mostNote,constant,zaentrum-portal,automationapprove.mostNote,120,,server/internal/api/automationapprove.go:21
 constant:zaentrum-portal:automationbody.pageSize,constant,zaentrum-portal,automationbody.pageSize,50,,server/internal/api/automationbody.go:92
@@ -1851,6 +1861,7 @@ constant:zaentrum-portal:automationloader.automationAddons,constant,zaentrum-por
 constant:zaentrum-portal:automationnotices.ToldKept,constant,zaentrum-portal,automationnotices.ToldKept,90 * 24 * time.Hour,,server/internal/store/automationnotices.go:87
 constant:zaentrum-portal:automationnotices.noticesShown,constant,zaentrum-portal,automationnotices.noticesShown,500,,server/internal/api/automationnotices.go:24
 constant:zaentrum-portal:automationnotices.toldEach,constant,zaentrum-portal,automationnotices.toldEach,20,,server/internal/store/automationnotices.go:30
+constant:zaentrum-portal:automationquestions.questionsShown,constant,zaentrum-portal,automationquestions.questionsShown,100,,server/internal/api/automationquestions.go:22
 constant:zaentrum-portal:automationrun.mostText,constant,zaentrum-portal,automationrun.mostText,200,,server/internal/api/automationrun.go:22
 constant:zaentrum-portal:automationrunread.mostLine,constant,zaentrum-portal,automationrunread.mostLine,120,,server/internal/api/automationrunread.go:40
 constant:zaentrum-portal:automationrunread.mostRunsShown,constant,zaentrum-portal,automationrunread.mostRunsShown,200,,server/internal/api/automationrunread.go:31
@@ -1862,7 +1873,7 @@ constant:zaentrum-portal:automations.LINES,constant,zaentrum-portal,automations.
 constant:zaentrum-portal:automations.LONG,constant,zaentrum-portal,automations.LONG,80,,src/lib/automations.ts:350
 constant:zaentrum-portal:automations.Silent,constant,zaentrum-portal,automations.Silent,3 * time.Minute,,server/internal/alerts/automations.go:26
 constant:zaentrum-portal:automations.otherMost,constant,zaentrum-portal,automations.otherMost,100,,server/internal/alerts/automations.go:210
-constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:620
+constant:zaentrum-portal:automations.shownTimes,constant,zaentrum-portal,automations.shownTimes,3,,server/internal/api/automations.go:621
 constant:zaentrum-portal:automations.versionsShown,constant,zaentrum-portal,automations.versionsShown,50,,server/internal/api/automations.go:38
 constant:zaentrum-portal:automationstart.startReading,constant,zaentrum-portal,automationstart.startReading,5 * time.Second,,server/internal/api/automationstart.go:28
 constant:zaentrum-portal:automationstopped.checkGap,constant,zaentrum-portal,automationstopped.checkGap,90 * time.Second,,server/internal/api/automationstopped.go:18
@@ -1951,18 +1962,23 @@ constant:zaentrum-portal:extends.maxStatus,constant,zaentrum-portal,extends.maxS
 constant:zaentrum-portal:extends.maxTitle,constant,zaentrum-portal,extends.maxTitle,40,,server/internal/api/extends.go:310
 constant:zaentrum-portal:extends.maxValues,constant,zaentrum-portal,extends.maxValues,8,,server/internal/api/extends.go:331
 constant:zaentrum-portal:fact.mostWord,constant,zaentrum-portal,fact.mostWord,256,,server/internal/factbus/fact.go:27
+constant:zaentrum-portal:factdeal.mostWaitedFacts,constant,zaentrum-portal,factdeal.mostWaitedFacts,500,,server/internal/store/factdeal.go:336
 constant:zaentrum-portal:facts.FactDays,constant,zaentrum-portal,facts.FactDays,7,,server/internal/store/facts.go:27
+constant:zaentrum-portal:facts.begunAtOnce,constant,zaentrum-portal,facts.begunAtOnce,20,,server/internal/runner/facts.go:26
+constant:zaentrum-portal:facts.factsAtOnce,constant,zaentrum-portal,facts.factsAtOnce,200,,server/internal/runner/facts.go:25
+constant:zaentrum-portal:facts.mostOfNeither,constant,zaentrum-portal,facts.mostOfNeither,100,,server/internal/runner/facts.go:30
+constant:zaentrum-portal:facts.mostOfTitle,constant,zaentrum-portal,facts.mostOfTitle,20,,server/internal/runner/facts.go:29
 constant:zaentrum-portal:form.MOST_WRITTEN,constant,zaentrum-portal,form.MOST_WRITTEN,256 * 1024,,src/lib/flow/form.ts:131
-constant:zaentrum-portal:frames.mostAtOnce,constant,zaentrum-portal,frames.mostAtOnce,20,,server/internal/runner/frames.go:510
-constant:zaentrum-portal:frames.mostItems,constant,zaentrum-portal,frames.mostItems,10_000,,server/internal/runner/frames.go:511
-constant:zaentrum-portal:frames.mostLines,constant,zaentrum-portal,frames.mostLines,200,,server/internal/runner/frames.go:30
+constant:zaentrum-portal:frames.mostAtOnce,constant,zaentrum-portal,frames.mostAtOnce,20,,server/internal/runner/frames.go:529
+constant:zaentrum-portal:frames.mostItems,constant,zaentrum-portal,frames.mostItems,10_000,,server/internal/runner/frames.go:530
+constant:zaentrum-portal:frames.mostLines,constant,zaentrum-portal,frames.mostLines,200,,server/internal/runner/frames.go:31
 constant:zaentrum-portal:history.HISTORY_LIMIT,constant,zaentrum-portal,history.HISTORY_LIMIT,200,,src/lib/flow/history.ts:6
 constant:zaentrum-portal:invites.inviteKept,constant,zaentrum-portal,invites.inviteKept,90 * 24 * time.Hour,,server/internal/store/invites.go:25
 constant:zaentrum-portal:invites.useEndTimeout,constant,zaentrum-portal,invites.useEndTimeout,5 * time.Second,,server/internal/store/invites.go:108
 constant:zaentrum-portal:katalog/client.callTimeout,constant,zaentrum-portal,katalog/client.callTimeout,6 * time.Second,,server/internal/katalog/client.go:36
 constant:zaentrum-portal:keycloak/client.callTimeout,constant,zaentrum-portal,keycloak/client.callTimeout,10 * time.Second,,server/internal/keycloak/client.go:33
-constant:zaentrum-portal:lanes.mostAllCalls,constant,zaentrum-portal,lanes.mostAllCalls,40,,server/internal/runner/lanes.go:21
-constant:zaentrum-portal:lanes.mostCalls,constant,zaentrum-portal,lanes.mostCalls,20,,server/internal/runner/lanes.go:20
+constant:zaentrum-portal:lanes.mostAllCalls,constant,zaentrum-portal,lanes.mostAllCalls,40,,server/internal/runner/lanes.go:23
+constant:zaentrum-portal:lanes.mostCalls,constant,zaentrum-portal,lanes.mostCalls,20,,server/internal/runner/lanes.go:22
 constant:zaentrum-portal:loadedAnew.AGAIN_MS,constant,zaentrum-portal,loadedAnew.AGAIN_MS,60_000,,src/lib/loadedAnew.ts:4
 constant:zaentrum-portal:loop.longest,constant,zaentrum-portal,loop.longest,30 * time.Second,,server/internal/runner/loop.go:75
 constant:zaentrum-portal:loop.mostFaults,constant,zaentrum-portal,loop.mostFaults,3,,server/internal/runner/loop.go:131
@@ -2021,13 +2037,14 @@ constant:zaentrum-portal:peoplecodes.codesAtOnce,constant,zaentrum-portal,people
 constant:zaentrum-portal:peoplecodes.codesPause,constant,zaentrum-portal,peoplecodes.codesPause,time.Minute,,server/internal/api/peoplecodes.go:49
 constant:zaentrum-portal:peoplecodes.codesTimeout,constant,zaentrum-portal,peoplecodes.codesTimeout,30 * time.Second,,server/internal/api/peoplecodes.go:44
 constant:zaentrum-portal:peoplecodes.deletionEnds,constant,zaentrum-portal,peoplecodes.deletionEnds,10 * time.Minute,,server/internal/api/peoplecodes.go:52
+constant:zaentrum-portal:questions.LATE_MS,constant,zaentrum-portal,questions.LATE_MS,60_000,,src/lib/questions.ts:42
 constant:zaentrum-portal:ratelimit.maxKeys,constant,zaentrum-portal,ratelimit.maxKeys,100_000,,server/internal/ratelimit/ratelimit.go:16
 constant:zaentrum-portal:reach.MARGIN,constant,zaentrum-portal,reach.MARGIN,8,,src/automations/editor/reach.tsx:22
 constant:zaentrum-portal:reach.PATIENCE,constant,zaentrum-portal,reach.PATIENCE,120,,src/automations/editor/reach.tsx:26
 constant:zaentrum-portal:reach.READABLE,constant,zaentrum-portal,reach.READABLE,0.6,,src/automations/editor/reach.tsx:24
 constant:zaentrum-portal:rights.MaxStreams,constant,zaentrum-portal,rights.MaxStreams,10,,server/internal/people/rights.go:34
 constant:zaentrum-portal:run.longest,constant,zaentrum-portal,run.longest,36500 * 24 * time.Hour,,server/internal/flow/run.go:58
-constant:zaentrum-portal:run.mostNamed,constant,zaentrum-portal,run.mostNamed,20,,server/internal/runner/run.go:157
+constant:zaentrum-portal:run.mostNamed,constant,zaentrum-portal,run.mostNamed,20,,server/internal/runner/run.go:198
 constant:zaentrum-portal:run.mostNotBegun,constant,zaentrum-portal,run.mostNotBegun,10_000,,server/internal/runner/run.go:20
 constant:zaentrum-portal:runValues.MOST_PATHS,constant,zaentrum-portal,runValues.MOST_PATHS,100,,src/lib/runValues.ts:8
 constant:zaentrum-portal:schedule.mostDaysAhead,constant,zaentrum-portal,schedule.mostDaysAhead,8*366 + 2,,server/internal/runner/schedule.go:93
@@ -2062,7 +2079,7 @@ constant:zaentrum-portal:verification.verifyAttempts,constant,zaentrum-portal,ve
 constant:zaentrum-portal:words.MaxText,constant,zaentrum-portal,words.MaxText,280,,server/internal/alerts/words.go:21
 constant:zaentrum-portal:words.MaxTitle,constant,zaentrum-portal,words.MaxTitle,80,,server/internal/alerts/words.go:20
 constant:zaentrum-portal:words.stale,constant,zaentrum-portal,words.stale,2 * time.Hour,,server/internal/alerts/words.go:158
-constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:794
+constant:zaentrum-portal:work.MostFollow,constant,zaentrum-portal,work.MostFollow,time.Hour,,server/internal/runner/work.go:829
 env:analyzer:CAPTIONS_BACKFILL,env,analyzer,CAPTIONS_BACKFILL,true,,src/analyzer/captions_backfill.py:536
 env:analyzer:CAPTIONS_FFMPEG,env,analyzer,CAPTIONS_FFMPEG,,,src/analyzer/pipelines/scan.py:76
 env:analyzer:CAPTIONS_FFPROBE,env,analyzer,CAPTIONS_FFPROBE,,,src/analyzer/pipelines/captions.py:528
@@ -2077,7 +2094,7 @@ env:analyzer:KAFKA_CERT_DIR,env,analyzer,KAFKA_CERT_DIR,,,src/analyzer/kafka.py:
 env:analyzer:KAFKA_GROUP_ID,env,analyzer,KAFKA_GROUP_ID,analyzer-workers,,src/analyzer/config.py:53
 env:analyzer:KAFKA_SECURITY_PROTOCOL,env,analyzer,KAFKA_SECURITY_PROTOCOL,PLAINTEXT,,src/analyzer/config.py:56
 env:analyzer:KATALOG_API_URL,env,analyzer,KATALOG_API_URL,,,src/analyzer/config.py:48
-env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/worker.py:625
+env:analyzer:KEYFRAME_ARTWORK,env,analyzer,KEYFRAME_ARTWORK,true,,src/analyzer/worker.py:630
 env:analyzer:MEDIA_ROOTS,env,analyzer,MEDIA_ROOTS,,,src/analyzer/media.py:189
 env:analyzer:MEDIA_VOLUMES,env,analyzer,MEDIA_VOLUMES,,,src/analyzer/mounts.py:35
 env:analyzer:OIDC_CLIENT_ID,env,analyzer,OIDC_CLIENT_ID,,,src/analyzer/config.py:50
@@ -2896,8 +2913,8 @@ route:katalog-manager:DELETE /api/chapters/items/{itemId},route,katalog-manager,
 route:katalog-manager:DELETE /api/library/items/{itemId}/subtitles/{subtitleId},route,katalog-manager,DELETE /api/library/items/{itemId}/subtitles/{subtitleId},,,internal/rest/rest.go:256
 route:katalog-manager:DELETE /api/segments/items/{itemId},route,katalog-manager,DELETE /api/segments/items/{itemId},,,internal/rest/rest.go:147
 route:katalog-manager:DELETE /api/segments/items/{itemId}/byhand/{kind},route,katalog-manager,DELETE /api/segments/items/{itemId}/byhand/{kind},,,internal/rest/rest.go:208
-route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:638
-route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:639
+route:katalog-manager:GET /actuator/health/liveness,route,katalog-manager,GET /actuator/health/liveness,,,cmd/server/main.go:644
+route:katalog-manager:GET /actuator/health/readiness,route,katalog-manager,GET /actuator/health/readiness,,,cmd/server/main.go:645
 route:katalog-manager:GET /api/analyze/extras/{id},route,katalog-manager,GET /api/analyze/extras/{id},,,internal/rest/rest.go:161
 route:katalog-manager:GET /api/analyze/items/{id},route,katalog-manager,GET /api/analyze/items/{id},,,internal/rest/rest.go:134
 route:katalog-manager:GET /api/analyze/items/{id}/siblings,route,katalog-manager,GET /api/analyze/items/{id}/siblings,,,internal/rest/rest.go:139
@@ -2925,7 +2942,7 @@ route:katalog-manager:GET /api/subtitles/items/{itemId},route,katalog-manager,GE
 route:katalog-manager:GET /api/subtitles/{subId},route,katalog-manager,GET /api/subtitles/{subId},,,internal/rest/rest.go:123
 route:katalog-manager:GET /compliance.csv,route,katalog-manager,GET /compliance.csv,,,internal/rest/rest.go:221
 route:katalog-manager:GET /gaps.csv,route,katalog-manager,GET /gaps.csv,,,internal/rest/rest.go:229
-route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:637
+route:katalog-manager:GET /healthz,route,katalog-manager,GET /healthz,,,cmd/server/main.go:643
 route:katalog-manager:GET /scans/{id}/files.csv,route,katalog-manager,GET /scans/{id}/files.csv,,,internal/rest/rest.go:232
 route:katalog-manager:GET /titles.csv,route,katalog-manager,GET /titles.csv,,,internal/rest/rest.go:225
 route:katalog-manager:POST /api/analyze/items/{id}/fail,route,katalog-manager,POST /api/analyze/items/{id}/fail,,,internal/rest/rest.go:138
@@ -3025,7 +3042,7 @@ route:zaentrum-portal:GET /api/portal/slots/{slot},route,zaentrum-portal,GET /ap
 route:zaentrum-portal:GET /api/portal/spaces,route,zaentrum-portal,GET /api/portal/spaces,,,server/internal/api/api.go:331
 route:zaentrum-portal:GET /api/portal/storage,route,zaentrum-portal,GET /api/portal/storage,,,server/internal/api/api.go:425
 route:zaentrum-portal:GET /api/portal/tiles,route,zaentrum-portal,GET /api/portal/tiles,,,server/internal/api/api.go:336
-route:zaentrum-portal:GET /automation-notices,route,zaentrum-portal,GET /automation-notices,,,server/internal/api/automations.go:69
+route:zaentrum-portal:GET /automation-notices,route,zaentrum-portal,GET /automation-notices,,,server/internal/api/automations.go:70
 route:zaentrum-portal:GET /automation-runs/{id:[a-z0-9-]+},route,zaentrum-portal,GET /automation-runs/{id:[a-z0-9-]+},,,server/internal/api/automations.go:67
 route:zaentrum-portal:GET /automation-steps,route,zaentrum-portal,GET /automation-steps,,,server/internal/api/automations.go:62
 route:zaentrum-portal:GET /automations,route,zaentrum-portal,GET /automations,,,server/internal/api/automations.go:42
@@ -3079,8 +3096,9 @@ route:zaentrum-portal:POST /api/portal/setup/metadata,route,zaentrum-portal,POST
 route:zaentrum-portal:POST /api/portal/spaces,route,zaentrum-portal,POST /api/portal/spaces,,,server/internal/api/api.go:332
 route:zaentrum-portal:POST /api/portal/storage/measure,route,zaentrum-portal,POST /api/portal/storage/measure,,,server/internal/api/api.go:426
 route:zaentrum-portal:POST /api/portal/tiles,route,zaentrum-portal,POST /api/portal/tiles,,,server/internal/api/api.go:337
-route:zaentrum-portal:POST /automation-notices/read-all,route,zaentrum-portal,POST /automation-notices/read-all,,,server/internal/api/automations.go:70
-route:zaentrum-portal:POST /automation-notices/{id}/read,route,zaentrum-portal,POST /automation-notices/{id}/read,,,server/internal/api/automations.go:71
+route:zaentrum-portal:POST /automation-notices/read-all,route,zaentrum-portal,POST /automation-notices/read-all,,,server/internal/api/automations.go:71
+route:zaentrum-portal:POST /automation-notices/{id}/read,route,zaentrum-portal,POST /automation-notices/{id}/read,,,server/internal/api/automations.go:72
+route:zaentrum-portal:POST /automation-runs/{id:[a-z0-9-]+}/answer,route,zaentrum-portal,POST /automation-runs/{id:[a-z0-9-]+}/answer,,,server/internal/api/automations.go:69
 route:zaentrum-portal:POST /automation-runs/{id:[a-z0-9-]+}/stop,route,zaentrum-portal,POST /automation-runs/{id:[a-z0-9-]+}/stop,,,server/internal/api/automations.go:68
 route:zaentrum-portal:POST /automations,route,zaentrum-portal,POST /automations,,,server/internal/api/automations.go:43
 route:zaentrum-portal:POST /automations/resume-restored,route,zaentrum-portal,POST /automations/resume-restored,,,server/internal/api/automations.go:45
@@ -3298,8 +3316,8 @@ tab:katalog-manager-ui:PersonDetail overview,tab,katalog-manager-ui,PersonDetail
 tab:zaentrum-portal:PersonPage account,tab,zaentrum-portal,PersonPage account,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage rights,tab,zaentrum-portal,PersonPage rights,,,src/people/PersonPage.tsx:59
 tab:zaentrum-portal:PersonPage security,tab,zaentrum-portal,PersonPage security,,,src/people/PersonPage.tsx:59
-tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:208
-tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:209
+tab:zaentrum-portal:RunPage flow,tab,zaentrum-portal,RunPage flow,,,src/automations/RunPage.tsx:220
+tab:zaentrum-portal:RunPage steps,tab,zaentrum-portal,RunPage steps,,,src/automations/RunPage.tsx:221
 tab:zaentrum-portal:SettingsConsole addons,tab,zaentrum-portal,SettingsConsole addons,,,src/settings/SettingsConsole.tsx:79
 tab:zaentrum-portal:SettingsConsole apps,tab,zaentrum-portal,SettingsConsole apps,,,src/settings/SettingsConsole.tsx:80
 tab:zaentrum-portal:SettingsConsole extensions,tab,zaentrum-portal,SettingsConsole extensions,,,src/settings/SettingsConsole.tsx:83

@@ -96,7 +96,7 @@ What is around every screen: the rail or tab bar, the top bar, going back. Speci
 
 - Move between home, movies, shows, watchlist, zap and settings: web: a rail, tabs below 768 px; phone: tabs, a rail from 600 dp, downloads on Android; TVs: a rail of icons that never opens
 - Open a view, a title or a list again from a link, a reload or the browser's back: titles, people, the watchlist, search, the account and every view and settings have addresses; an opened list doesn't
-- Go back to the screen before, as it was left: web: back from a title's page lands on home, not on movies, shows or a list; Samsung: home, the views and title pages load anew
+- Go back to the screen before, as it was left: web: back from a title's page lands on home, not on movies, shows or a list; Samsung: home and title pages load anew
 - See which account is signed in: initials in the avatar, the same colour in every app; name and email on the account page
 - Keep what matters inside a TV's safe area: Android TV keeps it in the player and zap only; the frame starts at the screen's edge
 - Get the web app's new version with one reload: a toast offers reload once a new version is waiting
@@ -176,7 +176,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 | Clear every filter at once | person | built | built | built | no | [5.7.1](../chino/browse.md#571-the-filters) |
 | Narrow movies or shows by a name typed in the view | person | no | no | — | — | [5.7.1](../chino/browse.md#571-the-filters) |
 | See how many titles the view holds, and how many fit the filters | person | partial | partial | partial | partial | [5.8](../chino/browse.md#58-the-grid) |
-| Find movies or shows as they were left: filters, sort and place | person | no | built | partial | no | [5.7.3](../chino/browse.md#573-where-the-view-starts) |
+| Find movies or shows as they were left: filters, sort and place | person | no | built | partial | partial | [5.7.3](../chino/browse.md#573-where-the-view-starts) |
 | Play or resume a title from its card, without opening its page | person | partial | partial | partial | no | [5.8](../chino/browse.md#58-the-grid), [6.5.4](../chino/title-actions.md#654-nothing-on-artwork) |
 | See the collections everyone shares: a film series, a theme | person | no | no | no | no | [catalog library](../catalog/library.md) |
 
@@ -188,7 +188,7 @@ Every movie and every show, filtered and sorted. Specified in [chapter 5](../chi
 - Clear every filter at once: today it sets the sort back too; the target leaves the sort
 - Narrow movies or shows by a name typed in the view: the target's filter bar search; on a TV the search in the top bar finds names
 - See how many titles the view holds, and how many fit the filters: a total under the grid once all of it is in, “26 movies in all.”; nothing counts what the filters keep
-- Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV keeps them for a title's page only; Samsung keeps nothing, movies and shows share filters
+- Find movies or shows as they were left: filters, sort and place: web starts over on leaving; Android TV and Samsung keep them for a title's page; Samsung's movies and shows share them
 - Play or resume a title from its card, without opening its page: the card's menu; a grid's plays, never resumes; Android TV only a movie's; list cards in the apps and Samsung's have none
 - See the collections everyone shares: a film series, a theme: the server offers the collections to each person; no app shows one yet
 
