@@ -424,7 +424,7 @@ that takes an account by its username, and its files only with `--files`:
   declares no `done`. portal-api leaves out a descriptor that declares it
   otherwise. With `--json` stdout holds the
   plan's answer alone, as no call is made. An automation whose call's `done`
-  holds sends nothing: the call succeeds and answers nothing.
+  holds sends nothing: the call succeeds and answers `null`.
 - **`bind` is for a command that names its target by a word that can move**,
   such as a username: the word is looked up once for the question and once for
   the change. The service compares the id with the one it is about to change,
