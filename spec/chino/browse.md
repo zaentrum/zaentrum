@@ -158,8 +158,8 @@ chips: “Genre” with “All” and the server's genres, six of its own while 
 haven't come, and “Sort” with “Recommended”, the order by rating it starts
 with, “Newest” and “A–Z”. There is no decade or rating, and no way to clear.
 It loads 60 titles at a time, with a **Load more** button after the grid as
-well. The cards have no menu. Back from a title's page the view starts over,
-the focus on the first card.
+well. The cards have no menu. Back from a title's page the focus is on the card
+that opened it, and the view keeps its genre and sort.
 
 ### 5.2.5 Feature by feature
 
@@ -188,7 +188,7 @@ doesn't have.
 | More couldn't load | “couldn't load more movies”, the reason, try again | “Couldn't load more movies.”, try again | the grid ends | the grid gives way to couldn't load |
 | No match | “No movies match the current filters.” | “No items match the current filters.” | “No movies match the current filters.”, “You've reached the end — 0 movies.” | “No movies to show”, “Nothing tagged “Drama”. Pick “All” to clear the filter.” |
 | No movies at all | the no-match line | the no-match line | the no-match line | “No movies to show”, “This library is empty.” |
-| Back from a title's page | home: the view has no address | the view as it was | the view as it was, the focus on the card | the view from the start, the focus on the first card |
+| Back from a title's page | home: the view has no address | the view as it was | the view as it was, the focus on the card | the view as it was, the focus on the card |
 | Another view, and back | filters and sort from the start | kept, for each view | from the start | kept between movies and shows from the rail |
 | see all on home | the view in the order by title | the same | the same | — |
 | A phone held sideways | the computer's layout: the chips fill the screen, three posters a line | the rail; four posters a line | — | — |
@@ -536,8 +536,8 @@ the tabs are [chapter 2](./frame.md)'s.
 | 5.C9 | The card's menu: its button and resume | Web, Phone app, Android TV, Samsung TV | Web: ⋮ beside the name; play, never resume, in the grid. Phone app: a long press only; play, never resume. Android TV: play on a movie's card alone. Samsung TV: no menu | the design system's action menu: its button, three small squares, at the right of the card's lines, named after the title, “actions for Sintel”, and the phone app's long press too; holding OK on a TV; play or resume, a show's play its episode, and the watched mark (section 5.8) | approved |
 | 5.C10 | The grid's posters | Web, Phone app | Web: three to a line on a phone held upright since 14 December 2026; from 640 px as many as fit at 190 px, so still five at 1280 px and three or four on a phone held sideways. Phone app: four from 600 dp | seven at 1280 px; on a phone three upright and seven smaller ones sideways (figures 5.6 to 5.8) | approved |
 | 5.C11 | A phone held sideways | Web | the computer's layout: the chips fill the screen (figure 5.3) | figure 5.8: the filter bar, 676 dp wide, its search on the first line, the filters, the count and clear all on the second, and the grid under them | approved |
-| 5.C12 | Back from a title's page | Web, Samsung TV | Web: movies and shows have no address of their own, so back goes to home, the filters and the sort gone. Samsung TV: the view starts over, the focus on the first card | the view as it was, and on a TV the focus on the card that opened the page; on the web, addresses that hold the filters and the sort (section 5.7.3) | approved |
-| 5.C13 | The search, the filters and the sort kept while the app runs | Web, Android TV, Samsung TV | Web: they start over with another view. Android TV: kept for a title's page, not for another view. Samsung TV: kept only between movies and shows from the rail | kept for each view while the app runs (section 5.7.3) | approved |
+| 5.C12 | Back from a title's page | Web, Samsung TV | built in part: on the Samsung TV the view keeps its genre and sort, the focus on the card; not built: the web's addresses with the filters and the sort. Web: movies and shows have no address of their own, so back goes to home, the filters and the sort gone | the view as it was, and on a TV the focus on the card that opened the page; on the web, addresses that hold the filters and the sort (section 5.7.3) | approved |
+| 5.C13 | The search, the filters and the sort kept while the app runs | Web, Android TV, Samsung TV | Web: they start over with another view. Android TV: kept for a title's page, not for another view. Samsung TV: kept for a title's page, and between movies and shows from the rail | kept for each view while the app runs (section 5.7.3) | approved |
 | 5.C14 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web, Phone app: a spinner alone, and a filter that changes empties the grid. Android TV: “Loading Movies…”, and after a chip “Loading movies…” in the grid's place. Samsung TV: a spinner, “Loading movies…”, and a chip loads the grid again from the top | figure 5.12, with the heading and the filter bar there at once; a change keeps the cards under a thin blue line (section 5.10) | approved |
 | 5.C15 | Samsung TV: no load more button | Samsung TV | 60 at a time, and a “Load more” button after the grid | Recommended: more as the focus nears the end, with grey cards, and no button (section 5.8) | approved |
 | 5.C16 | No match | Web, Phone app, Android TV, Samsung TV | Web, Android TV: “No movies match the current filters.”, with nothing to press; Android TV adds “You've reached the end — 0 movies.” Phone app: “No items match the current filters.” Samsung TV: “No movies to show”, “Nothing tagged “Drama”. Pick “All” to clear the filter.” | figure 5.13: the design system's empty state, its no-match kind, under the filter bar: no matches, “Nothing fits these filters.” and clear filters | approved |

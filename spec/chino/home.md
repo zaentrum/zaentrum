@@ -170,7 +170,8 @@ The Samsung TV's hero takes the same movies as Android TV, with “Play” and
 Shows” and “Top Rated” come up to three rows named after genres. The rows end
 without see all, the cards have no menu, and only the watched check marks them.
 While home loads, a spinner turns with “Loading library…”. Back on home, it
-loads again with the focus on Play.
+loads again, and the focus goes back to the card that opened the page, or to
+the banner.
 
 ### 4.2.5 Feature by feature
 
@@ -199,7 +200,7 @@ doesn't have.
 | What see all opens | movies or shows in the order by title, the filters at all | the same | the same | — |
 | Zap | a tab | a tab | in the rail | in the rail |
 | A phone held sideways | the computer's layout; the hero 460 px tall, its buttons below the screen's foot | the rail; the hero 500 dp tall; cards 208 dp | — | — |
-| Back on home | — | — | the focus on the card that opened the page | home loads again, the focus on Play |
+| Back on home | — | — | the focus on the card that opened the page | home loads again, the focus on the card that opened the page |
 | Loading | a spinner alone | a spinner alone | “Loading your library…” | a spinner, “Loading library…” |
 | Couldn't load | “couldn't load the movies and shows” over continue watching, the reason, try again, details | “couldn't load the library”, the reason, try again, details | the same | “Couldn’t load your library. ” and the error's text; no try again |
 | A row that couldn't load | left out | continue watching: “couldn't load continue watching”; any other left out | left out | left out |
@@ -450,7 +451,7 @@ menu opens, in every row and grid, to [chapter 5](./browse.md).
 | 4.C15 | Web: see all as the row's last card alone | Web | until 14 December 2026, see all also at the right of the row's name | Recommended: only the see all card at the row's end (figure 4.5) | built |
 | 4.C16 | Phone app: zap under the hero | Phone app | zap is a tab, and home has no entry for it | withdrawn on 13 December 2026: zap stays the fifth tab, in the app as on the web, and home has no entry for it (figure 4.6; [chapter 2](./frame.md), 2.C3). The frame's views are the same on every device (section 2.1). The entry was built in the app's code on 12 December 2026 and never released; that build is taken back | withdrawn |
 | 4.C17 | A phone held sideways: the hero keeps to the screen | Web, Phone app | Web: the computer's hero, 460 px tall, its buttons below the screen's foot (figure 4.4). Phone app: the wide hero, 500 dp tall | figure 4.7: no taller than the screen, its buttons in view, no description | approved |
-| 4.C18 | Samsung TV: back on home keeps it | Samsung TV | home loads again, with the focus on Play | home as it was, the focus on the card that opened the page (section 4.5) | approved |
+| 4.C18 | Samsung TV: back on home keeps it | Samsung TV | built in part: the focus goes back to the card that opened the page; not built: home as it was, as it still loads again | home as it was, the focus on the card that opened the page (section 4.5) | approved |
 | 4.C19 | Loading: grey blocks | Web, Phone app, Android TV, Samsung TV | Web, Phone app: a spinner alone. Android TV: “Loading your library…”. Samsung TV: a spinner, “Loading library…” | nothing for 0.4 seconds, then the grey blocks of figure 4.9 | approved |
 | 4.C20 | Couldn't load the library | Web, Samsung TV | Web: “couldn't load the movies and shows”, above continue watching. Samsung TV: “Couldn’t load your library. ” and the error's text, no try again | figure 4.10: the design system's empty state, its couldn't-load kind at the size for a page, in place of the hero and the rows: “couldn't load the library”, the reason by cause, try again, and details as its quiet second button | approved |
 | 4.C21 | A row that couldn't load says so | Web, Phone app, Android TV, Samsung TV | the row is left out; the phone app says “couldn't load continue watching” for that row alone | the row keeps its name, and in place of its cards the design system's empty state at its small size says “couldn't load”, with the reason and try again (section 4.8) | approved |

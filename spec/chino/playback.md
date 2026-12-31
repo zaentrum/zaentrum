@@ -170,7 +170,10 @@ it: back, back 10 seconds, play or pause, forward 10 seconds and next episode,
 then audio, subtitles and quality, quality with a gauge. It has no home,
 volume, speed, previous episode or playback info. The buttons are 56 px
 squares. The seek bar takes no focus: ← → go back and forward 10 seconds while
-the controls are hidden, and fast forward and rewind 30 seconds.
+the controls are hidden, and fast forward and rewind 30 seconds. A jump that the
+TV's player refuses, or that a slow stream holds up, is kept for a minute and
+made as soon as it can be, and presses meanwhile add up. A stream that is
+started again goes on at the place jumped to.
 
 The controls hide after 3.5 seconds while the title plays, and never while it
 is paused. Auto-skip counts down from 10 seconds, “Skipping intro in 10…”, with
