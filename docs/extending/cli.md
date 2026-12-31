@@ -417,9 +417,12 @@ that takes an account by its username, and its files only with `--files`:
   the latter on every other value too. A member that is `null` when the command
   may go on can't be used so: a missing value reads as `null`.
 - **A `done` names the values that say there is nothing to do, with `is`**,
-  such as `{"path": "security.lock.set", "is": [false]}`: an answer that doesn't
-  hold the value, or says something else, is asked about. One with `"set": false`
-  would take a missing value for nothing to do. With `--json` stdout holds the
+  such as `{"path": "security.lock.set", "is": [false]}`: at least one value,
+  none of them `null`, and no `not` or `set`. It never holds where the answer has
+  no value or `null` at the path, so an answer that doesn't say is asked about
+  and the call sent. It needs a `plan`, and a command that declares a `wait`
+  declares no `done`. portal-api leaves out a descriptor that declares it
+  otherwise. With `--json` stdout holds the
   plan's answer alone, as no call is made. An automation whose call's `done`
   holds sends nothing: the call succeeds and answers nothing.
 - **`bind` is for a command that names its target by a word that can move**,
@@ -679,7 +682,8 @@ exit `1`, where the command:
   a secret. The question does not become one that *y* answers;
 - declares something of its question that can't be held to: a `typeWhen` that
   names no `bool` input of the command, `typeIf`, `stop`, `done` or
-  `bind` without a `plan`, `typeIf` without a `type`, `typeIf`, `stop` or `done`
+  `bind` without a `plan`, `typeIf` without a `type`, a `done` with a `not`, a
+  `set`, no `is` or a `null` in it, or beside a `wait`, `typeIf`, `stop` or `done`
   without a `path` and one of `is`, `not` and `set`, a `bind` whose `plan` is empty or
   whose `query` breaks its rule, or a `with` that names no `bool` input of the
   command, in an output it borrows with `as` too.

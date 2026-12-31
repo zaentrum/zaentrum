@@ -43,7 +43,8 @@ A command says `automation` and stays closed all the same where:
 - it changes something and doesn't say `key` `true`;
 - its `confirm.plan` or its `wait.read` is no read;
 - an input of it is of type `file`, or is `secret`;
-- its call sends back a value of its plan's answer that `secrets` names;
+- its call sends back a value of its plan's answer that `secrets` names, or its
+  `confirm.done` reads one;
 - one of the five fields is not what the table says.
 
 Such a command is not on the editor's palette; a step that names it has the
