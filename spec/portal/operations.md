@@ -2172,7 +2172,8 @@ descriptor's, and `zae` knows none of them.
   command exits 2 as any that asks, before the plan is read. A `zae` that
   doesn't know `done` asks and sends, so the service answers such a call as one
   that changed nothing. Where an automation makes the call and `done` holds,
-  nothing is sent, the call succeeds and it answers nothing. `bind`: an id at the path `plan`
+  nothing is sent, the call succeeds and it answers `null`, as a call of a
+  service that answers without a body, a script's too. `bind`: an id at the path `plan`
   of the answer goes with the command's call as the query parameter `query`,
   and the service answers 409, nothing changed, where the call's words, such
   as a username, stand for another by then; where the answer holds no id
